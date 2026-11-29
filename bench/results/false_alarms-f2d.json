@@ -1,0 +1,40 @@
+{
+  "sample": {
+    "f2d": 200
+  },
+  "seed": 20261129,
+  "opinions": 200,
+  "citations": 9404,
+  "verdicts": {
+    "UNVERIFIABLE": 3589,
+    "VERIFIED": 5813,
+    "FABRICATED": 2
+  },
+  "fabricated": 2,
+  "fabricated_rate": 0.00021,
+  "by_problem": {
+    "inside_other_case": 2
+  },
+  "text_errors": 2,
+  "redline_errors": 0,
+  "redline_error_rate": 0.0,
+  "seconds": 35.4,
+  "flagged": [
+    {
+      "opinion": "Hiett v. United States, 415 F.2d (0664-01)",
+      "citation": "310 U.S. 269",
+      "problem": "inside_other_case",
+      "reason": "Page 269 of 310 U.S. is inside Dannebrog v. Signal Oil & Gas Co., 310 U.S. 268 (1940), which runs from page 268 to 281. Cantwell v. Connecticut is 310 U.S. 296.",
+      "context": "e is another reason for holding vague statutes void, and that is that they furnish insufficient checks on Government discretion. Cantwell v. Connecticut, 1940, 310 U.S. 269, 60 S.Ct. 900, 84 L.Ed. 1213; Herndon v. Lowry, 1936, 301 U",
+      "text_error": "Digits transposed: Cantwell v. Connecticut is 310 U.S. 296 in the store (Hiett v. United States, 415 F.2d 664, cites it as 269)."
+    },
+    {
+      "opinion": "Ad World, Inc. v. Township of Doylestown, 672 F.2d (1136-01)",
+      "citation": "318 U.S. 141",
+      "problem": "inside_other_case",
+      "reason": "Page 141 of 318 U.S. is inside C. J. Hendry Co. v. Moore, 318 U.S. 133 (1943), which runs from page 133 to 162. No case named Martin is in volume 318.",
+      "context": "ng been held that the right of freedom of speech and press embraces the right to distribute literature as well as the right to receive it. Martin v. Struthers, 318 U.S. 141, 143, 63 S.Ct. 862, 863, 87 L.Ed. 1313 (1942). However, fir",
+      "text_error": "Wrong volume: Martin v. Struthers is 319 U.S. 141 in the store (Ad World, Inc. v. Township of Doylestown, 672 F.2d 1136, cites it as 318)."
+    }
+  ]
+}

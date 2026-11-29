@@ -11,10 +11,13 @@ COPY redline redline
 COPY ingest ingest
 RUN pip install --no-cache-dir -e .
 COPY web web
-COPY data/redline-us data/redline-us
+# data/redline-us is committed; the federal store (data/packs/redline-federal-lean) is built locally
+# with `python -m ingest.build_store --pack federal-lean` and included when present (.dockerignore).
+COPY data data
 RUN chown -R redline /app
 USER redline
 
-ENV REDLINE_STORE=/app/data/redline-us PORT=7860 REDLINE_HOSTED=1
+ENV PORT=7860 REDLINE_HOSTED=1
 EXPOSE 7860
-CMD ["sh", "-c", "redline serve --host 0.0.0.0 --port ${PORT}"]
+# Verdicts from the federal store when it is in the image, research tools from the committed core store.
+CMD ["sh", "-c", "if [ -d /app/data/packs/redline-federal-lean ]; then export REDLINE_STORE=/app/data/packs/redline-federal-lean REDLINE_RESEARCH_STORE=/app/data/redline-us; fi; exec redline serve --host 0.0.0.0 --port ${PORT}"]

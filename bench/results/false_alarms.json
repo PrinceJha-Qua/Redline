@@ -7,30 +7,22 @@
   "opinions": 500,
   "citations": 28554,
   "verdicts": {
-    "VERIFIED": 18946,
-    "UNVERIFIABLE": 9592,
-    "FABRICATED": 16
+    "VERIFIED": 22132,
+    "UNVERIFIABLE": 6407,
+    "FABRICATED": 15
   },
-  "fabricated": 16,
-  "fabricated_rate": 0.00056,
+  "fabricated": 15,
+  "fabricated_rate": 0.00053,
   "by_problem": {
-    "wrong_name": 4,
+    "wrong_name": 3,
     "inside_other_case": 7,
     "no_such_series": 5
   },
-  "text_errors": 16,
+  "text_errors": 15,
   "redline_errors": 0,
   "redline_error_rate": 0.0,
-  "seconds": 105.8,
+  "seconds": 124.2,
   "flagged": [
-    {
-      "opinion": "United States v. Moreno-Gonzalez, 662 F.3d (0369-01)",
-      "citation": "246 F.3d 451",
-      "problem": "wrong_name",
-      "reason": "246 F.3d 451 is United States v. Garcia-Flores, 246 F.3d 451 (5th Cir. 2001), not the case named in the brief (\"United States v. Garda-Flores\").",
-      "context": "jury is allowed to infer knowledge based on the quantity of drugs involved, “as long as other evidence supports the inference.” United States v. Garda-Flores, 246 F.3d 451, 455 (5th Cir.2001). We must therefore weigh other evidence",
-      "text_error": "OCR garbled the name: the text reads 'Garda-Flores'; 246 F.3d 451 is United States v. Garcia-Flores in the store."
-    },
     {
       "opinion": "E.T. v. Cantil-Sakauye, 657 F.3d (0902-01)",
       "citation": "61 F.3d 573",
@@ -139,7 +131,7 @@
       "opinion": "City of Erie v. Pap's A. M., 529 U.S. (0277-01)",
       "citation": "469 U. S. 288",
       "problem": "inside_other_case",
-      "reason": "Page 288 of 469 U.S. is inside Alexander v. Choate, 469 U.S. 287 (1985), which runs from page 287 to 309. Board of License Commissioners v. Pastore is 469 U.S. 238.",
+      "reason": "Page 288 of 469 U.S. is inside Alexander v. Choate, 469 U.S. 287 (1985), which runs from page 287 to 309. No case matching \"Board of License Comm’rs of Tiverton v. Pastore\" is in volume 469.",
       "context": "pril 1999, even though, as Justice Scalia points out, Kandyland was closed and that property sold in 1998. See Board of License Comm’rs of Tiverton v. Pastore, 469 U. S. 288, 240 (1985) (per curiam). Pap’s only raised the issue after",
       "text_error": "Board of License Commissioners v. Pastore is 469 U.S. 238 in the store; the text has 288 (its pin cite is 240)."
     },

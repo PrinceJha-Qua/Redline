@@ -18,9 +18,12 @@ from .reporters import phantom_series
 logging.getLogger("eyecite").setLevel(logging.ERROR)  # "Unknown overlap case" notices on string cites
 
 # Reporters Redline holds in full: what eyecite calls them -> how the store keys them.
-COVERED = {"U.S.": "US", "F.3d": "F3d"}
+COVERED = {"U.S.": "US", "F.3d": "F3d", "F.2d": "F2d"}
 # Parallel reporters for Supreme Court cases, looked up through (:Citation) nodes.
 PARALLEL = {"S. Ct.": "S.Ct.", "L. Ed.": "L.Ed.", "L. Ed. 2d": "L.Ed. 2d"}
+# Reporter series that began after Redline's data ends: year is when the series started.
+# A citation to one of these is UNVERIFIABLE with reason_code "after_coverage".
+NEWER_SERIES = {"F.4th": 2021}
 
 _YEAR = re.compile(r"^[\s,]*(?:at\s+)?[\d\s,\-–—n.]*\(([^()]*?)\b(1[6-9]\d\d|20\d\d)\)")
 _STOP = {"v", "vs", "the", "of", "and", "in", "re", "ex", "rel", "inc", "co", "corp", "ltd", "llc", "et",

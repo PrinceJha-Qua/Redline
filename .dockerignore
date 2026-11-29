@@ -2,7 +2,8 @@
 .git
 **/__pycache__
 data/raw
-data/packs
+data/packs/*
+!data/packs/redline-federal-lean
 data/scratch
 bench/results
 *.egg-info

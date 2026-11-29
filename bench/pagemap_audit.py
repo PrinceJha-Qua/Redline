@@ -8,6 +8,7 @@ such a citation fabricated.
     python bench/pagemap_audit.py      # -> data/pagemap_audit.json, read by the store builder
 """
 import collections
+import gzip
 import json
 import re
 from pathlib import Path
@@ -15,13 +16,40 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "cap"
 OUT = ROOT / "data" / "pagemap_audit.json"
-REPORTERS = {"us": ("U.S.", "US"), "f3d": ("F.3d", "F3d")}
+REPORTERS = {"us": ("U.S.", "US"), "f3d": ("F.3d", "F3d"), "f2d": ("F.2d", "F2d")}
 CITE = re.compile(r"^(\d+)\s+(.+?)\s+(\d+)\s*$")
 MIN_COURTS = 2
+
+# Per-target evidence sets: which reporter slugs may certify an orphan for that target prefix.
+# U.S. and F.3d keep the citer set the false-alarm benchmark validated (us + f3d only).
+# F.2d citers add pin-cite noise to U.S. volumes (e.g. "442 U.S. 78" inside Parker v. Randolph),
+# so they must not count toward U.S. orphans. An evidence-weighted rule is tracked separately.
+# A reporter added later must state its evidence set here explicitly.
+EVIDENCE = {"US": {"us", "f3d"}, "F3d": {"us", "f3d"}, "F2d": {"us", "f3d", "f2d"}}
 
 
 def norm(rep):
     return re.sub(r"[\s.]", "", rep).lower()
+
+
+def _vol_num(path):
+    return int(path.name.split(".")[0])
+
+
+def _vol_files(directory):
+    by_vol = {}
+    for p in directory.glob("[0-9]*.json"):
+        by_vol[_vol_num(p)] = p
+    for p in directory.glob("[0-9]*.json.gz"):
+        by_vol.setdefault(_vol_num(p), p)
+    return [by_vol[k] for k in sorted(by_vol)]
+
+
+def _read_json(path):
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            return json.load(f)
+    return json.loads(path.read_text())
 
 
 def main():
@@ -29,22 +57,28 @@ def main():
     ranges = collections.defaultdict(list)     # volume key -> (first, last, name)
     by_norm = {norm(a): p for a, p in REPORTERS.values()}
     for slug, (abbr, prefix) in REPORTERS.items():
-        for f in (RAW / slug).glob("[0-9]*.json"):
-            for r in json.loads(f.read_text()):
+        for f in _vol_files(RAW / slug):
+            vol = _vol_num(f)
+            for r in _read_json(f):
                 pages = re.findall(r"\d+", f"{r.get('first_page')} {r.get('last_page')}")
                 if pages:
-                    key = f"{prefix}:{f.stem}"
+                    key = f"{prefix}:{vol}"
                     starts[key].add(int(pages[0]))
                     ranges[key].append((int(pages[0]), int(pages[-1]), r.get("name_abbreviation", "")))
     cited = collections.defaultdict(set)       # (volume key, page) -> citing case ids
-    for slug in ("us", "f3d"):
-        for f in (RAW / slug).glob("[0-9]*.json"):
-            for r in json.loads(f.read_text()):
+    # Collect only from slugs that appear in some EVIDENCE set; filter inside the loop.
+    all_citing = {slug for slugs in EVIDENCE.values() for slug in slugs}
+    for slug in sorted(all_citing):
+        for f in _vol_files(RAW / slug):
+            for r in _read_json(f):
                 for t in r.get("cites_to") or []:
                     m = CITE.match(t.get("cite") or "")
                     if not m or norm(m.group(2)) not in by_norm:
                         continue
-                    cited[(f"{by_norm[norm(m.group(2))]}:{m.group(1)}", int(m.group(3)))].add(r["id"])
+                    target_prefix = by_norm[norm(m.group(2))]
+                    if slug not in EVIDENCE.get(target_prefix, set()):
+                        continue
+                    cited[(f"{target_prefix}:{m.group(1)}", int(m.group(3)))].add(r["id"])
     orphans = collections.defaultdict(list)
     for (key, page), who in cited.items():
         if len(who) >= MIN_COURTS and key in starts and page not in starts[key]:

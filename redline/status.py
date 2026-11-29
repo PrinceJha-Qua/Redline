@@ -22,9 +22,15 @@ ORDER BY o.year
 
 # One hop out from the cited case to a case that was overruled after the cited case was decided,
 # by some other case (Brown cites Plessy because Brown overruled it).
+# Written in two stages on purpose: as one pattern, Relate's planner picks a plan that scans every
+# OVERRULES edge once the graph is large (0.2 ms on 170k cases, 274 ms on 446k). Anchoring on the
+# cited case first keeps it a lookup (0.3 ms) with identical rows.
 STANDS_ON = """
-MATCH (c:Case {id: $id})-[r:CITES]->(m:Case)<-[o:OVERRULES]-(by:Case)
-WHERE m.status IS NOT NULL AND by.year >= c.year AND by.id <> c.id
+MATCH (c:Case {id: $id})-[r:CITES]->(m:Case)
+WHERE m.status IS NOT NULL
+WITH c, r, m
+MATCH (m)<-[o:OVERRULES]-(by:Case)
+WHERE by.year >= c.year AND by.id <> c.id
 RETURN m.id AS id, m.name AS name, m.cite AS cite, m.year AS year, m.status AS status,
        r.weight AS weight, r.parenthetical AS parenthetical,
        by.id AS by_id, by.name AS by_name, by.cite AS by_cite, by.year AS by_year
@@ -34,7 +40,7 @@ ORDER BY r.weight DESC, by.year DESC
 
 # CAP counts every citation string, parallel citations included: an F.3d opinion citing a Supreme
 # Court case once usually scores 3 (U.S., S.Ct., L.Ed.), a Supreme Court opinion 1.
-SINGLE_MENTION = {"F3d": 3, "US": 1}
+SINGLE_MENTION = {"F3d": 3, "F2d": 3, "US": 1}
 _NOISE = re.compile(r"^\s*(quoting|citing|see|cf\.)\b|omitted|emphasis|alteration|brackets|quotation|internal", re.I)
 
 

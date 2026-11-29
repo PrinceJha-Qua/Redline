@@ -18,6 +18,7 @@ network, and each appeals-court citation to a Supreme Court case. The federal pa
 citations between appeals-court cases.
 """
 import argparse
+import gzip
 import json
 import re
 import shutil
@@ -40,6 +41,11 @@ REPORTERS = {
     # Those are kept as order pages on the volume, not as cases.
     "us": {"abbr": "U.S.", "prefix": "US", "name": "United States Reports", "min_words": 300, "level": "supreme"},
     "f3d": {"abbr": "F.3d", "prefix": "F3d", "name": "Federal Reporter, Third Series", "min_words": 0, "level": "appeals"},
+    # proves=False: verified and good-law answers only, never FABRICATED. Older citation style ("Smith v.
+    # United States, 5 Cir., 1960", "Van Buskirk" for "VanBuskirk") made 21 false alarms in 9,404 F.2d
+    # citations (bench/results/false_alarms-f2d.json). Turned on when that benchmark shows none.
+    "f2d": {"abbr": "F.2d", "prefix": "F2d", "name": "Federal Reporter, Second Series", "min_words": 0, "level": "appeals",
+            "proves": False},
 }
 PACKS = {
     # parens: which citations keep the court's parenthetical, e.g. "(deferring to the agency's reading)".
@@ -48,6 +54,13 @@ PACKS = {
     "federal": {"out": ROOT / "data" / "packs" / "redline-federal",
                 "edges": {("us", "us"), ("f3d", "us"), ("f3d", "f3d"), ("us", "f3d")},
                 "parens": {("us", "us"), ("f3d", "us"), ("f3d", "f3d"), ("us", "f3d")}},
+    # The lean graph: the same cases and the same verdicts, holding only what the verdict
+    # queries read. CITES edges are kept only into overruled cases (STANDS_ON reads nothing else), no
+    # DECIDED_BY edges (the court is a case property), no HITS scores, and the common-word list the name
+    # check needs is computed here instead of at every startup. Research tools use the core store.
+    "federal-lean": {"out": ROOT / "data" / "packs" / "redline-federal-lean", "lean": True,
+                     "edges": {(a, b) for a in ("us", "f3d", "f2d") for b in ("us", "f3d", "f2d")},
+                     "parens": {(a, b) for a in ("us", "f3d", "f2d") for b in ("us", "f3d", "f2d")}},
 }
 BATCH = 5000
 PAREN_MAX = 200
@@ -63,14 +76,33 @@ def _clean_cite(text):
     return text.replace("U. S.", "U.S.").replace("S. Ct.", "S.Ct.").replace("L. Ed.", "L.Ed.")
 
 
+def _vol_num(path):
+    return int(path.name.split(".")[0])
+
+
+def _vol_files(directory):
+    by_vol = {}
+    for p in directory.glob("[0-9]*.json"):
+        by_vol[_vol_num(p)] = p
+    for p in directory.glob("[0-9]*.json.gz"):
+        by_vol.setdefault(_vol_num(p), p)
+    return [by_vol[k] for k in sorted(by_vol)]
+
+
+def _read_json(path):
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            return json.load(f)
+    return json.loads(path.read_text())
+
+
 def read_reporter(slug):
     """Return (cases, volumes, raw citation lists) for one reporter, reading one volume at a time."""
     spec = REPORTERS[slug]
     cases, volumes, raw_cites = {}, {}, {}
-    files = sorted((RAW / slug).glob("[0-9]*.json"), key=lambda p: int(p.stem))
-    for path in files:
-        vol = int(path.stem)
-        records = json.loads(path.read_text())
+    for path in _vol_files(RAW / slug):
+        vol = _vol_num(path)
+        records = _read_json(path)
         v = {"key": f"{spec['prefix']}:{vol}", "reporter": spec["abbr"], "vol": vol, "first_page": None,
              "last_page": 0, "cases": 0, "order_pages": set(), "first_year": 9999, "last_year": 0}
         by_page = defaultdict(list)
@@ -154,6 +186,19 @@ def add_indexes(run):
     run("CREATE FULLTEXT INDEX cites_parenthetical IF NOT EXISTS FOR ()-[r:CITES]-() ON EACH [r.parenthetical]")
 
 
+def _proves(abbr):
+    """May volumes of this reporter prove a citation fabricated? (REPORTERS[...]["proves"], default yes)"""
+    return next((r.get("proves", True) for r in REPORTERS.values() if r["abbr"] == abbr), True)
+
+
+def _overruled_ids(cases):
+    """Store ids of every case the overruling list marks overruled: the only CITES targets a verdict reads."""
+    data = json.loads(OVERRULINGS.read_text()) if OVERRULINGS.exists() else {"rows": []}
+    ids = {c["id"] for c in cases.values()}
+    return {f"US:{r['overruled']['vol']}:{r['overruled']['page']}" for r in data["rows"]
+            if r["overruled"]["page"]} & ids
+
+
 def build(pack="core", out=None, reporters=("us", "f3d")):
     spec = PACKS[pack]
     out = Path(out).resolve() if out else spec["out"]
@@ -168,19 +213,27 @@ def build(pack="core", out=None, reporters=("us", "f3d")):
         slug_of.update(dict.fromkeys(c, slug))
         print(f"  read {slug}: {len(c):,} cases in {len(v):,} volumes ({time.time() - t0:.0f}s)", flush=True)
 
-    edges = {}
+    lean = spec.get("lean", False)
+    keep = _overruled_ids(cases) if lean else None
+    edges, cited_by_all, total = {}, defaultdict(int), 0
     for src, cites in raw.items():
         s = cases[src]["id"]
+        mine = {}
         for ids, weight, paren in cites:
             for tid in ids:
                 if tid not in cases or tid == src or (slug_of[src], slug_of[tid]) not in spec["edges"]:
                     continue
-                e = edges.setdefault((s, cases[tid]["id"]), [0, ""])
+                e = mine.setdefault(cases[tid]["id"], [0, ""])
                 e[0] += weight
                 if (slug_of[src], slug_of[tid]) in spec["parens"]:
                     e[1] = e[1] or paren[:PAREN_MAX]
+        total += len(mine)
+        for t, e in mine.items():
+            cited_by_all[t] += 1
+            if keep is None or t in keep:
+                edges[(s, t)] = e
     del raw
-    print(f"  {len(edges):,} citations ({time.time() - t0:.0f}s)", flush=True)
+    print(f"  {total:,} citations, {len(edges):,} kept ({time.time() - t0:.0f}s)", flush=True)
 
     by_id = {c["id"]: c for c in cases.values()}
     overrulings, source = [], ""
@@ -204,8 +257,11 @@ def build(pack="core", out=None, reporters=("us", "f3d")):
         if status.get(o["t"]) != "overruled":
             status[o["t"]] = "overruled in part" if o["partial"] else "overruled"
 
-    auth, hub, cited_by = hits(list(by_id), list(edges))
-    print(f"  scores done ({time.time() - t0:.0f}s)", flush=True)
+    if lean:
+        auth, cited_by = {}, cited_by_all
+    else:
+        auth, hub, cited_by = hits(list(by_id), list(edges))
+        print(f"  scores done ({time.time() - t0:.0f}s)", flush=True)
 
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.is_dir():
@@ -236,7 +292,8 @@ def build(pack="core", out=None, reporters=("us", "f3d")):
         rep_rows.append({"abbr": r["abbr"], "name": r["name"], "first_vol": min(v["vol"] for v in vs),
                          "last_vol": max(v["vol"] for v in vs), "volumes": len(vs),
                          "first_year": min(v["first_year"] for v in vs), "last_year": max(v["last_year"] for v in vs),
-                         "complete": True, "source": "Caselaw Access Project, Harvard Law School Library"})
+                         "complete": True, "proves": r.get("proves", True),
+                         "source": "Caselaw Access Project, Harvard Law School Library"})
     run("UNWIND $rows AS r CREATE (x:Reporter) SET x = r", rep_rows)
     audit = json.loads(AUDIT.read_text())["volumes"] if AUDIT.exists() else {}
     if not audit:
@@ -250,7 +307,8 @@ def build(pack="core", out=None, reporters=("us", "f3d")):
                 "cited_starts": sorted(o["page"] for o in orphans),
                 # complete: the page map agrees with how courts cite this volume, so it can prove a fake
                 "complete": bool(audit) and sum(1 for o in orphans if o["inside"]) < UNTRUSTED_AT
-                            and len(orphans) < UNTRUSTED_ORPHANS}
+                            and len(orphans) < UNTRUSTED_ORPHANS and _proves(v["reporter"]),
+                "proves": _proves(v["reporter"])}
 
     run("UNWIND $rows AS r CREATE (v:Volume) SET v = r", [_volume_row(v) for v in volumes.values()])
     run("UNWIND $rows AS r MATCH (x:Reporter {abbr: r.reporter}), (v:Volume {key: r.key}) CREATE (x)-[:HAS_VOLUME]->(v)",
@@ -265,10 +323,12 @@ def build(pack="core", out=None, reporters=("us", "f3d")):
 
     case_rows = []
     for c in by_id.values():
-        row = {k: c[k] for k in ("id", "name", "cite", "reporter", "vol", "first_page", "last_page", "date", "year", "court")}
+        fields = ("id", "name", "cite", "first_page", "last_page", "date", "year", "court")
+        row = {k: c[k] for k in (fields if lean else fields[:3] + ("reporter", "vol") + fields[3:])}
         if c.get("title") and c["title"].lower() != c["name"].lower():
             row["title"] = c["title"]
-        row["authority"] = round(auth.get(c["id"], 0.0), 4)
+        if not lean:
+            row["authority"] = round(auth.get(c["id"], 0.0), 4)
         row["cited_by"] = cited_by.get(c["id"], 0)
         if c["id"] in status:
             row["status"] = status[c["id"]]
@@ -279,8 +339,9 @@ def build(pack="core", out=None, reporters=("us", "f3d")):
     print(f"  wrote {len(case_rows):,} cases ({time.time() - t0:.0f}s)", flush=True)
     run("UNWIND $rows AS r MATCH (v:Volume {key: r.v}), (c:Case {id: r.c}) CREATE (v)-[:CONTAINS]->(c)",
         [{"v": c["vkey"], "c": c["id"]} for c in by_id.values() if c["vkey"]])
-    run("UNWIND $rows AS r MATCH (c:Case {id: r.c}), (k:Court {id: r.k}) CREATE (c)-[:DECIDED_BY]->(k)",
-        [{"c": c["id"], "k": c["court"]} for c in by_id.values() if c["court"]])
+    if not lean:
+        run("UNWIND $rows AS r MATCH (c:Case {id: r.c}), (k:Court {id: r.k}) CREATE (c)-[:DECIDED_BY]->(k)",
+            [{"c": c["id"], "k": c["court"]} for c in by_id.values() if c["court"]])
     par = defaultdict(list)
     for c in by_id.values():
         for text in c["parallel"]:
@@ -300,8 +361,13 @@ def build(pack="core", out=None, reporters=("us", "f3d")):
     print(f"  wrote {len(edges):,} citations, {len(overrulings)} overrulings ({time.time() - t0:.0f}s)", flush=True)
 
     add_indexes(run)
-    db.execute("CREATE (m:Meta) SET m = $m", {"m": {
-        "pack": pack, "built": date.today().isoformat(), "cases": len(case_rows), "citations": len(edges),
+    meta = {}
+    if lean:
+        from redline.verify import common_words_of
+        meta["common_words"] = sorted(common_words_of([r["name"] for r in case_rows]))
+    db.execute("CREATE (m:Meta) SET m = $m", {"m": {**meta,
+        "pack": pack, "built": date.today().isoformat(), "cases": len(case_rows), "citations": total,
+        "citations_stored": len(edges),
         "overrulings": len(overrulings), "volumes": len(volumes),
         "sources": ["Caselaw Access Project, Harvard Law School Library (static.case.law)", source]}})
     db.flush()
@@ -316,6 +382,13 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--pack", choices=PACKS, default="core")
     ap.add_argument("--out")
-    ap.add_argument("--reporters", default="us,f3d")
+    ap.add_argument("--reporters", default=None,
+                    help="Comma-separated reporter slugs. Defaults to all slugs whose edges appear in the pack.")
     a = ap.parse_args()
-    build(a.pack, a.out, tuple(a.reporters.split(",")))
+    if a.reporters:
+        reporters = tuple(a.reporters.split(","))
+    else:
+        # Derive reporters from the pack's edge set so the user doesn't have to repeat them.
+        slugs = sorted({s for pair in PACKS[a.pack]["edges"] for s in pair})
+        reporters = tuple(slugs)
+    build(a.pack, a.out, reporters)

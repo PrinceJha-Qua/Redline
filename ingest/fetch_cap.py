@@ -6,8 +6,10 @@ last page, parallel citations, and the citations the opinion makes, already reso
 
     python -m ingest.fetch_cap us f3d        # resumable; skips volumes already on disk
 """
+import gzip
 import http.client
 import json
+import shutil
 import sys
 import urllib.error
 import urllib.request
@@ -17,6 +19,7 @@ from pathlib import Path
 BASE = "https://static.case.law"
 RAW = Path(__file__).resolve().parents[1] / "data" / "raw" / "cap"
 UA = {"User-Agent": "redline-ingest/0.1"}
+MIN_FREE_BYTES = 15 * 1024**3  # stop if free disk falls below 15 GiB
 
 
 def _get(url, tries=4):
@@ -42,17 +45,20 @@ def fetch_reporter(slug, workers=8):
     if not vols_file.exists():
         vols_file.write_bytes(_get(f"{BASE}/{slug}/VolumesMetadata.json"))
     folders = sorted({v["volume_folder"] for v in json.loads(vols_file.read_text())}, key=lambda f: (len(f), f))
-    todo = [f for f in folders if not (out / f"{f}.json").exists()]
+    todo = [f for f in folders if not (out / f"{f}.json.gz").exists() and not (out / f"{f}.json").exists()]
     print(f"{slug}: {len(folders)} volumes, {len(todo)} to download", flush=True)
 
     def one(folder):
+        if shutil.disk_usage(out).free < MIN_FREE_BYTES:
+            raise RuntimeError(f"Low disk space (< 15 GiB free) while fetching {slug}; stopping.")
         body = _get(f"{BASE}/{slug}/{folder}/CasesMetadata.json")
         if body is None:
             return folder, False
         json.loads(body)  # refuse to keep a truncated download
-        tmp = out / f"{folder}.json.part"
-        tmp.write_bytes(body)
-        tmp.rename(out / f"{folder}.json")
+        tmp = out / f"{folder}.json.gz.part"
+        with gzip.open(tmp, "wb") as gz:
+            gz.write(body)
+        tmp.rename(out / f"{folder}.json.gz")
         return folder, True
 
     missing = []

@@ -11,7 +11,7 @@ Every verdict comes from a graph query. No language model writes or changes one.
 import re
 from functools import lru_cache
 
-from .citations import COVERED, PARALLEL, comparable, extract, is_caption, names_agree as _agree, name_tokens
+from .citations import COVERED, PARALLEL, comparable, extract, is_caption, names_agree as _agree, name_tokens, NEWER_SERIES
 from .reporters import year_outside_series
 from .status import STANDS_ON, status_of
 
@@ -30,7 +30,8 @@ RETURN {_CASE_COLUMNS} ORDER BY c.first_page DESC
 """
 _BY_ID = f"MATCH (c:Case {{id: $id}}) RETURN {_CASE_COLUMNS}"
 _VOLUME = ("MATCH (v:Volume {key: $key}) RETURN v.last_page AS last_page, v.cases AS cases, "
-           "v.order_pages AS order_pages, v.cited_starts AS cited_starts, v.complete AS complete")
+           "v.order_pages AS order_pages, v.cited_starts AS cited_starts, v.complete AS complete, "
+           "v.proves AS proves")
 _PARALLEL = f"MATCH (:Citation {{text: $text}})-[:CITATION_OF]->(c:Case) RETURN {_CASE_COLUMNS}"
 _NAMED_IN_VOLUME_PAGES = """
 MATCH (:Volume {key: $key})-[:CONTAINS]->(c:Case)
@@ -47,22 +48,29 @@ RETURN c.name AS name, c.cite AS cite LIMIT 3
 COMMON_SHARE = 0.001  # a word in 0.1% or more of all case names is too common to identify a case
 
 
-@lru_cache(maxsize=4)
-def common_words(store):
-    names = store.query("MATCH (c:Case) RETURN c.name AS n")
+def common_words_of(names):
     counts = {}
-    for r in names:
-        for w in set(name_tokens(r["n"])):
+    for n in names:
+        for w in set(name_tokens(n)):
             counts[w] = counts.get(w, 0) + 1
     floor = COMMON_SHARE * len(names)
     return frozenset(w for w, n in counts.items() if n >= floor)
 
 
 @lru_cache(maxsize=4)
+def common_words(store):
+    # A lean store carries the list, computed over the same names at build time.
+    pre = store.query("MATCH (m:Meta) RETURN m.common_words AS w")
+    if pre and pre[0]["w"] is not None:
+        return frozenset(pre[0]["w"])
+    return common_words_of([r["n"] for r in store.query("MATCH (c:Case) RETURN c.name AS n")])
+
+
+@lru_cache(maxsize=4)
 def coverage(store):
     rows = store.query("MATCH (r:Reporter) RETURN r.abbr AS abbr, r.name AS name, r.first_vol AS first_vol, "
                        "r.last_vol AS last_vol, r.first_year AS first_year, r.last_year AS last_year, "
-                       "r.complete AS complete ORDER BY r.abbr DESC")
+                       "r.complete AS complete, r.proves AS proves ORDER BY r.abbr DESC")
     return {r["abbr"]: r for r in rows}
 
 
@@ -118,10 +126,13 @@ def _query(cypher, **params):
     return {"cypher": " ".join(cypher.split()), "params": params}
 
 
-def _unverifiable(cite, reason):
-    return {**cite, "verdict": "UNVERIFIABLE", "status": None, "reason": reason, "warnings": [], "case": None,
-            "overruled_by": [], "stands_on": [], "stands_on_total": 0,
-            "evidence": {"nodes": [], "edges": [], "query": None}}
+def _unverifiable(cite, reason, reason_code=None):
+    out = {**cite, "verdict": "UNVERIFIABLE", "status": None, "reason": reason, "warnings": [], "case": None,
+           "overruled_by": [], "stands_on": [], "stands_on_total": 0,
+           "evidence": {"nodes": [], "edges": [], "query": None}}
+    if reason_code:
+        out["reason_code"] = reason_code
+    return out
 
 
 _CIRCUIT = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th|d)\s*Cir|\b(D\.\s?C|Fed)\.\s*Cir", re.I)
@@ -169,8 +180,22 @@ def verify(store, cite, as_of=None):
 
     if cite.get("phantom"):
         return _fabricated(cite, "no_such_series", cite["phantom"])
+
+    # Reporters that began after Redline's data ends: tell the user clearly instead of the
+    # generic "outside Redline's data" message.
+    if reporter in NEWER_SERIES:
+        started = NEWER_SERIES[reporter]
+        return _unverifiable(
+            cite,
+            f"{reporter} ({started} onward) is newer than Redline's data, which ends with F.3d in 2019. "
+            f"Check this citation by hand.",
+            reason_code="after_coverage",
+        )
+
     held = cov.get(reporter)
-    if held:  # publication years are only trusted for the reporters Redline holds (reporters-db dates vary)
+    # publication years are only trusted for the reporters Redline holds (reporters-db dates vary), and
+    # only proved for a reporter that may prove fabrications (a mistyped year on a real F.2d case is a typo)
+    if held and held.get("proves") is not False:
         impossible = year_outside_series(reporter, cite["year"], held["first_year"])
         if impossible:
             return _fabricated(cite, "series_not_in_print", impossible)
@@ -185,16 +210,23 @@ def verify(store, cite, as_of=None):
 
     if reporter not in COVERED or vol is None or page is None:
         return _unverifiable(cite, f"{reporter or 'This reporter'} is outside Redline's data, so this citation "
-                                   f"cannot be checked. Redline holds {_coverage_text(store)}.")
+                                   f"cannot be checked. Redline holds {_coverage_text(store)}.",
+                             reason_code="outside_coverage")
 
     prefix, rep = COVERED[reporter], cov.get(reporter)
-    if not rep or not (rep["first_vol"] <= vol <= rep["last_vol"]):
+    if not rep:
+        # Reporter is known to Redline (in COVERED) but not loaded in this store.
+        return _unverifiable(cite, f"{reporter} is outside Redline's data for this store, so this citation "
+                                   f"cannot be checked. Redline holds {_coverage_text(store)}.",
+                             reason_code="outside_coverage")
+    if not (rep["first_vol"] <= vol <= rep["last_vol"]):
         stub = store.query(_BY_ID, {"id": f"{prefix}:{vol}:{page}"})
         if stub:
             return _verified(store, cite, stub[0], [], as_of=as_of)
-        last = f"{rep['last_vol']} ({rep['last_year']})" if rep else "?"
+        last = f"{rep['last_vol']} ({rep['last_year']})"
         return _unverifiable(cite, f"Volume {vol} of {reporter} is after volume {last}, where Redline's "
-                                   f"{reporter} data ends.")
+                                   f"{reporter} data ends. Check this citation by hand.",
+                             reason_code="after_coverage")
 
     key = f"{prefix}:{vol}"
     volume = store.query(_VOLUME, {"key": key})
@@ -249,6 +281,10 @@ def verify(store, cite, as_of=None):
         return _unverifiable(cite, f"Courts cite a case starting on page {page} of {vol} {reporter}, but Redline's "
                                    f"data has no case starting there, so this citation cannot be checked.")
     if not volume["complete"]:
+        if volume.get("proves") is False:
+            return _unverifiable(cite, f"Redline verifies {reporter} citations and their good-law status, but does not "
+                                       f"yet call a {reporter} citation fabricated: older citation styles still cause "
+                                       f"false alarms. Check this citation by hand.", reason_code="unproven_series")
         return _unverifiable(cite, f"Redline's page map for volume {vol} of {reporter} disagrees with how courts cite "
                                    f"it, so Redline does not prove fabrications in this volume.")
 

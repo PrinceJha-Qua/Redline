@@ -9,6 +9,7 @@ or a typo by the court), which the review records.
     python bench/false_alarms.py --holdout  # a different 500, never used to tune Redline
 """
 import collections
+import gzip
 import json
 import random
 import sys
@@ -25,12 +26,36 @@ from redline.verify import check  # noqa: E402
 RAW = ROOT / "data" / "raw" / "cap"
 TEXT = ROOT / "data" / "raw" / "cap-text"
 HOLDOUT = "--holdout" in sys.argv  # a second sample with another seed, never used to tune Redline
-OUT = ROOT / "bench" / "results" / ("false_alarms-holdout.json" if HOLDOUT else "false_alarms.json")
+F2D = "--f2d" in sys.argv
+OUT = ROOT / "bench" / "results" / (
+    "false_alarms-f2d.json" if F2D else ("false_alarms-holdout.json" if HOLDOUT else "false_alarms.json")
+)
 TEXT_ERRORS = {e["citation"]: e["evidence"]
                for e in json.loads((ROOT / "bench" / "text_errors.json").read_text())["errors"]}
-SAMPLE = {"f3d": 400, "us": 100}
-SEED = 20261118 if HOLDOUT else 20261117
+SAMPLE = {"f2d": 200} if F2D else {"f3d": 400, "us": 100}
+SEED = 20261129 if F2D else (20261118 if HOLDOUT else 20261117)
 MIN_WORDS = 1500  # opinions long enough to cite things
+REPORTER_ABBR = {"f3d": "F.3d", "f2d": "F.2d", "us": "U.S."}
+
+
+def _vol_num(path):
+    return int(path.name.split(".")[0])
+
+
+def _vol_files(directory):
+    by_vol = {}
+    for p in directory.glob("[0-9]*.json"):
+        by_vol[_vol_num(p)] = p
+    for p in directory.glob("[0-9]*.json.gz"):
+        by_vol.setdefault(_vol_num(p), p)
+    return [by_vol[k] for k in sorted(by_vol)]
+
+
+def _read_json(path):
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            return json.load(f)
+    return json.loads(path.read_text())
 
 
 def pick():
@@ -38,12 +63,13 @@ def pick():
     chosen = []
     for slug, n in SAMPLE.items():
         pool = []
-        for f in sorted((RAW / slug).glob("[0-9]*.json"), key=lambda p: int(p.stem)):
-            for r in json.loads(f.read_text()):
+        for f in _vol_files(RAW / slug):
+            vol = str(_vol_num(f))
+            for r in _read_json(f):
                 if (r.get("analysis") or {}).get("word_count", 0) >= MIN_WORDS and (slug != "us" or r["decision_date"] >= "1990"):
-                    pool.append((slug, f.stem, r["file_name"], r["name_abbreviation"]))
+                    pool.append((slug, vol, r["file_name"], r["name_abbreviation"]))
         chosen += rng.sample(pool, n)
-    if HOLDOUT:  # disjoint from the tuning sample
+    if HOLDOUT and not F2D:  # disjoint from the tuning sample
         tuned = set(pick_seed(20261117))
         chosen = [c for c in chosen if c not in tuned]
     return chosen
@@ -53,10 +79,11 @@ def pick_seed(seed):
     rng, out = random.Random(seed), []
     for slug, n in SAMPLE.items():
         pool = []
-        for f in sorted((RAW / slug).glob("[0-9]*.json"), key=lambda p: int(p.stem)):
-            for r in json.loads(f.read_text()):
+        for f in _vol_files(RAW / slug):
+            vol = str(_vol_num(f))
+            for r in _read_json(f):
                 if (r.get("analysis") or {}).get("word_count", 0) >= MIN_WORDS and (slug != "us" or r["decision_date"] >= "1990"):
-                    pool.append((slug, f.stem, r["file_name"], r["name_abbreviation"]))
+                    pool.append((slug, vol, r["file_name"], r["name_abbreviation"]))
         out += rng.sample(pool, n)
     return out
 
@@ -67,8 +94,20 @@ def fetch(item):
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         url = f"https://static.case.law/{slug}/{vol}/cases/{name}.json"
-        body = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "redline-bench/0.1"}), timeout=120).read()
-        path.write_bytes(body)
+        for attempt in range(4):
+            try:
+                body = urllib.request.urlopen(
+                    urllib.request.Request(url, headers={"User-Agent": "redline-bench/0.1"}), timeout=120
+                ).read()
+                json.loads(body)
+                tmp = path.with_suffix(".json.part")
+                tmp.write_bytes(body)
+                tmp.rename(path)
+                break
+            except Exception:
+                if attempt == 3:
+                    raise
+                time.sleep(1 + attempt)
     case = json.loads(path.read_text())
     return "\n\n".join(o.get("text", "") for o in case.get("casebody", {}).get("opinions", []))
 
@@ -88,7 +127,7 @@ def main():
             if c["verdict"] == "FABRICATED":
                 problems[c.get("problem")] += 1
                 a, b = c["span"]
-                flagged.append({"opinion": f"{title}, {vol} {'F.3d' if slug == 'f3d' else 'U.S.'} ({name})",
+                flagged.append({"opinion": f"{title}, {vol} {REPORTER_ABBR[slug]} ({name})",
                                 "citation": c["text"], "problem": c.get("problem"), "reason": c["reason"],
                                 "context": " ".join(text[max(0, a - 160):b + 60].split())})
     seconds = time.perf_counter() - started

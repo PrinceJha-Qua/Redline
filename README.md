@@ -3,7 +3,7 @@
 [![tests](https://github.com/PrinceJha-Qua/Redline/actions/workflows/ci.yml/badge.svg)](https://github.com/PrinceJha-Qua/Redline/actions/workflows/ci.yml)
 
 Catch fabricated and overruled case citations before you file. Redline checks every citation in a
-brief against a citation graph of 170,651 US cases, stored in Relate and running on your machine.
+brief against a citation graph of 445,773 US federal cases (U.S. Reports, F.3d and F.2d), stored in Relate and running on your machine.
 
 ![Redline checking a brief: two fabricated citations struck through, one overruled, two resting on overruled cases](docs/screenshot.png)
 
@@ -196,8 +196,11 @@ Full method and every number: [docs/BENCHMARK.md](docs/BENCHMARK.md), regenerate
 
 - **It rarely cries wolf.** On a fresh sample of 495 published opinions it had never seen, its first run
   called 9 of 31,877 real citations fabricated (0.028%); those 9 led to fixes. Across both opinion samples
-  (60,431 citations) it now calls none of them fake. Every remaining flag is a citation the digitized text
-  really gets wrong, such as `147 F.8d 1344`, where the scan read 3 as 8.
+  (60,437 citations), and on 200 F.2d opinions (9,404 citations), it now calls none of them fake. Every
+  remaining flag is a citation the digitized text really gets wrong, such as `147 F.8d 1344`, where the
+  scan read 3 as 8. F.2d citations are verified and status-checked, but not yet called fabricated: on
+  that sample, older citation styles ("Smith v. United States, 5 Cir., 1960") caused 21 false alarms
+  until fabrication was turned off for F.2d.
 - **It catches what it can prove.** On LePhantomCite (Princeton, 2026), every citation to a reporter series
   that never existed was caught (129 of 129), with no unexplained false alarms on either split. It also
   found 10 real typos in the original briefs that the dataset does not label.

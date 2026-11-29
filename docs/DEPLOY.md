@@ -15,28 +15,13 @@ docker run --rm -p 7860:7860 redline        # http://localhost:7860
 
 1. Create a Space at <https://huggingface.co/new-space>: SDK **Docker**, template **Blank**, hardware
    **CPU basic** (free). Name it `redline`.
-2. A Space reads its settings from the front matter of its own `README.md`, so upload the repository
-   with a Space-only README in place of ours:
+2. Build the federal store once (`make fetch`, then `python -m ingest.build_store --pack federal-lean`),
+   log in, and upload. The script packs the `main` branch plus the federal store, and writes the Space's
+   own README front matter:
 
 ```bash
-pip install -U huggingface_hub && huggingface-cli login
-SPACE=<your-hf-user>/redline
-tmp=$(mktemp -d) && git archive HEAD | tar -x -C "$tmp"
-cat > "$tmp/README.md" <<'EOF'
----
-title: Redline
-emoji: ⚖️
-colorFrom: red
-colorTo: gray
-sdk: docker
-app_port: 7860
-pinned: true
-short_description: Catch fabricated and overruled case citations before you file.
----
-Redline checks every case citation in a brief against a Relate graph of 170,651 US cases.
-Code and documentation: https://github.com/PrinceJha-Qua/Redline
-EOF
-huggingface-cli upload "$SPACE" "$tmp" . --repo-type space
+uv tool install huggingface_hub && hf auth login
+scripts/deploy_space.sh <your-hf-user>/redline
 ```
 
 3. In the Space's **Settings → Variables**, add

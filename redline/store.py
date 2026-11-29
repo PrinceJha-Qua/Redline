@@ -25,6 +25,15 @@ def store_path():
     return Path(os.getenv("REDLINE_STORE") or DEFAULT_STORE)
 
 
+def research_store_path():
+    """Path of the research store (full citation edges for find_authority, related, what-if).
+
+    Defaults to the same path as the verdict store, so with neither env-var set behaviour is
+    exactly as before: one store opened once, used for everything.
+    """
+    return Path(os.getenv("REDLINE_RESEARCH_STORE") or os.getenv("REDLINE_STORE") or DEFAULT_STORE)
+
+
 def _plain(value):
     if isinstance(value, relate.Node):
         return dict(value.properties)
