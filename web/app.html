@@ -15,7 +15,11 @@
     <h1>Redline</h1>
     <p class="tag">Catch fabricated and overruled case citations before you file.</p>
   </a>
-  <p class="store" id="store">Loading the store…</p>
+  <div class="bar-end">
+    <p class="store" id="store">Loading the store…</p>
+    <a class="nav" href="/replay">Sanctions replay</a>
+    <a class="nav" href="https://github.com/PrinceJha-Qua/Redline">GitHub</a>
+  </div>
 </header>
 
 <main class="layout">
@@ -38,7 +42,7 @@
       <label class="asof" title="Check as of the filing date: only overrulings decided by then count">Filed in
         <input id="asof" type="number" inputmode="numeric" min="1754" max="2100" placeholder="today" aria-label="Filing year"></label>
       <button id="edit" class="ghost" type="button" hidden>Edit text</button>
-      <span class="hint" id="hint">Paste a brief or pick a sample. Runs on this machine; nothing is sent anywhere.</span>
+      <span class="hint" id="hint">Paste a brief or pick a sample, then <span class="kbd">Ctrl</span> <span class="kbd">Enter</span>. Runs on this machine; nothing is sent anywhere.</span>
     </div>
     </div>
     <div id="mode-find" class="mode" hidden>
