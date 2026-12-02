@@ -16,7 +16,7 @@ import re
 
 from .citations import _ABBREVIATIONS as ABBREVIATIONS, extract
 from .status import relies_on, status_of
-from .verify import check
+from .verify import check, store_shape
 
 _STOP = set("""a about above after again against all also although an and any are as at be because been before
 being below between both but by can could did do does doing down during each either even every few for from further
@@ -128,6 +128,18 @@ RETURN node.id AS id, node.name AS name, node.cite AS cite, node.court AS court,
        node.status AS status, node.cited_by AS cited_by
 LIMIT 300
 """
+_VOLUME_BY_NAME = """
+CALL db.index.fulltext.queryNodes('volume_names', $q) YIELD node AS v, score
+WITH v, score LIMIT 300
+UNWIND range(0, size(v.names) - 1) AS i
+WITH v, i
+WHERE ALL(p IN $prefixes WHERE toLower(v.names[i]) CONTAINS p)
+OPTIONAL MATCH (c:Case {id: v.ids[i]})
+RETURN v.ids[i] AS id, v.names[i] AS name,
+       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite,
+       v.courts[i] AS court, v.years[i] AS year,
+       c.status AS status, coalesce(c.cited_by, 0) AS cited_by
+"""
 
 
 def _distinct(party):
@@ -197,7 +209,11 @@ def did_you_mean(store, name, exclude=None, limit=3):
         return []
     words = [w for ws in per_party for w in ws]
     # prefixes, so an abbreviation in the brief ("Telecomms.") still finds the full name
-    rows = store.query(_BY_NAME, {"q": " AND ".join(w[:4] + "*" for w in words)})
+    q = " AND ".join(w[:4] + "*" for w in words)
+    if store_shape(store) == "hybrid":
+        rows = store.query(_VOLUME_BY_NAME, {"q": q, "prefixes": [w[:4].lower() for w in words]})
+    else:
+        rows = store.query(_BY_NAME, {"q": q})
     same = [h for h in rows if h["cite"] != exclude and _same_parties(parties, h["name"])]
     if len(same) > 5:  # "Smith v. Jones": many real cases fit, so any one of them would be a guess
         return []

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redline · Catch fabricated and overruled citations before you file</title>
-<meta name="description" content="Redline checks every case citation in a brief against a Relate graph of 445,773 US federal cases, on your machine. It proves fabrications from page evidence and finds reliance on overruled law.">
+<meta name="description" content="Redline checks every case citation in a brief against a Relate graph of 6,585,543 US cases, on your machine. It proves fabrications from page evidence and finds reliance on overruled law.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23172033'/%3E%3Cpath d='M7 17h18' stroke='%23e23d3d' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="static/style.css">
 <link rel="stylesheet" href="static/landing.css">
@@ -25,7 +25,7 @@
 <header class="hero">
   <p class="eyebrow">Built on Relate by Neo4j · runs on your machine</p>
   <h1>925 F.3d 1339 looks like a real citation.<br><span class="strike">Page 1339 belongs to another case.</span></h1>
-  <p class="lede">In <i>Mata v. Avianca</i>, lawyers were sanctioned for citing <i>Varghese v. China Southern Airlines</i>, a case an AI tool invented. Redline checks every citation in a brief against a graph of 445,773 US federal cases and proves which ones cannot exist, page by page, before you file.</p>
+  <p class="lede">In <i>Mata v. Avianca</i>, lawyers were sanctioned for citing <i>Varghese v. China Southern Airlines</i>, a case an AI tool invented. Redline checks every citation in a brief against a graph of 6,585,543 US cases and proves which ones cannot exist, page by page, before you file.</p>
   <div class="cta">
     <a class="btn" href="app">Check a brief</a>
     <a class="btn ghost" href="#agents">Give it to your agent</a>
@@ -46,7 +46,7 @@ WHERE c.first_page &lt;= 1339 AND c.last_page &gt;= 1339
 RETURN c.name, c.first_page, c.last_page</pre>
     </div>
   </div>
-  <p class="strip" id="strip">Relate directory store · read-only · 445,773 cases · 5,275,075 citations · 144 overrulings · U.S. 1754–2014 · F.3d 1990–2019 · F.2d 1910–1993 (verification)</p>
+  <p class="strip" id="strip">Relate directory store · read-only · 6,585,543 cases · 53,353,216 citations · 144 overrulings · 387 reporters, 1658–2020 · fabrication proofs: U.S., F.3d</p>
 </header>
 
 <section class="stats" aria-label="Why it matters">
@@ -133,7 +133,7 @@ If Brand X (545 U.S. 967) were overruled: 222 of the 390 decisions citing it rel
 <section class="close">
   <h2>Check your brief before the court does.</h2>
   <a class="btn" href="app">Check a brief</a>
-  <p class="hint">Evidence for a lawyer to review, not legal advice. Coverage: U.S. Reports to 2014, F.3d 1990–2019, and F.2d 1910–1993 (verified and status-checked; not yet called fabricated); everything else is reported as unverifiable.</p>
+  <p class="hint">Evidence for a lawyer to review, not legal advice. Coverage: 387 US reporters, federal and state, through about 2019. Every covered citation is verified and status-checked; fabrication is proved for U.S. Reports and F.3d, where false-alarm tests show none. Everything else is reported as unverifiable.</p>
 </section>
 
 <footer class="foot">

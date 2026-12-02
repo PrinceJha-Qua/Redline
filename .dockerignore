@@ -3,7 +3,7 @@
 **/__pycache__
 data/raw
 data/packs/*
-!data/packs/redline-federal-lean
+!data/packs/redline-us-all-hybrid
 data/scratch
 bench/results
 *.egg-info

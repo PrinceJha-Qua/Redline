@@ -26,9 +26,37 @@ def _names(case):
 _AT_PAGE = f"""
 MATCH (:Volume {{key: $key}})-[:CONTAINS]->(c:Case)
 WHERE c.first_page <= $page AND c.last_page >= $page
-RETURN {_CASE_COLUMNS} ORDER BY c.first_page DESC
+RETURN {_CASE_COLUMNS} ORDER BY c.first_page DESC, c.id
+"""
+_AT_PAGE_NOVOLUME = f"""
+MATCH (c:Case {{vkey: $key}})
+WHERE c.first_page <= $page AND c.last_page >= $page
+RETURN {_CASE_COLUMNS} ORDER BY c.first_page DESC, c.id
+"""
+_AT_PAGE_HYBRID = """
+MATCH (v:Volume {key: $key})
+UNWIND range(0, size(v.starts) - 1) AS i
+WITH v, i WHERE v.starts[i] <= $page AND v.ends[i] >= $page
+RETURN v.ids[i] AS id, v.names[i] AS name,
+       CASE WHEN v.titles[i] = '' THEN null ELSE v.titles[i] END AS title,
+       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite,
+       v.courts[i] AS court, v.years[i] AS year,
+       v.starts[i] AS first_page, v.ends[i] AS last_page,
+       null AS stub
+ORDER BY first_page DESC, id
 """
 _BY_ID = f"MATCH (c:Case {{id: $id}}) RETURN {_CASE_COLUMNS}"
+_BY_ID_HYBRID = """
+MATCH (v:Volume {key: $vkey})
+UNWIND range(0, size(v.ids) - 1) AS i
+WITH v, i WHERE v.ids[i] = $id
+RETURN v.ids[i] AS id, v.names[i] AS name,
+       CASE WHEN v.titles[i] = '' THEN null ELSE v.titles[i] END AS title,
+       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite,
+       v.courts[i] AS court, v.years[i] AS year,
+       v.starts[i] AS first_page, v.ends[i] AS last_page,
+       null AS stub
+"""
 _VOLUME = ("MATCH (v:Volume {key: $key}) RETURN v.last_page AS last_page, v.cases AS cases, "
            "v.order_pages AS order_pages, v.cited_starts AS cited_starts, v.complete AS complete, "
            "v.proves AS proves")
@@ -38,11 +66,81 @@ MATCH (:Volume {key: $key})-[:CONTAINS]->(c:Case)
 WHERE toLower(c.name) CONTAINS $word
 RETURN c.name AS name, c.title AS title, c.cite AS cite, c.first_page AS first_page, c.last_page AS last_page LIMIT 10
 """
+_NAMED_IN_VOLUME_PAGES_NOVOLUME = """
+MATCH (c:Case {vkey: $key})
+WHERE toLower(c.name) CONTAINS $word
+RETURN c.name AS name, c.title AS title, c.cite AS cite, c.first_page AS first_page, c.last_page AS last_page LIMIT 10
+"""
+_NAMED_IN_VOLUME_PAGES_HYBRID = """
+MATCH (v:Volume {key: $key})
+UNWIND range(0, size(v.names) - 1) AS i
+WITH v, i WHERE toLower(v.names[i]) CONTAINS $word
+RETURN v.names[i] AS name,
+       CASE WHEN v.titles[i] = '' THEN null ELSE v.titles[i] END AS title,
+       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite,
+       v.starts[i] AS first_page, v.ends[i] AS last_page
+LIMIT 10
+"""
 _NAMED_IN_VOLUME = """
 MATCH (:Volume {key: $key})-[:CONTAINS]->(c:Case)
 WHERE toLower(c.name) CONTAINS $word
 RETURN c.name AS name, c.cite AS cite LIMIT 3
 """
+_NAMED_IN_VOLUME_NOVOLUME = """
+MATCH (c:Case {vkey: $key})
+WHERE toLower(c.name) CONTAINS $word
+RETURN c.name AS name, c.cite AS cite LIMIT 3
+"""
+_NAMED_IN_VOLUME_HYBRID = """
+MATCH (v:Volume {key: $key})
+UNWIND range(0, size(v.names) - 1) AS i
+WITH v, i WHERE toLower(v.names[i]) CONTAINS $word
+RETURN v.names[i] AS name,
+       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite
+LIMIT 3
+"""
+
+
+@lru_cache(maxsize=4)
+def store_shape(store):
+    rows = store.query("MATCH (m:Meta) RETURN m.shape AS shape")
+    return rows[0]["shape"] if rows and rows[0]["shape"] else "lean"
+
+
+def at_page_query(store):
+    shape = store_shape(store)
+    if shape == "hybrid":
+        return _AT_PAGE_HYBRID
+    if shape == "novolume":
+        return _AT_PAGE_NOVOLUME
+    return _AT_PAGE
+
+
+def by_id(store, case_id):
+    rows = store.query(_BY_ID, {"id": case_id})
+    if rows:
+        return rows
+    if store_shape(store) == "hybrid":
+        parts = case_id.split(":")
+        if len(parts) >= 2:
+            return store.query(_BY_ID_HYBRID, {"vkey": f"{parts[0]}:{parts[1]}", "id": case_id})
+    return []
+
+
+def _named_in_volume_pages(store, key, word):
+    shape = store_shape(store)
+    q = (_NAMED_IN_VOLUME_PAGES_HYBRID if shape == "hybrid" else
+         _NAMED_IN_VOLUME_PAGES_NOVOLUME if shape == "novolume" else
+         _NAMED_IN_VOLUME_PAGES)
+    return store.query(q, {"key": key, "word": word})
+
+
+def _named_in_volume(store, key, word):
+    shape = store_shape(store)
+    q = (_NAMED_IN_VOLUME_HYBRID if shape == "hybrid" else
+         _NAMED_IN_VOLUME_NOVOLUME if shape == "novolume" else
+         _NAMED_IN_VOLUME)
+    return store.query(q, {"key": key, "word": word})
 
 
 COMMON_SHARE = 0.001  # a word in 0.1% or more of all case names is too common to identify a case
@@ -72,6 +170,12 @@ def coverage(store):
                        "r.last_vol AS last_vol, r.first_year AS first_year, r.last_year AS last_year, "
                        "r.complete AS complete, r.proves AS proves ORDER BY r.abbr DESC")
     return {r["abbr"]: r for r in rows}
+
+
+@lru_cache(maxsize=4)
+def reporter_prefixes(store):
+    rows = store.query("MATCH (r:Reporter) RETURN r.abbr AS abbr, r.prefix AS prefix")
+    return {r["abbr"]: r["prefix"] for r in rows if r["prefix"]}
 
 
 def _coverage_text(store):
@@ -205,22 +309,25 @@ def verify(store, cite, as_of=None):
         if rows:
             return _verified(store, cite, rows[0], _warnings(cite, rows[0]),
                              note=f"Parallel citation of {rows[0]['cite']}.", as_of=as_of)
-        return _unverifiable(cite, f"{cite['text']} is a parallel Supreme Court citation that Redline cannot match "
-                                   f"to a U.S. Reports page. Redline holds {_coverage_text(store)}.")
+        if reporter not in cov:
+            return _unverifiable(cite, f"{cite['text']} is a parallel Supreme Court citation that Redline cannot match "
+                                       f"to a U.S. Reports page. Redline holds {_coverage_text(store)}.")
 
-    if reporter not in COVERED or vol is None or page is None:
+    rep = cov.get(reporter)
+    prefixes = reporter_prefixes(store)
+    prefix = (prefixes.get(reporter) if rep else None) or COVERED.get(reporter)
+    if (not rep and reporter not in COVERED) or vol is None or page is None:
         return _unverifiable(cite, f"{reporter or 'This reporter'} is outside Redline's data, so this citation "
                                    f"cannot be checked. Redline holds {_coverage_text(store)}.",
                              reason_code="outside_coverage")
 
-    prefix, rep = COVERED[reporter], cov.get(reporter)
     if not rep:
         # Reporter is known to Redline (in COVERED) but not loaded in this store.
         return _unverifiable(cite, f"{reporter} is outside Redline's data for this store, so this citation "
                                    f"cannot be checked. Redline holds {_coverage_text(store)}.",
                              reason_code="outside_coverage")
     if not (rep["first_vol"] <= vol <= rep["last_vol"]):
-        stub = store.query(_BY_ID, {"id": f"{prefix}:{vol}:{page}"})
+        stub = by_id(store, f"{prefix}:{vol}:{page}")
         if stub:
             return _verified(store, cite, stub[0], [], as_of=as_of)
         last = f"{rep['last_vol']} ({rep['last_year']})"
@@ -235,7 +342,8 @@ def verify(store, cite, as_of=None):
     volume = volume[0]
     vol_node = {"id": key, "label": f"{vol} {reporter}", "cite": f"{vol} {reporter}", "year": None, "role": "volume"}
 
-    at_page = store.query(_AT_PAGE, {"key": key, "page": page})
+    page_cypher = at_page_query(store)
+    at_page = store.query(page_cypher, {"key": key, "page": page})
     starts = [] if cite.get("short") else [c for c in at_page if c["first_page"] == page]
     for case in starts:
         if names_agree(cite, _names(case)):
@@ -251,7 +359,7 @@ def verify(store, cite, as_of=None):
         if not _readings(cite):
             words = []  # nothing comparable in the name: no evidence either way
         if words:
-            elsewhere = [h for h in store.query(_NAMED_IN_VOLUME_PAGES, {"key": key, "word": words[0].lower()})
+            elsewhere = [h for h in _named_in_volume_pages(store, key, words[0].lower())
                          if names_agree(cite, _names(h)) and not (h["first_page"] <= page <= h["last_page"])]
         # A short name that matches no other case may be a nickname or a relator ("Newell" for
         # "United States ex rel. Newell v. City of St. Paul"): not proof of anything.
@@ -283,8 +391,8 @@ def verify(store, cite, as_of=None):
     if not volume["complete"]:
         if volume.get("proves") is False:
             return _unverifiable(cite, f"Redline verifies {reporter} citations and their good-law status, but does not "
-                                       f"yet call a {reporter} citation fabricated: older citation styles still cause "
-                                       f"false alarms. Check this citation by hand.", reason_code="unproven_series")
+                                       f"yet call {reporter} citations fabricated: that waits until a false-alarm test on "
+                                       f"real {reporter} citations shows none. Check this citation by hand.", reason_code="unproven_series")
         return _unverifiable(cite, f"Redline's page map for volume {vol} of {reporter} disagrees with how courts cite "
                                    f"it, so Redline does not prove fabrications in this volume.")
 
@@ -298,7 +406,7 @@ def verify(store, cite, as_of=None):
                            f"(\"{cite['name']}\").",
                            [vol_node, _evidence_case(case, "actual")],
                            [{"source": key, "target": case["id"], "type": "CONTAINS"}],
-                           query=_query(_AT_PAGE, key=key, page=page))
+                           query=_query(page_cypher, key=key, page=page))
 
     strictly_inside = [c for c in at_page if c["first_page"] < page < c["last_page"]]
     if at_page and not strictly_inside:
@@ -311,7 +419,7 @@ def verify(store, cite, as_of=None):
         words = [w.strip(",.") for w in (cite["name"] or cite.get("short_name", "")).split()
                  if len(w.strip(",.")) > 3 and w[0].isupper() and w.strip(",.").lower() not in {"united", "states"}][:1]
         if words:
-            any_word = store.query(_NAMED_IN_VOLUME, {"key": key, "word": words[0].lower()})
+            any_word = _named_in_volume(store, key, words[0].lower())
             # Naming another case as "the" case needs both parties to match, not one shared word
             # ("Mount Royal Joint Venture" is not "Mount Vernon Fire Ins.").
             from .agent import same_parties
@@ -328,7 +436,7 @@ def verify(store, cite, as_of=None):
                            f"{case['first_page']} to {case['last_page']}.{missing}",
                            [vol_node, _evidence_case(case, "actual")],
                            [{"source": key, "target": case["id"], "type": "CONTAINS"}],
-                           query=_query(_AT_PAGE, key=key, page=page))
+                           query=_query(page_cypher, key=key, page=page))
 
     if page > volume["last_page"]:
         printed = ("order lists, such as certiorari denials" if reporter == "U.S." else

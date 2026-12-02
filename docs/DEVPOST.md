@@ -6,7 +6,7 @@ Each section below matches a field on the Devpost form.
 
 ## Elevator pitch
 
-Redline catches fabricated and overruled case citations before you file, checking every citation in a brief against a Relate graph of 445,773 US federal cases, entirely on your machine.
+Redline catches fabricated and overruled case citations before you file, checking every citation in a brief against a Relate graph of 6,585,543 US cases from 387 federal and state reporters, entirely on your machine.
 
 ---
 

@@ -16,7 +16,9 @@
   fetch("api/coverage").then((r) => (r.ok ? r.json() : Promise.reject())).then((c) => {
     if (c.hosted) document.querySelector(".eyebrow").textContent = "Built on Relate by Neo4j · hosted demo · install it to run on your own machine";
     $("strip").textContent = `Relate directory store · read-only · ${fmt(c.cases)} cases · ${fmt(c.citations)} citations · ` +
-      `${fmt(c.overrulings)} overrulings · ` + c.reporters.map((r) => `${r.abbr} ${r.first_year}–${r.last_year}${r.proves === false ? " (verification)" : ""}`).join(" · ");
+      `${fmt(c.overrulings)} overrulings · ` + (c.reporters.length > 6
+        ? `${c.reporters.length} reporters, ${Math.min(...c.reporters.map((r) => r.first_year))}–${Math.max(...c.reporters.map((r) => r.last_year))} · fabrication proofs: ${c.reporters.filter((r) => r.proves !== false).map((r) => r.abbr).join(", ")}`
+        : c.reporters.map((r) => `${r.abbr} ${r.first_year}–${r.last_year}${r.proves === false ? " (verification)" : ""}`).join(" · "));
   }).catch(() => {});
 
   // The Chevron ripple: counters climb hop by hop, and dots fill each ring.

@@ -3,7 +3,7 @@
 [![tests](https://github.com/PrinceJha-Qua/Redline/actions/workflows/ci.yml/badge.svg)](https://github.com/PrinceJha-Qua/Redline/actions/workflows/ci.yml)
 
 Catch fabricated and overruled case citations before you file. Redline checks every citation in a
-brief against a citation graph of 445,773 US federal cases (U.S. Reports, F.3d and F.2d), stored in Relate and running on your machine.
+brief against a citation graph of 6,585,543 US cases (387 federal and state reporters, from the Caselaw Access Project), stored in Relate and running on your machine.
 
 ![Redline checking a brief: two fabricated citations struck through, one overruled, two resting on overruled cases](docs/screenshot.png)
 

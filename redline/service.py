@@ -5,7 +5,7 @@ import re
 from . import agent
 from .status import status_of
 from .store import Store, research_store_path
-from .verify import check, coverage
+from .verify import check, coverage, store_shape
 
 _store = None
 _research_store = None
@@ -74,6 +74,34 @@ def what_if(case_id, text=None):
     return agent.what_if(research_store(), case_id, text)
 
 
+_CASE_HYBRID = """
+MATCH (v:Volume {key: $vkey})
+UNWIND range(0, size(v.ids) - 1) AS i
+WITH v, i WHERE v.ids[i] = $id
+OPTIONAL MATCH (k:Court {id: v.courts[i]})
+RETURN v.ids[i] AS id, v.names[i] AS name, v.titles[i] AS title,
+       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite,
+       v.courts[i] AS court, v.years[i] AS year, v.dates[i] AS date,
+       v.starts[i] AS first_page, v.ends[i] AS last_page,
+       k.name AS court_name
+"""
+
+_HYBRID_SEARCH = """
+CALL db.index.fulltext.queryNodes('volume_names', $q) YIELD node AS v, score
+WITH v, score LIMIT 300
+UNWIND range(0, size(v.names) - 1) AS i
+WITH v, i, score
+WHERE ($all AND ALL(w IN $words WHERE toLower(v.names[i]) CONTAINS w))
+   OR (NOT $all AND ANY(w IN $words WHERE toLower(v.names[i]) CONTAINS w))
+OPTIONAL MATCH (c:Case {id: v.ids[i]})
+RETURN v.ids[i] AS id, v.names[i] AS name,
+       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite,
+       v.courts[i] AS court, v.years[i] AS year,
+       c.status AS status, coalesce(c.cited_by, 0) AS cited_by, score
+ORDER BY cited_by DESC, score DESC LIMIT $limit
+"""
+
+
 def get_case(case_id):
     s = store()
     rs = research_store()
@@ -81,10 +109,22 @@ def get_case(case_id):
     # gives the same answer.
     rows = s.query("MATCH (c:Case {id: $id}) OPTIONAL MATCH (k:Court {id: c.court}) "
                    "RETURN c AS case, k.name AS court_name", {"id": case_id})
-    if not rows:
+    if rows:
+        case = rows[0]["case"]
+        case["court_name"] = rows[0]["court_name"]
+    elif store_shape(s) == "hybrid":
+        parts = case_id.split(":")
+        if len(parts) < 2:
+            return None
+        hrows = s.query(_CASE_HYBRID, {"vkey": f"{parts[0]}:{parts[1]}", "id": case_id})
+        if not hrows:
+            return None
+        row = hrows[0]
+        case = {k: row[k] for k in ("id", "name", "cite", "court", "year", "date", "first_page", "last_page", "court_name")}
+        if row.get("title"):
+            case["title"] = row["title"]
+    else:
         return None
-    case = rows[0]["case"]
-    case["court_name"] = rows[0]["court_name"]
     st = status_of(s, case)
     # cites and cited_by use the research store (full CITES edges)
     cites = rs.query("MATCH (c:Case {id: $id})-[r:CITES]->(t:Case) RETURN t.id AS id, t.name AS name, t.cite AS cite, "
@@ -100,16 +140,22 @@ def get_case(case_id):
 
 
 def search(q, limit=10):
-    words = re.findall(r"[A-Za-z0-9]+", q or "")
-    if not words:
+    raw_words = re.findall(r"[A-Za-z0-9]+", q or "")
+    if not raw_words:
         return []
+    words = [w for w in raw_words if w.lower() not in {"v", "vs"}] or raw_words
     limit = max(1, min(int(limit), 50))
+    s = store()
+    if store_shape(s) == "hybrid":
+        lowered = [w.lower() for w in words]
+        rows = s.query(_HYBRID_SEARCH, {"q": " AND ".join(words), "words": lowered, "all": True, "limit": limit})
+        return rows or s.query(_HYBRID_SEARCH, {"q": " OR ".join(words), "words": lowered, "all": False, "limit": limit})
     query = ("CALL db.index.fulltext.queryNodes('case_name', $q) YIELD node, score "
              "RETURN node.id AS id, node.name AS name, node.cite AS cite, node.court AS court, node.year AS year, "
              "node.status AS status, node.cited_by AS cited_by, score "
              "ORDER BY node.cited_by DESC, score DESC LIMIT $limit")  # the most-cited match first: "Chevron" means Chevron
-    rows = store().query(query, {"q": " AND ".join(words), "limit": limit})
-    return rows or store().query(query, {"q": " OR ".join(words), "limit": limit})
+    rows = s.query(query, {"q": " AND ".join(words), "limit": limit})
+    return rows or s.query(query, {"q": " OR ".join(words), "limit": limit})
 
 
 def get_coverage():

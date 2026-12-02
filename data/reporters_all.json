@@ -1,0 +1,9890 @@
+[
+ {
+  "slug": "a2d",
+  "short_name": "A.2d",
+  "full_name": "West's Atlantic Reporter, Second Series",
+  "years": [
+   1942,
+   2010
+  ],
+  "jurisdictions": [
+   "D.C.",
+   "Del.",
+   "Me.",
+   "Pa.",
+   "Regional",
+   "R.I.",
+   "U.S.",
+   "Vt."
+  ],
+  "prefix": "A2d",
+  "proves": false,
+  "eyecite": "A.2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "31 A.2d 647",
+   "32 A.2d 100",
+   "33 A.2d 165"
+  ],
+  "volumes_total": 967,
+  "volumes_on_disk": 967,
+  "cases_on_disk": 59930
+ },
+ {
+  "slug": "a3d",
+  "short_name": "A.3d",
+  "full_name": "West's Atlantic Reporter, Third Series",
+  "years": [
+   2004,
+   2019
+  ],
+  "jurisdictions": [
+   "D.C.",
+   "Del.",
+   "Me.",
+   "Pa.",
+   "Regional",
+   "R.I.",
+   "U.S."
+  ],
+  "prefix": "A3d",
+  "proves": false,
+  "eyecite": "A.3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 A.3d 281",
+   "2 A.3d 76",
+   "3 A.3d 218"
+  ],
+  "volumes_total": 253,
+  "volumes_on_disk": 253,
+  "cases_on_disk": 50467
+ },
+ {
+  "slug": "abb-ct-app",
+  "short_name": "Abb. Ct. App.",
+  "full_name": "Abbott's Court of Appeals Decisions",
+  "years": [
+   1807,
+   1869
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "AbbCtApp",
+  "proves": false,
+  "eyecite": "Abb. Ct. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Abb. Ct. App. 1",
+   "2 Abb. Ct. App. 1",
+   "3 Abb. Ct. App. 1"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 412
+ },
+ {
+  "slug": "abb-pr",
+  "short_name": "Abb. Pr.",
+  "full_name": "Abbott's Practice Reports",
+  "years": [
+   1847,
+   1868
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "AbbPr",
+  "proves": false,
+  "eyecite": "Abb. Pr.",
+  "parsed": true,
+  "ambiguous": true,
+  "samples": [
+   "1 Abb. Pr. 1",
+   "2 Abb. Pr. 1",
+   "3 Abb. Pr. 1"
+  ],
+  "volumes_total": 19,
+  "volumes_on_disk": 19,
+  "cases_on_disk": 1859
+ },
+ {
+  "slug": "abb-pr-ns",
+  "short_name": "Abb. Pr. (n.s.)",
+  "full_name": "Abbott's Practice Reports",
+  "years": [
+   1856,
+   1875
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "AbbPrns",
+  "proves": false,
+  "eyecite": "Abb. Pr.",
+  "parsed": true,
+  "ambiguous": true,
+  "samples": [
+   "1 Abb. Pr. 1",
+   "2 Abb. Pr. 1",
+   "3 Abb. Pr. 1"
+  ],
+  "volumes_total": 16,
+  "volumes_on_disk": 16,
+  "cases_on_disk": 1075
+ },
+ {
+  "slug": "abbn-cas",
+  "short_name": "Abb.N. Cas.",
+  "full_name": "Abbott's New Cases",
+  "years": [
+   1870,
+   1894
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "AbbNCas",
+  "proves": false,
+  "eyecite": "Abb. N. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Abb. N. Cas. 1",
+   "2 Abb. N. Cas. 1",
+   "3 Abb. N. Cas. 1"
+  ],
+  "volumes_total": 31,
+  "volumes_on_disk": 31,
+  "cases_on_disk": 1930
+ },
+ {
+  "slug": "ad",
+  "short_name": "A.D.",
+  "full_name": "Appellate Division Reports",
+  "years": [
+   1714,
+   1991
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "AD",
+  "proves": false,
+  "eyecite": "A.D.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 A.D. 1",
+   "2 A.D. 1",
+   "3 A.D. 1"
+  ],
+  "volumes_total": 286,
+  "volumes_on_disk": 286,
+  "cases_on_disk": 241046
+ },
+ {
+  "slug": "ad2d",
+  "short_name": "A.D.2d",
+  "full_name": "Appellate Division Reports",
+  "years": [
+   1939,
+   2003
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "AD2d",
+  "proves": false,
+  "eyecite": "A.D.2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 A.D.2d 1",
+   "2 A.D.2d 1",
+   "3 A.D.2d 1"
+  ],
+  "volumes_total": 309,
+  "volumes_on_disk": 309,
+  "cases_on_disk": 284190
+ },
+ {
+  "slug": "ad3d",
+  "short_name": "A.D.3d",
+  "full_name": "Appellate Division Reports",
+  "years": [
+   2002,
+   2018
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "AD3d",
+  "proves": false,
+  "eyecite": "A.D.3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "2 A.D.3d 1",
+   "3 A.D.3d 1",
+   "4 A.D.3d 1"
+  ],
+  "volumes_total": 157,
+  "volumes_on_disk": 157,
+  "cases_on_disk": 133535
+ },
+ {
+  "slug": "add",
+  "short_name": "Add.",
+  "full_name": "Addison",
+  "years": [
+   1791,
+   1799
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Add",
+  "proves": false,
+  "eyecite": "Add.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Add. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 128
+ },
+ {
+  "slug": "aik",
+  "short_name": "Aik.",
+  "full_name": "Aikens",
+  "years": [
+   1825,
+   1828
+  ],
+  "jurisdictions": [
+   "Vt."
+  ],
+  "prefix": "Aik",
+  "proves": false,
+  "eyecite": "Aik.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Aik. 9",
+   "2 Aik. 9"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 190
+ },
+ {
+  "slug": "ala",
+  "short_name": "Ala.",
+  "full_name": "Alabama Reports",
+  "years": [
+   1840,
+   1976
+  ],
+  "jurisdictions": [
+   "Ala."
+  ],
+  "prefix": "Ala",
+  "proves": false,
+  "eyecite": "Ala.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ala. 9",
+   "2 Ala. 21",
+   "3 Ala. 9"
+  ],
+  "volumes_total": 295,
+  "volumes_on_disk": 295,
+  "cases_on_disk": 51335
+ },
+ {
+  "slug": "ala-app",
+  "short_name": "Ala. App.",
+  "full_name": "Alabama Appellate Courts Reports",
+  "years": [
+   1911,
+   1976
+  ],
+  "jurisdictions": [
+   "Ala."
+  ],
+  "prefix": "AlaApp",
+  "proves": false,
+  "eyecite": "Ala. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ala. App. 15",
+   "2 Ala. App. 1",
+   "3 Ala. App. 1"
+  ],
+  "volumes_total": 57,
+  "volumes_on_disk": 57,
+  "cases_on_disk": 24343
+ },
+ {
+  "slug": "alaska",
+  "short_name": "Alaska",
+  "full_name": "Alaska Reports",
+  "years": [
+   1887,
+   1959
+  ],
+  "jurisdictions": [
+   "Alaska"
+  ],
+  "prefix": "Alaska",
+  "proves": false,
+  "eyecite": "Alaska",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Alaska 1",
+   "2 Alaska 1",
+   "3 Alaska 1"
+  ],
+  "volumes_total": 17,
+  "volumes_on_disk": 17,
+  "cases_on_disk": 1626
+ },
+ {
+  "slug": "alaska-fed",
+  "short_name": "Alaska Fed.",
+  "full_name": "Alaska Federal Reports",
+  "years": [
+   1869,
+   1937
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "AlaskaFed",
+  "proves": false,
+  "eyecite": "Alaska Fed.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Alaska Fed. 1",
+   "2 Alaska Fed. 1",
+   "3 Alaska Fed. 1"
+  ],
+  "volumes_total": 5,
+  "volumes_on_disk": 5,
+  "cases_on_disk": 724
+ },
+ {
+  "slug": "am-samoa",
+  "short_name": "Am. Samoa",
+  "full_name": "American Samoa Reports",
+  "years": [
+   1900,
+   1975
+  ],
+  "jurisdictions": [
+   "Am. Samoa"
+  ],
+  "prefix": "AmSamoa",
+  "proves": false,
+  "eyecite": "Am. Samoa",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Am. Samoa 3",
+   "2 Am. Samoa 3",
+   "3 Am. Samoa 3"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 614
+ },
+ {
+  "slug": "am-samoa-2d",
+  "short_name": "Am. Samoa 2d",
+  "full_name": "American Samoa Reports 2d",
+  "years": [
+   1978,
+   1999
+  ],
+  "jurisdictions": [
+   "Am. Samoa"
+  ],
+  "prefix": "AmSamoa2d",
+  "proves": false,
+  "eyecite": "Am. Samoa 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Am. Samoa 2d 1",
+   "2 Am. Samoa 2d 1",
+   "3 Am. Samoa 2d 1"
+  ],
+  "volumes_total": 31,
+  "volumes_on_disk": 31,
+  "cases_on_disk": 1054
+ },
+ {
+  "slug": "am-samoa-3d",
+  "short_name": "Am. Samoa 3d",
+  "full_name": "American Samoa Reports 3d",
+  "years": [
+   1993,
+   2005
+  ],
+  "jurisdictions": [
+   "Am. Samoa"
+  ],
+  "prefix": "AmSamoa3d",
+  "proves": false,
+  "eyecite": "Am. Samoa 3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Am. Samoa 3d 1",
+   "2 Am. Samoa 3d 1",
+   "3 Am. Samoa 3d 1"
+  ],
+  "volumes_total": 10,
+  "volumes_on_disk": 10,
+  "cases_on_disk": 503
+ },
+ {
+  "slug": "am-tribal-law",
+  "short_name": "Am. Tribal Law",
+  "full_name": "West's American Tribal Law Reporter",
+  "years": [
+   1997,
+   2017
+  ],
+  "jurisdictions": [
+   "Tribal"
+  ],
+  "prefix": "AmTribalLaw",
+  "proves": false,
+  "eyecite": "Am. Tribal Law",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Am. Tribal Law 1",
+   "2 Am. Tribal Law 1",
+   "3 Am. Tribal Law 1"
+  ],
+  "volumes_total": 13,
+  "volumes_on_disk": 13,
+  "cases_on_disk": 1951
+ },
+ {
+  "slug": "ant-np-cas",
+  "short_name": "Ant. N.P. Cas.",
+  "full_name": "Anthon's Nisi Prius Cases",
+  "years": [
+   1807,
+   1851
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "AntNPCas",
+  "proves": false,
+  "eyecite": "Ant. N.P. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ant. N.P. Cas. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 100
+ },
+ {
+  "slug": "app-dc",
+  "short_name": "App. D.C.",
+  "full_name": "Reports of Cases Adjudged in the Court of Appeals of the District of Columbia",
+  "years": [
+   1893,
+   1995
+  ],
+  "jurisdictions": [
+   "D.C."
+  ],
+  "prefix": "AppDC",
+  "proves": false,
+  "eyecite": "App. D.C.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 App. D.C. 1",
+   "2 App. D.C. 1",
+   "4 App. D.C. 1"
+  ],
+  "volumes_total": 48,
+  "volumes_on_disk": 48,
+  "cases_on_disk": 3591
+ },
+ {
+  "slug": "ariz",
+  "short_name": "Ariz.",
+  "full_name": "Arizona Reports",
+  "years": [
+   1817,
+   2017
+  ],
+  "jurisdictions": [
+   "Ariz."
+  ],
+  "prefix": "Ariz",
+  "proves": false,
+  "eyecite": "Ariz.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ariz. 25",
+   "2 Ariz. 1",
+   "3 Ariz. 1"
+  ],
+  "volumes_total": 242,
+  "volumes_on_disk": 242,
+  "cases_on_disk": 23693
+ },
+ {
+  "slug": "ariz-app",
+  "short_name": "Ariz. App.",
+  "full_name": "Arizona Appeals Reports",
+  "years": [
+   1965,
+   1977
+  ],
+  "jurisdictions": [
+   "Ariz."
+  ],
+  "prefix": "ArizApp",
+  "proves": false,
+  "eyecite": "Ariz. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ariz. App. 1",
+   "2 Ariz. App. 1",
+   "3 Ariz. App. 1"
+  ],
+  "volumes_total": 27,
+  "volumes_on_disk": 27,
+  "cases_on_disk": 4488
+ },
+ {
+  "slug": "ark",
+  "short_name": "Ark.",
+  "full_name": "Arkansas Reports",
+  "years": [
+   1837,
+   2009
+  ],
+  "jurisdictions": [
+   "Ark."
+  ],
+  "prefix": "Ark",
+  "proves": false,
+  "eyecite": "Ark.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ark. 11",
+   "2 Ark. 1",
+   "3 Ark. 1"
+  ],
+  "volumes_total": 375,
+  "volumes_on_disk": 375,
+  "cases_on_disk": 49709
+ },
+ {
+  "slug": "ark-app",
+  "short_name": "Ark. App.",
+  "full_name": "Arkansas Appellate Reports",
+  "years": [
+   1981,
+   2009
+  ],
+  "jurisdictions": [
+   "Ark."
+  ],
+  "prefix": "ArkApp",
+  "proves": false,
+  "eyecite": "Ark. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ark. App. 1",
+   "2 Ark. App. 1",
+   "3 Ark. App. 1"
+  ],
+  "volumes_total": 104,
+  "volumes_on_disk": 104,
+  "cases_on_disk": 5393
+ },
+ {
+  "slug": "ark-terr-rep",
+  "short_name": "Ark. Terr. Rep.",
+  "full_name": "Reports of Cases Argued and Determined in the United States Superior Court for the Territory of Arkansas, from 1820 to 1836",
+  "years": [
+   1820,
+   1855
+  ],
+  "jurisdictions": [
+   "Ark."
+  ],
+  "prefix": "ArkTerrRep",
+  "proves": false,
+  "eyecite": "Hempst.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ark. Terr. Rep. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 220
+ },
+ {
+  "slug": "armstrong-election-cases",
+  "short_name": "Armstrong. Election Cases",
+  "full_name": "Armstrong's Contested Election Cases in New York",
+  "years": [
+   1778,
+   1871
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "ArmstrongElectionCases",
+  "proves": false,
+  "eyecite": "Armstrong. Election Cases",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Armstrong. Election Cases 5"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 70
+ },
+ {
+  "slug": "balt-c-rep",
+  "short_name": "Balt. C. Rep.",
+  "full_name": "Baltimore city reports, comprising opinions of the various courts of Baltimore city since 1888...",
+  "years": [
+   1805,
+   1994
+  ],
+  "jurisdictions": [
+   "Md."
+  ],
+  "prefix": "BaltCRep",
+  "proves": false,
+  "eyecite": "Balt. C. Rep.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Balt. C. Rep. 1",
+   "2 Balt. C. Rep. 1",
+   "3 Balt. C. Rep. 1"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 1291
+ },
+ {
+  "slug": "barb",
+  "short_name": "Barb.",
+  "full_name": "Barbour's Supreme Court Reports",
+  "years": [
+   1847,
+   1885
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "Barb",
+  "proves": false,
+  "eyecite": "Barb.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Barb. 9",
+   "2 Barb. 9",
+   "3 Barb. 9"
+  ],
+  "volumes_total": 67,
+  "volumes_on_disk": 67,
+  "cases_on_disk": 5795
+ },
+ {
+  "slug": "barb-ch",
+  "short_name": "Barb. Ch.",
+  "full_name": "Barbour's Chancery Reports",
+  "years": [
+   1845,
+   1848
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "BarbCh",
+  "proves": false,
+  "eyecite": "Barb. Ch.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Barb. Ch. 9",
+   "2 Barb. Ch. 9",
+   "3 Barb. Ch. 9"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 255
+ },
+ {
+  "slug": "binn",
+  "short_name": "Binn.",
+  "full_name": "Reports of cases adjudged in the Supreme Court of Pennsylvania (Binney)",
+  "years": [
+   1799,
+   1814
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Binn",
+  "proves": false,
+  "eyecite": "Binn.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Binn. 1",
+   "2 Binn. 1",
+   "3 Binn. 1"
+  ],
+  "volumes_total": 6,
+  "volumes_on_disk": 6,
+  "cases_on_disk": 530
+ },
+ {
+  "slug": "blackf",
+  "short_name": "Blackf.",
+  "full_name": "Blackford",
+  "years": [
+   1817,
+   1848
+  ],
+  "jurisdictions": [
+   "Ind."
+  ],
+  "prefix": "Blackf",
+  "proves": false,
+  "eyecite": "Blackf.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Blackf. 1",
+   "2 Blackf. 1",
+   "3 Blackf. 1"
+  ],
+  "volumes_total": 8,
+  "volumes_on_disk": 8,
+  "cases_on_disk": 2194
+ },
+ {
+  "slug": "bland",
+  "short_name": "Bland",
+  "full_name": "Reports of cases decided in the High court of chancery of Maryland. [1811-1832]",
+  "years": [
+   1797,
+   1832
+  ],
+  "jurisdictions": [
+   "Md."
+  ],
+  "prefix": "Bland",
+  "proves": false,
+  "eyecite": "Bland",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Bland 5",
+   "2 Bland 1",
+   "3 Bland 9"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 105
+ },
+ {
+  "slug": "blume-sup-ct-trans",
+  "short_name": "Blume Sup. Ct. Trans.",
+  "full_name": "Transactions of the Supreme Court of the territory of Michigan",
+  "years": [
+   1805,
+   1938
+  ],
+  "jurisdictions": [
+   "Mich."
+  ],
+  "prefix": "BlumeSupCtTrans",
+  "proves": false,
+  "eyecite": "Blume Sup. Ct. Trans.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Blume Sup. Ct. Trans. 47",
+   "2 Blume Sup. Ct. Trans. 3",
+   "3 Blume Sup. Ct. Trans. 27"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 2493
+ },
+ {
+  "slug": "blume-unrep-op",
+  "short_name": "Blume Unrep. Op.",
+  "full_name": "Unreported opinions of the Supreme court of Michigan, 1836-1843, edited by William Wirt Blume",
+  "years": [
+   1838,
+   1842
+  ],
+  "jurisdictions": [
+   "Mich."
+  ],
+  "prefix": "BlumeUnrepOp",
+  "proves": false,
+  "eyecite": "Blume Unrep. Op.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Blume Unrep. Op. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 37
+ },
+ {
+  "slug": "br",
+  "short_name": "B.R.",
+  "full_name": "West's Bankruptcy Reporter",
+  "years": [
+   1975,
+   2019
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "BR",
+  "proves": false,
+  "eyecite": "B.R.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 B.R. 52",
+   "2 B.R. 1",
+   "3 B.R. 1"
+  ],
+  "volumes_total": 603,
+  "volumes_on_disk": 603,
+  "cases_on_disk": 93545
+ },
+ {
+  "slug": "brad",
+  "short_name": "Brad.",
+  "full_name": "Bradford's Reports",
+  "years": [
+   1849,
+   1857
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "Brad",
+  "proves": false,
+  "eyecite": "Bradf.",
+  "parsed": true,
+  "ambiguous": true,
+  "samples": [
+   "1 Brad. 1",
+   "2 Brad. 1",
+   "3 Brad. 7"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 226
+ },
+ {
+  "slug": "bradf",
+  "short_name": "Bradf.",
+  "full_name": "Reports of the Decisions of the Supreme Court of Iowa",
+  "years": [
+   1839,
+   1841
+  ],
+  "jurisdictions": [
+   "Iowa"
+  ],
+  "prefix": "Bradf",
+  "proves": false,
+  "eyecite": "Bradf.",
+  "parsed": true,
+  "ambiguous": true,
+  "samples": [
+   "1 Bradf. 3",
+   "2 Bradf. 5",
+   "3 Bradf. 5"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 53
+ },
+ {
+  "slug": "brayt",
+  "short_name": "Brayt.",
+  "full_name": "Brayton",
+  "years": [
+   1815,
+   1820
+  ],
+  "jurisdictions": [
+   "Vt."
+  ],
+  "prefix": "Brayt",
+  "proves": false,
+  "eyecite": "Brayt.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Brayt. 17"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 247
+ },
+ {
+  "slug": "brightly",
+  "short_name": "Brightly",
+  "full_name": "Reports of cases decided by the judges of the supreme court of Pennsylvania, in the court of nisi prius",
+  "years": [
+   1809,
+   1851
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Brightly",
+  "proves": false,
+  "eyecite": "Brightly",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Brightly 9"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 61
+ },
+ {
+  "slug": "bta",
+  "short_name": "B.T.A.",
+  "full_name": "Reports of the United States Board of Tax Appeals",
+  "years": [
+   1920,
+   1942
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "BTA",
+  "proves": false,
+  "eyecite": "B.T.A.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 B.T.A. 1",
+   "2 B.T.A. 1",
+   "3 B.T.A. 1"
+  ],
+  "volumes_total": 47,
+  "volumes_on_disk": 47,
+  "cases_on_disk": 11746
+ },
+ {
+  "slug": "bur",
+  "short_name": "Bur.",
+  "full_name": "Burnett",
+  "years": [
+   1842,
+   1843
+  ],
+  "jurisdictions": [
+   "Wis."
+  ],
+  "prefix": "Bur",
+  "proves": false,
+  "eyecite": "Bur.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Bur. 3"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 38
+ },
+ {
+  "slug": "cai",
+  "short_name": "Cai.",
+  "full_name": "Caines' Reports",
+  "years": [
+   1803,
+   1805
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "Cai",
+  "proves": false,
+  "eyecite": "Cai. Cas.",
+  "parsed": true,
+  "ambiguous": true,
+  "samples": [
+   "1 Cai. 1",
+   "2 Cai. 1",
+   "3 Cai. 1"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 520
+ },
+ {
+  "slug": "cai-cas",
+  "short_name": "Cai. Cas.",
+  "full_name": "Caines' Cases",
+  "years": [
+   1796,
+   1805
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "CaiCas",
+  "proves": false,
+  "eyecite": "Cai. Cas.",
+  "parsed": true,
+  "ambiguous": true,
+  "samples": [
+   "2 Cai. Cas. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 43
+ },
+ {
+  "slug": "cal",
+  "short_name": "Cal.",
+  "full_name": "California Reports",
+  "years": [
+   1803,
+   2006
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "Cal",
+  "proves": false,
+  "eyecite": "Cal.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cal. 9",
+   "2 Cal. 17",
+   "3 Cal. 2"
+  ],
+  "volumes_total": 219,
+  "volumes_on_disk": 219,
+  "cases_on_disk": 27532
+ },
+ {
+  "slug": "cal-2d",
+  "short_name": "Cal. 2d",
+  "full_name": "California Reports",
+  "years": [
+   1930,
+   1969
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "Cal2d",
+  "proves": false,
+  "eyecite": "Cal. 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cal. 2d 8",
+   "2 Cal. 2d 1",
+   "3 Cal. 2d 1"
+  ],
+  "volumes_total": 71,
+  "volumes_on_disk": 71,
+  "cases_on_disk": 6476
+ },
+ {
+  "slug": "cal-3d",
+  "short_name": "Cal. 3d",
+  "full_name": "California Reports",
+  "years": [
+   1969,
+   1991
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "Cal3d",
+  "proves": false,
+  "eyecite": "Cal. 3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cal. 3d 1",
+   "2 Cal. 3d 1",
+   "3 Cal. 3d 1"
+  ],
+  "volumes_total": 54,
+  "volumes_on_disk": 54,
+  "cases_on_disk": 3042
+ },
+ {
+  "slug": "cal-4th",
+  "short_name": "Cal. 4th",
+  "full_name": "California Reports",
+  "years": [
+   1991,
+   2016
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "Cal4th",
+  "proves": false,
+  "eyecite": "Cal. 4th",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cal. 4th 1",
+   "2 Cal. 4th 1",
+   "3 Cal. 4th 1"
+  ],
+  "volumes_total": 63,
+  "volumes_on_disk": 63,
+  "cases_on_disk": 2483
+ },
+ {
+  "slug": "cal-5th",
+  "short_name": "Cal. 5th",
+  "full_name": "Reports of Cases Determined in the Supreme Court of the State of California",
+  "years": [
+   2016,
+   2016
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "Cal5th",
+  "proves": false,
+  "eyecite": "Cal. 5th",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cal. 5th 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 35
+ },
+ {
+  "slug": "cal-app",
+  "short_name": "Cal. App.",
+  "full_name": "California Appellate Reports",
+  "years": [
+   1897,
+   1983
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "CalApp",
+  "proves": false,
+  "eyecite": "Cal. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cal. App. 1",
+   "2 Cal. App. 1",
+   "3 Cal. App. 1"
+  ],
+  "volumes_total": 140,
+  "volumes_on_disk": 140,
+  "cases_on_disk": 19803
+ },
+ {
+  "slug": "cal-app-2d",
+  "short_name": "Cal. App. 2d",
+  "full_name": "California Appellate Reports, Second Series",
+  "years": [
+   1837,
+   1969
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "CalApp2d",
+  "proves": false,
+  "eyecite": "Cal. App. 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cal. App. 2d 1",
+   "2 Cal. App. 2d 1",
+   "3 Cal. App. 2d 1"
+  ],
+  "volumes_total": 276,
+  "volumes_on_disk": 276,
+  "cases_on_disk": 35799
+ },
+ {
+  "slug": "cal-app-3d",
+  "short_name": "Cal. App. 3d",
+  "full_name": "California Appellate Reports, Third Series",
+  "years": [
+   1969,
+   1991
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "CalApp3d",
+  "proves": false,
+  "eyecite": "Cal. App. 3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cal. App. 3d 1",
+   "2 Cal. App. 3d 1",
+   "3 Cal. App. 3d 1"
+  ],
+  "volumes_total": 235,
+  "volumes_on_disk": 235,
+  "cases_on_disk": 21653
+ },
+ {
+  "slug": "cal-app-4th",
+  "short_name": "Cal. App. 4th",
+  "full_name": "California Appellate Reports, Fourth Series",
+  "years": [
+   1933,
+   2016
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "CalApp4th",
+  "proves": false,
+  "eyecite": "Cal. App. 4th",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cal. App. 4th 1",
+   "2 Cal. App. 4th 1",
+   "3 Cal. App. 4th 1"
+  ],
+  "volumes_total": 248,
+  "volumes_on_disk": 248,
+  "cases_on_disk": 20926
+ },
+ {
+  "slug": "cal-app-5th",
+  "short_name": "Cal. App. 5th",
+  "full_name": "California Appellate Reports, Fifth Series",
+  "years": [
+   2015,
+   2017
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "CalApp5th",
+  "proves": false,
+  "eyecite": "Cal. App. 5th",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cal. App. 5th 1",
+   "2 Cal. App. 5th 1",
+   "3 Cal. App. 5th 1"
+  ],
+  "volumes_total": 11,
+  "volumes_on_disk": 11,
+  "cases_on_disk": 773
+ },
+ {
+  "slug": "cal-dist-ct",
+  "short_name": "Cal. Dist. Ct.",
+  "full_name": "Reports of Cases Determined in the District Courts of the State of California",
+  "years": [
+   1854,
+   1858
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "CalDistCt",
+  "proves": false,
+  "eyecite": "Cal. Dist. Ct.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cal. Dist. Ct. 1",
+   "2 Cal. Dist. Ct. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 220
+ },
+ {
+  "slug": "cal-rptr-3d",
+  "short_name": "Cal. Rptr. 3d",
+  "full_name": "West's California Reporter",
+  "years": [
+   2012,
+   2019
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "CalRptr3d",
+  "proves": false,
+  "eyecite": "Cal. Rptr. 3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "196 Cal. Rptr. 3d 161",
+   "197 Cal. Rptr. 3d 129",
+   "198 Cal. Rptr. 3d 227"
+  ],
+  "volumes_total": 56,
+  "volumes_on_disk": 56,
+  "cases_on_disk": 2865
+ },
+ {
+  "slug": "cal-super-ct",
+  "short_name": "Cal. Super. Ct.",
+  "full_name": "California Superior Court Decisions:  Notable Cases",
+  "years": [
+   1921,
+   1926
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "CalSuperCt",
+  "proves": false,
+  "eyecite": "Cal. Super. Ct.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cal. Super. Ct. 1",
+   "2 Cal. Super. Ct. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 31
+ },
+ {
+  "slug": "cal-unrep",
+  "short_name": "Cal. Unrep.",
+  "full_name": "California Unreported Cases",
+  "years": [
+   1855,
+   1910
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "CalUnrep",
+  "proves": false,
+  "eyecite": "Cal. Unrep.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cal. Unrep. 1",
+   "2 Cal. Unrep. 1",
+   "3 Cal. Unrep. 1"
+  ],
+  "volumes_total": 7,
+  "volumes_on_disk": 7,
+  "cases_on_disk": 2097
+ },
+ {
+  "slug": "ccpa",
+  "short_name": "C.C.P.A.",
+  "full_name": "Court of Customs and Patent Appeals Reports",
+  "years": [
+   1924,
+   1982
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "CCPA",
+  "proves": false,
+  "eyecite": "C.C.P.A.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "17 C.C.P.A. 1",
+   "17 C.C.P.A. 567",
+   "18 C.C.P.A. 1"
+  ],
+  "volumes_total": 96,
+  "volumes_on_disk": 96,
+  "cases_on_disk": 7828
+ },
+ {
+  "slug": "chand",
+  "short_name": "Chand.",
+  "full_name": "Chandler",
+  "years": [
+   1849,
+   1850
+  ],
+  "jurisdictions": [
+   "Wis."
+  ],
+  "prefix": "Chand",
+  "proves": false,
+  "eyecite": "Chand.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Chand. 9",
+   "2 Chand. 3"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 81
+ },
+ {
+  "slug": "charlton",
+  "short_name": "Charlton",
+  "full_name": "Reports of Decisions Made in the Superior Courts of the Eastern District of Georgia",
+  "years": [
+   1811,
+   1837
+  ],
+  "jurisdictions": [
+   "Ga."
+  ],
+  "prefix": "Charlton",
+  "proves": false,
+  "eyecite": "Charlton",
+  "parsed": true,
+  "ambiguous": true,
+  "samples": [
+   "1 Charlton 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 98
+ },
+ {
+  "slug": "charlton-rep",
+  "short_name": "Charlton Rep.",
+  "full_name": "Charlton's Reports",
+  "years": [
+   1805,
+   1824
+  ],
+  "jurisdictions": [
+   "Ga."
+  ],
+  "prefix": "CharltonRep",
+  "proves": false,
+  "eyecite": "Charlton",
+  "parsed": true,
+  "ambiguous": true,
+  "samples": [
+   "1 Charlton Rep. 13"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 77
+ },
+ {
+  "slug": "cin-sup-ct-rep",
+  "short_name": "Cin. Sup. Ct. Rep.",
+  "full_name": "The Cincinnati Superior court reporter",
+  "years": [
+   1868,
+   1873
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "CinSupCtRep",
+  "proves": false,
+  "eyecite": "Cin. Sup. Ct. Rep.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cin. Sup. Ct. Rep. 1",
+   "2 Cin. Sup. Ct. Rep. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 241
+ },
+ {
+  "slug": "cl-ch",
+  "short_name": "Cl. Ch.",
+  "full_name": "Clarke's Chancery Reports",
+  "years": [
+   1839,
+   1841
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "ClCh",
+  "proves": false,
+  "eyecite": "Cl. Ch.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cl. Ch. 9"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 121
+ },
+ {
+  "slug": "cl-ct",
+  "short_name": "Cl. Ct.",
+  "full_name": "United States Claims Court Reporter",
+  "years": [
+   1982,
+   1992
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "ClCt",
+  "proves": false,
+  "eyecite": "Cl. Ct.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cl. Ct. 1",
+   "2 Cl. Ct. 1",
+   "3 Cl. Ct. 1"
+  ],
+  "volumes_total": 26,
+  "volumes_on_disk": 26,
+  "cases_on_disk": 3254
+ },
+ {
+  "slug": "cma",
+  "short_name": "C.M.A.",
+  "full_name": "Decisions of the United States Court of Military Appeals",
+  "years": [
+   1951,
+   1975
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "CMA",
+  "proves": false,
+  "eyecite": "C.M.A.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 C.M.A. 1",
+   "2 C.M.A. 3",
+   "3 C.M.A. 3"
+  ],
+  "volumes_total": 23,
+  "volumes_on_disk": 23,
+  "cases_on_disk": 3823
+ },
+ {
+  "slug": "coffey",
+  "short_name": "Coffey",
+  "full_name": "Reports of Decisions in Probate, by James V. Coffey, Judge of the Superior Court in and for the City and County of San Francisco, State of California. Reported and Annotated by Peter V. Ross and Jeremiah V. Coffey",
+  "years": [
+   1880,
+   1915
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "Coffey",
+  "proves": false,
+  "eyecite": "Coffey",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Coffey 1",
+   "2 Coffey 1",
+   "3 Coffey 1"
+  ],
+  "volumes_total": 6,
+  "volumes_on_disk": 6,
+  "cases_on_disk": 291
+ },
+ {
+  "slug": "cole-cai-cas",
+  "short_name": "Cole. & Cai. Cas.",
+  "full_name": "Coleman & Caines' Cases",
+  "years": [
+   1794,
+   1805
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "ColeCaiCas",
+  "proves": false,
+  "eyecite": "Cole. & Cai. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cole. & Cai. Cas. 39"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 415
+ },
+ {
+  "slug": "cole-cas",
+  "short_name": "Cole. Cas.",
+  "full_name": "Coleman's Cases",
+  "years": [
+   1794,
+   1800
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "ColeCas",
+  "proves": false,
+  "eyecite": "Cole. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cole. Cas. 33"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 116
+ },
+ {
+  "slug": "colo",
+  "short_name": "Colo.",
+  "full_name": "Colorado Reports",
+  "years": [
+   1864,
+   1980
+  ],
+  "jurisdictions": [
+   "Colo."
+  ],
+  "prefix": "Colo",
+  "proves": false,
+  "eyecite": "Colo.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Colo. 1",
+   "2 Colo. 1",
+   "3 Colo. 1"
+  ],
+  "volumes_total": 200,
+  "volumes_on_disk": 200,
+  "cases_on_disk": 19963
+ },
+ {
+  "slug": "colo-app",
+  "short_name": "Colo. App.",
+  "full_name": "Colorado Court of Appeals Reports",
+  "years": [
+   1891,
+   1915
+  ],
+  "jurisdictions": [
+   "Colo."
+  ],
+  "prefix": "ColoApp",
+  "proves": false,
+  "eyecite": "Colo. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Colo. App. 1",
+   "2 Colo. App. 1",
+   "3 Colo. App. 1"
+  ],
+  "volumes_total": 27,
+  "volumes_on_disk": 27,
+  "cases_on_disk": 2555
+ },
+ {
+  "slug": "colo-l-rep",
+  "short_name": "Colo. L. Rep.",
+  "full_name": "Colorado Law Reporter",
+  "years": [
+   1880,
+   1884
+  ],
+  "jurisdictions": [
+   "Colo."
+  ],
+  "prefix": "ColoLRep",
+  "proves": false,
+  "eyecite": "Colo. L. Rep.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Colo. L. Rep. 3",
+   "2 Colo. L. Rep. 1",
+   "3 Colo. L. Rep. 4"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 490
+ },
+ {
+  "slug": "colo-n-p",
+  "short_name": "Colo. N. P.",
+  "full_name": "Colorado Nisi Prius Decisions",
+  "years": [
+   1898,
+   1902
+  ],
+  "jurisdictions": [
+   "Colo."
+  ],
+  "prefix": "ColoNP",
+  "proves": false,
+  "eyecite": "Colo. N. P.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Colo. N. P. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 36
+ },
+ {
+  "slug": "conn",
+  "short_name": "Conn.",
+  "full_name": "Connecticut Reports",
+  "years": [
+   1814,
+   2012
+  ],
+  "jurisdictions": [
+   "Conn."
+  ],
+  "prefix": "Conn",
+  "proves": false,
+  "eyecite": "Conn.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Conn. 1",
+   "2 Conn. 1",
+   "3 Conn. 1"
+  ],
+  "volumes_total": 303,
+  "volumes_on_disk": 303,
+  "cases_on_disk": 32153
+ },
+ {
+  "slug": "conn-app",
+  "short_name": "Conn. App.",
+  "full_name": "Connecticut Appellate Reports",
+  "years": [
+   1916,
+   2014
+  ],
+  "jurisdictions": [
+   "Conn."
+  ],
+  "prefix": "ConnApp",
+  "proves": false,
+  "eyecite": "Conn. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Conn. App. 1",
+   "2 Conn. App. 1",
+   "3 Conn. App. 1"
+  ],
+  "volumes_total": 149,
+  "volumes_on_disk": 149,
+  "cases_on_disk": 15028
+ },
+ {
+  "slug": "conn-cir-ct",
+  "short_name": "Conn. Cir. Ct.",
+  "full_name": "Connecticut Circuit Court Reports",
+  "years": [
+   1961,
+   1974
+  ],
+  "jurisdictions": [
+   "Conn."
+  ],
+  "prefix": "ConnCirCt",
+  "proves": false,
+  "eyecite": "Conn. Cir. Ct.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Conn. Cir. Ct. 1",
+   "2 Conn. Cir. Ct. 1",
+   "3 Conn. Cir. Ct. 1"
+  ],
+  "volumes_total": 6,
+  "volumes_on_disk": 6,
+  "cases_on_disk": 805
+ },
+ {
+  "slug": "conn-supp",
+  "short_name": "Conn. Supp.",
+  "full_name": "Connecticut Supplement",
+  "years": [
+   1935,
+   2014
+  ],
+  "jurisdictions": [
+   "Conn."
+  ],
+  "prefix": "ConnSupp",
+  "proves": false,
+  "eyecite": "Conn. Supp.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Conn. Supp. 1",
+   "2 Conn. Supp. 1",
+   "3 Conn. Supp. 1"
+  ],
+  "volumes_total": 53,
+  "volumes_on_disk": 53,
+  "cases_on_disk": 5727
+ },
+ {
+  "slug": "connoly-sur-rep",
+  "short_name": "Connoly Sur. Rep.",
+  "full_name": "Connoly's Surrogate's Reports",
+  "years": [
+   1888,
+   1891
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "ConnolySurRep",
+  "proves": false,
+  "eyecite": "Connoly",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Connoly Sur. Rep. 1",
+   "2 Connoly Sur. Rep. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 182
+ },
+ {
+  "slug": "cow",
+  "short_name": "Cow.",
+  "full_name": "Cowen's Reports",
+  "years": [
+   1821,
+   1829
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "Cow",
+  "proves": false,
+  "eyecite": "Cow.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cow. 1",
+   "2 Cow. 13",
+   "3 Cow. 13"
+  ],
+  "volumes_total": 9,
+  "volumes_on_disk": 9,
+  "cases_on_disk": 1376
+ },
+ {
+  "slug": "ct-cust",
+  "short_name": "Ct. Cust.",
+  "full_name": "Court of Customs Appeals reports",
+  "years": [
+   1910,
+   1929
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "CtCust",
+  "proves": false,
+  "eyecite": "Ct. Cust.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ct. Cust. 1",
+   "2 Ct. Cust. 1",
+   "3 Ct. Cust. 1"
+  ],
+  "volumes_total": 16,
+  "volumes_on_disk": 16,
+  "cases_on_disk": 2210
+ },
+ {
+  "slug": "ct-intl-trade",
+  "short_name": "Ct. Int'l Trade",
+  "full_name": "United States Court of International Trade Reports",
+  "years": [
+   1980,
+   2010
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "CtIntlTrade",
+  "proves": false,
+  "eyecite": "Ct. Int'l Trade",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ct. Int'l Trade 1",
+   "2 Ct. Int'l Trade 1",
+   "3 Ct. Int'l Trade 1"
+  ],
+  "volumes_total": 34,
+  "volumes_on_disk": 34,
+  "cases_on_disk": 4971
+ },
+ {
+  "slug": "cust-ct",
+  "short_name": "Cust. Ct.",
+  "full_name": "United States Customs Court Reports",
+  "years": [
+   1928,
+   1980
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "CustCt",
+  "proves": false,
+  "eyecite": "Cust. Ct.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Cust. Ct. 1",
+   "2 Cust. Ct. 1",
+   "3 Cust. Ct. 1"
+  ],
+  "volumes_total": 85,
+  "volumes_on_disk": 85,
+  "cases_on_disk": 45197
+ },
+ {
+  "slug": "d-chip",
+  "short_name": "D. Chip.",
+  "full_name": "Chipman, D.",
+  "years": [
+   1789,
+   1825
+  ],
+  "jurisdictions": [
+   "Vt."
+  ],
+  "prefix": "DChip",
+  "proves": false,
+  "eyecite": "D. Chip.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 D. Chip. 37",
+   "2 D. Chip. 9"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 155
+ },
+ {
+  "slug": "d-haw",
+  "short_name": "D. Haw.",
+  "full_name": "Reports of causes determined in the United States District Court for the District of Hawaii.",
+  "years": [
+   1900,
+   1916
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "DHaw",
+  "proves": false,
+  "eyecite": "D. Haw.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 D. Haw. 1",
+   "2 D. Haw. 1",
+   "3 D. Haw. 1"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 360
+ },
+ {
+  "slug": "dakota",
+  "short_name": "Dakota",
+  "full_name": "Dakota Reports",
+  "years": [
+   1867,
+   1889
+  ],
+  "jurisdictions": [
+   "Dakota Territory"
+  ],
+  "prefix": "Dakota",
+  "proves": false,
+  "eyecite": "Dakota",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Dakota 1",
+   "2 Dakota 1",
+   "3 Dakota 1"
+  ],
+  "volumes_total": 6,
+  "volumes_on_disk": 6,
+  "cases_on_disk": 310
+ },
+ {
+  "slug": "dall",
+  "short_name": "Dall.",
+  "full_name": "Dallas",
+  "years": [
+   1759,
+   1789
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Dall",
+  "proves": false,
+  "eyecite": "Dall.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Dall. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 246
+ },
+ {
+  "slug": "dallam",
+  "short_name": "Dallam",
+  "full_name": "A Digest of the Laws of Texas:  containing a full and complete compilation of the land laws; together with opinions of the Supreme court [1840-1844]",
+  "years": [
+   1840,
+   1844
+  ],
+  "jurisdictions": [
+   "Tex."
+  ],
+  "prefix": "Dallam",
+  "proves": false,
+  "eyecite": "Dallam",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Dallam 357"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 140
+ },
+ {
+  "slug": "daly-ny",
+  "short_name": "Daly (N.Y.)",
+  "full_name": "Daly's Common Pleas Reports",
+  "years": [
+   1848,
+   1891
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "DalyNY",
+  "proves": false,
+  "eyecite": "Daly",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Daly (N.Y.) 1",
+   "2 Daly (N.Y.) 1",
+   "3 Daly (N.Y.) 1"
+  ],
+  "volumes_total": 16,
+  "volumes_on_disk": 16,
+  "cases_on_disk": 1929
+ },
+ {
+  "slug": "davis-l-ct-cas",
+  "short_name": "Davis L. Ct. Cas.",
+  "full_name": "Massachusetts Land Court decisions, 1898-1908",
+  "years": [
+   1898,
+   1927
+  ],
+  "jurisdictions": [
+   "Mass."
+  ],
+  "prefix": "DavisLCtCas",
+  "proves": false,
+  "eyecite": "Davis. L. Ct. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Davis. L. Ct. Cas. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 78
+ },
+ {
+  "slug": "day",
+  "short_name": "Day",
+  "full_name": "Day's Reports",
+  "years": [
+   1802,
+   1813
+  ],
+  "jurisdictions": [
+   "Conn."
+  ],
+  "prefix": "Day",
+  "proves": false,
+  "eyecite": "Day",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Day 1",
+   "2 Day 1",
+   "3 Day 3"
+  ],
+  "volumes_total": 5,
+  "volumes_on_disk": 5,
+  "cases_on_disk": 361
+ },
+ {
+  "slug": "dc",
+  "short_name": "D.C.",
+  "full_name": "Reports of cases argued and determined in the Supreme Court of the District of Columbia (District of Columbia - reported by Mackey)",
+  "years": [
+   1801,
+   1893
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "DC",
+  "proves": false,
+  "eyecite": "D.C.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 D.C. 1",
+   "2 D.C. 1",
+   "3 D.C. 1"
+  ],
+  "volumes_total": 21,
+  "volumes_on_disk": 21,
+  "cases_on_disk": 3181
+ },
+ {
+  "slug": "dc-patent",
+  "short_name": "D.C. (patent)",
+  "full_name": "Reports of cases arising upon applications for letters-patent for inventions determined in the Circuit and Supreme Court of the District of Columbia (MacArthur's Patent Cases)",
+  "years": [
+   1841,
+   1859
+  ],
+  "jurisdictions": [
+   "D.C."
+  ],
+  "prefix": "DCpatent",
+  "proves": false,
+  "eyecite": "MacA. Pat. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 D.C. (patent) 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 92
+ },
+ {
+  "slug": "del",
+  "short_name": "Del.",
+  "full_name": "Delaware Reports",
+  "years": [
+   1832,
+   1966
+  ],
+  "jurisdictions": [
+   "Del."
+  ],
+  "prefix": "Del",
+  "proves": false,
+  "eyecite": "Del.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Del. 1",
+   "2 Del. 3",
+   "3 Del. 1"
+  ],
+  "volumes_total": 59,
+  "volumes_on_disk": 59,
+  "cases_on_disk": 5294
+ },
+ {
+  "slug": "del-cas",
+  "short_name": "Del. Cas.",
+  "full_name": "Delaware Cases",
+  "years": [
+   1770,
+   1832
+  ],
+  "jurisdictions": [
+   "Del."
+  ],
+  "prefix": "DelCas",
+  "proves": false,
+  "eyecite": "Del. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "2 Del. Cas. 3",
+   "3 Del. Cas. 4"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 883
+ },
+ {
+  "slug": "del-ch",
+  "short_name": "Del. Ch.",
+  "full_name": "Delaware Chancery Reports",
+  "years": [
+   1814,
+   1968
+  ],
+  "jurisdictions": [
+   "Del."
+  ],
+  "prefix": "DelCh",
+  "proves": false,
+  "eyecite": "Del. Ch.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Del. Ch. 1",
+   "2 Del. Ch. 1",
+   "3 Del. Ch. 9"
+  ],
+  "volumes_total": 43,
+  "volumes_on_disk": 43,
+  "cases_on_disk": 2361
+ },
+ {
+  "slug": "dem-sur",
+  "short_name": "Dem. Sur.",
+  "full_name": "Demarest's Surrogate's Reports",
+  "years": [
+   1879,
+   1888
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "DemSur",
+  "proves": false,
+  "eyecite": "Dem. Sur.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Dem. Sur. 1",
+   "2 Dem. Sur. 1",
+   "3 Dem. Sur. 1"
+  ],
+  "volumes_total": 6,
+  "volumes_on_disk": 6,
+  "cases_on_disk": 674
+ },
+ {
+  "slug": "denio",
+  "short_name": "Denio",
+  "full_name": "Denio's Reports",
+  "years": [
+   1845,
+   1848
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "Denio",
+  "proves": false,
+  "eyecite": "Denio",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Denio 9",
+   "2 Denio 9",
+   "3 Denio 9"
+  ],
+  "volumes_total": 5,
+  "volumes_on_disk": 5,
+  "cases_on_disk": 613
+ },
+ {
+  "slug": "disney-ohio",
+  "short_name": "Disney (Ohio)",
+  "full_name": "Reports of cases adjudged in the Superior Court of Cincinnati at special and general terms (Disney)",
+  "years": [
+   1853,
+   1859
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "DisneyOhio",
+  "proves": false,
+  "eyecite": "Disney (Ohio)",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Disney (Ohio) 1",
+   "2 Disney (Ohio) 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 219
+ },
+ {
+  "slug": "doug",
+  "short_name": "Doug.",
+  "full_name": "Reports of cases argued and determined in the Supreme Court of the state of Michigan",
+  "years": [
+   1843,
+   1847
+  ],
+  "jurisdictions": [
+   "Mich."
+  ],
+  "prefix": "Doug",
+  "proves": false,
+  "eyecite": "Doug.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Doug. 1",
+   "2 Doug. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 121
+ },
+ {
+  "slug": "dudley-rep",
+  "short_name": "Dudley Rep.",
+  "full_name": "Dudley's Georgia Reports",
+  "years": [
+   1830,
+   1833
+  ],
+  "jurisdictions": [
+   "Ga."
+  ],
+  "prefix": "DudleyRep",
+  "proves": false,
+  "eyecite": "Dudley Rep.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Dudley Rep. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 106
+ },
+ {
+  "slug": "ed-pa",
+  "short_name": "E.D. Pa.",
+  "full_name": "Cadwalader's cases, being decisions of the Hon. John Cadwalader",
+  "years": [
+   1858,
+   1864
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "EDPa",
+  "proves": false,
+  "eyecite": "E.D. Pa.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 E.D. Pa. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 60
+ },
+ {
+  "slug": "ed-smith",
+  "short_name": "E.D. Smith",
+  "full_name": "E.D. Smith's Common Pleas Reports",
+  "years": [
+   1850,
+   1862
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "EDSmith",
+  "proves": false,
+  "eyecite": "E.D. Smith",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 E.D. Smith 1",
+   "2 E.D. Smith 1",
+   "3 E.D. Smith 1"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 582
+ },
+ {
+  "slug": "edm-sel-cas",
+  "short_name": "Edm. Sel. Cas.",
+  "full_name": "Edmond's Select Cases",
+  "years": [
+   1834,
+   1853
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "EdmSelCas",
+  "proves": false,
+  "eyecite": "Edm. Sel. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Edm. Sel. Cas. 9",
+   "2 Edm. Sel. Cas. 9"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 195
+ },
+ {
+  "slug": "edw-ch",
+  "short_name": "Edw. Ch.",
+  "full_name": "Edwards' Chancery Reports",
+  "years": [
+   1831,
+   1850
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "EdwCh",
+  "proves": false,
+  "eyecite": "Edw. Ch.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Edw. Ch. 1",
+   "2 Edw. Ch. 1",
+   "3 Edw. Ch. 1"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 590
+ },
+ {
+  "slug": "f",
+  "short_name": "F.",
+  "full_name": "Federal Reporter",
+  "years": [
+   1802,
+   1932
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "F",
+  "proves": false,
+  "eyecite": "F.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 F. 1",
+   "2 F. 1",
+   "3 F. 1"
+  ],
+  "volumes_total": 300,
+  "volumes_on_disk": 300,
+  "cases_on_disk": 72368
+ },
+ {
+  "slug": "f-appx",
+  "short_name": "F. App'x",
+  "full_name": "West's Federal Appendix",
+  "years": [
+   1996,
+   2018
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "FAppx",
+  "proves": false,
+  "eyecite": "F. App'x",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 F. App'x 1",
+   "2 F. App'x 1",
+   "3 F. App'x 1"
+  ],
+  "volumes_total": 714,
+  "volumes_on_disk": 714,
+  "cases_on_disk": 302183
+ },
+ {
+  "slug": "f-cas",
+  "short_name": "F. Cas.",
+  "full_name": "Federal Cases",
+  "years": [
+   1779,
+   1894
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "FCas",
+  "proves": false,
+  "eyecite": "F. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 F. Cas. 1",
+   "2 F. Cas. 1",
+   "3 F. Cas. 1"
+  ],
+  "volumes_total": 30,
+  "volumes_on_disk": 30,
+  "cases_on_disk": 18984
+ },
+ {
+  "slug": "f-supp",
+  "short_name": "F. Supp.",
+  "full_name": "Federal Supplement",
+  "years": [
+   1839,
+   1998
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "FSupp",
+  "proves": false,
+  "eyecite": "F. Supp.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 F. Supp. 1",
+   "2 F. Supp. 1",
+   "3 F. Supp. 1"
+  ],
+  "volumes_total": 997,
+  "volumes_on_disk": 997,
+  "cases_on_disk": 214097
+ },
+ {
+  "slug": "f-supp-2d",
+  "short_name": "F. Supp. 2d",
+  "full_name": "Federal Supplement 2d",
+  "years": [
+   1982,
+   2014
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "FSupp2d",
+  "proves": false,
+  "eyecite": "F. Supp. 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 F. Supp. 2d 1",
+   "2 F. Supp. 2d 1",
+   "3 F. Supp. 2d 1"
+  ],
+  "volumes_total": 999,
+  "volumes_on_disk": 999,
+  "cases_on_disk": 115461
+ },
+ {
+  "slug": "f-supp-3d",
+  "short_name": "F. Supp. 3d",
+  "full_name": "Federal Supplement 3d",
+  "years": [
+   1968,
+   2019
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "FSupp3d",
+  "proves": false,
+  "eyecite": "F. Supp. 3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 F. Supp. 3d 1",
+   "2 F. Supp. 3d 1",
+   "3 F. Supp. 3d 1"
+  ],
+  "volumes_total": 386,
+  "volumes_on_disk": 386,
+  "cases_on_disk": 36685
+ },
+ {
+  "slug": "f2d",
+  "short_name": "F.2d",
+  "full_name": "Federal Reporter 2d Series",
+  "years": [
+   1910,
+   1993
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "F2d",
+  "proves": false,
+  "eyecite": "F.2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 F.2d 1",
+   "2 F.2d 1",
+   "3 F.2d 1"
+  ],
+  "volumes_total": 999,
+  "volumes_on_disk": 999,
+  "cases_on_disk": 275122
+ },
+ {
+  "slug": "f3d",
+  "short_name": "F.3d",
+  "full_name": "Federal Reporter 3d Series",
+  "years": [
+   1990,
+   2019
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "F3d",
+  "proves": true,
+  "eyecite": "F.3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 F.3d 1",
+   "2 F.3d 1",
+   "3 F.3d 1"
+  ],
+  "volumes_total": 935,
+  "volumes_on_disk": 935,
+  "cases_on_disk": 141484
+ },
+ {
+  "slug": "fed-cl",
+  "short_name": "Fed. Cl.",
+  "full_name": "Federal Claims Reporter",
+  "years": [
+   1991,
+   2018
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "FedCl",
+  "proves": false,
+  "eyecite": "Fed. Cl.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "27 Fed. Cl. 1",
+   "28 Fed. Cl. 1",
+   "29 Fed. Cl. 1"
+  ],
+  "volumes_total": 109,
+  "volumes_on_disk": 109,
+  "cases_on_disk": 9568
+ },
+ {
+  "slug": "fla",
+  "short_name": "Fla.",
+  "full_name": "Florida Reports",
+  "years": [
+   1825,
+   1948
+  ],
+  "jurisdictions": [
+   "Fla."
+  ],
+  "prefix": "Fla",
+  "proves": false,
+  "eyecite": "Fla.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Fla. 1",
+   "2 Fla. 7",
+   "3 Fla. 1"
+  ],
+  "volumes_total": 161,
+  "volumes_on_disk": 161,
+  "cases_on_disk": 22912
+ },
+ {
+  "slug": "fla-supp",
+  "short_name": "Fla. Supp.",
+  "full_name": "Florida Supplement",
+  "years": [
+   1946,
+   1979
+  ],
+  "jurisdictions": [
+   "Fla."
+  ],
+  "prefix": "FlaSupp",
+  "proves": false,
+  "eyecite": "Fla. Supp.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Fla. Supp. 1",
+   "2 Fla. Supp. 1",
+   "3 Fla. Supp. 1"
+  ],
+  "volumes_total": 49,
+  "volumes_on_disk": 49,
+  "cases_on_disk": 2543
+ },
+ {
+  "slug": "fla-supp-2d",
+  "short_name": "Fla. Supp. 2d",
+  "full_name": "Florida Supplement Second",
+  "years": [
+   1974,
+   1991
+  ],
+  "jurisdictions": [
+   "Fla."
+  ],
+  "prefix": "FlaSupp2d",
+  "proves": false,
+  "eyecite": "Fla. Supp. 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Fla. Supp. 2d 1",
+   "2 Fla. Supp. 2d 1",
+   "3 Fla. Supp. 2d 1"
+  ],
+  "volumes_total": 50,
+  "volumes_on_disk": 50,
+  "cases_on_disk": 2586
+ },
+ {
+  "slug": "foster",
+  "short_name": "Foster",
+  "full_name": "Legal Chronicle reports of Cases decided in the Supreme Court of Pennsylvania (Foster)",
+  "years": [
+   1870,
+   1875
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Foster",
+  "proves": false,
+  "eyecite": "Foster",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Foster 1",
+   "2 Foster 1",
+   "3 Foster 1"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 396
+ },
+ {
+  "slug": "frd",
+  "short_name": "F.R.D.",
+  "full_name": "Federal Rules Decisions",
+  "years": [
+   1842,
+   2017
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "FRD",
+  "proves": false,
+  "eyecite": "F.R.D.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 F.R.D. 1",
+   "2 F.R.D. 1",
+   "3 F.R.D. 1"
+  ],
+  "volumes_total": 322,
+  "volumes_on_disk": 322,
+  "cases_on_disk": 27134
+ },
+ {
+  "slug": "freem-ch",
+  "short_name": "Freem. Ch.",
+  "full_name": "Reports of cases decided in the Superior Court of Chancery of the state of Mississippi",
+  "years": [
+   1844,
+   1844
+  ],
+  "jurisdictions": [
+   "Miss."
+  ],
+  "prefix": "FreemCh",
+  "proves": false,
+  "eyecite": "Free. Ch.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Freem. Ch. 35"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 77
+ },
+ {
+  "slug": "g-j",
+  "short_name": "G. & J.",
+  "full_name": "Reports of cases argued and determined in the Court of Appeals of Maryland",
+  "years": [
+   1827,
+   1842
+  ],
+  "jurisdictions": [
+   "Md."
+  ],
+  "prefix": "GJ",
+  "proves": false,
+  "eyecite": "G. & J.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 G. & J. 1",
+   "2 G. & J. 1",
+   "3 G. & J. 1"
+  ],
+  "volumes_total": 12,
+  "volumes_on_disk": 12,
+  "cases_on_disk": 528
+ },
+ {
+  "slug": "ga",
+  "short_name": "Ga.",
+  "full_name": "Georgia Reports",
+  "years": [
+   1808,
+   2018
+  ],
+  "jurisdictions": [
+   "Ga."
+  ],
+  "prefix": "Ga",
+  "proves": false,
+  "eyecite": "Ga.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ga. 1",
+   "2 Ga. 1",
+   "3 Ga. 1"
+  ],
+  "volumes_total": 303,
+  "volumes_on_disk": 303,
+  "cases_on_disk": 69097
+ },
+ {
+  "slug": "ga-app",
+  "short_name": "Ga. App.",
+  "full_name": "Georgia Appeals Reports",
+  "years": [
+   1906,
+   2017
+  ],
+  "jurisdictions": [
+   "Ga."
+  ],
+  "prefix": "GaApp",
+  "proves": false,
+  "eyecite": "Ga. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ga. App. 1",
+   "2 Ga. App. 1",
+   "3 Ga. App. 1"
+  ],
+  "volumes_total": 342,
+  "volumes_on_disk": 342,
+  "cases_on_disk": 100662
+ },
+ {
+  "slug": "ga-l-rep",
+  "short_name": "Ga. L. Rep.",
+  "full_name": "Georgia Law Reporter",
+  "years": [
+   1885,
+   1886
+  ],
+  "jurisdictions": [
+   "Ga."
+  ],
+  "prefix": "GaLRep",
+  "proves": false,
+  "eyecite": "Ga. L. Rep.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ga. L. Rep. 3"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 505
+ },
+ {
+  "slug": "georgia-decisions",
+  "short_name": "Georgia Decisions",
+  "full_name": "Decisions of the Superior Courts of the State of Georgia",
+  "years": [
+   1841,
+   1843
+  ],
+  "jurisdictions": [
+   "Ga."
+  ],
+  "prefix": "GeorgiaDecisions",
+  "proves": false,
+  "eyecite": "Georgia Decisions",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Georgia Decisions 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 100
+ },
+ {
+  "slug": "gibb-surr",
+  "short_name": "Gibb. Surr.",
+  "full_name": "Gibbons' Surrogate's Reports",
+  "years": [
+   1893,
+   1898
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "GibbSurr",
+  "proves": false,
+  "eyecite": "Gibb. Surr.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Gibb. Surr. 1",
+   "2 Gibb. Surr. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 236
+ },
+ {
+  "slug": "gill",
+  "short_name": "Gill",
+  "full_name": "Reports of cases argued and determined in the Court of Appeals of Maryland",
+  "years": [
+   1842,
+   1851
+  ],
+  "jurisdictions": [
+   "Md."
+  ],
+  "prefix": "Gill",
+  "proves": false,
+  "eyecite": "Gill",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Gill 1",
+   "2 Gill 1",
+   "3 Gill 1"
+  ],
+  "volumes_total": 9,
+  "volumes_on_disk": 9,
+  "cases_on_disk": 426
+ },
+ {
+  "slug": "goebel",
+  "short_name": "Goebel",
+  "full_name": "Reports of select cases argued and determined in the Probate court of Hamilton county, Ohio",
+  "years": [
+   1885,
+   1890
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "Goebel",
+  "proves": false,
+  "eyecite": "Goebel",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Goebel 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 51
+ },
+ {
+  "slug": "grant",
+  "short_name": "Grant",
+  "full_name": "Reports of cases argued and adjudged in the Supreme Court of Pennsylvania (Grant)",
+  "years": [
+   1814,
+   1864
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Grant",
+  "proves": false,
+  "eyecite": "Grant",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Grant 17",
+   "2 Grant 17",
+   "3 Grant 17"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 404
+ },
+ {
+  "slug": "greene",
+  "short_name": "Greene",
+  "full_name": "Reports of Cases in Law and Equity, Determined in the Supreme Court of the State of Iowa",
+  "years": [
+   1847,
+   1854
+  ],
+  "jurisdictions": [
+   "Iowa"
+  ],
+  "prefix": "Greene",
+  "proves": false,
+  "eyecite": "Greene",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Greene 9",
+   "2 Greene 9",
+   "3 Greene 17"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 630
+ },
+ {
+  "slug": "guam",
+  "short_name": "Guam",
+  "full_name": "Guam Reports",
+  "years": [
+   1955,
+   1980
+  ],
+  "jurisdictions": [
+   "Guam"
+  ],
+  "prefix": "Guam",
+  "proves": false,
+  "eyecite": "Guam",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Guam 3",
+   "2 Guam 3"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 278
+ },
+ {
+  "slug": "gunby",
+  "short_name": "Gunby",
+  "full_name": "Legal points decided by the Second circuit court of Louisiana (Gunby's Reports)",
+  "years": [
+   1885,
+   1885
+  ],
+  "jurisdictions": [
+   "La."
+  ],
+  "prefix": "Gunby",
+  "proves": false,
+  "eyecite": "Gunby",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Gunby 9"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 242
+ },
+ {
+  "slug": "h-g",
+  "short_name": "H. & G.",
+  "full_name": "Harris and Gill",
+  "years": [
+   1826,
+   1829
+  ],
+  "jurisdictions": [
+   "Md."
+  ],
+  "prefix": "HG",
+  "proves": false,
+  "eyecite": "H. & G.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 H. & G. 1",
+   "2 H. & G. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 108
+ },
+ {
+  "slug": "h-j",
+  "short_name": "H. & J.",
+  "full_name": "Reports of cases argued and determined in the General Court and Court of Appeals of the State of Maryland, form 1800 ... [to 1826]",
+  "years": [
+   1800,
+   1826
+  ],
+  "jurisdictions": [
+   "Md."
+  ],
+  "prefix": "HJ",
+  "proves": false,
+  "eyecite": "H. & J.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 H. & J. 1",
+   "2 H. & J. 1",
+   "3 H. & J. 1"
+  ],
+  "volumes_total": 7,
+  "volumes_on_disk": 7,
+  "cases_on_disk": 702
+ },
+ {
+  "slug": "h-mch",
+  "short_name": "H. & McH.",
+  "full_name": "Maryland reports, being a series of the most important law cases argued and determined in the Provincial Court and Court of Appeals of the then province of Maryland, from the year 1700 [i.e. 1658] down to the [end of 1799]",
+  "years": [
+   1658,
+   1799
+  ],
+  "jurisdictions": [
+   "Md."
+  ],
+  "prefix": "HMcH",
+  "proves": false,
+  "eyecite": "H. & McH.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "4 H. & McH. 1"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 441
+ },
+ {
+  "slug": "handy",
+  "short_name": "Handy",
+  "full_name": "Reports of cases argued and adjudged in the Superior Court of Cincinnati",
+  "years": [
+   1854,
+   1855
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "Handy",
+  "proves": false,
+  "eyecite": "Handy",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Handy 13"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 89
+ },
+ {
+  "slug": "harr-ch",
+  "short_name": "Harr. Ch.",
+  "full_name": "Reports of Cases Determined in the Court of Chancery of the State of Michigan",
+  "years": [
+   1839,
+   1841
+  ],
+  "jurisdictions": [
+   "Mich."
+  ],
+  "prefix": "HarrCh",
+  "proves": false,
+  "eyecite": "Harr. Ch.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Harr. Ch. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 71
+ },
+ {
+  "slug": "haw",
+  "short_name": "Haw.",
+  "full_name": "Hawaii Reports",
+  "years": [
+   1847,
+   2017
+  ],
+  "jurisdictions": [
+   "Haw."
+  ],
+  "prefix": "Haw",
+  "proves": false,
+  "eyecite": "Haw.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Haw. 9",
+   "2 Haw. 9",
+   "3 Haw. 9"
+  ],
+  "volumes_total": 140,
+  "volumes_on_disk": 140,
+  "cases_on_disk": 17475
+ },
+ {
+  "slug": "haw-app",
+  "short_name": "Haw. App.",
+  "full_name": "Hawaii Appellate Reports",
+  "years": [
+   1980,
+   1994
+  ],
+  "jurisdictions": [
+   "Haw."
+  ],
+  "prefix": "HawApp",
+  "proves": false,
+  "eyecite": "Haw. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Haw. App. 1",
+   "2 Haw. App. 1",
+   "3 Haw. App. 1"
+  ],
+  "volumes_total": 10,
+  "volumes_on_disk": 10,
+  "cases_on_disk": 775
+ },
+ {
+  "slug": "hay-haz",
+  "short_name": "Hay. & Haz.",
+  "full_name": "Reports of cases, civil and criminal, argued and adjudged in the Circuit court of the District of Columbia for the county of Washington",
+  "years": [
+   1840,
+   1882
+  ],
+  "jurisdictions": [
+   "D.C."
+  ],
+  "prefix": "HayHaz",
+  "proves": false,
+  "eyecite": "Hay. & Haz.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Hay. & Haz. 1",
+   "2 Hay. & Haz. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 177
+ },
+ {
+  "slug": "hill",
+  "short_name": "Hill",
+  "full_name": "Hill's Reports",
+  "years": [
+   1841,
+   1941
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "Hill",
+  "proves": false,
+  "eyecite": "Hill & Den.",
+  "parsed": true,
+  "ambiguous": true,
+  "samples": [
+   "1 Hill & Den. 9",
+   "2 Hill & Den. 9",
+   "3 Hill & Den. 9"
+  ],
+  "volumes_total": 7,
+  "volumes_on_disk": 7,
+  "cases_on_disk": 1034
+ },
+ {
+  "slug": "hill-den",
+  "short_name": "Hill & Den.",
+  "full_name": "Hill and Denio Supplement (Labor)",
+  "years": [
+   1842,
+   1852
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "HillDen",
+  "proves": false,
+  "eyecite": "Hill & Den.",
+  "parsed": true,
+  "ambiguous": true,
+  "samples": [
+   "1 Hill & Den. 9"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 114
+ },
+ {
+  "slug": "hilt",
+  "short_name": "Hilt.",
+  "full_name": "Hilton's Common Pleas Reports",
+  "years": [
+   1855,
+   1860
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "Hilt",
+  "proves": false,
+  "eyecite": "Hilt.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Hilt. 1",
+   "2 Hilt. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 295
+ },
+ {
+  "slug": "hoff-ch",
+  "short_name": "Hoff. Ch.",
+  "full_name": "Hoffman's Chancery Reports",
+  "years": [
+   1839,
+   1840
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "HoffCh",
+  "proves": false,
+  "eyecite": "Hoff. Ch.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Hoff. Ch. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 55
+ },
+ {
+  "slug": "hopk-ch",
+  "short_name": "Hopk. Ch.",
+  "full_name": "Hopkins' Chancery Reports",
+  "years": [
+   1823,
+   1826
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "HopkCh",
+  "proves": false,
+  "eyecite": "Hopk. Ch.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Hopk. Ch. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 97
+ },
+ {
+  "slug": "hoseas-rep",
+  "short_name": "Hosea's Rep.",
+  "full_name": "Cincinnati Superior Court Decisions (Hosea)",
+  "years": [
+   1907,
+   1907
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "HoseasRep",
+  "proves": false,
+  "eyecite": "Hosea's Rep.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Hosea's Rep. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 103
+ },
+ {
+  "slug": "how-app-cas",
+  "short_name": "How. App. Cas.",
+  "full_name": "Howard's Appeal Cases",
+  "years": [
+   1847,
+   1848
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "HowAppCas",
+  "proves": false,
+  "eyecite": "How. App. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 How. App. Cas. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 54
+ },
+ {
+  "slug": "how-pr",
+  "short_name": "How. Pr.",
+  "full_name": "Howard's Practice Reports",
+  "years": [
+   1819,
+   1973
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "HowPr",
+  "proves": false,
+  "eyecite": "How. Pr.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 How. Pr. 3",
+   "2 How. Pr. 4",
+   "3 How. Pr. 9"
+  ],
+  "volumes_total": 66,
+  "volumes_on_disk": 66,
+  "cases_on_disk": 7429
+ },
+ {
+  "slug": "how-pr-ns",
+  "short_name": "How. Pr. (n.s.)",
+  "full_name": "Howard's Practice Reports",
+  "years": [
+   1855,
+   1886
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "HowPrns",
+  "proves": false,
+  "eyecite": "How. Pr. (n.s.)",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 How. Pr. (n.s.) 1",
+   "1 How. Pr. (n.s.) 1"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 351
+ },
+ {
+  "slug": "howell-np",
+  "short_name": "Howell N.P.",
+  "full_name": "Michigan nisi prius cases, decided by the state and federal courts in Michigan",
+  "years": [
+   1868,
+   1884
+  ],
+  "jurisdictions": [
+   "Mich."
+  ],
+  "prefix": "HowellNP",
+  "proves": false,
+  "eyecite": "How. N.P.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Howell N.P. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 83
+ },
+ {
+  "slug": "howison",
+  "short_name": "Howison",
+  "full_name": "Reports of Criminal Trials in the Circuit, State and United States Courts, held in Richmond, Virginia",
+  "years": [
+   1850,
+   1851
+  ],
+  "jurisdictions": [
+   "Va."
+  ],
+  "prefix": "Howison",
+  "proves": false,
+  "eyecite": "Howison",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Howison 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 10
+ },
+ {
+  "slug": "idaho",
+  "short_name": "Idaho",
+  "full_name": "Idaho Reports",
+  "years": [
+   1866,
+   2017
+  ],
+  "jurisdictions": [
+   "Idaho"
+  ],
+  "prefix": "Idaho",
+  "proves": false,
+  "eyecite": "Idaho",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Idaho 33",
+   "2 Idaho 1",
+   "3 Idaho 1"
+  ],
+  "volumes_total": 162,
+  "volumes_on_disk": 162,
+  "cases_on_disk": 19167
+ },
+ {
+  "slug": "ill",
+  "short_name": "Ill.",
+  "full_name": "Illinois Reports",
+  "years": [
+   1819,
+   1953
+  ],
+  "jurisdictions": [
+   "Ill."
+  ],
+  "prefix": "Ill",
+  "proves": false,
+  "eyecite": "Ill.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ill. 17",
+   "2 Ill. 25",
+   "3 Ill. 1"
+  ],
+  "volumes_total": 415,
+  "volumes_on_disk": 415,
+  "cases_on_disk": 38099
+ },
+ {
+  "slug": "ill-2d",
+  "short_name": "Ill. 2d",
+  "full_name": "Illinois Reports, Second Series",
+  "years": [
+   1953,
+   2011
+  ],
+  "jurisdictions": [
+   "Ill."
+  ],
+  "prefix": "Ill2d",
+  "proves": false,
+  "eyecite": "Ill. 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ill. 2d 21",
+   "2 Ill. 2d 11",
+   "3 Ill. 2d 11"
+  ],
+  "volumes_total": 224,
+  "volumes_on_disk": 224,
+  "cases_on_disk": 11081
+ },
+ {
+  "slug": "ill-app",
+  "short_name": "Ill. App.",
+  "full_name": "Illinois Appellate Court Reports",
+  "years": [
+   1855,
+   1953
+  ],
+  "jurisdictions": [
+   "Ill."
+  ],
+  "prefix": "IllApp",
+  "proves": false,
+  "eyecite": "Ill. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ill. App. 63",
+   "2 Ill. App. 15",
+   "3 Ill. App. 15"
+  ],
+  "volumes_total": 351,
+  "volumes_on_disk": 351,
+  "cases_on_disk": 56898
+ },
+ {
+  "slug": "ill-app-2d",
+  "short_name": "Ill. App. 2d",
+  "full_name": "Illinois Appellate Court Reports, Second Series",
+  "years": [
+   1951,
+   1971
+  ],
+  "jurisdictions": [
+   "Ill."
+  ],
+  "prefix": "IllApp2d",
+  "proves": false,
+  "eyecite": "Ill. App. 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ill. App. 2d 1",
+   "2 Ill. App. 2d 1",
+   "3 Ill. App. 2d 1"
+  ],
+  "volumes_total": 133,
+  "volumes_on_disk": 133,
+  "cases_on_disk": 10678
+ },
+ {
+  "slug": "ill-app-3d",
+  "short_name": "Ill. App. 3d",
+  "full_name": "Illinois Appellate Court Reports, Third Series",
+  "years": [
+   1771,
+   2011
+  ],
+  "jurisdictions": [
+   "Ill."
+  ],
+  "prefix": "IllApp3d",
+  "proves": false,
+  "eyecite": "Ill. App. 3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ill. App. 3d 1",
+   "2 Ill. App. 3d 1",
+   "3 Ill. App. 3d 1"
+  ],
+  "volumes_total": 395,
+  "volumes_on_disk": 395,
+  "cases_on_disk": 56226
+ },
+ {
+  "slug": "ill-cir-ct-rep",
+  "short_name": "Ill. Cir. Ct. Rep.",
+  "full_name": "Illinois Circuit Court Reports",
+  "years": [
+   1866,
+   1908
+  ],
+  "jurisdictions": [
+   "Ill."
+  ],
+  "prefix": "IllCirCtRep",
+  "proves": false,
+  "eyecite": "Ill. Cir. Ct.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ill. Cir. Ct. Rep. 1",
+   "2 Ill. Cir. Ct. Rep. 1",
+   "3 Ill. Cir. Ct. Rep. 1"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 199
+ },
+ {
+  "slug": "ill-ct-cl",
+  "short_name": "Ill. Ct. Cl.",
+  "full_name": "Illinois Court of Claims Reports",
+  "years": [
+   1889,
+   2001
+  ],
+  "jurisdictions": [
+   "Ill."
+  ],
+  "prefix": "IllCtCl",
+  "proves": false,
+  "eyecite": "Ill. Ct. Cl.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ill. Ct. Cl. 1",
+   "2 Ill. Ct. Cl. 1",
+   "3 Ill. Ct. Cl. 1"
+  ],
+  "volumes_total": 53,
+  "volumes_on_disk": 53,
+  "cases_on_disk": 9848
+ },
+ {
+  "slug": "ind",
+  "short_name": "Ind.",
+  "full_name": "Indiana Reports",
+  "years": [
+   1848,
+   1981
+  ],
+  "jurisdictions": [
+   "Ind."
+  ],
+  "prefix": "Ind",
+  "proves": false,
+  "eyecite": "Ind.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ind. 17",
+   "2 Ind. 17",
+   "3 Ind. 1"
+  ],
+  "volumes_total": 275,
+  "volumes_on_disk": 275,
+  "cases_on_disk": 33006
+ },
+ {
+  "slug": "ind-app",
+  "short_name": "Ind. App.",
+  "full_name": "Indiana Court of Appeals Reports",
+  "years": [
+   1885,
+   1979
+  ],
+  "jurisdictions": [
+   "Ind."
+  ],
+  "prefix": "IndApp",
+  "proves": false,
+  "eyecite": "Ind. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ind. App. 1",
+   "2 Ind. App. 1",
+   "3 Ind. App. 1"
+  ],
+  "volumes_total": 182,
+  "volumes_on_disk": 182,
+  "cases_on_disk": 19252
+ },
+ {
+  "slug": "ind-l-rep",
+  "short_name": "Ind. L. Rep.",
+  "full_name": "Indiana Law Reporter",
+  "years": [
+   1871,
+   1884
+  ],
+  "jurisdictions": [
+   "Ind."
+  ],
+  "prefix": "IndLRep",
+  "proves": false,
+  "eyecite": "Ind. L. Rep.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ind. L. Rep. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 230
+ },
+ {
+  "slug": "indian-terr",
+  "short_name": "Indian Terr.",
+  "full_name": "Indian Territory Reports",
+  "years": [
+   1895,
+   1907
+  ],
+  "jurisdictions": [
+   "Okla."
+  ],
+  "prefix": "IndianTerr",
+  "proves": false,
+  "eyecite": "Indian Terr.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Indian Terr. 1",
+   "2 Indian Terr. 1",
+   "3 Indian Terr. 1"
+  ],
+  "volumes_total": 7,
+  "volumes_on_disk": 7,
+  "cases_on_disk": 575
+ },
+ {
+  "slug": "iowa",
+  "short_name": "Iowa",
+  "full_name": "Iowa Reports",
+  "years": [
+   1855,
+   1968
+  ],
+  "jurisdictions": [
+   "Iowa"
+  ],
+  "prefix": "Iowa",
+  "proves": false,
+  "eyecite": "Iowa",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Iowa 1",
+   "2 Iowa 1",
+   "3 Iowa 1"
+  ],
+  "volumes_total": 261,
+  "volumes_on_disk": 261,
+  "cases_on_disk": 39738
+ },
+ {
+  "slug": "jeff",
+  "short_name": "Jeff.",
+  "full_name": "Jefferson",
+  "years": [
+   1730,
+   1772
+  ],
+  "jurisdictions": [
+   "Va."
+  ],
+  "prefix": "Jeff",
+  "proves": false,
+  "eyecite": "Jeff.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Jefferson 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 42
+ },
+ {
+  "slug": "johns",
+  "short_name": "Johns.",
+  "full_name": "Johnson's Reports",
+  "years": [
+   1806,
+   1823
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "Johns",
+  "proves": false,
+  "eyecite": "Johns.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Johns. 1",
+   "2 Johns. 1",
+   "3 Johns. 1"
+  ],
+  "volumes_total": 20,
+  "volumes_on_disk": 20,
+  "cases_on_disk": 2794
+ },
+ {
+  "slug": "johns-cas",
+  "short_name": "Johns. Cas.",
+  "full_name": "Johnson's Cases",
+  "years": [
+   1798,
+   1810
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "JohnsCas",
+  "proves": false,
+  "eyecite": "Johns. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Johns. Cas. 1",
+   "2 Johns. Cas. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 330
+ },
+ {
+  "slug": "johns-ch",
+  "short_name": "Johns. Ch.",
+  "full_name": "Johnson's Chancery Reports",
+  "years": [
+   1814,
+   1823
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "JohnsCh",
+  "proves": false,
+  "eyecite": "Johns. Ch.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Johns. Ch. 1",
+   "2 Johns. Ch. 1",
+   "3 Johns. Ch. 1"
+  ],
+  "volumes_total": 7,
+  "volumes_on_disk": 7,
+  "cases_on_disk": 570
+ },
+ {
+  "slug": "kan",
+  "short_name": "Kan.",
+  "full_name": "Kansas Reports",
+  "years": [
+   1858,
+   2016
+  ],
+  "jurisdictions": [
+   "Kan."
+  ],
+  "prefix": "Kan",
+  "proves": false,
+  "eyecite": "Kan.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Kan. 17",
+   "2 Kan. 17",
+   "3 Kan. 17"
+  ],
+  "volumes_total": 304,
+  "volumes_on_disk": 304,
+  "cases_on_disk": 40855
+ },
+ {
+  "slug": "kan-app",
+  "short_name": "Kan. App.",
+  "full_name": "Reports of cases decided in the Courts of Appeals of the state of Kansas",
+  "years": [
+   1895,
+   1901
+  ],
+  "jurisdictions": [
+   "Kan."
+  ],
+  "prefix": "KanApp",
+  "proves": false,
+  "eyecite": "Kan. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Kan. App. 1",
+   "2 Kan. App. 1",
+   "3 Kan. App. 1"
+  ],
+  "volumes_total": 10,
+  "volumes_on_disk": 10,
+  "cases_on_disk": 1663
+ },
+ {
+  "slug": "kan-app-2d",
+  "short_name": "Kan. App. 2d",
+  "full_name": "Kansas Court of Appeals Reports",
+  "years": [
+   1977,
+   2017
+  ],
+  "jurisdictions": [
+   "Kan."
+  ],
+  "prefix": "KanApp2d",
+  "proves": false,
+  "eyecite": "Kan. App. 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Kan. App. 2d 1",
+   "2 Kan. App. 2d 1",
+   "3 Kan. App. 2d 1"
+  ],
+  "volumes_total": 53,
+  "volumes_on_disk": 53,
+  "cases_on_disk": 5695
+ },
+ {
+  "slug": "keyes",
+  "short_name": "Keyes",
+  "full_name": "Keyes' Reports",
+  "years": [
+   1863,
+   1868
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "Keyes",
+  "proves": false,
+  "eyecite": "Keyes",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Keyes 9",
+   "2 Keyes 9",
+   "3 Keyes 9"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 348
+ },
+ {
+  "slug": "kirby",
+  "short_name": "Kirby",
+  "full_name": "Connecticut Reports",
+  "years": [
+   1785,
+   1789
+  ],
+  "jurisdictions": [
+   "Conn."
+  ],
+  "prefix": "Kirby",
+  "proves": false,
+  "eyecite": "Kirby",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Kirby 1",
+   "2 Kirby 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 229
+ },
+ {
+  "slug": "ky",
+  "short_name": "Ky.",
+  "full_name": "Kentucky Reports",
+  "years": [
+   1718,
+   1951
+  ],
+  "jurisdictions": [
+   "Ky."
+  ],
+  "prefix": "Ky",
+  "proves": false,
+  "eyecite": "Ky.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ky. 1",
+   "2 Ky. 1",
+   "3 Ky. 1"
+  ],
+  "volumes_total": 314,
+  "volumes_on_disk": 314,
+  "cases_on_disk": 49159
+ },
+ {
+  "slug": "ky-op",
+  "short_name": "Ky. Op.",
+  "full_name": "Kentucky Opinions, containing the unreported opinions of the Court of Appeals",
+  "years": [
+   1861,
+   1886
+  ],
+  "jurisdictions": [
+   "Ky."
+  ],
+  "prefix": "KyOp",
+  "proves": false,
+  "eyecite": "Ky. Op.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ky. Op. 1",
+   "2 Ky. Op. 21",
+   "3 Ky. Op. 21"
+  ],
+  "volumes_total": 13,
+  "volumes_on_disk": 13,
+  "cases_on_disk": 6138
+ },
+ {
+  "slug": "l-ed-2d",
+  "short_name": "L. Ed. 2d",
+  "full_name": "United States Supreme Court Reports, Lawyers' Edition",
+  "years": [
+   2010,
+   2012
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "LEd2d",
+  "proves": false,
+  "eyecite": "L. Ed. 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "176 L. Ed. 2d 1",
+   "177 L. Ed. 2d 1",
+   "178 L. Ed. 2d 1"
+  ],
+  "volumes_total": 6,
+  "volumes_on_disk": 6,
+  "cases_on_disk": 18379
+ },
+ {
+  "slug": "la",
+  "short_name": "La.",
+  "full_name": "Louisiana Reports",
+  "years": [
+   1830,
+   1972
+  ],
+  "jurisdictions": [
+   "La."
+  ],
+  "prefix": "La",
+  "proves": false,
+  "eyecite": "La.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 La. 1",
+   "2 La. 1",
+   "3 La. 1"
+  ],
+  "volumes_total": 179,
+  "volumes_on_disk": 179,
+  "cases_on_disk": 29277
+ },
+ {
+  "slug": "la-ann",
+  "short_name": "La. Ann.",
+  "full_name": "Louisiana Annual Reports",
+  "years": [
+   1846,
+   1900
+  ],
+  "jurisdictions": [
+   "La."
+  ],
+  "prefix": "LaAnn",
+  "proves": false,
+  "eyecite": "La. Ann.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 La. Ann. 1",
+   "2 La. Ann. 1",
+   "3 La. Ann. 1"
+  ],
+  "volumes_total": 59,
+  "volumes_on_disk": 59,
+  "cases_on_disk": 17300
+ },
+ {
+  "slug": "la-app",
+  "short_name": "La. App.",
+  "full_name": "Louisiana Court of Appeals Reports",
+  "years": [
+   1920,
+   1932
+  ],
+  "jurisdictions": [
+   "La."
+  ],
+  "prefix": "LaApp",
+  "proves": false,
+  "eyecite": "La. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 La. App. 1",
+   "2 La. App. 1",
+   "3 La. App. 1"
+  ],
+  "volumes_total": 19,
+  "volumes_on_disk": 19,
+  "cases_on_disk": 5277
+ },
+ {
+  "slug": "lans",
+  "short_name": "Lans.",
+  "full_name": "Lansing's Reports",
+  "years": [
+   1867,
+   1873
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "Lans",
+  "proves": false,
+  "eyecite": "Lans.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Lans. 1",
+   "2 Lans. 1",
+   "3 Lans. 1"
+  ],
+  "volumes_total": 7,
+  "volumes_on_disk": 7,
+  "cases_on_disk": 627
+ },
+ {
+  "slug": "lans-ch",
+  "short_name": "Lans. Ch.",
+  "full_name": "Lansing's Chancery Reports",
+  "years": [
+   1824,
+   1826
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "LansCh",
+  "proves": false,
+  "eyecite": "Lans. Ch.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Lans. Ch. 5"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 4
+ },
+ {
+  "slug": "law-times-ns",
+  "short_name": "Law Times (N.S.)",
+  "full_name": "Law Times (New Series)",
+  "years": [
+   1876,
+   1879
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "LawTimesNS",
+  "proves": false,
+  "eyecite": "Law Times (N.S.)",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Law Times (N.S.) 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 64
+ },
+ {
+  "slug": "liquor-tax-rep",
+  "short_name": "Liquor Tax Rep.",
+  "full_name": "Liquor Tax Law Reports",
+  "years": [
+   1896,
+   1905
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "LiquorTaxRep",
+  "proves": false,
+  "eyecite": "Liquor Tax Rep.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Liquor Tax Rep. 1",
+   "2 Liquor Tax Rep. 1",
+   "3 Liquor Tax Rep. 1"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 643
+ },
+ {
+  "slug": "lock-rev-cas",
+  "short_name": "Lock. Rev. Cas.",
+  "full_name": "Lockwood's Reversed Cases",
+  "years": [
+   1799,
+   1836
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "LockRevCas",
+  "proves": false,
+  "eyecite": "Lock. Rev. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Lock. Rev. Cas. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 250
+ },
+ {
+  "slug": "mann-unrep-cas",
+  "short_name": "Mann. Unrep. Cas.",
+  "full_name": "Unreported cases heard and determined by the Supreme Court of Louisiana, from January 8, 1877, to April, 1880",
+  "years": [
+   1880,
+   1880
+  ],
+  "jurisdictions": [
+   "La."
+  ],
+  "prefix": "MannUnrepCas",
+  "proves": false,
+  "eyecite": "Mann. Unrep. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mann. Unrep. Cas. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 461
+ },
+ {
+  "slug": "mart-ns",
+  "short_name": "Mart. (n.s.)",
+  "full_name": "Martin (Louisiana Term Reports)",
+  "years": [
+   1821,
+   1830
+  ],
+  "jurisdictions": [
+   "La."
+  ],
+  "prefix": "Martns",
+  "proves": false,
+  "eyecite": "Mart. (N.S.)",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mart. (n.s.) 1",
+   "2 Mart. (n.s.) 1",
+   "3 Mart. (n.s.) 1"
+  ],
+  "volumes_total": 8,
+  "volumes_on_disk": 8,
+  "cases_on_disk": 1374
+ },
+ {
+  "slug": "mart-os",
+  "short_name": "Mart. (o.s.)",
+  "full_name": "Martin (Louisiana Term Reports)",
+  "years": [
+   1809,
+   1830
+  ],
+  "jurisdictions": [
+   "La."
+  ],
+  "prefix": "Martos",
+  "proves": false,
+  "eyecite": "Mart.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mart. (o.s.) 1",
+   "2 Mart. (o.s.) 10",
+   "3 Mart. (o.s.) 2"
+  ],
+  "volumes_total": 12,
+  "volumes_on_disk": 12,
+  "cases_on_disk": 1109
+ },
+ {
+  "slug": "mass",
+  "short_name": "Mass.",
+  "full_name": "Massachusetts Reports",
+  "years": [
+   1768,
+   2017
+  ],
+  "jurisdictions": [
+   "Mass."
+  ],
+  "prefix": "Mass",
+  "proves": false,
+  "eyecite": "Mass.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mass. 1",
+   "2 Mass. 1",
+   "3 Mass. 1"
+  ],
+  "volumes_total": 477,
+  "volumes_on_disk": 477,
+  "cases_on_disk": 61196
+ },
+ {
+  "slug": "mass-app-ct",
+  "short_name": "Mass. App. Ct.",
+  "full_name": "Massachusetts Appeals Court Reports",
+  "years": [
+   1972,
+   2017
+  ],
+  "jurisdictions": [
+   "Mass."
+  ],
+  "prefix": "MassAppCt",
+  "proves": false,
+  "eyecite": "Mass. App. Ct.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mass. App. Ct. 1",
+   "2 Mass. App. Ct. 1",
+   "3 Mass. App. Ct. 1"
+  ],
+  "volumes_total": 90,
+  "volumes_on_disk": 90,
+  "cases_on_disk": 12415
+ },
+ {
+  "slug": "mass-app-dec",
+  "short_name": "Mass. App. Dec.",
+  "full_name": "Massachusetts Appellate Decisions",
+  "years": [
+   1934,
+   1977
+  ],
+  "jurisdictions": [
+   "Mass."
+  ],
+  "prefix": "MassAppDec",
+  "proves": false,
+  "eyecite": "Mass. App. Dec.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mass. App. Dec. 1",
+   "2 Mass. App. Dec. 1",
+   "3 Mass. App. Dec. 1"
+  ],
+  "volumes_total": 59,
+  "volumes_on_disk": 59,
+  "cases_on_disk": 2261
+ },
+ {
+  "slug": "mass-app-div",
+  "short_name": "Mass. App. Div.",
+  "full_name": "Reports of Massachusetts Appellate Division",
+  "years": [
+   1936,
+   1950
+  ],
+  "jurisdictions": [
+   "Mass."
+  ],
+  "prefix": "MassAppDiv",
+  "proves": false,
+  "eyecite": "Mass. App. Div.",
+  "parsed": true,
+  "ambiguous": true,
+  "samples": [
+   "1 Mass. App. Div. 1",
+   "2 Mass. App. Div. 1",
+   "3 Mass. App. Div. 2"
+  ],
+  "volumes_total": 15,
+  "volumes_on_disk": 15,
+  "cases_on_disk": 1185
+ },
+ {
+  "slug": "mass-app-div-annual",
+  "short_name": "Mass. App. Div.",
+  "full_name": "Reports of Massachusetts Appellate Division (Annual)",
+  "years": [
+   1980,
+   2015
+  ],
+  "jurisdictions": [
+   "Mass."
+  ],
+  "prefix": "MassAppDivAnnual",
+  "proves": false,
+  "eyecite": "Mass. App. Div.",
+  "parsed": true,
+  "ambiguous": true,
+  "samples": [
+   "1980 Mass. App. Div. 1",
+   "1981 Mass. App. Div. 1",
+   "1982 Mass. App. Div. 1"
+  ],
+  "volumes_total": 36,
+  "volumes_on_disk": 36,
+  "cases_on_disk": 3130
+ },
+ {
+  "slug": "mass-l-rptr",
+  "short_name": "Mass. L. Rptr.",
+  "full_name": "The Massachusetts law reporter.",
+  "years": [
+   1960,
+   2017
+  ],
+  "jurisdictions": [
+   "Mass."
+  ],
+  "prefix": "MassLRptr",
+  "proves": false,
+  "eyecite": "Mass. L. Rptr.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "2 Mass. L. Rptr. 1",
+   "3 Mass. L. Rptr. 1",
+   "4 Mass. L. Rptr. 1"
+  ],
+  "volumes_total": 42,
+  "volumes_on_disk": 42,
+  "cases_on_disk": 7677
+ },
+ {
+  "slug": "mass-supp",
+  "short_name": "Mass. Supp.",
+  "full_name": "Massachusetts Reports Supplement",
+  "years": [
+   1979,
+   1983
+  ],
+  "jurisdictions": [
+   "Mass."
+  ],
+  "prefix": "MassSupp",
+  "proves": false,
+  "eyecite": "Mass. Supp.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mass. Supp. 430",
+   "2 Mass. Supp. 1",
+   "3 Mass. Supp. 1"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 564
+ },
+ {
+  "slug": "mccahon",
+  "short_name": "McCahon",
+  "full_name": "Reports of cases determined in the Supreme court of the territory of Kansas (McCahon)",
+  "years": [
+   1858,
+   1868
+  ],
+  "jurisdictions": [
+   "Kan."
+  ],
+  "prefix": "McCahon",
+  "proves": false,
+  "eyecite": "McCahon",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 McCahon 21"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 35
+ },
+ {
+  "slug": "mcgl",
+  "short_name": "McGl.",
+  "full_name": "Reports of cases argued and determined in the various Courts of Appeal of the state of Louisiana (McGloin)",
+  "years": [
+   1881,
+   1884
+  ],
+  "jurisdictions": [
+   "La."
+  ],
+  "prefix": "McGl",
+  "proves": false,
+  "eyecite": "McGl.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 McGl. 1",
+   "2 McGl. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 195
+ },
+ {
+  "slug": "mcgrath",
+  "short_name": "McGrath",
+  "full_name": "Mandamus cases decided in the Supreme court of Michigan",
+  "years": [
+   1843,
+   1898
+  ],
+  "jurisdictions": [
+   "Mich."
+  ],
+  "prefix": "McGrath",
+  "proves": false,
+  "eyecite": "McGrath",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 McGrath 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 1677
+ },
+ {
+  "slug": "md",
+  "short_name": "Md.",
+  "full_name": "Maryland Reports",
+  "years": [
+   1851,
+   2017
+  ],
+  "jurisdictions": [
+   "Md."
+  ],
+  "prefix": "Md",
+  "proves": false,
+  "eyecite": "Md.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Md. 1",
+   "2 Md. 1",
+   "3 Md. 1"
+  ],
+  "volumes_total": 456,
+  "volumes_on_disk": 456,
+  "cases_on_disk": 29044
+ },
+ {
+  "slug": "md-app",
+  "short_name": "Md. App.",
+  "full_name": "Maryland Appellate Reports",
+  "years": [
+   1967,
+   2017
+  ],
+  "jurisdictions": [
+   "Md."
+  ],
+  "prefix": "MdApp",
+  "proves": false,
+  "eyecite": "Md. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Md. App. 1",
+   "2 Md. App. 1",
+   "3 Md. App. 1"
+  ],
+  "volumes_total": 234,
+  "volumes_on_disk": 234,
+  "cases_on_disk": 10147
+ },
+ {
+  "slug": "md-ch",
+  "short_name": "Md. Ch.",
+  "full_name": "Reports of cases decided in the High Court of Chancery of Maryland : containing cases from the year 1847 to [1854]",
+  "years": [
+   1841,
+   1853
+  ],
+  "jurisdictions": [
+   "Md."
+  ],
+  "prefix": "MdCh",
+  "proves": false,
+  "eyecite": "Md. Ch.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Md. Ch. 13",
+   "2 Md. Ch. 1",
+   "3 Md. Ch. 13"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 290
+ },
+ {
+  "slug": "me",
+  "short_name": "Me.",
+  "full_name": "Maine Reports",
+  "years": [
+   1820,
+   1965
+  ],
+  "jurisdictions": [
+   "Me."
+  ],
+  "prefix": "Me",
+  "proves": false,
+  "eyecite": "Me.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Me. 1",
+   "2 Me. 1",
+   "3 Me. 1"
+  ],
+  "volumes_total": 161,
+  "volumes_on_disk": 161,
+  "cases_on_disk": 16999
+ },
+ {
+  "slug": "mich",
+  "short_name": "Mich.",
+  "full_name": "Michigan Reports",
+  "years": [
+   1841,
+   2016
+  ],
+  "jurisdictions": [
+   "Mich."
+  ],
+  "prefix": "Mich",
+  "proves": false,
+  "eyecite": "Mich.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mich. 1",
+   "2 Mich. 81",
+   "3 Mich. 1"
+  ],
+  "volumes_total": 499,
+  "volumes_on_disk": 499,
+  "cases_on_disk": 47371
+ },
+ {
+  "slug": "mich-app",
+  "short_name": "Mich. App.",
+  "full_name": "Michigan appeals reports; cases decided in the Michigan Court of Appeals.",
+  "years": [
+   1888,
+   2016
+  ],
+  "jurisdictions": [
+   "Mich."
+  ],
+  "prefix": "MichApp",
+  "proves": false,
+  "eyecite": "Mich. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mich. App. 1",
+   "2 Mich. App. 1",
+   "3 Mich. App. 1"
+  ],
+  "volumes_total": 317,
+  "volumes_on_disk": 317,
+  "cases_on_disk": 26575
+ },
+ {
+  "slug": "mich-np-r",
+  "short_name": "Mich. N.P. R.",
+  "full_name": "The Michigan Nisi Prius Reports",
+  "years": [
+   1864,
+   1871
+  ],
+  "jurisdictions": [
+   "Mich."
+  ],
+  "prefix": "MichNPR",
+  "proves": false,
+  "eyecite": "Mich. N.P.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mich. N.P. R. 5",
+   "2 Mich. N.P. R. 3"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 368
+ },
+ {
+  "slug": "mich-pr",
+  "short_name": "Mich. Pr.",
+  "full_name": "Practice reports. Cases decided in the Supreme court of Michigan in 1896, in which written opinions were not filed.",
+  "years": [
+   1896,
+   1896
+  ],
+  "jurisdictions": [
+   "Mich."
+  ],
+  "prefix": "MichPr",
+  "proves": false,
+  "eyecite": "Mich. Pr.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mich. Pr. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 76
+ },
+ {
+  "slug": "miles",
+  "short_name": "Miles",
+  "full_name": "Reports of cases determined in the district court for the city and county of Philadelphia",
+  "years": [
+   1825,
+   1842
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Miles",
+  "proves": false,
+  "eyecite": "Miles",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Miles 9",
+   "2 Miles 13"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 318
+ },
+ {
+  "slug": "mills-surr",
+  "short_name": "Mills Surr.",
+  "full_name": "Mills' Surrogate's Reports",
+  "years": [
+   1890,
+   1917
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "MillsSurr",
+  "proves": false,
+  "eyecite": "Mills Surr.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mills Surr. 1",
+   "2 Mills Surr. 1",
+   "3 Mills Surr. 1"
+  ],
+  "volumes_total": 18,
+  "volumes_on_disk": 18,
+  "cases_on_disk": 1969
+ },
+ {
+  "slug": "minn",
+  "short_name": "Minn.",
+  "full_name": "Minnesota Reports",
+  "years": [
+   1830,
+   1982
+  ],
+  "jurisdictions": [
+   "Minn."
+  ],
+  "prefix": "Minn",
+  "proves": false,
+  "eyecite": "Minn.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Minn. 17",
+   "2 Minn. 13",
+   "3 Minn. 17"
+  ],
+  "volumes_total": 312,
+  "volumes_on_disk": 312,
+  "cases_on_disk": 34141
+ },
+ {
+  "slug": "minor",
+  "short_name": "Minor",
+  "full_name": "Minor",
+  "years": [
+   1820,
+   1826
+  ],
+  "jurisdictions": [
+   "Ala."
+  ],
+  "prefix": "Minor",
+  "proves": false,
+  "eyecite": "Minor",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Minor 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 241
+ },
+ {
+  "slug": "misc",
+  "short_name": "Misc.",
+  "full_name": "New York Miscellaneous Reports",
+  "years": [
+   1808,
+   1955
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "Misc",
+  "proves": false,
+  "eyecite": "Misc.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Misc. 1",
+   "2 Misc. 1",
+   "3 Misc. 1"
+  ],
+  "volumes_total": 208,
+  "volumes_on_disk": 208,
+  "cases_on_disk": 47132
+ },
+ {
+  "slug": "misc2d",
+  "short_name": "Misc.2d",
+  "full_name": "New York Miscellaneous Reports",
+  "years": [
+   1878,
+   2003
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "Misc2d",
+  "proves": false,
+  "eyecite": "Misc. 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Misc. 2d 1",
+   "2 Misc. 2d 1",
+   "3 Misc. 2d 1"
+  ],
+  "volumes_total": 196,
+  "volumes_on_disk": 196,
+  "cases_on_disk": 49106
+ },
+ {
+  "slug": "misc3d",
+  "short_name": "Misc.3d",
+  "full_name": "New York Miscellaneous Reports",
+  "years": [
+   2002,
+   2017
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "Misc3d",
+  "proves": false,
+  "eyecite": "Misc. 3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Misc. 3d 1",
+   "2 Misc. 3d 1",
+   "3 Misc. 3d 1"
+  ],
+  "volumes_total": 57,
+  "volumes_on_disk": 57,
+  "cases_on_disk": 7267
+ },
+ {
+  "slug": "miss",
+  "short_name": "Miss.",
+  "full_name": "Mississippi Reports",
+  "years": [
+   1818,
+   1966
+  ],
+  "jurisdictions": [
+   "Miss."
+  ],
+  "prefix": "Miss",
+  "proves": false,
+  "eyecite": "Miss.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Miss. 1",
+   "2 Miss. 17",
+   "3 Miss. 601"
+  ],
+  "volumes_total": 254,
+  "volumes_on_disk": 254,
+  "cases_on_disk": 25935
+ },
+ {
+  "slug": "miss-dec",
+  "short_name": "Miss. Dec.",
+  "full_name": "Mississippi Decisions: containing the unreported opinions of the Supreme Court of Mississippi",
+  "years": [
+   1861,
+   1887
+  ],
+  "jurisdictions": [
+   "Miss."
+  ],
+  "prefix": "MissDec",
+  "proves": false,
+  "eyecite": "Miss. Dec.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Miss. Dec. 1",
+   "2 Miss. Dec. 11"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 199
+ },
+ {
+  "slug": "miss-s-m-ch",
+  "short_name": "Miss. (S. & M. Ch.)",
+  "full_name": "Reports of cases argued and determined in the superior court of chancery of the state of mississippi",
+  "years": [
+   1840,
+   1844
+  ],
+  "jurisdictions": [
+   "Miss."
+  ],
+  "prefix": "MissSMCh",
+  "proves": false,
+  "eyecite": "S. & M.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Miss. (S. & M. Ch.) 17"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 70
+ },
+ {
+  "slug": "mj",
+  "short_name": "M.J.",
+  "full_name": "West's Military Justice Reporter",
+  "years": [
+   1974,
+   2017
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "MJ",
+  "proves": false,
+  "eyecite": "M.J.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 M.J. 1",
+   "2 M.J. 1",
+   "3 M.J. 1"
+  ],
+  "volumes_total": 76,
+  "volumes_on_disk": 76,
+  "cases_on_disk": 13498
+ },
+ {
+  "slug": "mo",
+  "short_name": "Mo.",
+  "full_name": "Missouri Reports",
+  "years": [
+   1821,
+   1956
+  ],
+  "jurisdictions": [
+   "Mo."
+  ],
+  "prefix": "Mo",
+  "proves": false,
+  "eyecite": "Mo.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mo. 1",
+   "2 Mo. 3",
+   "3 Mo. 1"
+  ],
+  "volumes_total": 365,
+  "volumes_on_disk": 365,
+  "cases_on_disk": 30741
+ },
+ {
+  "slug": "mo-app",
+  "short_name": "Mo. App.",
+  "full_name": "Missouri Appeal Reports",
+  "years": [
+   1876,
+   1994
+  ],
+  "jurisdictions": [
+   "Mo."
+  ],
+  "prefix": "MoApp",
+  "proves": false,
+  "eyecite": "Mo. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mo. App. 1",
+   "2 Mo. App. 1",
+   "3 Mo. App. 1"
+  ],
+  "volumes_total": 241,
+  "volumes_on_disk": 241,
+  "cases_on_disk": 24268
+ },
+ {
+  "slug": "monaghan",
+  "short_name": "Monaghan",
+  "full_name": "Cases in the Supreme Court of Pennsylvania; being those cases not designated to be reported",
+  "years": [
+   1853,
+   1891
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Monaghan",
+  "proves": false,
+  "eyecite": "Monag.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Monag. 1",
+   "2 Monag. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 295
+ },
+ {
+  "slug": "mont",
+  "short_name": "Mont.",
+  "full_name": "Montana Reports",
+  "years": [
+   1868,
+   2017
+  ],
+  "jurisdictions": [
+   "Mont."
+  ],
+  "prefix": "Mont",
+  "proves": false,
+  "eyecite": "Mont.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mont. 21",
+   "2 Mont. 15",
+   "3 Mont. 15"
+  ],
+  "volumes_total": 389,
+  "volumes_on_disk": 389,
+  "cases_on_disk": 27889
+ },
+ {
+  "slug": "mor-st-cas",
+  "short_name": "Mor. St. Cas.",
+  "full_name": "Mississippi State Cases; being criminal cases decided in the High court of errors and appeals",
+  "years": [
+   1872,
+   1872
+  ],
+  "jurisdictions": [
+   "Miss."
+  ],
+  "prefix": "MorStCas",
+  "proves": false,
+  "eyecite": "Morr. St. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Mor. St. Cas. 1",
+   "2 Mor. St. Cas. 1037"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 253
+ },
+ {
+  "slug": "morris",
+  "short_name": "Morris",
+  "full_name": "Reports of cases argued and Determined in the Supreme Court of Iowa",
+  "years": [
+   1839,
+   1846
+  ],
+  "jurisdictions": [
+   "Iowa"
+  ],
+  "prefix": "Morris",
+  "proves": false,
+  "eyecite": "Morris",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Morris 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 214
+ },
+ {
+  "slug": "myrick",
+  "short_name": "Myrick",
+  "full_name": "Reports of Cases in the Probate Court of the City and County of San Francisco, from January 1, 1872, to December 31, 1879, Milton H. Myrick, Probate Judge",
+  "years": [
+   1872,
+   1879
+  ],
+  "jurisdictions": [
+   "Cal."
+  ],
+  "prefix": "Myrick",
+  "proves": false,
+  "eyecite": "Myrick",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Myrick 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 122
+ },
+ {
+  "slug": "n-chip",
+  "short_name": "N. Chip.",
+  "full_name": "Chipman, N.",
+  "years": [
+   1780,
+   1791
+  ],
+  "jurisdictions": [
+   "Vt."
+  ],
+  "prefix": "NChip",
+  "proves": false,
+  "eyecite": "N. Chip.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N. Chip. 9"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 25
+ },
+ {
+  "slug": "n-mar-i",
+  "short_name": "N. Mar. I.",
+  "full_name": "Northern Mariana Islands Reporter",
+  "years": [
+   1989,
+   1999
+  ],
+  "jurisdictions": [
+   "N. Mar. I."
+  ],
+  "prefix": "NMarI",
+  "proves": false,
+  "eyecite": "N. Mar. I.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N. Mar. I. 1",
+   "2 N. Mar. I. 1",
+   "3 N. Mar. I. 1"
+  ],
+  "volumes_total": 5,
+  "volumes_on_disk": 5,
+  "cases_on_disk": 251
+ },
+ {
+  "slug": "n-mar-i-commw",
+  "short_name": "N. Mar. I. Commw.",
+  "full_name": "Northern Mariana Islands Commonwealth Reporter",
+  "years": [
+   1979,
+   1989
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "NMarICommw",
+  "proves": false,
+  "eyecite": "N. Mar. I. Commw.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N. Mar. I. Commw. 1",
+   "2 N. Mar. I. Commw. 1",
+   "3 N. Mar. I. Commw. 1"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 291
+ },
+ {
+  "slug": "navajo-rptr",
+  "short_name": "Navajo Rptr.",
+  "full_name": "Navajo Reporter",
+  "years": [
+   1969,
+   2006
+  ],
+  "jurisdictions": [
+   "Navajo Nation"
+  ],
+  "prefix": "NavajoRptr",
+  "proves": false,
+  "eyecite": "Navajo Rptr.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Navajo Rptr. 1",
+   "2 Navajo Rptr. 1",
+   "3 Navajo Rptr. 1"
+  ],
+  "volumes_total": 8,
+  "volumes_on_disk": 8,
+  "cases_on_disk": 695
+ },
+ {
+  "slug": "nc",
+  "short_name": "N.C.",
+  "full_name": "North Carolina Reports",
+  "years": [
+   1778,
+   2017
+  ],
+  "jurisdictions": [
+   "N.C."
+  ],
+  "prefix": "NC",
+  "proves": false,
+  "eyecite": "N.C.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.C. 1",
+   "1 N.C. 1",
+   "1 N.C. 3"
+  ],
+  "volumes_total": 374,
+  "volumes_on_disk": 374,
+  "cases_on_disk": 70672
+ },
+ {
+  "slug": "nc-app",
+  "short_name": "N.C. App.",
+  "full_name": "North Carolina Court of Appeals Reports",
+  "years": [
+   1963,
+   2014
+  ],
+  "jurisdictions": [
+   "N.C."
+  ],
+  "prefix": "NCApp",
+  "proves": false,
+  "eyecite": "N.C. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.C. App. 1",
+   "2 N.C. App. 1",
+   "3 N.C. App. 1"
+  ],
+  "volumes_total": 236,
+  "volumes_on_disk": 236,
+  "cases_on_disk": 26755
+ },
+ {
+  "slug": "nd",
+  "short_name": "N.D.",
+  "full_name": "North Dakota Reports",
+  "years": [
+   1807,
+   1953
+  ],
+  "jurisdictions": [
+   "N.D."
+  ],
+  "prefix": "ND",
+  "proves": false,
+  "eyecite": "N.D.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.D. 1",
+   "2 N.D. 1",
+   "3 N.D. 1"
+  ],
+  "volumes_total": 79,
+  "volumes_on_disk": 79,
+  "cases_on_disk": 6467
+ },
+ {
+  "slug": "ne2d",
+  "short_name": "N.E.2d",
+  "full_name": "North Eastern Reporter 2d",
+  "years": [
+   1978,
+   2014
+  ],
+  "jurisdictions": [
+   "Ind.",
+   "Regional"
+  ],
+  "prefix": "NE2d",
+  "proves": false,
+  "eyecite": "N.E.2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "384 N.E.2d 152",
+   "385 N.E.2d 191",
+   "386 N.E.2d 174"
+  ],
+  "volumes_total": 616,
+  "volumes_on_disk": 616,
+  "cases_on_disk": 29064
+ },
+ {
+  "slug": "ne3d",
+  "short_name": "N.E.3d",
+  "full_name": "North Eastern Reporter 3d",
+  "years": [
+   2000,
+   2019
+  ],
+  "jurisdictions": [
+   "Ind.",
+   "Regional"
+  ],
+  "prefix": "NE3d",
+  "proves": false,
+  "eyecite": "N.E.3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.E.3d 131",
+   "2 N.E.3d 1",
+   "3 N.E.3d 1"
+  ],
+  "volumes_total": 130,
+  "volumes_on_disk": 130,
+  "cases_on_disk": 26115
+ },
+ {
+  "slug": "neb",
+  "short_name": "Neb.",
+  "full_name": "Nebraska Reports",
+  "years": [
+   1871,
+   2008
+  ],
+  "jurisdictions": [
+   "Neb."
+  ],
+  "prefix": "Neb",
+  "proves": false,
+  "eyecite": "Neb.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Neb. 3",
+   "2 Neb. 1",
+   "3 Neb. 17"
+  ],
+  "volumes_total": 274,
+  "volumes_on_disk": 274,
+  "cases_on_disk": 37078
+ },
+ {
+  "slug": "neb-app",
+  "short_name": "Neb. App.",
+  "full_name": "Nebraska Court of Appeals Reports",
+  "years": [
+   1992,
+   2007
+  ],
+  "jurisdictions": [
+   "Neb."
+  ],
+  "prefix": "NebApp",
+  "proves": false,
+  "eyecite": "Neb. Ct. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Neb. App. 1",
+   "2 Neb. App. 1",
+   "3 Neb. App. 1"
+  ],
+  "volumes_total": 15,
+  "volumes_on_disk": 15,
+  "cases_on_disk": 1400
+ },
+ {
+  "slug": "nev",
+  "short_name": "Nev.",
+  "full_name": "Nevada Reports",
+  "years": [
+   1865,
+   2013
+  ],
+  "jurisdictions": [
+   "Nev."
+  ],
+  "prefix": "Nev",
+  "proves": false,
+  "eyecite": "Nev.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Nev. 17",
+   "2 Nev. 9",
+   "3 Nev. 21"
+  ],
+  "volumes_total": 141,
+  "volumes_on_disk": 141,
+  "cases_on_disk": 11495
+ },
+ {
+  "slug": "nh",
+  "short_name": "N.H.",
+  "full_name": "New Hampshire Reports",
+  "years": [
+   1816,
+   2017
+  ],
+  "jurisdictions": [
+   "N.H."
+  ],
+  "prefix": "NH",
+  "proves": false,
+  "eyecite": "N.H.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.H. 9",
+   "2 N.H. 9",
+   "3 N.H. 9"
+  ],
+  "volumes_total": 169,
+  "volumes_on_disk": 169,
+  "cases_on_disk": 21243
+ },
+ {
+  "slug": "nj",
+  "short_name": "N.J.",
+  "full_name": "New Jersey Reports",
+  "years": [
+   1878,
+   2018
+  ],
+  "jurisdictions": [
+   "N.J."
+  ],
+  "prefix": "NJ",
+  "proves": false,
+  "eyecite": "N.J.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.J. 1",
+   "2 N.J. 1",
+   "3 N.J. 1"
+  ],
+  "volumes_total": 231,
+  "volumes_on_disk": 231,
+  "cases_on_disk": 38891
+ },
+ {
+  "slug": "nj-eq",
+  "short_name": "N.J. Eq.",
+  "full_name": "New Jersey Equity Reports",
+  "years": [
+   1830,
+   1948
+  ],
+  "jurisdictions": [
+   "N.J."
+  ],
+  "prefix": "NJEq",
+  "proves": false,
+  "eyecite": "N.J. Eq.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.J. Eq. 1",
+   "2 N.J. Eq. 1",
+   "3 N.J. Eq. 9"
+  ],
+  "volumes_total": 142,
+  "volumes_on_disk": 142,
+  "cases_on_disk": 16467
+ },
+ {
+  "slug": "nj-manumission",
+  "short_name": "N.J. (Manumission)",
+  "full_name": "Cases Adjudged in the Supreme Court of New-Jersey Relative to the Manumission of Negroes and Others Holden in Bondage",
+  "years": [
+   1775,
+   1793
+  ],
+  "jurisdictions": [
+   "N.J."
+  ],
+  "prefix": "NJManumission",
+  "proves": false,
+  "eyecite": "N.J. (Manumission)",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.J. (Manumission) 7"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 30
+ },
+ {
+  "slug": "nj-misc",
+  "short_name": "N.J. Misc.",
+  "full_name": "New Jersey Miscellaneous Reports",
+  "years": [
+   1908,
+   1949
+  ],
+  "jurisdictions": [
+   "N.J."
+  ],
+  "prefix": "NJMisc",
+  "proves": false,
+  "eyecite": "N.J. Misc.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.J. Misc. 1",
+   "2 N.J. Misc. 1",
+   "3 N.J. Misc. 1"
+  ],
+  "volumes_total": 26,
+  "volumes_on_disk": 26,
+  "cases_on_disk": 7126
+ },
+ {
+  "slug": "nj-super",
+  "short_name": "N.J. Super.",
+  "full_name": "New Jersey Superior Court Reports",
+  "years": [
+   1944,
+   2018
+  ],
+  "jurisdictions": [
+   "N.J."
+  ],
+  "prefix": "NJSuper",
+  "proves": false,
+  "eyecite": "N.J. Super.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.J. Super. 1",
+   "2 N.J. Super. 1",
+   "3 N.J. Super. 1"
+  ],
+  "volumes_total": 452,
+  "volumes_on_disk": 452,
+  "cases_on_disk": 27271
+ },
+ {
+  "slug": "nj-tax",
+  "short_name": "N.J. Tax",
+  "full_name": "New Jersey Tax Court Reports",
+  "years": [
+   1979,
+   2015
+  ],
+  "jurisdictions": [
+   "N.J."
+  ],
+  "prefix": "NJTax",
+  "proves": false,
+  "eyecite": "N.J. Tax",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.J. Tax. 1",
+   "2 N.J. Tax 1",
+   "3 N.J. Tax 1"
+  ],
+  "volumes_total": 28,
+  "volumes_on_disk": 28,
+  "cases_on_disk": 1543
+ },
+ {
+  "slug": "njl",
+  "short_name": "N.J.L.",
+  "full_name": "New Jersey Law Reports",
+  "years": [
+   1789,
+   1948
+  ],
+  "jurisdictions": [
+   "N.J."
+  ],
+  "prefix": "NJL",
+  "proves": false,
+  "eyecite": "N.J.L.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.J.L. 1",
+   "2 N.J.L. 5",
+   "3 N.J.L. 405"
+  ],
+  "volumes_total": 137,
+  "volumes_on_disk": 137,
+  "cases_on_disk": 21379
+ },
+ {
+  "slug": "nm",
+  "short_name": "N.M.",
+  "full_name": "New Mexico Reports",
+  "years": [
+   1852,
+   2011
+  ],
+  "jurisdictions": [
+   "N.M."
+  ],
+  "prefix": "NM",
+  "proves": false,
+  "eyecite": "N.M.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.M. 1",
+   "2 N.M. 1",
+   "3 N.M. 33"
+  ],
+  "volumes_total": 150,
+  "volumes_on_disk": 150,
+  "cases_on_disk": 17544
+ },
+ {
+  "slug": "nm-app",
+  "short_name": "N.M. App.",
+  "full_name": "New Mexico Appellate Reports",
+  "years": [
+   2011,
+   2016
+  ],
+  "jurisdictions": [
+   "N.M."
+  ],
+  "prefix": "NMApp",
+  "proves": false,
+  "eyecite": "NMCA",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "2011-NMCA-108",
+   "2012-NMCA-061",
+   "2014-NMCA-050"
+  ],
+  "volumes_total": 10,
+  "volumes_on_disk": 10,
+  "cases_on_disk": 793
+ },
+ {
+  "slug": "nw2d",
+  "short_name": "N.W.2d",
+  "full_name": "North Western Reporter 2d",
+  "years": [
+   1952,
+   2019
+  ],
+  "jurisdictions": [
+   "Iowa",
+   "Minn.",
+   "N.D.",
+   "Regional",
+   "S.D.",
+   "Wis."
+  ],
+  "prefix": "NW2d",
+  "proves": false,
+  "eyecite": "N.W.2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "56 N.W.2d 208",
+   "57 N.W.2d 1",
+   "58 N.W.2d 76"
+  ],
+  "volumes_total": 877,
+  "volumes_on_disk": 877,
+  "cases_on_disk": 63001
+ },
+ {
+  "slug": "ny",
+  "short_name": "N.Y.",
+  "full_name": "New York Reports",
+  "years": [
+   1800,
+   1997
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "NY",
+  "proves": false,
+  "eyecite": "N.Y.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.Y. 17",
+   "2 N.Y. 9",
+   "3 N.Y. 9"
+  ],
+  "volumes_total": 309,
+  "volumes_on_disk": 309,
+  "cases_on_disk": 57524
+ },
+ {
+  "slug": "ny-2d",
+  "short_name": "N.Y. 2d",
+  "full_name": "New York Reports",
+  "years": [
+   1956,
+   2003
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "NY2d",
+  "proves": false,
+  "eyecite": "N.Y.2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.Y.2d 1",
+   "2 N.Y.2d 1",
+   "3 N.Y.2d 1"
+  ],
+  "volumes_total": 100,
+  "volumes_on_disk": 100,
+  "cases_on_disk": 31131
+ },
+ {
+  "slug": "ny-city-ct-rep",
+  "short_name": "N.Y. City Ct. Rep.",
+  "full_name": "City Court Reports",
+  "years": [
+   1864,
+   1889
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "NYCityCtRep",
+  "proves": false,
+  "eyecite": "N.Y. City Ct. Rep.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.Y. City Ct. Rep. 1",
+   "2 N.Y. City Ct. Rep. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 355
+ },
+ {
+  "slug": "ny-crim",
+  "short_name": "N.Y. Crim.",
+  "full_name": "New York Criminal Reports",
+  "years": [
+   1810,
+   1924
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "NYCrim",
+  "proves": false,
+  "eyecite": "N.Y. Crim.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.Y. Crim. 1",
+   "2 N.Y. Crim. 1",
+   "3 N.Y. Crim. 1"
+  ],
+  "volumes_total": 41,
+  "volumes_on_disk": 41,
+  "cases_on_disk": 3004
+ },
+ {
+  "slug": "ny-proc-ct-ass",
+  "short_name": "N.Y. Proc. Ct. Ass.",
+  "full_name": "Proceedings of the General Court of Assizes held in the city of New York, October 6,1680, to October 6, 1682",
+  "years": [
+   1682,
+   1682
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "NYProcCtAss",
+  "proves": false,
+  "eyecite": "N.Y. Proc. Ct. Ass.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.Y. Proc. Ct. Ass. 5"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 8
+ },
+ {
+  "slug": "ny-st-rep",
+  "short_name": "N.Y. St. Rep.",
+  "full_name": "New York State Reporter",
+  "years": [
+   1833,
+   1898
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "NYStRep",
+  "proves": false,
+  "eyecite": "N.Y. St. Rep.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.Y. St. Rep. 1",
+   "2 N.Y. St. Rep. 1",
+   "3 N.Y. St. Rep. 1"
+  ],
+  "volumes_total": 75,
+  "volumes_on_disk": 75,
+  "cases_on_disk": 33704
+ },
+ {
+  "slug": "ny-sup-ct",
+  "short_name": "N.Y. Sup. Ct.",
+  "full_name": "Supreme Court Reports (Hun)",
+  "years": [
+   1873,
+   1895
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "NYSupCt",
+  "proves": false,
+  "eyecite": "N.Y. Sup. Ct.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "8 N.Y. Sup. Ct. 1",
+   "9 N.Y. Sup. Ct. 1",
+   "10 N.Y. Sup. Ct. 1"
+  ],
+  "volumes_total": 92,
+  "volumes_on_disk": 92,
+  "cases_on_disk": 29011
+ },
+ {
+  "slug": "ny-super-ct",
+  "short_name": "N.Y. Super. Ct.",
+  "full_name": "Reports of cases argued and determined in the Superior Court of the city of New York",
+  "years": [
+   1819,
+   1892
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "NYSuperCt",
+  "proves": false,
+  "eyecite": "N.Y. Super. Ct.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.Y. Super. Ct. 1",
+   "2 N.Y. Super. Ct. 1",
+   "3 N.Y. Super. Ct. 1"
+  ],
+  "volumes_total": 61,
+  "volumes_on_disk": 61,
+  "cases_on_disk": 5898
+ },
+ {
+  "slug": "ny3d",
+  "short_name": "N.Y.3d",
+  "full_name": "New York Reports",
+  "years": [
+   2003,
+   2017
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "NY3d",
+  "proves": false,
+  "eyecite": "N.Y.3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.Y.3d 1",
+   "3 N.Y.3d 1",
+   "4 N.Y.3d 1"
+  ],
+  "volumes_total": 29,
+  "volumes_on_disk": 29,
+  "cases_on_disk": 13980
+ },
+ {
+  "slug": "nys",
+  "short_name": "N.Y.S.",
+  "full_name": "West's New York Supplement",
+  "years": [
+   1832,
+   1990
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "NYS",
+  "proves": false,
+  "eyecite": "N.Y.S.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 N.Y.S. 1",
+   "2 N.Y.S. 1",
+   "3 N.Y.S. 1"
+  ],
+  "volumes_total": 160,
+  "volumes_on_disk": 160,
+  "cases_on_disk": 123521
+ },
+ {
+  "slug": "ohio",
+  "short_name": "Ohio",
+  "full_name": "Cases decided in the supreme court of ohio : upon the circuit at the special sessions in Columbus",
+  "years": [
+   1821,
+   1851
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "Ohio",
+  "proves": false,
+  "eyecite": "Ohio",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio 1",
+   "2 Ohio 5",
+   "3 Ohio 1"
+  ],
+  "volumes_total": 20,
+  "volumes_on_disk": 20,
+  "cases_on_disk": 1642
+ },
+ {
+  "slug": "ohio-app",
+  "short_name": "Ohio App.",
+  "full_name": "Ohio Appellate Reports",
+  "years": [
+   1913,
+   1964
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioApp",
+  "proves": false,
+  "eyecite": "Ohio App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio App. 1",
+   "2 Ohio App. 1",
+   "3 Ohio App. 1"
+  ],
+  "volumes_total": 120,
+  "volumes_on_disk": 120,
+  "cases_on_disk": 10146
+ },
+ {
+  "slug": "ohio-app-2d",
+  "short_name": "Ohio App. 2d",
+  "full_name": "Ohio Appellate Reports, Second Series",
+  "years": [
+   1960,
+   1981
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioApp2d",
+  "proves": false,
+  "eyecite": "Ohio App. 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio App. 2d 1",
+   "2 Ohio App. 2d 1",
+   "3 Ohio App. 2d 1"
+  ],
+  "volumes_total": 70,
+  "volumes_on_disk": 70,
+  "cases_on_disk": 3029
+ },
+ {
+  "slug": "ohio-app-3d",
+  "short_name": "Ohio App. 3d",
+  "full_name": "Ohio Appellate Reports, Third Series",
+  "years": [
+   1979,
+   2012
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioApp3d",
+  "proves": false,
+  "eyecite": "Ohio App. 3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio App. 3d 1",
+   "2 Ohio App. 3d 1",
+   "3 Ohio App. 3d 1"
+  ],
+  "volumes_total": 197,
+  "volumes_on_disk": 197,
+  "cases_on_disk": 17602
+ },
+ {
+  "slug": "ohio-app-unrep",
+  "short_name": "Ohio App. Unrep.",
+  "full_name": "Anderson's Unreported Ohio Appellate Cases:  cases argued and determined in the Ohio courts of appeal",
+  "years": [
+   1990,
+   1991
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioAppUnrep",
+  "proves": false,
+  "eyecite": "Ohio App. Unrep.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio App. Unrep. 1",
+   "2 Ohio App. Unrep. 1",
+   "3 Ohio App. Unrep. 1"
+  ],
+  "volumes_total": 8,
+  "volumes_on_disk": 8,
+  "cases_on_disk": 1257
+ },
+ {
+  "slug": "ohio-ca",
+  "short_name": "Ohio C.A.",
+  "full_name": "Ohio Court of Appeals Reports",
+  "years": [
+   1906,
+   1923
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioCA",
+  "proves": false,
+  "eyecite": "Ohio C.A.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "27 Ohio C.A. 1",
+   "28 Ohio C.A. 1",
+   "29 Ohio C.A. 1"
+  ],
+  "volumes_total": 6,
+  "volumes_on_disk": 6,
+  "cases_on_disk": 712
+ },
+ {
+  "slug": "ohio-cc",
+  "short_name": "Ohio C.C.",
+  "full_name": "Reports of cases argued and determined in the circuit courts of Ohio",
+  "years": [
+   1869,
+   1901
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioCC",
+  "proves": false,
+  "eyecite": "Ohio C.C.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio C.C. 1",
+   "2 Ohio C.C. 1",
+   "3 Ohio C.C. 1"
+  ],
+  "volumes_total": 22,
+  "volumes_on_disk": 22,
+  "cases_on_disk": 2520
+ },
+ {
+  "slug": "ohio-cc-dec",
+  "short_name": "Ohio C.C. Dec.",
+  "full_name": "Ohio Circuit Court Decisions",
+  "years": [
+   1891,
+   1923
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioCCDec",
+  "proves": false,
+  "eyecite": "Ohio C.C. Dec.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "13 Ohio C.C. Dec. 1",
+   "14 Ohio C.C. Dec. 1",
+   "15 Ohio C.C. Dec. 1"
+  ],
+  "volumes_total": 23,
+  "volumes_on_disk": 23,
+  "cases_on_disk": 3731
+ },
+ {
+  "slug": "ohio-cc-ns",
+  "short_name": "Ohio C.C. (N.S.)",
+  "full_name": "Ohio Circuit Court Reports (new series)",
+  "years": [
+   1892,
+   1917
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioCCNS",
+  "proves": false,
+  "eyecite": "Ohio C.C. (n.s.)",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio C.C. (n.s.) 1",
+   "2 Ohio C.C. (N.S.) 1",
+   "3 Ohio C.C. (n.s.) 1"
+  ],
+  "volumes_total": 26,
+  "volumes_on_disk": 26,
+  "cases_on_disk": 3402
+ },
+ {
+  "slug": "ohio-ch",
+  "short_name": "Ohio Ch.",
+  "full_name": "Reports of cases at law and in chancery Ohio",
+  "years": [
+   1831,
+   1834
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioCh",
+  "proves": false,
+  "eyecite": "Ohio Ch.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio Ch. 9"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 500
+ },
+ {
+  "slug": "ohio-cir-dec",
+  "short_name": "Ohio Cir. Dec.",
+  "full_name": "Ohio Circuit Decisions",
+  "years": [
+   1879,
+   1909
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioCirDec",
+  "proves": false,
+  "eyecite": "Ohio Cir. Dec.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio Cir. Dec. 1",
+   "2 Ohio Cir. Dec. 1",
+   "3 Ohio Cir. Dec. 1"
+  ],
+  "volumes_total": 12,
+  "volumes_on_disk": 12,
+  "cases_on_disk": 2615
+ },
+ {
+  "slug": "ohio-law-abs",
+  "short_name": "Ohio Law Abs.",
+  "full_name": "The Ohio Law Abstract",
+  "years": [
+   1846,
+   1964
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioLawAbs",
+  "proves": false,
+  "eyecite": "Ohio Law. Abs.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio Law Abs. 5",
+   "2 Ohio Law Abs. 5",
+   "3 Ohio Law Abs. 4"
+  ],
+  "volumes_total": 95,
+  "volumes_on_disk": 95,
+  "cases_on_disk": 24492
+ },
+ {
+  "slug": "ohio-lr",
+  "short_name": "Ohio L.R.",
+  "full_name": "The Ohio Law Reporter; a weekly journal published in the interest of the legal profession in the state of Ohio",
+  "years": [
+   1903,
+   1965
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioLR",
+  "proves": false,
+  "eyecite": "Ohio Law Rep.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio L.R. 35",
+   "29 Ohio L.R. 6",
+   "30 Ohio L.R. 16"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 603
+ },
+ {
+  "slug": "ohio-misc",
+  "short_name": "Ohio Misc.",
+  "full_name": "Ohio Miscellaneous Reports",
+  "years": [
+   1943,
+   1982
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioMisc",
+  "proves": false,
+  "eyecite": "Ohio Misc.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio Misc. 1",
+   "2 Ohio Misc. 1",
+   "3 Ohio Misc. 1"
+  ],
+  "volumes_total": 68,
+  "volumes_on_disk": 68,
+  "cases_on_disk": 1488
+ },
+ {
+  "slug": "ohio-misc-2d",
+  "short_name": "Ohio Misc. 2d",
+  "full_name": "Ohio Miscellaneous Reports, Second Series",
+  "years": [
+   1981,
+   2012
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioMisc2d",
+  "proves": false,
+  "eyecite": "Ohio Misc. 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio Misc. 2d 1",
+   "2 Ohio Misc. 2d 1",
+   "3 Ohio Misc. 2d 1"
+  ],
+  "volumes_total": 165,
+  "volumes_on_disk": 165,
+  "cases_on_disk": 1363
+ },
+ {
+  "slug": "ohio-np",
+  "short_name": "Ohio N.P.",
+  "full_name": "Ohio nisi prius and general term reports",
+  "years": [
+   1881,
+   1908
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioNP",
+  "proves": false,
+  "eyecite": "Ohio N.P.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio N.P. 1",
+   "2 Ohio N.P. 1",
+   "3 Ohio N.P. 1"
+  ],
+  "volumes_total": 8,
+  "volumes_on_disk": 8,
+  "cases_on_disk": 1158
+ },
+ {
+  "slug": "ohio-np-ns",
+  "short_name": "Ohio N.P. (n.s.)",
+  "full_name": "Ohio nisi prius and general term reports (new series)",
+  "years": [
+   1894,
+   1934
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioNPns",
+  "proves": false,
+  "eyecite": "Ohio N.P. (n.s.)",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio N.P. (n.s.) 1",
+   "2 Ohio Nisi Prius (n.s.) 1",
+   "3 Ohio N. P. (n.s.) 1"
+  ],
+  "volumes_total": 32,
+  "volumes_on_disk": 32,
+  "cases_on_disk": 2809
+ },
+ {
+  "slug": "ohio-st",
+  "short_name": "Ohio St.",
+  "full_name": "Ohio State Reports, New Service",
+  "years": [
+   1852,
+   1964
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioSt",
+  "proves": false,
+  "eyecite": "Ohio St.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio St. 1",
+   "2 Ohio St. 1",
+   "3 Ohio St. 1"
+  ],
+  "volumes_total": 177,
+  "volumes_on_disk": 177,
+  "cases_on_disk": 23177
+ },
+ {
+  "slug": "ohio-st-2d",
+  "short_name": "Ohio St. 2d",
+  "full_name": "Ohio State Reports, Second Series",
+  "years": [
+   1964,
+   1982
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioSt2d",
+  "proves": false,
+  "eyecite": "Ohio St. 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio St. 2d 1",
+   "2 Ohio St. 2d 1",
+   "3 Ohio St. 2d 1"
+  ],
+  "volumes_total": 70,
+  "volumes_on_disk": 70,
+  "cases_on_disk": 3323
+ },
+ {
+  "slug": "ohio-st-3d",
+  "short_name": "Ohio St. 3d",
+  "full_name": "Ohio State Reports, Third Service",
+  "years": [
+   1982,
+   2018
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "OhioSt3d",
+  "proves": false,
+  "eyecite": "Ohio St. 3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Ohio St. 3d 1",
+   "2 Ohio St. 3d 1",
+   "3 Ohio St. 3d 1"
+  ],
+  "volumes_total": 151,
+  "volumes_on_disk": 151,
+  "cases_on_disk": 41714
+ },
+ {
+  "slug": "okla",
+  "short_name": "Okla.",
+  "full_name": "Oklahoma Reports",
+  "years": [
+   1890,
+   1953
+  ],
+  "jurisdictions": [
+   "Okla."
+  ],
+  "prefix": "Okla",
+  "proves": false,
+  "eyecite": "Okla.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Okla. 1",
+   "2 Okla. 1",
+   "3 Okla. 1"
+  ],
+  "volumes_total": 208,
+  "volumes_on_disk": 208,
+  "cases_on_disk": 29913
+ },
+ {
+  "slug": "okla-crim",
+  "short_name": "Okla. Crim.",
+  "full_name": "Oklahoma Criminal Reports",
+  "years": [
+   1908,
+   1953
+  ],
+  "jurisdictions": [
+   "Okla."
+  ],
+  "prefix": "OklaCrim",
+  "proves": false,
+  "eyecite": "Okla. Crim.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Okla. Crim. 1",
+   "2 Okla. Crim. 1",
+   "3 Okla. Crim. 1"
+  ],
+  "volumes_total": 97,
+  "volumes_on_disk": 97,
+  "cases_on_disk": 11462
+ },
+ {
+  "slug": "or",
+  "short_name": "Or.",
+  "full_name": "Oregon Reports",
+  "years": [
+   1847,
+   2017
+  ],
+  "jurisdictions": [
+   "Or."
+  ],
+  "prefix": "Or",
+  "proves": false,
+  "eyecite": "Or.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Or. 17",
+   "2 Or. 17",
+   "3 Or. 1"
+  ],
+  "volumes_total": 360,
+  "volumes_on_disk": 360,
+  "cases_on_disk": 23890
+ },
+ {
+  "slug": "or-app",
+  "short_name": "Or. App.",
+  "full_name": "Oregon Reports, Court of Appeals",
+  "years": [
+   1969,
+   2017
+  ],
+  "jurisdictions": [
+   "Or."
+  ],
+  "prefix": "OrApp",
+  "proves": false,
+  "eyecite": "Or. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Or. App. 1",
+   "2 Or. App. 1",
+   "3 Or. App. 1"
+  ],
+  "volumes_total": 288,
+  "volumes_on_disk": 288,
+  "cases_on_disk": 30847
+ },
+ {
+  "slug": "or-tax",
+  "short_name": "Or. Tax",
+  "full_name": "Oregon Tax Reports",
+  "years": [
+   1962,
+   2006
+  ],
+  "jurisdictions": [
+   "Or."
+  ],
+  "prefix": "OrTax",
+  "proves": false,
+  "eyecite": "Or. Tax",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Or. Tax 1",
+   "2 Or. Tax 1",
+   "3 Or. Tax 1"
+  ],
+  "volumes_total": 18,
+  "volumes_on_disk": 18,
+  "cases_on_disk": 1270
+ },
+ {
+  "slug": "p2d",
+  "short_name": "P.2d",
+  "full_name": "Pacific Reporter 2d",
+  "years": [
+   1939,
+   2000
+  ],
+  "jurisdictions": [
+   "Alaska",
+   "Colo.",
+   "Haw.",
+   "Okla.",
+   "Regional",
+   "Utah",
+   "Wyo."
+  ],
+  "prefix": "P2d",
+  "proves": false,
+  "eyecite": "P.2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "252 P.2d 121",
+   "253 P.2d 136",
+   "254 P.2d 338"
+  ],
+  "volumes_total": 748,
+  "volumes_on_disk": 748,
+  "cases_on_disk": 51032
+ },
+ {
+  "slug": "p3d",
+  "short_name": "P.3d",
+  "full_name": "Pacific Reporter 3d",
+  "years": [
+   1976,
+   2019
+  ],
+  "jurisdictions": [
+   "Alaska",
+   "Colo.",
+   "Okla.",
+   "Regional",
+   "Utah",
+   "Wyo."
+  ],
+  "prefix": "P3d",
+  "proves": false,
+  "eyecite": "P.3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 P.3d 83",
+   "2 P.3d 41",
+   "3 P.3d 1"
+  ],
+  "volumes_total": 447,
+  "volumes_on_disk": 447,
+  "cases_on_disk": 34091
+ },
+ {
+  "slug": "pa",
+  "short_name": "Pa.",
+  "full_name": "Pennsylvania State Reports",
+  "years": [
+   1845,
+   2017
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Pa",
+  "proves": false,
+  "eyecite": "Pa.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pa. 13",
+   "2 Pa. 13",
+   "3 Pa. 13"
+  ],
+  "volumes_total": 640,
+  "volumes_on_disk": 640,
+  "cases_on_disk": 67172
+ },
+ {
+  "slug": "pa-admiralty",
+  "short_name": "Pa. (Admiralty)",
+  "full_name": "Judgements in the Admiralty of Pennsylvania in four suits, brought as for maritime hypothecations",
+  "years": [
+   1783,
+   1788
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "PaAdmiralty",
+  "proves": false,
+  "eyecite": "Pa. (Admiralty)",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pa. (Admiralty) 5"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 9
+ },
+ {
+  "slug": "pa-commw",
+  "short_name": "Pa. Commw.",
+  "full_name": "Pennsylvania Commonwealth Court Reports",
+  "years": [
+   1933,
+   1998
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "PaCommw",
+  "proves": false,
+  "eyecite": "Pa. Commw.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pa. Commw. 1",
+   "2 Pa. Commw. 1",
+   "3 Pa. Commw. 1"
+  ],
+  "volumes_total": 168,
+  "volumes_on_disk": 168,
+  "cases_on_disk": 17391
+ },
+ {
+  "slug": "pa-d-c",
+  "short_name": "Pa. D. & C.",
+  "full_name": "Pennsylvania District and County Reports",
+  "years": [
+   1918,
+   1954
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "PaDC",
+  "proves": false,
+  "eyecite": "Pa. D. & C.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pa. D. & C. 1",
+   "2 Pa. D. & C. 1",
+   "3 Pa. D. & C. 1"
+  ],
+  "volumes_total": 89,
+  "volumes_on_disk": 89,
+  "cases_on_disk": 14421
+ },
+ {
+  "slug": "pa-d-c2d",
+  "short_name": "Pa. D. & C.2d",
+  "full_name": "Pennsylvania District and County Reports",
+  "years": [
+   1933,
+   1977
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "PaDC2d",
+  "proves": false,
+  "eyecite": "Pa. D. & C.2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pa. D. & C.2d 1",
+   "2 Pa. D. & C.2d 1",
+   "3 Pa. D. & C.2d 1"
+  ],
+  "volumes_total": 75,
+  "volumes_on_disk": 75,
+  "cases_on_disk": 10018
+ },
+ {
+  "slug": "pa-d-c3d",
+  "short_name": "Pa. D. & C.3d",
+  "full_name": "Pennsylvania District and County Reports",
+  "years": [
+   1966,
+   1989
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "PaDC3d",
+  "proves": false,
+  "eyecite": "Pa. D. & C.3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pa. D. & C.3d 1",
+   "2 Pa. D. & C.3d 1",
+   "3 Pa. D. & C.3d 1"
+  ],
+  "volumes_total": 50,
+  "volumes_on_disk": 50,
+  "cases_on_disk": 5637
+ },
+ {
+  "slug": "pa-d-c4th",
+  "short_name": "Pa. D. & C.4th",
+  "full_name": "Pennsylvania District and County Reports",
+  "years": [
+   1986,
+   2007
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "PaDC4th",
+  "proves": false,
+  "eyecite": "Pa. D. & C.4th",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pa. D. & C.4th 1",
+   "2 Pa. D. & C.4th 1",
+   "3 Pa. D. & C.4th 1"
+  ],
+  "volumes_total": 83,
+  "volumes_on_disk": 83,
+  "cases_on_disk": 5079
+ },
+ {
+  "slug": "pa-d-c5th",
+  "short_name": "Pa. D. & C.5th",
+  "full_name": "Pennsylvania District and County Reports",
+  "years": [
+   2005,
+   2015
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "PaDC5th",
+  "proves": false,
+  "eyecite": "Pa. D. & C.5th",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pa. D. & C.5th 1",
+   "2 Pa. D. & C.5th 1",
+   "3 Pa. D. & C.5th 1"
+  ],
+  "volumes_total": 48,
+  "volumes_on_disk": 48,
+  "cases_on_disk": 2075
+ },
+ {
+  "slug": "pa-fid",
+  "short_name": "Pa. Fid.",
+  "full_name": "Pennsylvania Fiduciary Reporter",
+  "years": [
+   1977,
+   1981
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "PaFid",
+  "proves": false,
+  "eyecite": "Pa. Fid.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pa. Fid. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 93
+ },
+ {
+  "slug": "pa-just-l-rep",
+  "short_name": "Pa. Just. L. Rep.",
+  "full_name": "Pennsylvania Justices' Law Reporter",
+  "years": [
+   1900,
+   1903
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "PaJustLRep",
+  "proves": false,
+  "eyecite": "Pa. Just. L. Rep.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pa. Just. L. Rep. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 103
+ },
+ {
+  "slug": "pa-super",
+  "short_name": "Pa. Super.",
+  "full_name": "Pennsylvania Superior Court Reports",
+  "years": [
+   1895,
+   1998
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "PaSuper",
+  "proves": false,
+  "eyecite": "Pa. Super.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pa. Super. 1",
+   "2 Pa. Super. 1",
+   "3 Pa. Super. 1"
+  ],
+  "volumes_total": 456,
+  "volumes_on_disk": 456,
+  "cases_on_disk": 61183
+ },
+ {
+  "slug": "paige-ch",
+  "short_name": "Paige Ch.",
+  "full_name": "Paige's Chancery Reports",
+  "years": [
+   1828,
+   1845
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "PaigeCh",
+  "proves": false,
+  "eyecite": "Paige Ch.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Paige Ch. 13",
+   "2 Paige Ch. 9",
+   "3 Paige Ch. 2"
+  ],
+  "volumes_total": 11,
+  "volumes_on_disk": 11,
+  "cases_on_disk": 1299
+ },
+ {
+  "slug": "park-crim-rep",
+  "short_name": "Park. Crim. Rep.",
+  "full_name": "Parker's Criminal Reports",
+  "years": [
+   1823,
+   1868
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "ParkCrimRep",
+  "proves": false,
+  "eyecite": "Park. Cr.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Park. Crim. Rep. 9",
+   "2 Park. Crim. Rep. 9",
+   "3 Park. Crim. Rep. 9"
+  ],
+  "volumes_total": 6,
+  "volumes_on_disk": 6,
+  "cases_on_disk": 342
+ },
+ {
+  "slug": "parsons",
+  "short_name": "Parsons",
+  "full_name": "Select cases in equity and at law",
+  "years": [
+   1841,
+   1850
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Parsons",
+  "proves": false,
+  "eyecite": "Parsons",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Parsons 13"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 42
+ },
+ {
+  "slug": "pears",
+  "short_name": "Pears.",
+  "full_name": "Decisions of the Honorable John J. Pearson, judge of the twelvth judicial district",
+  "years": [
+   1851,
+   1869
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Pears",
+  "proves": false,
+  "eyecite": "Pears.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pears. 17"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 199
+ },
+ {
+  "slug": "pelt",
+  "short_name": "Pelt.",
+  "full_name": "Peltier's decisions, Court of Appeal, Parish of Orleans (Peltier)",
+  "years": [
+   1916,
+   1928
+  ],
+  "jurisdictions": [
+   "La."
+  ],
+  "prefix": "Pelt",
+  "proves": false,
+  "eyecite": "Pelt.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pelt. 1",
+   "2 Pelt. 1",
+   "3 Pelt. 1"
+  ],
+  "volumes_total": 7,
+  "volumes_on_disk": 7,
+  "cases_on_disk": 696
+ },
+ {
+  "slug": "pen-w",
+  "short_name": "Pen. & W.",
+  "full_name": "Reports of cases adjudged in the Supreme Court of Pennsylvania (Penrose & Watts)",
+  "years": [
+   1829,
+   1832
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "PenW",
+  "proves": false,
+  "eyecite": "Pen. & W.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pen. & W. 1",
+   "2 Pen. & W. 9",
+   "3 Pen. & W. 9"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 333
+ },
+ {
+  "slug": "pennyp",
+  "short_name": "Pennyp.",
+  "full_name": "Pennsylvania Supreme Court Reports (Pennypacker)",
+  "years": [
+   1880,
+   1884
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Pennyp",
+  "proves": false,
+  "eyecite": "Pennyp.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pennyp. 9",
+   "2 Pennyp. 25",
+   "3 Pennyp. 25"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 359
+ },
+ {
+  "slug": "pin",
+  "short_name": "Pin.",
+  "full_name": "Pinney",
+  "years": [
+   1839,
+   1852
+  ],
+  "jurisdictions": [
+   "Wis."
+  ],
+  "prefix": "Pin",
+  "proves": false,
+  "eyecite": "Pin.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pin. 57",
+   "2 Pin. 21",
+   "3 Pin. 17"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 292
+ },
+ {
+  "slug": "port",
+  "short_name": "Port.",
+  "full_name": "Porter",
+  "years": [
+   1834,
+   1839
+  ],
+  "jurisdictions": [
+   "Ala."
+  ],
+  "prefix": "Port",
+  "proves": false,
+  "eyecite": "Port.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Port. 9",
+   "2 Port. 9",
+   "3 Port. 9"
+  ],
+  "volumes_total": 9,
+  "volumes_on_disk": 9,
+  "cases_on_disk": 661
+ },
+ {
+  "slug": "posey",
+  "short_name": "Posey",
+  "full_name": "Texas Unreported Cases (Posey)",
+  "years": [
+   1879,
+   1885
+  ],
+  "jurisdictions": [
+   "Tex."
+  ],
+  "prefix": "Posey",
+  "proves": false,
+  "eyecite": "Posey",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Posey 17",
+   "2 Posey 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 318
+ },
+ {
+  "slug": "pow-surr",
+  "short_name": "Pow. Surr.",
+  "full_name": "Power's Surrogate's Reports",
+  "years": [
+   1890,
+   1894
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "PowSurr",
+  "proves": false,
+  "eyecite": "Pow. Surr.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Pow. Surr. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 102
+ },
+ {
+  "slug": "pr",
+  "short_name": "P.R.",
+  "full_name": "Puerto Rico Reports",
+  "years": [
+   1894,
+   1972
+  ],
+  "jurisdictions": [
+   "P.R."
+  ],
+  "prefix": "PR",
+  "proves": false,
+  "eyecite": "P.R.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "3 P.R. 2",
+   "4 P.R. 2",
+   "5 P.R. 2"
+  ],
+  "volumes_total": 98,
+  "volumes_on_disk": 98,
+  "cases_on_disk": 17417
+ },
+ {
+  "slug": "pr-dec",
+  "short_name": "P.R. Dec.",
+  "full_name": "Decisiones de Puerto Rico",
+  "years": [
+   1901,
+   2017
+  ],
+  "jurisdictions": [
+   "P.R."
+  ],
+  "prefix": "PRDec",
+  "proves": false,
+  "eyecite": "P.R. Dec.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "5 P.R. Dec. 1",
+   "6 P.R. Dec. 1",
+   "7 P.R. Dec. 1"
+  ],
+  "volumes_total": 188,
+  "volumes_on_disk": 188,
+  "cases_on_disk": 25346
+ },
+ {
+  "slug": "pr-fed",
+  "short_name": "P.R. Fed.",
+  "full_name": "Porto Rico Federal Reports",
+  "years": [
+   1900,
+   1924
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "PRFed",
+  "proves": false,
+  "eyecite": "P.R. Fed.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 P.R. Fed. 31",
+   "2 P.R. Fed. 1",
+   "3 P.R. Fed. 1"
+  ],
+  "volumes_total": 13,
+  "volumes_on_disk": 13,
+  "cases_on_disk": 1341
+ },
+ {
+  "slug": "pr-sent",
+  "short_name": "P.R. Sent.",
+  "full_name": "Fallos y sentencias del Tribunal Supremo de Puerto Rico",
+  "years": [
+   1899,
+   1902
+  ],
+  "jurisdictions": [
+   "P.R."
+  ],
+  "prefix": "PRSent",
+  "proves": false,
+  "eyecite": "P.R. Sent.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 P.R. Sent. 1",
+   "2 P.R. Sent. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 239
+ },
+ {
+  "slug": "rawle",
+  "short_name": "Rawle",
+  "full_name": "Reports of cases adjudged in the Supreme Court of Pennsylvania (Rawle)",
+  "years": [
+   1821,
+   1835
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Rawle",
+  "proves": false,
+  "eyecite": "Rawle",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Rawle 9",
+   "2 Rawle 9",
+   "3 Rawle 9"
+  ],
+  "volumes_total": 5,
+  "volumes_on_disk": 5,
+  "cases_on_disk": 347
+ },
+ {
+  "slug": "rec-co-ch-sc",
+  "short_name": "Rec. Co. Ch. (S.C.)",
+  "full_name": "Records of the court of Chancery of South Carolina, 1671-1779",
+  "years": [
+   1700,
+   1779
+  ],
+  "jurisdictions": [
+   "S.C."
+  ],
+  "prefix": "RecCoChSC",
+  "proves": false,
+  "eyecite": "Rec. Co. Ch. (S.C.)",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Rec. Co. Ch. (S.C.) 67"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 749
+ },
+ {
+  "slug": "rec-co-ct",
+  "short_name": "Rec. Co. Ct.",
+  "full_name": "Records of the Suffolk county court, 1671-1680",
+  "years": [
+   1671,
+   1680
+  ],
+  "jurisdictions": [
+   "Mass."
+  ],
+  "prefix": "RecCoCt",
+  "proves": false,
+  "eyecite": "Rec. Co. Ct.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Rec. Co. Ct. 1",
+   "2 Rec. Co. Ct. 563"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 852
+ },
+ {
+  "slug": "rec-va-ct-ri",
+  "short_name": "Rec. V.A. Ct. (R.I.)",
+  "full_name": "Records of the Vice-Admiralty Court of Rhode Island, 1716-1752",
+  "years": [
+   1716,
+   1752
+  ],
+  "jurisdictions": [
+   "R.I."
+  ],
+  "prefix": "RecVACtRI",
+  "proves": false,
+  "eyecite": "Rec. V.A. Ct. (R.I.)",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Rec. V.A. Ct. (R.I.) 103"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 259
+ },
+ {
+  "slug": "redf",
+  "short_name": "Redf.",
+  "full_name": "Redfield's Reports",
+  "years": [
+   1846,
+   1882
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "Redf",
+  "proves": false,
+  "eyecite": "Redf.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Redf. 1",
+   "2 Redf. 1",
+   "3 Redf. 1"
+  ],
+  "volumes_total": 5,
+  "volumes_on_disk": 5,
+  "cases_on_disk": 398
+ },
+ {
+  "slug": "rep-cont-el",
+  "short_name": "Rep. Cont. El.",
+  "full_name": "Reports of controverted elections in the House of representatives, of the commonwealth of Massachusetts...",
+  "years": [
+   1781,
+   1852
+  ],
+  "jurisdictions": [
+   "Mass."
+  ],
+  "prefix": "RepContEl",
+  "proves": false,
+  "eyecite": "Rep. Cont. El.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Rep. Cont. El. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 248
+ },
+ {
+  "slug": "rep-cont-elect-case",
+  "short_name": "Rep. Cont. Elect. Case.",
+  "full_name": "Reports of contested election cases in the Senate and House of Representatives of the commonwealth of Massachusetts for the year 1886-1897",
+  "years": [
+   1886,
+   1897
+  ],
+  "jurisdictions": [
+   "Mass."
+  ],
+  "prefix": "RepContElectCase",
+  "proves": false,
+  "eyecite": "Rep. Cont. Elect. Case.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Rep. Cont. Elect. Cas. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 31
+ },
+ {
+  "slug": "ri",
+  "short_name": "R.I.",
+  "full_name": "Rhode Island Reports",
+  "years": [
+   1828,
+   1981
+  ],
+  "jurisdictions": [
+   "R.I."
+  ],
+  "prefix": "RI",
+  "proves": false,
+  "eyecite": "R.I.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 R.I. 1",
+   "2 R.I. 1",
+   "3 R.I. 9"
+  ],
+  "volumes_total": 122,
+  "volumes_on_disk": 122,
+  "cases_on_disk": 15231
+ },
+ {
+  "slug": "ri-dec",
+  "short_name": "R.I. Dec.",
+  "full_name": "Rhode Island Decisions",
+  "years": [
+   1923,
+   1936
+  ],
+  "jurisdictions": [
+   "R.I."
+  ],
+  "prefix": "RIDec",
+  "proves": false,
+  "eyecite": "R.I. Dec.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 R.I. Dec. 1",
+   "2 R.I. Dec. 1",
+   "3 R.I. Dec. 1"
+  ],
+  "volumes_total": 12,
+  "volumes_on_disk": 12,
+  "cases_on_disk": 1849
+ },
+ {
+  "slug": "rob",
+  "short_name": "Rob.",
+  "full_name": "Robinson",
+  "years": [
+   1841,
+   1846
+  ],
+  "jurisdictions": [
+   "La."
+  ],
+  "prefix": "Rob",
+  "proves": false,
+  "eyecite": "Rob.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Rob. 1",
+   "2 Rob. 1",
+   "3 Rob. 1"
+  ],
+  "volumes_total": 12,
+  "volumes_on_disk": 12,
+  "cases_on_disk": 1946
+ },
+ {
+  "slug": "robards",
+  "short_name": "Robards",
+  "full_name": "Synopses of the Decisions of the Supreme Court of the State of Texas: rendered, upon applications for writs of habeas corpus, original and on appeal, arising from restraints by conscript and other military authorities, during the terms in 1862, 1863, 1864,",
+  "years": [
+   1862,
+   1865
+  ],
+  "jurisdictions": [
+   "Tex."
+  ],
+  "prefix": "Robards",
+  "proves": false,
+  "eyecite": "Robards",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Robards 5"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 25
+ },
+ {
+  "slug": "root",
+  "short_name": "Root",
+  "full_name": "Connecticut Reports",
+  "years": [
+   1764,
+   1795
+  ],
+  "jurisdictions": [
+   "Conn."
+  ],
+  "prefix": "Root",
+  "proves": false,
+  "eyecite": "Root",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Root 47"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 601
+ },
+ {
+  "slug": "s-ct",
+  "short_name": "S. Ct.",
+  "full_name": "Supreme Court Reporter",
+  "years": [
+   2013,
+   2020
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "SCt",
+  "proves": false,
+  "eyecite": "S. Ct.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "134 S. Ct. 1000",
+   "135 S. Ct. 1000",
+   "136 S. Ct. 1000"
+  ],
+  "volumes_total": 7,
+  "volumes_on_disk": 7,
+  "cases_on_disk": 53212
+ },
+ {
+  "slug": "sadler",
+  "short_name": "Sadler",
+  "full_name": "Cases in the Supreme Court of Pennsylvania; being those cases not designated to be reportedÉ",
+  "years": [
+   1885,
+   1888
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Sadler",
+  "proves": false,
+  "eyecite": "Sadler",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Sadler 1",
+   "2 Sadler 1",
+   "3 Sadler 1"
+  ],
+  "volumes_total": 10,
+  "volumes_on_disk": 10,
+  "cases_on_disk": 1091
+ },
+ {
+  "slug": "sand-ch",
+  "short_name": "Sand. Ch.",
+  "full_name": "Sandford's Chancery Reports",
+  "years": [
+   1843,
+   1847
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "SandCh",
+  "proves": false,
+  "eyecite": "Sand. Ch.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Sand. Ch. 1",
+   "2 Sand. Ch. 1",
+   "3 Sand. Ch. 1"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 255
+ },
+ {
+  "slug": "sarat-ch-sent",
+  "short_name": "Sarat. Ch. Sent.",
+  "full_name": "Saratoga Chancery Sentinel",
+  "years": [
+   1841,
+   1847
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "SaratChSent",
+  "proves": false,
+  "eyecite": "Sarat. Ch. Sent.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Sarat. Ch. Sent. 1051",
+   "2 Sarat. Ch. Sent. 1",
+   "3 Sarat. Ch. Sent. 1"
+  ],
+  "volumes_total": 6,
+  "volumes_on_disk": 6,
+  "cases_on_disk": 1056
+ },
+ {
+  "slug": "sc",
+  "short_name": "S.C.",
+  "full_name": "South Carolina Reports",
+  "years": [
+   1868,
+   2017
+  ],
+  "jurisdictions": [
+   "S.C."
+  ],
+  "prefix": "SC",
+  "proves": false,
+  "eyecite": "S.C.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 S.C. 1",
+   "2 S.C. 1",
+   "3 S.C. 1"
+  ],
+  "volumes_total": 421,
+  "volumes_on_disk": 421,
+  "cases_on_disk": 33108
+ },
+ {
+  "slug": "sc-eq",
+  "short_name": "S.C. Eq.",
+  "full_name": "South Carolina Equity Reports",
+  "years": [
+   1784,
+   1868
+  ],
+  "jurisdictions": [
+   "S.C."
+  ],
+  "prefix": "SCEq",
+  "proves": false,
+  "eyecite": "S.C. Eq.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 S.C. Eq. 108",
+   "2 S.C. Eq. 1",
+   "3 S.C. Eq. 1"
+  ],
+  "volumes_total": 34,
+  "volumes_on_disk": 34,
+  "cases_on_disk": 1834
+ },
+ {
+  "slug": "scdc-ns",
+  "short_name": "S.C.D.C. (N.S.)",
+  "full_name": "Supreme Court of the District of Columbia Reports",
+  "years": [
+   1933,
+   1935
+  ],
+  "jurisdictions": [
+   "D.C."
+  ],
+  "prefix": "SCDCNS",
+  "proves": false,
+  "eyecite": "S.C.D.C. (N.S.)",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 S.C.D.C. (N.S.) 1",
+   "2 S.C.D.C. (N.S.) 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 149
+ },
+ {
+  "slug": "scl",
+  "short_name": "S.C.L.",
+  "full_name": "South Carolina Law Reports",
+  "years": [
+   1783,
+   1868
+  ],
+  "jurisdictions": [
+   "S.C."
+  ],
+  "prefix": "SCL",
+  "proves": false,
+  "eyecite": "S.C.L.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 S.C.L. 1",
+   "2 S.C.L. 1",
+   "3 S.C.L. 1"
+  ],
+  "volumes_total": 49,
+  "volumes_on_disk": 49,
+  "cases_on_disk": 5707
+ },
+ {
+  "slug": "sd",
+  "short_name": "S.D.",
+  "full_name": "South Dakota Reports",
+  "years": [
+   1890,
+   1976
+  ],
+  "jurisdictions": [
+   "S.D."
+  ],
+  "prefix": "SD",
+  "proves": false,
+  "eyecite": "S.D.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 S.D. 1",
+   "2 S.D. 1",
+   "3 S.D. 1"
+  ],
+  "volumes_total": 90,
+  "volumes_on_disk": 90,
+  "cases_on_disk": 10118
+ },
+ {
+  "slug": "se2d",
+  "short_name": "S.E.2d",
+  "full_name": "South Eastern Reporter 2d",
+  "years": [
+   1982,
+   2019
+  ],
+  "jurisdictions": [],
+  "prefix": "SE2d",
+  "proves": false,
+  "eyecite": "S.E.2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "590 S.E.2d 1",
+   "591 S.E.2d 691",
+   "592 S.E.2d 197"
+  ],
+  "volumes_total": 142,
+  "volumes_on_disk": 142,
+  "cases_on_disk": 24380
+ },
+ {
+  "slug": "seld-notes",
+  "short_name": "Seld. Notes",
+  "full_name": "Selden's Notes of Cases",
+  "years": [
+   1852,
+   1854
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "SeldNotes",
+  "proves": false,
+  "eyecite": "Seld. Notes",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Seld. Notes 5"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 225
+ },
+ {
+  "slug": "serg-rawl",
+  "short_name": "Serg. & Rawl.",
+  "full_name": "Reports of cases adjudged in the Supreme Court of Pennsylvania (Sergeant & Rawle)",
+  "years": [
+   1813,
+   1835
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "SergRawl",
+  "proves": false,
+  "eyecite": "Serg. & Rawle",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Serg. & Rawle 1",
+   "2 Serg. & Rawle 1",
+   "3 Serg. & Rawl. 1"
+  ],
+  "volumes_total": 17,
+  "volumes_on_disk": 17,
+  "cases_on_disk": 1679
+ },
+ {
+  "slug": "shan-cas",
+  "short_name": "Shan. Cas.",
+  "full_name": "Tennessee Cases with Notes and Annotations",
+  "years": [
+   1847,
+   1894
+  ],
+  "jurisdictions": [
+   "Tenn."
+  ],
+  "prefix": "ShanCas",
+  "proves": false,
+  "eyecite": "Shan. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Shan. Cas. 1",
+   "2 Shan. Cas. 1",
+   "3 Shan. Cas. 1"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 841
+ },
+ {
+  "slug": "silv-ct-app",
+  "short_name": "Silv. Ct. App.",
+  "full_name": "Silvernail's Court of Appeals Reports",
+  "years": [
+   1886,
+   1892
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "SilvCtApp",
+  "proves": false,
+  "eyecite": "Silv. Ct. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Silv. Ct. App. 1",
+   "2 Silv. Ct. App. 1",
+   "3 Silv. Ct. App. 1"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 501
+ },
+ {
+  "slug": "silv-sup",
+  "short_name": "Silv. Sup.",
+  "full_name": "Silvernail's Supreme Court Reports",
+  "years": [
+   1884,
+   1890
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "SilvSup",
+  "proves": false,
+  "eyecite": "Silv. Sup.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Silv. Sup. 1",
+   "2 Silv. Sup. 1",
+   "3 Silv. Sup. 1"
+  ],
+  "volumes_total": 5,
+  "volumes_on_disk": 5,
+  "cases_on_disk": 622
+ },
+ {
+  "slug": "smith-n-h",
+  "short_name": "Smith (N. H.)",
+  "full_name": "Decisions of the Superior and Supreme Courts of New Hampshire, from 1802 to 1809, and from 1813 to 1816.",
+  "years": [
+   1796,
+   1815
+  ],
+  "jurisdictions": [
+   "N.H."
+  ],
+  "prefix": "SmithNH",
+  "proves": false,
+  "eyecite": "Smith (N. H.)",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Smith (N. H.) 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 75
+ },
+ {
+  "slug": "so",
+  "short_name": "So.",
+  "full_name": "Southern Reporter",
+  "years": [
+   1924,
+   1941
+  ],
+  "jurisdictions": [
+   "Ala.",
+   "Fla.",
+   "La.",
+   "Miss.",
+   "Regional"
+  ],
+  "prefix": "So",
+  "proves": false,
+  "eyecite": "So.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "137 So. 45",
+   "138 So. 84",
+   "139 So. 1"
+  ],
+  "volumes_total": 64,
+  "volumes_on_disk": 64,
+  "cases_on_disk": 8685
+ },
+ {
+  "slug": "so2d",
+  "short_name": "So.2d",
+  "full_name": "Southern Reporter, Second Series",
+  "years": [
+   1923,
+   2009
+  ],
+  "jurisdictions": [
+   "Ala.",
+   "Fla.",
+   "La.",
+   "Miss.",
+   "Regional"
+  ],
+  "prefix": "So2d",
+  "proves": false,
+  "eyecite": "So. 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 So. 2d 51",
+   "2 So. 2d 1",
+   "3 So. 2d 97"
+  ],
+  "volumes_total": 999,
+  "volumes_on_disk": 999,
+  "cases_on_disk": 497980
+ },
+ {
+  "slug": "so3d",
+  "short_name": "So.3d",
+  "full_name": "Southern Reporter, Third Series",
+  "years": [
+   2000,
+   2019
+  ],
+  "jurisdictions": [
+   "Ala.",
+   "Fla.",
+   "La.",
+   "Miss.",
+   "Regional"
+  ],
+  "prefix": "So3d",
+  "proves": false,
+  "eyecite": "So. 3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 So. 3d 1",
+   "2 So. 3d 1",
+   "4 So. 3d 1"
+  ],
+  "volumes_total": 275,
+  "volumes_on_disk": 275,
+  "cases_on_disk": 139834
+ },
+ {
+  "slug": "stew",
+  "short_name": "Stew.",
+  "full_name": "Stewart",
+  "years": [
+   1827,
+   1831
+  ],
+  "jurisdictions": [
+   "Ala."
+  ],
+  "prefix": "Stew",
+  "proves": false,
+  "eyecite": "Stew.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Stew. 9",
+   "2 Stew. 9",
+   "3 Stew. 9"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 362
+ },
+ {
+  "slug": "stew-p",
+  "short_name": "Stew. & P.",
+  "full_name": "Stewart and Porter",
+  "years": [
+   1831,
+   1834
+  ],
+  "jurisdictions": [
+   "Ala."
+  ],
+  "prefix": "StewP",
+  "proves": false,
+  "eyecite": "Stew. & P.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Stew. & P. 9",
+   "2 Stew. & P. 9",
+   "3 Stew. & P. 9"
+  ],
+  "volumes_total": 5,
+  "volumes_on_disk": 5,
+  "cases_on_disk": 280
+ },
+ {
+  "slug": "super-ct-jud",
+  "short_name": "Super. Ct. Jud.",
+  "full_name": "Reports of cases argued and adjudged in the Superior Court of Judicature of the Province of Massachusetts Bay, between 1761 and 1772",
+  "years": [
+   1761,
+   1776
+  ],
+  "jurisdictions": [
+   "Mass."
+  ],
+  "prefix": "SuperCtJud",
+  "proves": false,
+  "eyecite": "Super. Ct. Jud.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Super. Ct. Jud. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 93
+ },
+ {
+  "slug": "super-ct-ri",
+  "short_name": "Super. Ct. (R.I.)",
+  "full_name": "Rhode Island Superior Court Rescripts",
+  "years": [
+   1917,
+   1919
+  ],
+  "jurisdictions": [
+   "R.I."
+  ],
+  "prefix": "SuperCtRI",
+  "proves": false,
+  "eyecite": "Super. Ct. (R.I.)",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Super. Ct. (R.I.) 1",
+   "2 Super. Ct. (R.I.) 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 198
+ },
+ {
+  "slug": "sw",
+  "short_name": "S.W.",
+  "full_name": "South Western Reporter",
+  "years": [
+   1900,
+   1927
+  ],
+  "jurisdictions": [
+   "Regional",
+   "Tex."
+  ],
+  "prefix": "SW",
+  "proves": false,
+  "eyecite": "S.W.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "132 S.W. 69",
+   "133 S.W. 239",
+   "134 S.W. 208"
+  ],
+  "volumes_total": 169,
+  "volumes_on_disk": 169,
+  "cases_on_disk": 32823
+ },
+ {
+  "slug": "sw2d",
+  "short_name": "S.W.2d",
+  "full_name": "South Western Reporter Second Series",
+  "years": [
+   1920,
+   1999
+  ],
+  "jurisdictions": [
+   "Ark.",
+   "Kan.",
+   "Ky.",
+   "Miss.",
+   "Mo.",
+   "Regional",
+   "Tenn.",
+   "Tex."
+  ],
+  "prefix": "SW2d",
+  "proves": false,
+  "eyecite": "S.W.2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 S.W.2d 256",
+   "2 S.W.2d 223",
+   "3 S.W.2d 65"
+  ],
+  "volumes_total": 999,
+  "volumes_on_disk": 999,
+  "cases_on_disk": 206169
+ },
+ {
+  "slug": "sw3d",
+  "short_name": "S.W.3d",
+  "full_name": "South Western Reporter Third Series",
+  "years": [
+   1993,
+   2019
+  ],
+  "jurisdictions": [
+   "Ark.",
+   "Ky.",
+   "Miss.",
+   "Mo.",
+   "Regional",
+   "Tenn.",
+   "Tex.",
+   "U.S."
+  ],
+  "prefix": "SW3d",
+  "proves": false,
+  "eyecite": "S.W.3d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 S.W.3d 43",
+   "2 S.W.3d 1",
+   "3 S.W.3d 1"
+  ],
+  "volumes_total": 579,
+  "volumes_on_disk": 579,
+  "cases_on_disk": 76936
+ },
+ {
+  "slug": "tapp-rep",
+  "short_name": "Tapp. Rep.",
+  "full_name": "Cases decided in the Courts of common pleas, in the Fifth circuit of the state of Ohio [1816-1819] (Tappan)",
+  "years": [
+   1816,
+   1819
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "TappRep",
+  "proves": false,
+  "eyecite": "Tapp. Rep.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Tapp. Rep. 33"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 129
+ },
+ {
+  "slug": "tc",
+  "short_name": "T.C.",
+  "full_name": "Reports of the Tax Court of the United States",
+  "years": [
+   1942,
+   2015
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "TC",
+  "proves": false,
+  "eyecite": "T.C.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 T.C. 1",
+   "2 T.C. 1",
+   "3 T.C. 1"
+  ],
+  "volumes_total": 144,
+  "volumes_on_disk": 144,
+  "cases_on_disk": 11848
+ },
+ {
+  "slug": "tca",
+  "short_name": "T.C.A.",
+  "full_name": "Decisiones del Tribunal de Circuito de Apelaciones de Puerto Rico",
+  "years": [
+   1988,
+   2010
+  ],
+  "jurisdictions": [
+   "P.R."
+  ],
+  "prefix": "TCA",
+  "proves": false,
+  "eyecite": "T.C.A.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 T.C.A. 1",
+   "1 T.C.A. 880",
+   "2 T.C.A. 1"
+  ],
+  "volumes_total": 30,
+  "volumes_on_disk": 30,
+  "cases_on_disk": 2680
+ },
+ {
+  "slug": "teiss",
+  "short_name": "Teiss.",
+  "full_name": "Decisions, Court of Appeal, parish of Orleans (Teissier)",
+  "years": [
+   1903,
+   1917
+  ],
+  "jurisdictions": [
+   "La."
+  ],
+  "prefix": "Teiss",
+  "proves": false,
+  "eyecite": "Teiss.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Teiss. 3",
+   "2 Teiss. 3",
+   "3 Teiss. 3"
+  ],
+  "volumes_total": 14,
+  "volumes_on_disk": 14,
+  "cases_on_disk": 1775
+ },
+ {
+  "slug": "tenn",
+  "short_name": "Tenn.",
+  "full_name": "Tennessee Reports",
+  "years": [
+   1791,
+   1972
+  ],
+  "jurisdictions": [
+   "Tenn."
+  ],
+  "prefix": "Tenn",
+  "proves": false,
+  "eyecite": "Tenn.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Tenn. 1",
+   "2 Tenn. 1",
+   "3 Tenn. 1"
+  ],
+  "volumes_total": 225,
+  "volumes_on_disk": 225,
+  "cases_on_disk": 20039
+ },
+ {
+  "slug": "tenn-app",
+  "short_name": "Tenn. App.",
+  "full_name": "Tennessee Appeals Reports",
+  "years": [
+   1925,
+   1972
+  ],
+  "jurisdictions": [
+   "Tenn."
+  ],
+  "prefix": "TennApp",
+  "proves": false,
+  "eyecite": "Tenn. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Tenn. App. 1",
+   "2 Tenn. App. 1",
+   "3 Tenn. App. 1"
+  ],
+  "volumes_total": 63,
+  "volumes_on_disk": 63,
+  "cases_on_disk": 4103
+ },
+ {
+  "slug": "tenn-ch-r",
+  "short_name": "Tenn. Ch. R.",
+  "full_name": "Tennessee Chancery Reports",
+  "years": [
+   1872,
+   1878
+  ],
+  "jurisdictions": [
+   "Tenn."
+  ],
+  "prefix": "TennChR",
+  "proves": false,
+  "eyecite": "Tenn. Ch. R.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Tenn. Ch. R. 1",
+   "2 Tenn. Ch. R. 1",
+   "3 Tenn. Ch. R. 1"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 395
+ },
+ {
+  "slug": "tenn-crim-app",
+  "short_name": "Tenn. Crim. App.",
+  "full_name": "Reports of cases argued and determined in the court of criminal appeals of Tennessee",
+  "years": [
+   1967,
+   1971
+  ],
+  "jurisdictions": [
+   "Tenn."
+  ],
+  "prefix": "TennCrimApp",
+  "proves": false,
+  "eyecite": "Tenn. Crim. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Tenn. Crim. App. 1",
+   "2 Tenn. Crim. App. 1",
+   "3 Tenn. Crim. App. 1"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 324
+ },
+ {
+  "slug": "tex",
+  "short_name": "Tex.",
+  "full_name": "Texas Reports",
+  "years": [
+   1846,
+   1964
+  ],
+  "jurisdictions": [
+   "Tex."
+  ],
+  "prefix": "Tex",
+  "proves": false,
+  "eyecite": "Tex.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Tex. 1",
+   "2 Tex. 1",
+   "3 Tex. 1"
+  ],
+  "volumes_total": 164,
+  "volumes_on_disk": 164,
+  "cases_on_disk": 18138
+ },
+ {
+  "slug": "tex-civ-app",
+  "short_name": "Tex. Civ. App.",
+  "full_name": "Texas Civil Appeals Reports",
+  "years": [
+   1889,
+   1912
+  ],
+  "jurisdictions": [
+   "Tex."
+  ],
+  "prefix": "TexCivApp",
+  "proves": false,
+  "eyecite": "Tex. Civ. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Tex. Civ. App. 1",
+   "2 Tex. Civ. App. 1",
+   "3 Tex. Civ. App. 1"
+  ],
+  "volumes_total": 63,
+  "volumes_on_disk": 63,
+  "cases_on_disk": 9534
+ },
+ {
+  "slug": "tex-crim",
+  "short_name": "Tex. Crim.",
+  "full_name": "Texas Criminal Reports",
+  "years": [
+   1892,
+   1967
+  ],
+  "jurisdictions": [
+   "Tex."
+  ],
+  "prefix": "TexCrim",
+  "proves": false,
+  "eyecite": "Tex. Crim.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "31 Tex. Crim. 1",
+   "32 Tex. Crim. 1",
+   "33 Tex. Crim. 1"
+  ],
+  "volumes_total": 142,
+  "volumes_on_disk": 142,
+  "cases_on_disk": 27712
+ },
+ {
+  "slug": "tex-ct-app",
+  "short_name": "Tex. Ct. App.",
+  "full_name": "Texas Court of Appeals Reports",
+  "years": [
+   1876,
+   1892
+  ],
+  "jurisdictions": [
+   "Tex."
+  ],
+  "prefix": "TexCtApp",
+  "proves": false,
+  "eyecite": "Tex. Ct. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Tex. Ct. App. 1",
+   "2 Tex. Ct. App. 1",
+   "3 Tex. Ct. App. 1"
+  ],
+  "volumes_total": 30,
+  "volumes_on_disk": 30,
+  "cases_on_disk": 3549
+ },
+ {
+  "slug": "tex-l-r",
+  "short_name": "Tex. L. R.",
+  "full_name": "Texas Law Reporter",
+  "years": [
+   1844,
+   1885
+  ],
+  "jurisdictions": [
+   "Tex."
+  ],
+  "prefix": "TexLR",
+  "proves": false,
+  "eyecite": "Tex. L. R.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Tex. L. R. 5",
+   "2 Tex. L. R. 1",
+   "3 Tex. L. R. 2"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 603
+ },
+ {
+  "slug": "thomp-cook",
+  "short_name": "Thomp. & Cook",
+  "full_name": "Thompson & Cook's Supreme Court Reports",
+  "years": [
+   1873,
+   1875
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "ThompCook",
+  "proves": false,
+  "eyecite": "Thomp. & Cook",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Thomp. & Cook 1",
+   "2 Thomp. & Cook 1",
+   "3 Thomp. & Cook 1"
+  ],
+  "volumes_total": 6,
+  "volumes_on_disk": 6,
+  "cases_on_disk": 1335
+ },
+ {
+  "slug": "trans-app",
+  "short_name": "Trans. App.",
+  "full_name": "Transcript Appeals",
+  "years": [
+   1867,
+   1868
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "TransApp",
+  "proves": false,
+  "eyecite": "Trans. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Trans. App. 1",
+   "2 Trans. App. 1",
+   "3 Trans. App. 1"
+  ],
+  "volumes_total": 7,
+  "volumes_on_disk": 7,
+  "cases_on_disk": 444
+ },
+ {
+  "slug": "tuck-surr",
+  "short_name": "Tuck. Surr.",
+  "full_name": "Tucker's Surrogate's Reports",
+  "years": [
+   1870,
+   1870
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "TuckSurr",
+  "proves": false,
+  "eyecite": "Tuck. Surr.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Tuck. Surr. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 125
+ },
+ {
+  "slug": "tyl",
+  "short_name": "Tyl.",
+  "full_name": "Tyler",
+  "years": [
+   1800,
+   1803
+  ],
+  "jurisdictions": [
+   "Vt."
+  ],
+  "prefix": "Tyl",
+  "proves": false,
+  "eyecite": "Tyl.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Tyl. 3",
+   "2 Tyl. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 181
+ },
+ {
+  "slug": "unrep-tenn-cas",
+  "short_name": "Unrep. Tenn. Cas.",
+  "full_name": "Unreported Tennessee Cases",
+  "years": [
+   1847,
+   1869
+  ],
+  "jurisdictions": [
+   "Tenn."
+  ],
+  "prefix": "UnrepTennCas",
+  "proves": false,
+  "eyecite": "Thompson",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Unrep. Tenn. Cas. 17"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 107
+ },
+ {
+  "slug": "us",
+  "short_name": "U.S.",
+  "full_name": "United States Reports",
+  "years": [
+   1754,
+   2014
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "US",
+  "proves": true,
+  "eyecite": "U.S.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 U.S. 1",
+   "2 U.S. 1",
+   "3 U.S. 1"
+  ],
+  "volumes_total": 572,
+  "volumes_on_disk": 572,
+  "cases_on_disk": 329995
+ },
+ {
+  "slug": "us-app-dc",
+  "short_name": "U.S. App. D.C.",
+  "full_name": "United States Court of Appeals for the District of Columbia Circuit",
+  "years": [
+   1972,
+   2016
+  ],
+  "jurisdictions": [
+   "D.C."
+  ],
+  "prefix": "USAppDC",
+  "proves": false,
+  "eyecite": "U.S. App. D.C.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "154 U.S. App. D.C. 1",
+   "155 U.S. App. D.C. 1",
+   "156 U.S. App. D.C. 1"
+  ],
+  "volumes_total": 271,
+  "volumes_on_disk": 271,
+  "cases_on_disk": 11964
+ },
+ {
+  "slug": "us-ct-cl",
+  "short_name": "Ct. Cl.",
+  "full_name": "United States Court of Claims Reports",
+  "years": [
+   1853,
+   1982
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "USCtCl",
+  "proves": false,
+  "eyecite": "Ct. Cl.",
+  "parsed": true,
+  "ambiguous": true,
+  "samples": [
+   "1 Ct. Cl. 1",
+   "2 Ct. Cl. 1",
+   "3 Ct. Cl. 1"
+  ],
+  "volumes_total": 231,
+  "volumes_on_disk": 231,
+  "cases_on_disk": 18452
+ },
+ {
+  "slug": "utah",
+  "short_name": "Utah",
+  "full_name": "Utah Reports",
+  "years": [
+   1861,
+   1953
+  ],
+  "jurisdictions": [
+   "Utah"
+  ],
+  "prefix": "Utah",
+  "proves": false,
+  "eyecite": "Utah",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Utah 11",
+   "2 Utah 1",
+   "3 Utah 17"
+  ],
+  "volumes_total": 123,
+  "volumes_on_disk": 123,
+  "cases_on_disk": 7010
+ },
+ {
+  "slug": "utah-2d",
+  "short_name": "Utah 2d",
+  "full_name": "Utah Reports, Second Series",
+  "years": [
+   1953,
+   1974
+  ],
+  "jurisdictions": [
+   "Utah"
+  ],
+  "prefix": "Utah2d",
+  "proves": false,
+  "eyecite": "Utah 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Utah 2d 1",
+   "2 Utah 2d 1",
+   "3 Utah 2d 1"
+  ],
+  "volumes_total": 30,
+  "volumes_on_disk": 30,
+  "cases_on_disk": 3066
+ },
+ {
+  "slug": "va",
+  "short_name": "Va.",
+  "full_name": "Virginia Reports",
+  "years": [
+   1779,
+   2004
+  ],
+  "jurisdictions": [
+   "Va."
+  ],
+  "prefix": "Va",
+  "proves": false,
+  "eyecite": "Va.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Va. 1",
+   "2 Va. 1",
+   "3 Va. 1"
+  ],
+  "volumes_total": 267,
+  "volumes_on_disk": 267,
+  "cases_on_disk": 23063
+ },
+ {
+  "slug": "va-app",
+  "short_name": "Va. App.",
+  "full_name": "Virginia Court of Appeals Courts",
+  "years": [
+   1985,
+   2017
+  ],
+  "jurisdictions": [
+   "Va."
+  ],
+  "prefix": "VaApp",
+  "proves": false,
+  "eyecite": "Va. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Va. App. 1",
+   "2 Va. App. 1",
+   "3 Va. App. 1"
+  ],
+  "volumes_total": 67,
+  "volumes_on_disk": 67,
+  "cases_on_disk": 5114
+ },
+ {
+  "slug": "va-ch-dec",
+  "short_name": "Va. Ch. Dec.",
+  "full_name": "Decisions of the Cases in Virginia, by the High Court of Chancery (Wythe)",
+  "years": [
+   1788,
+   1799
+  ],
+  "jurisdictions": [
+   "Va."
+  ],
+  "prefix": "VaChDec",
+  "proves": false,
+  "eyecite": "Va. Ch. Dec.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Va. Ch. Dec. 1",
+   "2 Va. Ch. Dec. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 98
+ },
+ {
+  "slug": "va-cir",
+  "short_name": "Va. Cir.",
+  "full_name": "Virginia Circuit Court Opinions",
+  "years": [
+   1856,
+   2016
+  ],
+  "jurisdictions": [
+   "Va."
+  ],
+  "prefix": "VaCir",
+  "proves": false,
+  "eyecite": "Va. Cir.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Va. Cir. 1",
+   "2 Va. Cir. 4",
+   "3 Va. Cir. 1"
+  ],
+  "volumes_total": 93,
+  "volumes_on_disk": 93,
+  "cases_on_disk": 10700
+ },
+ {
+  "slug": "va-col-dec",
+  "short_name": "Va. Col. Dec.",
+  "full_name": "Virginia Colonial Decisions",
+  "years": [
+   1729,
+   1741
+  ],
+  "jurisdictions": [
+   "Va."
+  ],
+  "prefix": "VaColDec",
+  "proves": false,
+  "eyecite": "Va. Col. Dec.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Va. Col. Dec. 114",
+   "2 Va. Col. Dec. 31"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 136
+ },
+ {
+  "slug": "va-dec",
+  "short_name": "Va. Dec.",
+  "full_name": "Virginia Decisions",
+  "years": [
+   1871,
+   1900
+  ],
+  "jurisdictions": [
+   "Va."
+  ],
+  "prefix": "VaDec",
+  "proves": false,
+  "eyecite": "Va. Dec.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Va. Dec. 1",
+   "2 Va. Dec. 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 277
+ },
+ {
+  "slug": "va-patt-heath",
+  "short_name": "Va. (Patt. & Heath)",
+  "full_name": "Virginia Reports",
+  "years": [
+   1855,
+   1857
+  ],
+  "jurisdictions": [
+   "Va."
+  ],
+  "prefix": "VaPattHeath",
+  "proves": false,
+  "eyecite": "Patton & Heath",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Va. (Patt. & Heath) 1",
+   "2 Va. (Patt. & Heath) 1"
+  ],
+  "volumes_total": 2,
+  "volumes_on_disk": 2,
+  "cases_on_disk": 77
+ },
+ {
+  "slug": "vaux",
+  "short_name": "Vaux",
+  "full_name": "Reports of some of the criminal cases on primary hearing, before Richard Vaux, recorder of the city of Philadelphia",
+  "years": [
+   1846,
+   1846
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Vaux",
+  "proves": false,
+  "eyecite": "Vaux",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Vaux 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 23
+ },
+ {
+  "slug": "vet-app",
+  "short_name": "Vet. App.",
+  "full_name": "West's Veterans Appeals Reporter",
+  "years": [
+   1989,
+   2017
+  ],
+  "jurisdictions": [
+   "U.S."
+  ],
+  "prefix": "VetApp",
+  "proves": false,
+  "eyecite": "Vet. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Vet. App. 1",
+   "2 Vet. App. 1",
+   "3 Vet. App. 1"
+  ],
+  "volumes_total": 28,
+  "volumes_on_disk": 28,
+  "cases_on_disk": 3904
+ },
+ {
+  "slug": "vi",
+  "short_name": "V.I.",
+  "full_name": "Virgin Islands Reports",
+  "years": [
+   1918,
+   2017
+  ],
+  "jurisdictions": [
+   "V.I."
+  ],
+  "prefix": "VI",
+  "proves": false,
+  "eyecite": "V.I.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 V.I. 1",
+   "2 V.I. 3",
+   "3 V.I. 3"
+  ],
+  "volumes_total": 67,
+  "volumes_on_disk": 67,
+  "cases_on_disk": 4101
+ },
+ {
+  "slug": "vt",
+  "short_name": "Vt.",
+  "full_name": "Vermont Reports",
+  "years": [
+   1826,
+   2016
+  ],
+  "jurisdictions": [
+   "Vt."
+  ],
+  "prefix": "Vt",
+  "proves": false,
+  "eyecite": "Vt.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Vt. 9",
+   "2 Vt. 9",
+   "3 Vt. 9"
+  ],
+  "volumes_total": 203,
+  "volumes_on_disk": 203,
+  "cases_on_disk": 21310
+ },
+ {
+  "slug": "w-va",
+  "short_name": "W. Va.",
+  "full_name": "West Virginia Supreme Court",
+  "years": [
+   1864,
+   2017
+  ],
+  "jurisdictions": [
+   "W. Va."
+  ],
+  "prefix": "WVa",
+  "proves": false,
+  "eyecite": "W. Va.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 W. Va. 1",
+   "2 W. Va. 1",
+   "3 W. Va. 1"
+  ],
+  "volumes_total": 239,
+  "volumes_on_disk": 239,
+  "cases_on_disk": 22439
+ },
+ {
+  "slug": "walk-ch",
+  "short_name": "Walk. Ch.",
+  "full_name": "Reports of cases argued and determined in the court of chancery of the state of michigan",
+  "years": [
+   1842,
+   1845
+  ],
+  "jurisdictions": [
+   "Mich."
+  ],
+  "prefix": "WalkCh",
+  "proves": false,
+  "eyecite": "Walk. Ch.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Walk. Ch. 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 117
+ },
+ {
+  "slug": "walker",
+  "short_name": "Walker",
+  "full_name": "Reports of cases decided by the supreme court of pennsylvania which have been omitted from the regular reports",
+  "years": [
+   1849,
+   1887
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Walker",
+  "proves": false,
+  "eyecite": "Walker",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "3 Walker 13"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 429
+ },
+ {
+  "slug": "wash",
+  "short_name": "Wash.",
+  "full_name": "Washington Reports",
+  "years": [
+   1889,
+   1981
+  ],
+  "jurisdictions": [
+   "Wash."
+  ],
+  "prefix": "Wash",
+  "proves": false,
+  "eyecite": "Wash.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Wash. 1",
+   "2 Wash. 1",
+   "3 Wash. 1"
+  ],
+  "volumes_total": 200,
+  "volumes_on_disk": 200,
+  "cases_on_disk": 23599
+ },
+ {
+  "slug": "wash-2d",
+  "short_name": "Wash. 2d",
+  "full_name": "Washington Reports",
+  "years": [
+   1939,
+   2017
+  ],
+  "jurisdictions": [
+   "Wash."
+  ],
+  "prefix": "Wash2d",
+  "proves": false,
+  "eyecite": "Wash. 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Wash. 2d 1",
+   "2 Wash. 2d 1",
+   "3 Wash. 2d 1"
+  ],
+  "volumes_total": 187,
+  "volumes_on_disk": 187,
+  "cases_on_disk": 16083
+ },
+ {
+  "slug": "wash-app",
+  "short_name": "Wash. App.",
+  "full_name": "Washington Appellate Reports",
+  "years": [
+   1969,
+   2017
+  ],
+  "jurisdictions": [
+   "Wash."
+  ],
+  "prefix": "WashApp",
+  "proves": false,
+  "eyecite": "Wash. App.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Wash. App. 1",
+   "2 Wash. App. 1",
+   "3 Wash. App. 1"
+  ],
+  "volumes_total": 199,
+  "volumes_on_disk": 199,
+  "cases_on_disk": 64720
+ },
+ {
+  "slug": "wash-terr",
+  "short_name": "Wash. Terr.",
+  "full_name": "Washington Territory Reports",
+  "years": [
+   1854,
+   1888
+  ],
+  "jurisdictions": [
+   "Wash."
+  ],
+  "prefix": "WashTerr",
+  "proves": false,
+  "eyecite": "Wash. Terr.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Wash. Terr. 1",
+   "2 Wash. Terr. 3",
+   "3 Wash. Terr. 11"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 323
+ },
+ {
+  "slug": "watts",
+  "short_name": "Watts",
+  "full_name": "Reports of cases argued and determined in the Supreme Court of Pennsylvania",
+  "years": [
+   1832,
+   1840
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Watts",
+  "proves": false,
+  "eyecite": "Watts",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Watts 9",
+   "2 Watts 9",
+   "3 Watts 9"
+  ],
+  "volumes_total": 10,
+  "volumes_on_disk": 10,
+  "cases_on_disk": 1272
+ },
+ {
+  "slug": "watts-serg",
+  "short_name": "Watts & Serg.",
+  "full_name": "Reports of cases adjudged in the Supreme Court of Pennsylvania (Watts & Sergeant)",
+  "years": [
+   1841,
+   1845
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "WattsSerg",
+  "proves": false,
+  "eyecite": "Watts & Serg.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Watts & Serg. 9",
+   "2 Watts & Serg. 9",
+   "3 Watts & Serg. 9"
+  ],
+  "volumes_total": 9,
+  "volumes_on_disk": 9,
+  "cases_on_disk": 935
+ },
+ {
+  "slug": "wend",
+  "short_name": "Wend.",
+  "full_name": "Wendell's Reports",
+  "years": [
+   1824,
+   1841
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "Wend",
+  "proves": false,
+  "eyecite": "Wend.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Wend. 13",
+   "2 Wend. 13",
+   "3 Wend. 13"
+  ],
+  "volumes_total": 26,
+  "volumes_on_disk": 26,
+  "cases_on_disk": 3238
+ },
+ {
+  "slug": "whart",
+  "short_name": "Whart.",
+  "full_name": "Reports of cases adjudged in the Supreme Court of Pennsylvania (Wharton)",
+  "years": [
+   1826,
+   1841
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Whart",
+  "proves": false,
+  "eyecite": "Whart.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Whart. 1",
+   "2 Whart. 9",
+   "3 Whart. 10"
+  ],
+  "volumes_total": 6,
+  "volumes_on_disk": 6,
+  "cases_on_disk": 440
+ },
+ {
+  "slug": "wheel-cr-cas",
+  "short_name": "Wheel. Cr. Cas.",
+  "full_name": "Wheeler's Criminal Cases",
+  "years": [
+   1791,
+   1825
+  ],
+  "jurisdictions": [
+   "N.Y."
+  ],
+  "prefix": "WheelCrCas",
+  "proves": false,
+  "eyecite": "Wheel. Cr. Cas.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Wheel. Cr. Cas. 17",
+   "2 Wheel. Cr. Cas. 1",
+   "3 Wheel. Cr. Cas. 1"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 214
+ },
+ {
+  "slug": "white-w",
+  "short_name": "White & W.",
+  "full_name": "Condensed Reports of Decisions in Civil Causes in the Court of Appeals (White & Wilson)",
+  "years": [
+   1876,
+   1883
+  ],
+  "jurisdictions": [
+   "Tex."
+  ],
+  "prefix": "WhiteW",
+  "proves": false,
+  "eyecite": "White & W.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 White & W. 11"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 653
+ },
+ {
+  "slug": "willson",
+  "short_name": "Willson",
+  "full_name": "Condensed Reports of Decisions in Civil Causes in the Court of Appeals",
+  "years": [
+   1883,
+   1892
+  ],
+  "jurisdictions": [
+   "Tex."
+  ],
+  "prefix": "Willson",
+  "proves": false,
+  "eyecite": "Willson",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "3 Willson 17",
+   "4 Willson 17"
+  ],
+  "volumes_total": 3,
+  "volumes_on_disk": 3,
+  "cases_on_disk": 865
+ },
+ {
+  "slug": "wilson",
+  "short_name": "Wilson",
+  "full_name": "Reports of Cases Argued and Determined in the Superior Court at Indianapolis",
+  "years": [
+   1871,
+   1874
+  ],
+  "jurisdictions": [
+   "Ind."
+  ],
+  "prefix": "Wilson",
+  "proves": false,
+  "eyecite": "Wilson",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Wilson 1"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 92
+ },
+ {
+  "slug": "wis",
+  "short_name": "Wis.",
+  "full_name": "Wisconsin Reports",
+  "years": [
+   1853,
+   1957
+  ],
+  "jurisdictions": [
+   "Wis."
+  ],
+  "prefix": "Wis",
+  "proves": false,
+  "eyecite": "Wis.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Wis. 1",
+   "2 Wis. 1",
+   "3 Wis. 1"
+  ],
+  "volumes_total": 275,
+  "volumes_on_disk": 275,
+  "cases_on_disk": 27339
+ },
+ {
+  "slug": "wis-2d",
+  "short_name": "Wis. 2d",
+  "full_name": "Wisconsin Reports Second",
+  "years": [
+   1957,
+   2017
+  ],
+  "jurisdictions": [
+   "Wis."
+  ],
+  "prefix": "Wis2d",
+  "proves": false,
+  "eyecite": "Wis. 2d",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Wis. 2d 1",
+   "2 Wis. 2d 1",
+   "3 Wis. 2d 1"
+  ],
+  "volumes_total": 378,
+  "volumes_on_disk": 378,
+  "cases_on_disk": 20487
+ },
+ {
+  "slug": "wright",
+  "short_name": "Wright",
+  "full_name": "Reports of cases at law and in chancery, decided by the Supreme court of Ohio, during the years 1831, 1832, 1833, 1834.",
+  "years": [
+   1831,
+   1883
+  ],
+  "jurisdictions": [
+   "Ohio"
+  ],
+  "prefix": "Wright",
+  "proves": false,
+  "eyecite": "Wright",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Wright 9"
+  ],
+  "volumes_total": 1,
+  "volumes_on_disk": 1,
+  "cases_on_disk": 500
+ },
+ {
+  "slug": "wv-ct-cl",
+  "short_name": "Ct. Cl.",
+  "full_name": "Report of the West Virginia Court of Claims",
+  "years": [
+   1941,
+   2011
+  ],
+  "jurisdictions": [
+   "W. Va."
+  ],
+  "prefix": "WVCtCl",
+  "proves": false,
+  "eyecite": "Ct. Cl.",
+  "parsed": true,
+  "ambiguous": true,
+  "samples": [
+   "1 Ct. Cl. 1",
+   "2 Ct. Cl. 1",
+   "3 Ct. Cl. 1"
+  ],
+  "volumes_total": 28,
+  "volumes_on_disk": 28,
+  "cases_on_disk": 5225
+ },
+ {
+  "slug": "wyo",
+  "short_name": "Wyo.",
+  "full_name": "Wyoming Reports",
+  "years": [
+   1870,
+   1959
+  ],
+  "jurisdictions": [
+   "Wyo."
+  ],
+  "prefix": "Wyo",
+  "proves": false,
+  "eyecite": "Wyo.",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Wyo. 17",
+   "2 Wyo. 1",
+   "3 Wyo. 43"
+  ],
+  "volumes_total": 80,
+  "volumes_on_disk": 80,
+  "cases_on_disk": 2736
+ },
+ {
+  "slug": "yeates",
+  "short_name": "Yeates",
+  "full_name": "Reports of cases adjudged in the Supreme Court of Pennsylvania (Yeates)",
+  "years": [
+   1791,
+   1808
+  ],
+  "jurisdictions": [
+   "Pa."
+  ],
+  "prefix": "Yeates",
+  "proves": false,
+  "eyecite": "Yeates",
+  "parsed": true,
+  "ambiguous": false,
+  "samples": [
+   "1 Yeates 1",
+   "2 Yeates 1",
+   "3 Yeates 1"
+  ],
+  "volumes_total": 4,
+  "volumes_on_disk": 4,
+  "cases_on_disk": 797
+ }
+]
