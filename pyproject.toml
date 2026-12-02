@@ -5,7 +5,7 @@ description = "Catch fabricated and overruled case citations before you file. On
 requires-python = ">=3.11"
 license = { text = "MIT" }
 dependencies = [
-  "relate-db>=1.0.2",
+  "relate-db==1.1.0",  # 1.5.0 refuses stores written before its lock-file rename; upgrade after re-running every gate
   "eyecite>=2.7",
   "fastapi>=0.115",
   "uvicorn[standard]>=0.30",
