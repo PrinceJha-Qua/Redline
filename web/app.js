@@ -26,8 +26,10 @@
   fetch("/api/coverage").then((r) => r.json()).then((c) => {
     if (c.hosted) hint.textContent = "Hosted demo: text you check is sent to this demo server. For client documents, install Redline and run it on your own machine.";
     const where = c.store.split(/[\\/]/).slice(-2).join("/");
-    $("store").textContent = `Relate store ${where} · ${fmt(c.cases)} cases · ${fmt(c.citations)} citations · ` +
-      c.reporters.map((r) => `${r.abbr} ${r.first_year}–${r.last_year}`).join(", ");
+    $("store").textContent = `● ${where} · ${fmt(c.cases)} cases · ${fmt(c.citations)} citations · ` + (c.reporters.length > 4
+      ? `${c.reporters.length} reporters`
+      : c.reporters.map((r) => `${r.abbr} ${r.first_year}–${r.last_year}`).join(", "));
+    $("store").title = c.reporters.map((r) => `${r.abbr} ${r.first_year}–${r.last_year}`).join(", ");
   }).catch(() => { $("store").textContent = "Store not reachable. Start it with `make run`."; });
 
   // ---- samples ----------------------------------------------------------------------------
@@ -220,12 +222,13 @@
     }
     const stroke = (n) => ({ brief: "var(--ink)", cited: { fab: "var(--red)", ovr: "var(--red)", cau: "var(--amber)", ok: "var(--green)", unk: "var(--grey)" }[k],
       volume: "var(--grey)", actual: "var(--ink)", overruled: "var(--red)", overruling: "var(--ink)" }[n.role] || "var(--muted)");
+    const fill = (n) => ({ brief: "var(--input)", overruled: "var(--red-soft)", overruling: "var(--paper)" }[n.role] || "var(--paper)");
     const trim = (s, m) => (s && s.length > m ? s.slice(0, m - 1) + "…" : s || "");
     let svg = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Evidence graph for ${esc(c.text)}">
       <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
+      <path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker>
       <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>`;
+      <path d="M0 0L10 5L0 10z" fill="var(--red-ink)"/></marker></defs>`;
     for (const e of edges) {
       const a = pos[e.source], b = pos[e.target];
       if (!a || !b) continue;
@@ -238,9 +241,12 @@
     }
     for (const id in pos) {
       const { x, y, n } = pos[id];
-      svg += `<g><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="7" fill="var(--panel)" stroke="${stroke(n)}" stroke-width="${n.role === "cited" || n.role === "volume" ? 2 : 1.4}"/>
-        <text class="lbl" x="${x + 10}" y="${y + 20}">${esc(trim(n.label, 25))}</text>
-        <text class="sub" x="${x + 10}" y="${y + 37}">${esc(trim(n.sub, 28))}</text><title>${esc(n.label)} · ${esc(n.sub)}</title></g>`;
+      const key = n.role === "cited" || n.role === "volume";
+      svg += `<g><rect class="node-shadow" x="${x + 4}" y="${y + 4}" width="${W}" height="${H}" rx="7"/>
+        <rect x="${x}" y="${y}" width="${W}" height="${H}" rx="7" fill="${fill(n)}" stroke="var(--line)" stroke-width="2.5"/>
+        ${key ? `<rect x="${x}" y="${y}" width="8" height="${H}" rx="3" fill="${stroke(n)}" stroke="var(--line)" stroke-width="2.5"/>` : ""}
+        <text class="lbl" x="${x + (key ? 16 : 10)}" y="${y + 20}">${esc(trim(n.label, 25))}</text>
+        <text class="sub" x="${x + (key ? 16 : 10)}" y="${y + 37}">${esc(trim(n.sub, 28))}</text><title>${esc(n.label)} · ${esc(n.sub)}</title></g>`;
     }
     return svg + "</svg>";
   }
@@ -346,5 +352,10 @@
   });
   $("close").addEventListener("click", () => select(-1));
 
-  pickSample("demo");
+  // The landing page hands over what its visitor typed; otherwise start on the demo brief.
+  let handoff = null;
+  try { handoff = JSON.parse(sessionStorage.getItem("redline:brief") || "null"); sessionStorage.removeItem("redline:brief"); } catch (e) { handoff = null; }
+  if (handoff && handoff.text) {
+    text.value = handoff.text; asof.value = handoff.as_of || ""; run();
+  } else pickSample("demo");
 })();
