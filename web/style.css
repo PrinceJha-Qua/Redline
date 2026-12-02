@@ -292,3 +292,24 @@ details.cypher pre { margin: 0; padding: 4px 14px 14px; font: 12.5px/1.6 var(--m
 .kbd { font: 600 11.5px var(--mono); border: 2px solid var(--line); border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: var(--paper); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* The red pen cursor (cursor.js). Only switched on for a real mouse; touch screens never see it. */
+.rl-cursor, .rl-cursor * { cursor: none !important; }
+.rl-cursor input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+.rl-cursor textarea, .rl-cursor [contenteditable="true"], .rl-cursor [contenteditable=""] { cursor: text !important; }
+.rl-pen {
+  position: fixed; left: 0; top: 0; z-index: 2147483647; pointer-events: none; width: 12px; height: 12px;
+  background: var(--ink); border: 0 solid var(--red); border-radius: 2px; box-shadow: 3px 3px 0 var(--red);
+  opacity: 0; transition: opacity .15s, background-color .12s, box-shadow .12s;
+}
+.rl-pen.on { opacity: 1; }
+.rl-pen.snap { background: transparent; border-width: 3px; box-shadow: 4px 4px 0 var(--shade); }
+/* editor's corner brackets on the snapped box */
+.rl-pen.snap::before, .rl-pen.snap::after { content: ""; position: absolute; width: 10px; height: 10px; border: 3px solid var(--ink); }
+.rl-pen.snap::before { left: -9px; top: -9px; border-right: 0; border-bottom: 0; }
+.rl-pen.snap::after { right: -9px; bottom: -9px; border-left: 0; border-top: 0; }
+/* pressing on empty page turns the pen into a highlighter nib */
+.rl-pen.draw { background: var(--amber); box-shadow: 2px 2px 0 var(--shade); outline: 2px solid var(--line); }
+.rl-ink { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2147483646; pointer-events: none; mix-blend-mode: multiply; opacity: .7; }
+@media (prefers-color-scheme: dark) { .rl-ink { mix-blend-mode: screen; opacity: .45; } }
+@media print { .rl-pen, .rl-ink { display: none !important; } }
