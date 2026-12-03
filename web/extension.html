@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redline Lens · Check citations on any page</title>
+<meta name="description" content="Redline Lens marks every case citation on a web page, checked by Redline on your own machine.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23fffcf5' stroke='%23141210' stroke-width='3'/%3E%3Cpath d='M7 18l18-3' stroke='%23ff5446' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/landing.css">
+<style>
+  .hero.ext { text-align: left; padding-top: 52px; padding-bottom: 0; }
+  .hero.ext h1 { font-size: clamp(36px, 5.6vw, 68px); margin: 0 0 20px; max-width: 900px; }
+  .hero.ext .lede { margin: 0 0 26px; max-width: 760px; }
+  .ext-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .landing section.ext-sec { padding-top: 64px; }
+  .ext-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 34px; align-items: start; }
+  @media (max-width: 900px) { .ext-grid { grid-template-columns: minmax(0, 1fr); } }
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; background: var(--paper);
+    border: var(--bw) solid var(--line); border-radius: 10px; padding: 14px 16px; box-shadow: var(--sh); font-size: 15.5px; line-height: 1.55; }
+  .steps li::before { content: counter(s); width: 34px; height: 34px; display: grid; place-items: center; background: var(--amber);
+    color: var(--on); border: 2px solid var(--line); border-radius: 8px; font: 700 16px var(--mono); }
+  .steps b { display: block; font-size: 16.5px; margin-bottom: 2px; }
+  .steps p { margin: 0; }
+  .shot { margin: 0; overflow: hidden; box-shadow: var(--sh-lg); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot .slot { aspect-ratio: 16 / 10; display: grid; place-items: center; text-align: center; padding: 20px; color: var(--muted);
+    background: var(--soft); background-image: radial-gradient(var(--grey) 1px, transparent 1.2px); background-size: 16px 16px; font: 600 13px/1.5 var(--mono); }
+  .shot figcaption { padding: 10px 14px; border-top: var(--bw) solid var(--line); font-size: 13.5px; color: var(--muted); }
+  .servers { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 760px) { .servers { grid-template-columns: 1fr; } }
+  .server { background: var(--paper); border: var(--bw) solid var(--line); border-radius: 12px; box-shadow: var(--sh-lg); overflow: hidden; display: grid; align-content: start; }
+  .server > header { padding: 12px 16px; border-bottom: var(--bw) solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--green-soft); }
+  .server:nth-child(2) > header { background: var(--amber-soft); }
+  .server h3 { margin: 0; font: 700 19px/1.15 var(--sans); letter-spacing: -0.02em; }
+  .server > div { padding: 14px 16px 16px; display: grid; gap: 10px; font-size: 15px; line-height: 1.55; }
+  .server p { margin: 0; }
+  .server pre { margin: 0; padding: 10px 12px; border-radius: 8px; background: #141210; color: #e9e2d2; border: 2px solid var(--line); font: 13.5px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .privacy { display: grid; gap: 14px; padding: 22px 24px; background: var(--red-soft); }
+  .privacy h2 { font-size: clamp(24px, 3vw, 34px) !important; }
+  .privacy ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; line-height: 1.55; }
+</style>
+</head>
+<body class="landing">
+
+<nav class="top">
+  <div class="top-in">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><b>Redline</b></a>
+    <div class="links">
+      <a href="./#what">What it does</a>
+      <a href="app#upload">Upload</a>
+      <a href="extension" aria-current="page">Extension</a>
+      <a href="./#connect">Connect AI</a>
+      <a href="replay">Sanctions replay</a>
+      <a href="https://github.com/PrinceJha-Qua/Redline">GitHub</a>
+      <a class="btn small" href="app">Open the checker</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero ext">
+  <p class="eyebrow">Redline Lens · browser extension for Chrome</p>
+  <h1>Every citation on the page, <span class="marker">checked</span>.</h1>
+  <p class="lede">Redline Lens marks each case citation on any page you open: court opinions, ChatGPT and Claude answers. Red for fabricated, amber for caution, green for good law. Hover a mark for the evidence. It asks Redline on your own machine by default.</p>
+  <div class="ext-cta">
+    <a class="btn" id="zip" href="static/redline-lens.zip" download>Download the extension (.zip)</a>
+    <span class="hint" id="zip-note">Works in Chrome, Edge, Brave and other Chromium browsers.</span>
+  </div>
+</header>
+
+<section class="ext-sec" id="install">
+  <div class="ext-grid">
+    <div>
+      <div class="sec-head left"><span class="sec-n">01</span><h2>Install it in a minute</h2></div>
+      <ol class="steps">
+        <li><div><b>Download the zip</b><p>Use the button above.</p></div></li>
+        <li><div><b>Unzip it</b><p>You get a folder named <code>redline-lens</code>. Keep it somewhere it will stay: the browser loads it from there.</p></div></li>
+        <li><div><b>Open <code>chrome://extensions</code></b><p>Type it in the address bar, then switch on <b style="display:inline">Developer mode</b> at the top right.</p></div></li>
+        <li><div><b>Load unpacked</b><p>Click <b style="display:inline">Load unpacked</b> and choose the unzipped folder. Pin Redline Lens to the toolbar.</p></div></li>
+      </ol>
+    </div>
+    <figure class="shot box">
+      <img src="static/img/lens.png" alt="Redline Lens marking citations on a page, with the hover card open on a fabricated one" id="shot" hidden>
+      <div class="slot" id="slot">Screenshot goes here<br>web/img/lens.png</div>
+      <figcaption>Redline Lens on a chat answer: three citations marked, the evidence for the red one open.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="ext-sec" id="server">
+  <div class="sec-head"><span class="sec-n">02</span><h2>Choose the Redline it talks to</h2>
+    <p>Open the extension's options (right-click its icon → Options) and set the server address.</p></div>
+  <div class="servers">
+    <article class="server">
+      <header><h3>Your own machine</h3><span class="chip v-ok">default</span></header>
+      <div>
+        <p>Start Redline locally and the extension uses it with no setup. Page text goes to your computer and nowhere else.</p>
+        <pre>make run      # serves http://127.0.0.1:8000</pre>
+        <p class="hint">Server address: <code>http://127.0.0.1:8000</code></p>
+      </div>
+    </article>
+    <article class="server">
+      <header><h3>The hosted demo</h3><span class="chip s-cau">for trying it</span></header>
+      <div>
+        <p>No Redline install: set the address to the demo server. The text you check is sent to that server to be checked. Use it for public pages, not client documents.</p>
+        <p class="hint">Server address: <code id="this-site">the demo's address</code></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="ext-sec">
+  <div class="privacy box">
+    <h2>Nothing is checked until you ask.</h2>
+    <ul>
+      <li>Redline Lens reads nothing and sends nothing until you click <b>Check this page</b>.</li>
+      <li>Then it sends that page's text to the Redline server you chose to find and check the citations.</li>
+      <li>No page text is stored, by the extension or by Redline.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="close box">
+  <h2>No extension? Paste the text instead.</h2>
+  <div class="cta">
+    <a class="btn" href="app">Open the checker</a>
+    <a class="btn ghost" href="./#connect">Connect your AI tool</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>Evidence for a lawyer to review, not legal advice. Verdicts come from graph queries, never from a language model.</span>
+</footer>
+
+<script>
+"use strict";
+(function () {
+  // The screenshot slot fills itself once web/img/lens.png exists.
+  const shot = document.getElementById("shot"), slot = document.getElementById("slot");
+  shot.addEventListener("load", () => { shot.hidden = false; slot.hidden = true; });
+  if (shot.complete && shot.naturalWidth) { shot.hidden = false; slot.hidden = true; }
+
+  // The zip ships with the extension; until then, say so instead of a broken download.
+  fetch("static/redline-lens.zip", { method: "HEAD" }).then((r) => {
+    if (r.ok) return;
+    const zip = document.getElementById("zip");
+    zip.removeAttribute("href"); zip.setAttribute("aria-disabled", "true"); zip.classList.add("ghost");
+    zip.style.pointerEvents = "none"; zip.style.opacity = ".6";
+    document.getElementById("zip-note").textContent = "The download is coming in the next version.";
+  }).catch(() => {});
+
+  // On a hosted demo, name its address.
+  fetch("api/coverage").then((r) => r.json()).then((c) => {
+    if (c.hosted) document.getElementById("this-site").textContent = location.origin;
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>

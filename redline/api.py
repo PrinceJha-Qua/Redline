@@ -121,3 +121,7 @@ if WEB.is_dir():
     @app.get("/replay", include_in_schema=False)
     def replay():
         return FileResponse(WEB / "replay.html")
+
+    @app.get("/extension", include_in_schema=False)
+    def extension():
+        return FileResponse(WEB / "extension.html")

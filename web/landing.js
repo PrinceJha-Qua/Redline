@@ -163,3 +163,85 @@
     io.observe($("ripple"));
   } else play();
 })();
+
+// ---- the sections after "Three verdicts": connect tabs, coverage grid ------------------------------
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => Number(n).toLocaleString("en-US");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Snippets name this server, wherever it is running.
+  if (/^https?:$/.test(location.protocol)) document.querySelectorAll("[data-site]").forEach((el) => (el.textContent = location.origin));
+
+  // Tabs: click, or arrow keys along the strip.
+  const tabs = [...document.querySelectorAll(".conn-tabs [role=tab]")];
+  function pick(t, focus) {
+    for (const x of tabs) {
+      const on = x === t;
+      x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1;
+      $(x.getAttribute("aria-controls")).hidden = !on;
+    }
+    if (focus) t.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  document.querySelectorAll(".snip .copy").forEach((b) => b.addEventListener("click", async () => {
+    const text = b.parentElement.querySelector("pre").textContent;
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {   // no clipboard API (plain http on another host): select it for Ctrl+C
+      const r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector("pre"));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      b.textContent = "Selected"; return;
+    }
+    b.textContent = "Copied"; b.classList.add("done");
+    setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1600);
+  }));
+
+  // Coverage: every reporter in the store, grouped Federal / State.
+  // Reporters CAP lists under the U.S. jurisdiction alone (data/reporters_all.json) count as federal.
+  const FEDERAL = new Set(["Alaska Fed.", "B.R.", "B.T.A.", "C.C.P.A.", "C.M.A.", "Cl. Ct.", "Ct. Cl.", "Ct. Cust.",
+    "Ct. Int'l Trade", "Cust. Ct.", "D. Haw.", "D.C.", "E.D. Pa.", "F.", "F. App'x", "F. Cas.", "F. Supp.", "F. Supp. 2d",
+    "F. Supp. 3d", "F.2d", "F.3d", "F.R.D.", "Fed. Cl.", "L. Ed. 2d", "M.J.", "N. Mar. I. Commw.", "P.R. Fed.", "S. Ct.",
+    "T.C.", "U.S.", "Vet. App."]);
+  const isFederal = (r) => (r.jurisdiction ? r.jurisdiction === "federal" : FEDERAL.has(r.abbr));
+  const SHOW = 30;
+
+  function group(title, reps) {
+    if (!reps.length) return "";
+    const proves = reps.filter((r) => r.proves !== false).length;
+    const tile = (r, i) => {
+      const yrs = r.first_year ? `${r.first_year}–${r.last_year}` : `to ${r.last_year}`;
+      return `<li class="rep"${i >= SHOW ? " hidden" : ""} tabindex="0" title="${esc(r.name)}, ${esc(yrs)}">
+        <b>${esc(r.abbr)}</b>
+        <span class="badge${r.proves !== false ? " proves" : ""}">${r.proves !== false ? "proves fakes" : "verifies"}</span>
+        <span class="yrs" aria-hidden="true">${esc(yrs)}</span><span class="sr">${esc(r.name)}, ${esc(yrs)}</span></li>`;
+    };
+    return `<div class="cov-group">
+      <h3>${title} <span class="k">${fmt(reps.length)} reporter${reps.length === 1 ? "" : "s"}${proves ? ` · ${fmt(proves)} prove${proves === 1 ? "s" : ""} fakes` : ""}</span></h3>
+      <ul class="reps">${reps.map(tile).join("")}</ul>
+      ${reps.length > SHOW ? `<button type="button" class="btn ghost small cov-more" style="margin-top:14px">Show all ${fmt(reps.length)}</button>` : ""}
+    </div>`;
+  }
+
+  fetch("api/coverage").then((r) => (r.ok ? r.json() : Promise.reject())).then((c) => {
+    const reps = c.reporters.slice().sort((a, b) => a.abbr.localeCompare(b.abbr, "en", { numeric: true }));
+    const firsts = reps.map((r) => r.first_year).filter(Boolean), lasts = reps.map((r) => r.last_year).filter(Boolean);
+    $("cov-cases").textContent = fmt(c.cases);
+    $("cov-reps").textContent = fmt(reps.length);
+    $("cov-years").textContent = firsts.length ? `${Math.min(...firsts)}–${Math.max(...lasts)}` : "–";
+    $("cov-groups").innerHTML = group("Federal", reps.filter(isFederal)) + group("State", reps.filter((r) => !isFederal(r)));
+    $("cov-groups").querySelectorAll(".cov-more").forEach((b) => b.addEventListener("click", () => {
+      b.parentElement.querySelectorAll(".rep[hidden]").forEach((li) => (li.hidden = false));
+      b.remove();
+    }));
+  }).catch(() => {
+    $("cov-groups").innerHTML = `<p class="warn">Coverage comes live from the store. Run Redline (<code>make run</code>) to see every reporter it holds.</p>`;
+  });
+})();

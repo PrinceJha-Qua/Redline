@@ -17,7 +17,9 @@
     <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><b>Redline</b></a>
     <div class="links">
       <a href="#what">What it does</a>
-      <a href="#agents">For agents</a>
+      <a href="app#upload">Upload</a>
+      <a href="extension">Extension</a>
+      <a href="#connect">Connect AI</a>
       <a href="#evidence">Evidence</a>
       <a href="replay">Sanctions replay</a>
       <a href="https://github.com/PrinceJha-Qua/Redline">GitHub</a>
@@ -157,10 +159,157 @@
   </div>
 </section>
 
+<section class="markup" id="markup">
+  <div class="sec-head">
+    <span class="sec-n">03</span>
+    <h2>Send the brief, get it back redlined.</h2>
+    <p>Upload a Word file and get it back with tracked changes: citations Redline proves wrong struck in red, the real case inserted where there is one, and the evidence in a margin comment. You accept or reject each change in Word.</p>
+  </div>
+  <div class="markup-grid">
+    <figure class="word box" aria-label="A Word page with Redline's tracked changes">
+      <div class="word-bar"><span class="word-file">opposition-brief.docx</span><span class="word-mode">Review · Track changes on</span></div>
+      <div class="word-body">
+        <div class="word-page">
+          <p>Plaintiff's claims are not time-barred. The limitations period was tolled while the bankruptcy stay was in effect. <span class="tc-anchor"><del>Varghese v. China Southern Airlines Co., 925 F.3d 1339, 1345 (11th Cir. 2019)</del></span>.</p>
+          <p>Nor does the Montreal Convention bar the claim. <i>See</i> Campbell v. Air Jamaica Ltd., <del>863 F.3d 1255 (11th Cir. 2017)</del><ins>760 F.3d 1165 (11th Cir. 2014)</ins>.</p>
+          <p class="word-fade">The district court therefore erred in dismissing the complaint, and its order should be</p>
+        </div>
+        <aside class="word-comment">
+          <div class="wc-head"><span class="wc-av" aria-hidden="true">R</span><b>Redline</b></div>
+          <p><b>Redline: FABRICATED</b> — Page 1339 of 925 F.3d is inside J.D. v. Azar… Verify before accepting.</p>
+        </aside>
+      </div>
+    </figure>
+    <div class="markup-cta">
+      <ul class="ticks">
+        <li><span class="tk del">struck</span>A citation Redline proves wrong becomes a tracked deletion.</li>
+        <li><span class="tk ins">inserted</span>The real case of that name is inserted when Redline finds one. Varghese has none, so it gets no guess.</li>
+        <li><span class="tk cmt">comment</span>Each change carries the evidence as a margin comment.</li>
+      </ul>
+      <a class="btn" href="app#upload">Upload a .docx</a>
+      <p class="hint">Also takes .md and .txt.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lens" id="lens">
+  <div class="lens-grid">
+    <div class="lens-text">
+      <div class="sec-head left">
+        <span class="sec-n">04</span>
+        <h2>Works where you write: Redline Lens.</h2>
+      </div>
+      <p>A browser extension that marks every case citation on any page: court opinions, ChatGPT and Claude answers. Hover a mark to see the verdict and the evidence behind it.</p>
+      <p>It talks to Redline on your own machine by default, so the page you check stays with you.</p>
+      <a class="btn" href="extension">Get the extension</a>
+    </div>
+    <figure class="chat box" aria-label="A chat answer with three citations marked by Redline Lens">
+      <div class="chat-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>AI assistant · answer</span><span class="lens-on">Lens ●</span></div>
+      <div class="chat-body">
+        <p class="chat-q">Is the limitations period tolled, and is the agency's reading of the statute owed deference?</p>
+        <div class="chat-a">
+          <p>Yes on tolling: the Eleventh Circuit held the period tolled in <span class="lm lm-red" tabindex="0">Varghese v. China Southern Airlines Co., 925 F.3d 1339 (11th Cir. 2019)</span>.</p>
+          <div class="hovercard" role="note">
+            <div class="hc-top"><span class="chip v-fab">Fabricated</span><span class="hc-cite">925 F.3d 1339</span></div>
+            <p>Page 1339 of 925 F.3d is inside <b>J.D. v. Azar</b>, which runs from page 1291 to 1349. No case named Varghese is in volume 925.</p>
+            <span class="hc-foot">Checked by Redline on 127.0.0.1</span>
+          </div>
+          <p>On deference, courts have applied the framework in <span class="lm lm-amber">Southwestern Elec. Power Co. v. EPA, 920 F.3d 999 (5th Cir. 2019)</span>. For retaliation, timing alone is not enough: <span class="lm lm-green">Clark County School Dist. v. Breeden, 532 U.S. 268 (2001)</span>.</p>
+        </div>
+      </div>
+      <figcaption class="lens-key"><span><i class="lk lm-red"></i>fabricated</span><span><i class="lk lm-amber"></i>caution</span><span><i class="lk lm-green"></i>good law</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="connect" id="connect">
+  <div class="sec-head">
+    <span class="sec-n">05</span>
+    <h2>Connect your AI tool.</h2>
+    <p>One command or one config block. Your assistant then checks its own citations and finds real authority before it writes.</p>
+  </div>
+  <div class="conn box">
+    <div class="conn-tabs" role="tablist" aria-label="AI tool">
+      <button role="tab" type="button" id="ct-code" aria-controls="cp-code" aria-selected="true">Claude Code</button>
+      <button role="tab" type="button" id="ct-desk" aria-controls="cp-desk" aria-selected="false" tabindex="-1">Claude Desktop</button>
+      <button role="tab" type="button" id="ct-cursor" aria-controls="cp-cursor" aria-selected="false" tabindex="-1">Cursor</button>
+      <button role="tab" type="button" id="ct-gpt" aria-controls="cp-gpt" aria-selected="false" tabindex="-1">ChatGPT</button>
+      <button role="tab" type="button" id="ct-http" aria-controls="cp-http" aria-selected="false" tabindex="-1">HTTP</button>
+    </div>
+    <div class="conn-pane" role="tabpanel" id="cp-code" aria-labelledby="ct-code">
+      <p class="hint">In a terminal, with Redline installed:</p>
+      <div class="snip"><pre>claude mcp add redline -- redline mcp</pre><button type="button" class="btn ghost small copy">Copy</button></div>
+    </div>
+    <div class="conn-pane" role="tabpanel" id="cp-desk" aria-labelledby="ct-desk" hidden>
+      <p class="hint">Add to <code>claude_desktop_config.json</code> (Settings → Developer → Edit Config), then restart Claude Desktop:</p>
+      <div class="snip"><pre>{
+  "mcpServers": {
+    "redline": {
+      "command": "redline",
+      "args": ["mcp"]
+    }
+  }
+}</pre><button type="button" class="btn ghost small copy">Copy</button></div>
+    </div>
+    <div class="conn-pane" role="tabpanel" id="cp-cursor" aria-labelledby="ct-cursor" hidden>
+      <p class="hint">Add to <code>~/.cursor/mcp.json</code>, or <code>.cursor/mcp.json</code> in a project:</p>
+      <div class="snip"><pre>{
+  "mcpServers": {
+    "redline": {
+      "command": "redline",
+      "args": ["mcp"]
+    }
+  }
+}</pre><button type="button" class="btn ghost small copy">Copy</button></div>
+    </div>
+    <div class="conn-pane" role="tabpanel" id="cp-gpt" aria-labelledby="ct-gpt" hidden>
+      <p class="hint">In a custom GPT: Configure → Actions → Create new action, then:</p>
+      <div class="snip"><pre>Import from URL: <span data-site>http://127.0.0.1:8000</span>/openapi.json</pre><button type="button" class="btn ghost small copy">Copy</button></div>
+      <p class="hint">ChatGPT can only reach a server on the public internet, such as a hosted Redline.</p>
+    </div>
+    <div class="conn-pane" role="tabpanel" id="cp-http" aria-labelledby="ct-http" hidden>
+      <p class="hint">Any language, any tool:</p>
+      <div class="snip"><pre>curl -X POST <span data-site>http://127.0.0.1:8000</span>/api/check \
+  -H 'Content-Type: application/json' \
+  -d '{"text": "Varghese v. China Southern Airlines Co., 925 F.3d 1339 (11th Cir. 2019)."}'</pre><button type="button" class="btn ghost small copy">Copy</button></div>
+    </div>
+  </div>
+  <p class="conn-ev">Agents given Redline's <code>check</code> and <code>find_authority</code> filed <b>0 of 72</b> briefs with a provably wrong citation (vs <b>5 of 72</b> when told to verify; p = 0.25, small sample).</p>
+</section>
+
+<section class="cover" id="coverage">
+  <div class="sec-head">
+    <span class="sec-n">06</span>
+    <h2>Every published US case, on one machine.</h2>
+    <p>Every reporter in the store this page is talking to. Fabrication is proved only where false-alarm tests show none; everywhere else Redline verifies the case and its status. Hover a reporter for its years.</p>
+  </div>
+  <div class="cov-totals" id="cov-totals">
+    <div class="evc"><b id="cov-cases">–</b><span>cases</span></div>
+    <div class="evc"><b id="cov-reps">–</b><span>reporters</span></div>
+    <div class="evc"><b id="cov-years">–</b><span>years</span></div>
+  </div>
+  <div id="cov-groups" class="cov-groups">
+    <p class="hint cov-wait">Loading coverage from the store…</p>
+  </div>
+</section>
+
+<section class="relate" id="relate">
+  <div class="sec-head">
+    <span class="sec-n">07</span>
+    <h2>Built on Relate, and back to Relate.</h2>
+    <p>Redline is a Relate graph from end to end. Building it at this scale taught us things worth sending back.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><span class="fact-n">1</span><p>6.6 million cases served in about 6 GB, about 1 ms per citation</p></div>
+    <div class="fact"><span class="fact-n">2</span><p>a store a third the size of the brute-force graph, proved identical over 1.5 million comparisons</p></div>
+    <div class="fact"><span class="fact-n">3</span><p>a planner slowdown found, reproduced and <a href="https://github.com/relatedb/relate/issues/1163">reported upstream</a></p></div>
+  </div>
+</section>
+
 <section class="ripple" id="ripple">
   <div class="ripple-text">
     <div class="sec-head left">
-      <span class="sec-n">03</span>
+      <span class="sec-n">08</span>
       <h2>One overruling moves thousands of cases</h2>
     </div>
     <p><i>Chevron</i> was overruled in 2024. Every decision that relied on it, and every decision that relied on those, now stands on a precedent that no longer holds, and deserves a second look before it is cited. Redline walks that chain in milliseconds.</p>
@@ -187,7 +336,7 @@
 
 <section class="agents" id="agents">
   <div class="sec-head">
-    <span class="sec-n">04</span>
+    <span class="sec-n">09</span>
     <h2>For agents: cite from a graph, not from memory</h2>
     <p>The same tools serve Claude Code, any MCP client, the command line and the HTTP API. Open Claude Code in the repo and it finds them through <code>.mcp.json</code>.</p>
   </div>
@@ -246,7 +395,7 @@ citing it rely on it.
 
 <section class="evidence" id="evidence">
   <div class="sec-head">
-    <span class="sec-n">05</span>
+    <span class="sec-n">10</span>
     <h2>Measured, with the misses published</h2>
     <p>Every number is regenerated by <code>make bench</code>. First-run errors and null results sit next to the wins in <a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/BENCHMARK.md">BENCHMARK.md</a>.</p>
   </div>

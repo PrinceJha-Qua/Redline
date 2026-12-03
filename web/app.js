@@ -359,3 +359,94 @@
     text.value = handoff.text; asof.value = handoff.as_of || ""; run();
   } else pickSample("demo");
 })();
+
+// ---- upload a brief: the file goes to /api/markup and comes back marked up ----------------------
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("upload"); if (!form) return;
+  const file = $("up-file"), go = $("up-go"), name = $("up-name"), hint = $("up-hint");
+  const out = $("up-out"), chips = $("up-chips"), dl = $("up-dl");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const OK = /\.(docx|md|markdown|txt)$/i;
+  const SOON = "Upload is coming in the next version.";
+  const CHIP = { fabricated: "v-fab", overruled: "s-ovr", "overruled in part": "s-ovr", caution: "s-cau",
+    "good law": "s-good", good_law: "s-good", verified: "v-ok", unverifiable: "v-unk" };
+  const ORDER = ["fabricated", "overruled", "overruled in part", "caution", "verified", "good law", "good_law", "unverifiable"];
+  let url = null;
+
+  function soon() {
+    form.classList.add("up-off"); go.disabled = true; out.hidden = true;
+    hint.textContent = SOON;
+  }
+
+  // Opened at #upload (from the landing page or the nav): the check tab, with the control in view.
+  function arrive() {
+    if (location.hash !== "#upload") return;
+    if ($("tab-check").getAttribute("aria-selected") !== "true") $("tab-check").click();
+    form.classList.add("flash");
+    form.scrollIntoView({ block: "center" });
+    setTimeout(() => form.classList.remove("flash"), 1600);
+  }
+  addEventListener("hashchange", arrive);
+  arrive();
+
+  fetch("/api/coverage").then((r) => r.json()).then((c) => { $("up-hosted").hidden = !c.hosted; }).catch(() => {});
+  // An empty POST tells us whether this server has the endpoint at all (404) without sending anything.
+  fetch("/api/markup", { method: "POST", body: new FormData() }).then((r) => { if (r.status === 404) soon(); }).catch(() => {});
+
+  file.addEventListener("change", () => {
+    const f = file.files[0];
+    out.hidden = true;
+    if (!f) { name.textContent = ".docx, .md or .txt"; go.disabled = true; return; }
+    name.textContent = f.name;
+    const good = OK.test(f.name);
+    go.disabled = !good || form.classList.contains("up-off");
+    if (!good) hint.textContent = "Redline reads .docx, .md and .txt files.";
+  });
+
+  function counts(raw) {
+    let s = {};
+    try { s = JSON.parse(raw || "{}"); } catch (e) { return ""; }
+    if (s && typeof s.summary === "object") s = s.summary;
+    const n = {};
+    for (const [k, v] of Object.entries(s || {})) if (typeof v === "number") n[k.toLowerCase()] = v;
+    const keys = ORDER.filter((k) => k in n && n[k] > 0);
+    if (!keys.length) return Object.keys(n).length ? `<span class="hint">No case citations found.</span>` : "";
+    return keys.map((k) => `<span class="chip ${CHIP[k]}">${n[k]} ${esc(k.replace("_", " "))}</span>`).join("");
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = file.files[0];
+    if (!f || !OK.test(f.name)) return;
+    const body = new FormData();
+    body.append("file", f);
+    if ($("asof").value) body.append("as_of", $("asof").value);
+    go.disabled = true; go.textContent = "Redlining…"; out.hidden = true;
+    try {
+      const r = await fetch("/api/markup", { method: "POST", body });
+      if (r.status === 404) { soon(); return; }
+      if (!r.ok) {
+        let msg = `The upload failed (${r.status}).`;
+        try { const d = await r.json(); if (d.detail) msg = typeof d.detail === "string" ? d.detail : msg; } catch (err) { /* not JSON */ }
+        throw new Error(msg);
+      }
+      const blob = await r.blob();
+      const cd = r.headers.get("Content-Disposition") || "";
+      const m = /filename\*=UTF-8''([^;]+)|filename="?([^";]+)"?/i.exec(cd);
+      const fname = m ? decodeURIComponent(m[1] || m[2]) : f.name.replace(/(\.[^.]+)$/, ".redlined$1");
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(blob);
+      dl.href = url; dl.download = fname; dl.hidden = false;
+      chips.innerHTML = counts(r.headers.get("X-Redline-Summary"));
+      out.hidden = false;
+      hint.textContent = `Redlined ${f.name}${$("asof").value ? `, as of ${$("asof").value}` : ""}.`;
+    } catch (err) {
+      hint.textContent = err.message && err.message !== "Failed to fetch" ? err.message : "The upload failed. Is the server running?";
+    } finally {
+      go.textContent = "Redline it";
+      go.disabled = form.classList.contains("up-off") || !file.files[0];
+    }
+  });
+})();

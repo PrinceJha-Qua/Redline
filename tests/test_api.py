@@ -65,3 +65,8 @@ def test_mcp_lists_and_calls_tools(client):
     body = client.post("/mcp/", json=call, headers=headers).json()
     result = json.loads(body["result"]["content"][0]["text"])
     assert result["citations"][0]["verdict"] == "FABRICATED"
+
+
+def test_pages_served(client):
+    for path in ("/", "/app", "/replay", "/extension"):
+        assert client.get(path).status_code == 200, path

@@ -17,6 +17,9 @@
   </a>
   <div class="bar-end">
     <p class="store" id="store">Loading the store…</p>
+    <a class="nav" href="#upload">Upload</a>
+    <a class="nav" href="/extension">Extension</a>
+    <a class="nav" href="/#connect">Connect AI</a>
     <a class="nav" href="/replay">Sanctions replay</a>
     <a class="nav" href="https://github.com/PrinceJha-Qua/Redline">GitHub</a>
   </div>
@@ -44,6 +47,20 @@
       <button id="edit" class="ghost" type="button" hidden>Edit text</button>
       <span class="hint" id="hint">Paste a brief or pick a sample, then <span class="kbd">Ctrl</span> <span class="kbd">Enter</span>. Runs on this machine; nothing is sent anywhere.</span>
     </div>
+    <form class="upload" id="upload" aria-labelledby="up-h">
+      <div class="up-row">
+        <h3 id="up-h">Upload a brief</h3>
+        <label class="ghost small up-pick">Choose a file<input type="file" id="up-file" name="file" accept=".docx,.md,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/markdown,text/plain"></label>
+        <span class="up-name" id="up-name">.docx, .md or .txt</span>
+        <button class="primary" type="submit" id="up-go" disabled>Redline it</button>
+      </div>
+      <p class="hint" id="up-hint">Get the file back with every citation marked up. Uses the “Filed in” year above when you set one.</p>
+      <div class="up-out" id="up-out" aria-live="polite" hidden>
+        <div class="summary" id="up-chips"></div>
+        <a class="btn" id="up-dl" href="#" download hidden>Download redlined brief</a>
+      </div>
+      <p class="warn" id="up-hosted" hidden>Hosted demo: your file is sent to this demo server and not stored. For client documents, run Redline locally.</p>
+    </form>
     </div>
     <div id="mode-find" class="mode" hidden>
       <div class="pane-head"><h2>Find real authority for a proposition</h2></div>
