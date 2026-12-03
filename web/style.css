@@ -214,6 +214,19 @@ textarea:focus { outline: none; box-shadow: 4px 4px 0 var(--focus); }
 .find select { width: auto; font-family: var(--sans); cursor: pointer; }
 .find textarea { min-height: 110px; font-size: 16px; }
 
+/* upload a brief: the file goes to /api/markup and comes back marked up */
+.upload { display: grid; gap: 10px; border: var(--bw) dashed var(--line); border-radius: 8px; padding: 14px; background: var(--soft); scroll-margin-top: 16px; }
+.upload:target, .upload.flash { border-style: solid; background: var(--amber-soft); }
+.upload h3 { margin: 0; font: 700 16px/1.2 var(--sans); letter-spacing: -0.01em; }
+.up-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.up-pick { position: relative; overflow: hidden; }
+.up-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+.up-pick:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.up-name { font: 500 13px var(--mono); color: var(--muted); overflow-wrap: anywhere; min-width: 0; flex: 1 1 120px; }
+.upload .hint { margin: 0; }
+.up-out { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-top: 2px solid var(--line); padding-top: 12px; }
+.up-off .up-row > :not(h3) { display: none; }
+
 /* results */
 .summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
