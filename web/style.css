@@ -52,16 +52,14 @@
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, "Bitstream Charter", Georgia, serif;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #15130f; --paper: #211d18; --ink: #f7eedc; --muted: #b9ad99; --line: #f7eedc; --shade: #000;
-    --rule: #f7eedc; --soft: #2a251f; --input: #2a2940;
-    --red-ink: #ff7a6e; --red-soft: #4a1f1b; --amber-ink: #ffcf66; --amber-soft: #43361a;
-    --green-ink: #6fe2a8; --green-soft: #183a29; --blue-soft: #262a52; --grey: #8c8373; --grey-ink: #cfc4b1; --grey-soft: #332d25;
-    --focus: #9aa5ff;
-    --sh: 4px 4px 0 var(--line); --sh-lg: 7px 7px 0 var(--line);
-    color-scheme: dark;
-  }
+:root[data-theme="dark"] {
+  --bg: #15130f; --paper: #211d18; --ink: #f7eedc; --muted: #b9ad99; --line: #f7eedc; --shade: #000;
+  --rule: #f7eedc; --soft: #2a251f; --input: #2a2940;
+  --red-ink: #ff7a6e; --red-soft: #4a1f1b; --amber-ink: #ffcf66; --amber-soft: #43361a;
+  --green-ink: #6fe2a8; --green-soft: #183a29; --blue-soft: #262a52; --grey: #8c8373; --grey-ink: #cfc4b1; --grey-soft: #332d25;
+  --focus: #9aa5ff;
+  --sh: 4px 4px 0 var(--line); --sh-lg: 7px 7px 0 var(--line);
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -92,9 +90,15 @@ a { color: inherit; }
 .btn.ghost, .ghost { background: var(--paper); color: var(--ink); }
 .btn.small, .ghost.small { padding: 5px 11px; font-size: 13.5px; box-shadow: 3px 3px 0 var(--shade); }
 .ghost[disabled] { opacity: .6; cursor: progress; }
-@media (prefers-color-scheme: dark) {
-  .btn.ghost:hover, .ghost:hover { background: var(--soft); }
+[data-theme="dark"] .btn.ghost:hover, [data-theme="dark"] .ghost:hover { background: var(--soft); }
+
+/* light / dark switch in every nav; light is the default */
+.theme-toggle {
+  width: 34px; height: 34px; display: inline-grid; place-items: center; flex: none; padding: 0; cursor: pointer;
+  border: 2px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink);
+  box-shadow: 2px 2px 0 var(--shade); font: 700 16px/1 var(--sans); transition: transform .08s, box-shadow .08s;
 }
+.theme-toggle:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--shade); }
 
 .hint { color: var(--muted); font-size: 13.5px; }
 .k { font: 700 11.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -109,7 +113,7 @@ a { color: inherit; }
 .v-ok, .s-good { background: var(--green); }
 .s-cau { background: var(--amber); }
 .v-unk { background: var(--grey); }
-@media (prefers-color-scheme: dark) { .chip { border-color: var(--on); } .chip:not([class*="v-"]):not([class*="s-"]) { color: var(--ink); } }
+[data-theme="dark"] .chip { border-color: var(--on); } [data-theme="dark"] .chip:not([class*="v-"]):not([class*="s-"]) { color: var(--ink); }
 
 /* ---- app: header ---------------------------------------------------------------------------- */
 
@@ -241,7 +245,7 @@ textarea:focus { outline: none; box-shadow: 4px 4px 0 var(--focus); }
 .item.cau { border-left-color: var(--amber); }
 .item.ok { border-left-color: var(--green); }
 .item.unk { border-left-color: var(--grey); }
-@media (prefers-color-scheme: dark) { .item.unk { border-left-color: var(--grey); } }
+[data-theme="dark"] .item.unk { border-left-color: var(--grey); }
 .item-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .item-cite { font: 700 14px/1.3 var(--mono); }
 .item-name { font: italic 14.5px/1.35 var(--serif); color: var(--muted); overflow-wrap: anywhere; }
@@ -282,7 +286,7 @@ details.cypher summary::-webkit-details-marker { display: none; }
 details.cypher summary::before { content: "▸ "; color: var(--amber); }
 details.cypher[open] summary::before { content: "▾ "; }
 details.cypher pre { margin: 0; padding: 4px 14px 14px; font: 12.5px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: #e9e2d2; }
-@media (prefers-color-scheme: dark) { details.cypher { background: #0b0a08; color: var(--ink); } }
+[data-theme="dark"] details.cypher { background: #0b0a08; color: var(--ink); }
 .case-link { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; background: none; border: 0; padding: 0; font: 700 14px var(--sans); }
 .case-link:hover { background: var(--amber-soft); }
 .stats { display: flex; flex-wrap: wrap; gap: 6px 8px; font: 500 12.5px var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
