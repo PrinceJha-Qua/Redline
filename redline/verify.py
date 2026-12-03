@@ -179,8 +179,12 @@ def reporter_prefixes(store):
 
 
 def _coverage_text(store):
+    reps = list(coverage(store).values())
+    if len(reps) > 6:  # a whole-country store: name its size, not 387 reporters
+        first, last = min(r["first_year"] for r in reps), max(r["last_year"] for r in reps)
+        return f"{len(reps)} federal and state reporters, {first}–{last} (listed at /api/coverage)"
     return ", ".join(f"{r['abbr']} vols. {r['first_vol']}–{r['last_vol']} ({r['first_year']}–{r['last_year']})"
-                     for r in coverage(store).values())
+                     for r in reps)
 
 
 def _short(case):

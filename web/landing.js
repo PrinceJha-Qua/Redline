@@ -98,7 +98,7 @@
       $("under").textContent = "Hosted demo: what you check is sent to this demo server. For client documents, run Redline on your own machine.";
     }
     document.querySelectorAll("[data-cases]").forEach((el) => (el.textContent = fmt(c.cases)));
-    $("strip").textContent = `Relate directory store · read-only · ${fmt(c.cases)} cases · ${fmt(c.citations)} citations · ` +
+    $("strip").textContent = `Relate directory store · read-only · ${fmt(c.cases)} cases · ${fmt(c.citations)} citations analysed · ` +
       `${fmt(c.overrulings)} overrulings · ` + (c.reporters.length > 6
         ? `${c.reporters.length} reporters, ${Math.min(...c.reporters.map((r) => r.first_year))}–${Math.max(...c.reporters.map((r) => r.last_year))} · fabrication proofs: ${c.reporters.filter((r) => r.proves !== false).map((r) => r.abbr).join(", ")}`
         : c.reporters.map((r) => `${r.abbr} ${r.first_year}–${r.last_year}${r.proves === false ? " (verification)" : ""}`).join(" · "));

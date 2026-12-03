@@ -254,7 +254,8 @@ textarea:focus { outline: none; box-shadow: 4px 4px 0 var(--focus); }
   background-color: var(--soft);
   background-image: radial-gradient(var(--grey) 1px, transparent 1.2px); background-size: 16px 16px;
 }
-.graph svg { display: block; min-width: 760px; width: 100%; height: auto; }
+.graph svg { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) { .graph svg { min-width: 600px; } }
 .graph text { font-family: var(--sans); fill: var(--ink); }
 .graph .lbl { font-size: 12.5px; font-weight: 700; }
 .graph .sub { font-size: 11px; fill: var(--muted); font-family: var(--mono); }
