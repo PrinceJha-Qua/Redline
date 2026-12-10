@@ -57,19 +57,21 @@
 </header>
 
 <div class="band scale" aria-label="The scale, and how little it takes">
-  <ul class="scale-row">
+  <p class="scale-title">Every published US case. One machine.</p>
+  <ul class="scale-big">
     <li><b data-cases>6,585,543</b><span>cases</span></li>
-    <li><b id="sc-reps">387</b><span>reporters</span></li>
-    <li><b id="sc-vols">40,120</b><span>volumes</span></li>
-    <li><b id="sc-years">1658–2020</b><span>years</span></li>
-    <li><b id="sc-cites">53 M</b><span>citations analysed</span></li>
-    <li class="sc-sep" aria-hidden="true"></li>
+    <li><b id="sc-cites">53,353,216</b><span>citations analysed</span></li>
+    <li><b id="sc-reps">387</b><span>reporters · <i id="sc-vols">40,120</i> volumes</span></li>
+    <li><b id="sc-years">1658–2020</b><span><i id="sc-span">362</i> years of US law</span></li>
+  </ul>
+  <ul class="scale-row" aria-label="What it takes">
+    <li class="sc-lead">All of it in</li>
     <li><b>≈6 GB</b><span>memory</span></li>
     <li><b>630 MB</b><span>on disk</span></li>
     <li><b>17 min</b><span>to build from raw data</span></li>
     <li><b>≈1 ms</b><span>per citation</span></li>
   </ul>
-  <p class="scale-note">Memory, disk, build time and speed measured on the all-cases store (<a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/SCALING_RELATE.md">SCALING_RELATE.md</a>). Counts read live from this server's store.</p>
+  <p class="scale-note" id="scale-note">The all-cases store, built from the Caselaw Access Project. Memory, disk, build time and speed measured on it: <a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/SCALING_RELATE.md">SCALING_RELATE.md</a>.</p>
 </div>
 
 <section class="problem" id="problem">
@@ -80,24 +82,24 @@
   </div>
   <div class="pcards">
     <article class="pcard p-red">
-      <div class="ptop"><b class="pstat"><span id="pr-db">≈2,400</span></b><p>court decisions involving AI-hallucinated content</p>
-        <a class="psrc" href="https://www.damiencharlotin.com/hallucinations/">AI Hallucination Cases database, D. Charlotin, Dec 2026</a></div>
-      <div class="pans"><span class="pk">Invented cases</span><p>Proved from the page map: a citation points to a page, and the graph knows who owns it.</p></div>
+      <div class="ptop"><span class="ptag">Fake cases in court</span><b class="pstat"><span id="pr-db">≈2,400</span></b><p class="pline">court rulings over AI-invented citations</p>
+        <a class="psrc" href="https://www.damiencharlotin.com/hallucinations/">Charlotin database, Dec 2026</a></div>
+      <div class="pans"><span class="pk">Redline</span><p>Proves the fake from the page it points to.</p></div>
     </article>
     <article class="pcard p-amber">
-      <div class="ptop"><b class="pstat">17–33%</b><p>how often Lexis+ AI, Westlaw AI-Assisted Research and Ask Practical Law AI hallucinated in Stanford's study</p>
-        <a class="psrc" href="https://law.stanford.edu/publications/hallucination-free/">Magesh et al., Journal of Empirical Legal Studies, 2025</a></div>
-      <div class="pans"><span class="pk">AI legal tools hallucinate</span><p>Redline generates nothing. It looks up.</p></div>
+      <div class="ptop"><span class="ptag">Legal AI makes law up</span><b class="pstat">17–33%</b><p class="pline">of answers from top legal AI tools were hallucinated</p>
+        <a class="psrc" href="https://law.stanford.edu/publications/hallucination-free/">Stanford study, 2025</a></div>
+      <div class="pans"><span class="pk">Redline</span><p>Generates nothing. It only looks up.</p></div>
     </article>
     <article class="pcard p-blue">
-      <div class="ptop"><b class="pstat">$15,000</b><p>per attorney: the Sixth Circuit's fine in <i>Whiting v. City of Athens</i>, March 2026</p>
-        <a class="psrc" href="https://www.theleveragedyears.com/ai-regulation-news/us-sixth-circuit-whiting-ai-citation-sanctions-2026">The Leveraged Years, March 2026</a></div>
-      <div class="pans"><span class="pk">The duty to verify</span><p>Every verdict shows its evidence and the Cypher query behind it.</p></div>
+      <div class="ptop"><span class="ptag">Lawyers pay for it</span><b class="pstat">$15,000</b><p class="pline">fine per lawyer for fake citations</p>
+        <a class="psrc" href="https://www.theleveragedyears.com/ai-regulation-news/us-sixth-circuit-whiting-ai-citation-sanctions-2026"><i>Whiting v. City of Athens</i>, 6th Cir., 2026</a></div>
+      <div class="pans"><span class="pk">Redline</span><p>Catches it before you file.</p></div>
     </article>
     <article class="pcard p-green">
-      <div class="ptop"><b class="pstat">Op. 512</b><p>ABA Formal Opinion 512: lawyers must independently verify AI output and protect client confidences</p>
-        <a class="psrc" href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-october/aba-ethics-opinion-generative-ai-offers-useful-framework/">American Bar Association, 2024</a></div>
-      <div class="pans"><span class="pk">Confidentiality</span><p>It runs on your machine, and <a href="#private">the tests prove nothing leaves</a>.</p></div>
+      <div class="ptop"><span class="ptag">The rule now</span><b class="pstat">Verify</b><p class="pline">every AI output, and keep client data private</p>
+        <a class="psrc" href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-october/aba-ethics-opinion-generative-ai-offers-useful-framework/">ABA Formal Opinion 512, 2024</a></div>
+      <div class="pans"><span class="pk">Redline</span><p>Shows its proof, and <a href="#private">nothing leaves your machine</a>.</p></div>
     </article>
   </div>
   <div class="split box">
@@ -286,16 +288,20 @@
   </ol>
   <p class="swipe-hint" aria-hidden="true">Swipe for all six →</p>
 
-  <div class="relate box" id="relate">
-    <div class="rel-text">
-      <p class="k">Built on Relate, and given back to Relate</p>
-      <h3>A planner cliff, found in our data and reported upstream.</h3>
-      <p>The caution query went from 0.2 ms to 274 ms as the graph grew. We bisected it to one trigger: any node with 256 or more outgoing edges. It is still present in Relate 1.5.0, up to 1,739× slower. We reported it with a self-contained repro as <a href="https://github.com/relatedb/relate/issues/1163">relatedb/relate#1163</a>, and split the query at <code>WITH</code> meanwhile.</p>
-      <p><b>The result:</b> the caution check stays at about 0.3 ms at 6.6 M cases. Once Relate fixes the planner, every Relate user writing multi-hop patterns gets the same speed without the workaround.</p>
-      <ul class="feat-chips" aria-label="Relate features Redline uses">
-        <li>Cypher traversals</li><li>list properties for page maps</li><li>full-text index on a relationship property</li><li>read-only transactions for what-if</li><li>directory stores</li>
-      </ul>
-    </div>
+
+</section>
+
+<section class="relate-sec" id="relate" aria-labelledby="rs-title">
+  <div class="rs-in">
+    <p class="rs-k"><span>Built on Relate</span><span>Given back to Relate</span></p>
+    <h2 class="rs-title" id="rs-title">We pushed Relate to <em><span data-cases-m>6.6</span> million cases</em>. <br>Where it slowed down, we found why, and gave it back.</h2>
+    <p class="rs-lede">Relate is the graph database Redline runs on. Every published US case in one store showed us a query-planner cliff that smaller graphs never hit. We traced it to one trigger, worked around it, and reported it upstream, so every Relate user gets the speed once it is fixed.</p>
+    <ol class="rs-steps">
+      <li><span class="rs-n">1 · Push</span><b><span data-cases-m>6.6</span> M cases in ≈6 GB</b><p>Every published US case in one Relate store, answering in about 1 ms a citation.</p></li>
+      <li><span class="rs-n">2 · Find</span><b>0.2 ms → 274 ms</b><p>One query got over 1,000× slower as the graph grew. We bisected it to one trigger: any node with 256 or more outgoing edges.</p></li>
+      <li><span class="rs-n">3 · Give back</span><b><a href="https://github.com/relatedb/relate/issues/1163">relate#1163</a></b><p>Filed with a self-contained repro. Still in Relate 1.5.0, up to 1,739× slower. Meanwhile we split the query at <code>WITH</code>: 0.3 ms at full scale.</p></li>
+    </ol>
+    <div class="rs-grid">
     <figure class="cliff" aria-labelledby="cliff-cap">
       <figcaption id="cliff-cap"><b>Drag the graph size.</b> The same two-hop query, written as one pattern and split at <code>WITH</code>, on Relate 1.5.0. Median timings from issue #1163.</figcaption>
       <label class="cliff-size">Graph size <output id="cliff-n">450,000 cases</output>
@@ -306,6 +312,14 @@
       </div>
       <p class="cliff-x"><b id="cliff-x">1,739×</b> faster, identical rows</p>
     </figure>
+      <div class="rs-uses">
+        <p class="rs-big"><b>1,739×</b> faster with the split, same rows. Once Relate's planner is fixed, nobody needs the workaround.</p>
+        <p class="rs-uk">Relate features Redline leans on</p>
+        <ul class="feat-chips" aria-label="Relate features Redline uses">
+          <li>Cypher traversals</li><li>list properties for page maps</li><li>full-text index on a relationship property</li><li>read-only transactions for what-if</li><li>directory stores</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 

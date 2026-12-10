@@ -92,18 +92,40 @@
       if (c && c.verdict === "FABRICATED") { $("varghese").textContent = c.reason; $("live").classList.add("on"); }
     }).catch(() => {});
 
-  fetch("api/coverage").then((r) => (r.ok ? r.json() : Promise.reject())).then((c) => {
+  // The scale: the all-cases store's numbers from web/data/facts.json (written by scripts/site_facts.py),
+  // and the test count. When this server runs a smaller store, the note says so, with its live count.
+  const facts = fetch("static/data/facts.json").then((r) => (r.ok ? r.json() : Promise.reject()));
+  const showCases = (n) => {
+    document.querySelectorAll("[data-cases]").forEach((el) => (el.textContent = fmt(n)));
+    document.querySelectorAll("[data-cases-m]").forEach((el) => (el.textContent = (n / 1e6).toFixed(1)));
+  };
+  facts.then((f) => {
+    if (f.tests) $("box-tests").textContent = fmt(f.tests);
+    const a = f.all_cases || {};
+    if (a.cases) showCases(a.cases);
+    if (a.citations) $("sc-cites").textContent = fmt(a.citations);
+    if (a.reporters) $("sc-reps").textContent = fmt(a.reporters);
+    if (a.volumes) $("sc-vols").textContent = fmt(a.volumes);
+    if (a.first_year && a.last_year) {
+      $("sc-years").textContent = `${a.first_year}–${a.last_year}`;
+      $("sc-span").textContent = fmt(a.last_year - a.first_year);
+    }
+  }).catch(() => {});
+
+  Promise.all([fetch("api/coverage").then((r) => (r.ok ? r.json() : Promise.reject())), facts.catch(() => ({}))]).then(([c, f]) => {
     if (c.hosted) {
       $("eyebrow").textContent = "Built on Relate by Neo4j · hosted demo · install it to run on your own machine";
       $("lede-where").textContent = "here or on your own machine";
       $("trust-where").textContent = "hosted demo: checked here, never stored";
     }
-    document.querySelectorAll("[data-cases]").forEach((el) => (el.textContent = fmt(c.cases)));
-    const firsts = c.reporters.map((r) => r.first_year).filter(Boolean), lasts = c.reporters.map((r) => r.last_year).filter(Boolean);
-    $("sc-reps").textContent = fmt(c.reporters.length);
-    if (c.volumes) $("sc-vols").textContent = fmt(c.volumes); else $("sc-vols").parentElement.hidden = true;
-    if (firsts.length) $("sc-years").textContent = `${Math.min(...firsts)}–${Math.max(...lasts)}`;
-    $("sc-cites").textContent = c.citations >= 1e6 ? `${Math.round(c.citations / 1e6)} M` : fmt(c.citations);
+    const all = (f.all_cases || {}).cases;
+    if (!all) showCases(c.cases);
+    else if (c.cases < all) {
+      const note = document.createElement("span");
+      note.className = "sc-local";
+      note.textContent = ` This server is running a smaller store (${fmt(c.cases)} cases); make all-cases builds all of them.`;
+      $("scale-note").append(note);
+    }
   }).catch(() => {});
 
   fetch("static/data/replay.json").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => {
@@ -114,10 +136,6 @@
     if (d.filings_in_database) $("pr-db").textContent = "≈" + fmt(Math.round(d.filings_in_database / 100) * 100);
   }).catch(() => {});
 
-  // The test count, from web/data/facts.json (written by scripts/site_facts.py from the test suite).
-  fetch("static/data/facts.json").then((r) => (r.ok ? r.json() : Promise.reject())).then((f) => {
-    if (f.tests) $("box-tests").textContent = fmt(f.tests);
-  }).catch(() => {});
 
   // ---- the Chevron ripple: counters climb hop by hop, and dots fill each ring ----------------
   const HOPS = [5082, 18224, 58574];
