@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Redline Lens</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="head">
+  <span class="mark" aria-hidden="true"></span>
+  <div>
+    <h1>Redline Lens</h1>
+    <p class="sub">Verify US case citations on this page</p>
+  </div>
+</header>
+
+<section class="counts" id="counts">
+  <div class="stat fab"><b id="cnt-fab">0</b><span>Fabricated</span></div>
+  <div class="stat amb"><b id="cnt-amb">0</b><span>Caution / Overruled</span></div>
+  <div class="stat ok"><b id="cnt-ok">0</b><span>Verified</span></div>
+  <div class="stat unk"><b id="cnt-unk">0</b><span>Unverifiable</span></div>
+</section>
+<p class="skipped" id="skipped" hidden></p>
+
+<section class="controls">
+  <button id="check-btn" class="primary" type="button">Check this page</button>
+  <label class="toggle">
+    <input id="auto-toggle" type="checkbox">
+    <span>Auto-check this site (including streaming replies)</span>
+  </label>
+</section>
+
+<p class="status" id="status"></p>
+
+<section class="server">
+  <label for="server-url">Redline server URL</label>
+  <div class="server-row">
+    <input id="server-url" type="url" placeholder="http://127.0.0.1:8000" spellcheck="false">
+    <button id="save-server" class="ghost" type="button">Save</button>
+  </div>
+  <div class="presets">
+    <button type="button" class="chip-btn" data-url="http://127.0.0.1:8000">Local (127.0.0.1:8000)</button>
+    <button type="button" class="chip-btn" data-url="https://princejha-redline.hf.space">Hosted demo</button>
+  </div>
+  <p class="privacy" id="privacy"></p>
+</section>
+
+<script src="popup.js"></script>
+</body>
+</html>

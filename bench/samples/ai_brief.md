@@ -1,0 +1,3 @@
+When the allegations, fairly read, describe only conduct or injury that the policy excludes, the complaint states no potentially covered claim and the duty to defend does not attach. See *Mount Vernon Fire Ins. Co. v. Visionaid, Inc.*, 477 F.3d 6, 9–10 (1st Cir. 2007) (comparing the complaint's factual allegations to the policy and the exclusions at issue); *Metro. Prop. & Cas. Ins. Co. v. Morrison*, 460 F.3d 52, 58–59 (1st Cir. 2006) (same).
+
+The Eleventh Circuit has also treated Montreal Convention questions under ordinary principles of treaty interpretation, giving effect to the text and to the forum-law references the drafters chose to include. See *Campbell v. Air Jamaica Ltd.*, 863 F.3d 1255 (11th Cir. 2017).

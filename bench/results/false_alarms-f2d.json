@@ -6,8 +6,8 @@
   "opinions": 200,
   "citations": 9404,
   "verdicts": {
-    "UNVERIFIABLE": 2687,
-    "VERIFIED": 6715,
+    "UNVERIFIABLE": 2674,
+    "VERIFIED": 6728,
     "FABRICATED": 2
   },
   "fabricated": 2,
@@ -18,7 +18,7 @@
   "text_errors": 2,
   "redline_errors": 0,
   "redline_error_rate": 0.0,
-  "seconds": 38.0,
+  "seconds": 38.8,
   "flagged": [
     {
       "opinion": "Hiett v. United States, 415 F.2d (0664-01)",

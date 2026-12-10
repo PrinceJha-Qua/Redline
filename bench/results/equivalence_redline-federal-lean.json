@@ -1,0 +1,25 @@
+{
+ "brute": "data/packs/redline-federal-brute",
+ "optimized": "data/packs/redline-federal-lean",
+ "checked": {
+  "common_words": 1,
+  "coverage": 1,
+  "volume_count": 1,
+  "volume": 2506,
+  "page_owner": 609107,
+  "case_ids": 1,
+  "status_of": 445773,
+  "status_of_as_of_1995": 445773,
+  "check_replay_citation": 86,
+  "check_agent_brief": 576,
+  "did_you_mean": 78
+ },
+ "differences": {},
+ "identical": true,
+ "examples": {},
+ "expected_losses": {
+  "case_page_citation_lists_differ_in_sample": "1794 of 2000",
+  "note": "the lean store keeps CITES only into overruled cases; case pages and research tools read the core store"
+ },
+ "seconds": 1146.1
+}

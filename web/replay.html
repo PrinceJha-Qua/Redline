@@ -54,7 +54,7 @@
 <header class="hero rp">
   <p class="eyebrow">Replay · real sanctions cases</p>
   <h1 id="headline">Briefs that courts caught. Redline would have caught them first.</h1>
-  <p class="lede">Every citation below was found fabricated by a US court, as recorded in Damien Charlotin's AI Hallucination Cases database. We kept the ones Redline's data could judge (U.S. Reports, F.3d, or a reporter series that was never printed) and checked each as if before filing.</p>
+  <p class="lede">Every citation below was found fabricated by a US court, as recorded in Damien Charlotin's AI Hallucination Cases database. We kept every US filing with a citation to a reporter Redline holds (387 federal and state reporters) and checked each as if before filing. Redline proves a citation fake only in the reporters where its false-alarm tests show none; elsewhere it verifies or says it cannot tell.</p>
   <div class="big">
     <div class="evc"><b id="n-caught">–</b><span id="t-caught">sanctioned filings in which Redline proves at least one citation fabricated</span></div>
     <div class="evc"><b id="n-fab">–</b><span id="t-fab">court-identified citations proved fabricated from page evidence alone</span></div>
@@ -75,7 +75,7 @@
   <h2>What this does and does not show</h2>
   <p class="nt"><b>Unverifiable is not a miss in disguise.</b> A citation without a case name, or to a page after a volume's last opinion, cannot be proved fake from the data, so Redline says so rather than guess. A lawyer still sees it flagged for checking.</p>
   <p class="nt"><b>Verified means the case exists at that citation.</b> Most citations Redline verified here are real cases that the brief quoted or described falsely (the court's own words say so). Redline checks that a citation exists and what it stands on, not what the case says.</p>
-  <p class="nt"><b>Read from the court's description, not the brief.</b> Each citation is checked inside the database's sentence about it, which sometimes adds words before the case name. One citation is affected: "Parker v. Blauvelt Volunteer Fire Co., 93 F.3d 65" is verified here, and fabricated when checked as it appeared in the brief.</p>
+  <p class="nt"><b>Read from the court's description, not the brief.</b> Each citation is checked inside the database's sentence about it, so the case name is read the way it would be in a brief.</p>
   <p class="hint">Regenerate with <code>python bench/wild.py replay</code>. Source: AI Hallucination Cases database, Damien Charlotin (CC BY 4.0).</p>
 </section>
 

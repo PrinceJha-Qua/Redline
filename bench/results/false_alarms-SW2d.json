@@ -1,0 +1,81 @@
+{
+  "reporter": "S.W.2d",
+  "prefix": "SW2d",
+  "slug": "sw2d",
+  "same_jurisdiction_slugs": [
+    "ark",
+    "ark-app",
+    "ark-terr-rep",
+    "dallam",
+    "freem-ch",
+    "kan",
+    "kan-app",
+    "kan-app-2d",
+    "ky",
+    "ky-op",
+    "mccahon",
+    "miss",
+    "miss-dec",
+    "miss-s-m-ch",
+    "mo",
+    "mo-app",
+    "mor-st-cas",
+    "posey",
+    "robards",
+    "shan-cas",
+    "so",
+    "so2d",
+    "so3d",
+    "sw",
+    "sw3d",
+    "tenn",
+    "tenn-app",
+    "tenn-ch-r",
+    "tenn-crim-app",
+    "tex",
+    "tex-civ-app",
+    "tex-crim",
+    "tex-ct-app",
+    "tex-l-r",
+    "unrep-tenn-cas",
+    "white-w",
+    "willson"
+  ],
+  "min_decision_date": "1927-01-01",
+  "seed": 20261202,
+  "target_citations": 1500,
+  "opinions": 155,
+  "citations": 1500,
+  "verdicts": {
+    "VERIFIED": 1304,
+    "UNVERIFIABLE": 194,
+    "FABRICATED": 2
+  },
+  "fabricated": 2,
+  "fabricated_rate": 0.00133,
+  "by_problem": {
+    "inside_other_case": 2
+  },
+  "text_errors": 2,
+  "redline_errors": 0,
+  "redline_error_rate": 0.0,
+  "seconds": 17.8,
+  "flagged": [
+    {
+      "opinion": "Kass v. State, 642 S.W.2d (0463-01)",
+      "citation": "613 S.W.2d 438",
+      "problem": "inside_other_case",
+      "reason": "Page 438 of 613 S.W.2d is inside Avemco Insurance Co. v. Jefferson Bank & Trust Co., 613 S.W.2d 436 (Mo. Ct. App. 1980), which runs from page 436 to 440. Craven v. State is 613 S.W.2d 488.",
+      "context": "mplicates Article 44.02, supra. That is to say, none even mentions it, for each addressed other problems. And in Craven v. State, 613 S.W.2d 438 (Tex.Cr.App.1981), from which the opinion of the Court on State’s mot",
+      "text_error": "Craven v. State is 613 S.W.2d 488 (cited 35 times; 438 once)."
+    },
+    {
+      "opinion": "In re Barber, 982 S.W.2d (0364-01)",
+      "citation": "647 S.W.2d 958",
+      "problem": "inside_other_case",
+      "reason": "Page 958 of 647 S.W.2d is inside Prior v. State, 647 S.W.2d 956 (Tex. Crim. App. 1983), which runs from page 956 to 960. Thursby v. Stovall is 647 S.W.2d 953.",
+      "context": "lar appeal has run, such a judgment maybe attacked only by restricted appeal or equitable bill of review. See Thursby v. Stovall, 647 S.W.2d 958, 954 (Tex.1983). But this is not a typical situation where a party is",
+      "text_error": "OCR read 3 as 8: Thursby v. Stovall is 647 S.W.2d 953 (cited 17 times; 958 once), pin cite 954."
+    }
+  ]
+}

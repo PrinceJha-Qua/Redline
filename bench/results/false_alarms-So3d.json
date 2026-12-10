@@ -1,0 +1,74 @@
+{
+  "reporter": "So. 3d",
+  "prefix": "So3d",
+  "slug": "so3d",
+  "same_jurisdiction_slugs": [
+    "ala",
+    "ala-app",
+    "fla",
+    "fla-supp",
+    "fla-supp-2d",
+    "freem-ch",
+    "gunby",
+    "la",
+    "la-ann",
+    "la-app",
+    "mann-unrep-cas",
+    "mart-ns",
+    "mart-os",
+    "mcgl",
+    "minor",
+    "miss",
+    "miss-dec",
+    "miss-s-m-ch",
+    "mor-st-cas",
+    "pelt",
+    "port",
+    "rob",
+    "so",
+    "so2d",
+    "stew",
+    "stew-p",
+    "sw2d",
+    "sw3d",
+    "teiss"
+  ],
+  "min_decision_date": "2007-01-01",
+  "seed": 20261202,
+  "target_citations": 1500,
+  "opinions": 454,
+  "citations": 1509,
+  "verdicts": {
+    "VERIFIED": 1497,
+    "UNVERIFIABLE": 10,
+    "FABRICATED": 2
+  },
+  "fabricated": 2,
+  "fabricated_rate": 0.00133,
+  "by_problem": {
+    "wrong_name": 1,
+    "inside_other_case": 1
+  },
+  "text_errors": 2,
+  "redline_errors": 0,
+  "redline_error_rate": 0.0,
+  "seconds": 87.9,
+  "flagged": [
+    {
+      "opinion": "A.C. v. C.C., 49 So. 3d (0726-01)",
+      "citation": "3 So.3d 885",
+      "problem": "wrong_name",
+      "reason": "3 So. 3d 885 is Montgomery County Board of Education v. Addison, 3 So. 3d 885 (Ala. Civ. App. 2008), not the case named in the brief (\"Riley v. Pate\").",
+      "context": "court. Therefore, we dismiss the mother’s appeal with instructions for the juvenile court to vacate its judgment. Riley v. Pate, 3 So.3d 885, 838 (Ala.2008). APPEAL DISMISSED WITH INSTRUCTIONS. THOMPSON, P.J.,",
+      "text_error": "Riley v. Pate is 3 So. 3d 835 (cited 15 times); the opinion's own pin cite, 838, lies inside 835-842. Page 885 is another real case."
+    },
+    {
+      "opinion": "Mississippi Department of Revenue v. AT & T Corp., 202 So. 3d (1207-01)",
+      "citation": "126 So.3d 36",
+      "problem": "inside_other_case",
+      "reason": "Page 36 of 126 So. 3d is inside Davis v. Vaughn, 126 So. 3d 33 (Miss. 2013), which runs from page 33 to 40. No case named Equifax is in volume 126.",
+      "context": "plaining party’s statutory or constitutional right.” Castigliola, 162 So.3d at 802 (quoting Equifax, Inc. v. Miss. Dep’t of Rev., 126 So.3d 36, 41 (Miss. 2013), reh’g denied (Nov. 21, 2013), cert, denied sub nom.",
+      "text_error": "Wrong volume: Equifax, Inc. v. Mississippi Department of Revenue is 125 So. 3d 36 (cited 9 times; 126 once)."
+    }
+  ]
+}

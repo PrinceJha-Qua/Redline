@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy Redline to an Oracle Cloud "Always Free" ARM VM (VM.Standard.A1.Flex, Ubuntu 22.04), with HTTPS.
+# Deploy Redline to any Ubuntu VM (Azure, Oracle Cloud, Google Cloud, AWS), with HTTPS.
 #
 #   scripts/deploy_oracle.sh ubuntu@<public-ip> ~/.ssh/oracle_key [ref]
 #
@@ -36,7 +36,7 @@ echo "== building and starting"
   sudo docker build -q -t redline . >/dev/null
   sudo docker rm -f redline caddy >/dev/null 2>&1 || true
   sudo docker run -d --name redline --restart unless-stopped -p 127.0.0.1:7860:7860 \
-    -e REDLINE_HOSTED=1 -e REDLINE_ALLOWED_HOSTS='$DOMAIN,$DOMAIN:*' redline >/dev/null
+    -e REDLINE_HOSTED=1 -e REDLINE_PUBLIC_URL='https://$DOMAIN' -e REDLINE_ALLOWED_HOSTS='$DOMAIN,$DOMAIN:*' redline >/dev/null
   sudo docker run -d --name caddy --restart unless-stopped --network host -v caddy_data:/data \
     caddy:2 caddy reverse-proxy --from '$DOMAIN' --to 127.0.0.1:7860 >/dev/null"
 

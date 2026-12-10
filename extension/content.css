@@ -1,0 +1,89 @@
+.redline-mark {
+  border-radius: 2px;
+  cursor: pointer;
+  padding: 0 1px;
+  text-underline-offset: 3px;
+}
+
+.redline-mark.redline-fab {
+  background: rgba(196, 43, 43, 0.14);
+  text-decoration: underline solid #c42b2b 2.5px;
+}
+
+.redline-mark.redline-amb {
+  background: rgba(154, 90, 0, 0.12);
+  text-decoration: underline wavy #9a5a00 2px;
+}
+
+.redline-mark.redline-ok {
+  text-decoration: underline solid #1c7443 2px;
+}
+
+.redline-mark.redline-unk {
+  text-decoration: underline dotted #5f6776 2px;
+}
+
+.redline-card {
+  position: fixed;
+  z-index: 2147483647;
+  max-width: 380px;
+  min-width: 240px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #d6dbe3;
+  background: #ffffff;
+  color: #172033;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.redline-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 6px;
+}
+
+.redline-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.redline-badge-fab { background: #fbe9e9; color: #c42b2b; }
+.redline-badge-amb { background: #fbf0dc; color: #9a5a00; }
+.redline-badge-ok  { background: #e3f3e9; color: #1c7443; }
+.redline-badge-unk { background: #eceef2; color: #5f6776; }
+
+.redline-card-cite {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #172033;
+}
+
+.redline-card-reason {
+  margin: 0 0 8px;
+  color: #172033;
+  font-size: 13px;
+}
+
+.redline-card-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.redline-card-link {
+  color: #2d5bd7;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+}

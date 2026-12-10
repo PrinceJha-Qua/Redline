@@ -7,8 +7,8 @@
   "opinions": 495,
   "citations": 31883,
   "verdicts": {
-    "VERIFIED": 27261,
-    "UNVERIFIABLE": 4608,
+    "VERIFIED": 27264,
+    "UNVERIFIABLE": 4605,
     "FABRICATED": 14
   },
   "fabricated": 14,
@@ -22,7 +22,7 @@
   "text_errors": 14,
   "redline_errors": 0,
   "redline_error_rate": 0.0,
-  "seconds": 138.7,
+  "seconds": 143.0,
   "flagged": [
     {
       "opinion": "Burgh v. Borough Council of Montrose, 251 F.3d (0465-01)",

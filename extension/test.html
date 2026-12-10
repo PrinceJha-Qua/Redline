@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Redline Lens · Test Page</title>
+<style>
+  body {
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font: 17px/1.7 "Iowan Old Style", Georgia, serif;
+    color: #172033;
+    background: #ffffff;
+  }
+  h1 { font: 700 22px/1.2 system-ui, sans-serif; margin-bottom: 6px; }
+  .note { font: 13.5px/1.4 system-ui, sans-serif; color: #5b6475; margin-bottom: 24px; }
+</style>
+</head>
+<body>
+  <h1>Redline Lens Test Page</h1>
+  <p class="note">Includes the "Written by an AI" sample plus a paragraph streamed via <code>setTimeout</code>.</p>
+
+  <p>
+    When the allegations, fairly read, describe only conduct or injury that the policy excludes,
+    the complaint states no potentially covered claim and the duty to defend does not attach.
+    See <em>Mount Vernon Fire Ins. Co. v. Visionaid, Inc.</em>, 477 F.3d 6, 9–10 (1st Cir. 2007)
+    (comparing the complaint's factual allegations to the policy and the exclusions at issue);
+    <em>Metro. Prop. &amp; Cas. Ins. Co. v. Morrison</em>, 460 F.3d 52, 58–59 (1st Cir. 2006) (same).
+  </p>
+
+  <p>
+    The Eleventh Circuit has also treated Montreal Convention questions under ordinary principles
+    of treaty interpretation, giving effect to the text and to the forum-law references the drafters
+    chose to include. See <em>Campbell v. Air Jamaica Ltd.</em>, 863 F.3d 1255 (11th Cir. 2017).
+  </p>
+
+  <p id="streaming"></p>
+
+  <script>
+    const tokens = [
+      "In administrative law, ",
+      "under Chevron U.S.A. Inc. v. NRDC, ",
+      "467 U.S. 837 (1984), ",
+      "and pleading standards under Bell Atlantic Corp. v. Twombly, ",
+      "550 U.S. 544 (2007), ",
+      "while newer appeals such as Doe v. Roe, ",
+      "1 F.4th 100 (1st Cir. 2021) ",
+      "fall outside Redline's historical coverage."
+    ];
+    const target = document.getElementById("streaming");
+    const streamNode = document.createTextNode("");
+    target.appendChild(streamNode);
+    tokens.forEach((tok, idx) => {
+      setTimeout(() => {
+        streamNode.appendData(tok);
+      }, 150 * (idx + 1));
+    });
+  </script>
+</body>
+</html>

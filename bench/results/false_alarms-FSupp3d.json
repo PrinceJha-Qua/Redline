@@ -1,0 +1,67 @@
+{
+  "reporter": "F. Supp. 3d",
+  "prefix": "FSupp3d",
+  "slug": "f-supp-3d",
+  "same_jurisdiction_slugs": [
+    "alaska-fed",
+    "br",
+    "bta",
+    "ccpa",
+    "cl-ct",
+    "cma",
+    "ct-cust",
+    "ct-intl-trade",
+    "cust-ct",
+    "d-haw",
+    "dc",
+    "ed-pa",
+    "f",
+    "f-appx",
+    "f-cas",
+    "f-supp",
+    "f-supp-2d",
+    "f2d",
+    "f3d",
+    "fed-cl",
+    "frd",
+    "l-ed-2d",
+    "mj",
+    "n-mar-i-commw",
+    "pr-fed",
+    "s-ct",
+    "tc",
+    "us",
+    "vet-app"
+  ],
+  "min_decision_date": "2013-01-01",
+  "seed": 20261202,
+  "target_citations": 1500,
+  "opinions": 1150,
+  "citations": 1525,
+  "verdicts": {
+    "VERIFIED": 1454,
+    "FABRICATED": 1,
+    "UNVERIFIABLE": 70
+  },
+  "fabricated": 1,
+  "fabricated_rate": 0.00066,
+  "by_problem": {
+    "wrong_name": 1
+  },
+  "text_errors": 1,
+  "redline_errors": 0,
+  "redline_error_rate": 0.0,
+  "seconds": 631.5,
+  "flagged": [
+    {
+      "opinion": "Agrama v. Internal Revenue Service, 272 F. Supp. 3d (0042-01)",
+      "citation": "34 F.Supp.3d 1",
+      "problem": "wrong_name",
+      "reason": "34 F. Supp. 3d 1 is Cienfuegos v. Office of the Architect of the Capitol, 34 F. Supp. 3d 1 (D.D.C. 2014), not the case named in the brief (\"Odland v. FERC\").",
+      "context": "(b). To prevail in a FOIA case, a plaintiff must show- that an agency has improperly withheld agency records. See Odland v. FERC, 34 F.Supp.3d 1, 13 (D.D.C. 2014). The defending agency must demonstrate that its sea",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "Odland v. Federal Energy Regulatory Commission is 34 F. Supp. 3d 3 (3-23) in the store; opinion wrote page 1 (pin cite is 13)."
+    }
+  ]
+}

@@ -11,15 +11,20 @@
     /mcp                     the same operations as MCP tools
 """
 import contextlib
+import os
+import json
+import re
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import service
+from . import markup, service
 from .mcp_server import mcp
+
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 
@@ -31,7 +36,15 @@ async def lifespan(app):
         yield
 
 
-app = FastAPI(title="Redline", version="0.1.0", lifespan=lifespan)
+# REDLINE_PUBLIC_URL (e.g. https://redline.example.org) is written into /openapi.json as the server, which
+# ChatGPT custom GPT Actions and other OpenAPI clients need to call a hosted copy.
+_PUBLIC = os.getenv("REDLINE_PUBLIC_URL", "").rstrip("/")
+app = FastAPI(title="Redline", version="1.0.0", lifespan=lifespan,
+              description="Checks US case citations against a Relate graph of US case law. Every verdict comes "
+                          "from a graph query; nothing is written to the store.",
+              servers=[{"url": _PUBLIC}] if _PUBLIC else None,
+              # short operation ids ("check", "authority") that a GPT's instructions can name
+              generate_unique_id_function=lambda route: route.name.removeprefix("api_"))
 
 
 class CheckRequest(BaseModel):
@@ -55,6 +68,36 @@ def api_check(req: CheckRequest):
         return service.check_text(req.text, req.as_of, req.suggest)
     except ValueError as e:
         _bad(e)
+
+
+@app.post("/api/markup")
+async def api_markup(file: UploadFile = File(...), as_of: str | None = Form(None)):
+    """Check an uploaded .docx, .md, or .txt brief in memory and return the marked-up file."""
+    filename = Path(file.filename or "brief.docx").name
+    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+    if ext not in ("docx", "md", "txt"):
+        raise HTTPException(422, f"Unsupported file type '.{ext}'. Upload a .docx, .md, or .txt file.")
+    data = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "Uploaded file exceeds the 10 MB limit.")
+    try:
+        as_of_val = service.as_of_year(as_of) if as_of not in (None, "") else None
+        out_bytes, summary, media_type = markup.markup_file(data, filename, as_of=as_of_val)
+    except UnicodeDecodeError as e:
+        raise HTTPException(422, f"Could not decode text file as UTF-8: {e}")
+    except ValueError as e:
+        _bad(e)
+    stem = filename.rsplit(".", 1)[0] if "." in filename else filename
+    safe_stem = re.sub(r"[^A-Za-z0-9._\- ]+", "_", stem).strip() or "brief"
+    out_name = f"{safe_stem}.redline.{ext}"
+    return Response(
+        content=out_bytes,
+        media_type=media_type,
+        headers={
+            "Content-Disposition": f'attachment; filename="{out_name}"',
+            "X-Redline-Summary": json.dumps(summary),
+        },
+    )
 
 
 @app.get("/api/suggest")
@@ -108,6 +151,10 @@ def api_coverage():
 app.mount("/mcp", mcp.streamable_http_app())
 
 if WEB.is_dir():
+    @app.get("/extension", include_in_schema=False)
+    def extension():
+        return FileResponse(WEB / "extension.html")
+
     app.mount("/static", StaticFiles(directory=WEB), name="static")
 
     @app.get("/", include_in_schema=False)
@@ -121,7 +168,3 @@ if WEB.is_dir():
     @app.get("/replay", include_in_schema=False)
     def replay():
         return FileResponse(WEB / "replay.html")
-
-    @app.get("/extension", include_in_schema=False)
-    def extension():
-        return FileResponse(WEB / "extension.html")

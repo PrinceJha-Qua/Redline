@@ -1,0 +1,40 @@
+{
+  "reporter": "Ga. App.",
+  "prefix": "GaApp",
+  "slug": "ga-app",
+  "same_jurisdiction_slugs": [
+    "dudley-rep",
+    "ga",
+    "ga-l-rep",
+    "georgia-decisions"
+  ],
+  "min_decision_date": "1906-01-01",
+  "seed": 20261202,
+  "target_citations": 1500,
+  "opinions": 217,
+  "citations": 1500,
+  "verdicts": {
+    "VERIFIED": 1491,
+    "UNVERIFIABLE": 8,
+    "FABRICATED": 1
+  },
+  "fabricated": 1,
+  "fabricated_rate": 0.00067,
+  "by_problem": {
+    "wrong_name": 1
+  },
+  "text_errors": 1,
+  "redline_errors": 0,
+  "redline_error_rate": 0.0,
+  "seconds": 16.8,
+  "flagged": [
+    {
+      "opinion": "Phoenix Insurance v. Aetna Casualty & Surety Co., 120 Ga. App. (0122-01)",
+      "citation": "119 Ga. App. 361",
+      "problem": "wrong_name",
+      "reason": "119 Ga. App. 361 is Hamilton v. Piper Aircraft Corp., 119 Ga. App. 361 (Ga. Ct. App. 1969), not the case named in the brief (\"White v. Augusta Motel Hotel &c. Co\").",
+      "context": "oduced which will sustain a grant of relief to the plaintiff, the complaint is sufficient.” White v. Augusta Motel Hotel &c. Co., 119 Ga. App. 361 (167 SE2d 161). We think the allegations are sufficient to withstand",
+      "text_error": "White v. Augusta Motel Hotel Investment Co. is 119 Ga. App. 351 (cited 11 times); the citations to page 361 elsewhere resolve to Hamilton v. Piper Aircraft Corp."
+    }
+  ]
+}

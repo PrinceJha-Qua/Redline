@@ -1,0 +1,67 @@
+{
+  "reporter": "F.2d",
+  "prefix": "F2d",
+  "slug": "f2d",
+  "same_jurisdiction_slugs": [
+    "alaska-fed",
+    "br",
+    "bta",
+    "ccpa",
+    "cl-ct",
+    "cma",
+    "ct-cust",
+    "ct-intl-trade",
+    "cust-ct",
+    "d-haw",
+    "dc",
+    "ed-pa",
+    "f",
+    "f-appx",
+    "f-cas",
+    "f-supp",
+    "f-supp-2d",
+    "f-supp-3d",
+    "f3d",
+    "fed-cl",
+    "frd",
+    "l-ed-2d",
+    "mj",
+    "n-mar-i-commw",
+    "pr-fed",
+    "s-ct",
+    "tc",
+    "us",
+    "vet-app"
+  ],
+  "min_decision_date": "1923-01-01",
+  "seed": 20261202,
+  "target_citations": 1500,
+  "opinions": 151,
+  "citations": 1505,
+  "verdicts": {
+    "VERIFIED": 1464,
+    "UNVERIFIABLE": 40,
+    "FABRICATED": 1
+  },
+  "fabricated": 1,
+  "fabricated_rate": 0.00066,
+  "by_problem": {
+    "wrong_name": 1
+  },
+  "text_errors": 1,
+  "redline_errors": 0,
+  "redline_error_rate": 0.0,
+  "seconds": 29.5,
+  "flagged": [
+    {
+      "opinion": "Oilgear Co. v. J. N. Lapointe Co., 65 F.2d (0380-01)",
+      "citation": "21 F.(2d) 696",
+      "problem": "wrong_name",
+      "reason": "21 F.2d 696 is Thompson v. Schwaebe, 21 F.2d 696 (S.D. Cal. 1927), not the case named in the brief (\"Northern Trailer Co. v. La Plant\").",
+      "context": "220, 28 L. Ed. 222; Grand Rapids Refrigerator Co. v. Stevens, 27 F. (2d) 243, 247 (C. C. A. 6); Northern Trailer Co. v. La Plant, 21 F.(2d) 696 (C. C. A. 8); Dunham Co. v. Cobb, 19 F.(2d) 328 (C. C. A. 6); Weir Pr",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "Northern Trailer Co. v. La Plant is 21 F.2d 686 (686-690) in the store; the opinion wrote 21 F.(2d) 696."
+    }
+  ]
+}

@@ -19,7 +19,10 @@ RAW = ROOT / "data" / "raw" / "cap"
 OUT = ROOT / "data" / "reporters_all.json"
 
 FIXED_PREFIXES = {"us": "US", "f3d": "F3d", "f2d": "F2d"}
-PROVES_SLUGS = {"us", "f3d"}
+# Reporters that may prove a citation FABRICATED. Each passed a false-alarm benchmark on 1,500+ real
+# citations to it with 0 Redline errors, every flag confirmed as the court's own typo by how the rest of
+# CAP cites that case (bench/results/false_alarms-<prefix>.json; review 2026-12-03). Others verify only.
+PROVES_SLUGS = {'ad2d', 'so3d', 'ad', 'ga-app', 'sw2d', 'f-supp-2d', 'us', 'f3d', 'sw3d', 'ad3d'}
 
 # Disambiguate slugs whose CAP short_name strips to the same alphanumeric string.
 PREFIX_OVERRIDES = {

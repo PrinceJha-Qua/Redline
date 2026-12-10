@@ -60,7 +60,7 @@ PACKS = {
     "federal-brute": {"out": ROOT / "data" / "packs" / "redline-federal-brute",
                       "edges": {(a, b) for a in ("us", "f3d", "f2d") for b in ("us", "f3d", "f2d")},
                       "parens": {(a, b) for a in ("us", "f3d", "f2d") for b in ("us", "f3d", "f2d")}},
-    # The lean graph: the same cases and the same verdicts, holding only what the verdict
+    # The lean graph (docs/SCALING_RELATE.md): the same cases and the same verdicts, holding only what the verdict
     # queries read. CITES edges are kept only into overruled cases (STANDS_ON reads nothing else), no
     # DECIDED_BY edges (the court is a case property), no HITS scores, and the common-word list the name
     # check needs is computed here instead of at every startup. Research tools use the core store.
@@ -351,13 +351,14 @@ def build(pack="core", out=None, reporters=("us", "f3d")):
 
     def _volume_row(v):
         orphans = audit.get(v["key"], [])
+        audit_ok = bool(audit) and sum(1 for o in orphans if o["inside"]) < UNTRUSTED_AT and len(orphans) < UNTRUSTED_ORPHANS
         return {"key": v["key"], "reporter": v["reporter"], "vol": v["vol"], "first_page": v["first_page"] or 0,
                 "last_page": v["last_page"], "cases": v["cases"], "order_pages": v["order_pages"],
                 # pages courts cite as a case's start where the data has none: never called fabricated
                 "cited_starts": sorted(o["page"] for o in orphans),
+                "audit_ok": audit_ok,
                 # complete: the page map agrees with how courts cite this volume, so it can prove a fake
-                "complete": bool(audit) and sum(1 for o in orphans if o["inside"]) < UNTRUSTED_AT
-                            and len(orphans) < UNTRUSTED_ORPHANS and _proves(v["reporter"]),
+                "complete": audit_ok and _proves(v["reporter"]),
                 "proves": _proves(v["reporter"])}
 
     run("UNWIND $rows AS r CREATE (v:Volume) SET v = r", [_volume_row(v) for v in volumes.values()])
@@ -710,13 +711,14 @@ def build_hybrid(pack="federal-hybrid", out=None, reporters=("us", "f3d", "f2d")
                                 edge_plain_buf.append({"s": c["id"], "t": tcid, "w": w})
 
                     orphans = audit.get(v["key"], [])
+                    audit_ok = bool(audit) and sum(1 for o in orphans if o["inside"]) < UNTRUSTED_AT and len(orphans) < UNTRUSTED_ORPHANS
                     vol_buf.append({
                         "key": v["key"], "reporter": v["reporter"], "vol": v["vol"],
                         "first_page": v["first_page"] or 0, "last_page": v["last_page"],
                         "cases": v["cases"], "order_pages": v["order_pages"],
                         "cited_starts": sorted(o["page"] for o in orphans),
-                        "complete": bool(audit) and proves and sum(1 for o in orphans if o["inside"]) < UNTRUSTED_AT
-                                    and len(orphans) < UNTRUSTED_ORPHANS,
+                        "audit_ok": audit_ok,
+                        "complete": audit_ok and proves,
                         "proves": proves,
                         "starts": starts, "ends": ends, "ids": ids, "names": names,
                         "titles": titles, "courts": courts_l, "years": years, "dates": dates,

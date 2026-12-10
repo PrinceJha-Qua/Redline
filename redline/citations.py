@@ -111,6 +111,59 @@ def comparable(name):
     return bool(name_tokens(name))
 
 
+_TRAIL_YEAR = re.compile(r",\s*(?:1[7-9]\d\d|20\d\d)\.?\s*$")
+_TRAIL_COURT = re.compile(
+    r",\s*(?:"
+    r"(?:\d{1,2}\s*Cir\.?|D\.?\s*C\.?\s*Cir\.?|Fed\.?\s*Cir\.?|C\.?\s*C\.?\s*A\.?(?:\s*\d{1,2})?|C\.?\s*A\.?\s*\d{1,2})"
+    r"|Ct\.?\s*Cl\.?"
+    r"|C\.?\s*C\.?(?:\s*[NSEW]\.?\s*D\.?)?(?:\s*[A-Z][a-z.]{1,10}\.?)?"
+    r"|[NSEW]\.?\s*D\.?(?:\s*[A-Z][a-z.]{0,10}\.?)+"
+    r"|D\.?\s*(?:C\.?\s*)?[A-Z][a-z]{1,10}\.?"
+    r")(?:\s*(?:1[7-9]\d\d|20\d\d))?\.?\s*$"
+)
+_JUNK_SIGNAL = re.compile(r"\b(?:In|See|Also|Compare|Accord|Cf|Under|Following|Citing|Quoting|Contra|But)\b\.?\s+(?=[A-Z])", re.I)
+
+
+def _strip_court_tail(name):
+    """Strip trailing court/year groups from an old-style case name ('Smith v. U.S., 5 Cir. 1960')."""
+    out = (name or "").strip(" ,.")
+    while True:
+        nxt = _TRAIL_YEAR.sub("", out)
+        nxt = _TRAIL_COURT.sub("", nxt)
+        nxt = nxt.strip(" ,")
+        if nxt == out:
+            return out
+        out = nxt
+
+
+def _strip_leading_junk(name):
+    """If text before ' v. ' has a sentence break or intro word ('In', 'See', 'Compare') before a
+    capitalised party, keep from that party on."""
+    m_v = re.search(r"\s+v\.?\s+", name or "")
+    if not m_v:
+        return name
+    head, rest = name[:m_v.start()], name[m_v.start():]
+    # 0. A colon or an opening quote ends what came before: "Plaintiff's Sur-Reply: 'Parker" -> "Parker"
+    # (a quote only at the start of a word: never the apostrophe in "O'Brien" or "McDonald's")
+    marks = [m.end() for m in re.finditer(r":\s|(?:^|\s)['‘“\"]", head)]
+    if marks and head[marks[-1]:].strip(" '‘“\"")[:1].isupper():
+        head = head[marks[-1]:].strip(" '‘“\"")
+    # 1. Sentence break before "v.": "... opinion. United States" or "... 1990. United States" or ". ."
+    tokens = head.split(" ")
+    for i in range(len(tokens) - 1, 0, -1):
+        prev = tokens[i - 1]
+        if prev.endswith(".") and tokens[i][:1].isupper():
+            core = prev.rstrip(".")
+            if core.isdigit() or not _abbreviation(prev):
+                head = " ".join(tokens[i:])
+                break
+    # 2. Intro word ("In", "See", "Compare", ...) followed by a capitalised party
+    sigs = list(_JUNK_SIGNAL.finditer(head))
+    if sigs:
+        head = head[sigs[-1].end():]
+    return (head + rest).strip(" ,.")
+
+
 def names_agree(cited, actual, common=frozenset()):
     """True unless the cited name and the real name share nothing that identifies a case.
 
@@ -119,19 +172,26 @@ def names_agree(cited, actual, common=frozenset()):
     "Smith") is weak evidence on its own: two of them must match, so "Parker v. Blauvelt Volunteer
     Fire Co." does not match "Mount Vernon Fire Insurance".
     """
-    cited_t, actual_t = name_tokens(cited), name_tokens(actual)
+    cited_clean = _strip_leading_junk(_strip_court_tail(cited))
+    cited_t, actual_t = name_tokens(cited_clean), name_tokens(actual)
     if not cited_t or not actual_t:
         return True  # nothing to compare
+    cited_joined = [cited_t[i] + cited_t[i + 1] for i in range(len(cited_t) - 1)]
+    actual_joined = {actual_t[i] + actual_t[i + 1] for i in range(len(actual_t) - 1)}
+    actual_set = set(actual_t)
     plain = re.sub(r"['’]", "", _fold(actual))  # "Ass'n" -> "assn"
     initials = "".join(w[0] for w in re.findall(r"[a-z]+", plain)
                        if w not in {"of", "the", "and", "v", "for", "in", "on", "ex", "rel", "a", "an"})
     matched = [c for c in cited_t if any(_same_word(c, a) for a in actual_t)
+               or c in actual_joined
                or (len(c) >= 3 and c.isalpha() and c in initials)]
-    if any(c not in common for c in matched):
+    joined_hits = [j for j in cited_joined if j in actual_set]
+    if any(c not in common for c in matched + joined_hits):
         return True  # a distinctive word in common: "Varghese", "Chevron", "NRDC"
     # Only common words match. Enough of them still identify the case ("City of Chicago v. Morales");
     # one alone does not ("Parker v. Blauvelt Volunteer Fire Co." vs "Mount Vernon Fire Insurance").
-    return len(set(matched)) >= min(2, len(set(cited_t)))
+    effective_cited = max(1, len(set(cited_t)) - len(joined_hits))
+    return len(set(matched) | set(joined_hits)) >= min(2, effective_cited)
 
 
 _CAPTION = re.compile(r"\b(?:In re|Ex parte|In the Matter of|Matter of|ex rel\.)", re.I)
@@ -146,7 +206,9 @@ def is_caption(name):
 def _cited_name(text, cite, start):
     """The words before the citation, back to the previous citation boundary."""
     window = text[max(0, start - 160):start].replace("*", "").replace("_", " ")
-    window = re.sub(r"\s\([A-Z][A-Za-z.]{1,20}\)(?=\s+v\.)", "", window)  # "Standard Oil Co. (Indiana) v. ..."
+    # A short parenthetical inside a party's name is not a boundary: "Standard Oil Co. (Indiana) v. ...",
+    # "United States v. Jick (USA) Industries Corp." (no digits, so never a court-and-year parenthetical).
+    window = re.sub(r"\s\([A-Z][A-Za-z.]{1,20}\)(?=\s+(?:v\.|[A-Z]))", "", window)
     cut = max(window.rfind(";"), window.rfind(")"), window.rfind("("), window.rfind("\n"))
     window = window[cut + 1:] if cut >= 0 else window
     if not re.search(r",[\s*_]*$", window):
@@ -159,6 +221,8 @@ def _cited_name(text, cite, start):
     if at < 0:
         m = re.search(r"\b(?:In re|Ex parte|Matter of|In the Matter of)\s.*$", window)
         return m.group(0)[-140:] if m else ""  # prose, not a case name
+    if re.search(r"\.\s+\.|\d+\.\s+[A-Z][a-z]{2,}", window[at:]):
+        return ""  # sentence break after "v.": that "v." belonged to an earlier citation
     # Walk back from "v." over the plaintiff's name: capitalised words and the small words inside names.
     left, kept = window[:at].split(" "), []
     for word in reversed(left):
@@ -171,7 +235,8 @@ def _cited_name(text, cite, start):
             break
     while kept and kept[-1].strip(",.").lower() in _JOINERS | _SIGNALS:
         kept.pop()  # a name does not start with "of" or "See"
-    return (" ".join(reversed(kept)) + window[at:])[-140:].strip(" ,.")
+    raw = (" ".join(reversed(kept)) + window[at:])[-140:].strip(" ,.")
+    return _strip_leading_junk(_strip_court_tail(raw))
 
 
 _SHORT_NAME = re.compile(r"([A-Z][\w.'’&\- ]{1,60}?)[\s*_]*,\s*$")

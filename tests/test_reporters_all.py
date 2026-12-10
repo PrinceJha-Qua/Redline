@@ -19,9 +19,20 @@ def test_core_reporters_map_as_before():
     assert cov["F.2d"] == "F2d"
 
 
-def test_proves_only_for_us_and_f3d():
-    proving = {r["slug"] for r in reporters_all.load() if r["proves"]}
-    assert proving == {"us", "f3d"}
+def test_a_reporter_proves_fakes_only_with_a_clean_false_alarm_benchmark():
+    """No reporter may call a citation FABRICATED unless a false-alarm run on real citations to it,
+    committed under bench/results/, shows 0 Redline errors (U.S. and F.3d: the standard runs)."""
+    import json
+    from pathlib import Path
+    rows = reporters_all.load()
+    proving = {r["slug"] for r in rows if r["proves"]}
+    assert proving == reporters_all.PROVES_SLUGS
+    results = Path(__file__).resolve().parents[1] / "bench" / "results"
+    for r in rows:
+        if not r["proves"] or r["slug"] in ("us", "f3d"):
+            continue
+        run = json.loads((results / f"false_alarms-{r['prefix']}.json").read_text())
+        assert run["redline_errors"] == 0 and run["citations"] >= 1500, r["prefix"]
 
 
 def test_every_parsed_unambiguous_reporter_samples_resolve_to_own_prefix():

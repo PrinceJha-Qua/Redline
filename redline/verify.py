@@ -8,6 +8,7 @@ UNVERIFIABLE  outside Redline's coverage; never called fake
 
 Every verdict comes from a graph query. No language model writes or changes one.
 """
+import os
 import re
 from functools import lru_cache
 
@@ -59,7 +60,7 @@ RETURN v.ids[i] AS id, v.names[i] AS name,
 """
 _VOLUME = ("MATCH (v:Volume {key: $key}) RETURN v.last_page AS last_page, v.cases AS cases, "
            "v.order_pages AS order_pages, v.cited_starts AS cited_starts, v.complete AS complete, "
-           "v.proves AS proves")
+           "v.proves AS proves, v.audit_ok AS audit_ok")
 _PARALLEL = f"MATCH (:Citation {{text: $text}})-[:CITATION_OF]->(c:Case) RETURN {_CASE_COLUMNS}"
 _NAMED_IN_VOLUME_PAGES = """
 MATCH (:Volume {key: $key})-[:CONTAINS]->(c:Case)
@@ -157,7 +158,7 @@ def common_words_of(names):
 
 @lru_cache(maxsize=4)
 def common_words(store):
-    # A lean store carries the list, computed over the same names at build time.
+    # A lean store carries the list, computed over the same names at build time (docs/SCALING_RELATE.md).
     pre = store.query("MATCH (m:Meta) RETURN m.common_words AS w")
     if pre and pre[0]["w"] is not None:
         return frozenset(pre[0]["w"])
@@ -168,7 +169,7 @@ def common_words(store):
 def coverage(store):
     rows = store.query("MATCH (r:Reporter) RETURN r.abbr AS abbr, r.name AS name, r.first_vol AS first_vol, "
                        "r.last_vol AS last_vol, r.first_year AS first_year, r.last_year AS last_year, "
-                       "r.complete AS complete, r.proves AS proves ORDER BY r.abbr DESC")
+                       "r.complete AS complete, r.proves AS proves, r.volumes AS volumes ORDER BY r.abbr DESC")
     return {r["abbr"]: r for r in rows}
 
 
@@ -276,10 +277,20 @@ def _readings(cite):
     return [x for x in (cite["name"] or cite.get("short_name", ""), cite.get("parties", "")) if x and comparable(x)]
 
 
+def _try_proves_prefixes():
+    """Benchmark-only override: prefixes in REDLINE_TRY_PROVES are treated as proving using Volume.audit_ok."""
+    raw = os.environ.get("REDLINE_TRY_PROVES", "")
+    return {p.strip() for p in raw.split(",") if p.strip()}
+
+
 def verify(store, cite, as_of=None):
     reporter, vol, page = cite["reporter"], cite["volume"], cite["page"]
     cov = coverage(store)
     common = common_words(store)
+    prefixes = reporter_prefixes(store)
+    held = cov.get(reporter)
+    prefix = (prefixes.get(reporter) if held else None) or COVERED.get(reporter)
+    try_proving = bool(prefix and prefix in _try_proves_prefixes())
 
     def names_agree(cited, actual):
         if cited is cite:  # compare every reading of the cited name
@@ -300,10 +311,9 @@ def verify(store, cite, as_of=None):
             reason_code="after_coverage",
         )
 
-    held = cov.get(reporter)
     # publication years are only trusted for the reporters Redline holds (reporters-db dates vary), and
     # only proved for a reporter that may prove fabrications (a mistyped year on a real F.2d case is a typo)
-    if held and held.get("proves") is not False:
+    if held and (held.get("proves") is not False or try_proving):
         impossible = year_outside_series(reporter, cite["year"], held["first_year"])
         if impossible:
             return _fabricated(cite, "series_not_in_print", impossible)
@@ -317,9 +327,7 @@ def verify(store, cite, as_of=None):
             return _unverifiable(cite, f"{cite['text']} is a parallel Supreme Court citation that Redline cannot match "
                                        f"to a U.S. Reports page. Redline holds {_coverage_text(store)}.")
 
-    rep = cov.get(reporter)
-    prefixes = reporter_prefixes(store)
-    prefix = (prefixes.get(reporter) if rep else None) or COVERED.get(reporter)
+    rep = held
     if (not rep and reporter not in COVERED) or vol is None or page is None:
         return _unverifiable(cite, f"{reporter or 'This reporter'} is outside Redline's data, so this citation "
                                    f"cannot be checked. Redline holds {_coverage_text(store)}.",
@@ -387,16 +395,27 @@ def verify(store, cite, as_of=None):
     if starts and not named:
         return _verified(store, cite, starts[0], _warnings(cite, starts[0]), as_of=as_of)
 
+    if cite.get("short") and elsewhere:
+        # "George, 203 So. 3d at 561" when George is 203 So. 3d 541: a short form points back to a full
+        # citation (checked on its own), and the named case exists here. A wrong pin page, not a fake case.
+        h = elsewhere[0]
+        return _unverifiable(cite, f"{h['name']} is {h['cite']} (pages {h['first_page']}–{h['last_page']}), so page "
+                                   f"{page} is outside it. The case exists; check the pin cite.", reason_code="pin_outside")
+
     # Everything below would call the citation fabricated. Only a page map that agrees with how courts
     # cite this volume can prove that.
     if page in set(volume["cited_starts"] or []):
         return _unverifiable(cite, f"Courts cite a case starting on page {page} of {vol} {reporter}, but Redline's "
                                    f"data has no case starting there, so this citation cannot be checked.")
-    if not volume["complete"]:
-        if volume.get("proves") is False:
-            return _unverifiable(cite, f"Redline verifies {reporter} citations and their good-law status, but does not "
-                                       f"yet call {reporter} citations fabricated: that waits until a false-alarm test on "
-                                       f"real {reporter} citations shows none. Check this citation by hand.", reason_code="unproven_series")
+    if not try_proving:
+        if not volume["complete"]:
+            if volume.get("proves") is False:
+                return _unverifiable(cite, f"Redline verifies {reporter} citations and their good-law status, but does not "
+                                           f"yet call {reporter} citations fabricated: that waits until a false-alarm test on "
+                                           f"real {reporter} citations shows none. Check this citation by hand.", reason_code="unproven_series")
+            return _unverifiable(cite, f"Redline's page map for volume {vol} of {reporter} disagrees with how courts cite "
+                                       f"it, so Redline does not prove fabrications in this volume.")
+    elif not volume.get("audit_ok"):
         return _unverifiable(cite, f"Redline's page map for volume {vol} of {reporter} disagrees with how courts cite "
                                    f"it, so Redline does not prove fabrications in this volume.")
 

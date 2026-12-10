@@ -1,0 +1,73 @@
+{
+  "reporter": "F. Supp. 2d",
+  "prefix": "FSupp2d",
+  "slug": "f-supp-2d",
+  "same_jurisdiction_slugs": [
+    "alaska-fed",
+    "br",
+    "bta",
+    "ccpa",
+    "cl-ct",
+    "cma",
+    "ct-cust",
+    "ct-intl-trade",
+    "cust-ct",
+    "d-haw",
+    "dc",
+    "ed-pa",
+    "f",
+    "f-appx",
+    "f-cas",
+    "f-supp",
+    "f-supp-3d",
+    "f2d",
+    "f3d",
+    "fed-cl",
+    "frd",
+    "l-ed-2d",
+    "mj",
+    "n-mar-i-commw",
+    "pr-fed",
+    "s-ct",
+    "tc",
+    "us",
+    "vet-app"
+  ],
+  "min_decision_date": "1987-01-01",
+  "seed": 20261202,
+  "target_citations": 1500,
+  "opinions": 676,
+  "citations": 1504,
+  "verdicts": {
+    "VERIFIED": 1492,
+    "UNVERIFIABLE": 10,
+    "FABRICATED": 2
+  },
+  "fabricated": 2,
+  "fabricated_rate": 0.00133,
+  "by_problem": {
+    "inside_other_case": 2
+  },
+  "text_errors": 2,
+  "redline_errors": 0,
+  "redline_error_rate": 0.0,
+  "seconds": 187.1,
+  "flagged": [
+    {
+      "opinion": "Albert v. City of Hartford, 529 F. Supp. 2d (0311-01)",
+      "citation": "21 F.Supp.2d 879",
+      "problem": "inside_other_case",
+      "reason": "Page 879 of 21 F. Supp. 2d is inside Board of Education v. Illinois State Board of Education, 21 F. Supp. 2d 862 (N.D. Ill. 1998), which runs from page 862 to 884. Douglas v. Victor Capital Group is 21 F. Supp. 2d 379.",
+      "context": "n one ground and the party opposing summary judgment fails to address the argument in any way”); Douglas v. Victor Capital Group, 21 F.Supp.2d 879, 393 (S.D.N.Y.1998) (holding where the defendant’s summary judgment m",
+      "text_error": "OCR read 3 as 8: Douglas v. Victor Capital Group is 21 F. Supp. 2d 379 (cited 56 times; 879 once), and the opinion's own pin cite is 393."
+    },
+    {
+      "opinion": "Rosen Entertainment Systems, LP v. Eiger Vision, 343 F. Supp. 2d (0908-01)",
+      "citation": "98 F.Supp.2d 862",
+      "problem": "inside_other_case",
+      "reason": "Page 862 of 98 F. Supp. 2d is inside Morales v. Coyle, 98 F. Supp. 2d 849 (N.D. Ohio 2000), which runs from page 849 to 904. Purdue Pharma L.P. v. Boehringer Ingelheim GmbH is 98 F. Supp. 2d 362.",
+      "context": "of production on the question of irreparable harm onto the alleged infringer”). Purdue Pharma L.P. v. Boehringer Ingelheim GmbH, 98 F.Supp.2d 862, 398 (S.D.N.Y.2000), aff'd, 237 F.3d 1359 (Fed.Cir.2001) (applying th",
+      "text_error": "OCR read 3 as 8: Purdue Pharma L.P. v. Boehringer Ingelheim GmbH is 98 F. Supp. 2d 362 (cited 12 times; 862 once), pin cite 398."
+    }
+  ]
+}
