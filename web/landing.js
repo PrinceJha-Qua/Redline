@@ -288,7 +288,9 @@
   }
 
   fetch("api/coverage").then((r) => (r.ok ? r.json() : Promise.reject())).then((c) => {
-    const reps = c.reporters.slice().sort((a, b) => a.abbr.localeCompare(b.abbr, "en", { numeric: true }));
+    // biggest first, with the reporters that prove fabrication leading: U.S., F.3d, A.2d before Aik.
+    const reps = c.reporters.slice().sort((a, b) => ((b.proves !== false) - (a.proves !== false)) || ((b.volumes || 0) - (a.volumes || 0))
+      || a.abbr.localeCompare(b.abbr, "en", { numeric: true }));
     const firsts = reps.map((r) => r.first_year).filter(Boolean), lasts = reps.map((r) => r.last_year).filter(Boolean);
     $("cov-cases").textContent = fmt(c.cases);
     $("cov-reps").textContent = fmt(reps.length);

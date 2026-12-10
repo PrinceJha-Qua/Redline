@@ -452,6 +452,7 @@ button.ex:hover .ex-run { color: var(--ink); }
 .scale-big span { font: 500 12px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; opacity: .8; text-align: center; }
 .scale-big i { font-style: normal; }
 .band.scale .scale-row { margin-top: 22px; padding-top: 16px; border-top: 2px dashed currentColor; max-width: 1116px; align-items: center; }
+@media (min-width: 761px) { .band.scale .scale-row { flex-wrap: nowrap; gap: 10px 32px; } .scale-row li { white-space: nowrap; } }
 .scale-row .sc-lead { font: 700 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; opacity: .8; }
 @media (max-width: 760px) {
   .scale-big { grid-template-columns: 1fr 1fr; row-gap: 18px; }
