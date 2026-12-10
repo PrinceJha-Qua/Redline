@@ -95,18 +95,28 @@
   fetch("api/coverage").then((r) => (r.ok ? r.json() : Promise.reject())).then((c) => {
     if (c.hosted) {
       $("eyebrow").textContent = "Built on Relate by Neo4j · hosted demo · install it to run on your own machine";
-      $("under").textContent = "Hosted demo: what you check is sent to this demo server. For client documents, run Redline on your own machine.";
+      $("lede-where").textContent = "here or on your own machine";
+      $("trust-where").textContent = "hosted demo: checked here, never stored";
     }
     document.querySelectorAll("[data-cases]").forEach((el) => (el.textContent = fmt(c.cases)));
-    $("strip").textContent = `Relate directory store · read-only · ${fmt(c.cases)} cases · ${fmt(c.citations)} citations analysed · ` +
-      `${fmt(c.overrulings)} overrulings · ` + (c.reporters.length > 6
-        ? `${c.reporters.length} reporters, ${Math.min(...c.reporters.map((r) => r.first_year))}–${Math.max(...c.reporters.map((r) => r.last_year))} · fabrication proofs: ${c.reporters.filter((r) => r.proves !== false).map((r) => r.abbr).join(", ")}`
-        : c.reporters.map((r) => `${r.abbr} ${r.first_year}–${r.last_year}${r.proves === false ? " (verification)" : ""}`).join(" · "));
+    const firsts = c.reporters.map((r) => r.first_year).filter(Boolean), lasts = c.reporters.map((r) => r.last_year).filter(Boolean);
+    $("sc-reps").textContent = fmt(c.reporters.length);
+    if (c.volumes) $("sc-vols").textContent = fmt(c.volumes); else $("sc-vols").parentElement.hidden = true;
+    if (firsts.length) $("sc-years").textContent = `${Math.min(...firsts)}–${Math.max(...lasts)}`;
+    $("sc-cites").textContent = c.citations >= 1e6 ? `${Math.round(c.citations / 1e6)} M` : fmt(c.citations);
   }).catch(() => {});
 
   fetch("static/data/replay.json").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => {
-    ["rt-caught", "rt-caught2"].forEach((id) => ($(id).textContent = d.caught));
-    ["rt-filings", "rt-filings2"].forEach((id) => ($(id).textContent = d.filings));
+    ["rt-caught", "rt-caught2"].forEach((id) => ($(id).textContent = fmt(d.caught)));
+    $("rt-filings").textContent = fmt(d.filings);
+    const fab = d.verdicts && d.verdicts.FABRICATED;
+    if (fab != null) ["rt-fab", "dec-fab"].forEach((id) => ($(id).textContent = fmt(fab)));
+    if (d.filings_in_database) $("pr-db").textContent = "≈" + fmt(Math.round(d.filings_in_database / 100) * 100);
+  }).catch(() => {});
+
+  // The test count, from web/data/facts.json (written by scripts/site_facts.py from the test suite).
+  fetch("static/data/facts.json").then((r) => (r.ok ? r.json() : Promise.reject())).then((f) => {
+    if (f.tests) $("box-tests").textContent = fmt(f.tests);
   }).catch(() => {});
 
   // ---- the Chevron ripple: counters climb hop by hop, and dots fill each ring ----------------
@@ -174,9 +184,9 @@
   // Snippets name this server, wherever it is running.
   if (/^https?:$/.test(location.protocol)) document.querySelectorAll("[data-site]").forEach((el) => (el.textContent = location.origin));
 
-  // Tabs: click, or arrow keys along the strip.
-  const tabs = [...document.querySelectorAll(".conn-tabs [role=tab]")];
-  function pick(t, focus) {
+  // Tabs: each tablist on the page on its own; click, or arrow keys along the strip.
+  const lists = [...document.querySelectorAll("[role=tablist]")].map((l) => [...l.querySelectorAll("[role=tab]")]);
+  function pick(tabs, t, focus) {
     for (const x of tabs) {
       const on = x === t;
       x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1;
@@ -184,13 +194,42 @@
     }
     if (focus) t.focus();
   }
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => pick(t));
+  lists.forEach((tabs) => tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(tabs, t));
     t.addEventListener("keydown", (e) => {
       const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+      if (d) { e.preventDefault(); pick(tabs, tabs[(i + d + tabs.length) % tabs.length], true); }
     });
-  });
+  }));
+  // #markup, #lens and #connect (nav links, older links) open their tab, then scroll to it.
+  function openFromHash() {
+    const id = location.hash.slice(1);
+    const tab = id && document.querySelector(`[role=tab][aria-controls="${CSS.escape(id)}"]`);
+    if (!tab) return;
+    pick(lists.find((l) => l.includes(tab)), tab);
+    $(id).closest("section").scrollIntoView();
+  }
+  addEventListener("hashchange", openFromHash);
+  openFromHash();
+
+  // The planner cliff from relatedb/relate#1163 (Relate 1.5.0, medians): one pattern vs split at WITH,
+  // and the speed-up the issue reports (from unrounded timings, so it differs slightly from a / b).
+  const CLIFF = [[50000, 19.48, 0.08, 231], [200000, 72.79, 0.06, 1219], [450000, 160.00, 0.09, 1739]];
+  const cliff = $("cliff-r");
+  if (cliff) {
+    const max = Math.max(...CLIFF.map((c) => c[1]));
+    const show = () => {
+      const [n, a, b, x] = CLIFF[+cliff.value];
+      $("cliff-n").textContent = `${fmt(n)} cases`;
+      $("cliff-a").style.width = `${(a / max) * 100}%`;
+      $("cliff-b").style.width = `${(b / max) * 100}%`;
+      $("cliff-av").textContent = `${a.toFixed(2)} ms`;
+      $("cliff-bv").textContent = `${b.toFixed(2)} ms`;
+      $("cliff-x").textContent = `${fmt(x)}×`;
+    };
+    cliff.addEventListener("input", show);
+    show();
+  }
 
   document.querySelectorAll(".snip .copy").forEach((b) => b.addEventListener("click", async () => {
     const text = b.parentElement.querySelector("pre").textContent;
