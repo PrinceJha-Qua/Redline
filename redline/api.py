@@ -26,6 +26,16 @@ from .mcp_server import mcp
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
+# Uploads stay in memory: Starlette spools a multipart file to a temporary file on disk once it passes
+# spool_max_size (1 MB by default). Raising it above the upload limit keeps every accepted brief in RAM.
+from starlette.formparsers import MultiPartParser  # noqa: E402
+MultiPartParser.spool_max_size = MAX_UPLOAD_BYTES + 1024 * 1024
+
+# Every response carries this policy: the pages may load and send data only to this server.
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+       "font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; "
+       "object-src 'none'")
+
 WEB = Path(__file__).resolve().parents[1] / "web"
 
 
@@ -48,19 +58,14 @@ app = FastAPI(title="Redline", version="1.0.0", lifespan=lifespan,
 
 
 # Privacy headers on every response (docs/PRIVACY.md):
-# - connect-src 'self': the browser lets the pages talk only to this Redline server, never to a
-#   third party, so text pasted or uploaded here cannot be sent anywhere else by the page.
+# - CSP: the pages may load and talk only to this Redline server (connect-src 'self'), and run no
+#   inline script, so text pasted or uploaded here cannot be sent anywhere else by the page.
 # - no-store: briefs and verdicts are never kept in a browser or proxy cache.
 # - no-referrer: following an outbound link never reveals which page or case you were on.
-_CSP = ("default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
-        "script-src 'self' 'unsafe-inline'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; "
-        "form-action 'self'")
-
-
 @app.middleware("http")
 async def privacy_headers(request, call_next):
     response = await call_next(request)
-    response.headers.setdefault("Content-Security-Policy", _CSP)
+    response.headers.setdefault("Content-Security-Policy", CSP)
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["X-Content-Type-Options"] = "nosniff"
     if request.url.path.startswith(("/api/", "/mcp")):

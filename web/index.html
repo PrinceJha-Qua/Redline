@@ -17,12 +17,11 @@
   <div class="top-in">
     <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><b>Redline</b></a>
     <div class="links">
-      <a href="#what">What it does</a>
+      <a href="#evidence">Proof</a>
+      <a href="#relate">Relate</a>
       <a href="app#upload">Upload</a>
       <a href="extension">Extension</a>
       <a href="#connect">Connect AI</a>
-      <a href="#evidence">Evidence</a>
-      <a href="replay">Sanctions replay</a>
       <a href="https://github.com/PrinceJha-Qua/Redline">GitHub</a>
       <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false">☾</button><a class="btn small" href="app">Open the checker</a>
     </div>
@@ -36,7 +35,7 @@
 
   <p class="eyebrow" id="eyebrow">Built on Relate by Neo4j · runs on your machine</p>
   <h1>Check <span class="marker">every citation</span><br>before the court does.</h1>
-  <p class="lede">Redline reads a legal brief and proves which case citations are <b>fabricated</b>, which are <b>overruled</b>, and which quietly <b>rest on overruled law</b>. Every verdict comes from a graph of <span data-cases>6,585,543</span> US cases, with the query that produced it. No language model decides anything.</p>
+  <p class="lede">Redline checks every case citation in a brief against <span data-cases>6,585,543</span> published US cases, proves which ones are <b>fake</b>, flags <b>overruled law</b>, and offers <b>the real case</b>, in about a millisecond each, <span id="lede-where">on your own machine</span>. No AI decides a verdict: every answer is a graph query you can rerun.</p>
 
   <form class="try" id="try" autocomplete="off">
     <div class="try-row">
@@ -54,15 +53,296 @@
     </div>
     <div class="try-out" id="try-out" aria-live="polite" hidden></div>
   </form>
-  <p class="under" id="under">Runs on this machine. Nothing is sent anywhere. A brief takes 17–45 ms.</p>
+  <p class="trust" id="trust"><span><b data-cases>6,585,543</b> cases</span><span><b>0</b> false alarms in 81,870 real citations</span><span id="trust-where">nothing leaves your machine</span></p>
 </header>
 
-<div class="band" aria-label="What is in the store"><p id="strip">Relate directory store · read-only · <span data-cases>6,585,543</span> cases · 53,353,216 citations analysed · 144 overrulings · 387 reporters, 1658–2020 · fabrication proofs: U.S., F.3d</p></div>
+<div class="band scale" aria-label="The scale, and how little it takes">
+  <p class="scale-title">Every published US case. One machine.</p>
+  <ul class="scale-big">
+    <li><b data-cases>6,585,543</b><span>cases</span></li>
+    <li><b id="sc-cites">53,353,216</b><span>citations analysed</span></li>
+    <li><b id="sc-reps">387</b><span>reporters · <i id="sc-vols">40,120</i> volumes</span></li>
+    <li><b id="sc-years">1658–2020</b><span><i id="sc-span">362</i> years of US law</span></li>
+  </ul>
+  <ul class="scale-row" aria-label="What it takes">
+    <li class="sc-lead">All of it in</li>
+    <li><b>≈6 GB</b><span>memory</span></li>
+    <li><b>630 MB</b><span>on disk</span></li>
+    <li><b>17 min</b><span>to build from raw data</span></li>
+    <li><b>≈1 ms</b><span>per citation</span></li>
+  </ul>
+  <p class="scale-note" id="scale-note">The all-cases store, built from the Caselaw Access Project. Memory, disk, build time and speed measured on it: <a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/SCALING_RELATE.md">SCALING_RELATE.md</a>.</p>
+</div>
+
+<section class="problem" id="problem">
+  <div class="sec-head">
+    <span class="sec-n">01</span>
+    <h2>Courts are catching fake citations. Every week.</h2>
+    <p>Sanctions are rising, AI legal tools still invent law, and the bar now expects lawyers to verify. Each problem, and Redline's answer to it.</p>
+  </div>
+  <div class="pcards">
+    <article class="pcard p-red">
+      <div class="ptop"><span class="ptag">Fake cases in court</span><b class="pstat"><span id="pr-db">≈2,400</span></b><p class="pline">court rulings over AI-invented citations</p>
+        <a class="psrc" href="https://www.damiencharlotin.com/hallucinations/">Charlotin database, Dec 2026</a></div>
+      <div class="pans"><span class="pk">Redline</span><p>Proves the fake from the page it points to.</p></div>
+    </article>
+    <article class="pcard p-amber">
+      <div class="ptop"><span class="ptag">Legal AI makes law up</span><b class="pstat">17–33%</b><p class="pline">of answers from top legal AI tools were hallucinated</p>
+        <a class="psrc" href="https://law.stanford.edu/publications/hallucination-free/">Stanford study, 2025</a></div>
+      <div class="pans"><span class="pk">Redline</span><p>Generates nothing. It only looks up.</p></div>
+    </article>
+    <article class="pcard p-blue">
+      <div class="ptop"><span class="ptag">Lawyers pay for it</span><b class="pstat">$15,000</b><p class="pline">fine per lawyer for fake citations</p>
+        <a class="psrc" href="https://www.theleveragedyears.com/ai-regulation-news/us-sixth-circuit-whiting-ai-citation-sanctions-2026"><i>Whiting v. City of Athens</i>, 6th Cir., 2026</a></div>
+      <div class="pans"><span class="pk">Redline</span><p>Catches it before you file.</p></div>
+    </article>
+    <article class="pcard p-green">
+      <div class="ptop"><span class="ptag">The rule now</span><b class="pstat">Verify</b><p class="pline">every AI output, and keep client data private</p>
+        <a class="psrc" href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-october/aba-ethics-opinion-generative-ai-offers-useful-framework/">ABA Formal Opinion 512, 2024</a></div>
+      <div class="pans"><span class="pk">Redline</span><p>Shows its proof, and <a href="#private">nothing leaves your machine</a>.</p></div>
+    </article>
+  </div>
+  <div class="split box">
+      <div class="side said">
+        <div class="k">What the brief says</div>
+        <p class="quote">The limitations period was tolled. <span class="cited">Varghese v. China Southern Airlines Co., 925 F.3d 1339, 1345 (11th Cir. 2019)</span>.</p>
+        <p class="meta">Mata v. Avianca, S.D.N.Y., March 2023. The lawyers were sanctioned.</p>
+      </div>
+      <div class="side graph-says">
+        <div class="k">What the graph says <span class="live" id="live" title="Checked live against the store">● live</span></div>
+        <p class="verdict"><span class="chip v-fab">Fabricated</span></p>
+        <p class="quote" id="varghese">Page 1339 of 925 F.3d is inside <b>J.D. v. Azar</b>, 925 F.3d 1291 (D.C. Cir. 2019), which runs from page 1291 to 1349. No case named Varghese is in volume 925.</p>
+        <pre class="cy"><span class="kw">MATCH</span> (:Volume {key:<span class="st">'F3d:925'</span>})-[:CONTAINS]-&gt;(c:Case)
+<span class="kw">WHERE</span> c.first_page &lt;= <span class="nm">1339</span> <span class="kw">AND</span> c.last_page &gt;= <span class="nm">1339</span>
+<span class="kw">RETURN</span> c.name, c.first_page, c.last_page</pre>
+      </div>
+    </div>
+</section>
+
+<section class="where" id="where">
+  <div class="sec-head">
+    <span class="sec-n">02</span>
+    <h2>Use it where you work.</h2>
+    <p>One engine, wherever the brief is: in Word, in the browser, or inside the AI tool that drafts it.</p>
+  </div>
+  <div class="wtabs" role="tablist" aria-label="Where to use Redline">
+    <button role="tab" type="button" id="wt-word" aria-controls="markup" aria-selected="true"><b>Word</b><span>Send the brief, get it back redlined</span></button>
+    <button role="tab" type="button" id="wt-lens" aria-controls="lens" aria-selected="false" tabindex="-1"><b>Browser</b><span>Redline Lens marks any page</span></button>
+    <button role="tab" type="button" id="wt-ai" aria-controls="connect" aria-selected="false" tabindex="-1"><b>Your AI tool</b><span>Claude, ChatGPT, Cursor, HTTP</span></button>
+  </div>
+  <div class="wpane" role="tabpanel" id="markup" aria-labelledby="wt-word">
+    <div class="markup-grid">
+    <figure class="word box" aria-label="A Word page with Redline's tracked changes">
+      <div class="word-bar"><span class="word-file">opposition-brief.docx</span><span class="word-mode">Review · Track changes on</span></div>
+      <div class="word-body">
+        <div class="word-page">
+          <p>Plaintiff's claims are not time-barred. The limitations period was tolled while the bankruptcy stay was in effect. <span class="tc-anchor"><del>Varghese v. China Southern Airlines Co., 925 F.3d 1339, 1345 (11th Cir. 2019)</del></span>.</p>
+          <p>Nor does the Montreal Convention bar the claim. <i>See</i> Campbell v. Air Jamaica Ltd., <del>863 F.3d 1255 (11th Cir. 2017)</del><ins>760 F.3d 1165 (11th Cir. 2014)</ins>.</p>
+          <p class="word-fade">The district court therefore erred in dismissing the complaint, and its order should be</p>
+        </div>
+        <aside class="word-comment">
+          <div class="wc-head"><span class="wc-av" aria-hidden="true">R</span><b>Redline</b></div>
+          <p><b>Redline: FABRICATED</b> — Page 1339 of 925 F.3d is inside J.D. v. Azar… Verify before accepting.</p>
+        </aside>
+      </div>
+    </figure>
+    <div class="markup-cta">
+      <ul class="ticks">
+        <li><span class="tk del">struck</span>A citation Redline proves wrong becomes a tracked deletion.</li>
+        <li><span class="tk ins">inserted</span>The real case of that name is inserted when Redline finds one. Varghese has none, so it gets no guess.</li>
+        <li><span class="tk cmt">comment</span>Each change carries the evidence as a margin comment.</li>
+      </ul>
+      <a class="btn" href="app#upload">Upload a .docx</a>
+      <p class="hint">Also takes .md and .txt.</p>
+    </div>
+  </div>
+  </div>
+  <div class="wpane" role="tabpanel" id="lens" aria-labelledby="wt-lens" hidden>
+    <div class="lens-grid">
+    <div class="lens-text">
+      <p>A browser extension that marks every case citation on any page: court opinions, ChatGPT and Claude answers. Hover a mark to see the verdict and the evidence behind it.</p>
+      <p>It talks to Redline on your own machine by default, so the page you check stays with you.</p>
+      <a class="btn" href="extension">Get the extension</a>
+    </div>
+    <figure class="chat box" aria-label="A chat answer with three citations marked by Redline Lens">
+      <div class="chat-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>AI assistant · answer</span><span class="lens-on">Lens ●</span></div>
+      <div class="chat-body">
+        <p class="chat-q">Is the limitations period tolled, and is the agency's reading of the statute owed deference?</p>
+        <div class="chat-a">
+          <p>Yes on tolling: the Eleventh Circuit held the period tolled in <span class="lm lm-red" tabindex="0">Varghese v. China Southern Airlines Co., 925 F.3d 1339 (11th Cir. 2019)</span>.</p>
+          <div class="hovercard" role="note">
+            <div class="hc-top"><span class="chip v-fab">Fabricated</span><span class="hc-cite">925 F.3d 1339</span></div>
+            <p>Page 1339 of 925 F.3d is inside <b>J.D. v. Azar</b>, which runs from page 1291 to 1349. No case named Varghese is in volume 925.</p>
+            <span class="hc-foot">Checked by Redline on 127.0.0.1</span>
+          </div>
+          <p>On deference, courts have applied the framework in <span class="lm lm-amber">Southwestern Elec. Power Co. v. EPA, 920 F.3d 999 (5th Cir. 2019)</span>. For retaliation, timing alone is not enough: <span class="lm lm-green">Clark County School Dist. v. Breeden, 532 U.S. 268 (2001)</span>.</p>
+        </div>
+      </div>
+      <figcaption class="lens-key"><span><i class="lk lm-red"></i>fabricated</span><span><i class="lk lm-amber"></i>caution</span><span><i class="lk lm-green"></i>good law</span></figcaption>
+    </figure>
+  </div>
+  </div>
+  <div class="wpane" role="tabpanel" id="connect" aria-labelledby="wt-ai" hidden>
+    <div class="conn box">
+    <div class="conn-tabs" role="tablist" aria-label="AI tool">
+      <button role="tab" type="button" id="ct-code" aria-controls="cp-code" aria-selected="true">Claude Code</button>
+      <button role="tab" type="button" id="ct-desk" aria-controls="cp-desk" aria-selected="false" tabindex="-1">Claude Desktop</button>
+      <button role="tab" type="button" id="ct-cursor" aria-controls="cp-cursor" aria-selected="false" tabindex="-1">Cursor</button>
+      <button role="tab" type="button" id="ct-gpt" aria-controls="cp-gpt" aria-selected="false" tabindex="-1">ChatGPT</button>
+      <button role="tab" type="button" id="ct-http" aria-controls="cp-http" aria-selected="false" tabindex="-1">HTTP</button>
+    </div>
+    <div class="conn-pane" role="tabpanel" id="cp-code" aria-labelledby="ct-code">
+      <p class="hint">In a terminal, with Redline installed:</p>
+      <div class="snip"><pre>claude mcp add redline -- redline mcp</pre><button type="button" class="btn ghost small copy">Copy</button></div>
+    </div>
+    <div class="conn-pane" role="tabpanel" id="cp-desk" aria-labelledby="ct-desk" hidden>
+      <p class="hint">Add to <code>claude_desktop_config.json</code> (Settings → Developer → Edit Config), then restart Claude Desktop:</p>
+      <div class="snip"><pre>{
+  "mcpServers": {
+    "redline": {
+      "command": "redline",
+      "args": ["mcp"]
+    }
+  }
+}</pre><button type="button" class="btn ghost small copy">Copy</button></div>
+    </div>
+    <div class="conn-pane" role="tabpanel" id="cp-cursor" aria-labelledby="ct-cursor" hidden>
+      <p class="hint">Add to <code>~/.cursor/mcp.json</code>, or <code>.cursor/mcp.json</code> in a project:</p>
+      <div class="snip"><pre>{
+  "mcpServers": {
+    "redline": {
+      "command": "redline",
+      "args": ["mcp"]
+    }
+  }
+}</pre><button type="button" class="btn ghost small copy">Copy</button></div>
+    </div>
+    <div class="conn-pane" role="tabpanel" id="cp-gpt" aria-labelledby="ct-gpt" hidden>
+      <p class="hint">In a custom GPT: Configure → Actions → Create new action, then:</p>
+      <div class="snip"><pre>Import from URL: <span data-site>http://127.0.0.1:8000</span>/openapi.json</pre><button type="button" class="btn ghost small copy">Copy</button></div>
+      <p class="hint">ChatGPT can only reach a server on the public internet, such as a hosted Redline.</p>
+    </div>
+    <div class="conn-pane" role="tabpanel" id="cp-http" aria-labelledby="ct-http" hidden>
+      <p class="hint">Any language, any tool:</p>
+      <div class="snip"><pre>curl -X POST <span data-site>http://127.0.0.1:8000</span>/api/check \
+  -H 'Content-Type: application/json' \
+  -d '{"text": "Varghese v. China Southern Airlines Co., 925 F.3d 1339 (11th Cir. 2019)."}'</pre><button type="button" class="btn ghost small copy">Copy</button></div>
+    </div>
+  </div>
+  <p class="conn-ev">Agents given Redline's <code>check</code> and <code>find_authority</code> filed <b>0 of 72</b> briefs with a provably wrong citation (vs <b>5 of 72</b> when told to verify; p = 0.25, small sample).</p>
+  </div>
+</section>
+
+<section class="evidence" id="evidence">
+  <div class="sec-head">
+    <span class="sec-n">03</span>
+    <h2>Proof.</h2>
+    <p>Every number is regenerated by a script and stored under <code>bench/results/</code>. First-run errors and null results sit next to the wins in <a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/BENCHMARK.md">BENCHMARK.md</a>.</p>
+  </div>
+  <div class="replay-teaser box">
+    <div class="rt-num"><b id="rt-caught">83</b><span>of <span id="rt-filings">285</span></span></div>
+    <div class="rt-text">
+      <h3>real sanctioned filings caught before filing</h3>
+      <p>In every one of these filings a US court found fabricated case law. In <b id="rt-caught2">83</b>, Redline proves at least one citation fake from page evidence alone, <b id="rt-fab">101</b> citations in all, with the court's own words beside each verdict. The rest cite what Redline cannot prove, and it says so.</p>
+      <a class="btn ghost" href="replay">See every filing →</a>
+    </div>
+  </div>
+  <div class="ev">
+    <div class="evc"><b>0</b><span>false alarms in 81,870 real citations from court opinions (69,841 from 1,195 opinions, plus 12,029 to the reporters that prove fakes)</span></div>
+    <div class="evc"><b>6,585,520</b><span>cases rebuilt from raw court data by separate code: 0 differences from the store</span></div>
+    <div class="evc"><b>10</b><span>reporters prove fakes, each tested on 1,500+ real citations first</span></div>
+    <div class="evc"><b>≈1 ms</b><span>per citation (p95 1.1 ms) across all 6.6 M cases</span></div>
+    <div class="evc"><b>129 / 129</b><span>citations to reporter series that were never printed, caught on LePhantomCite (Princeton, 2026)</span></div>
+    <div class="evc"><b>9 → 0</b><span>false “fabricated” verdicts on 31,877 citations from 495 unseen opinions: first run, then after fixing each one</span></div>
+    <div class="evc"><b>12 / 12</b><span>safeguards removed one at a time by mutation testing, each caught by the tests</span></div>
+    <div class="evc"><b>26 of 142</b><span>overruled Supreme Court decisions that Claude Sonnet, without tools, called good law</span></div>
+  </div>
+  <figure class="exp box">
+    <figcaption>
+      <h3>Claude Sonnet, asked to cite circuit authority from memory</h3>
+      <p>Briefs out of 72 that held a citation Redline proves wrong, by what the model was given.</p>
+    </figcaption>
+    <div class="exp-bars" role="img" aria-label="No help: 4 of 72. Told to verify: 5 of 72. Redline check over MCP: 2 of 72. Check plus find_authority: 0 of 72.">
+      <div class="xb"><span class="xl">No help</span><span class="xt"><i style="--v:4"></i></span><b>4</b></div>
+      <div class="xb"><span class="xl">Told to verify every citation</span><span class="xt"><i style="--v:5"></i></span><b>5</b></div>
+      <div class="xb"><span class="xl">Redline's check, over MCP</span><span class="xt"><i class="g" style="--v:2"></i></span><b>2</b></div>
+      <div class="xb best"><span class="xl">Check + <code>find_authority</code></span><span class="xt"><i class="g" style="--v:0"></i></span><b>0</b></div>
+    </div>
+    <p class="hint">288 briefs, 4,426 citations; 0 wrong among 935 citations with the full toolset. A small sample, not statistically significant (p = 0.25 against the warning), at about four times the cost per brief. Published as a direction, not a proof.</p>
+  </figure>
+</section>
+
+<section class="built" id="built">
+  <div class="sec-head">
+    <span class="sec-n">04</span>
+    <h2>Six decisions that made it work.</h2>
+    <p>Each one is a choice we would make again, with the number that justified it.</p>
+  </div>
+  <ol class="decs">
+    <li class="dec"><h3>A citation is a pointer.</h3><p>So a wrong one is proof, not a guess.</p><b><span id="dec-fab">101</span> citations from real sanctioned filings proved fake from page evidence alone</b></li>
+    <li class="dec"><h3>A wrong “fabricated” is worse than a miss.</h3><p>Every doubt goes to “unverifiable”. A reporter earns fake-proving only after 1,500+ real citations with zero false alarms.</p><b>10 reporters have earned it · 0 false alarms in 81,870</b></li>
+    <li class="dec"><h3>The graph where relationships live, lists where they don't.</h3><p>Only cases a query walks are nodes; every other case lives in its volume's page lists.</p><b>1.9% of cases are nodes · 6.6 M cases in ≈6 GB</b></li>
+    <li class="dec"><h3>Prove the shrink changed nothing.</h3><p>Every answer compared with the brute-force graph. A negative control finds 365,458 differences between stores that do differ.</p><b>1,506,331 answers · 0 differences</b></li>
+    <li class="dec"><h3>Trust nothing, cross-check everything.</h3><p>All cases rebuilt from raw data by separate code, and each of 12 safeguards removed in turn.</p><b>0 differences · 12 of 12 caught</b></li>
+    <li class="dec"><h3>Read the database, not just the docs.</h3><p>A Relate query-planner cliff, found and bisected from real data, then reported upstream.</p><b><a href="#relate">The story, below ↓</a></b></li>
+  </ol>
+  <p class="swipe-hint" aria-hidden="true">Swipe for all six →</p>
+
+
+</section>
+
+<section class="relate-sec" id="relate" aria-labelledby="rs-title">
+  <div class="rs-in">
+    <p class="rs-k"><span>Built on Relate</span><span>Given back to Relate</span></p>
+    <h2 class="rs-title" id="rs-title">We pushed Relate to <em><span data-cases-m>6.6</span> million cases</em>. <br>Where it slowed down, we found why, and gave it back.</h2>
+    <p class="rs-lede">Relate is the graph database Redline runs on. Every published US case in one store showed us a query-planner cliff that smaller graphs never hit. We traced it to one trigger, worked around it, and reported it upstream, so every Relate user gets the speed once it is fixed.</p>
+    <ol class="rs-steps">
+      <li><span class="rs-n">1 · Push</span><b><span data-cases-m>6.6</span> M cases in ≈6 GB</b><p>Every published US case in one Relate store, answering in about 1 ms a citation.</p></li>
+      <li><span class="rs-n">2 · Find</span><b>0.2 ms → 274 ms</b><p>One query got over 1,000× slower as the graph grew. We bisected it to one trigger: any node with 256 or more outgoing edges.</p></li>
+      <li><span class="rs-n">3 · Give back</span><b><a href="https://github.com/relatedb/relate/issues/1163">relate#1163</a></b><p>Filed with a self-contained repro. Still in Relate 1.5.0, up to 1,739× slower. Meanwhile we split the query at <code>WITH</code>: 0.3 ms at full scale.</p></li>
+    </ol>
+    <div class="rs-grid">
+    <figure class="cliff" aria-labelledby="cliff-cap">
+      <figcaption id="cliff-cap"><b>Drag the graph size.</b> The same two-hop query, written as one pattern and split at <code>WITH</code>, on Relate 1.5.0. Median timings from issue #1163.</figcaption>
+      <label class="cliff-size">Graph size <output id="cliff-n">450,000 cases</output>
+        <input type="range" id="cliff-r" min="0" max="2" step="1" value="2" aria-label="Graph size"></label>
+      <div class="cliff-bars">
+        <div class="cb"><span class="cl">One pattern</span><span class="ct"><i id="cliff-a" class="bad"></i></span><b id="cliff-av">160.00 ms</b></div>
+        <div class="cb"><span class="cl">Split at WITH</span><span class="ct"><i id="cliff-b" class="good"></i></span><b id="cliff-bv">0.09 ms</b></div>
+      </div>
+      <p class="cliff-x"><b id="cliff-x">1,739×</b> faster, identical rows</p>
+    </figure>
+      <div class="rs-uses">
+        <p class="rs-big"><b>1,739×</b> faster with the split, same rows. Once Relate's planner is fixed, nobody needs the workaround.</p>
+        <p class="rs-uk">Relate features Redline leans on</p>
+        <ul class="feat-chips" aria-label="Relate features Redline uses">
+          <li>Cypher traversals</li><li>list properties for page maps</li><li>full-text index on a relationship property</li><li>read-only transactions for what-if</li><li>directory stores</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="private" id="private">
+  <div class="sec-head">
+    <span class="sec-n">05</span>
+    <h2>Private by construction.</h2>
+    <p>Five guarantees, each one a test that fails the build if it breaks.</p>
+  </div>
+  <ul class="guards">
+    <li><span>No network connection while checking</span><em>✓ enforced by a test</em></li>
+    <li><span>No brief text in logs</span><em>✓ enforced by a test</em></li>
+    <li><span>Uploads never touch the disk</span><em>✓ enforced by a test</em></li>
+    <li><span>The graph is opened read-only</span><em>✓ enforced by a test</em></li>
+    <li><span>The page can only talk to this server (CSP)</span><em>✓ enforced by a test</em></li>
+  </ul>
+  <p class="hint guards-note">The hosted demo is for public text: what you check there is sent to that server, though never stored. Check client documents with Redline on your own machine. <a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/PRIVACY.md">How each guarantee is tested →</a></p>
+</section>
 
 <section class="what" id="what">
   <div class="sec-head">
-    <span class="sec-n">01</span>
-    <h2>Six things Redline does, each with its evidence</h2>
+    <span class="sec-n">06</span>
+    <h2>How it works: six things Redline does</h2>
     <p>Each one is a query over the citation graph, not a model's guess. The grey boxes are real output; run the first four yourself.</p>
   </div>
 
@@ -74,7 +354,7 @@
         <span class="ex-in"><s>Varghese v. China Southern Airlines, 925 F.3d 1339</s></span>
         <span class="ex-out">Page 1339 is inside <b>J.D. v. Azar</b>, which runs from page 1291 to 1349. No case named Varghese is in volume 925.</span>
       <span class="ex-run">Run it ↑</span></button>
-      <footer><b>0 of 60,431</b> real citations called fake</footer>
+      <footer><b>0 of 81,870</b> real citations called fake</footer>
     </article>
 
     <article class="feat f-amber">
@@ -127,190 +407,23 @@
       <footer><b>0 of 72</b> AI-drafted briefs with a wrong citation, using it</footer>
     </article>
   </div>
-</section>
-
-<section class="proof" id="proof">
-  <div class="sec-head">
-    <span class="sec-n">02</span>
-    <h2>Three verdicts. Each one is a query you can rerun.</h2>
-    <p>A wrong “fabricated” is worse than a missed one, so every doubt goes to unverifiable.</p>
-  </div>
-  <div class="proof-grid">
+  <p class="swipe-hint" aria-hidden="true">Swipe for all six →</p>
+  <div class="vrow">
+    <h3>Three verdicts. Each one is a query you can rerun.</h3>
     <div class="verdicts">
       <div class="vcard"><span class="chip v-fab">Fabricated</span><p>The citation cannot be right: the page belongs to another case, another case starts there, or the reporter series was never printed.</p></div>
       <div class="vcard"><span class="chip v-ok">Verified</span><p>The case exists. Then <span class="chip s-good">good law</span> <span class="chip s-ovr">overruled</span> or <span class="chip s-cau">caution</span>: it relies on a case later overruled, and Redline shows the chain.</p></div>
       <div class="vcard"><span class="chip v-unk">Unverifiable</span><p>Outside Redline's data, or not provable from it. Never called fake.</p></div>
     </div>
     <p class="hint">What good law covers today: the 142 Supreme Court decisions that were expressly overruled, and every case that relies on one. Reversals, circuit overrulings and other negative treatment are not yet tracked, so "good law" means "no overruling in Redline's data".</p>
-    <div class="split box">
-      <div class="side said">
-        <div class="k">What the brief says</div>
-        <p class="quote">The limitations period was tolled. <span class="cited">Varghese v. China Southern Airlines Co., 925 F.3d 1339, 1345 (11th Cir. 2019)</span>.</p>
-        <p class="meta">Mata v. Avianca, S.D.N.Y., March 2023. The lawyers were sanctioned.</p>
-      </div>
-      <div class="side graph-says">
-        <div class="k">What the graph says <span class="live" id="live" title="Checked live against the store">● live</span></div>
-        <p class="verdict"><span class="chip v-fab">Fabricated</span></p>
-        <p class="quote" id="varghese">Page 1339 of 925 F.3d is inside <b>J.D. v. Azar</b>, 925 F.3d 1291 (D.C. Cir. 2019), which runs from page 1291 to 1349. No case named Varghese is in volume 925.</p>
-        <pre class="cy"><span class="kw">MATCH</span> (:Volume {key:<span class="st">'F3d:925'</span>})-[:CONTAINS]-&gt;(c:Case)
-<span class="kw">WHERE</span> c.first_page &lt;= <span class="nm">1339</span> <span class="kw">AND</span> c.last_page &gt;= <span class="nm">1339</span>
-<span class="kw">RETURN</span> c.name, c.first_page, c.last_page</pre>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="markup" id="markup">
-  <div class="sec-head">
-    <span class="sec-n">03</span>
-    <h2>Send the brief, get it back redlined.</h2>
-    <p>Upload a Word file and get it back with tracked changes: citations Redline proves wrong struck in red, the real case inserted where there is one, and the evidence in a margin comment. You accept or reject each change in Word.</p>
-  </div>
-  <div class="markup-grid">
-    <figure class="word box" aria-label="A Word page with Redline's tracked changes">
-      <div class="word-bar"><span class="word-file">opposition-brief.docx</span><span class="word-mode">Review · Track changes on</span></div>
-      <div class="word-body">
-        <div class="word-page">
-          <p>Plaintiff's claims are not time-barred. The limitations period was tolled while the bankruptcy stay was in effect. <span class="tc-anchor"><del>Varghese v. China Southern Airlines Co., 925 F.3d 1339, 1345 (11th Cir. 2019)</del></span>.</p>
-          <p>Nor does the Montreal Convention bar the claim. <i>See</i> Campbell v. Air Jamaica Ltd., <del>863 F.3d 1255 (11th Cir. 2017)</del><ins>760 F.3d 1165 (11th Cir. 2014)</ins>.</p>
-          <p class="word-fade">The district court therefore erred in dismissing the complaint, and its order should be</p>
-        </div>
-        <aside class="word-comment">
-          <div class="wc-head"><span class="wc-av" aria-hidden="true">R</span><b>Redline</b></div>
-          <p><b>Redline: FABRICATED</b> — Page 1339 of 925 F.3d is inside J.D. v. Azar… Verify before accepting.</p>
-        </aside>
-      </div>
-    </figure>
-    <div class="markup-cta">
-      <ul class="ticks">
-        <li><span class="tk del">struck</span>A citation Redline proves wrong becomes a tracked deletion.</li>
-        <li><span class="tk ins">inserted</span>The real case of that name is inserted when Redline finds one. Varghese has none, so it gets no guess.</li>
-        <li><span class="tk cmt">comment</span>Each change carries the evidence as a margin comment.</li>
-      </ul>
-      <a class="btn" href="app#upload">Upload a .docx</a>
-      <p class="hint">Also takes .md and .txt.</p>
-    </div>
-  </div>
-</section>
-
-<section class="lens" id="lens">
-  <div class="lens-grid">
-    <div class="lens-text">
-      <div class="sec-head left">
-        <span class="sec-n">04</span>
-        <h2>Works where you write: Redline Lens.</h2>
-      </div>
-      <p>A browser extension that marks every case citation on any page: court opinions, ChatGPT and Claude answers. Hover a mark to see the verdict and the evidence behind it.</p>
-      <p>It talks to Redline on your own machine by default, so the page you check stays with you.</p>
-      <a class="btn" href="extension">Get the extension</a>
-    </div>
-    <figure class="chat box" aria-label="A chat answer with three citations marked by Redline Lens">
-      <div class="chat-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>AI assistant · answer</span><span class="lens-on">Lens ●</span></div>
-      <div class="chat-body">
-        <p class="chat-q">Is the limitations period tolled, and is the agency's reading of the statute owed deference?</p>
-        <div class="chat-a">
-          <p>Yes on tolling: the Eleventh Circuit held the period tolled in <span class="lm lm-red" tabindex="0">Varghese v. China Southern Airlines Co., 925 F.3d 1339 (11th Cir. 2019)</span>.</p>
-          <div class="hovercard" role="note">
-            <div class="hc-top"><span class="chip v-fab">Fabricated</span><span class="hc-cite">925 F.3d 1339</span></div>
-            <p>Page 1339 of 925 F.3d is inside <b>J.D. v. Azar</b>, which runs from page 1291 to 1349. No case named Varghese is in volume 925.</p>
-            <span class="hc-foot">Checked by Redline on 127.0.0.1</span>
-          </div>
-          <p>On deference, courts have applied the framework in <span class="lm lm-amber">Southwestern Elec. Power Co. v. EPA, 920 F.3d 999 (5th Cir. 2019)</span>. For retaliation, timing alone is not enough: <span class="lm lm-green">Clark County School Dist. v. Breeden, 532 U.S. 268 (2001)</span>.</p>
-        </div>
-      </div>
-      <figcaption class="lens-key"><span><i class="lk lm-red"></i>fabricated</span><span><i class="lk lm-amber"></i>caution</span><span><i class="lk lm-green"></i>good law</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="connect" id="connect">
-  <div class="sec-head">
-    <span class="sec-n">05</span>
-    <h2>Connect your AI tool.</h2>
-    <p>One command or one config block. Your assistant then checks its own citations and finds real authority before it writes.</p>
-  </div>
-  <div class="conn box">
-    <div class="conn-tabs" role="tablist" aria-label="AI tool">
-      <button role="tab" type="button" id="ct-code" aria-controls="cp-code" aria-selected="true">Claude Code</button>
-      <button role="tab" type="button" id="ct-desk" aria-controls="cp-desk" aria-selected="false" tabindex="-1">Claude Desktop</button>
-      <button role="tab" type="button" id="ct-cursor" aria-controls="cp-cursor" aria-selected="false" tabindex="-1">Cursor</button>
-      <button role="tab" type="button" id="ct-gpt" aria-controls="cp-gpt" aria-selected="false" tabindex="-1">ChatGPT</button>
-      <button role="tab" type="button" id="ct-http" aria-controls="cp-http" aria-selected="false" tabindex="-1">HTTP</button>
-    </div>
-    <div class="conn-pane" role="tabpanel" id="cp-code" aria-labelledby="ct-code">
-      <p class="hint">In a terminal, with Redline installed:</p>
-      <div class="snip"><pre>claude mcp add redline -- redline mcp</pre><button type="button" class="btn ghost small copy">Copy</button></div>
-    </div>
-    <div class="conn-pane" role="tabpanel" id="cp-desk" aria-labelledby="ct-desk" hidden>
-      <p class="hint">Add to <code>claude_desktop_config.json</code> (Settings → Developer → Edit Config), then restart Claude Desktop:</p>
-      <div class="snip"><pre>{
-  "mcpServers": {
-    "redline": {
-      "command": "redline",
-      "args": ["mcp"]
-    }
-  }
-}</pre><button type="button" class="btn ghost small copy">Copy</button></div>
-    </div>
-    <div class="conn-pane" role="tabpanel" id="cp-cursor" aria-labelledby="ct-cursor" hidden>
-      <p class="hint">Add to <code>~/.cursor/mcp.json</code>, or <code>.cursor/mcp.json</code> in a project:</p>
-      <div class="snip"><pre>{
-  "mcpServers": {
-    "redline": {
-      "command": "redline",
-      "args": ["mcp"]
-    }
-  }
-}</pre><button type="button" class="btn ghost small copy">Copy</button></div>
-    </div>
-    <div class="conn-pane" role="tabpanel" id="cp-gpt" aria-labelledby="ct-gpt" hidden>
-      <p class="hint">In a custom GPT: Configure → Actions → Create new action, then:</p>
-      <div class="snip"><pre>Import from URL: <span data-site>http://127.0.0.1:8000</span>/openapi.json</pre><button type="button" class="btn ghost small copy">Copy</button></div>
-      <p class="hint">ChatGPT can only reach a server on the public internet, such as a hosted Redline.</p>
-    </div>
-    <div class="conn-pane" role="tabpanel" id="cp-http" aria-labelledby="ct-http" hidden>
-      <p class="hint">Any language, any tool:</p>
-      <div class="snip"><pre>curl -X POST <span data-site>http://127.0.0.1:8000</span>/api/check \
-  -H 'Content-Type: application/json' \
-  -d '{"text": "Varghese v. China Southern Airlines Co., 925 F.3d 1339 (11th Cir. 2019)."}'</pre><button type="button" class="btn ghost small copy">Copy</button></div>
-    </div>
-  </div>
-  <p class="conn-ev">Agents given Redline's <code>check</code> and <code>find_authority</code> filed <b>0 of 72</b> briefs with a provably wrong citation (vs <b>5 of 72</b> when told to verify; p = 0.25, small sample).</p>
-</section>
-
-<section class="cover" id="coverage">
-  <div class="sec-head">
-    <span class="sec-n">06</span>
-    <h2>Every published US case, on one machine.</h2>
-    <p>Every reporter in the store this page is talking to. Fabrication is proved only where false-alarm tests show none; everywhere else Redline verifies the case and its status. Hover a reporter for its years.</p>
-  </div>
-  <div class="cov-totals" id="cov-totals">
-    <div class="evc"><b id="cov-cases">–</b><span>cases</span></div>
-    <div class="evc"><b id="cov-reps">–</b><span>reporters</span></div>
-    <div class="evc"><b id="cov-years">–</b><span>years</span></div>
-  </div>
-  <div id="cov-groups" class="cov-groups">
-    <p class="hint cov-wait">Loading coverage from the store…</p>
-  </div>
-</section>
-
-<section class="relate" id="relate">
-  <div class="sec-head">
-    <span class="sec-n">07</span>
-    <h2>Built on Relate, and back to Relate.</h2>
-    <p>Redline is a Relate graph from end to end. Building it at this scale taught us things worth sending back.</p>
-  </div>
-  <div class="facts">
-    <div class="fact"><span class="fact-n">1</span><p>6.6 million cases served in about 6 GB, about 1 ms per citation</p></div>
-    <div class="fact"><span class="fact-n">2</span><p>a store a third the size of the brute-force graph, proved identical over 1.5 million comparisons</p></div>
-    <div class="fact"><span class="fact-n">3</span><p>a planner slowdown found, reproduced and <a href="https://github.com/relatedb/relate/issues/1163">reported upstream</a></p></div>
+    <p class="hint">A wrong “fabricated” is worse than a missed one, so every doubt goes to unverifiable.</p>
   </div>
 </section>
 
 <section class="ripple" id="ripple">
   <div class="ripple-text">
     <div class="sec-head left">
-      <span class="sec-n">08</span>
+      <span class="sec-n">07</span>
       <h2>One overruling moves thousands of cases</h2>
     </div>
     <p><i>Chevron</i> was overruled in 2024. Every decision that relied on it, and every decision that relied on those, now stands on a precedent that no longer holds, and deserves a second look before it is cited. Redline walks that chain in milliseconds.</p>
@@ -335,92 +448,61 @@
   </div>
 </section>
 
-<section class="agents" id="agents">
+<section class="cover" id="coverage">
+  <div class="sec-head">
+    <span class="sec-n">08</span>
+    <h2>Every published US case, on one machine.</h2>
+    <p>Every reporter in the store this page is talking to. Fabrication is proved only where false-alarm tests show none; everywhere else Redline verifies the case and its status. Hover a reporter for its years.</p>
+  </div>
+  <div class="cov-totals" id="cov-totals">
+    <div class="evc"><b id="cov-cases">–</b><span>cases</span></div>
+    <div class="evc"><b id="cov-reps">–</b><span>reporters</span></div>
+    <div class="evc"><b id="cov-years">–</b><span>years</span></div>
+  </div>
+  <div id="cov-groups" class="cov-groups">
+    <p class="hint cov-wait">Loading coverage from the store…</p>
+  </div>
+</section>
+
+<section class="product" id="product">
   <div class="sec-head">
     <span class="sec-n">09</span>
-    <h2>For agents: cite from a graph, not from memory</h2>
-    <p>The same tools serve Claude Code, any MCP client, the command line and the HTTP API. Open Claude Code in the repo and it finds them through <code>.mcp.json</code>.</p>
+    <h2>From hackathon to product.</h2>
+    <p>The checker stays free. The paid tiers are the places a firm already works.</p>
   </div>
-  <div class="agents-grid">
-    <div class="tools">
-      <div class="tool"><code>find_authority</code><p>A proposition in, real cases out, each described by the courts that cited it, with that circuit's own opinions. Overruled cases rank last.</p></div>
-      <div class="tool"><code>check_citations</code><p>Every citation in a draft with its verdict, evidence and repair. Pass <code>as_of</code> to judge by the law of that date.</p></div>
-      <div class="tool"><code>what_if_overruled</code><p>A hypothetical overruling, measured by court, then rolled back. The store is never written.</p></div>
-      <div class="tool"><code>related_authority</code><p>Good-law cases courts cite together with yours, by co-citation, so research widens without guessing.</p></div>
-    </div>
-    <div class="term">
-      <div class="term-head"><span></span><span></span><span></span><em>~/redline</em></div>
-<pre><span class="p">$</span> claude mcp add redline -- "$PWD/.venv/bin/redline" mcp
-<span class="p">$</span> redline authority "temporal proximity alone is insufficient
-    to establish causation" --circuit Third
-
-<b>Clark County School District v. Breeden</b>, 532 U.S. 268 (2001)  <span class="g">[good law]</span>
-    3d Cir.: (temporal proximity alone, when "very close," can in
-             some instances establish a prima facie case of retaliation)
-
-3d Cir. opinions:
-    LeBoon v. Lancaster Jewish Community Center Ass'n, 503 F.3d 217
-
-<span class="p">$</span> redline what-if US:545:967 --brief brief.txt
-If Brand X (545 U.S. 967) were overruled: 222 of the 390 decisions
-citing it rely on it.
-  brief: 545 U.S. 967: <span class="y">caution</span> → <span class="r">overruled</span>
-<span class="c">(Ran inside a Relate transaction on the read-only store.
- Rolled back: True.)</span></pre>
-    </div>
+  <div class="tiers">
+    <article class="tier"><h3>Free and local</h3><p>The checker, the command line and the MCP server. Clone it and run it.</p><span class="chip v-ok">free</span></article>
+    <article class="tier t-firm"><h3>For firms</h3><p>Word redlining, Redline Lens and AI-tool integration, per seat.</p><span class="chip s-cau">per seat</span></article>
+    <article class="tier"><h3>For legal-AI vendors</h3><p>A verification API that checks every citation their models write.</p><span class="chip v-unk">API</span></article>
   </div>
-
-  <figure class="exp box">
-    <figcaption>
-      <h3>Claude Sonnet, asked to cite circuit authority from memory</h3>
-      <p>Briefs out of 72 that held a citation Redline proves wrong, by what the model was given.</p>
-    </figcaption>
-    <div class="exp-bars" role="img" aria-label="No help: 4 of 72. Told to verify: 5 of 72. Redline check over MCP: 2 of 72. Check plus find_authority: 0 of 72.">
-      <div class="xb"><span class="xl">No help</span><span class="xt"><i style="--v:4"></i></span><b>4</b></div>
-      <div class="xb"><span class="xl">Told to verify every citation</span><span class="xt"><i style="--v:5"></i></span><b>5</b></div>
-      <div class="xb"><span class="xl">Redline's check, over MCP</span><span class="xt"><i class="g" style="--v:2"></i></span><b>2</b></div>
-      <div class="xb best"><span class="xl">Check + <code>find_authority</code></span><span class="xt"><i class="g" style="--v:0"></i></span><b>0</b></div>
-    </div>
-    <p class="hint">288 briefs, 4,426 citations; 0 wrong among 935 citations with the full toolset. A small sample, not statistically significant (p = 0.25 against the warning), at about four times the cost per brief. Published as a direction, not a proof.</p>
-  </figure>
-</section>
-
-<section class="replay-teaser box" aria-labelledby="rt-h">
-  <div class="rt-num"><b id="rt-caught">38</b><span>of <span id="rt-filings">66</span></span></div>
-  <div class="rt-text">
-    <h2 id="rt-h">Real sanctioned filings, replayed</h2>
-    <p>US courts found these citations fabricated. Of <span id="rt-filings2">66</span> sanctioned filings that cite something in Redline's data, it would have flagged <b id="rt-caught2">38</b> before they were filed, with the court's own words next to each verdict.</p>
-    <a class="btn ghost" href="replay">See every filing →</a>
-  </div>
-</section>
-
-<section class="evidence" id="evidence">
-  <div class="sec-head">
-    <span class="sec-n">10</span>
-    <h2>Measured, with the misses published</h2>
-    <p>Every number is regenerated by <code>make bench</code>. First-run errors and null results sit next to the wins in <a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/BENCHMARK.md">BENCHMARK.md</a>.</p>
-  </div>
-  <div class="ev">
-    <div class="evc"><b>129 / 129</b><span>citations to reporter series that were never printed, caught on LePhantomCite (Princeton, 2026)</span></div>
-    <div class="evc"><b>47 of 86</b><span>citations US courts found fabricated, in Redline's data, proved fake from page evidence alone</span></div>
-    <div class="evc"><b>9 → 0</b><span>false “fabricated” verdicts on 31,877 real citations from 495 unseen opinions: first run, then after fixing each one</span></div>
-    <div class="evc"><b>0</b><span>disagreements with an independent reimplementation that reads the store without Relate or Cypher (264,100 page lookups)</span></div>
-    <div class="evc"><b>12 / 12</b><span>safeguards removed one at a time by mutation testing, each caught by the test suite</span></div>
-    <div class="evc"><b>26 of 142</b><span>overruled Supreme Court decisions that Claude Sonnet, without tools, called good law</span></div>
-    <div class="evc"><b>1,058</b><span>US court cases involving AI-hallucinated content by June 2026 (<a href="https://library.law.unc.edu/2026/06/handling-hallucinations-a-reflection/">UNC Law Library</a>)</span></div>
-    <div class="evc"><b>17–45 ms</b><span>to check a brief on a laptop, with no server, key or network</span></div>
-  </div>
+  <p class="market">≈1.37 million US lawyers (<a href="https://www.americanbar.org/news/profile-legal-profession/">ABA, 2025</a>). A one-seat legal research subscription runs about $125–$271 a month (<a href="https://www.vaquill.ai/blog/legal-research-costs-what-firms-pay">Vaquill</a>).</p>
+  <p class="hint market-ill"><b>Illustration, not a forecast:</b> at 1% of US lawyers paying $20 a month, that is ≈$3.3 M a year. The all-cases store needs about 6 GB of memory, so one 16 GB server answers for all 6.6 M cases.</p>
 </section>
 
 <section class="close box">
   <h2>Paste a brief. Get the evidence.</h2>
+  <div class="inbox">
+    <p class="k">Everything in the box</p>
+    <ul>
+      <li>the web checker and Word redlining</li>
+      <li>Redline Lens</li>
+      <li>MCP (stdio + HTTP), the OpenAPI / ChatGPT schema and the HTTP API</li>
+      <li>the CLI and <code>find_authority</code></li>
+      <li>what-if overruling, and good law as of a filing date</li>
+      <li>repairs, and the sanctions replay</li>
+      <li>the hosted demo and Docker</li>
+      <li><span id="box-tests">159</span> tests and mutation testing</li>
+      <li>the raw cross-check and the equivalence harness</li>
+      <li>the Relate issue, <a href="https://github.com/relatedb/relate/issues/1163">#1163</a></li>
+    </ul>
+  </div>
   <div class="cta">
     <a class="btn" href="app">Open the checker</a>
     <a class="btn ghost" href="https://github.com/PrinceJha-Qua/Redline">Clone it and run it locally</a>
   </div>
   <pre class="install">git clone https://github.com/PrinceJha-Qua/Redline redline &amp;&amp; cd redline
 make setup &amp;&amp; make run      # http://127.0.0.1:8000</pre>
-  <p class="hint">Evidence for a lawyer to review, not legal advice. Coverage runs through about 2019. Fabrication is proved for U.S. Reports and F.3d, where false-alarm tests show none; every other covered citation is verified and status-checked, and anything outside the data is reported as unverifiable.</p>
+  <p class="hint">Evidence for a lawyer to review, not legal advice. Coverage runs through about 2019. Fabrication is proved in 10 reporters, each after a false-alarm test on 1,500+ real citations showed none; every other covered citation is verified and status-checked, and anything outside the data is reported as unverifiable.</p>
 </section>
 
 <footer class="foot">
