@@ -47,6 +47,27 @@ app = FastAPI(title="Redline", version="1.0.0", lifespan=lifespan,
               generate_unique_id_function=lambda route: route.name.removeprefix("api_"))
 
 
+# Privacy headers on every response (docs/PRIVACY.md):
+# - connect-src 'self': the browser lets the pages talk only to this Redline server, never to a
+#   third party, so text pasted or uploaded here cannot be sent anywhere else by the page.
+# - no-store: briefs and verdicts are never kept in a browser or proxy cache.
+# - no-referrer: following an outbound link never reveals which page or case you were on.
+_CSP = ("default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
+        "script-src 'self' 'unsafe-inline'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; "
+        "form-action 'self'")
+
+
+@app.middleware("http")
+async def privacy_headers(request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("Content-Security-Policy", _CSP)
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    if request.url.path.startswith(("/api/", "/mcp")):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 class CheckRequest(BaseModel):
     text: str = Field(..., description="Brief or memo text containing case citations.")
     suggest: bool = Field(True, description="Look up the real case behind each fabricated citation.")

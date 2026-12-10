@@ -17,19 +17,23 @@ SSH=(ssh -i "$KEY" -o StrictHostKeyChecking=accept-new "$HOST")
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 git -C "$ROOT" archive "$REF" | tar -x -C "$tmp"
 rm -rf "$tmp/AGENTS.md" "$tmp/docs/handoff" "$tmp/docs/SCALING.md"   # private notes never ship
-mkdir -p "$tmp/data/packs" && cp -r "$STORE" "$tmp/data/packs/"
+mkdir -p "$tmp/data/packs" && cp -rL "$STORE" "$tmp/data/packs/"
 
 echo "== preparing the VM (Docker, firewall)"
 "${SSH[@]}" 'set -e
   if ! command -v docker >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq docker.io rsync; fi
   sudo systemctl enable --now docker
   # Oracle Ubuntu images reject inbound traffic in iptables besides SSH: allow HTTP and HTTPS.
-  for p in 80 443; do sudo iptables -C INPUT -p tcp --dport $p -j ACCEPT 2>/dev/null || sudo iptables -I INPUT 6 -p tcp --dport $p -j ACCEPT; done
+  for p in 80 443; do sudo iptables -C INPUT -p tcp --dport $p -j ACCEPT 2>/dev/null || sudo iptables -I INPUT -p tcp --dport $p -j ACCEPT; done
   sudo sh -c "command -v netfilter-persistent >/dev/null && netfilter-persistent save || true"
   mkdir -p ~/redline'
 
 echo "== copying code and store (about 700 MB the first time)"
-rsync -az --delete -e "ssh -i $KEY" "$tmp/" "$HOST:redline/"
+if command -v rsync >/dev/null; then
+  rsync -az --delete -e "ssh -i $KEY" "$tmp/" "$HOST:redline/"
+else  # no rsync here: stream a tar archive over ssh
+  tar -C "$tmp" -czf - . | "${SSH[@]}" 'rm -rf ~/redline && mkdir -p ~/redline && tar -xzf - -C ~/redline'
+fi
 
 echo "== building and starting"
 "${SSH[@]}" "set -e; cd ~/redline

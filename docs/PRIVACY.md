@@ -1,0 +1,31 @@
+# Privacy: nothing you check leaves your machine
+
+A brief is confidential client work. ABA Formal Opinion 512 (July 2024) reminds lawyers that the duty of
+confidentiality applies when they use AI tools. So Redline is built to run where the brief already is,
+and to keep nothing.
+
+## What Redline guarantees, and the test that holds it
+
+| Guarantee | How | Enforced by |
+|---|---|---|
+| **No network calls while checking.** Checking, Word markup, repairs and `find_authority` never connect to anything but the local machine. All 6.6 million cases are in the local Relate store; there is no API, model, or telemetry call. | Every verdict is a Cypher query against an in-process Relate store. | `tests/test_privacy.py::test_checking_marking_up_and_researching_make_no_network_connection` blocks every non-local connection, then runs all four. A control test confirms the guard catches a real outbound request. |
+| **No brief text in logs.** | Requests are logged by path only; brief text is never logged. | `test_brief_text_never_reaches_the_logs` sends a marker brief and searches every log record for it. |
+| **No copies on disk.** Uploaded Word, Markdown and text files are read and written in memory, then discarded. | `redline/markup.py` works on bytes; the API never saves uploads. | `test_markup_writes_no_temporary_files` points the temp directory at an empty folder and checks that it stays empty. |
+| **The graph is never written.** | The store is opened read-only. Even the what-if runs in a transaction that Relate refuses to commit. | `tests/test_api.py::test_check_and_store_unchanged` hashes every store file before and after checking every test brief; `tests/test_agent.py::test_what_if_rolls_back_and_never_touches_the_store` does the same around a what-if. |
+| **The pages cannot send your text anywhere else.** | Every page is served with `Content-Security-Policy: connect-src 'self'`, so the browser refuses any request from the page to another site. Fonts and scripts are served locally: no CDN, analytics or trackers. | `test_privacy_headers_on_pages_and_api` |
+| **No caching, no referrer leaks.** | API responses carry `Cache-Control: no-store`; every page sends `Referrer-Policy: no-referrer`. | `test_privacy_headers_on_pages_and_api` |
+
+## Where your text goes, by surface
+
+| Surface | Where the text is processed |
+|---|---|
+| `make run`, then the browser at `127.0.0.1:8000` | Your machine only |
+| `redline check` / `redline markup` (CLI) | Your machine only |
+| MCP over stdio (Claude Code, Claude Desktop, Cursor) | Your machine only. Redline itself makes no calls; your AI tool sees the draft as it always would |
+| Redline Lens (browser extension) | **Your own Redline at `127.0.0.1:8000` by default.** Nothing is sent until you click "Check this page", and no page text is stored |
+| **The hosted demo** | The demo server. Each page says so. It keeps nothing (the same guarantees above), but **use it for public or sample text only.** For client documents, run Redline locally |
+
+## Run it fully offline
+
+After `make setup` (and `make store` or `make all-cases` for every case), Redline needs no network at
+all. Disconnect, run `make run`, and check briefs.

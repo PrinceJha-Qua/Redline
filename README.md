@@ -1,166 +1,366 @@
+<p align="center">
+  <img src="docs/img/banner.png" alt="Redline: check every citation before the court does" width="100%" />
+</p>
+
+<div align="center">
+
 # Redline
 
+**Check every case citation before the court does.**
+
 [![tests](https://github.com/PrinceJha-Qua/Redline/actions/workflows/ci.yml/badge.svg)](https://github.com/PrinceJha-Qua/Redline/actions/workflows/ci.yml)
+![Relate](https://img.shields.io/badge/graph-Relate%20by%20Neo4j-0f7c6b)
+![cases](https://img.shields.io/badge/cases-6%2C585%2C543-c0392b)
+![false alarms](https://img.shields.io/badge/false%20alarms-0%20in%2081%2C870-2e7d32)
+![tests](https://img.shields.io/badge/tests-148-555)
+![licence](https://img.shields.io/badge/licence-MIT-555)
 
-**Check every case citation before the court does.** Redline reads a legal brief and checks every
-case citation against **6,585,543 published US cases** from 387 federal and state reporters, held in
-one [Relate](https://github.com/relatedb/relate) graph. For each citation it tells you one of three
-things:
-- the citation is **fabricated**, and it shows the proof
-- the case has been **overruled**, or rests on a case that was
-- the case is **good law**
+**[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales on Relate](docs/SCALING_RELATE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)** · **[Relate issue #1163](https://github.com/relatedb/relate/issues/1163)**
 
-It also offers the real case when there is one. Every verdict is a graph query you can rerun; no
-language model decides anything.
+</div>
 
-![Redline checking a brief: fabricated citations struck through, one overruled, two resting on overruled cases](docs/screenshot.png)
+Redline reads a legal brief and checks every case citation against **6,585,543 published US cases**
+from 387 federal and state reporters, held in one [Relate](https://github.com/relatedb/relate) graph.
+It proves which citations are **fabricated**, flags the ones that are **overruled** or **rest on
+overruled law**, and offers the **real case**, in about a millisecond each, on your own machine.
 
-## Why
+> **Brief → citations (eyecite) → page lookup in the Relate graph → status walk (`CITES` → `OVERRULES`) → verdict + evidence + the Cypher that produced it → repair**
+>
+> No language model decides a verdict. Every answer is a graph query you can rerun.
 
-AI drafting tools invent citations, and courts sanction the lawyers who file them. By June 2026 US
-courts had dealt with **1,058 cases involving AI-hallucinated content** ([UNC Law
-Library](https://library.law.unc.edu/2026/06/handling-hallucinations-a-reflection/), from Damien
-Charlotin's database). The best known is *Mata v. Avianca* (S.D.N.Y. 2023), where the lawyers cited
-*Varghese v. China Southern Airlines, 925 F.3d 1339*. Redline's answer:
+---
+
+## Use case
+
+### The problem
+
+AI drafting tools invent case law, and courts sanction the lawyers who file it.
+
+| | |
+|---|---|
+| **≈2,400** | court decisions involving AI-fabricated content, worldwide ([Damien Charlotin's AI Hallucination Cases database](https://www.damiencharlotin.com/hallucinations/), December 2026) |
+| **$15,000 per attorney** | the Sixth Circuit's fine in *Whiting v. City of Athens*, March 2026, plus fees and a referral for discipline ([report](https://www.theleveragedyears.com/ai-regulation-news/us-sixth-circuit-whiting-ai-citation-sanctions-2026)) |
+| **17–33%** | how often Lexis+ AI, Westlaw AI-Assisted Research and Ask Practical Law AI hallucinated in Stanford's study ([Magesh et al., *Journal of Empirical Legal Studies*, 2025](https://law.stanford.edu/publications/hallucination-free/)) |
+| **ABA Formal Opinion 512** | lawyers must independently verify AI output and protect client confidences when they use it ([ABA, July 2024](https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-october/aba-ethics-opinion-generative-ai-offers-useful-framework/)) |
+
+The best-known case is *Mata v. Avianca* (S.D.N.Y. 2023): the lawyers cited *Varghese v. China
+Southern Airlines, 925 F.3d 1339*, which does not exist. Redline:
 
 > *Page 1339 of 925 F.3d is inside J.D. v. Azar, 925 F.3d 1291 (D.C. Cir. 2019), which runs from page
 > 1291 to 1349. No case named Varghese is in volume 925.*
 
-A citation is a pointer to a page in a printed volume. The graph knows which case owns every page of
-40,120 volumes, so a wrong page is proof, not a hunch.
-
-## Use it where you work
-
-| | |
-|---|---|
-| **Paste a brief** | The checker at `/app`: every citation marked, with its evidence graph and the Cypher behind the verdict, a repair, and "what if this case were overruled". |
-| **Upload a Word file** | `.docx` in, `.docx` out. Fabricated citations become tracked deletions, the real case is inserted when Redline finds exactly one, and every flag carries its evidence in a margin comment. Accept or reject in Word. `.md` and `.txt` work too. |
-| **Any web page: Redline Lens** | A browser extension that marks every citation on a page, including ChatGPT and Claude answers as they stream. Hover a mark for the evidence. By default it talks to Redline on your own machine. [`extension/`](extension/README.md) |
-| **Your AI tools** | MCP for Claude Code, Claude Desktop and Cursor; an OpenAPI schema for ChatGPT custom GPTs; a plain HTTP API. Setup: [docs/CONNECT_AI.md](docs/CONNECT_AI.md). |
-
-![Redline Lens on a chat answer: two fabricated citations in red, the evidence card open](web/img/lens.png)
-
-## The three verdicts
+### What Redline does
 
 | Verdict | Meaning |
 |---|---|
-| **Fabricated** | The citation cannot be right: the page belongs to another case, another case starts there, or the reporter series was never printed ("982 N.E.4th 701"). Proved only in reporters where Redline's false-alarm tests show none: U.S. Reports, F.3d, F. Supp. 2d, A.D., A.D.2d, A.D.3d, S.W.2d, S.W.3d, So. 3d and Ga. App. |
-| **Verified** | The case exists. Status: **good law**, **overruled**, or **caution**, meaning it relies on a case later overruled. A passing mention is shown but not flagged. |
-| **Unverifiable** | Redline cannot prove it either way: the reporter is outside its data, the case is newer than its data (about 2019), or it is in a reporter Redline verifies but does not yet prove fakes in. **Never called fake.** |
+| **Fabricated** | The citation cannot be right: the page belongs to another case, another case starts there, or the reporter series was never printed ("982 N.E.4th 701"). Proved only in reporters whose false-alarm tests show none: U.S. Reports, F.3d, F. Supp. 2d, A.D., A.D.2d, A.D.3d, S.W.2d, S.W.3d, So. 3d and Ga. App. |
+| **Verified** | The case exists. Status: **good law**, **overruled**, or **caution**: it relies on a case later overruled (more than a passing mention). |
+| **Unverifiable** | Redline cannot prove it either way: outside its data, newer than its data (about 2019), or in a reporter it verifies but does not yet prove fakes in. **Never called fake.** |
 
-Beyond the verdicts:
-- **Repairs:** a fabricated citation comes with the real case of that name. When several real cases share the name, Redline picks the one from the court the brief names.
-- **Good law on the filing date:** a 2023 brief citing *Chevron* cited good law; Redline says it was overruled later.
-- **What if:** overrule a Supreme Court case hypothetically and see who relied on it. This runs in a Relate transaction on the read-only store, which Relate refuses to commit.
+On top of the verdicts:
+- **Repairs:** the real case with the cited name, chosen by the court the brief names when several share it.
+- **Good law as of a filing date:** a 2023 brief citing *Chevron* cited good law.
+- **What if:** overrule a case hypothetically, see who relied on it, then roll it back.
 - **`find_authority`:** real cases for a proposition, in the words of the courts that cited them.
 
-## Does it work?
+### The relationships that matter
 
-Every number below is regenerated by a script and stored under `bench/results/`. The full method,
-first-run failures included, is in [docs/BENCHMARK.md](docs/BENCHMARK.md).
+- **Volume → case page ranges prove a fake.** A citation is a pointer to a page in a printed volume. The graph knows which case owns every page of 40,120 volumes, so a wrong page is proof, not a hunch.
+- **Case → cites → case ← overrules ← case shows what a real citation stands on.** A brief that cites a case that rests on *Chevron* is standing on a precedent that no longer holds.
 
-**It catches real fabrications**
-- **Real sanctioned filings, replayed:** of 285 US filings in which a court found fabricated case law and the citation falls in Redline's data, Redline proves at least one citation fabricated in **83**. That is 101 citations proved fake from page evidence alone. Every filing is listed at `/replay`, with the court's own words next to Redline's verdict.
-- **LePhantomCite** (Princeton, 2026): all 129 citations to reporter series that never existed were caught.
+### Results at a glance
 
-**It rarely cries wolf**
-- **0 false alarms** in 69,841 citations from 1,195 published opinions, including a 495-opinion holdout never used to tune Redline.
-- **0 false alarms** in about 1,500 citations to each reporter that proves fakes (12,029 in all).
-- Every remaining flag is a typo in the court's own text, recorded with evidence in `bench/text_errors.json`. For example, `147 F.8d 1344` is a scan that read 3 as 8. Typos are confirmed by how the rest of US case law cites the same case.
+| Measure | Result | Source |
+|---|---|---|
+| Real sanctioned filings caught before filing | **83 of 285** US filings (101 citations proved fake) | `bench/results/replay_all.json`, `/replay` |
+| False "fabricated" verdicts on real court citations | **0 in 81,870** (1,195 opinions + 8 × 1,500 per proving reporter) | `bench/results/false_alarms*.json` |
+| Citations to never-printed reporter series (LePhantomCite, Princeton 2026) | **129 of 129** caught | `docs/BENCHMARK.md` |
+| AI drafter with Redline's `check` + `find_authority` | **0 of 72** briefs with a provably wrong citation (vs 5 of 72 told to verify; p = 0.25, small sample) | `bench/results/agent/` |
+| All cases rebuilt from raw court data by independent code | **6,585,520 cases, 121,373 edges: 0 differences** | `bench/results/crosscheck_raw.json` |
+| Shrunken store vs brute-force graph | **1,506,331 answers: 0 differences** (negative control: 365,458) | `bench/results/equivalence_*.json` |
+| Speed | **≈1 ms per citation** (p95 1.1 ms) across all 6.6 M cases, about 6 GB of RAM | `bench/results/scale_redline-us-all-hybrid.json` |
+| Safeguards removed one at a time | **12 of 12** caught by the tests | `bench/results/mutations.json` |
 
-**It helps an AI drafter**
-- Claude, asked to cite circuit authority from memory, filed a provably wrong citation in:
+---
 
-  | What it was given | Briefs with a provably wrong citation |
-  |---|---|
-  | No help | 4 of 72 |
-  | Told to verify | 5 of 72 |
-  | Redline's check | 2 of 72 |
-  | Redline's check plus `find_authority` | **0 of 72** (0 of 935 citations) |
+## Use it where you work
 
-- This is a small sample, not statistically significant (p = 0.25), so read it as a direction, not a proof.
+| Surface | What you get |
+|---|---|
+| **Web checker** (`/app`) | Paste a brief: every citation marked, with an evidence graph, the Cypher behind the verdict, a repair, and a what-if. |
+| **Word in, redlined Word out** | Fabricated citations become **tracked deletions**, the real case is inserted, and every flag carries its evidence in a **margin comment**. Accept or reject in Word. Also `.md` and `.txt`. |
+| **Redline Lens** (browser extension) | Marks every citation on any page, including ChatGPT and Claude answers as they stream. It talks to Redline on your machine by default. [`extension/`](extension/README.md) |
+| **Your AI tools** | MCP (stdio and HTTP) for Claude Code, Claude Desktop and Cursor; an OpenAPI schema for ChatGPT custom GPTs; plain HTTP. [docs/CONNECT_AI.md](docs/CONNECT_AI.md) |
+| **Command line** | `redline check`, `redline markup`, `redline authority`, `redline what-if`, `redline query` |
 
-**It checks its own work**
-- **Raw-data cross-check:** `bench/crosscheck_raw.py` rebuilds every case and every caution edge from the raw CAP files, without Redline's code. All 6,585,520 cases and 121,373 edges match the store, with 0 differences.
-- **Equivalence:** the store that serves 6.6 million cases was shrunk from the brute-force graph. Over 1,506,331 answers compared with the brute-force graph, there are 0 differences. A negative control finds 365,458 differences between stores that do differ.
-- **Mutation testing:** each of 12 safeguards removed in turn; the tests catch all 12.
-- **It knows its limits:** an agent can catch more (GPT-5 found every injected wrong name) but flags 11–25% of correct citations. Redline is meant to sit underneath an agent, not replace it.
+<p align="center"><img src="web/img/lens.png" alt="Redline Lens on a chat answer: fabricated citations in red, the evidence card open" width="80%" /></p>
 
-## Built on Relate
+---
 
-- **Mode: directory store, opened read-only.** The committed core store (`data/redline-us/`, 170,651 cases, about 50 MB) runs from a fresh clone. The all-cases store (`data/packs/redline-us-all-hybrid/`, 630 MB) is built or downloaded once, see below.
-- **Relate features used:**
-  - Cypher traversals
-  - full-text indexes on case names and on a *relationship* property (courts' parentheticals on `CITES`), which `find_authority` searches
-  - list properties for page maps
-  - transactions on a read-only connection, which make what-if safe on a shared store
+## How it uses Relate
+
+- **Mode: directory.** Two directory stores, both opened **read-only** and in process:
+  - `data/redline-us/`: the **core store**, committed to this repo. U.S. Reports + F.3d, 170,651 cases, about 50 MB. It runs from a fresh clone with no download.
+  - `data/packs/redline-us-all-hybrid/`: the **all-cases store**. 6,585,543 cases, 630 MB, built from public data with `make all-cases`.
+- **Why this mode:**
+  - *Inspectable.* Parquet files a judge can open, commit and diff. The same graph as a single `.rl` file measured about eight times larger.
+  - *Local and private.* A firm's draft brief never leaves the machine (see [Privacy](#privacy)).
+  - *Safe to share.* Read-only connections; even the what-if runs in a transaction Relate refuses to commit.
 - **What the graph models:**
 
+```mermaid
+graph LR
+  R[":Reporter<br/>U.S., F.3d, N.E.2d, … (387)"] -- HAS_VOLUME --> V[":Volume<br/>starts[], ends[], ids[], names[]…<br/>40,120 volumes"]
+  V -- "CONTAINS<br/>(walked cases only)" --> C1[":Case<br/>125,886 nodes"]
+  C1 -- "CITES {weight, parenthetical}<br/>121,373 into overruled cases" --> C2[":Case (overruled)"]
+  C3[":Case (overruling)"] -- "OVERRULES {partial, topic}<br/>144" --> C2
+  X[":Citation<br/>'93 S.Ct. 705'"] -- CITATION_OF --> C1
 ```
-(:Reporter)-[:HAS_VOLUME]->(:Volume {starts[], ends[], ids[], names[], …})
-(:Volume)-[:CONTAINS]->(:Case)               only for cases a graph query walks (125,886 of 6.6 M)
-(:Case)-[:CITES {weight, parenthetical}]->(:Case)    every citation into an overruled case
-(:Case)-[:OVERRULES {partial, topic}]->(:Case)       144 overrulings
-(:Citation {text: "93 S.Ct. 705"})-[:CITATION_OF]->(:Case)
+
+Most cases are never walked by a graph query, so they live as entries in their volume's lists. A case
+becomes a node only if a query walks it: overruled, overruling, citing an overruled case, or a
+Supreme Court case. That is **1.9%** of cases. This one decision is how 6.6 million cases fit in about
+6 GB ([the measurements](docs/SCALING_RELATE.md)).
+
+### How a verdict is made
+
+```mermaid
+flowchart TD
+  A[Brief text, .docx, page or agent draft] --> B[eyecite: every citation, name, pin, court, year]
+  B --> C{Reporter Redline holds?}
+  C -- no --> U1[UNVERIFIABLE: outside the data]
+  C -- yes --> D[Cypher: which case owns page P of volume V?]
+  D --> E{A case starts there and its name agrees?}
+  E -- yes --> F[VERIFIED]
+  E -- no --> G{Guards: page map audited, page not cited by courts as a start,<br/>not an order page, not a shared last page, reporter proves fakes?}
+  G -- any fails --> U2[UNVERIFIABLE, with the reason]
+  G -- all pass --> H[FABRICATED + evidence + the Cypher + a repair]
+  F --> S[Cypher: CITES → OVERRULES walk, as of the filing date]
+  S --> T[good law · overruled · caution, with the chain and the court's own words]
 ```
 
-- **How 6.6 million cases fit in about 6 GB, answering in about 1 ms:**
-  - a measured memory cost model
-  - a bake-off of four store shapes
-  - the equivalence proof
-  - a Relate query-planner cliff we found, bisected and reported upstream as [relatedb/relate#1163](https://github.com/relatedb/relate/issues/1163)
+### Relate features used
 
-  All in [docs/SCALING_RELATE.md](docs/SCALING_RELATE.md).
+| Feature | Where |
+|---|---|
+| Cypher: `MATCH`, `OPTIONAL MATCH`, `UNWIND`, multi-hop patterns, aggregation | `redline/verify.py`, `redline/status.py`, `redline/agent.py` |
+| List properties: each volume's page map as parallel lists, read with `UNWIND range(...)` | `ingest/build_store.py`, `redline/verify.py` |
+| Full-text index on a **relationship** property (courts' parentheticals on `CITES`) | `find_authority` in `redline/agent.py` |
+| Full-text indexes on case names and on per-volume name text | repairs and search |
+| Uniqueness constraints and range indexes | `ingest/build_store.py` |
+| **Transactions on a read-only connection:** writes are staged and queried, then Relate refuses to commit | `what_if_overruled` in `redline/store.py` and `redline/agent.py` |
+| Directory stores, read-only, one connection owned by a worker thread | `redline/store.py` |
 
-## Run it
+### Given back to Relate: [relatedb/relate#1163](https://github.com/relatedb/relate/issues/1163)
 
-Prerequisites: Python 3.11+ and [uv](https://docs.astral.sh/uv/) (or `pip`). No API keys, no network
-at run time.
+As the graph grew, our caution query went from **0.2 ms to 274 ms**. We bisected the trigger from the
+real citation graph: **one node with 256+ outgoing edges** makes a two-hop pattern anchored on a unique
+key scale with the whole graph. It is still present in relate-db 1.5.0, at **up to 1,739× slower**.
+- **Reported upstream:** with a self-contained repro.
+- **Workaround:** split the pattern at `WITH`. The check now takes about 0.3 ms at 6.6 M cases.
+- **Who benefits:** any Relate user writing multi-hop patterns, once it is fixed.
+
+Details: [docs/SCALING_RELATE.md](docs/SCALING_RELATE.md).
+
+---
+
+## Design decisions
+
+1. **A citation is a pointer, so a wrong one is proof, not a prediction.** Redline never asks a model whether a case is real; it looks up who owns the page.
+2. **A wrong "fabricated" is worse than a miss.** Every doubt goes to *unverifiable*. A reporter earns fake-proving only after 1,500+ real citations to it with zero false alarms; 10 have, and the rest verify only, each held back for a named reason.
+3. **The graph where relationships live, lists where they don't.** We measured Relate's memory (about 750 B per node, 375 B per case kept in a list), raced four store shapes, and kept nodes only where queries walk.
+4. **Prove the shrink changed nothing.** We compared 1,506,331 answers with the brute-force graph, field by field: 0 differences, with a negative control that does find differences.
+5. **Trust nothing, cross-check everything.**
+   - Separate code rebuilds all 6.6 M cases from raw data.
+   - Mutation testing removes each safeguard in turn.
+   - First-run failures are published next to the wins.
+6. **Read the database, not just the docs.** The planner cliff above was found, bisected, worked around and reported.
+
+---
+
+## Guarantees and invariants
+
+| # | Guarantee | Enforced by |
+|---|---|---|
+| G1 | A verdict comes only from a Relate query, never from a model | Architecture; every verdict carries its Cypher |
+| G2 | **Fabricated** only from an audited page map in a proving reporter, never from a name alone | `verify.py` guards; `bench/mutations.py` (12 of 12) |
+| G3 | The graph is never written, not even by what-if | `tests/test_api.py::test_check_and_store_unchanged`, `tests/test_agent.py::test_what_if_rolls_back_and_never_touches_the_store` |
+| G4 | Nothing you check leaves the machine, and nothing is kept | `tests/test_privacy.py` (5 tests) |
+| G5 | Every public number comes from a committed results file | `bench/results/`, regenerated by `make bench` / `make verify` |
+| G6 | A reporter proves fakes only with a clean benchmark committed | `tests/test_reporters_all.py` |
+
+## Privacy
+
+Lawyers owe their clients confidentiality, so Redline runs where the brief already is.
+- **No network calls while checking:** all 6.6 M cases are in the local store.
+- **No brief text in logs, no copies on disk:** uploads are processed in memory.
+- **The page can only talk to its own server:** pages ship with `Content-Security-Policy: connect-src 'self'`, and there are no CDNs, analytics or trackers.
+- **Every claim is a test.** See [docs/PRIVACY.md](docs/PRIVACY.md).
+
+The hosted demo is for public or sample text; check client documents locally.
+
+---
+
+## Setup and run
+
+**Prerequisites:** Python 3.11+ and [uv](https://docs.astral.sh/uv/) (or `pip`). No API keys. No
+network at run time.
 
 ```bash
 git clone https://github.com/PrinceJha-Qua/Redline redline && cd redline
-make setup && make run         # http://127.0.0.1:8000, on the committed core store (U.S. Reports + F.3d)
+make setup                     # virtualenv + install (relate-db 1.1.0)
+make run                       # http://127.0.0.1:8000, on the committed core store
 ```
 
-For all 6.6 million cases, either build the store (3.4 GB download, about 17 minutes, then an
-automatic cross-check against the raw data) or download the prebuilt one:
+Open http://127.0.0.1:8000 and click **Written by an AI**: the fabricated citations turn red,
+each with its proof.
+
+**All 6.6 million cases:**
 
 ```bash
-make all-cases                 # build from the Caselaw Access Project
-make store                     # or download the prebuilt store from the GitHub release
+make all-cases                 # download CAP metadata (3.4 GB gzipped), build (≈17 min), cross-check against the raw data
+# or: make store               # download the prebuilt store from the GitHub release
 REDLINE_STORE=data/packs/redline-us-all-hybrid REDLINE_RESEARCH_STORE=data/redline-us make run
 ```
 
-Command line:
+**Command line:**
 
 ```bash
-.venv/bin/redline check brief.txt --as-of 2023     # verdicts; exits 1 if anything is fabricated
-.venv/bin/redline markup brief.docx                # -> brief.redline.docx with tracked changes
-.venv/bin/redline authority "proposition" --circuit Ninth
+.venv/bin/redline check brief.txt --as-of 2023        # verdicts; exits 1 if anything is fabricated
+.venv/bin/redline markup brief.docx                   # -> brief.redline.docx with tracked changes
+.venv/bin/redline authority "temporal proximity alone is insufficient" --circuit Third
 .venv/bin/redline what-if US:545:967 --brief brief.txt
-make test                                          # the test suite
-make bench                                         # every benchmark -> docs/BENCHMARK.md
-make verify                                        # independent reimplementation + mutation tests
 ```
 
-For agents, Claude Code opened in this folder finds the MCP server (`.mcp.json`) and the `cite-check`
-skill. Anywhere else, see [docs/CONNECT_AI.md](docs/CONNECT_AI.md). A hosted copy, with the same app,
-API and MCP over HTTP, is one Docker image: [docs/DEPLOY.md](docs/DEPLOY.md).
+**For AI agents:** Claude Code opened in this folder finds the MCP server (`.mcp.json`) and the
+`cite-check` skill. Elsewhere:
+
+```bash
+claude mcp add redline -- "$PWD/.venv/bin/redline" mcp                          # local, stdio
+claude mcp add --transport http redline https://20-2-209-174.sslip.io/mcp/      # the hosted demo
+```
+
+Setup for Claude Desktop, Cursor and ChatGPT: [docs/CONNECT_AI.md](docs/CONNECT_AI.md). To host your
+own copy (Docker + Caddy + HTTPS, any Ubuntu VM): [docs/DEPLOY.md](docs/DEPLOY.md).
+
+---
+
+## Where the data lives
+
+| Path | What | Size |
+|---|---|---|
+| **`data/redline-us/`** | **The persistent Relate store, committed to this repo:** U.S. Reports + F.3d, 170,651 cases | ≈50 MB |
+| `data/packs/redline-us-all-hybrid/` | The all-cases Relate store (built or downloaded; not in git) | 630 MB |
+| `data/reporters_all.json` | All 401 CAP reporters: how citations name them, and which prove fakes | |
+| `data/pagemap_audit.json` | Pages courts cite as a case start where the data has none (protected from "fabricated") | |
+| `data/raw/` | Downloaded CAP metadata (not in git) | 3.4 GB gzipped |
+
+Inspect the committed store directly:
+
+```bash
+# Which case owns the page Varghese claims?
+.venv/bin/redline query "MATCH (v:Volume {key:'F3d:925'})-[:CONTAINS]->(c:Case)
+  WHERE c.first_page <= 1339 AND c.last_page >= 1339 RETURN c.name, c.court, c.first_page, c.last_page"
+
+# What overruled Roe and Chevron?
+.venv/bin/redline query "MATCH (a:Case)-[:OVERRULES]->(b:Case) WHERE b.id IN ['US:410:113','US:467:837']
+  RETURN b.name, a.name, a.cite"
+```
+
+With the Relate CLI: `relate --database data/redline-us --read-only`.
+
+---
+
+## API contracts
+
+**`POST /api/check`**, request body `{"text": "...", "as_of": 2023, "suggest": true}`:
+
+```json
+{
+  "summary": {"citations": 1, "verified": 0, "fabricated": 1, "unverifiable": 0, "overruled": 0, "caution": 0},
+  "citations": [{
+    "text": "925 F.3d 1339",
+    "verdict": "FABRICATED",
+    "reason": "Page 1339 of 925 F.3d is inside J.D. v. Azar, 925 F.3d 1291 (D.C. Cir. 2019), which runs from page 1291 to 1349. No case named Varghese is in volume 925.",
+    "evidence": {"query": {"cypher": "MATCH (v:Volume {key: $key}) UNWIND range(0, size(v.starts) - 1) AS i …", "params": {"key": "F3d:925", "page": 1339}}}
+  }]
+}
+```
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/markup` | multipart `file` (.docx, .md, .txt, ≤10 MB) and optional `as_of`. Returns the marked-up file; counts in the `X-Redline-Summary` header |
+| `GET /api/authority?q=&circuit=&as_of=` | real cases for a proposition |
+| `GET /api/suggest?name=` | real cases with a given name (repairs) |
+| `POST /api/what-if` | `{"case_id": "US:467:837", "text": "..."}`: a hypothetical overruling, rolled back |
+| `GET /api/related?ids=` | co-cited good-law authority |
+| `GET /api/case/{id}`, `GET /api/search?q=`, `GET /api/coverage` | lookups and what the store holds |
+| `GET /openapi.json` | the schema (ChatGPT Actions), with short operation ids: `check`, `authority`, … |
+
+**MCP tools:** `check_citations`, `find_authority`, `related_authority`, `what_if_overruled`,
+`get_case`, `search_cases`, `coverage`. These are available over stdio (`redline mcp`) and over
+HTTP (`/mcp/`).
+
+---
+
+## Repository structure
+
+```
+redline/          the product: verify.py (verdicts, guards) · status.py (good law, caution) · agent.py (repairs,
+                  find_authority, what-if) · markup.py (Word/MD/TXT) · api.py · mcp_server.py · cli.py · store.py
+ingest/           fetch_cap.py (CAP download) · build_store.py (core, lean, hybrid packs) · reporters_all.py · overrulings.py
+web/              index.html (landing) · app.html (checker) · replay.html · extension.html · data/replay.json
+extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
+bench/            false_alarms.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
+                  crosscheck_raw.py · equivalence.py · mutations.py · scale_compare.py · relate_repro/ · results/
+tests/            148 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
+docs/             SCALING_RELATE · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST
+data/             redline-us/ (committed store) · reporters_all.json · pagemap_audit.json · overrulings.json
+scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh
+```
+
+---
+
+## Testing and verification
+
+| Suite | What it proves | Command | Result |
+|---|---|---|---|
+| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 148 passed |
+| Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 5 passed |
+| Mutation testing | each of 12 safeguards removed in turn must fail the tests | `python bench/mutations.py` | 12 of 12 caught |
+| False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870 |
+| Sanctions replay | citations courts found fabricated, checked as if before filing | `python bench/wild.py replay` | 83 of 285 filings |
+| Raw cross-check | independent code rebuilds every case and caution edge from raw CAP data | `python bench/crosscheck_raw.py` | 0 differences |
+| Equivalence | the shrunken store answers exactly like brute force (with a negative control) | `python bench/equivalence.py A B` | 0 in 1,506,331 |
+| Relate repro | the planner cliff, with no data needed | `python bench/relate_repro/stands_on_plan.py` | up to 1,739× |
+
+---
 
 ## Limits
 
-- **Coverage ends around 2019,** the end of the Caselaw Access Project. U.S. Reports ends in 2014. Later Supreme Court cases appear only when the overruling list names them (*Dobbs*, *Loper Bright*). Newer citations (F.4th) come back unverifiable, with "check by hand".
-- **Fabrication is proved in 10 reporters.** The other 377 verify and status-check only, until a false-alarm test on real citations to each shows none.
-  - F.2d, F. Supp. 3d and a few others are held back for named reasons: a page error in the source data, an ambiguous citation pattern.
-  - The reasons are in `bench/results/false_alarms-*.json`.
-- **Good law covers the 142 Supreme Court decisions expressly overruled,** and every case that relies on one. Reversals, circuit overrulings and other negative treatment are not yet tracked, so "good law" means "no overruling in Redline's data".
+- **Coverage ends around 2019,** the end of the Caselaw Access Project. U.S. Reports ends in 2014; later Supreme Court cases appear only when the overruling list names them (*Dobbs*, *Loper Bright*). F.4th citations say "too recent: check by hand".
+- **Fabrication is proved in 10 of 387 reporters.** The rest verify and status-check only. F.2d and F. Supp. 3d are held back for named reasons (a page error in the source data; an ambiguous citation pattern).
+- **Good law covers the 142 Supreme Court decisions expressly overruled,** and every case that relies on one. Reversals and circuit overrulings are not yet tracked.
 - **Redline checks that a citation exists and what it stands on,** not whether the case says what the brief claims.
+
+## From hackathon to product
+
+About **1.37 million** US lawyers ([ABA, 2025](https://www.americanbar.org/news/profile-legal-profession/))
+already pay for legal research seats, commonly **$80–$400 per lawyer per month**
+([Vaquill, 2026](https://www.vaquill.ai/blog/legal-research-costs-what-firms-pay)). Redline's path:
+
+| Stage | What |
+|---|---|
+| **Free and local** | the checker, CLI and MCP; this repo |
+| **For firms, per seat** | Word redlining, Lens, and AI-tool integration |
+| **For legal-AI vendors** | a verification API that checks every citation their models write |
+
+One 16 GB server answers for all 6.6 M cases at ≈1 ms per citation.
 
 ## Declarations and licence
 
-Relate features, third-party code and data, AI tools used, and when the work was done:
-[docs/DECLARATIONS.md](docs/DECLARATIONS.md).
+Relate features, third-party code and data, AI tools used, and dates: [docs/DECLARATIONS.md](docs/DECLARATIONS.md).
 
-Code: MIT. Case data: Caselaw Access Project, Harvard Law School Library (released without
-restriction). Overrulings: Wikipedia, CC BY-SA 4.0. Sanctions data: AI Hallucination Cases database,
-Damien Charlotin, CC BY 4.0.
+Code: MIT. Case data: Caselaw Access Project, Harvard Law School Library (released without restriction).
+Overrulings: Wikipedia (CC BY-SA 4.0). Sanctions data: AI Hallucination Cases database, Damien
+Charlotin (CC BY 4.0).
