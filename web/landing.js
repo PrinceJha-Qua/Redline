@@ -7,16 +7,19 @@
   const chip = (cls, label) => `<span class="chip ${cls}">${esc(label)}</span>`;
   const VERDICT_CHIP = { FABRICATED: "v-fab", VERIFIED: "v-ok", UNVERIFIABLE: "v-unk" };
   const STATUS_CHIP = { overruled: "s-ovr", "overruled in part": "s-ovr", caution: "s-cau", "good law": "s-good" };
+  // The real case to offer: one from the court the brief names, when there is one (as the Word redlining does).
+  const best = (g, c) => g.find((s) => c.court && s.court === c.court) || g[0];
   const kind = (c) => c.verdict === "FABRICATED" ? "fab" : c.verdict === "UNVERIFIABLE" ? "unk"
     : (c.status || "").startsWith("overruled") ? "ovr" : c.status === "caution" ? "cau" : "ok";
 
   // ---- try it: the checker, in the hero ----------------------------------------------------
   const form = $("try"), box = $("try-text"), asof = $("try-asof"), out = $("try-out"), go = $("try-go");
-  let last = null;
+  let last = null, checks = 0;
 
   async function check() {
     const text = box.value.trim();
     if (!text) { box.focus(); return; }
+    const mine = ++checks;  // a newer check stops this one's repair lookups
     go.disabled = true; go.textContent = "Checking…";
     const t0 = performance.now();
     try {
@@ -40,14 +43,21 @@
           <button type="button" class="btn ghost small" id="try-open">Open the full evidence →</button></div>
         ${rows ? `<ol class="tr-list">${rows}</ol>` : `<p class="hint">No case citations found in that text. Try a full cite like <i>467 U.S. 837</i>.</p>`}`;
       out.hidden = false;
-      d.citations.forEach((c, i) => {   // repairs follow the verdicts
-        if (c.verdict !== "FABRICATED" || !c.name) return;
-        fetch(`api/suggest?name=${encodeURIComponent(c.name)}`).then((r) => r.json()).then((g) => {
-          const li = out.querySelector(`.tr[data-i="${i}"]`);
-          if (li && g.length) li.insertAdjacentHTML("beforeend",
-            `<span class="item-fix">Did you mean ${esc(g[0].name)}, ${esc(g[0].cite)} (${esc(g[0].court)} ${esc(g[0].year)})?</span>`);
-        }).catch(() => {});
-      });
+      // Repairs follow the verdicts, one lookup at a time: the server answers one request at a time,
+      // so a check made next never waits behind a queue of them.
+      (async () => {
+        for (const [i, c] of d.citations.entries()) {
+          if (mine !== checks) return;
+          if (c.verdict !== "FABRICATED" || !c.name) continue;
+          try {
+            const g = await fetch(`api/suggest?name=${encodeURIComponent(c.name)}`).then((r) => r.json());
+            const li = mine === checks && out.querySelector(`.tr[data-i="${i}"]`);
+            const r = g.length && best(g, c);
+            if (li && r) li.insertAdjacentHTML("beforeend",
+              `<span class="item-fix">Did you mean ${esc(r.name)}, ${esc(r.cite)} (${esc(r.court)} ${esc(r.year)})?</span>`);
+          } catch (_) { /* a repair is a bonus: the verdict stands without it */ }
+        }
+      })();
     } catch (e) {
       out.innerHTML = `<p class="warn">${esc(e.message && e.message !== "Failed to fetch" ? e.message
         : "The checker isn't reachable from this page. Clone the repo and run make run to check live.")}</p>`;

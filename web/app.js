@@ -50,9 +50,11 @@
   }
 
   // ---- check ------------------------------------------------------------------------------
+  let checks = 0;
   async function run() {
     const body = text.value;
     if (!body.trim()) { hint.textContent = "Paste a brief first."; return; }
+    const mine = ++checks;  // a newer check stops this one's repair lookups
     checkBtn.disabled = true; checkBtn.textContent = "Checking…";
     const started = performance.now();
     try {
@@ -67,7 +69,7 @@
       render();
       const first = data.citations.findIndex((c) => kind(c) === "fab");
       select(first >= 0 ? first : (data.citations.length ? 0 : -1));
-      repairs(result);
+      repairs(result, mine);
     } catch (e) {
       hint.textContent = e.message || "The check failed. Is the server running?";
     } finally {
@@ -75,20 +77,25 @@
     }
   }
 
-  // Verdicts come back in milliseconds; the name lookups behind each repair follow.
-  function repairs(res) {
-    res.citations.forEach((c, i) => {
-      if (c.verdict !== "FABRICATED" || !c.name) return;
-      c.suggestions = null;
-      fetch(`/api/suggest?name=${encodeURIComponent(c.name)}`).then((r) => r.json()).then((s) => {
+  // Verdicts come back in milliseconds; the name lookups behind each repair follow, one at a time:
+  // the server answers one request at a time, so a check made next never waits behind a queue of them.
+  async function repairs(res, mine) {
+    for (const c of res.citations) if (c.verdict === "FABRICATED" && c.name) c.suggestions = null;
+    for (const [i, c] of res.citations.entries()) {
+      if (mine !== checks) return;
+      if (c.verdict !== "FABRICATED" || !c.name) continue;
+      try {
+        const s = await fetch(`/api/suggest?name=${encodeURIComponent(c.name)}`).then((r) => r.json());
         if (result !== res) return;
         c.suggestions = s;
         const item = list.querySelector(`.item[data-i="${i}"]`);
-        if (item && s.length) item.insertAdjacentHTML("beforeend",
-          `<span class="item-fix">Did you mean ${esc(s[0].name)}, ${esc(s[0].cite)}?</span>`);
+        // the one from the court the brief names, when there is one (as the Word redlining does)
+        const r = s.find((x) => c.court && x.court === c.court) || s[0];
+        if (item && r) item.insertAdjacentHTML("beforeend",
+          `<span class="item-fix">Did you mean ${esc(r.name)}, ${esc(r.cite)}?</span>`);
         if (selected === i) showDetail(c);
-      }).catch(() => { c.suggestions = []; });
-    });
+      } catch (_) { c.suggestions = []; if (selected === i && result === res) showDetail(c); }
+    }
   }
 
   function render() {
