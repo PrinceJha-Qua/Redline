@@ -392,8 +392,6 @@
   arrive();
 
   fetch("/api/coverage").then((r) => r.json()).then((c) => { $("up-hosted").hidden = !c.hosted; }).catch(() => {});
-  // An empty POST tells us whether this server has the endpoint at all (404) without sending anything.
-  fetch("/api/markup", { method: "POST", body: new FormData() }).then((r) => { if (r.status === 404) soon(); }).catch(() => {});
 
   file.addEventListener("change", () => {
     const f = file.files[0];

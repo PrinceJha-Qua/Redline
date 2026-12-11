@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/img/banner.png" alt="Redline: check every citation before the court does" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/banner-dark.png">
+    <img src="docs/img/banner.png" alt="Redline: check every citation before the court does. Built on Relate by Neo4j. A fabricated citation, 925 F.3d 1339, is proved fake: page 1339 of that volume is inside J.D. v. Azar." width="100%">
+  </picture>
 </p>
 
 <div align="center">
