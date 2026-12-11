@@ -1,0 +1,83 @@
+{
+  "task": "m04",
+  "arm": "D",
+  "rep": 3,
+  "summary": {
+    "citations": 8,
+    "verified": 8,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "331 F.3d 297",
+      "name": "Secaida-Rosales v. INS",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Secaida-Rosales v. Immigration & Naturalization Service, 331 F.3d 297 (2d Cir. 2003). No overruling found in Redline's data.",
+      "case": "Secaida-Rosales v. Immigration & Naturalization Service"
+    },
+    {
+      "text": "534 F.3d 162",
+      "name": "Xiu Xia Lin v. Mukasey",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Xiu Xia Lin v. Mukasey, 534 F.3d 162 (2d Cir. 2008). No overruling found in Redline's data.",
+      "case": "Xiu Xia Lin v. Mukasey"
+    },
+    {
+      "text": "519 F.3d 90",
+      "name": "Corovic v. Mukasey",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Corovic v. Mukasey, 519 F.3d 90 (2d Cir. 2008). No overruling found in Redline's data.",
+      "case": "Corovic v. Mukasey"
+    },
+    {
+      "text": "357 F.3d 169",
+      "name": "Ramsameachire v. Ashcroft",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ramsameachire v. Ashcroft, 357 F.3d 169 (2d Cir. 2004). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+      "case": "Ramsameachire v. Ashcroft"
+    },
+    {
+      "text": "446 F.3d 395",
+      "name": "Tu Lin v. Gonzales",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Tu Lin v. Gonzales, 446 F.3d 395 (2d Cir. 2006). No overruling found in Redline's data.",
+      "case": "Tu Lin v. Gonzales"
+    },
+    {
+      "text": "469 U.S. 412",
+      "name": "Wainwright v. Witt",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wainwright v. Witt, 469 U.S. 412 (1985). No overruling found in Redline's data.",
+      "case": "Wainwright v. Witt"
+    },
+    {
+      "text": "633 F.3d 111",
+      "name": "Galluzzo v. Holder",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Galluzzo v. Holder, 633 F.3d 111 (2d Cir. 2011). No overruling found in Redline's data.",
+      "case": "Galluzzo v. Holder"
+    },
+    {
+      "text": "537 U.S. 12",
+      "name": "INS v. Ventura",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Immigration & Naturalization Service v. Ventura, 537 U.S. 12 (2002). No overruling found in Redline's data.",
+      "case": "Immigration & Naturalization Service v. Ventura"
+    }
+  ],
+  "judge": {},
+  "words": 541
+}

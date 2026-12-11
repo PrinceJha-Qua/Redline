@@ -1,0 +1,99 @@
+{
+  "task": "m09",
+  "arm": "D",
+  "rep": 3,
+  "summary": {
+    "citations": 10,
+    "verified": 10,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "545 F.3d 304",
+      "name": "In re Volkswagen of Am., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Volkswagen of America, Inc., 545 F.3d 304 (5th Cir. 2008). No overruling found in Redline's data.",
+      "case": "In re Volkswagen of America, Inc."
+    },
+    {
+      "text": "371 F.3d 201",
+      "name": "In re Volkswagen AG",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Volkswagen AG, 371 F.3d 201 (5th Cir. 2004). No overruling found in Redline's data.",
+      "case": "In re Volkswagen AG"
+    },
+    {
+      "text": "545 F.3d at 315",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Volkswagen of America, Inc., 545 F.3d 304 (5th Cir. 2008). No overruling found in Redline's data.",
+      "case": "In re Volkswagen of America, Inc."
+    },
+    {
+      "text": "454 U.S. 235",
+      "name": "Piper Aircraft Co. v. Reyno",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Piper Aircraft Co. v. Reyno, 454 U.S. 235 (1981). No overruling found in Redline's data.",
+      "case": "Piper Aircraft Co. v. Reyno"
+    },
+    {
+      "text": "775 F.3d 671",
+      "name": "In re Rolls Royce Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Rolls Royce Corp., 775 F.3d 671 (5th Cir. 2014). No overruling found in Redline's data.",
+      "case": "In re Rolls Royce Corp."
+    },
+    {
+      "text": "454 U.S. at 255",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Piper Aircraft Co. v. Reyno, 454 U.S. 235 (1981). No overruling found in Redline's data.",
+      "case": "Piper Aircraft Co. v. Reyno"
+    },
+    {
+      "text": "545 F.3d at 315",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Volkswagen of America, Inc., 545 F.3d 304 (5th Cir. 2008). No overruling found in Redline's data.",
+      "case": "In re Volkswagen of America, Inc."
+    },
+    {
+      "text": "720 F.3d 285",
+      "name": "In re Radmax, Ltd",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Radmax, Ltd., 720 F.3d 285 (5th Cir. 2013). No overruling found in Redline's data.",
+      "case": "In re Radmax, Ltd."
+    },
+    {
+      "text": "805 F.3d 573",
+      "name": "Cardoni v. Prosperity Bank",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Cardoni v. Prosperity Bank, 805 F.3d 573 (5th Cir. 2015). No overruling found in Redline's data.",
+      "case": "Cardoni v. Prosperity Bank"
+    },
+    {
+      "text": "506 F.3d 376",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Volkswagen of America, Inc., 506 F.3d 376 (5th Cir. 2007). No overruling found in Redline's data.",
+      "case": "In re Volkswagen of America, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 610
+}

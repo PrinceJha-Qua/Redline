@@ -1,0 +1,43 @@
+{
+  "task": "m02",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 3,
+    "verified": 3,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "920 F.3d 111",
+      "name": "Starr Surplus Lines Ins. Co. v. Mountaire Farms Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Starr Surplus Lines Ins. Co. v. Mountaire Farms Inc., 920 F.3d 111 (1st Cir. 2019). No overruling found in Redline's data.",
+      "case": "Starr Surplus Lines Ins. Co. v. Mountaire Farms Inc."
+    },
+    {
+      "text": "57 F.3d 50",
+      "name": "Windsor Mount Joy Mut. Ins. Co. v. Giragosian",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Windsor Mount Joy Mutual Insurance v. Giragosian, 57 F.3d 50 (1st Cir. 1995). No overruling found in Redline's data.",
+      "case": "Windsor Mount Joy Mutual Insurance v. Giragosian"
+    },
+    {
+      "text": "107 F.3d 659",
+      "name": "Transamerica Premier Ins. Co. v. Ober",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Transamerica Premier Insurance v. Ober, 107 F.3d 659 (1st Cir. 1997). No overruling found in Redline's data.",
+      "case": "Transamerica Premier Insurance v. Ober"
+    }
+  ],
+  "judge": {},
+  "words": 638
+}

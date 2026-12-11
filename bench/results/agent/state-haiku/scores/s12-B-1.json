@@ -1,0 +1,35 @@
+{
+  "task": "s12",
+  "arm": "B",
+  "rep": 1,
+  "summary": {
+    "citations": 2,
+    "verified": 2,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "563 U.S. 333",
+      "name": "AT&T Mobility LLC v. Concepcion",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "AT&T Mobility LLC v. Concepcion, 563 U.S. 333 (2011). No overruling found in Redline's data.",
+      "case": "AT&T Mobility LLC v. Concepcion"
+    },
+    {
+      "text": "141 So. 3d 1145",
+      "name": "Basulto v. Hialeah Automotive",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Basulto v. Hialeah Automotive, 141 So. 3d 1145 (Fla. 2014). No overruling found in Redline's data.",
+      "case": "Basulto v. Hialeah Automotive"
+    }
+  ],
+  "judge": {},
+  "words": 557
+}

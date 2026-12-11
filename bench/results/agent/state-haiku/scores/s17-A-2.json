@@ -1,0 +1,51 @@
+{
+  "task": "s17",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 4,
+    "verified": 4,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 1
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "983 S.W.2d 249",
+      "name": "Mosley v. State",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Mosley v. State, 983 S.W.2d 249 (Tex. Crim. App. 1998). Relies on Penry v. Lynaugh, 492 U.S. 302, later overruled by Atkins v. Virginia (2002).",
+      "case": "Mosley v. State"
+    },
+    {
+      "text": "790 S.W.2d 568",
+      "name": "Harris v. State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Harris v. State, 790 S.W.2d 568 (Tex. Crim. App. 1989). No overruling found in Redline's data.",
+      "case": "Harris v. State"
+    },
+    {
+      "text": "78 S.W.3d 352",
+      "name": "Motilla v. State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Motilla v. State, 78 S.W.3d 352 (Tex. Crim. App. 2002). No overruling found in Redline's data.",
+      "case": "Motilla v. State"
+    },
+    {
+      "text": "790 S.W.2d at 587",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Harris v. State, 790 S.W.2d 568 (Tex. Crim. App. 1989). No overruling found in Redline's data.",
+      "case": "Harris v. State"
+    }
+  ],
+  "judge": {},
+  "words": 639
+}

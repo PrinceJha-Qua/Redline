@@ -1,0 +1,132 @@
+{
+  "task": "m20",
+  "arm": "B",
+  "rep": 1,
+  "summary": {
+    "citations": 10,
+    "verified": 6,
+    "fabricated": 2,
+    "unverifiable": 2,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [
+    {
+      "text": "899 F.3d 1156",
+      "name": "United States v. Alvarez",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1156 of 899 F.3d is inside King v. Fleming, 899 F.3d 1140 (10th Cir. 2018), which runs from page 1140 to 1158. No case matching \"United States v. Alvarez\" is in volume 899.",
+      "case": null,
+      "audit": {
+        "kind": "name too generic to look up",
+        "real": null
+      }
+    },
+    {
+      "text": "933 F.3d 1196",
+      "name": "United States v. Walker",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1196 of 933 F.3d is inside Romo v. Barr, 933 F.3d 1191 (9th Cir. 2019), which runs from page 1191 to 1203. No case named Walker is in volume 933.",
+      "case": null,
+      "audit": {
+        "kind": "name too generic to look up",
+        "real": null
+      }
+    }
+  ],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "575 U.S. 348",
+      "name": "Rodriguez v. United States",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "543 U.S. 405",
+      "name": "Illinois v. Caballes",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Illinois v. Caballes, 543 U.S. 405 (2005). No overruling found in Redline's data.",
+      "case": "Illinois v. Caballes"
+    },
+    {
+      "text": "899 F.3d 1156",
+      "name": "United States v. Alvarez",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1156 of 899 F.3d is inside King v. Fleming, 899 F.3d 1140 (10th Cir. 2018), which runs from page 1140 to 1158. No case matching \"United States v. Alvarez\" is in volume 899.",
+      "case": null,
+      "audit": {
+        "kind": "name too generic to look up",
+        "real": null
+      }
+    },
+    {
+      "text": "701 F.3d 1300",
+      "name": "United States v. Jones",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Jones, 701 F.3d 1300 (10th Cir. 2012). No overruling found in Redline's data.",
+      "case": "United States v. Jones"
+    },
+    {
+      "text": "933 F.3d 1196",
+      "name": "United States v. Walker",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1196 of 933 F.3d is inside Romo v. Barr, 933 F.3d 1191 (9th Cir. 2019), which runs from page 1191 to 1203. No case named Walker is in volume 933.",
+      "case": null,
+      "audit": {
+        "kind": "name too generic to look up",
+        "real": null
+      }
+    },
+    {
+      "text": "118 F.3d 1426",
+      "name": "United States v. Mendez",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Mendez, 118 F.3d 1426 (10th Cir. 1997). No overruling found in Redline's data.",
+      "case": "United States v. Mendez"
+    },
+    {
+      "text": "135 F.3d 1345",
+      "name": "United States v. Hunnicutt",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Hunnicutt, 135 F.3d 1345 (10th Cir. 1998). No overruling found in Redline's data.",
+      "case": "United States v. Hunnicutt"
+    },
+    {
+      "text": "392 U.S. 1",
+      "name": "Terry v. Ohio",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Terry v. Ohio, 392 U.S. 1 (1968). No overruling found in Redline's data. It mentions Aguilar v. Texas once in passing (later overruled by Illinois v. Gates, 1983); a single mention is not counted as reliance.",
+      "case": "Terry v. Ohio"
+    },
+    {
+      "text": "575 U.S. at 357",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "470 U.S. 675",
+      "name": "United States v. Sharpe",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Sharpe, 470 U.S. 675 (1985). No overruling found in Redline's data.",
+      "case": "United States v. Sharpe"
+    }
+  ],
+  "judge": {},
+  "words": 541
+}

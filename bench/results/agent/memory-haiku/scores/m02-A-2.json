@@ -1,0 +1,43 @@
+{
+  "task": "m02",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 3,
+    "verified": 0,
+    "fabricated": 0,
+    "unverifiable": 3,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "407 Mass. 689",
+      "name": "Hazen Paper Co. v. U.S. Fid. & Guar. Co",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Mass. is outside Redline's data, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "case": null
+    },
+    {
+      "text": "406 Mass. 7",
+      "name": "Boston Symphony Orchestra, Inc. v. Commercial Union Ins. Co",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Mass. is outside Redline's data, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "case": null
+    },
+    {
+      "text": "424 Mass. 275",
+      "name": "Hakim v. Mass. Insurers' Insolvency Fund",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Mass. is outside Redline's data, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "case": null
+    }
+  ],
+  "judge": {},
+  "words": 560
+}

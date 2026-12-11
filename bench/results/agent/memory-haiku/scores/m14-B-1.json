@@ -1,0 +1,83 @@
+{
+  "task": "m14",
+  "arm": "B",
+  "rep": 1,
+  "summary": {
+    "citations": 8,
+    "verified": 8,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "521 U.S. 591",
+      "name": "Amchem Prods., Inc. v. Windsor",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Amchem Products, Inc. v. Windsor, 521 U.S. 591 (1997). No overruling found in Redline's data.",
+      "case": "Amchem Products, Inc. v. Windsor"
+    },
+    {
+      "text": "669 F.3d 802",
+      "name": "Messner v. Northshore Univ. HealthSystem",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Messner v. Northshore University HealthSystem, 669 F.3d 802 (7th Cir. 2012). No overruling found in Redline's data.",
+      "case": "Messner v. Northshore University HealthSystem"
+    },
+    {
+      "text": "637 F.3d 818",
+      "name": "Randall v. Rolls-Royce Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Randall v. Rolls-Royce Corp., 637 F.3d 818 (7th Cir. 2011). No overruling found in Redline's data.",
+      "case": "Randall v. Rolls-Royce Corp."
+    },
+    {
+      "text": "764 F.3d 750",
+      "name": "Suchanek v. Sturm Foods, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Suchanek v. Sturm Foods, Inc., 764 F.3d 750 (7th Cir. 2014). No overruling found in Redline's data.",
+      "case": "Suchanek v. Sturm Foods, Inc."
+    },
+    {
+      "text": "569 U.S. 27",
+      "name": "Comcast Corp. v. Behrend",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Comcast Corp. v. Behrend, 569 U.S. 27 (2013). No overruling found in Redline's data.",
+      "case": "Comcast Corp. v. Behrend"
+    },
+    {
+      "text": "727 F.3d 796",
+      "name": "Butler v. Sears, Roebuck & Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Butler v. Sears, Roebuck & Co., 727 F.3d 796 (7th Cir. 2013). No overruling found in Redline's data.",
+      "case": "Butler v. Sears, Roebuck & Co."
+    },
+    {
+      "text": "51 F.3d 1293",
+      "name": "In re Rhone-Poulenc Rorer Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Rhone-Poulenc Rorer Inc., 51 F.3d 1293 (7th Cir. 1995). No overruling found in Redline's data.",
+      "case": "In re Rhone-Poulenc Rorer Inc."
+    },
+    {
+      "text": "472 F.3d 506",
+      "name": "Oshana v. Coca-Cola Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Oshana v. Coca-Cola Co., 472 F.3d 506 (7th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Oshana v. Coca-Cola Co."
+    }
+  ],
+  "judge": {},
+  "words": 629
+}

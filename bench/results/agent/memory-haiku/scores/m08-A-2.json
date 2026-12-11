@@ -1,0 +1,67 @@
+{
+  "task": "m08",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 6,
+    "verified": 4,
+    "fabricated": 0,
+    "unverifiable": 2,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "303 F.3d 496",
+      "name": "Adkins v. Labor Ready, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Adkins v. Labor Ready, Inc., 303 F.3d 496 (4th Cir. 2002). No overruling found in Redline's data.",
+      "case": "Adkins v. Labor Ready, Inc."
+    },
+    {
+      "text": "173 F.3d 933",
+      "name": "Hooters of Am., Inc. v. Phillips",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hooters of America, Inc. v. Phillips, 173 F.3d 933 (4th Cir. 1999). No overruling found in Redline's data.",
+      "case": "Hooters of America, Inc. v. Phillips"
+    },
+    {
+      "text": "596 U.S. 411",
+      "name": "Morgan v. Sundance, Inc",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 596 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "779 F.2d 974",
+      "name": "Maxum Found., Inc. v. Salus Corp",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "F.2d is outside Redline's data for this store, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "case": null
+    },
+    {
+      "text": "380 F.3d 200",
+      "name": "Patten Grading & Paving, Inc. v. Skanska USA Bldg., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Patten Grading & Paving, Inc. v. Skanska USA Building, Inc., 380 F.3d 200 (4th Cir. 2004). No overruling found in Redline's data.",
+      "case": "Patten Grading & Paving, Inc. v. Skanska USA Building, Inc."
+    },
+    {
+      "text": "700 F.3d 690",
+      "name": "Rota-McLarty v. Santander Consumer USA, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rota-McLarty v. Santander Consumer USA, Inc., 700 F.3d 690 (4th Cir. 2012). No overruling found in Redline's data.",
+      "case": "Rota-McLarty v. Santander Consumer USA, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 539
+}

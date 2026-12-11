@@ -1,0 +1,59 @@
+{
+  "task": "s18",
+  "arm": "B",
+  "rep": 1,
+  "summary": {
+    "citations": 5,
+    "verified": 5,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "896 S.W.2d 156",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Prudential Insurance Co. of America v. Jefferson Associates, Ltd., 896 S.W.2d 156 (Tex. 1995). No overruling found in Redline's data.",
+      "case": "Prudential Insurance Co. of America v. Jefferson Associates, Ltd."
+    },
+    {
+      "text": "747 S.W.2d 373",
+      "name": "Davidow v. Inwood N. Pro. Grp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Davidow v. Inwood North Professional Group-Phase I, 747 S.W.2d 373 (Tex. 1988). No overruling found in Redline's data.",
+      "case": "Davidow v. Inwood North Professional Group-Phase I"
+    },
+    {
+      "text": "268 S.W.3d 51",
+      "name": "Forest Oil Corp. v. McAllen",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Forest Oil Corp. v. McAllen, 268 S.W.3d 51 (Tex. 2008). No overruling found in Redline's data.",
+      "case": "Forest Oil Corp. v. McAllen"
+    },
+    {
+      "text": "341 S.W.3d 323",
+      "name": "Italian Cowboy Partners, Ltd. v. Prudential Ins. Co. of Am",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Italian Cowboy Partners, Ltd. v. Prudential Insurance Co. of America, 341 S.W.3d 323 (Tex. 2011). No overruling found in Redline's data.",
+      "case": "Italian Cowboy Partners, Ltd. v. Prudential Insurance Co. of America"
+    },
+    {
+      "text": "896 S.W.2d at 161",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Prudential Insurance Co. of America v. Jefferson Associates, Ltd., 896 S.W.2d 156 (Tex. 1995). No overruling found in Redline's data.",
+      "case": "Prudential Insurance Co. of America v. Jefferson Associates, Ltd."
+    }
+  ],
+  "judge": {},
+  "words": 580
+}

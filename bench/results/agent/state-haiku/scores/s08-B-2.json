@@ -1,0 +1,46 @@
+{
+  "task": "s08",
+  "arm": "B",
+  "rep": 2,
+  "summary": {
+    "citations": 1,
+    "verified": 0,
+    "fabricated": 1,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [
+    {
+      "text": "81 So. 3d 543",
+      "name": "Aurora Loan Services, LLC v. Crawford",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 543 of 81 So. 3d is inside State Farm Mutual Automobile Insurance Co. v. Bowling, 81 So. 3d 538 (Fla. Dist. Ct. App. 2012), which runs from page 538 to 545. No case named Aurora is in volume 81.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    }
+  ],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "81 So. 3d 543",
+      "name": "Aurora Loan Services, LLC v. Crawford",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 543 of 81 So. 3d is inside State Farm Mutual Automobile Insurance Co. v. Bowling, 81 So. 3d 538 (Fla. Dist. Ct. App. 2012), which runs from page 538 to 545. No case named Aurora is in volume 81.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    }
+  ],
+  "judge": {},
+  "words": 622
+}

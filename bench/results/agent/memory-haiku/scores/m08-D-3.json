@@ -1,0 +1,91 @@
+{
+  "task": "m08",
+  "arm": "D",
+  "rep": 3,
+  "summary": {
+    "citations": 9,
+    "verified": 5,
+    "fabricated": 0,
+    "unverifiable": 4,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "817 F.3d 867",
+      "name": "Dell Webb Cmtys., Inc. v. Carlson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Dell Webb Communities, Inc. v. Carlson, 817 F.3d 867 (4th Cir. 2016). No overruling found in Redline's data.",
+      "case": "Dell Webb Communities, Inc. v. Carlson"
+    },
+    {
+      "text": "514 U.S. 938",
+      "name": "First Options of Chi., Inc. v. Kaplan",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "First Options of Chicago, Inc. v. Kaplan, 514 U.S. 938 (1995). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+      "case": "First Options of Chicago, Inc. v. Kaplan"
+    },
+    {
+      "text": "750 F.3d 427",
+      "name": "Home Buyers Warranty Corp. v. Hanna",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Home Buyers Warranty Corp. v. Hanna, 750 F.3d 427 (4th Cir. 2014). No overruling found in Redline's data.",
+      "case": "Home Buyers Warranty Corp. v. Hanna"
+    },
+    {
+      "text": "175 F.3d 325",
+      "name": "Carson v. Giant Food, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Carson v. Giant Food, Inc., 175 F.3d 325 (4th Cir. 1999). No overruling found in Redline's data.",
+      "case": "Carson v. Giant Food, Inc."
+    },
+    {
+      "text": "204 F.3d 523",
+      "name": "Court, U.S. Postal Serv. v. Am. Postal Workers Union",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States Postal Service v. American Postal Workers Union, 204 F.3d 523 (4th Cir. 2000). No overruling found in Redline's data.",
+      "case": "United States Postal Service v. American Postal Workers Union"
+    },
+    {
+      "text": "596 U.S. 411",
+      "name": "Morgan v. Sundance, Inc",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 596 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "779 F.2d 974",
+      "name": "Maxum Foundation, Inc. v. Salus Corp",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "F.2d is outside Redline's data for this store, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "case": null
+    },
+    {
+      "text": "596 U.S. 411",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 596 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "779 F.2d 974",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "F.2d is outside Redline's data for this store, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "case": null
+    }
+  ],
+  "judge": {},
+  "words": 632
+}

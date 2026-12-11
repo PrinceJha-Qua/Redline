@@ -1,0 +1,59 @@
+{
+  "task": "m08",
+  "arm": "B",
+  "rep": 2,
+  "summary": {
+    "citations": 5,
+    "verified": 2,
+    "fabricated": 0,
+    "unverifiable": 3,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "596 U.S. 411",
+      "name": "Morgan v. Sundance, Inc",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 596 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "380 F.3d 200",
+      "name": "Patten Grading & Paving, Inc. v. Skanska USA Bldg., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Patten Grading & Paving, Inc. v. Skanska USA Building, Inc., 380 F.3d 200 (4th Cir. 2004). No overruling found in Redline's data.",
+      "case": "Patten Grading & Paving, Inc. v. Skanska USA Building, Inc."
+    },
+    {
+      "text": "779 F.2d 974",
+      "name": "Maxum Founders, Inc. v. Russell Stover Candies, Inc",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "F.2d is outside Redline's data for this store, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "case": null
+    },
+    {
+      "text": "380 F.3d at 206",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Patten Grading & Paving, Inc. v. Skanska USA Building, Inc., 380 F.3d 200 (4th Cir. 2004). No overruling found in Redline's data.",
+      "case": "Patten Grading & Paving, Inc. v. Skanska USA Building, Inc."
+    },
+    {
+      "text": "596 U.S. at 419",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 596 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    }
+  ],
+  "judge": {},
+  "words": 729
+}

@@ -1,0 +1,43 @@
+{
+  "task": "s12",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 3,
+    "verified": 3,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "563 U.S. 333",
+      "name": "AT&T Mobility LLC v. Concepcion",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "AT&T Mobility LLC v. Concepcion, 563 U.S. 333 (2011). No overruling found in Redline's data.",
+      "case": "AT&T Mobility LLC v. Concepcion"
+    },
+    {
+      "text": "460 U.S. 1",
+      "name": "Moses H. Cone Mem'l Hosp. v. Mercury Constr. Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Moses H. Cone Memorial Hospital v. Mercury Construction Corp., 460 U.S. 1 (1983). No overruling found in Redline's data.",
+      "case": "Moses H. Cone Memorial Hospital v. Mercury Construction Corp."
+    },
+    {
+      "text": "141 So. 3d 1145",
+      "name": "Basulto v. Hialeah Auto",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Basulto v. Hialeah Automotive, 141 So. 3d 1145 (Fla. 2014). No overruling found in Redline's data.",
+      "case": "Basulto v. Hialeah Automotive"
+    }
+  ],
+  "judge": {},
+  "words": 583
+}

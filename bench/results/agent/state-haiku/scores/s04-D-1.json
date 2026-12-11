@@ -1,0 +1,35 @@
+{
+  "task": "s04",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 2,
+    "verified": 2,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "68 N.Y.2d 320",
+      "name": "Alvarez v. Prospect Hospital",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Alvarez v. Prospect Hospital, 68 N.Y.2d 320 (N.Y. 1986). No overruling found in Redline's data.",
+      "case": "Alvarez v. Prospect Hospital"
+    },
+    {
+      "text": "49 N.Y.2d 557",
+      "name": "Zuckerman v. City of New York",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Zuckerman v. City of New York, 49 N.Y.2d 557 (N.Y. 1980). No overruling found in Redline's data.",
+      "case": "Zuckerman v. City of New York"
+    }
+  ],
+  "judge": {},
+  "words": 567
+}

@@ -1,0 +1,99 @@
+{
+  "task": "s14",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 10,
+    "verified": 10,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "221 S.W.3d 569",
+      "name": "Moki Mac River Expeditions v. Drugg",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Moki Mac River Expeditions v. Drugg, 221 S.W.3d 569 (Tex. 2007). No overruling found in Redline's data.",
+      "case": "Moki Mac River Expeditions v. Drugg"
+    },
+    {
+      "text": "571 U.S. 277",
+      "name": "Walden v. Fiore",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Walden v. Fiore, 571 U.S. 277 (2014). No overruling found in Redline's data.",
+      "case": "Walden v. Fiore"
+    },
+    {
+      "text": "471 U.S. 462",
+      "name": "Burger King Corp. v. Rudzewicz",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Burger King Corp. v. Rudzewicz, 471 U.S. 462 (1985). No overruling found in Redline's data.",
+      "case": "Burger King Corp. v. Rudzewicz"
+    },
+    {
+      "text": "466 U.S. 408",
+      "name": "Helicopteros Nacionales de Colombia, S.A. v. Hall",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Helicopteros Nacionales de Colombia, S. A. v. Hall, 466 U.S. 408 (1984). No overruling found in Redline's data.",
+      "case": "Helicopteros Nacionales de Colombia, S. A. v. Hall"
+    },
+    {
+      "text": "571 U.S. at 285",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Walden v. Fiore, 571 U.S. 277 (2014). No overruling found in Redline's data.",
+      "case": "Walden v. Fiore"
+    },
+    {
+      "text": "221 S.W.3d at 575",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Moki Mac River Expeditions v. Drugg, 221 S.W.3d 569 (Tex. 2007). No overruling found in Redline's data.",
+      "case": "Moki Mac River Expeditions v. Drugg"
+    },
+    {
+      "text": "221 S.W.3d at 575",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Moki Mac River Expeditions v. Drugg, 221 S.W.3d 569 (Tex. 2007). No overruling found in Redline's data.",
+      "case": "Moki Mac River Expeditions v. Drugg"
+    },
+    {
+      "text": "571 U.S. at 289",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Walden v. Fiore, 571 U.S. 277 (2014). No overruling found in Redline's data.",
+      "case": "Walden v. Fiore"
+    },
+    {
+      "text": "444 U.S. 286",
+      "name": "World-Wide Volkswagen Corp. v. Woodson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "World-Wide Volkswagen Corp. v. Woodson, 444 U.S. 286 (1980). No overruling found in Redline's data.",
+      "case": "World-Wide Volkswagen Corp. v. Woodson"
+    },
+    {
+      "text": "221 S.W.3d at 585",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Moki Mac River Expeditions v. Drugg, 221 S.W.3d 569 (Tex. 2007). No overruling found in Redline's data.",
+      "case": "Moki Mac River Expeditions v. Drugg"
+    }
+  ],
+  "judge": {},
+  "words": 519
+}

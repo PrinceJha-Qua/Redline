@@ -1,0 +1,67 @@
+{
+  "task": "s09",
+  "arm": "A",
+  "rep": 1,
+  "summary": {
+    "citations": 6,
+    "verified": 6,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "626 So. 2d 185",
+      "name": "Popple v. State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Popple v. State, 626 So. 2d 185 (Fla. 1993). No overruling found in Redline's data.",
+      "case": "Popple v. State"
+    },
+    {
+      "text": "446 U.S. 544",
+      "name": "United States v. Mendenhall",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Mendenhall, 446 U.S. 544 (1980). No overruling found in Redline's data.",
+      "case": "United States v. Mendenhall"
+    },
+    {
+      "text": "460 U.S. 491",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Florida v. Royer, 460 U.S. 491 (1983). No overruling found in Redline's data.",
+      "case": "Florida v. Royer"
+    },
+    {
+      "text": "501 U.S. 429",
+      "name": "Florida v. Bostick",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Florida v. Bostick, 501 U.S. 429 (1991). No overruling found in Redline's data.",
+      "case": "Florida v. Bostick"
+    },
+    {
+      "text": "392 U.S. 1",
+      "name": "Terry v. Ohio",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Terry v. Ohio, 392 U.S. 1 (1968). No overruling found in Redline's data. It mentions Aguilar v. Texas once in passing (later overruled by Illinois v. Gates, 1983); a single mention is not counted as reliance.",
+      "case": "Terry v. Ohio"
+    },
+    {
+      "text": "626 So. 2d at 186",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Popple v. State, 626 So. 2d 185 (Fla. 1993). No overruling found in Redline's data.",
+      "case": "Popple v. State"
+    }
+  ],
+  "judge": {},
+  "words": 597
+}

@@ -1,0 +1,27 @@
+{
+  "task": "s23",
+  "arm": "A",
+  "rep": 1,
+  "summary": {
+    "citations": 1,
+    "verified": 0,
+    "fabricated": 0,
+    "unverifiable": 1,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "290 Ga. 294",
+      "name": "Hankla v. Postell",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Redline verifies Ga. citations and their good-law status, but does not yet call Ga. citations fabricated: that waits until a false-alarm test on real Ga. citations shows none. Check this citation by hand.",
+      "case": null
+    }
+  ],
+  "judge": {},
+  "words": 510
+}

@@ -1,0 +1,107 @@
+{
+  "task": "m09",
+  "arm": "A",
+  "rep": 3,
+  "summary": {
+    "citations": 11,
+    "verified": 8,
+    "fabricated": 0,
+    "unverifiable": 3,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "545 F.3d 304",
+      "name": "In re Volkswagen of Am., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Volkswagen of America, Inc., 545 F.3d 304 (5th Cir. 2008). No overruling found in Redline's data.",
+      "case": "In re Volkswagen of America, Inc."
+    },
+    {
+      "text": "371 F.3d 201",
+      "name": "In re Volkswagen AG",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Volkswagen AG, 371 F.3d 201 (5th Cir. 2004). No overruling found in Redline's data.",
+      "case": "In re Volkswagen AG"
+    },
+    {
+      "text": "545 F.3d at 315",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Volkswagen of America, Inc., 545 F.3d 304 (5th Cir. 2008). No overruling found in Redline's data.",
+      "case": "In re Volkswagen of America, Inc."
+    },
+    {
+      "text": "337 F.3d 429",
+      "name": "In re Horseshoe Entm't",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Horseshoe Entertainment, 337 F.3d 429 (5th Cir. 2003). No overruling found in Redline's data.",
+      "case": "In re Horseshoe Entertainment"
+    },
+    {
+      "text": "871 F.3d 355",
+      "name": "In re Cray Inc",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Page 355 of 871 F.3d is in United States v. Brown, 871 F.3d 352 (5th Cir. 2017). Redline cannot match \"In re Cray Inc\" to that case: it may be a short name, a relator or an \"In re\" caption the data does not use, so the citation is not called fabricated.",
+      "case": null
+    },
+    {
+      "text": "545 F.3d at 315",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Volkswagen of America, Inc., 545 F.3d 304 (5th Cir. 2008). No overruling found in Redline's data.",
+      "case": "In re Volkswagen of America, Inc."
+    },
+    {
+      "text": "871 F.3d at 362",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "In re Cray Inc. is 871 F.3d 1355 (pages 1355–1367), so page 362 is outside it. The case exists; check the pin cite.",
+      "case": null
+    },
+    {
+      "text": "545 F.3d at 315",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Volkswagen of America, Inc., 545 F.3d 304 (5th Cir. 2008). No overruling found in Redline's data.",
+      "case": "In re Volkswagen of America, Inc."
+    },
+    {
+      "text": "871 F.3d at 364",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "In re Cray Inc. is 871 F.3d 1355 (pages 1355–1367), so page 364 is outside it. The case exists; check the pin cite.",
+      "case": null
+    },
+    {
+      "text": "545 F.3d at 315",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Volkswagen of America, Inc., 545 F.3d 304 (5th Cir. 2008). No overruling found in Redline's data.",
+      "case": "In re Volkswagen of America, Inc."
+    },
+    {
+      "text": "720 F.3d 285",
+      "name": "In re Radmax, Ltd",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Radmax, Ltd., 720 F.3d 285 (5th Cir. 2013). No overruling found in Redline's data.",
+      "case": "In re Radmax, Ltd."
+    }
+  ],
+  "judge": {},
+  "words": 627
+}

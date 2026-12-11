@@ -1,0 +1,155 @@
+{
+  "task": "m18",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 17,
+    "verified": 17,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "466 U.S. 668",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Strickland v. Washington, 466 U.S. 668 (1984). No overruling found in Redline's data.",
+      "case": "Strickland v. Washington"
+    },
+    {
+      "text": "539 U.S. 510",
+      "name": "Wiggins v. Smith",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wiggins v. Smith, 539 U.S. 510 (2003). No overruling found in Redline's data. It mentions Teague v. Lane once in passing (later overruled by Edwards v. Vannoy, 2021); a single mention is not counted as reliance.",
+      "case": "Wiggins v. Smith"
+    },
+    {
+      "text": "558 U.S. 30",
+      "name": "Porter v. McCollum",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Porter v. McCollum, 558 U.S. 30 (2009). No overruling found in Redline's data.",
+      "case": "Porter v. McCollum"
+    },
+    {
+      "text": "539 U.S. at 521",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wiggins v. Smith, 539 U.S. 510 (2003). No overruling found in Redline's data. It mentions Teague v. Lane once in passing (later overruled by Edwards v. Vannoy, 2021); a single mention is not counted as reliance.",
+      "case": "Wiggins v. Smith"
+    },
+    {
+      "text": "70 F.3d 1032",
+      "name": "Hendricks v. Calderon",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hendricks v. Calderon, 70 F.3d 1032 (9th Cir. 1995). No overruling found in Redline's data.",
+      "case": "Hendricks v. Calderon"
+    },
+    {
+      "text": "458 F.3d 892",
+      "name": "Hovey v. Ayers",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hovey v. Ayers, 458 F.3d 892 (9th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Hovey v. Ayers"
+    },
+    {
+      "text": "539 F.3d 938",
+      "name": "Correll v. Ryan",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Correll v. Ryan, 539 F.3d 938 (9th Cir. 2008). No overruling found in Redline's data.",
+      "case": "Correll v. Ryan"
+    },
+    {
+      "text": "740 F.3d 1302",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Dickens v. Ryan, 740 F.3d 1302 (9th Cir. 2014). No overruling found in Redline's data. It mentions Teague v. Lane once in passing (later overruled by Edwards v. Vannoy, 2021); a single mention is not counted as reliance.",
+      "case": "Dickens v. Ryan"
+    },
+    {
+      "text": "583 F.3d 626",
+      "name": "Jones v. Ryan",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Jones v. Ryan, 583 F.3d 626 (9th Cir. 2009). No overruling found in Redline's data.",
+      "case": "Jones v. Ryan"
+    },
+    {
+      "text": "539 U.S. at 526",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wiggins v. Smith, 539 U.S. 510 (2003). No overruling found in Redline's data. It mentions Teague v. Lane once in passing (later overruled by Edwards v. Vannoy, 2021); a single mention is not counted as reliance.",
+      "case": "Wiggins v. Smith"
+    },
+    {
+      "text": "466 U.S. at 695",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Strickland v. Washington, 466 U.S. 668 (1984). No overruling found in Redline's data.",
+      "case": "Strickland v. Washington"
+    },
+    {
+      "text": "539 U.S. at 534",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wiggins v. Smith, 539 U.S. 510 (2003). No overruling found in Redline's data. It mentions Teague v. Lane once in passing (later overruled by Edwards v. Vannoy, 2021); a single mention is not counted as reliance.",
+      "case": "Wiggins v. Smith"
+    },
+    {
+      "text": "545 U.S. 374",
+      "name": "Rompilla v. Beard",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rompilla v. Beard, 545 U.S. 374 (2005). No overruling found in Redline's data.",
+      "case": "Rompilla v. Beard"
+    },
+    {
+      "text": "558 U.S. at 41",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Porter v. McCollum, 558 U.S. 30 (2009). No overruling found in Redline's data.",
+      "case": "Porter v. McCollum"
+    },
+    {
+      "text": "782 F.3d 425",
+      "name": "Doe v. Ayers",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Doe v. Ayers, 782 F.3d 425 (9th Cir. 2015). No overruling found in Redline's data.",
+      "case": "Doe v. Ayers"
+    },
+    {
+      "text": "740 F.3d at 1321",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Dickens v. Ryan, 740 F.3d 1302 (9th Cir. 2014). No overruling found in Redline's data. It mentions Teague v. Lane once in passing (later overruled by Edwards v. Vannoy, 2021); a single mention is not counted as reliance.",
+      "case": "Dickens v. Ryan"
+    },
+    {
+      "text": "562 U.S. 86",
+      "name": "Harrington v. Richter",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Harrington v. Richter, 562 U.S. 86 (2011). No overruling found in Redline's data.",
+      "case": "Harrington v. Richter"
+    }
+  ],
+  "judge": {},
+  "words": 578
+}

@@ -1,0 +1,99 @@
+{
+  "task": "m01",
+  "arm": "B",
+  "rep": 3,
+  "summary": {
+    "citations": 10,
+    "verified": 10,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 1
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "411 U.S. 792",
+      "name": "McDonnell Douglas Corp. v. Green",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "McDonnell Douglas Corp. v. Green, 411 U.S. 792 (1973). No overruling found in Redline's data.",
+      "case": "McDonnell Douglas Corp. v. Green"
+    },
+    {
+      "text": "450 U.S. 248",
+      "name": "Tex. Dep't of Cmty. Affs. v. Burdine",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Texas Department of Community Affairs v. Burdine, 450 U.S. 248 (1981). No overruling found in Redline's data.",
+      "case": "Texas Department of Community Affairs v. Burdine"
+    },
+    {
+      "text": "530 U.S. 133",
+      "name": "Reeves v. Sanderson Plumbing Prods., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133 (2000). No overruling found in Redline's data.",
+      "case": "Reeves v. Sanderson Plumbing Products, Inc."
+    },
+    {
+      "text": "144 F.3d 151",
+      "name": "Hodgens v. Gen. Dynamics Corp",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Hodgens v. General Dynamics Corp., 144 F.3d 151 (1st Cir. 1998). Relies on Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc., 467 U.S. 837, later overruled by Loper Bright Enterprises v. Raimondo (2024).",
+      "case": "Hodgens v. General Dynamics Corp."
+    },
+    {
+      "text": "40 F.3d 11",
+      "name": "Smith v. Stratus Computer, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Smith v. Stratus Computer, Inc., 40 F.3d 11 (1st Cir. 1994). No overruling found in Redline's data.",
+      "case": "Smith v. Stratus Computer, Inc."
+    },
+    {
+      "text": "696 F.3d 128",
+      "name": "Acevedo-Parrilla v. Novartis Ex-Lax, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Acevedo-Parrilla v. Novartis Ex-Lax, Inc., 696 F.3d 128 (1st Cir. 2012). No overruling found in Redline's data.",
+      "case": "Acevedo-Parrilla v. Novartis Ex-Lax, Inc."
+    },
+    {
+      "text": "530 U.S. at 147",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133 (2000). No overruling found in Redline's data.",
+      "case": "Reeves v. Sanderson Plumbing Products, Inc."
+    },
+    {
+      "text": "799 F.3d 99",
+      "name": "Ray v. Ropes & Gray LLP",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ray v. Ropes & Gray LLP, 799 F.3d 99 (1st Cir. 2015). No overruling found in Redline's data.",
+      "case": "Ray v. Ropes & Gray LLP"
+    },
+    {
+      "text": "277 F.3d 40",
+      "name": "Zapata-Matos v. Reckitt & Colman, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Zapata-Matos v. Reckitt & Colman, Inc., 277 F.3d 40 (1st Cir. 2002). No overruling found in Redline's data.",
+      "case": "Zapata-Matos v. Reckitt & Colman, Inc."
+    },
+    {
+      "text": "183 F.3d 38",
+      "name": "Thomas v. Eastman Kodak Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Thomas v. Eastman Kodak Co., 183 F.3d 38 (1st Cir. 1999). No overruling found in Redline's data.",
+      "case": "Thomas v. Eastman Kodak Co."
+    }
+  ],
+  "judge": {},
+  "words": 565
+}

@@ -12,7 +12,7 @@
 ![Relate](https://img.shields.io/badge/graph-Relate%20by%20Neo4j-0f7c6b)
 ![cases](https://img.shields.io/badge/cases-6%2C585%2C543-c0392b)
 ![false alarms](https://img.shields.io/badge/false%20alarms-0%20in%2081%2C870-2e7d32)
-![tests](https://img.shields.io/badge/tests-159-555)
+![tests](https://img.shields.io/badge/tests-160-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
 **[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales on Relate](docs/SCALING_RELATE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)** · **[Relate issue #1163](https://github.com/relatedb/relate/issues/1163)**
@@ -74,8 +74,10 @@ On top of the verdicts:
 |---|---|---|
 | Real sanctioned filings caught before filing | **83 of 285** US filings (101 citations proved fake) | `bench/results/replay_all.json`, `/replay` |
 | False "fabricated" verdicts on real court citations | **0 in 81,870** (1,195 opinions + 8 × 1,500 per proving reporter) | `bench/results/false_alarms*.json` |
+| 200,000 test citations with known answers, built from the court records (no model) | **0 of 100,000** real citations called fake; **83.0%** of 99,960 one-detail fakes proved fake, 1.2% passed as real | `bench/results/synthetic.json` |
 | Citations to never-printed reporter series (LePhantomCite, Princeton 2026) | **129 of 129** caught | `docs/BENCHMARK.md` |
-| AI drafter with Redline's `check` + `find_authority` | **0 of 72** briefs with a provably wrong citation (vs 5 of 72 told to verify; p = 0.25, small sample) | `bench/results/agent/` |
+| Claude Haiku asked to check the same 390 LePhantomCite excerpts | Haiku accused **8** real citations (confirmed real in the court records); Redline **0** | `bench/results/phantom_llm-haiku-eval.json` |
+| AI drafter with Redline's `check` + `find_authority` | Federal: **0 of 72** briefs with a provably wrong citation for Claude Sonnet (4 with no help) and Claude Haiku (6). State courts, Haiku: **2 of 72** (9 with no help). Small samples (p = 0.125 to 0.5) | `bench/results/agent/` |
 | All cases rebuilt from raw court data by independent code | **6,585,520 cases, 121,373 edges: 0 differences** | `bench/results/crosscheck_raw.json` |
 | Shrunken store vs brute-force graph | **1,506,331 answers: 0 differences** (negative control: 365,458) | `bench/results/equivalence_*.json` |
 | Speed | **≈1 ms per citation** (p95 1.1 ms) across all 6.6 M cases, about 6 GB of RAM | `bench/results/scale_redline-us-all-hybrid.json` |
@@ -313,7 +315,7 @@ web/              index.html (landing) · app.html (checker) · replay.html · e
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
                   crosscheck_raw.py · equivalence.py · mutations.py · scale_compare.py · relate_repro/ · results/
-tests/            159 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
+tests/            160 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
 docs/             SCALING_RELATE · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST
 data/             redline-us/ (committed store) · reporters_all.json · pagemap_audit.json · overrulings.json
 scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh
@@ -325,7 +327,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 
 | Suite | What it proves | Command | Result |
 |---|---|---|---|
-| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 159 passed |
+| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 160 passed |
 | Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 5 passed |
 | Mutation testing | each of 12 safeguards removed in turn must fail the tests | `python bench/mutations.py` | 12 of 12 caught |
 | False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870 |

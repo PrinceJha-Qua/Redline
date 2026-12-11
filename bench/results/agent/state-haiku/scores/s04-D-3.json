@@ -1,0 +1,70 @@
+{
+  "task": "s04",
+  "arm": "D",
+  "rep": 3,
+  "summary": {
+    "citations": 4,
+    "verified": 3,
+    "fabricated": 1,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [
+    {
+      "text": "83 A.D.2d 18",
+      "name": "Stukas v. Streiter",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 18 of 83 A.D.2d is inside Dazzo v. Meyers, 83 A.D.2d 14 (N.Y. App. Div. 1981), which runs from page 14 to 24. No case named Stukas is in volume 83.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    }
+  ],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "68 N.Y.2d 320",
+      "name": "Alvarez v. Prospect Hosp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Alvarez v. Prospect Hospital, 68 N.Y.2d 320 (N.Y. 1986). No overruling found in Redline's data.",
+      "case": "Alvarez v. Prospect Hospital"
+    },
+    {
+      "text": "49 N.Y.2d 557",
+      "name": "Zuckerman v. City of New York",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Zuckerman v. City of New York, 49 N.Y.2d 557 (N.Y. 1980). No overruling found in Redline's data.",
+      "case": "Zuckerman v. City of New York"
+    },
+    {
+      "text": "83 A.D.2d 18",
+      "name": "Stukas v. Streiter",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 18 of 83 A.D.2d is inside Dazzo v. Meyers, 83 A.D.2d 14 (N.Y. App. Div. 1981), which runs from page 14 to 24. No case named Stukas is in volume 83.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    },
+    {
+      "text": "83 A.D.3d 18",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Stukas v. Streiter, 83 A.D.3d 18 (N.Y. App. Div. 2011). No overruling found in Redline's data.",
+      "case": "Stukas v. Streiter"
+    }
+  ],
+  "judge": {},
+  "words": 580
+}

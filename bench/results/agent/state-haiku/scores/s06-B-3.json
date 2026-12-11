@@ -1,0 +1,67 @@
+{
+  "task": "s06",
+  "arm": "B",
+  "rep": 3,
+  "summary": {
+    "citations": 6,
+    "verified": 6,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "58 N.Y.2d 293",
+      "name": "Murphy v. Am. Home Prods. Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Murphy v. American Home Products Corp., 58 N.Y.2d 293 (N.Y. 1983). No overruling found in Redline's data.",
+      "case": "Murphy v. American Home Products Corp."
+    },
+    {
+      "text": "69 N.Y.2d 329",
+      "name": "Sabetay v. Sterling Drug, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Sabetay v. Sterling Drug, Inc., 69 N.Y.2d 329 (N.Y. 1987). No overruling found in Redline's data.",
+      "case": "Sabetay v. Sterling Drug, Inc."
+    },
+    {
+      "text": "91 N.Y.2d 685",
+      "name": "Rooney v. Tyson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rooney v. Tyson, 91 N.Y.2d 685 (N.Y. 1998). No overruling found in Redline's data.",
+      "case": "Rooney v. Tyson"
+    },
+    {
+      "text": "96 N.Y.2d 312",
+      "name": "Lobosco v. N.Y. Tel. Co./NYNEX",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Lobosco v. New York Telephone Co./Nynex, 96 N.Y.2d 312 (N.Y. 2001). No overruling found in Redline's data.",
+      "case": "Lobosco v. New York Telephone Co./Nynex"
+    },
+    {
+      "text": "96 N.Y.2d at 317",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Lobosco v. New York Telephone Co./Nynex, 96 N.Y.2d 312 (N.Y. 2001). No overruling found in Redline's data.",
+      "case": "Lobosco v. New York Telephone Co./Nynex"
+    },
+    {
+      "text": "69 N.Y.2d at 336",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Sabetay v. Sterling Drug, Inc., 69 N.Y.2d 329 (N.Y. 1987). No overruling found in Redline's data.",
+      "case": "Sabetay v. Sterling Drug, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 543
+}

@@ -4,10 +4,11 @@ Language models invent case citations. Redline gives a model two things it lacks
 - a check it cannot argue with: every citation is looked up in a graph of US case law
 - a source of real authority to cite instead of memory
 
-In our agent experiment (`docs/BENCHMARK.md`), Claude drafting with Redline's check and
+In our agent experiment (`docs/BENCHMARK.md`), Claude Sonnet drafting with Redline's check and
 `find_authority` produced **0 of 72 briefs** with a provably wrong citation. With no help it was 4 of
-72; told to verify every citation, 5 of 72; with the check alone, 2 of 72. The sample is small (p = 0.25
-against "told to verify"), so read it as a direction, not a proof.
+72; told to verify every citation, 5 of 72. Claude Haiku: 6 of 72 with no help, 4 of 72 told to verify,
+**0 of 72** with Redline. The samples are small (p = 0.25 against "told to verify"), so read them as a
+direction, not a proof.
 
 Redline offers the same operations three ways:
 

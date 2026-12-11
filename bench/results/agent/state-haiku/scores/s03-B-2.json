@@ -1,0 +1,27 @@
+{
+  "task": "s03",
+  "arm": "B",
+  "rep": 2,
+  "summary": {
+    "citations": 1,
+    "verified": 1,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "79 N.Y.2d 955",
+      "name": "Gaddy v. Eyler",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gaddy v. Eyler, 79 N.Y.2d 955 (N.Y. 1992). No overruling found in Redline's data.",
+      "case": "Gaddy v. Eyler"
+    }
+  ],
+  "judge": {},
+  "words": 544
+}

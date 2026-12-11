@@ -1,0 +1,2785 @@
+{
+  "benchmark": "Synthetic citations with known answers, from the raw CAP metadata (bench/synthetic.py)",
+  "store": "data/packs/redline-us-all-hybrid",
+  "seed": 7,
+  "per_reporter": 10000,
+  "summary": {
+    "real": 100000,
+    "real_false_alarms": 0,
+    "real_verified": 99996,
+    "real_unverifiable": 4,
+    "fakes": 99960,
+    "fakes_caught": 82923,
+    "fakes_caught_rate": 0.8296,
+    "by_kind": {
+      "real": {
+        "n": 100000,
+        "fabricated": 0,
+        "unverifiable": 4,
+        "verified": 99996
+      },
+      "wrong_page": {
+        "n": 16660,
+        "fabricated": 12197,
+        "unverifiable": 4160,
+        "verified": 303
+      },
+      "wrong_volume": {
+        "n": 16660,
+        "fabricated": 11436,
+        "unverifiable": 5012,
+        "verified": 212
+      },
+      "swapped_name": {
+        "n": 16660,
+        "fabricated": 12480,
+        "unverifiable": 3811,
+        "verified": 369
+      },
+      "invented_name": {
+        "n": 16660,
+        "fabricated": 13524,
+        "unverifiable": 2849,
+        "verified": 287
+      },
+      "phantom_series": {
+        "n": 16660,
+        "fabricated": 16628,
+        "unverifiable": 32,
+        "verified": 0
+      },
+      "impossible_year": {
+        "n": 16660,
+        "fabricated": 16658,
+        "unverifiable": 2,
+        "verified": 0
+      },
+      "wrong_year": {
+        "n": 16660,
+        "fabricated": 43,
+        "unverifiable": 0,
+        "verified": 16617
+      }
+    },
+    "wrong_year_warned": 16617,
+    "unverifiable_why": {
+      "impossible_year outside_coverage": 2,
+      "invented_name other": 48,
+      "invented_name unaudited_volume": 2801,
+      "phantom_series outside_coverage": 32,
+      "real after_coverage": 1,
+      "real outside_coverage": 3,
+      "swapped_name other": 1149,
+      "swapped_name unaudited_volume": 2662,
+      "wrong_page no_readable_name": 51,
+      "wrong_page other": 1508,
+      "wrong_page outside_coverage": 1,
+      "wrong_page unaudited_volume": 2600,
+      "wrong_volume after_last_opinion": 432,
+      "wrong_volume no_readable_name": 79,
+      "wrong_volume other": 1786,
+      "wrong_volume unaudited_volume": 2715
+    },
+    "citations_checked": 216620,
+    "check_seconds": 1561.5,
+    "ms_per_citation": 7.208,
+    "wall_seconds": 1687.9
+  },
+  "by_reporter": {
+    "A.D.": {
+      "cases_in_pool": 239168,
+      "build_seconds": 9.7,
+      "check_seconds": 208.5,
+      "kinds": {
+        "real": {
+          "VERIFIED": 10000,
+          "n": 10000
+        },
+        "wrong_page": {
+          "UNVERIFIABLE": 657,
+          "why:unaudited_volume": 426,
+          "n": 1666,
+          "FABRICATED": 922,
+          "VERIFIED": 87,
+          "why:other": 230,
+          "why:outside_coverage": 1
+        },
+        "wrong_volume": {
+          "FABRICATED": 850,
+          "n": 1666,
+          "UNVERIFIABLE": 757,
+          "why:other": 221,
+          "VERIFIED": 59,
+          "why:unaudited_volume": 437,
+          "why:after_last_opinion": 99
+        },
+        "swapped_name": {
+          "VERIFIED": 87,
+          "n": 1666,
+          "FABRICATED": 957,
+          "UNVERIFIABLE": 622,
+          "why:other": 190,
+          "why:unaudited_volume": 432
+        },
+        "invented_name": {
+          "FABRICATED": 1084,
+          "n": 1666,
+          "UNVERIFIABLE": 513,
+          "why:unaudited_volume": 513,
+          "VERIFIED": 69
+        },
+        "phantom_series": {
+          "FABRICATED": 1661,
+          "n": 1666,
+          "UNVERIFIABLE": 5,
+          "why:outside_coverage": 5
+        },
+        "impossible_year": {
+          "FABRICATED": 1666,
+          "n": 1666
+        },
+        "wrong_year": {
+          "VERIFIED": 1623,
+          "n": 1666,
+          "warned": 1623,
+          "FABRICATED": 43
+        }
+      }
+    },
+    "A.D.2d": {
+      "cases_in_pool": 282582,
+      "build_seconds": 22.1,
+      "check_seconds": 195.5,
+      "kinds": {
+        "real": {
+          "VERIFIED": 9998,
+          "n": 10000,
+          "UNVERIFIABLE": 2,
+          "why:outside_coverage": 2
+        },
+        "wrong_page": {
+          "FABRICATED": 1272,
+          "n": 1666,
+          "UNVERIFIABLE": 370,
+          "why:unaudited_volume": 176,
+          "why:other": 194,
+          "VERIFIED": 24
+        },
+        "wrong_volume": {
+          "FABRICATED": 1114,
+          "n": 1666,
+          "UNVERIFIABLE": 531,
+          "why:unaudited_volume": 237,
+          "why:other": 210,
+          "why:after_last_opinion": 84,
+          "VERIFIED": 21
+        },
+        "swapped_name": {
+          "FABRICATED": 1271,
+          "n": 1666,
+          "UNVERIFIABLE": 362,
+          "why:other": 162,
+          "why:unaudited_volume": 200,
+          "VERIFIED": 33
+        },
+        "invented_name": {
+          "UNVERIFIABLE": 212,
+          "why:unaudited_volume": 212,
+          "n": 1666,
+          "FABRICATED": 1411,
+          "VERIFIED": 43
+        },
+        "phantom_series": {
+          "FABRICATED": 1665,
+          "n": 1666,
+          "UNVERIFIABLE": 1,
+          "why:outside_coverage": 1
+        },
+        "impossible_year": {
+          "FABRICATED": 1665,
+          "n": 1666,
+          "UNVERIFIABLE": 1,
+          "why:outside_coverage": 1
+        },
+        "wrong_year": {
+          "VERIFIED": 1666,
+          "n": 1666,
+          "warned": 1666
+        }
+      }
+    },
+    "A.D.3d": {
+      "cases_in_pool": 132770,
+      "build_seconds": 9.7,
+      "check_seconds": 190.8,
+      "kinds": {
+        "real": {
+          "VERIFIED": 9999,
+          "n": 10000,
+          "UNVERIFIABLE": 1,
+          "why:outside_coverage": 1
+        },
+        "wrong_page": {
+          "FABRICATED": 1434,
+          "n": 1666,
+          "UNVERIFIABLE": 205,
+          "why:other": 193,
+          "VERIFIED": 27,
+          "why:unaudited_volume": 12
+        },
+        "wrong_volume": {
+          "FABRICATED": 1241,
+          "n": 1666,
+          "UNVERIFIABLE": 409,
+          "why:other": 235,
+          "why:after_last_opinion": 163,
+          "why:unaudited_volume": 11,
+          "VERIFIED": 16
+        },
+        "swapped_name": {
+          "FABRICATED": 1471,
+          "n": 1666,
+          "UNVERIFIABLE": 173,
+          "why:other": 161,
+          "why:unaudited_volume": 12,
+          "VERIFIED": 22
+        },
+        "invented_name": {
+          "FABRICATED": 1637,
+          "n": 1666,
+          "VERIFIED": 21,
+          "UNVERIFIABLE": 8,
+          "why:unaudited_volume": 8
+        },
+        "phantom_series": {
+          "FABRICATED": 1662,
+          "n": 1666,
+          "UNVERIFIABLE": 4,
+          "why:outside_coverage": 4
+        },
+        "impossible_year": {
+          "FABRICATED": 1666,
+          "n": 1666
+        },
+        "wrong_year": {
+          "VERIFIED": 1666,
+          "n": 1666,
+          "warned": 1666
+        }
+      }
+    },
+    "F. Supp. 2d": {
+      "cases_in_pool": 114896,
+      "build_seconds": 20.8,
+      "check_seconds": 164.8,
+      "kinds": {
+        "real": {
+          "VERIFIED": 10000,
+          "n": 10000
+        },
+        "wrong_page": {
+          "UNVERIFIABLE": 125,
+          "why:other": 108,
+          "n": 1666,
+          "FABRICATED": 1519,
+          "VERIFIED": 22,
+          "why:unaudited_volume": 13,
+          "why:no_readable_name": 4
+        },
+        "wrong_volume": {
+          "UNVERIFIABLE": 108,
+          "why:other": 87,
+          "n": 1666,
+          "FABRICATED": 1527,
+          "why:after_last_opinion": 6,
+          "VERIFIED": 31,
+          "why:unaudited_volume": 12,
+          "why:no_readable_name": 3
+        },
+        "swapped_name": {
+          "FABRICATED": 1540,
+          "n": 1666,
+          "UNVERIFIABLE": 93,
+          "why:unaudited_volume": 15,
+          "VERIFIED": 33,
+          "why:other": 78
+        },
+        "invented_name": {
+          "FABRICATED": 1620,
+          "n": 1666,
+          "UNVERIFIABLE": 17,
+          "why:unaudited_volume": 17,
+          "VERIFIED": 29
+        },
+        "phantom_series": {
+          "FABRICATED": 1664,
+          "n": 1666,
+          "UNVERIFIABLE": 2,
+          "why:outside_coverage": 2
+        },
+        "impossible_year": {
+          "FABRICATED": 1666,
+          "n": 1666
+        },
+        "wrong_year": {
+          "VERIFIED": 1666,
+          "n": 1666,
+          "warned": 1666
+        }
+      }
+    },
+    "F.3d": {
+      "cases_in_pool": 140538,
+      "build_seconds": 24.0,
+      "check_seconds": 143.2,
+      "kinds": {
+        "real": {
+          "VERIFIED": 9999,
+          "n": 10000,
+          "UNVERIFIABLE": 1,
+          "why:after_coverage": 1
+        },
+        "wrong_page": {
+          "VERIFIED": 26,
+          "n": 1666,
+          "FABRICATED": 1362,
+          "UNVERIFIABLE": 278,
+          "why:unaudited_volume": 186,
+          "why:other": 89,
+          "why:no_readable_name": 3
+        },
+        "wrong_volume": {
+          "FABRICATED": 1351,
+          "n": 1666,
+          "UNVERIFIABLE": 291,
+          "why:unaudited_volume": 206,
+          "why:other": 79,
+          "VERIFIED": 24,
+          "why:no_readable_name": 4,
+          "why:after_last_opinion": 2
+        },
+        "swapped_name": {
+          "FABRICATED": 1401,
+          "n": 1666,
+          "UNVERIFIABLE": 233,
+          "why:unaudited_volume": 177,
+          "VERIFIED": 32,
+          "why:other": 56
+        },
+        "invented_name": {
+          "FABRICATED": 1463,
+          "n": 1666,
+          "UNVERIFIABLE": 170,
+          "why:unaudited_volume": 170,
+          "VERIFIED": 33
+        },
+        "phantom_series": {
+          "FABRICATED": 1660,
+          "n": 1666,
+          "UNVERIFIABLE": 6,
+          "why:outside_coverage": 6
+        },
+        "impossible_year": {
+          "FABRICATED": 1665,
+          "n": 1666,
+          "UNVERIFIABLE": 1,
+          "why:outside_coverage": 1
+        },
+        "wrong_year": {
+          "VERIFIED": 1666,
+          "n": 1666,
+          "warned": 1666
+        }
+      }
+    },
+    "Ga. App.": {
+      "cases_in_pool": 99919,
+      "build_seconds": 6.2,
+      "check_seconds": 77.0,
+      "kinds": {
+        "real": {
+          "VERIFIED": 10000,
+          "n": 10000
+        },
+        "wrong_page": {
+          "FABRICATED": 1305,
+          "n": 1666,
+          "UNVERIFIABLE": 346,
+          "why:unaudited_volume": 266,
+          "why:other": 68,
+          "VERIFIED": 15,
+          "why:no_readable_name": 12
+        },
+        "wrong_volume": {
+          "UNVERIFIABLE": 328,
+          "why:after_last_opinion": 9,
+          "n": 1666,
+          "FABRICATED": 1327,
+          "why:other": 65,
+          "why:unaudited_volume": 235,
+          "why:no_readable_name": 19,
+          "VERIFIED": 11
+        },
+        "swapped_name": {
+          "VERIFIED": 34,
+          "n": 1666,
+          "FABRICATED": 1359,
+          "UNVERIFIABLE": 273,
+          "why:unaudited_volume": 266,
+          "why:other": 7
+        },
+        "invented_name": {
+          "FABRICATED": 1379,
+          "n": 1666,
+          "UNVERIFIABLE": 279,
+          "why:unaudited_volume": 279,
+          "VERIFIED": 8
+        },
+        "phantom_series": {
+          "FABRICATED": 1666,
+          "n": 1666
+        },
+        "impossible_year": {
+          "FABRICATED": 1666,
+          "n": 1666
+        },
+        "wrong_year": {
+          "VERIFIED": 1666,
+          "n": 1666,
+          "warned": 1666
+        }
+      }
+    },
+    "So. 3d": {
+      "cases_in_pool": 134887,
+      "build_seconds": 12.0,
+      "check_seconds": 156.2,
+      "kinds": {
+        "real": {
+          "VERIFIED": 10000,
+          "n": 10000
+        },
+        "wrong_page": {
+          "FABRICATED": 1382,
+          "n": 1666,
+          "VERIFIED": 29,
+          "UNVERIFIABLE": 255,
+          "why:other": 213,
+          "why:unaudited_volume": 41,
+          "why:no_readable_name": 1
+        },
+        "wrong_volume": {
+          "FABRICATED": 1335,
+          "n": 1666,
+          "UNVERIFIABLE": 312,
+          "why:other": 273,
+          "VERIFIED": 19,
+          "why:unaudited_volume": 26,
+          "why:after_last_opinion": 8,
+          "why:no_readable_name": 5
+        },
+        "swapped_name": {
+          "FABRICATED": 1384,
+          "n": 1666,
+          "UNVERIFIABLE": 251,
+          "why:other": 213,
+          "why:unaudited_volume": 38,
+          "VERIFIED": 31
+        },
+        "invented_name": {
+          "FABRICATED": 1586,
+          "n": 1666,
+          "VERIFIED": 35,
+          "UNVERIFIABLE": 45,
+          "why:unaudited_volume": 45
+        },
+        "phantom_series": {
+          "FABRICATED": 1665,
+          "n": 1666,
+          "UNVERIFIABLE": 1,
+          "why:outside_coverage": 1
+        },
+        "impossible_year": {
+          "FABRICATED": 1666,
+          "n": 1666
+        },
+        "wrong_year": {
+          "VERIFIED": 1666,
+          "n": 1666,
+          "warned": 1666
+        }
+      }
+    },
+    "S.W.2d": {
+      "cases_in_pool": 204187,
+      "build_seconds": 10.6,
+      "check_seconds": 219.1,
+      "kinds": {
+        "real": {
+          "VERIFIED": 10000,
+          "n": 10000
+        },
+        "wrong_page": {
+          "FABRICATED": 790,
+          "n": 1666,
+          "UNVERIFIABLE": 860,
+          "why:other": 111,
+          "why:unaudited_volume": 748,
+          "VERIFIED": 16,
+          "why:no_readable_name": 1
+        },
+        "wrong_volume": {
+          "UNVERIFIABLE": 1029,
+          "why:unaudited_volume": 801,
+          "n": 1666,
+          "why:other": 227,
+          "FABRICATED": 630,
+          "VERIFIED": 7,
+          "why:after_last_opinion": 1
+        },
+        "swapped_name": {
+          "UNVERIFIABLE": 843,
+          "why:unaudited_volume": 771,
+          "n": 1666,
+          "FABRICATED": 810,
+          "VERIFIED": 13,
+          "why:other": 72
+        },
+        "invented_name": {
+          "FABRICATED": 842,
+          "n": 1666,
+          "UNVERIFIABLE": 806,
+          "why:unaudited_volume": 806,
+          "VERIFIED": 18
+        },
+        "phantom_series": {
+          "FABRICATED": 1660,
+          "n": 1666,
+          "UNVERIFIABLE": 6,
+          "why:outside_coverage": 6
+        },
+        "impossible_year": {
+          "FABRICATED": 1666,
+          "n": 1666
+        },
+        "wrong_year": {
+          "VERIFIED": 1666,
+          "n": 1666,
+          "warned": 1666
+        }
+      }
+    },
+    "S.W.3d": {
+      "cases_in_pool": 75421,
+      "build_seconds": 5.4,
+      "check_seconds": 171.0,
+      "kinds": {
+        "real": {
+          "VERIFIED": 10000,
+          "n": 10000
+        },
+        "wrong_page": {
+          "FABRICATED": 1350,
+          "n": 1666,
+          "VERIFIED": 32,
+          "UNVERIFIABLE": 284,
+          "why:other": 140,
+          "why:no_readable_name": 17,
+          "why:unaudited_volume": 127
+        },
+        "wrong_volume": {
+          "FABRICATED": 1265,
+          "n": 1666,
+          "UNVERIFIABLE": 384,
+          "why:other": 212,
+          "why:unaudited_volume": 134,
+          "why:no_readable_name": 29,
+          "VERIFIED": 17,
+          "why:after_last_opinion": 9
+        },
+        "swapped_name": {
+          "FABRICATED": 1395,
+          "n": 1666,
+          "UNVERIFIABLE": 219,
+          "why:other": 105,
+          "VERIFIED": 52,
+          "why:unaudited_volume": 114
+        },
+        "invented_name": {
+          "UNVERIFIABLE": 134,
+          "why:unaudited_volume": 134,
+          "n": 1666,
+          "FABRICATED": 1515,
+          "VERIFIED": 17
+        },
+        "phantom_series": {
+          "FABRICATED": 1663,
+          "n": 1666,
+          "UNVERIFIABLE": 3,
+          "why:outside_coverage": 3
+        },
+        "impossible_year": {
+          "FABRICATED": 1666,
+          "n": 1666
+        },
+        "wrong_year": {
+          "VERIFIED": 1666,
+          "n": 1666,
+          "warned": 1666
+        }
+      }
+    },
+    "U.S.": {
+      "cases_in_pool": 28994,
+      "build_seconds": 5.8,
+      "check_seconds": 35.4,
+      "kinds": {
+        "real": {
+          "VERIFIED": 10000,
+          "n": 10000
+        },
+        "wrong_page": {
+          "FABRICATED": 861,
+          "n": 1666,
+          "UNVERIFIABLE": 780,
+          "why:unaudited_volume": 605,
+          "why:other": 162,
+          "VERIFIED": 25,
+          "why:no_readable_name": 13
+        },
+        "wrong_volume": {
+          "FABRICATED": 796,
+          "n": 1666,
+          "UNVERIFIABLE": 863,
+          "why:unaudited_volume": 616,
+          "why:after_last_opinion": 51,
+          "why:other": 177,
+          "VERIFIED": 7,
+          "why:no_readable_name": 19
+        },
+        "swapped_name": {
+          "FABRICATED": 892,
+          "n": 1666,
+          "UNVERIFIABLE": 742,
+          "why:other": 105,
+          "why:unaudited_volume": 637,
+          "VERIFIED": 32
+        },
+        "invented_name": {
+          "FABRICATED": 987,
+          "n": 1666,
+          "UNVERIFIABLE": 665,
+          "why:unaudited_volume": 617,
+          "why:other": 48,
+          "VERIFIED": 14
+        },
+        "phantom_series": {
+          "FABRICATED": 1662,
+          "n": 1666,
+          "UNVERIFIABLE": 4,
+          "why:outside_coverage": 4
+        },
+        "impossible_year": {
+          "FABRICATED": 1666,
+          "n": 1666
+        },
+        "wrong_year": {
+          "VERIFIED": 1666,
+          "n": 1666,
+          "warned": 1666
+        }
+      }
+    }
+  },
+  "wrong_examples": {
+    "ad wrong_page": [
+      {
+        "text": "Standard Mail Order Co. v. Kaufman, 164 A.D. 910 (N.Y. App. Div. 1914)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 164 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Oppenheimer v. Billings, 145 A.D. 899 (N.Y. App. Div. 1911)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 145 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "People v. Fowler, 166 A.D. 924 (N.Y. App. Div. 1915)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 166 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Newitt v. Newitt, 281 A.D. 658 (N.Y. App. Div. 1953)",
+        "verdict": "VERIFIED",
+        "reason": "In re Brinn, 281 A.D. 658 (N.Y. App. Div. 1952). No overruling found in Redline's data."
+      },
+      {
+        "text": "In re Fales, 33 A.D. 157 (N.Y. App. Div. 1898)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 157 of 33 A.D. is in Haines v. Kinderhook & Hudson Railway, 33 A.D. 154 (N.Y. App. Div. 1898). Redline cannot match \"In re Fales\" to that case: it may be a short name, a relator or an \"In re\" cap"
+      },
+      {
+        "text": "Smetanka v. New York Central & Hudson River Railroad, 123 A.D. 925 (N.Y. App. Div. 1908)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 123 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "In re George, 239 A.D. 837 (N.Y. App. Div. 1933)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 837 of 239 A.D. is in Russo v. Muro, 239 A.D. 837 (N.Y. App. Div. 1933). Redline cannot match \"In re George\" to that case: it may be a short name, a relator or an \"In re\" caption the data does no"
+      },
+      {
+        "text": "Muzyka v. Kurewa, 243 A.D. 598 (N.Y. App. Div. 1935)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 243 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "ad wrong_volume": [
+      {
+        "text": "People ex rel. Wheeler v. City of New York, 126 A.D. 894 (N.Y. App. Div. 1910)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 894 of 126 A.D. is in Kissel v. St. Louis & San Francisco Railroad, 126 A.D. 894 (N.Y. App. Div. 1908). Redline cannot match \"People ex rel. Wheeler v. City of New York\" to that case: it may be a"
+      },
+      {
+        "text": "People ex rel. Miresi v. Murphy, 249 A.D. 441 (N.Y. App. Div. 1938)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 441 of 249 A.D. is in Bonham v. Coe, 249 A.D. 428 (N.Y. App. Div. 1937). Redline cannot match \"People ex rel. Miresi v. Murphy\" to that case: it may be a short name, a relator or an \"In re\" capti"
+      },
+      {
+        "text": "In re the Elimination of Grade Crossings of the New York Central Railroad, 281 A.D. 812 (N.Y. App. Div. 1946)",
+        "verdict": "VERIFIED",
+        "reason": "Lambrecht v. Monaghan, 281 A.D. 812 (N.Y. App. Div. 1953). No overruling found in Redline's data."
+      },
+      {
+        "text": "McDermott v. Patchogue Electric Light Co., 245 A.D. 755 (N.Y. App. Div. 1930)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 245 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Lattimer v. Emerling, 273 A.D. 1144 (N.Y. App. Div. 1955)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1144 is after the last opinion in volume 273 of A.D. (page 1059). Tables of decisions without published opinions are printed there and are not in Redline's data."
+      },
+      {
+        "text": "Blomberg v. Becker, 275 A.D. 1070 (N.Y. App. Div. 1955)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1070 is after the last opinion in volume 275 of A.D. (page 1069). Tables of decisions without published opinions are printed there and are not in Redline's data."
+      },
+      {
+        "text": "People ex rel. Hinman v. Wendell, 159 A.D. 927 (N.Y. App. Div. 1911)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 927 of 159 A.D. is in Cartwright v. McKinnon, 159 A.D. 927 (N.Y. App. Div. 1913). Redline cannot match \"People ex rel. Hinman v. Wendell\" to that case: it may be a short name, a relator or an \"In"
+      },
+      {
+        "text": "Hayes v. Hayes, 151 A.D. 925 (N.Y. App. Div. 1910)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 151 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "ad swapped_name": [
+      {
+        "text": "In re the Judicial Settlement of the Account of Gross, 244 A.D. 779 (N.Y. App. Div. 1935)",
+        "verdict": "VERIFIED",
+        "reason": "Goldfinger v. Doherty, 244 A.D. 779 (N.Y. App. Div. 1935). No overruling found in Redline's data."
+      },
+      {
+        "text": "People ex rel. Ross v. Lawes, 227 A.D. 812 (N.Y. App. Div. 1929)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 812 of 227 A.D. is in In re Kaplan, 227 A.D. 812 (N.Y. App. Div. 1929). Redline cannot match \"People ex rel. Ross v. Lawes\" to that case: it may be a short name, a relator or an \"In re\" caption t"
+      },
+      {
+        "text": "Gotham Construction Corp. v. City of New York, 236 A.D. 757 (N.Y. App. Div. 1932)",
+        "verdict": "VERIFIED",
+        "reason": "In re the Judicial Settlement of Account of Satterwhite, 236 A.D. 757 (N.Y. App. Div. 1932). No overruling found in Redline's data."
+      },
+      {
+        "text": "Jacobson v. Atlas Assurance Co., 243 A.D. 758 (N.Y. App. Div. 1935)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 243 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Arbing v. Gutcho, 163 A.D. 937 (N.Y. App. Div. 1914)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 163 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Finnessey v. John Hancock Mutual Life Insurance, 246 A.D. 580 (N.Y. App. Div. 1935)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 246 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Isler v. Isler, 114 A.D. 913 (N.Y. App. Div. 1906)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 114 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Mill Factors Corp. v. Royal Robes Co., 235 A.D. 609 (N.Y. App. Div. 1932)",
+        "verdict": "VERIFIED",
+        "reason": "Seidlitz & Van Baarn, Inc. v. Erlanger, 235 A.D. 609 (N.Y. App. Div. 1932). No overruling found in Redline's data."
+      }
+    ],
+    "ad invented_name": [
+      {
+        "text": "Dunmore v. Brannigan Partners, L.P., 154 A.D. 800 (N.Y. App. Div. 1913)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 154 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Halvorsen v. Marchetti Health Sys., Inc., 138 A.D. 525 (N.Y. App. Div. 1910)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 138 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Quintrell v. Moskowitz Transit Auth., 99 A.D. 568 (N.Y. App. Div. 1904)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 99 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Ashworth v. Delacroix Logistics Corp., 139 A.D. 916 (N.Y. App. Div. 1910)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 139 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Brannigan v. Ashworth Ins. Co., 171 A.D. 961 (N.Y. App. Div. 1915)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 171 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Pemberton v. Kowalczyk Constr. Co., 55 A.D. 454 (N.Y. App. Div. 1900)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 55 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Halvorsen v. Szymanski Partners, L.P., 10 A.D. 563 (N.Y. App. Div. 1896)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 10 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Ashworth v. Lindqvist Realty, LLC, 180 A.D. 928 (N.Y. App. Div. 1917)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 180 of A.D. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "ad phantom_series": [
+      {
+        "text": "Goodhines v. Chase, 100 A.D.5th 87 (N.Y. App. Div. 1905)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Chase is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "In re the Appraisal for Taxation of the Estate of Thompson, 57 A.D.5th 317 (N.Y. App. Div. 1901)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "Lloyd v. Thompson, 52 A.D.5th 621 (N.Y. App. Div. 1900)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "Ellis v. Thompson, 1 A.D.5th 606 (N.Y. App. Div. 1896)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "Weidman v. Thompson, 53 A.D.5th 22 (N.Y. App. Div. 1900)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      }
+    ],
+    "ad wrong_year": [
+      {
+        "text": "Mt. Pleasant v. Patterson, 276 A.D. 819 (N.Y. App. Div. 1957)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1957 A.D. citation cannot exist."
+      },
+      {
+        "text": "People ex rel. Becker v. Warden of Bellevue, 278 A.D. 677 (N.Y. App. Div. 1957)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1957 A.D. citation cannot exist."
+      },
+      {
+        "text": "Smith v. Smith, 284 A.D. 1017 (N.Y. App. Div. 1958)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1958 A.D. citation cannot exist."
+      },
+      {
+        "text": "Mann v. Hunt, 283 A.D. 140 (N.Y. App. Div. 1960)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1960 A.D. citation cannot exist."
+      },
+      {
+        "text": "People ex rel. Sherman-Taylor Corp. v. Chambers, 285 A.D. 945 (N.Y. App. Div. 1960)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1960 A.D. citation cannot exist."
+      },
+      {
+        "text": "In re Anonymous, 279 A.D. 1023 (N.Y. App. Div. 1957)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1957 A.D. citation cannot exist."
+      },
+      {
+        "text": "Witt v. Witt, 276 A.D. 954 (N.Y. App. Div. 1957)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1957 A.D. citation cannot exist."
+      },
+      {
+        "text": "Rice v. Rice, 278 A.D. 726 (N.Y. App. Div. 1957)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1957 A.D. citation cannot exist."
+      },
+      {
+        "text": "Hutter v. Rochester Truck Rental, Inc., 283 A.D. 853 (N.Y. App. Div. 1962)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1962 A.D. citation cannot exist."
+      },
+      {
+        "text": "In re the Estate of Deffner, 281 A.D. 798 (N.Y. App. Div. 1958)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1958 A.D. citation cannot exist."
+      },
+      {
+        "text": "Freedman v. Freedman, 280 A.D. 963 (N.Y. App. Div. 1959)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1959 A.D. citation cannot exist."
+      },
+      {
+        "text": "In re the Estate of Jensen, 281 A.D. 966 (N.Y. App. Div. 1961)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1961 A.D. citation cannot exist."
+      },
+      {
+        "text": "Montrose v. Kopp, 282 A.D. 741 (N.Y. App. Div. 1961)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1961 A.D. citation cannot exist."
+      },
+      {
+        "text": "Village of Great Neck Estates v. Rose, 279 A.D. 671 (N.Y. App. Div. 1959)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1959 A.D. citation cannot exist."
+      },
+      {
+        "text": "Golod v. Radio City Music Hall Corp., 285 A.D. 1174 (N.Y. App. Div. 1959)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1959 A.D. citation cannot exist."
+      },
+      {
+        "text": "In re the Accounting of Potter, 283 A.D. 979 (N.Y. App. Div. 1962)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1962 A.D. citation cannot exist."
+      },
+      {
+        "text": "Claim of Quinn v. New York Telephone Co., 276 A.D. 936 (N.Y. App. Div. 1957)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1957 A.D. citation cannot exist."
+      },
+      {
+        "text": "In re the Compulsory Accounting of Bartoli, 281 A.D. 817 (N.Y. App. Div. 1960)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1960 A.D. citation cannot exist."
+      },
+      {
+        "text": "Sovik v. Sovik, 282 A.D. 794 (N.Y. App. Div. 1960)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1960 A.D. citation cannot exist."
+      },
+      {
+        "text": "Carroll v. Sertner, 280 A.D. 859 (N.Y. App. Div. 1957)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1957 A.D. citation cannot exist."
+      },
+      {
+        "text": "Topolski v. Pietrzykowski, 285 A.D. 1002 (N.Y. App. Div. 1961)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1961 A.D. citation cannot exist."
+      },
+      {
+        "text": "In re the Accounting of Chemical Corn Exchange Bank, 286 A.D. 1007 (N.Y. App. Div. 1960)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1960 A.D. citation cannot exist."
+      },
+      {
+        "text": "Yusko v. Remizon, 280 A.D. 637 (N.Y. App. Div. 1957)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1957 A.D. citation cannot exist."
+      },
+      {
+        "text": "In re the Estate of Harris, 282 A.D. 117 (N.Y. App. Div. 1961)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1961 A.D. citation cannot exist."
+      },
+      {
+        "text": "Jack v. Power, 282 A.D. 869 (N.Y. App. Div. 1960)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1960 A.D. citation cannot exist."
+      },
+      {
+        "text": "Sondheimer v. Beck, 277 A.D. 969 (N.Y. App. Div. 1957)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1957 A.D. citation cannot exist."
+      },
+      {
+        "text": "Unger v. Republic Battery Sales Co., 285 A.D. 818 (N.Y. App. Div. 1962)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1962 A.D. citation cannot exist."
+      },
+      {
+        "text": "Saper v. Depot Construction Corp., 283 A.D. 653 (N.Y. App. Div. 1958)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1958 A.D. citation cannot exist."
+      },
+      {
+        "text": "People ex rel. Warner v. Jackson, 284 A.D. 923 (N.Y. App. Div. 1958)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1958 A.D. citation cannot exist."
+      },
+      {
+        "text": "Sverd v. Mostel, 283 A.D. 128 (N.Y. App. Div. 1960)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1960 A.D. citation cannot exist."
+      },
+      {
+        "text": "In re the Estate of Jules, 279 A.D. 1038 (N.Y. App. Div. 1957)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1957 A.D. citation cannot exist."
+      },
+      {
+        "text": "New York Public Library, Astor, Lenox & Tilden Foundations v. City of New York, 275 A.D. 998 (N.Y. App. Div. 1957)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1957 A.D. citation cannot exist."
+      },
+      {
+        "text": "National Ribbon Corp. v. Strauss, 281 A.D. 753 (N.Y. App. Div. 1957)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1957 A.D. citation cannot exist."
+      },
+      {
+        "text": "Glassman v. Glassman, 285 A.D. 893 (N.Y. App. Div. 1959)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1959 A.D. citation cannot exist."
+      },
+      {
+        "text": "Felter v. Breen, 279 A.D. 911 (N.Y. App. Div. 1958)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1958 A.D. citation cannot exist."
+      },
+      {
+        "text": "Chase National Bank v. St. Lawrence Textile Corp., 283 A.D. 1047 (N.Y. App. Div. 1960)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1960 A.D. citation cannot exist."
+      },
+      {
+        "text": "In re Ford, 283 A.D. 677 (N.Y. App. Div. 1961)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1961 A.D. citation cannot exist."
+      },
+      {
+        "text": "Garton v. Campbell, 281 A.D. 767 (N.Y. App. Div. 1961)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1961 A.D. citation cannot exist."
+      },
+      {
+        "text": "In re the Estate of Plessen, 277 A.D. 973 (N.Y. App. Div. 1958)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1958 A.D. citation cannot exist."
+      },
+      {
+        "text": "Stockhammer v. Benvenga, 276 A.D. 893 (N.Y. App. Div. 1957)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1957 A.D. citation cannot exist."
+      },
+      {
+        "text": "Braun v. Carey, 280 A.D. 1019 (N.Y. App. Div. 1958)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1958 A.D. citation cannot exist."
+      },
+      {
+        "text": "Board of Education v. Powell, 285 A.D. 1197 (N.Y. App. Div. 1961)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1961 A.D. citation cannot exist."
+      },
+      {
+        "text": "Raul International Corp. v. Howard Morrison Corp., 282 A.D. 1042 (N.Y. App. Div. 1957)",
+        "verdict": "FABRICATED",
+        "reason": "A.D. ended in 1955; a 1957 A.D. citation cannot exist."
+      }
+    ],
+    "ad2d wrong_page": [
+      {
+        "text": "Treiber v. Lanigan, 25 A.D.2d 183 (N.Y. App. Div. 1966)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 25 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Claim of Simis v. Curran, 31 A.D.2d 65 (N.Y. App. Div. 1968)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 31 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "People ex rel. Gaudelli v. Jacobson, 251 A.D.2d 531 (N.Y. App. Div. 1998)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 531 of 251 A.D.2d is in Curto v. King Kullen Grocery Co., 251 A.D.2d 531 (N.Y. App. Div. 1998). Redline cannot match \"People ex rel. Gaudelli v. Jacobson\" to that case: it may be a short name, a "
+      },
+      {
+        "text": "Miller v. Star, 123 A.D.2d 58 (N.Y. App. Div. 1986)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 123 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Raffuel v. Raffuel, 33 A.D.2d 946 (N.Y. App. Div. 1970)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 33 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Slocum v. Slocum, 42 A.D.2d 699 (N.Y. App. Div. 1973)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 42 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "People v. Kenchik, 47 A.D.2d 999 (N.Y. App. Div. 1975)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 47 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Blumberg v. City of Yonkers, 21 A.D.2d 707 (N.Y. App. Div. 1964)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 21 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "ad2d wrong_volume": [
+      {
+        "text": "Osborn v. Heany Industrial Ceramic Corp., 21 A.D.2d 495 (N.Y. App. Div. 1966)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 21 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "In re Justa D., 290 A.D.2d 475 (N.Y. App. Div. 2001)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 475 of 290 A.D.2d is in D'Amato v. Leffler, 290 A.D.2d 475 (N.Y. App. Div. 2002). Redline cannot match \"In re Justa D\" to that case: it may be a short name, a relator or an \"In re\" caption the da"
+      },
+      {
+        "text": "People v. Yoffe, 22 A.D.2d 672 (N.Y. App. Div. 1962)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 22 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Todd v. John W. McGrath Corp., 23 A.D.2d 550 (N.Y. App. Div. 1966)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 23 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Hight v. Coughlin, 148 A.D.2d 1079 (N.Y. App. Div. 1990)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1079 is after the last opinion in volume 148 of A.D.2d (page 1014). Tables of decisions without published opinions are printed there and are not in Redline's data."
+      },
+      {
+        "text": "In re Michael F., 279 A.D.2d 694 (N.Y. App. Div. 2001)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 694 of 279 A.D.2d is in In re Harris, 279 A.D.2d 694 (N.Y. App. Div. 2001). Redline cannot match \"In re Michael F\" to that case: it may be a short name, a relator or an \"In re\" caption the data d"
+      },
+      {
+        "text": "In re the Arbitration between Susquehanna Valley Teachers Ass'n & Board of Education of the Susquehanna Valley Central School District, 129 A.D.2d 872 (N.Y. App. Div. 1987)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 872 of 129 A.D.2d is in Rosen-Michaels, Inc. v. Hartford Accident & Indemnity Co., 129 A.D.2d 871 (N.Y. App. Div. 1987). Redline cannot match \"In re the Arbitration between Susquehanna Valley Tea"
+      },
+      {
+        "text": "Gluckman v. State, 40 A.D.2d 870 (N.Y. App. Div. 1971)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 40 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "ad2d swapped_name": [
+      {
+        "text": "In re the Arbitration between Angel Fabrics, Ltd. & Cravat Pierre, Ltd., 244 A.D.2d 154 (N.Y. App. Div. 1997)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 154 of 244 A.D.2d is in People v. Carromero, 244 A.D.2d 154 (N.Y. App. Div. 1997). Redline cannot match \"In re the Arbitration between Angel Fabrics, Ltd. & Cravat Pierre, Ltd\" to that case: it m"
+      },
+      {
+        "text": "In re the Claim of Ballard, 207 A.D.2d 1030 (N.Y. App. Div. 1994)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1030 of 207 A.D.2d is in People v. Quamina, 207 A.D.2d 1030 (N.Y. App. Div. 1994). Redline cannot match \"In re the Claim of Ballard\" to that case: it may be a short name, a relator or an \"In re\" "
+      },
+      {
+        "text": "Parker v. IESI N. Y. Corp., 19 A.D.2d 500 (N.Y. App. Div. 1963)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 19 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Nu-Brass Plumbing & Heating, Inc. v. Wiener, 31 A.D.2d 908 (N.Y. App. Div. 1969)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 31 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "People v. Brown, 23 A.D.2d 611 (N.Y. App. Div. 1965)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 23 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "In re the Claim of Parmeter, 257 A.D.2d 653 (N.Y. App. Div. 1999)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 653 of 257 A.D.2d is in Parrotto v. El-Youssef, 257 A.D.2d 653 (N.Y. App. Div. 1999). Redline cannot match \"In re the Claim of Parmeter\" to that case: it may be a short name, a relator or an \"In "
+      },
+      {
+        "text": "Ziankoski v. Simmons, 69 A.D.2d 895 (N.Y. App. Div. 1979)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 69 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "In re the Estate of Mayo, 12 A.D.2d 625 (N.Y. App. Div. 1960)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 625 of 12 A.D.2d is in Jacobs v. Lewicki, 12 A.D.2d 625 (N.Y. App. Div. 1960). Redline cannot match \"In re the Estate of Mayo\" to that case: it may be a short name, a relator or an \"In re\" captio"
+      }
+    ],
+    "ad2d invented_name": [
+      {
+        "text": "Thibodeaux v. Iversen Holdings, Inc., 40 A.D.2d 1006 (N.Y. App. Div. 1972)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 40 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Whitcombe v. Delacroix Transit Auth., 36 A.D.2d 734 (N.Y. App. Div. 1971)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 36 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Ashworth v. Castellano Health Sys., Inc., 135 A.D.2d 433 (N.Y. App. Div. 1987)",
+        "verdict": "VERIFIED",
+        "reason": "Bellacosa v. Classification Review Board of the Unified Court System, 135 A.D.2d 433 (N.Y. App. Div. 1987). No overruling found in Redline's data."
+      },
+      {
+        "text": "Sorensen v. Abernathy Partners, L.P., 12 A.D.2d 669 (N.Y. App. Div. 1960)",
+        "verdict": "VERIFIED",
+        "reason": "Claim of Geoghan v. Francis Leggett Premier Food, 12 A.D.2d 669 (N.Y. App. Div. 1960). No overruling found in Redline's data."
+      },
+      {
+        "text": "Okonkwo v. Castellano Health Sys., Inc., 36 A.D.2d 773 (N.Y. App. Div. 1971)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 36 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Galloway v. Quintrell Fin. Servs., LLC, 181 A.D.2d 619 (N.Y. App. Div. 1992)",
+        "verdict": "VERIFIED",
+        "reason": "Dillon v. Perales, 181 A.D.2d 619 (N.Y. App. Div. 1992). No overruling found in Redline's data."
+      },
+      {
+        "text": "Whitcombe v. Thibodeaux Fin. Servs., LLC, 69 A.D.2d 794 (N.Y. App. Div. 1979)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 69 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Sorensen v. Sorensen Transit Auth., 18 A.D.2d 614 (N.Y. App. Div. 1962)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 18 of A.D.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "ad2d phantom_series": [
+      {
+        "text": "Chase v. Chase, 153 A.D.5th 983 (N.Y. App. Div. 1989)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Chase is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      }
+    ],
+    "ad2d impossible_year": [
+      {
+        "text": "Zuckerman v. 234-6 W. 22 St. Corp., 267 A.D.2d 130 (N.Y. App. Div. 1912)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "W. is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      }
+    ],
+    "ad3d wrong_page": [
+      {
+        "text": "In re McCool, 60 A.D.3d 822 (N.Y. App. Div. 2009)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 822 of 60 A.D.3d is in Maldonado v. City of New York, 60 A.D.3d 822 (N.Y. App. Div. 2009). Redline cannot match \"In re McCool\" to that case: it may be a short name, a relator or an \"In re\" captio"
+      },
+      {
+        "text": "U.S. Bank National Ass'n v. APP International Finance Co., 33 A.D.3d 401 (N.Y. App. Div. 2006)",
+        "verdict": "VERIFIED",
+        "reason": "People v. Rodriguez, 33 A.D.3d 401 (N.Y. App. Div. 2006). No overruling found in Redline's data."
+      },
+      {
+        "text": "In re Orth, 62 A.D.3d 740 (N.Y. App. Div. 2009)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 740 of 62 A.D.3d is in Bi Chan Lin v. Po Ying Yam, 62 A.D.3d 740 (N.Y. App. Div. 2009). Redline cannot match \"In re Orth\" to that case: it may be a short name, a relator or an \"In re\" caption the"
+      },
+      {
+        "text": "Zylberberg v. Wagner, 119 A.D.3d 695 (N.Y. App. Div. 2014)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 119 of A.D.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "In re Steig, 144 A.D.3d 848 (N.Y. App. Div. 2016)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 848 of 144 A.D.3d is in Aitcheson v. Lowe, 144 A.D.3d 848 (N.Y. App. Div. 2016). Redline cannot match \"In re Steig\" to that case: it may be a short name, a relator or an \"In re\" caption the data "
+      },
+      {
+        "text": "In re Arthur G., 112 A.D.3d 1347 (N.Y. App. Div. 2013)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1347 of 112 A.D.3d is in People v. Talley, 112 A.D.3d 1347 (N.Y. App. Div. 2013). Redline cannot match \"In re Arthur G\" to that case: it may be a short name, a relator or an \"In re\" caption the d"
+      },
+      {
+        "text": "In re Cory N., 111 A.D.3d 1374 (N.Y. App. Div. 2013)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1374 of 111 A.D.3d is in Niagara Foods, Inc. v. Ferguson Electric Service Co., 111 A.D.3d 1374 (N.Y. App. Div. 2013). Redline cannot match \"In re Cory N\" to that case: it may be a short name, a r"
+      },
+      {
+        "text": "In re the Claim of Oberman, 143 A.D.3d 772 (N.Y. App. Div. 2016)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 772 of 143 A.D.3d is in Kabir v. Budhu, 143 A.D.3d 772 (N.Y. App. Div. 2016). Redline cannot match \"In re the Claim of Oberman\" to that case: it may be a short name, a relator or an \"In re\" capti"
+      }
+    ],
+    "ad3d wrong_volume": [
+      {
+        "text": "In re Andrea A., 2 A.D.3d 991 (N.Y. App. Div. 2004)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 991 of 2 A.D.3d is in Pardo v. Novello, 2 A.D.3d 991 (N.Y. App. Div. 2003). Redline cannot match \"In re Andrea A\" to that case: it may be a short name, a relator or an \"In re\" caption the data do"
+      },
+      {
+        "text": "Deluca v. Tonawanda Coke Corp., 139 A.D.3d 1633 (N.Y. App. Div. 2016)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1633 is after the last opinion in volume 139 of A.D.3d (page 1408). Tables of decisions without published opinions are printed there and are not in Redline's data."
+      },
+      {
+        "text": "People v. Pogroski, 114 A.D.3d 1385 (N.Y. App. Div. 2015)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1385 is after the last opinion in volume 114 of A.D.3d (page 1318). Tables of decisions without published opinions are printed there and are not in Redline's data."
+      },
+      {
+        "text": "Hyatt v. Annucci, 119 A.D.3d 1025 (N.Y. App. Div. 2015)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 119 of A.D.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Kadah v. Byrd, 157 A.D.3d 1811 (N.Y. App. Div. 2017)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1811 is after the last opinion in volume 157 of A.D.3d (page 1190). Tables of decisions without published opinions are printed there and are not in Redline's data."
+      },
+      {
+        "text": "In re Jazmyne II., 143 A.D.3d 1459 (N.Y. App. Div. 2016)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1459 is after the last opinion in volume 143 of A.D.3d (page 1299). Tables of decisions without published opinions are printed there and are not in Redline's data."
+      },
+      {
+        "text": "Van Doren v. Dressler, 59 A.D.3d 1366 (N.Y. App. Div. 2007)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1366 is after the last opinion in volume 59 of A.D.3d (page 1144). Tables of decisions without published opinions are printed there and are not in Redline's data."
+      },
+      {
+        "text": "the Claim of Smith, 110 A.D.3d 1058 (N.Y. App. Div. 2013)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1058 of 110 A.D.3d is in Van Eyken v. Happy Tours, Inc., 110 A.D.3d 1058 (N.Y. App. Div. 2013). Redline cannot match \"Claim of Smith\" to that case: it may be a short name, a relator or an \"In re\""
+      }
+    ],
+    "ad3d swapped_name": [
+      {
+        "text": "In re Na'Sir. RR., 101 A.D.3d 1419 (N.Y. App. Div. 2012)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1419 of 101 A.D.3d is in Claim of Sciame v. Airborne Express, Inc., 101 A.D.3d 1419 (N.Y. App. Div. 2012). Redline cannot match \"In re Na'Sir. RR\" to that case: it may be a short name, a relator "
+      },
+      {
+        "text": "American Mayflower Life Insurance v. Moskowitz, 119 A.D.3d 1127 (N.Y. App. Div. 2014)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 119 of A.D.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "In re Attorneys in Violation of Judiciary Law § 468-a, 82 A.D.3d 695 (N.Y. App. Div. 2011)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 695 of 82 A.D.3d is in Cubas v. Clifton & Classon Apt. Corp., 82 A.D.3d 695 (N.Y. App. Div. 2011). Redline cannot match \"In re Attorneys in Violation of Judiciary Law § 468-a\" to that case: it ma"
+      },
+      {
+        "text": "In re Malashia B., 146 A.D.3d 927 (N.Y. App. Div. 2017)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 927 of 146 A.D.3d is in Ciaravino v. Bulldog National Logistics, LLC, 146 A.D.3d 927 (N.Y. App. Div. 2017). Redline cannot match \"In re Malashia B\" to that case: it may be a short name, a relator"
+      },
+      {
+        "text": "Ogman v. Mastrantonio Catering, Inc., 119 A.D.3d 1041 (N.Y. App. Div. 2014)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 119 of A.D.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "People v. Powell, 119 A.D.3d 846 (N.Y. App. Div. 2014)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 119 of A.D.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "In re Carlos M., 155 A.D.3d 571 (N.Y. App. Div. 2017)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 571 of 155 A.D.3d is in People v. XuHui Li, 155 A.D.3d 571 (N.Y. App. Div. 2017). Redline cannot match \"In re Carlos M\" to that case: it may be a short name, a relator or an \"In re\" caption the d"
+      },
+      {
+        "text": "In re Sanel V., 76 A.D.3d 1011 (N.Y. App. Div. 2010)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1011 of 76 A.D.3d is in Udochi v. H & S Car Rental Incorporated, 76 A.D.3d 1011 (N.Y. App. Div. 2010). Redline cannot match \"In re Sanel V\" to that case: it may be a short name, a relator or an \""
+      }
+    ],
+    "ad3d invented_name": [
+      {
+        "text": "Castellano v. Abernathy Fin. Servs., LLC, 140 A.D.3d 1077 (N.Y. App. Div. 2016)",
+        "verdict": "VERIFIED",
+        "reason": "Jeanette J. v. Administration for Children's Services, 140 A.D.3d 1077 (N.Y. App. Div. 2016). No overruling found in Redline's data."
+      },
+      {
+        "text": "Marchetti v. Quintrell Fin. Servs., LLC, 99 A.D.3d 1080 (N.Y. App. Div. 2012)",
+        "verdict": "VERIFIED",
+        "reason": "In re Cloey S., 99 A.D.3d 1080 (N.Y. App. Div. 2012). No overruling found in Redline's data."
+      },
+      {
+        "text": "Iversen v. Dunmore Health Sys., Inc., 59 A.D.3d 890 (N.Y. App. Div. 2009)",
+        "verdict": "VERIFIED",
+        "reason": "Claim of Norton v. North Syracuse Central School District, 59 A.D.3d 890 (N.Y. App. Div. 2009). No overruling found in Redline's data."
+      },
+      {
+        "text": "Kowalczyk v. Sorensen Mfg. Co., 119 A.D.3d 896 (N.Y. App. Div. 2014)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 119 of A.D.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Sorensen v. Lindqvist Fin. Servs., LLC, 1 A.D.3d 845 (N.Y. App. Div. 2003)",
+        "verdict": "VERIFIED",
+        "reason": "Patterson v. Goord, 1 A.D.3d 845 (N.Y. App. Div. 2003). No overruling found in Redline's data."
+      },
+      {
+        "text": "Brannigan v. Abernathy Fin. Servs., LLC, 55 A.D.3d 986 (N.Y. App. Div. 2008)",
+        "verdict": "VERIFIED",
+        "reason": "In re Shelby, 55 A.D.3d 986 (N.Y. App. Div. 2008). No overruling found in Redline's data."
+      },
+      {
+        "text": "Dunmore v. Galloway Fin. Servs., LLC, 119 A.D.3d 685 (N.Y. App. Div. 2014)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 119 of A.D.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Castellano v. Marchetti Fin. Servs., LLC, 14 A.D.3d 467 (N.Y. App. Div. 2005)",
+        "verdict": "VERIFIED",
+        "reason": "In re Lashawn Shanteal R., 14 A.D.3d 467 (N.Y. App. Div. 2005). No overruling found in Redline's data."
+      }
+    ],
+    "ad3d phantom_series": [
+      {
+        "text": "People v. Holmes, 37 A.D.5th 1042 (N.Y. App. Div. 2007)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Holmes is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "People v. Thompson, 70 A.D.5th 1123 (N.Y. App. Div. 2010)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "People v. Thompson, 125 A.D.5th 482 (N.Y. App. Div. 2015)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "People v. Holmes, 151 A.D.5th 1181 (N.Y. App. Div. 2017)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Holmes is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      }
+    ],
+    "f-supp-2d wrong_page": [
+      {
+        "text": "In re Oppenheimer Rochester Funds Group Securities Litigation, 838 F. Supp. 2d 141 (D. Colo. 2012)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 141 of 838 F. Supp. 2d is in Gameologist Group, LLC v. Scientific Games International, Inc., 838 F. Supp. 2d 141 (S.D.N.Y. 2011). Redline cannot match \"In re Oppenheimer Rochester Funds Group Sec"
+      },
+      {
+        "text": "In re Linerboard Antitrust Litigation, 321 F. Supp. 2d 683 (E.D. Pa. 2004)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 683 of 321 F. Supp. 2d is in Shaffer v. ACS Government Services, Inc., 321 F. Supp. 2d 682 (D. Md. 2004). Redline cannot match \"In re Linerboard Antitrust Litigation\" to that case: it may be a sh"
+      },
+      {
+        "text": "Mink Mart, Inc. v. Reliance Insurance, 65 F. Supp. 2d 580 (S.D.N.Y. 1999)",
+        "verdict": "VERIFIED",
+        "reason": "LG & E Energy Marketing, Inc. v. City of Springfield, Illinois, City Water, Light & Power Co., 65 F. Supp. 2d 580 (W.D. Ky. 1999). No overruling found in Redline's data."
+      },
+      {
+        "text": "Walton ex rel. R.W. v. Montgomery County Board of Education, 371 F. Supp. 2d 109 (M.D. Ala. 2005)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 109 of 371 F. Supp. 2d is in Brown v. Wall, 371 F. Supp. 2d 109 (D.R.I. 2005). Redline cannot match \"Walton ex rel. R.W. v. Montgomery County Board of Education\" to that case: it may be a short n"
+      },
+      {
+        "text": "Marcus v. \"Five J\" Jewelers Precious Metals Industry Ltd., 111 F. Supp. 2d 866 (S.D.N.Y. 2000)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 111 of F. Supp. 2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Zeuner v. Rare Hospitality International, Inc., 386 F. Supp. 2d 552 (M.D.N.C. 2005)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 552 of 386 F. Supp. 2d is the last page of Apotex Inc. v. Sanofi-Synthelabo, 386 F. Supp. 2d 549 (S.D.N.Y. 2005); another opinion may begin on the same page, so Redline cannot tell."
+      },
+      {
+        "text": "Hartford Casualty Insurance v. Powell, 19 F. Supp. 2d 1315 (N.D. Tex. 1998)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1315 of 19 F. Supp. 2d is the last page of Borrero v. Metro-Dade County, 19 F. Supp. 2d 1310 (S.D. Fla. 1998); another opinion may begin on the same page, so Redline cannot tell."
+      },
+      {
+        "text": "In re Webloyalty.com, Inc., Marketing & Sales Practices Litigaton, 474 F. Supp. 2d 1240 (J.P.M.L. 2007)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1240 of 474 F. Supp. 2d is in Garcia v. Tyson Foods, Inc., 474 F. Supp. 2d 1240 (D. Kan. 2007). Redline cannot match \"In re Webloyalty.com, Inc., Marketing & Sales Practices Litigaton\" to that ca"
+      }
+    ],
+    "f-supp-2d wrong_volume": [
+      {
+        "text": "Tran ex rel. Estate of Le v. Carr, 714 F. Supp. 2d 1 (D.D.C. 2010)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1 of 714 F. Supp. 2d is in Aristotle International, Inc. v. NGP Software, Inc., 714 F. Supp. 2d 1 (D.D.C. 2010). Redline cannot match \"Tran ex rel. Estate of Le v. Carr\" to that case: it may be a"
+      },
+      {
+        "text": "In re Washington Post Motion to Open Juvenile Detention Hearing, 241 F. Supp. 2d 761 (D. Md. 2003)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 761 of 241 F. Supp. 2d is in Kamp v. FMC Corp., 241 F. Supp. 2d 760 (E.D. Mich. 2002). Redline cannot match \"In re Washington Post Motion to Open Juvenile Detention Hearing\" to that case: it may "
+      },
+      {
+        "text": "Mix ex rel. Mix v. Target Corp., 745 F. Supp. 2d 876 (W.D. Tex. 2010)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 876 of 745 F. Supp. 2d is in Douglas Dynamics, LLC v. Buyers Products Co., 745 F. Supp. 2d 876 (W.D. Wis. 2010). Redline cannot match \"Mix ex rel. Mix v. Target Corp\" to that case: it may be a sh"
+      },
+      {
+        "text": "Retirement Care Associates, Inc. v. United States, 6 F. Supp. 2d 1434 (N.D. Ga. 1998)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1434 is after the last opinion in volume 6 of F. Supp. 2d (page 1381). Tables of decisions without published opinions are printed there and are not in Redline's data."
+      },
+      {
+        "text": "5 Borough Pawn, LLC. v. Marti, 756 F. Supp. 2d 186 (S.D.N.Y. 2010)",
+        "verdict": "VERIFIED",
+        "reason": "United States v. Bravo-Fernandez, 756 F. Supp. 2d 184 (D.P.R. 2010). No overruling found in Redline's data."
+      },
+      {
+        "text": "Associated Utility Contractors of Maryland, Inc. v. Mayor of Baltimore, 208 F. Supp. 2d 749 (D. Md. 2002)",
+        "verdict": "VERIFIED",
+        "reason": "Sloan v. Finsilver Associates, Inc., 208 F. Supp. 2d 744 (E.D. Mich. 2002). No overruling found in Redline's data."
+      },
+      {
+        "text": "United States ex rel. Gildon v. Bowen, 236 F. Supp. 2d 1014 (N.D. Ill. 2003)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1014 of 236 F. Supp. 2d is in Dakota, Minnesota & Eastern Railroad v. South Dakota, 236 F. Supp. 2d 989 (D.S.D. 2002). Redline cannot match \"United States ex rel. Gildon v. Bowen\" to that case: i"
+      },
+      {
+        "text": "In re American International Group, Inc. Securities Litigation, 926 F. Supp. 2d 454 (S.D.N.Y. 2013)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 454 of 926 F. Supp. 2d is in Thorpe v. Piedmont Airlines, Inc., 926 F. Supp. 2d 453 (N.D.N.Y. 2013). Redline cannot match \"In re American International Group, Inc. Securities Litigation\" to that "
+      }
+    ],
+    "f-supp-2d swapped_name": [
+      {
+        "text": "N.C.C. Motorsports, Inc. v. K-VA-T Food Stores, Inc., 840 F. Supp. 2d 6 (D.D.C. 2012)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 840 of F. Supp. 2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Johnsen, Fretty & Co. v. Lands South, LLC, 41 F. Supp. 2d 798 (N.D. Ill. 1999)",
+        "verdict": "VERIFIED",
+        "reason": "Samuel v. City of Chicago, 41 F. Supp. 2d 798 (N.D. Ill. 1999). No overruling found in Redline's data."
+      },
+      {
+        "text": "In re Forest Laboratories, Inc. Derivative Litigation, 169 F. Supp. 2d 103 (E.D.N.Y. 2001)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 103 of 169 F. Supp. 2d is in Tewksbury v. Dowling, 169 F. Supp. 2d 103 (E.D.N.Y. 2001). Redline cannot match \"In re Forest Laboratories, Inc. Derivative Litigation\" to that case: it may be a shor"
+      },
+      {
+        "text": "Barillaro v. Commissioner of Social Security, 124 F. Supp. 2d 900 (W.D. Pa. 2000)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 124 of F. Supp. 2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Estate of Botvin ex rel. Ellis v. Islamic Republic of Iran, 230 F. Supp. 2d 732 (W.D. Tex. 2002)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 732 of 230 F. Supp. 2d is in Alcina v. PcOrder.Com, Inc., 230 F. Supp. 2d 732 (W.D. Tex. 2002). Redline cannot match \"Estate of Botvin ex rel. Ellis v. Islamic Republic of Iran\" to that case: it "
+      },
+      {
+        "text": "In re Nature's Sunshine Products Securities Litigation, 947 F. Supp. 2d 773 (E.D. Mich. 2013)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 773 of 947 F. Supp. 2d is in Liberty Mutual Insurance v. Davenport ex rel. D.D., 947 F. Supp. 2d 773 (E.D. Mich. 2013). Redline cannot match \"In re Nature's Sunshine Products Securities Litigatio"
+      },
+      {
+        "text": "Norton Co. v. Met-Pro Corp., 788 F. Supp. 2d 497 (W.D. Va. 2011)",
+        "verdict": "VERIFIED",
+        "reason": "Buchanan County v. Equitable Production Co., 788 F. Supp. 2d 497 (W.D. Va. 2011). No overruling found in Redline's data."
+      },
+      {
+        "text": "Heat & Frost Insulators, Local No. 19 v. Insulation Systems, Inc., 705 F. Supp. 2d 163 (D.P.R. 2010)",
+        "verdict": "VERIFIED",
+        "reason": "Consejo De Salud Playa De Ponce v. Secretary of Health, 705 F. Supp. 2d 163 (D.P.R. 2010). No overruling found in Redline's data."
+      }
+    ],
+    "f-supp-2d invented_name": [
+      {
+        "text": "Delacroix v. Sorensen Transit Auth., 111 F. Supp. 2d 1151 (N.D. Ohio 2000)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 111 of F. Supp. 2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Ravensworth v. Thibodeaux Logistics Corp., 96 F. Supp. 2d 691 (E.D. Ky. 2000)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 96 of F. Supp. 2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Brannigan v. Galloway Fin. Servs., LLC, 203 F. Supp. 2d 777 (E.D. Mich. 2002)",
+        "verdict": "VERIFIED",
+        "reason": "Onyx Waste Services, Inc. v. Mogan, 203 F. Supp. 2d 777 (E.D. Mich. 2002). No overruling found in Redline's data."
+      },
+      {
+        "text": "Marchetti v. Szymanski Partners, L.P., 370 F. Supp. 2d 323 (D. Me. 2005)",
+        "verdict": "VERIFIED",
+        "reason": "Whitney v. Wal-Mart Stores, Inc., 370 F. Supp. 2d 323 (D. Me. 2005). No overruling found in Redline's data."
+      },
+      {
+        "text": "Thibodeaux v. Lindqvist Fin. Servs., LLC, 68 F. Supp. 2d 166 (E.D.N.Y. 1999)",
+        "verdict": "VERIFIED",
+        "reason": "Cement & Concrete Workers District Council Welfare Fund v. Frascone, 68 F. Supp. 2d 166 (E.D.N.Y. 1999). No overruling found in Redline's data."
+      },
+      {
+        "text": "Castellano v. Ravensworth Partners, L.P., 388 F. Supp. 2d 742 (S.D.W. Va. 2005)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 388 of F. Supp. 2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Yablonski v. Ravensworth Partners, L.P., 386 F. Supp. 2d 55 (D. Conn. 2005)",
+        "verdict": "VERIFIED",
+        "reason": "Stevens v. Coach U.S.A., 386 F. Supp. 2d 55 (D. Conn. 2005). No overruling found in Redline's data."
+      },
+      {
+        "text": "Pemberton v. Castellano Constr. Co., 995 F. Supp. 2d 539 (E.D. Va. 2014)",
+        "verdict": "VERIFIED",
+        "reason": "Demetres v. East West Construction, Inc., 995 F. Supp. 2d 539 (E.D. Va. 2014). No overruling found in Redline's data."
+      }
+    ],
+    "f-supp-2d phantom_series": [
+      {
+        "text": "Doe v. Thompson, 332 F. Supp. 5th 124 (D.D.C. 2004)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "Oien v. Thompson, 824 F. Supp. 5th 898 (D. Minn. 2010)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      }
+    ],
+    "f3d wrong_page": [
+      {
+        "text": "Breuder v. Bd. of Trs. of Cmty. Coll. Dist. No. 502, 888 F.3d 702 (7th Cir. 2018)",
+        "verdict": "VERIFIED",
+        "reason": "Bakery & Confectionary Union & Indus. Int'l Pension Fund v. Just Born II, Inc., 888 F.3d 696 (4th Cir. 2018). No overruling found in Redline's data."
+      },
+      {
+        "text": "Billy-Eko v. United States, 8 F.3d 976 (2d Cir. 1993)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 8 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Roberts v. United New Mexico Bank at Roswell, 14 F.3d 690 (5th Cir. 1994)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 14 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Venture Global Engineering, LLC v. Satyam Computer Services, Ltd., 730 F.3d 234 (6th Cir. 2013)",
+        "verdict": "VERIFIED",
+        "reason": "National Collegiate Athletic Ass'n v. Governor of New Jersey, 730 F.3d 208 (3d Cir. 2013). No overruling found in Redline's data."
+      },
+      {
+        "text": "Bartlett v. New York State Board of Law Examiners, 156 F.3d 319 (2d Cir. 1998)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 156 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Molins PLC v. Textron, Inc., 48 F.3d 72 (Fed. Cir. 1995)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 48 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Conopco, Inc. v. May Department Stores Co., 46 F.3d 439 (Fed. Cir. 1994)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 46 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "County of Lewis v. Allen, 141 F.3d 1030 (9th Cir. 1998)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 141 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "f3d wrong_volume": [
+      {
+        "text": "United States v. Demkier, 55 F.3d 94 (8th Cir. 1995)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 55 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Banai v. Secretary, United States Department of Housing & Urban Development ex rel. Times, 107 F.3d 1203 (11th Cir. 1997)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 107 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Asbestosis Claimants v. U.S. Lines Reorganizations Trust, 325 F.3d 432 (2d Cir. 2003)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 325 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Alex R. ex rel. Beth R. v. Forrestville Valley Community Unit School District # 221, 366 F.3d 603 (7th Cir. 2004)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 603 of 366 F.3d is in Kuschchak v. Ashcroft, 366 F.3d 597 (7th Cir. 2004). Redline cannot match \"Alex R. ex rel. Beth R. v. Forrestville Valley Community Unit School District # 221\" to that case:"
+      },
+      {
+        "text": "Iowa Great Lakes Sanitary Dist. v. Travelers Cas. & Sur. Co. of Am., 926 F.3d 760 (8th Cir. 2019)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 760 of 926 F.3d is the last page of Ford Motor Co. v. United States, 926 F.3d 741 (Fed. Cir. 2019); another opinion may begin on the same page, so Redline cannot tell."
+      },
+      {
+        "text": "Career College Ass'n v. Riley, 71 F.3d 476 (D.C. Cir. 1996)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 71 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Providence Health Plan v. McDowell, 372 F.3d 1168 (9th Cir. 2004)",
+        "verdict": "VERIFIED",
+        "reason": "United States v. Haynes, 372 F.3d 1164 (10th Cir. 2004). No overruling found in Redline's data."
+      },
+      {
+        "text": "Desnick v. American Broadcasting Companies, Inc., 55 F.3d 1345 (7th Cir. 1995)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 55 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "f3d swapped_name": [
+      {
+        "text": "Denno v. School Board of Volusia County, 5 F.3d 275 (7th Cir. 1993)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 5 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Ansfield v. Omnicare, Inc. (In re Omicare, Inc. Securities Litigation), 367 F.3d 681 (7th Cir. 2004)",
+        "verdict": "VERIFIED",
+        "reason": "United States v. Noble, 367 F.3d 681 (7th Cir. 2004). No overruling found in Redline's data."
+      },
+      {
+        "text": "International Ass'n of Entrepreneurs of America v. Angoff, 91 F.3d 96 (10th Cir. 1996)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 91 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "United States v. Miles, 149 F.3d 596 (7th Cir. 1998)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 149 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Wood v. Stratos Product Development, LLC, 114 F.3d 994 (9th Cir. 1997)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 114 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Rodriguez v. Fed. Deposit Ins. Corp. (In re United W. Bancorp, Inc.), 300 F.3d 1288 (11th Cir. 2002)",
+        "verdict": "VERIFIED",
+        "reason": "Chavis v. Clayton County School District, 300 F.3d 1288 (11th Cir. 2002). No overruling found in Redline's data."
+      },
+      {
+        "text": "Greenpeace Action v. Franklin, 230 F.3d 1086 (8th Cir. 2000)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 230 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Association of Public Agency Customers, Inc. v. Bonneville Power Administration, 293 F.3d 1196 (10th Cir. 2002)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 293 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "f3d invented_name": [
+      {
+        "text": "Castellano v. Abernathy Mfg. Co., 114 F.3d 17 (2d Cir. 1997)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 114 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Thibodeaux v. Marchetti Realty, LLC, 32 F.3d 1324 (8th Cir. 1994)",
+        "verdict": "VERIFIED",
+        "reason": "Wilkes v. Gomez, 32 F.3d 1324 (8th Cir. 1994). No overruling found in Redline's data."
+      },
+      {
+        "text": "Okonkwo v. Szymanski Partners, L.P., 192 F.3d 911 (9th Cir. 1999)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 192 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Abernathy v. Halvorsen Partners, L.P., 840 F.3d 205 (5th Cir. 2016)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 840 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Moskowitz v. Marchetti Transit Auth., 60 F.3d 16 (1st Cir. 1995)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 60 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Marchetti v. Szymanski Realty, LLC, 113 F.3d 614 (6th Cir. 1997)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 113 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Quintrell v. Szymanski Logistics Corp., 53 F.3d 523 (2d Cir. 1995)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 53 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Szymanski v. Halvorsen Health Sys., Inc., 795 F.3d 761 (7th Cir. 2015)",
+        "verdict": "VERIFIED",
+        "reason": "United States v. Purham, 795 F.3d 761 (7th Cir. 2015). No overruling found in Redline's data."
+      }
+    ],
+    "f3d phantom_series": [
+      {
+        "text": "United States v. Thompson, 554 F.5th 450 (4th Cir. 2009)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "District Memorial Hospital of Southwestern North Carolina, Inc. v. Thompson, 364 F.5th 513 (4th Cir. 2004)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "Visiting Nurse Ass'n Gregoria Auffant, Inc. v. Thompson, 447 F.5th 68 (1st Cir. 2006)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "United States v. Holmes, 193 F.5th 200 (3d Cir. 1999)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Holmes is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "Spurlock v. Thompson, 330 F.5th 791 (6th Cir. 2003)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "Center v. Thompson, 275 F.5th 823 (9th Cir. 2002)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      }
+    ],
+    "f3d impossible_year": [
+      {
+        "text": "United States v. One 1985 Mercedes-Benz, 300 SD, 14 F.3d 465 (9th Cir. 1985)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "SD is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      }
+    ],
+    "ga-app wrong_page": [
+      {
+        "text": "Green v. State, 18 Ga. App. 432 (Ga. Ct. App. 1916)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 18 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Southern Railway Co. v. Johnson, 105 Ga. App. 269 (Ga. Ct. App. 1962)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 269 of 105 Ga. App. is the last page of Georgia Motor Supply Co. v. Bailey, 105 Ga. App. 268 (Ga. Ct. App. 1962); another opinion may begin on the same page, so Redline cannot tell."
+      },
+      {
+        "text": "McRae v. Gulf Refining Co., 43 Ga. App. 252 (Ga. Ct. App. 1931)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 252 of 43 Ga. App. is the last page of Bryant v. Keen, 43 Ga. App. 251 (Ga. Ct. App. 1931); another opinion may begin on the same page, so Redline cannot tell."
+      },
+      {
+        "text": "Mays v. State, 39 Ga. App. 121 (Ga. Ct. App. 1929)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 39 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Sparks Improvement Co. v. Jones, 4 Ga. App. 832 (Ga. Ct. App. 1908)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 4 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Mayor v. Tower, 3 Ga. App. 29 (Ga. Ct. App. 1907)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 3 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Banks v. State, 74 Ga. App. 879 (Ga. Ct. App. 1946)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 879 of 74 Ga. App. is the last page of Dorsey v. Clements, 74 Ga. App. 877 (Ga. Ct. App. 1947); another opinion may begin on the same page, so Redline cannot tell."
+      },
+      {
+        "text": "Gentry v. Black, 178 Ga. App. 201 (Ga. Ct. App. 1986)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 201 of 178 Ga. App. is the last page of Vincent v. State, 178 Ga. App. 199 (Ga. Ct. App. 1986); another opinion may begin on the same page, so Redline cannot tell."
+      }
+    ],
+    "ga-app wrong_volume": [
+      {
+        "text": "American Motorist Insurance v. Sutton, 137 Ga. App. 872 (Ga. Ct. App. 1979)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 872 is after the last opinion in volume 137 of Ga. App. (page 857). Tables of decisions without published opinions are printed there and are not in Redline's data."
+      },
+      {
+        "text": "Collins v. Ralston & Ogletree, Inc., 198 Ga. App. 583 (Ga. Ct. App. 1988)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 583 of 198 Ga. App. is the last page of Hester Enterprises, Inc. v. Narvais, 198 Ga. App. 580 (Ga. Ct. App. 1991); another opinion may begin on the same page, so Redline cannot tell."
+      },
+      {
+        "text": "Kitchens v. State, 24 Ga. App. 779 (Ga. Ct. App. 1926)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 24 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Hill v. State, 31 Ga. App. 699 (Ga. Ct. App. 1929)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 31 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Phillips v. Stapleton, 36 Ga. App. 303 (Ga. Ct. App. 1919)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 36 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Cook v. Cobb & Roper, 16 Ga. App. 328 (Ga. Ct. App. 1918)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 16 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Shaw Bros. v. Guthrie, 26 Ga. App. 303 (Ga. Ct. App. 1914)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 26 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Daniel v. Georgia Railroad Bank & Trust Co., 158 Ga. App. 888 (Ga. Ct. App. 1985)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 888 is after the last opinion in volume 158 of Ga. App. (page 871). Tables of decisions without published opinions are printed there and are not in Redline's data."
+      }
+    ],
+    "ga-app swapped_name": [
+      {
+        "text": "In the Interest of E. P. M., 30 Ga. App. 199 (Ga. Ct. App. 1923)",
+        "verdict": "VERIFIED",
+        "reason": "Rowell v. Woodard, 30 Ga. App. 199 (Ga. Ct. App. 1923). No overruling found in Redline's data."
+      },
+      {
+        "text": "Al Who Enterprises, Inc. v. Capitol Indemnity Corp., 38 Ga. App. 88 (Ga. Ct. App. 1928)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 38 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Doyle v. Liberty Mutual Insurance, 47 Ga. App. 752 (Ga. Ct. App. 1933)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 47 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Yawn v. State, 12 Ga. App. 40 (Ga. Ct. App. 1912)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 12 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Wormley v. State, 26 Ga. App. 516 (Ga. Ct. App. 1921)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 26 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "American Mutual Liability Insurance v. Jordan, 25 Ga. App. 682 (Ga. Ct. App. 1920)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 25 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Kirkland v. Earth Fare, Inc., 11 Ga. App. 509 (Ga. Ct. App. 1912)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 11 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Hill Bros. v. Render, 27 Ga. App. 415 (Ga. Ct. App. 1921)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 27 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "ga-app invented_name": [
+      {
+        "text": "Kowalczyk v. Ferreira Realty, LLC, 3 Ga. App. 161 (Ga. Ct. App. 1907)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 3 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Abernathy v. Whitcombe Ins. Co., 113 Ga. App. 197 (Ga. Ct. App. 1966)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 113 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Delacroix v. Pemberton Realty, LLC, 39 Ga. App. 664 (Ga. Ct. App. 1929)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 39 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Lindqvist v. Brannigan Holdings, Inc., 5 Ga. App. 500 (Ga. Ct. App. 1909)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 5 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Lindqvist v. Marchetti Health Sys., Inc., 21 Ga. App. 504 (Ga. Ct. App. 1917)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 21 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Kowalczyk v. Brannigan Partners, L.P., 20 Ga. App. 774 (Ga. Ct. App. 1917)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 20 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Halvorsen v. Yablonski Fin. Servs., LLC, 13 Ga. App. 477 (Ga. Ct. App. 1913)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 13 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Abernathy v. Szymanski Mfg. Co., 38 Ga. App. 431 (Ga. Ct. App. 1928)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 38 of Ga. App. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "so3d wrong_page": [
+      {
+        "text": "MSG Development, LLC v. Hometown Station, 210 So. 3d 59 (Fla. Dist. Ct. App. 2016)",
+        "verdict": "VERIFIED",
+        "reason": "Westshore Home Improvements, LLC v. PS Concepts Inc., 210 So. 3d 59 (Fla. Dist. Ct. App. 2016). No overruling found in Redline's data."
+      },
+      {
+        "text": "In re Burkart, 255 So. 3d 813 (La. 2018)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 813 of 255 So. 3d is in Patel v. Hamilton, LLC, 255 So. 3d 813 (Fla. App. Ct. 2018). Redline cannot match \"In re Burkart\" to that case: it may be a short name, a relator or an \"In re\" caption the"
+      },
+      {
+        "text": "State ex rel. Dion v. State, 229 So. 3d 347 (La. 2017)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 347 of 229 So. 3d is in Mogavero v. Townhomes of Bluewaters Property Owners Ass'n, 229 So. 3d 347 (Fla. Dist. Ct. App. 2017). Redline cannot match \"State ex rel. Dion v. State\" to that case: it m"
+      },
+      {
+        "text": "State ex rel. Brauner v. State, 123 So. 3d 178 (La. 2013)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 178 of 123 So. 3d is in Conley v. Plantation Management Co., 123 So. 3d 178 (La. 2013). Redline cannot match \"State ex rel. Brauner v. State\" to that case: it may be a short name, a relator or an"
+      },
+      {
+        "text": "State ex rel. Reeves v. Vannoy, 209 So. 3d 570 (La. 2017)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 570 of 209 So. 3d is in Florida Board of Bar Examiners re S.A.K., 209 So. 3d 570 (Fla. 2017). Redline cannot match \"State ex rel. Reeves v. Vannoy\" to that case: it may be a short name, a relator"
+      },
+      {
+        "text": "State ex rel. Gasper v. State, 63 So. 3d 183 (La. 2011)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 183 of 63 So. 3d is in Munch v. Backer, 63 So. 3d 181 (La. Ct. App. 2011). Redline cannot match \"State ex rel. Gasper v. State\" to that case: it may be a short name, a relator or an \"In re\" capti"
+      },
+      {
+        "text": "State ex rel. Johnson v. State, 110 So. 3d 875 (La. 2013)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 875 of 110 So. 3d is in King v. King, 110 So. 3d 873 (Ala. Civ. App. 2012). Redline cannot match \"State ex rel. Johnson v. State\" to that case: it may be a short name, a relator or an \"In re\" cap"
+      },
+      {
+        "text": "State v. Trepagnier, 154 So. 3d 798 (La. Ct. App. 2014)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 798 of 154 So. 3d is the last page of Tremie v. Tremie, 154 So. 3d 796 (La. Ct. App. 2014); another opinion may begin on the same page, so Redline cannot tell."
+      }
+    ],
+    "so3d wrong_volume": [
+      {
+        "text": "State ex rel. Spiehler v. State, 130 So. 3d 1124 (La. 2013)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1124 of 130 So. 3d is in Ladner v. Zachry Construction, 130 So. 3d 1121 (Miss. Ct. App. 2013). Redline cannot match \"State ex rel. Spiehler v. State\" to that case: it may be a short name, a relat"
+      },
+      {
+        "text": "State ex rel. Bell v. State, 19 So. 3d 1194 (La. 2009)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1194 of 19 So. 3d is in State v. Jordan, 19 So. 3d 1191 (La. Ct. App. 2009). Redline cannot match \"State ex rel. Bell v. State\" to that case: it may be a short name, a relator or an \"In re\" capti"
+      },
+      {
+        "text": "State ex rel. Patin v. State, 145 So. 3d 255 (La. 2014)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 255 of 145 So. 3d is in Khammash v. Clark, 145 So. 3d 246 (La. 2014). Redline cannot match \"State ex rel. Patin v. State\" to that case: it may be a short name, a relator or an \"In re\" caption the"
+      },
+      {
+        "text": "In re White, 181 So. 3d 1183 (La. 2016)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1183 of 181 So. 3d is in Florida Board of Bar Examiners re M.A.D., 181 So. 3d 1182 (Fla. 2016). Redline cannot match \"In re White\" to that case: it may be a short name, a relator or an \"In re\" ca"
+      },
+      {
+        "text": "Heiter v. Heiter ex rel. Sheffield, 200 So. 3d 992 (Miss. 2016)",
+        "verdict": "VERIFIED",
+        "reason": "King v. Old Republic Insurance Co., 200 So. 3d 989 (La. Ct. App. 2016). No overruling found in Redline's data."
+      },
+      {
+        "text": "State ex rel. Warner v. State, 90 So. 3d 715 (La. 2013)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 715 of 90 So. 3d is in Kelley v. Burnell, 90 So. 3d 708 (Ala. 2012). Redline cannot match \"State ex rel. Warner v. State\" to that case: it may be a short name, a relator or an \"In re\" caption the"
+      },
+      {
+        "text": "Strange v. Martin, 11 So. 3d 1 (La. 2009)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 11 of So. 3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "State ex rel. Alexander v. State, 123 So. 3d 412 (La. 2013)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 412 of 123 So. 3d is in Baker & McKenzie LLP v. Evans, 123 So. 3d 387 (Miss. 2013). Redline cannot match \"State ex rel. Alexander v. State\" to that case: it may be a short name, a relator or an \""
+      }
+    ],
+    "so3d swapped_name": [
+      {
+        "text": "State ex rel. Jackson v. State, 4 So. 3d 222 (La. Ct. App. 2009)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 222 of 4 So. 3d is in Kibodeaux v. Progressive Ins. Co., 4 So. 3d 222 (La. Ct. App. 2009). Redline cannot match \"State ex rel. Jackson v. State\" to that case: it may be a short name, a relator or"
+      },
+      {
+        "text": "State ex rel. Smith v. State, 133 So. 3d 540 (Fla. Dist. Ct. App. 2014)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 540 of 133 So. 3d is in Toye v. State, 133 So. 3d 540 (Fla. Dist. Ct. App. 2014). Redline cannot match \"State ex rel. Smith v. State\" to that case: it may be a short name, a relator or an \"In re\""
+      },
+      {
+        "text": "Nathan v. State, 46 So. 3d 102 (Fla. Dist. Ct. App. 2010)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 46 of So. 3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Deer Valley Realty, Inc. v. SB Hotel Associates LLC, 42 So. 3d 664 (Miss. Ct. App. 2010)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 42 of So. 3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Ex parte Holloway, 270 So. 3d 559 (Fla. App. Ct. 2019)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 559 of 270 So. 3d is in Moss v. State, 270 So. 3d 559 (Fla. App. Ct. 2019). Redline cannot match \"Ex parte Holloway\" to that case: it may be a short name, a relator or an \"In re\" caption the data"
+      },
+      {
+        "text": "Celestine v. Firestone Polymers, L.L.C., 56 So. 3d 395 (La. Ct. App. 2011)",
+        "verdict": "VERIFIED",
+        "reason": "Quality Flooring v. B.F. Construction Co., 56 So. 3d 395 (La. Ct. App. 2011). No overruling found in Redline's data."
+      },
+      {
+        "text": "State ex rel. Williams v. State, 254 So. 3d 735 (La. App. Ct. 2018)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 735 of 254 So. 3d is in Berthelot v. Berthelot, 254 So. 3d 735 (La. App. Ct. 2018). Redline cannot match \"State ex rel. Williams v. State\" to that case: it may be a short name, a relator or an \"I"
+      },
+      {
+        "text": "State ex rel. Lewis v. State, 271 So. 3d 1237 (Fla. App. Ct. 2019)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1237 of 271 So. 3d is in Wilson v. State, 271 So. 3d 1237 (Fla. App. Ct. 2019). Redline cannot match \"State ex rel. Lewis v. State\" to that case: it may be a short name, a relator or an \"In re\" c"
+      }
+    ],
+    "so3d invented_name": [
+      {
+        "text": "Pemberton v. Whitcombe Partners, L.P., 233 So. 3d 941 (Ala. 2016)",
+        "verdict": "VERIFIED",
+        "reason": "Ex parte Standard Furniture Manufacturing Co., 233 So. 3d 941 (Ala. 2016). No overruling found in Redline's data."
+      },
+      {
+        "text": "Galloway v. Yablonski Fin. Servs., LLC, 28 So. 3d 454 (La. Ct. App. 2009)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 28 of So. 3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Brannigan v. Marchetti Holdings, Inc., 28 So. 3d 270 (La. 2010)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 28 of So. 3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Szymanski v. Ravensworth Holdings, Inc., 96 So. 3d 1156 (Fla. Dist. Ct. App. 2012)",
+        "verdict": "VERIFIED",
+        "reason": "Caribevision Holdings, Inc. v. Romay, 96 So. 3d 1156 (Fla. Dist. Ct. App. 2012). No overruling found in Redline's data."
+      },
+      {
+        "text": "Galloway v. Iversen Logistics Corp., 28 So. 3d 1257 (La. Ct. App. 2010)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 28 of So. 3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Okonkwo v. Ashworth Transit Auth., 42 So. 3d 841 (Fla. Dist. Ct. App. 2010)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 42 of So. 3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Whitcombe v. Halvorsen Transit Auth., 88 So. 3d 464 (La. 2012)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 88 of So. 3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Vantongeren v. Moskowitz Logistics Corp., 11 So. 3d 249 (Ala. Civ. App. 2008)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 11 of So. 3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "so3d phantom_series": [
+      {
+        "text": "Edwards v. Holmes, 234 So. 5th 502 (Ala. Civ. App. 2016)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Holmes is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      }
+    ],
+    "sw2d wrong_page": [
+      {
+        "text": "Ex parte Coleman, 940 S.W.2d 598 (Tex. Crim. App. 1996)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 598 of 940 S.W.2d is in General Motors Corp. v. Gayle, 940 S.W.2d 598 (Tex. 1997). Redline cannot match \"Ex parte Coleman\" to that case: it may be a short name, a relator or an \"In re\" caption th"
+      },
+      {
+        "text": "City of Pineville v. Lewis, 246 S.W.2d 207 (Ky. Ct. App. 1952)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 246 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Gray v. Bush, 430 S.W.2d 384 (Tex. Civ. App. 1968)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 430 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "State ex rel. Birk v. City of Jackson, 907 S.W.2d 452 (Mo. Ct. App. 1995)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 452 of 907 S.W.2d is in Lester v. Logan, 907 S.W.2d 452 (Tex. 1995). Redline cannot match \"State ex rel. Birk v. City of Jackson\" to that case: it may be a short name, a relator or an \"In re\" cap"
+      },
+      {
+        "text": "National Surety Co. v. Hemphill, 13 S.W.2d 981 (Tex. Civ. App. 1929)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 13 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Eastham v. Phipps, 2 S.W.2d 419 (Tex. Civ. App. 1928)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 2 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "State v. Cartwright, 772 S.W.2d 406 (Mo. Ct. App. 1989)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 772 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Nickas v. Capadalis, 954 S.W.2d 412 (Tenn. Ct. App. 1997)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 954 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "sw2d wrong_volume": [
+      {
+        "text": "Holmes v. State, 66 S.W.2d 1113 (Tex. Crim. App. 1933)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 66 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Jones v. State, 58 S.W.2d 710 (Tex. Crim. App. 1931)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 58 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Ex parte Key, 299 S.W.2d 90 (Tex. Crim. App. 1957)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 299 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Carr v. State, 242 S.W.2d 870 (Tex. Crim. App. 1953)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 242 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Sharp v. Lance, 595 S.W.2d 238 (Tenn. 1980)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "No case in Redline's data begins or runs on page 238 of 595 S.W.2d. It may be a table of decisions without published opinions, which Redline does not hold."
+      },
+      {
+        "text": "Burkett v. State, 4 S.W.2d 1116 (Tex. Crim. App. 1928)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 4 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "McKay v. Kelly, 215 S.W.2d 117 (Tex. Civ. App. 1950)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 215 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Reveal v. West, 768 S.W.2d 8 (Tex. App. 1988)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 768 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "sw2d swapped_name": [
+      {
+        "text": "Holcomb v. Nettleton, 75 S.W.2d 890 (Tex. Civ. App. 1934)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 75 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Nelson v. Union Equity Co-operative Exchange, 817 S.W.2d 584 (Mo. Ct. App. 1991)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 817 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "State v. Clay, 280 S.W.2d 696 (Mo. Ct. App. 1955)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 280 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "McLendon v. Leighty, 214 S.W.2d 112 (Tex. 1948)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 214 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Leslie v. State, 321 S.W.2d 18 (Mo. Ct. App. 1959)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 321 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Johnson v. State, 875 S.W.2d 220 (Mo. Ct. App. 1994)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 875 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "F. O. Ketcham Mortgage Co. v. Walker, 62 S.W.2d 220 (Tex. Civ. App. 1933)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 62 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Baker v. Caudill, 137 S.W.2d 27 (Tex. Crim. App. 1940)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 137 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "sw2d invented_name": [
+      {
+        "text": "Kowalczyk v. Whitcombe Realty, LLC, 165 S.W.2d 81 (Tex. 1942)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 165 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Whitcombe v. Halvorsen Ins. Co., 981 S.W.2d 657 (Mo. Ct. App. 1998)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 981 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Whitcombe v. Okonkwo Partners, L.P., 820 S.W.2d 699 (Mo. Ct. App. 1991)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 820 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Iversen v. Kowalczyk Transit Auth., 52 S.W.2d 278 (Tex. Civ. App. 1932)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 52 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Castellano v. Brannigan Partners, L.P., 288 S.W.2d 660 (Ky. Ct. App. 1956)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 288 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Vantongeren v. Ashworth Health Sys., Inc., 236 S.W.2d 846 (Tex. Civ. App. 1951)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 236 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Yablonski v. Kowalczyk Holdings, Inc., 33 S.W.2d 741 (Tex. Crim. App. 1930)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 33 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Quintrell v. Whitcombe Partners, L.P., 135 S.W.2d 476 (Tex. Crim. App. 1940)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 135 of S.W.2d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "sw2d phantom_series": [
+      {
+        "text": "Thompson v. Thompson, 487 S.W.5th 436 (Tex. Civ. App. 1972)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "Travelers Insurance Co. v. Thompson, 354 S.W.5th 519 (Ky. Ct. App. 1961)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "Commonwealth v. Thompson, 697 S.W.5th 143 (Ky. 1985)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "North Texas Nat. Bank v. Thompson, 23 S.W.5th 494 (Tex. Civ. App. 1929)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "Ex parte Thompson, 420 S.W.5th 709 (Tex. Crim. App. 1967)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "Texas & N. O. R. Co. v. Thompson, 1 S.W.5th 938 (Tex. Civ. App. 1927)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      }
+    ],
+    "sw3d wrong_page": [
+      {
+        "text": "In the Interest of D.J.M., 259 S.W.3d 870 (Mo. 2008)",
+        "verdict": "VERIFIED",
+        "reason": "Charida v. Allstate Indemnity Co., 259 S.W.3d 870 (Tex. App. 2008). No overruling found in Redline's data."
+      },
+      {
+        "text": "In re the Charles H. Stix Testamentary Trust Dated August 7, 1945, 480 S.W.3d 403 (Mo. Ct. App. 2015)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 403 of 480 S.W.3d is in Warden v. Shelter Mutual Insurance Co., 480 S.W.3d 403 (Mo. Ct. App. 2015). Redline cannot match \"In re the Charles H. Stix Testamentary Trust Dated August 7, 1945\" to tha"
+      },
+      {
+        "text": "In the Interest of J.O.H., 495 S.W.3d 138 (Tex. App. 2016)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 138 of 495 S.W.3d is inside Kentucky Retirement Systems v. Carson, 495 S.W.3d 135 (Ky. 2016), which starts at page 135. Without a case name Redline cannot tell whether this is a pin cite to that "
+      },
+      {
+        "text": "Eigenheer v. Estate of Weddle, 128 S.W.3d 587 (Mo. Ct. App. 2004)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 128 of S.W.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Rabatin v. Chavez, 281 S.W.3d 925 (Tex. App. 2008)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 281 of S.W.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Fayetteville Express Pipeline, LLC v. Arkansas Public Service Commission, 533 S.W.3d 822 (Ark. Ct. App. 2017)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 822 of 533 S.W.3d is the last page of Collector of Revenue of St. Louis v. Parcels of Land Encumbered with Delinquent Tax Liens Land Tax Suit 178, 533 S.W.3d 816 (Mo. Ct. App. 2017); another opin"
+      },
+      {
+        "text": "Cardiac Perfusion Services, Inc. v. Hughes, 380 S.W.3d 238 (Tex. App. 2012)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 380 of S.W.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Cardwell v. McDonald, 356 S.W.3d 389 (Tex. App. 2011)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 389 of 356 S.W.3d is the last page of Ray Bell Construction Co. v. State, Tennessee Department of Transportation, 356 S.W.3d 384 (Tenn. 2011); another opinion may begin on the same page, so Redli"
+      }
+    ],
+    "sw3d wrong_volume": [
+      {
+        "text": "State v. Davis, 214 S.W.3d 237 (Mo. Ct. App. 2006)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "No case in Redline's data begins or runs on page 237 of 214 S.W.3d. It may be a table of decisions without published opinions, which Redline does not hold."
+      },
+      {
+        "text": "State ex rel. Nixon v. Smith, 286 S.W.3d 761 (Mo. Ct. App. 2009)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "No case in Redline's data begins or runs on page 761 of 286 S.W.3d. It may be a table of decisions without published opinions, which Redline does not hold."
+      },
+      {
+        "text": "State v. Hinton, 32 S.W.3d 113 (Tenn. Crim. App. 2000)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 113 of 32 S.W.3d is the last page of Gossett v. Gossett, 32 S.W.3d 109 (Ky. Ct. App. 2000); another opinion may begin on the same page, so Redline cannot tell."
+      },
+      {
+        "text": "Kentucky Bar Ass'n v. McDaniel, 168 S.W.3d 540 (Ky. 2005)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 168 of S.W.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Estate of Brock ex rel. Yadon v. Rist, 64 S.W.3d 729 (Tenn. Ct. App. 2001)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "No case in Redline's data begins or runs on page 729 of 64 S.W.3d. It may be a table of decisions without published opinions, which Redline does not hold."
+      },
+      {
+        "text": "State v. Odom, 349 S.W.3d 541 (Tenn. 2011)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 541 of 349 S.W.3d is the last page of State v. Davis, 349 S.W.3d 535 (Tex. Crim. App. 2011); another opinion may begin on the same page, so Redline cannot tell."
+      },
+      {
+        "text": "In re Wallingford, 78 S.W.3d 22 (Tex. App. 1999)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 22 of 78 S.W.3d is in Cochran v. State, 78 S.W.3d 20 (Tex. App. 2002). Redline cannot match \"In re Wallingford\" to that case: it may be a short name, a relator or an \"In re\" caption the data does"
+      },
+      {
+        "text": "State ex rel. Frets v. Moore, 296 S.W.3d 805 (Mo. Ct. App. 2009)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 805 of 296 S.W.3d is in Freedom Communications, Inc. v. Coronado, 296 S.W.3d 790 (Tex. App. 2009). Redline cannot match \"State ex rel. Frets v. Moore\" to that case: it may be a short name, a rela"
+      }
+    ],
+    "sw3d swapped_name": [
+      {
+        "text": "In re Estate of Vincent, 296 S.W.3d 884 (Tex. App. 2009)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 884 of 296 S.W.3d is in Cammack the Cook, L.L.C. v. Eastburn, 296 S.W.3d 884 (Tex. App. 2009). Redline cannot match \"In re Estate of Vincent\" to that case: it may be a short name, a relator or an"
+      },
+      {
+        "text": "Ramsey v. State ex rel. Koster, 457 S.W.3d 710 (Ky. 2015)",
+        "verdict": "VERIFIED",
+        "reason": "Marcum v. Scorsone, 457 S.W.3d 710 (Ky. 2015). No overruling found in Redline's data."
+      },
+      {
+        "text": "In the Interest of G.L.A., 22 S.W.3d 744 (Mo. Ct. App. 2000)",
+        "verdict": "VERIFIED",
+        "reason": "State v. Varvil, 22 S.W.3d 744 (Mo. Ct. App. 2000). No overruling found in Redline's data."
+      },
+      {
+        "text": "Ex parte Alvear, 439 S.W.3d 268 (Mo. Ct. App. 2014)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 268 of 439 S.W.3d is in Fattig v. State, 439 S.W.3d 268 (Mo. Ct. App. 2014). Redline cannot match \"Ex parte Alvear\" to that case: it may be a short name, a relator or an \"In re\" caption the data "
+      },
+      {
+        "text": "Stancombe v. Davern, 38 S.W.3d 741 (Tex. App. 2001)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 38 of S.W.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "In re Commitment of Dodson, 32 S.W.3d 511 (Ky. Ct. App. 2000)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 511 of 32 S.W.3d is in Lozier v. Commonwealth, 32 S.W.3d 511 (Ky. Ct. App. 2000). Redline cannot match \"In re Commitment of Dodson\" to that case: it may be a short name, a relator or an \"In re\" c"
+      },
+      {
+        "text": "Pichardo v. Big Diamond, Inc., 11 S.W.3d 640 (Mo. Ct. App. 1999)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 11 of S.W.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "In re the Marriage of Parker, 563 S.W.3d 854 (Mo. App. Ct. 2018)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 854 of 563 S.W.3d is in State v. Younce, 563 S.W.3d 854 (Mo. App. Ct. 2018). Redline cannot match \"In re the Marriage of Parker\" to that case: it may be a short name, a relator or an \"In re\" capt"
+      }
+    ],
+    "sw3d invented_name": [
+      {
+        "text": "Lindqvist v. Whitcombe Partners, L.P., 282 S.W.3d 419 (Tex. 2008)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 282 of S.W.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Brannigan v. Castellano Health Sys., Inc., 447 S.W.3d 218 (Mo. Ct. App. 2014)",
+        "verdict": "VERIFIED",
+        "reason": "Earvin v. State, 447 S.W.3d 218 (Mo. Ct. App. 2014). No overruling found in Redline's data."
+      },
+      {
+        "text": "Castellano v. Whitcombe Transit Auth., 338 S.W.3d 198 (Tex. App. 2011)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 338 of S.W.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Whitcombe v. Brannigan Partners, L.P., 10 S.W.3d 734 (Tex. App. 1999)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 10 of S.W.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Pemberton v. Yablonski Partners, L.P., 206 S.W.3d 185 (Tex. App. 2006)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 206 of S.W.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Kowalczyk v. Abernathy Fin. Servs., LLC, 10 S.W.3d 360 (Tex. App. 1999)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 10 of S.W.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Galloway v. Szymanski Transit Auth., 98 S.W.3d 91 (Mo. Ct. App. 2003)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 98 of S.W.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Delacroix v. Thibodeaux Logistics Corp., 217 S.W.3d 393 (Mo. Ct. App. 2007)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 217 of S.W.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "sw3d phantom_series": [
+      {
+        "text": "Gibson v. Thompson, 336 S.W.5th 81 (Ky. 2011)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "State v. Thompson, 336 S.W.5th 211 (Mo. Ct. App. 2011)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "State v. Thompson, 341 S.W.5th 723 (Mo. Ct. App. 2011)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      }
+    ],
+    "us wrong_page": [
+      {
+        "text": "Irwin v. San Francisco Savings Union, 136 U.S. 404 (1890)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 136 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "United States Department of State v. Washington Post Co., 456 U.S. 358 (1982)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Courts cite a case starting on page 358 of 456 U.S., but Redline's data has no case starting there, so this citation cannot be checked."
+      },
+      {
+        "text": "Waterman v. Mackenzie, 138 U.S. 267 (1891)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 138 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Fogg v. Blair, 133 U.S. 511 (1890)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 133 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Central Pacific Railroad v. United States, 164 U.S. 509 (1896)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 164 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Clinton v. Jones, 520 U.S. 1139 (1997)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1139 of 520 U.S. is the last page of Williams v. Planned Parenthood Shasta-Diablo, Inc., 520 U.S. 1133 (1997); another opinion may begin on the same page, so Redline cannot tell."
+      },
+      {
+        "text": "Daggs v. Phœnix National Bank, 177 U.S. 525 (1900)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 177 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "New York ex rel. Cornell Steamboat Co. v. Sohmer, 235 U.S. 116 (1915)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 116 of 235 U.S. is in Magruder v. Drury, 235 U.S. 106 (1914). Redline cannot match \"New York ex rel. Cornell Steamboat Co. v. Sohmer\" to that case: it may be a short name, a relator or an \"In re\""
+      }
+    ],
+    "us wrong_volume": [
+      {
+        "text": "Cunningham v. Springer, 194 U.S. 647 (1907)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 194 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Grant v. Phœnix Life Insurance, 123 U.S. 118 (1887)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 123 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Clark v. United States, 92 U.S. 493 (1878)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 92 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Sandin v. Conner, 506 U.S. 472 (1995)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 506 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Moore v. United States, 168 U.S. 268 (1895)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 168 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Southwick v. Postmaster General of the United States, 21 U.S. 442 (1829)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 442 is after the last opinion in volume 21 of U.S. (page 308). Order lists, such as certiorari denials are printed there and are not in Redline's data."
+      },
+      {
+        "text": "Brotherhood of Maintenance of Way Employes v. United States, 381 U.S. 169 (1961)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 381 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Hammond v. Connecticut Mutual Life Insurance, 147 U.S. 633 (1893)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 147 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "us swapped_name": [
+      {
+        "text": "Smith v. United States, 479 U.S. 918 (1986)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 918 of 479 U.S. holds several short orders; Redline cannot tell which one is meant."
+      },
+      {
+        "text": "Watson v. Jones, 118 U.S. 211 (1886)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 118 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "National Bank v. Dayton, 451 U.S. 1028 (1981)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 1028 of 451 U.S. holds several short orders; Redline cannot tell which one is meant."
+      },
+      {
+        "text": "The Siren, 461 U.S. 961 (1983)",
+        "verdict": "VERIFIED",
+        "reason": "McCray v. New York, 461 U.S. 961 (1983). Relies on Swain v. Alabama, 380 U.S. 202, later overruled by Batson v. Kentucky (1986)."
+      },
+      {
+        "text": "Field ex rel. Oxley v. Biddle, 110 U.S. 229 (1884)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Page 229 of 110 U.S. is in Lake Shore & Michigan Southern Railway Co. v. National Car-Brake Shoe Co., 110 U.S. 229 (1884). Redline cannot match \"Field ex rel. Oxley v. Biddle\" to that case: it may be "
+      },
+      {
+        "text": "Carson v. Hyatt, 471 U.S. 1143 (1985)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 471 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Royall v. Virginia, 154 U.S. 546 (1866)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 154 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Commercial Bank v. Armstrong, 94 U.S. 207 (1876)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 94 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "us invented_name": [
+      {
+        "text": "Thibodeaux v. Iversen Transit Auth., 103 U.S. 298 (1880)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 103 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Kowalczyk v. Delacroix Logistics Corp., 191 U.S. 542 (1903)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 191 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Ravensworth v. Galloway Mfg. Co., 552 U.S. 597 (2008)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 552 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Dunmore v. Szymanski Health Sys., Inc., 391 U.S. 194 (1968)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 391 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Castellano v. Ferreira Partners, L.P., 217 U.S. 509 (1910)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 217 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Galloway v. Quintrell Mfg. Co., 114 U.S. 149 (1885)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 114 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Castellano v. Ashworth Logistics Corp., 489 U.S. 46 (1989)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 489 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      },
+      {
+        "text": "Quintrell v. Szymanski Ins. Co., 558 U.S. 53 (2009)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Redline's page map for volume 558 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume."
+      }
+    ],
+    "us phantom_series": [
+      {
+        "text": "Calderon v. Thompson, 523 U.S.2d 538 (U.S. 1998)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "Richards v. Holmes, 59 U.S.2d 143 (U.S. 1855)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Holmes is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "Santa Fe Pacific Railroad v. Holmes, 202 U.S.2d 438 (U.S. 1906)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Holmes is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      },
+      {
+        "text": "Bent v. Thompson, 138 U.S.2d 114 (U.S. 1891)",
+        "verdict": "UNVERIFIABLE",
+        "reason": "Thompson is outside Redline's data, so this citation cannot be checked. Redline holds 387 federal and state reporters, 1658–2020 (listed at /api/coverage)."
+      }
+    ]
+  }
+}

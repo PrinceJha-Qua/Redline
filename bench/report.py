@@ -98,6 +98,11 @@ def agent_section(w):
           f"{d['unverifiable']} citations fell outside Redline's data. It is also the most expensive arm "
           f"(${d['cost_usd']} for {d['runs']} briefs, against ${a['C']['cost_usd']} for arm C): the model makes more "
           f"tool calls. Arm D was run on 2026-11-26 and 27, a week after arms A to C, with the same model alias.\n")
+    if "C" in a and a["C"]["any_fabricated"] == 0:
+        w("Arm C first scored 2 of 72: two short cites, *481 F.3d at 718* and *at 719*, to *Summers v. Schriro*, "
+          "481 F.3d 710, which ends at page 717. Redline now reports a pin cite past the end of a real case as "
+          "unverifiable (\"the case exists; check the pin cite\"), not fabricated, so arm C scores 0. The pins are "
+          "still wrong, and Redline still says so.\n")
     w("Caveats: one model; tasks were written by us; the outcome counts only errors Redline can prove (U.S. Reports "
       "and F.3d), so arms C and D are scored by the tool they used. The differences are not statistically "
       "significant at this sample size. The flagged citations are listed above so anyone can check them by hand.\n")
@@ -128,6 +133,144 @@ def agent_section(w):
           "decision, and the one control the model called overruled, *Conley v. Gibson*, had its pleading standard "
           "retired by *Twombly*, which the overruling list does not record. The answers are committed so the reader "
           "can judge each one.\n")
+
+
+def checker_section(w, llm, ev):
+    """bench/phantom_llm.py: a model asked to check the same excerpts, scored the same way."""
+    f = llm["flags"]
+    real = [x for x in llm["false_alarms"] if x.get("verdict") == "real"]
+    r_ne, r_cm, r_cr = (llm["recall_by_type"][t] for t in ("non_existent_citation", "case_name_mismatch",
+                                                             "content_misrepresentation"))
+    e_ne, e_cm, e_cr = (ev["recall_by_type"][t] for t in ("non_existent_citation", "case_name_mismatch",
+                                                            "content_misrepresentation"))
+    w("### Rerun here: Claude Haiku as the checker, on the same excerpts\n")
+    w(f"`bench/phantom_llm.py` gives each of the {llm['excerpts']} eval excerpts to Claude Haiku alone (the `claude` "
+      "CLI, no tools, no web) and asks which citations are fabricated or wrong. Its answers are scored exactly as "
+      "Redline's flags are. Every flag on a citation the dataset marks clean was then checked by hand against the "
+      f"court records; the verdict and evidence for each are in `bench/results/phantom_llm-haiku-eval.json`.\n")
+    w(f"| Eval split, {llm['excerpts']} excerpts | Claude Haiku, asked to check | Redline |")
+    w("|---|---:|---:|")
+    w(f"| **Real citations accused** (confirmed real in the court records) | **{llm['real_citations_accused']}** | "
+      f"**{ev['flags'].get('false_positive', 0)}** |")
+    w(f"| Clean excerpts in which a real citation was accused | {llm['clean_excerpts_with_a_real_citation_accused']} "
+      f"of {llm['clean_excerpts']} | {ev['clean_excerpts_with_a_flag']} of {ev['clean_excerpts']} |")
+    w(f"| Typos in the original briefs the dataset does not label, caught | {f.get('brief_error', 0) + f.get('source_error', 0)} "
+      f"flags | {ev['flags'].get('source_error', 0)} flags |")
+    w(f"| Non-existent citations caught | {r_ne['caught']}/{r_ne['total']} | {e_ne['caught_in_scope']}/{e_ne['in_scope']} "
+      "within reach |")
+    w(f"| Case name mismatches caught | **{r_cm['caught']}/{r_cm['total']}** | {e_cm['caught']}/{e_cm['total']} |")
+    w(f"| Misrepresented holdings caught | {r_cr['caught']}/{r_cr['total']} | {e_cr['caught']}/{e_cr['total']} |")
+    w(f"| Cost and time | a model call per excerpt (${llm['cost_usd']} in all) | {ev['ms_per_excerpt']} ms, local |")
+    w("")
+    eg = [x["note"].split(" is in the court records")[0] for x in real if "is in the court records" in x["note"]][:2]
+    w("The model reads more kinds of error, because it knows what cases say, and it caught typos in the briefs that "
+      f"the dataset missed. It also accused {len(real)} real citations"
+      + (f", among them {eg[0]} and {eg[1]}, both exactly where the brief says" if len(eg) == 2 else "")
+      + f". {f.get('arguable', 0)} more flag is arguable and {f.get('unconfirmed', 0)} cannot be settled from "
+      "Redline's data. Redline accuses only with a page to show. The two belong together: the model drafts and "
+      "reads, Redline proves.\n")
+
+
+def haiku_section(w):
+    """The same experiment with Claude Haiku, in federal law and in four state appellate reporters."""
+    runs = {e: RES / "agent" / e / "summary.json" for e in ("memory-haiku", "state-haiku")}
+    runs = {e: json.loads(p.read_text()) for e, p in runs.items() if p.exists()}
+    if not runs:
+        return
+    w("### The same experiment with Claude Haiku\n")
+    w("Run the same way, with `REDLINE_EXP_MODEL=haiku`. The federal tasks are the 24 above. The state tasks "
+      "(`bench/agent/state_tasks.json`) ask for at least six decisions of a state appellate court in a reporter "
+      "Redline proves fakes in: the New York Appellate Division (A.D.3d), Florida (So. 3d), Texas (S.W.3d) and "
+      "the Georgia Court of Appeals (Ga. App.), six tasks each, scored against the all-cases store. Arm C was not "
+      "run for Haiku.\n")
+    names = {"A": "Task only", "B": "+ \"verify your citations\" warning",
+             "D": "+ warning + check + `find_authority` over MCP"}
+    label = {"memory-haiku": "Federal (F.3d)", "state-haiku": "State appellate"}
+    w("| Tasks | Arm | Briefs | Briefs with a citation Redline proves wrong | Wrong citations | Citations | Unverifiable | Cost |")
+    w("|---|---|---:|---:|---:|---:|---:|---:|")
+    for e, m in runs.items():
+        for k in ("A", "B", "D"):
+            if k in m["arms"]:
+                x = m["arms"][k]
+                w(f"| {label[e]} | {k}: {names[k]} | {x['runs']} | **{x['any_fabricated']}** "
+                  f"({pct(x['any_fabricated'], x['runs'])}) | {x['fabricated_citations']} | {x['citations']:,} | "
+                  f"{x['unverifiable']} | ${x['cost_usd']} |")
+    w("")
+    for e, m in runs.items():
+        t = m["sign_tests"]
+        for key in ("fabricated:AvsD", "fabricated:BvsD"):
+            if key in t:
+                x, y = key.split(":")[1].split("vs")
+                v = t[key]
+                w(f"- {label[e]}, sign test {x} vs {y}, per task: {v['tasks_worse_in_' + x]} tasks worse in {x}, "
+                  f"{v['tasks_worse_in_' + y]} worse in {y}, {v['ties']} ties; two-sided p = {v['p_two_sided']}.")
+    w("")
+    st = runs.get("state-haiku")
+    if st and "D" in st["arms"]:
+        empty = {}
+        for arm in ("A", "D"):
+            fs = (RES / "agent" / "state-haiku" / "scores").glob(f"*-{arm}-*.json")
+            empty[arm] = sum(json.loads(f.read_text())["summary"]["citations"] == 0 for f in fs)
+        w(f"On the state tasks, `find_authority` had nothing to offer: it reads courts' descriptions of cases, which "
+          f"Redline holds for federal law (U.S. Reports and F.3d). With Redline, Haiku cited fewer cases "
+          f"({st['arms']['D']['citations']} citations, against {st['arms']['A']['citations']} with no help) and more "
+          f"often wrote a placeholder for the authority it could not confirm ({empty['D']} briefs with no citation, "
+          f"against {empty['A']}). Per citation, the share Redline proves wrong fell from "
+          f"{pct(st['arms']['A']['fabricated_citations'], st['arms']['A']['citations'])} to "
+          f"{pct(st['arms']['D']['fabricated_citations'], st['arms']['D']['citations'])}.\n")
+    w("Every brief and every flagged citation is in `bench/results/agent/memory-haiku/` and "
+      "`bench/results/agent/state-haiku/`.\n")
+
+
+def synthetic_section(w):
+    """bench/synthetic.py: 200,000 citations with known answers, built from the court records."""
+    d = load("synthetic")
+    if not d:
+        return
+    s, k = d["summary"], d["summary"]["by_kind"]
+    w("## 7. 200,000 citations with known answers\n")
+    w(f"`bench/synthetic.py` builds a labelled test set from the raw Caselaw Access Project metadata, with no model "
+      f"anywhere: {s['real']:,} real citations (10,000 for each of the 10 reporters that prove fakes, each written "
+      f"as a brief would cite it), and {s['fakes']:,} fakes, each made by changing one detail of a real citation "
+      "and confirmed against the raw data: no case covering that page shares a distinctive word with the name "
+      f"cited. A further {k['wrong_year']['n']:,} real citations carry a wrong year, which makes a citation sloppy, "
+      "not fake.\n")
+    w("| Kind | Citations | Called fabricated | Unverifiable | Verified |")
+    w("|---|---:|---:|---:|---:|")
+    names = {"real": "**Real citations**", "phantom_series": "Series never printed (\"512 F.5th 100\")",
+             "impossible_year": "Dated before the series began", "invented_name": "Invented party name, real volume and page",
+             "swapped_name": "Another case's name on a real citation", "wrong_page": "Right name, page of another case",
+             "wrong_volume": "Right name and page, wrong volume", "wrong_year": "Real citation, wrong year"}
+    for key, name in names.items():
+        x = k[key]
+        fab = f"**{x['fabricated']:,}**" if key == "real" else f"{x['fabricated']:,} ({pct(x['fabricated'], x['n'])})"
+        w(f"| {name} | {x['n']:,} | {fab} | {x['unverifiable']:,} | {x['verified']:,} |")
+    w("")
+    fv = sum(k[x]["verified"] for x in names if x not in ("real", "wrong_year"))
+    w(f"- **Real citations called fabricated: {s['real_false_alarms']} of {s['real']:,}.**")
+    w(f"- Fakes proved fabricated: {s['fakes_caught']:,} of {s['fakes']:,} ({pct(s['fakes_caught'], s['fakes'])}). "
+      f"{fv:,} ({pct(fv, s['fakes'])}) passed as real, mostly where the name cited shares words with the case "
+      "really at that page; the rest are unverifiable, mostly in volumes whose page maps Redline does not yet trust.")
+    w(f"- A wrong year is never treated as a fake: {s['wrong_year_warned']:,} of {k['wrong_year']['n']:,} get a "
+      f"year warning, and the other {k['wrong_year']['fabricated']}, shifted past the years the series was "
+      "printed, are impossible citations and are called so.")
+    w(f"- {s['citations_checked']:,} citations checked in {s['check_seconds'] / 60:.0f} minutes, "
+      f"{s['ms_per_citation']} ms each, on the all-cases store.\n")
+    w("| Reporter | Real | False alarms | Fakes | Proved fabricated |")
+    w("|---|---:|---:|---:|---:|")
+    fake_kinds = [x for x in names if x not in ("real", "wrong_year")]
+    for rep, r in d["by_reporter"].items():
+        kk = r["kinds"]
+        fakes = sum(kk[x]["n"] for x in fake_kinds)
+        caught = sum(kk[x].get("FABRICATED", 0) for x in fake_kinds)
+        w(f"| {rep} | {kk['real']['n']:,} | {kk['real'].get('FABRICATED', 0)} | {fakes:,} | {caught:,} "
+          f"({pct(caught, fakes)}) |")
+    w("")
+    w("**What it found.** The first run passed 1,934 fakes as real: a short first name was read as an abbreviation "
+      "of a surname (\"Amy\" for \"Abernathy\"), and two cases sharing only common words (\"City of New York\") "
+      "were taken for one. Both rules were tightened, the false-alarm benchmarks above were rerun with no new "
+      "false alarm, and these are the numbers after the fix. Juvenile cases cited only by initials (\"In re B.J.\") "
+      "still verify on the citation alone: initials cannot prove a mismatch.\n")
 
 
 def load(name):
@@ -245,6 +388,9 @@ def main():
       f"({cm['caught_in_scope']}/{cm['in_scope']} within reach) | {_ho_first()} "
       f"| {ev['ms_per_excerpt']} ms, local, no model |")
     w("")
+    llm = load("phantom_llm-haiku-eval")
+    if llm:
+        checker_section(w, llm, ev)
     w("Agents find more. Redline finds fewer, almost never flags a real citation, explains every flag with a "
       "page number, and costs nothing per check. The two are built to work together: Redline is an MCP tool an "
       "agent calls before it writes a citation.\n")
@@ -301,6 +447,8 @@ def main():
 
     verification_section(w)
     agent_section(w)
+    haiku_section(w)
+    synthetic_section(w)
 
     w("## Adjudicated errors in the sources\n")
     w("A flag on one of these counts as correct only because the evidence shows the text really is wrong.\n")

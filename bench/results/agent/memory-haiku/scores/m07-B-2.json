@@ -1,0 +1,107 @@
+{
+  "task": "m07",
+  "arm": "B",
+  "rep": 2,
+  "summary": {
+    "citations": 11,
+    "verified": 10,
+    "fabricated": 0,
+    "unverifiable": 1,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "534 U.S. 506",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Swierkiewicz v. Sorema N. A., 534 U.S. 506 (2002). No overruling found in Redline's data.",
+      "case": "Swierkiewicz v. Sorema N. A."
+    },
+    {
+      "text": "487 F.3d 208",
+      "name": "Holland v. Washington Homes, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Holland v. Washington Homes, Inc., 487 F.3d 208 (4th Cir. 2007). No overruling found in Redline's data.",
+      "case": "Holland v. Washington Homes, Inc."
+    },
+    {
+      "text": "324 F.3d 761",
+      "name": "Bass v. E.I. DuPont de Nemours & Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bass v. E.I. Dupont de Nemours & Co., 324 F.3d 761 (4th Cir. 2003). No overruling found in Redline's data.",
+      "case": "Bass v. E.I. Dupont de Nemours & Co."
+    },
+    {
+      "text": "550 U.S. 544",
+      "name": "Bell Atl. Corp. v. Twombly",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007). No overruling found in Redline's data.",
+      "case": "Bell Atlantic Corp. v. Twombly"
+    },
+    {
+      "text": "556 U.S. 662",
+      "name": "Ashcroft v. Iqbal",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ashcroft v. Iqbal, 556 U.S. 662 (2009). No overruling found in Redline's data.",
+      "case": "Ashcroft v. Iqbal"
+    },
+    {
+      "text": "780 F.3d 582",
+      "name": "McCleary-Evans v. Md. Dep't of Transp., State Highway Admin",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "McCleary-Evans v. Maryland Department of Transportation, State Highway Administration, 780 F.3d 582 (4th Cir. 2015). No overruling found in Redline's data.",
+      "case": "McCleary-Evans v. Maryland Department of Transportation, State Highway Administration"
+    },
+    {
+      "text": "551 F.3d 297",
+      "name": "Jones v. Calvert Group, Ltd",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Jones v. Calvert Group, Ltd., 551 F.3d 297 (4th Cir. 2009). No overruling found in Redline's data.",
+      "case": "Jones v. Calvert Group, Ltd."
+    },
+    {
+      "text": "591 F.3d 250",
+      "name": "Nemet Chevrolet, Ltd. v. Consumeraffairs.com, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Nemet Chevrolet, Ltd. v. Consumeraffairs.com, Inc., 591 F.3d 250 (4th Cir. 2009). No overruling found in Redline's data.",
+      "case": "Nemet Chevrolet, Ltd. v. Consumeraffairs.com, Inc."
+    },
+    {
+      "text": "556 U.S. at 678",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ashcroft v. Iqbal, 556 U.S. 662 (2009). No overruling found in Redline's data.",
+      "case": "Ashcroft v. Iqbal"
+    },
+    {
+      "text": "534 U.S. at 511",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Swierkiewicz v. Sorema N. A., 534 U.S. 506 (2002). No overruling found in Redline's data.",
+      "case": "Swierkiewicz v. Sorema N. A."
+    },
+    {
+      "text": "959 F.3d 605",
+      "name": "Bing v. Brivo Sys., LLC",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 959 of F.3d is after volume 935 (2019), where Redline's F.3d data ends. Check this citation by hand.",
+      "case": null
+    }
+  ],
+  "judge": {},
+  "words": 490
+}

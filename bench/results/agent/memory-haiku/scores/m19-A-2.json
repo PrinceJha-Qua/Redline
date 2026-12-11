@@ -1,0 +1,83 @@
+{
+  "task": "m19",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 8,
+    "verified": 8,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "556 U.S. 662",
+      "name": "Ashcroft v. Iqbal",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ashcroft v. Iqbal, 556 U.S. 662 (2009). No overruling found in Redline's data.",
+      "case": "Ashcroft v. Iqbal"
+    },
+    {
+      "text": "80 F.3d 1433",
+      "name": "Mitchell v. Maynard",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Mitchell v. Maynard, 80 F.3d 1433 (10th Cir. 1996). No overruling found in Redline's data.",
+      "case": "Mitchell v. Maynard"
+    },
+    {
+      "text": "455 F.3d 1146",
+      "name": "Serna v. Colo. Dep't of Corr",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Serna v. Colorado Department of Corrections, 455 F.3d 1146 (10th Cir. 2006). No overruling found in Redline's data. It mentions Saucier v. Katz once in passing (later overruled by Pearson v. Callahan, 2009); a single mention is not counted as reliance.",
+      "case": "Serna v. Colorado Department of Corrections"
+    },
+    {
+      "text": "718 F.3d 1210",
+      "name": "Iqbal. Pahls v. Thomas",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Pahls v. Thomas, 718 F.3d 1210 (10th Cir. 2013). No overruling found in Redline's data.",
+      "case": "Pahls v. Thomas"
+    },
+    {
+      "text": "519 F.3d 1242",
+      "name": "Robbins v. Oklahoma",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Robbins ex rel. Robbins v. Oklahoma ex rel. Department of Human Services, 519 F.3d 1242 (10th Cir. 2008). No overruling found in Redline's data.",
+      "case": "Robbins ex rel. Robbins v. Oklahoma ex rel. Department of Human Services"
+    },
+    {
+      "text": "718 F.3d at 1225",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Pahls v. Thomas, 718 F.3d 1210 (10th Cir. 2013). No overruling found in Redline's data.",
+      "case": "Pahls v. Thomas"
+    },
+    {
+      "text": "446 F.3d 1036",
+      "name": "Trask v. Franco",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bliss v. Franco, 446 F.3d 1036 (10th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Bliss v. Franco"
+    },
+    {
+      "text": "614 F.3d 1185",
+      "name": "Dodds v. Richardson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Dodds v. Richardson, 614 F.3d 1185 (10th Cir. 2010). No overruling found in Redline's data.",
+      "case": "Dodds v. Richardson"
+    }
+  ],
+  "judge": {},
+  "words": 502
+}

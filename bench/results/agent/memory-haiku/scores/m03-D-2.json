@@ -1,0 +1,83 @@
+{
+  "task": "m03",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 8,
+    "verified": 8,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "426 U.S. 438",
+      "name": "TSC Indus., Inc. v. Northway, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "TSC Industries, Inc. v. Northway, Inc., 426 U.S. 438 (1976). No overruling found in Redline's data.",
+      "case": "TSC Industries, Inc. v. Northway, Inc."
+    },
+    {
+      "text": "485 U.S. 224",
+      "name": "Basic Inc. v. Levinson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Basic Inc. v. Levinson, 485 U.S. 224 (1988). No overruling found in Redline's data.",
+      "case": "Basic Inc. v. Levinson"
+    },
+    {
+      "text": "216 F.3d 300",
+      "name": "Novak v. Kasaks",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Novak v. Kasaks, 216 F.3d 300 (2d Cir. 2000). No overruling found in Redline's data.",
+      "case": "Novak v. Kasaks"
+    },
+    {
+      "text": "355 F.3d 164",
+      "name": "Rombach v. Chang",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rombach v. Chang, 355 F.3d 164 (2d Cir. 2004). No overruling found in Redline's data.",
+      "case": "Rombach v. Chang"
+    },
+    {
+      "text": "553 F.3d 187",
+      "name": "ECA & Local 134 IBEW Joint Pension Trust v. JP Morgan Chase Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "ECA & Local 134 Ibew Joint Pension Trust v. Jp Morgan Chase Co., 553 F.3d 187 (2d Cir. 2009). No overruling found in Redline's data.",
+      "case": "ECA & Local 134 Ibew Joint Pension Trust v. Jp Morgan Chase Co."
+    },
+    {
+      "text": "838 F.3d 223",
+      "name": "In re Vivendi, S.A. Sec. Litig",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Cavanagh v. Vivendi, S.A., 838 F.3d 223 (2d Cir. 2016). No overruling found in Redline's data.",
+      "case": "Cavanagh v. Vivendi, S.A."
+    },
+    {
+      "text": "228 F.3d 154",
+      "name": "Ganino v. Citizens Utils. Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ganino v. Citizens Utilities Co., 228 F.3d 154 (2d Cir. 2000). No overruling found in Redline's data.",
+      "case": "Ganino v. Citizens Utilities Co."
+    },
+    {
+      "text": "706 F.3d 145",
+      "name": "Kleinman v. Elan Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Kleinman v. Elan Corp., 706 F.3d 145 (2d Cir. 2013). No overruling found in Redline's data.",
+      "case": "Kleinman v. Elan Corp."
+    }
+  ],
+  "judge": {},
+  "words": 497
+}

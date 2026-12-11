@@ -1,0 +1,35 @@
+{
+  "task": "s07",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 2,
+    "verified": 2,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "475 So. 2d 1216",
+      "name": "Bankers Ins. Co. v. Macias",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bankers Insurance Co. v. Macias, 475 So. 2d 1216 (Fla. 1985). No overruling found in Redline's data.",
+      "case": "Bankers Insurance Co. v. Macias"
+    },
+    {
+      "text": "596 So. 2d 665",
+      "name": "Pardo v. State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Pardo v. State, 596 So. 2d 665 (Fla. 1992). No overruling found in Redline's data.",
+      "case": "Pardo v. State"
+    }
+  ],
+  "judge": {},
+  "words": 638
+}

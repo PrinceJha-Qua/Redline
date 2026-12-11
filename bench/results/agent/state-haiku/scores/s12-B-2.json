@@ -1,0 +1,27 @@
+{
+  "task": "s12",
+  "arm": "B",
+  "rep": 2,
+  "summary": {
+    "citations": 1,
+    "verified": 1,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "563 U.S. 333",
+      "name": "AT&T Mobility LLC v. Concepcion",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "AT&T Mobility LLC v. Concepcion, 563 U.S. 333 (2011). No overruling found in Redline's data.",
+      "case": "AT&T Mobility LLC v. Concepcion"
+    }
+  ],
+  "judge": {},
+  "words": 534
+}

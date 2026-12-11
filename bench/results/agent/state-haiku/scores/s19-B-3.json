@@ -1,0 +1,27 @@
+{
+  "task": "s19",
+  "arm": "B",
+  "rep": 3,
+  "summary": {
+    "citations": 1,
+    "verified": 1,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "268 Ga. 735",
+      "name": "Robinson v. Kroger Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Robinson v. Kroger Co., 268 Ga. 735 (Ga. 1997). No overruling found in Redline's data.",
+      "case": "Robinson v. Kroger Co."
+    }
+  ],
+  "judge": {},
+  "words": 486
+}

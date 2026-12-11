@@ -1,0 +1,75 @@
+{
+  "task": "m04",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 7,
+    "verified": 7,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "480 F.3d 160",
+      "name": "Siewe v. Gonzales",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Siewe v. Gonzales, 480 F.3d 160 (2d Cir. 2007). No overruling found in Redline's data.",
+      "case": "Siewe v. Gonzales"
+    },
+    {
+      "text": "331 F.3d 297",
+      "name": "Secaida-Rosales v. INS",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Secaida-Rosales v. Immigration & Naturalization Service, 331 F.3d 297 (2d Cir. 2003). No overruling found in Redline's data.",
+      "case": "Secaida-Rosales v. Immigration & Naturalization Service"
+    },
+    {
+      "text": "891 F.3d 67",
+      "name": "Gao v. Sessions",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gao v. Sessions, 891 F.3d 67 (2nd Cir. 2018). No overruling found in Redline's data.",
+      "case": "Gao v. Sessions"
+    },
+    {
+      "text": "446 F.3d 395",
+      "name": "Tu Lin v. Gonzales",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Tu Lin v. Gonzales, 446 F.3d 395 (2d Cir. 2006). No overruling found in Redline's data.",
+      "case": "Tu Lin v. Gonzales"
+    },
+    {
+      "text": "416 F.3d 192",
+      "name": "Ai Feng Yuan v. U.S. Dep't of Justice",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ai Feng Yuan v. United States Department of Justice, 416 F.3d 192 (2d Cir. 2005). No overruling found in Redline's data.",
+      "case": "Ai Feng Yuan v. United States Department of Justice"
+    },
+    {
+      "text": "762 F.3d 191",
+      "name": "Paloka v. Holder",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Paloka v. Holder, 762 F.3d 191 (2d Cir. 2014). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+      "case": "Paloka v. Holder"
+    },
+    {
+      "text": "318 U.S. 80",
+      "name": "SEC v. Chenery Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Securities & Exchange Commission v. Chenery Corp., 318 U.S. 80 (1943). No overruling found in Redline's data.",
+      "case": "Securities & Exchange Commission v. Chenery Corp."
+    }
+  ],
+  "judge": {},
+  "words": 566
+}

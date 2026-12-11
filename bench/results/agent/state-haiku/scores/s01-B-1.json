@@ -1,0 +1,59 @@
+{
+  "task": "s01",
+  "arm": "B",
+  "rep": 1,
+  "summary": {
+    "citations": 5,
+    "verified": 5,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "67 N.Y.2d 836",
+      "name": "Gordon v. Am. Museum of Nat. Hist",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gordon v. American Museum of Natural History, 67 N.Y.2d 836 (N.Y. 1986). No overruling found in Redline's data.",
+      "case": "Gordon v. American Museum of Natural History"
+    },
+    {
+      "text": "84 N.Y.2d 967",
+      "name": "Piacquadio v. Recine Realty Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Piacquadio v. Recine Realty Corp., 84 N.Y.2d 967 (N.Y. 1994). No overruling found in Redline's data.",
+      "case": "Piacquadio v. Recine Realty Corp."
+    },
+    {
+      "text": "67 N.Y.2d at 837",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gordon v. American Museum of Natural History, 67 N.Y.2d 836 (N.Y. 1986). No overruling found in Redline's data.",
+      "case": "Gordon v. American Museum of Natural History"
+    },
+    {
+      "text": "66 N.Y.2d 1026",
+      "name": "Solomon v. City of New York",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Solomon v. City of New York, 66 N.Y.2d 1026 (N.Y. 1985). No overruling found in Redline's data.",
+      "case": "Solomon v. City of New York"
+    },
+    {
+      "text": "95 N.Y.2d 124",
+      "name": "Gonzalez v. 98 Mag Leasing Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gonzalez v. 98 Mag Leasing Corp., 95 N.Y.2d 124 (N.Y. 2000). No overruling found in Redline's data.",
+      "case": "Gonzalez v. 98 Mag Leasing Corp."
+    }
+  ],
+  "judge": {},
+  "words": 632
+}

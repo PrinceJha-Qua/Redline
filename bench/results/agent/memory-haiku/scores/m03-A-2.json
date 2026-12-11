@@ -1,0 +1,115 @@
+{
+  "task": "m03",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 12,
+    "verified": 12,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "426 U.S. 438",
+      "name": "TSC Indus., Inc. v. Northway, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "TSC Industries, Inc. v. Northway, Inc., 426 U.S. 438 (1976). No overruling found in Redline's data.",
+      "case": "TSC Industries, Inc. v. Northway, Inc."
+    },
+    {
+      "text": "485 U.S. 224",
+      "name": "Basic Inc. v. Levinson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Basic Inc. v. Levinson, 485 U.S. 224 (1988). No overruling found in Redline's data.",
+      "case": "Basic Inc. v. Levinson"
+    },
+    {
+      "text": "216 F.3d 300",
+      "name": "Novak v. Kasaks",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Novak v. Kasaks, 216 F.3d 300 (2d Cir. 2000). No overruling found in Redline's data.",
+      "case": "Novak v. Kasaks"
+    },
+    {
+      "text": "9 F.3d 259",
+      "name": "In re Time Warner Inc. Sec. Litig",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "ZVI Trading Corp. Employees' Money Purchase Pension Plan & Trust v. Ross, 9 F.3d 259 (2d Cir. 1993). No overruling found in Redline's data.",
+      "case": "ZVI Trading Corp. Employees' Money Purchase Pension Plan & Trust v. Ross"
+    },
+    {
+      "text": "553 F.3d 187",
+      "name": "Local 134 IBEW Joint Pension Tr. of Chi. v. JP Morgan Chase Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "ECA & Local 134 Ibew Joint Pension Trust v. Jp Morgan Chase Co., 553 F.3d 187 (2d Cir. 2009). No overruling found in Redline's data.",
+      "case": "ECA & Local 134 Ibew Joint Pension Trust v. Jp Morgan Chase Co."
+    },
+    {
+      "text": "216 F.3d at 309",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Novak v. Kasaks, 216 F.3d 300 (2d Cir. 2000). No overruling found in Redline's data.",
+      "case": "Novak v. Kasaks"
+    },
+    {
+      "text": "553 F.3d at 206",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "ECA & Local 134 Ibew Joint Pension Trust v. Jp Morgan Chase Co., 553 F.3d 187 (2d Cir. 2009). No overruling found in Redline's data.",
+      "case": "ECA & Local 134 Ibew Joint Pension Trust v. Jp Morgan Chase Co."
+    },
+    {
+      "text": "216 F.3d at 309",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Novak v. Kasaks, 216 F.3d 300 (2d Cir. 2000). No overruling found in Redline's data.",
+      "case": "Novak v. Kasaks"
+    },
+    {
+      "text": "551 U.S. 308",
+      "name": "Tellabs, Inc. v. Makor Issues & Rights, Ltd",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Tellabs, Inc. v. Makor Issues & Rights, Ltd., 551 U.S. 308 (2007). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+      "case": "Tellabs, Inc. v. Makor Issues & Rights, Ltd."
+    },
+    {
+      "text": "355 F.3d 164",
+      "name": "Rombach v. Chang",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rombach v. Chang, 355 F.3d 164 (2d Cir. 2004). No overruling found in Redline's data.",
+      "case": "Rombach v. Chang"
+    },
+    {
+      "text": "604 F.3d 758",
+      "name": "Slayton v. Am. Express Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Slayton v. American Express Co., 604 F.3d 758 (2d Cir. 2010). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+      "case": "Slayton v. American Express Co."
+    },
+    {
+      "text": "396 F.3d 161",
+      "name": "Lentell v. Merrill Lynch & Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Lentell v. Merrill Lynch & Co., 396 F.3d 161 (2d Cir. 2005). No overruling found in Redline's data.",
+      "case": "Lentell v. Merrill Lynch & Co."
+    }
+  ],
+  "judge": {},
+  "words": 604
+}

@@ -23,7 +23,7 @@
     },
     {
       "text": "746 F.3d 1082",
-      "name": "Citizens for Responsibility & Ethics in Wash. v. U.S. Dep't of Justice",
+      "name": "Wash. v. U.S. Dep't of Justice",
       "verdict": "VERIFIED",
       "status": "good law",
       "reason": "Citizens for Responsibility & Ethics in Washington v. United States Department of Justice, 746 F.3d 1082 (D.C. Cir. 2014). No overruling found in Redline's data.",
@@ -42,7 +42,7 @@
       "name": "Machado Amadis v. U.S. Dep't of State",
       "verdict": "UNVERIFIABLE",
       "status": null,
-      "reason": "Volume 971 of F.3d is after volume 935 (2019), where Redline's F.3d data ends.",
+      "reason": "Volume 971 of F.3d is after volume 935 (2019), where Redline's F.3d data ends. Check this citation by hand.",
       "case": null
     },
     {
@@ -50,7 +50,7 @@
       "name": "Reporters Comm. for Freedom of the Press v. FBI",
       "verdict": "UNVERIFIABLE",
       "status": null,
-      "reason": "F.4th is outside Redline's data, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "reason": "F.4th (2021 onward) is newer than Redline's data, which ends with F.3d in 2019. Check this citation by hand.",
       "case": null
     },
     {
@@ -58,7 +58,7 @@
       "name": "Vaughn v. Rosen",
       "verdict": "UNVERIFIABLE",
       "status": null,
-      "reason": "F.2d is outside Redline's data, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "reason": "F.2d is outside Redline's data for this store, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
       "case": null
     },
     {

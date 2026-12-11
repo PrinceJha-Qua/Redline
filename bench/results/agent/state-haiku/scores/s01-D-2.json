@@ -1,0 +1,35 @@
+{
+  "task": "s01",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 2,
+    "verified": 1,
+    "fabricated": 0,
+    "unverifiable": 1,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "67 N.Y.2d 836",
+      "name": "Gordon v. Am. Museum of Nat. History",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gordon v. American Museum of Natural History, 67 N.Y.2d 836 (N.Y. 1986). No overruling found in Redline's data.",
+      "case": "Gordon v. American Museum of Natural History"
+    },
+    {
+      "text": "98 N.Y.2d 638",
+      "name": "Birnbaum v. N.Y. Racing Ass'n",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Redline verifies N.Y.2d citations and their good-law status, but does not yet call N.Y.2d citations fabricated: that waits until a false-alarm test on real N.Y.2d citations shows none. Check this citation by hand.",
+      "case": null
+    }
+  ],
+  "judge": {},
+  "words": 676
+}

@@ -1,0 +1,91 @@
+{
+  "task": "m03",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 9,
+    "verified": 9,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "426 U.S. 438",
+      "name": "TSC Industries, Inc. v. Northway, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "TSC Industries, Inc. v. Northway, Inc., 426 U.S. 438 (1976). No overruling found in Redline's data.",
+      "case": "TSC Industries, Inc. v. Northway, Inc."
+    },
+    {
+      "text": "485 U.S. 224",
+      "name": "Basic Inc. v. Levinson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Basic Inc. v. Levinson, 485 U.S. 224 (1988). No overruling found in Redline's data.",
+      "case": "Basic Inc. v. Levinson"
+    },
+    {
+      "text": "216 F.3d 300",
+      "name": "Novak v. Kasaks",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Novak v. Kasaks, 216 F.3d 300 (2d Cir. 2000). No overruling found in Redline's data.",
+      "case": "Novak v. Kasaks"
+    },
+    {
+      "text": "355 F.3d 164",
+      "name": "Rombach v. Chang",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rombach v. Chang, 355 F.3d 164 (2d Cir. 2004). No overruling found in Redline's data.",
+      "case": "Rombach v. Chang"
+    },
+    {
+      "text": "493 F.3d 87",
+      "name": "ATSI Communications, Inc. v. Shaar Fund, Ltd",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "ATSI Communications, Inc. v. Shaar Fund, Ltd., 493 F.3d 87 (2d Cir. 2007). No overruling found in Redline's data.",
+      "case": "ATSI Communications, Inc. v. Shaar Fund, Ltd."
+    },
+    {
+      "text": "228 F.3d 154",
+      "name": "Ganino v. Citizens Utilities Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ganino v. Citizens Utilities Co., 228 F.3d 154 (2d Cir. 2000). No overruling found in Redline's data.",
+      "case": "Ganino v. Citizens Utilities Co."
+    },
+    {
+      "text": "706 F.3d 145",
+      "name": "Kleinman v. Elan Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Kleinman v. Elan Corp., 706 F.3d 145 (2d Cir. 2013). No overruling found in Redline's data.",
+      "case": "Kleinman v. Elan Corp."
+    },
+    {
+      "text": "174 F.3d 79",
+      "name": "Stevelman v. Alias Research Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Stevelman v. Alias Research Inc., 174 F.3d 79 (2d Cir. 1999). No overruling found in Redline's data.",
+      "case": "Stevelman v. Alias Research Inc."
+    },
+    {
+      "text": "396 F.3d 161",
+      "name": "Lentell v. Merrill Lynch & Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Lentell v. Merrill Lynch & Co., 396 F.3d 161 (2d Cir. 2005). No overruling found in Redline's data.",
+      "case": "Lentell v. Merrill Lynch & Co."
+    }
+  ],
+  "judge": {},
+  "words": 509
+}

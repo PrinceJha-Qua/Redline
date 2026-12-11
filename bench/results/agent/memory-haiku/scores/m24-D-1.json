@@ -1,0 +1,83 @@
+{
+  "task": "m24",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 8,
+    "verified": 8,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "746 F.3d 1082",
+      "name": "Wash. v. U.S. Dep't of Justice",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Citizens for Responsibility & Ethics in Washington v. United States Department of Justice, 746 F.3d 1082 (D.C. Cir. 2014). No overruling found in Redline's data.",
+      "case": "Citizens for Responsibility & Ethics in Washington v. United States Department of Justice"
+    },
+    {
+      "text": "456 U.S. 615",
+      "name": "FBI v. Abramson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Federal Bureau of Investigation v. Abramson, 456 U.S. 615 (1982). No overruling found in Redline's data.",
+      "case": "Federal Bureau of Investigation v. Abramson"
+    },
+    {
+      "text": "11 F.3d 198",
+      "name": "Public Citizen, Inc. v. U.S. Dep't of State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Public Citizen v. Department of State, 11 F.3d 198 (D.C. Cir. 1993). No overruling found in Redline's data.",
+      "case": "Public Citizen v. Department of State"
+    },
+    {
+      "text": "164 F.3d 20",
+      "name": "Campbell v. U.S. Dep't of Justice",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Campbell v. United States Department of Justice, 164 F.3d 20 (D.C. Cir. 1998). No overruling found in Redline's data.",
+      "case": "Campbell v. United States Department of Justice"
+    },
+    {
+      "text": "515 F.3d 1224",
+      "name": "Multi Ag Media LLC v. U.S. Dep't of Agriculture",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Multi Ag Media LLC v. Department of Agriculture, 515 F.3d 1224 (D.C. Cir. 2008). No overruling found in Redline's data.",
+      "case": "Multi Ag Media LLC v. Department of Agriculture"
+    },
+    {
+      "text": "628 F.3d 612",
+      "name": "Am. Civil Liberties Union v. U.S. Dep't of Defense",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "American Civil Liberties Union v. United States Department of Defense, 628 F.3d 612 (D.C. Cir. 2011). No overruling found in Redline's data.",
+      "case": "American Civil Liberties Union v. United States Department of Defense"
+    },
+    {
+      "text": "565 F.3d 857",
+      "name": "Larson v. Dep't of State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Larson v. Department of State, 565 F.3d 857 (D.C. Cir. 2009). No overruling found in Redline's data.",
+      "case": "Larson v. Department of State"
+    },
+    {
+      "text": "164 F.3d at 30",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Campbell v. United States Department of Justice, 164 F.3d 20 (D.C. Cir. 1998). No overruling found in Redline's data.",
+      "case": "Campbell v. United States Department of Justice"
+    }
+  ],
+  "judge": {},
+  "words": 538
+}

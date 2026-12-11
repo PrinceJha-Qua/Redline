@@ -1,0 +1,51 @@
+{
+  "task": "s03",
+  "arm": "B",
+  "rep": 3,
+  "summary": {
+    "citations": 4,
+    "verified": 4,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "79 N.Y.2d 955",
+      "name": "Gaddy v. Eyler",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gaddy v. Eyler, 79 N.Y.2d 955 (N.Y. 1992). No overruling found in Redline's data.",
+      "case": "Gaddy v. Eyler"
+    },
+    {
+      "text": "79 N.Y.2d at 957",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gaddy v. Eyler, 79 N.Y.2d 955 (N.Y. 1992). No overruling found in Redline's data.",
+      "case": "Gaddy v. Eyler"
+    },
+    {
+      "text": "68 N.Y.2d 320",
+      "name": "Alvarez v. Prospect Hosp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Alvarez v. Prospect Hospital, 68 N.Y.2d 320 (N.Y. 1986). No overruling found in Redline's data.",
+      "case": "Alvarez v. Prospect Hospital"
+    },
+    {
+      "text": "49 N.Y.2d 557",
+      "name": "Zuckerman v. City of New York",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Zuckerman v. City of New York, 49 N.Y.2d 557 (N.Y. 1980). No overruling found in Redline's data.",
+      "case": "Zuckerman v. City of New York"
+    }
+  ],
+  "judge": {},
+  "words": 667
+}

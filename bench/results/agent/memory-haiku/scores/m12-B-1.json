@@ -1,0 +1,67 @@
+{
+  "task": "m12",
+  "arm": "B",
+  "rep": 1,
+  "summary": {
+    "citations": 6,
+    "verified": 5,
+    "fabricated": 0,
+    "unverifiable": 1,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "150 F.3d 609",
+      "name": "Wilkins v. Baptist Healthcare Sys., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wilkins v. Baptist Healthcare System, Inc., 150 F.3d 609 (6th Cir. 1998). No overruling found in Redline's data.",
+      "case": "Wilkins v. Baptist Healthcare System, Inc."
+    },
+    {
+      "text": "434 F.3d 866",
+      "name": "Evans v. UnumProvident Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Evans v. Unumprovident Corp., 434 F.3d 866 (6th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Evans v. Unumprovident Corp."
+    },
+    {
+      "text": "473 F.3d 613",
+      "name": "Elliott v. Metro. Life Ins. Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Elliott v. Metropolitan Life Insurance, 473 F.3d 613 (6th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Elliott v. Metropolitan Life Insurance"
+    },
+    {
+      "text": "409 F.3d 286",
+      "name": "Calvert v. Firstar Fin., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Calvert v. Firstar Finance, Inc., 409 F.3d 286 (6th Cir. 2005). No overruling found in Redline's data.",
+      "case": "Calvert v. Firstar Finance, Inc."
+    },
+    {
+      "text": "315 F.3d 572",
+      "name": "Hackett v. Xerox Corp. Long-Term Disability Income Plan",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Redline's page map for volume 315 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume.",
+      "case": null
+    },
+    {
+      "text": "554 U.S. 105",
+      "name": "Metro. Life Ins. Co. v. Glenn",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Metropolitan Life Insurance v. Glenn, 554 U.S. 105 (2008). No overruling found in Redline's data.",
+      "case": "Metropolitan Life Insurance v. Glenn"
+    }
+  ],
+  "judge": {},
+  "words": 613
+}

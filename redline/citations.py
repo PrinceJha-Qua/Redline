@@ -91,6 +91,11 @@ def _abbreviates(short, long):
     short form's letters appear in order in the long word."""
     if len(short) < 3 or short[0] != long[0] or len(short) < 0.3 * len(long):
         return False
+    # An abbreviation keeps the word's first two letters ("natl", "assn", "corp") or, when longer, its last
+    # letter ("mgmt", "cnty"): a short first name is not an abbreviation of a surname ("amy" / "abernathy").
+    # (that second kind drops vowels: "bnan", an OCR reading of "Brian", is no abbreviation of "Brannigan")
+    if short[:2] != long[:2] and not (len(short) >= 4 and short[-1] == long[-1] and not re.search("[aeiou]", short[1:])):
+        return False
     it = iter(long)
     return all(ch in it for ch in short)
 
@@ -188,7 +193,17 @@ def names_agree(cited, actual, common=frozenset()):
     joined_hits = [j for j in cited_joined if j in actual_set]
     if any(c not in common for c in matched + joined_hits):
         return True  # a distinctive word in common: "Varghese", "Chevron", "NRDC"
-    # Only common words match. Enough of them still identify the case ("City of Chicago v. Morales");
+    # Only common words match. Then each party named in the citation must match something: "Daly v. City of
+    # New York" is not every New York case whose caption says "City of New York", and "United States v.
+    # Smith" is not "United States v. Jones".
+    hits = set(matched) | set(joined_hits)
+    # (a parallel cite read into the name is no party: "Hartford Fire Ins. Co. v. United States, 31 CIT -, -")
+    parties = re.split(r",\s*\d+\s+[A-Z]", cited_clean)[0]
+    sides = [name_tokens(x) for x in re.split(r"\s+v\.?\s+", parties) if x.strip()]
+    if len(sides) == 2 and all(sides) and not all(any(t in hits or any(t in j for j in joined_hits) for t in side)
+                                                   for side in sides):
+        return False
+    # Enough common words still identify the case ("City of Chicago v. Morales");
     # one alone does not ("Parker v. Blauvelt Volunteer Fire Co." vs "Mount Vernon Fire Insurance").
     effective_cited = max(1, len(set(cited_t)) - len(joined_hits))
     return len(set(matched) | set(joined_hits)) >= min(2, effective_cited)
@@ -311,7 +326,8 @@ def extract(text):
             "short_name": _short_name(flat, start),
             "short": short,
             # eyecite's reading of the parties; used only to be more lenient when matching names
-            "parties": "" if short else " ".join(x for x in (c.metadata.plaintiff, c.metadata.defendant) if x),
+            # (joined with "v." so names_agree can ask that each party match, as for the name Redline read)
+            "parties": "" if short else " v. ".join(x for x in (c.metadata.plaintiff, c.metadata.defendant) if x),
         })
     taken = [tuple(f["span"]) for f in found]
     for p in phantom_series(flat, taken):

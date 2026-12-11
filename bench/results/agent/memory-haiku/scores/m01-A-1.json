@@ -1,0 +1,99 @@
+{
+  "task": "m01",
+  "arm": "A",
+  "rep": 1,
+  "summary": {
+    "citations": 10,
+    "verified": 10,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 1
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "799 F.3d 99",
+      "name": "Ray v. Ropes & Gray LLP",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ray v. Ropes & Gray LLP, 799 F.3d 99 (1st Cir. 2015). No overruling found in Redline's data.",
+      "case": "Ray v. Ropes & Gray LLP"
+    },
+    {
+      "text": "530 U.S. 133",
+      "name": "Reeves v. Sanderson Plumbing Prods., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133 (2000). No overruling found in Redline's data.",
+      "case": "Reeves v. Sanderson Plumbing Products, Inc."
+    },
+    {
+      "text": "585 F.3d 441",
+      "name": "Vélez v. Thermo King de P.R., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Vélez v. Thermo King De Puerto Rico, Inc., 585 F.3d 441 (1st Cir. 2009). No overruling found in Redline's data.",
+      "case": "Vélez v. Thermo King De Puerto Rico, Inc."
+    },
+    {
+      "text": "83 F.3d 526",
+      "name": "Fennell v. First Step Designs, Ltd",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Fennell v. First Step Designs, Ltd., 83 F.3d 526 (1st Cir. 1996). No overruling found in Redline's data.",
+      "case": "Fennell v. First Step Designs, Ltd."
+    },
+    {
+      "text": "40 F.3d 11",
+      "name": "Smith v. Stratus Computer, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Smith v. Stratus Computer, Inc., 40 F.3d 11 (1st Cir. 1994). No overruling found in Redline's data.",
+      "case": "Smith v. Stratus Computer, Inc."
+    },
+    {
+      "text": "530 U.S. at 147",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133 (2000). No overruling found in Redline's data.",
+      "case": "Reeves v. Sanderson Plumbing Products, Inc."
+    },
+    {
+      "text": "144 F.3d 151",
+      "name": "Hodgens v. Gen. Dynamics Corp",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Hodgens v. General Dynamics Corp., 144 F.3d 151 (1st Cir. 1998). Relies on Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc., 467 U.S. 837, later overruled by Loper Bright Enterprises v. Raimondo (2024).",
+      "case": "Hodgens v. General Dynamics Corp."
+    },
+    {
+      "text": "321 F.3d 207",
+      "name": "Lewis v. City of Boston",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Lewis v. City of Boston, 321 F.3d 207 (1st Cir. 2003). No overruling found in Redline's data.",
+      "case": "Lewis v. City of Boston"
+    },
+    {
+      "text": "355 F.3d 6",
+      "name": "Calero-Cerezo v. U.S. Dep't of Justice",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Calero-Cerezo v. United States Department of Justice, 355 F.3d 6 (1st Cir. 2004). No overruling found in Redline's data.",
+      "case": "Calero-Cerezo v. United States Department of Justice"
+    },
+    {
+      "text": "696 F.3d 128",
+      "name": "Acevedo-Parrilla v. Novartis Ex-Lax, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Acevedo-Parrilla v. Novartis Ex-Lax, Inc., 696 F.3d 128 (1st Cir. 2012). No overruling found in Redline's data.",
+      "case": "Acevedo-Parrilla v. Novartis Ex-Lax, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 486
+}

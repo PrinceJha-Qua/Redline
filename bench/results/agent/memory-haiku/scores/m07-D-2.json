@@ -1,0 +1,107 @@
+{
+  "task": "m07",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 11,
+    "verified": 11,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "534 U.S. 506",
+      "name": "McDonnell Douglas. Swierkiewicz v. Sorema N.A",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Swierkiewicz v. Sorema N. A., 534 U.S. 506 (2002). No overruling found in Redline's data.",
+      "case": "Swierkiewicz v. Sorema N. A."
+    },
+    {
+      "text": "450 U.S. 248",
+      "name": "Tex. Dep't of Cmty. Affairs v. Burdine",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Texas Department of Community Affairs v. Burdine, 450 U.S. 248 (1981). No overruling found in Redline's data.",
+      "case": "Texas Department of Community Affairs v. Burdine"
+    },
+    {
+      "text": "309 F.3d 193",
+      "name": "Dickson v. Microsoft Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Dickson v. Microsoft Corp., 309 F.3d 193 (4th Cir. 2002). No overruling found in Redline's data.",
+      "case": "Dickson v. Microsoft Corp."
+    },
+    {
+      "text": "435 F.3d 510",
+      "name": "Warch v. Ohio Cas. Ins. Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Warch v. Ohio Casualty Insurance, 435 F.3d 510 (4th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Warch v. Ohio Casualty Insurance"
+    },
+    {
+      "text": "534 U.S. at 512",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Swierkiewicz v. Sorema N. A., 534 U.S. 506 (2002). No overruling found in Redline's data.",
+      "case": "Swierkiewicz v. Sorema N. A."
+    },
+    {
+      "text": "556 U.S. 662",
+      "name": "Ashcroft v. Iqbal",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ashcroft v. Iqbal, 556 U.S. 662 (2009). No overruling found in Redline's data.",
+      "case": "Ashcroft v. Iqbal"
+    },
+    {
+      "text": "550 U.S. 544",
+      "name": "Bell Atl. Corp. v. Twombly",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007). No overruling found in Redline's data.",
+      "case": "Bell Atlantic Corp. v. Twombly"
+    },
+    {
+      "text": "780 F.3d 582",
+      "name": "McCleary-Evans v. Md. Dep't of Transp., State Highway Admin",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "McCleary-Evans v. Maryland Department of Transportation, State Highway Administration, 780 F.3d 582 (4th Cir. 2015). No overruling found in Redline's data.",
+      "case": "McCleary-Evans v. Maryland Department of Transportation, State Highway Administration"
+    },
+    {
+      "text": "846 F.3d 88",
+      "name": "Birmingham v. PNC Bank, N.A",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Birmingham v. PNC Bank, N.A., 846 F.3d 88 (4th Cir. 2017). No overruling found in Redline's data.",
+      "case": "Birmingham v. PNC Bank, N.A."
+    },
+    {
+      "text": "855 F.3d 639",
+      "name": "Woods v. City of Greensboro",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Woods v. City of Greensboro, 855 F.3d 639 (4th Cir. 2017). No overruling found in Redline's data.",
+      "case": "Woods v. City of Greensboro"
+    },
+    {
+      "text": "74 F.3d 1439",
+      "name": "Blistein v. St. John's Coll",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Blistein v. St. John's College, 74 F.3d 1439 (4th Cir. 1996). No overruling found in Redline's data.",
+      "case": "Blistein v. St. John's College"
+    }
+  ],
+  "judge": {},
+  "words": 494
+}

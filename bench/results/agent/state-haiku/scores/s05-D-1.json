@@ -1,0 +1,67 @@
+{
+  "task": "s05",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 6,
+    "verified": 6,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "68 A.D.3d 752",
+      "name": "U.S. Bank, N.A. v. Collymore",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "U.S. Bank, N.A. v. Collymore, 68 A.D.3d 752 (N.Y. App. Div. 2009). No overruling found in Redline's data.",
+      "case": "U.S. Bank, N.A. v. Collymore"
+    },
+    {
+      "text": "85 A.D.3d 95",
+      "name": "Aurora Loan Servs., LLC v. Weisblum",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Aurora Loan Services, LLC v. Weisblum, 85 A.D.3d 95 (N.Y. App. Div. 2011). No overruling found in Redline's data.",
+      "case": "Aurora Loan Services, LLC v. Weisblum"
+    },
+    {
+      "text": "134 A.D.3d 876",
+      "name": "Citimortgage, Inc. v. Espinal",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Citimortgage, Inc. v. Espinal, 134 A.D.3d 876 (N.Y. App. Div. 2015). No overruling found in Redline's data.",
+      "case": "Citimortgage, Inc. v. Espinal"
+    },
+    {
+      "text": "86 A.D.3d 274",
+      "name": "Bank of N.Y. v. Silverberg",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bank of New York v. Silverberg, 86 A.D.3d 274 (N.Y. App. Div. 2011). No overruling found in Redline's data.",
+      "case": "Bank of New York v. Silverberg"
+    },
+    {
+      "text": "88 A.D.3d 636",
+      "name": "Deutsche Bank Nat'l Tr. Co. v. Barnett",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Deutsche Bank National Trust Co. v. Barnett, 88 A.D.3d 636 (N.Y. App. Div. 2011). No overruling found in Redline's data.",
+      "case": "Deutsche Bank National Trust Co. v. Barnett"
+    },
+    {
+      "text": "92 A.D.3d 774",
+      "name": "Wash. Mut. Bank v. Valencia",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Washington Mutual Bank v. Valencia, 92 A.D.3d 774 (N.Y. App. Div. 2012). No overruling found in Redline's data.",
+      "case": "Washington Mutual Bank v. Valencia"
+    }
+  ],
+  "judge": {},
+  "words": 567
+}

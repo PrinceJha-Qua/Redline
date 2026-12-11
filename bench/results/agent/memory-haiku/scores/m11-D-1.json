@@ -1,0 +1,115 @@
+{
+  "task": "m11",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 12,
+    "verified": 12,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 3
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "563 U.S. 731",
+      "name": "Ashcroft v. al-Kidd",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ashcroft v. al-Kidd, 563 U.S. 731 (2011). No overruling found in Redline's data.",
+      "case": "Ashcroft v. al-Kidd"
+    },
+    {
+      "text": "483 U.S. 635",
+      "name": "Anderson v. Creighton",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Anderson v. Creighton, 483 U.S. 635 (1987). No overruling found in Redline's data.",
+      "case": "Anderson v. Creighton"
+    },
+    {
+      "text": "517 F.3d 389",
+      "name": "Dorsey v. Barber",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Dorsey v. Barber, 517 F.3d 389 (6th Cir. 2008). No overruling found in Redline's data. It mentions Saucier v. Katz once in passing (later overruled by Pearson v. Callahan, 2009); a single mention is not counted as reliance.",
+      "case": "Dorsey v. Barber"
+    },
+    {
+      "text": "452 F.3d 433",
+      "name": "Baranski v. Fifteen Unknown Agents",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Baranski v. Fifteen Unknown Agents of the Bureau of Alcohol, Tobacco & Firearms, 452 F.3d 433 (6th Cir. 2006). Relies on Saucier v. Katz, 533 U.S. 194, later overruled by Pearson v. Callahan (2009).",
+      "case": "Baranski v. Fifteen Unknown Agents of the Bureau of Alcohol, Tobacco & Firearms"
+    },
+    {
+      "text": "428 F.3d 223",
+      "name": "Evans-Marshall v. Bd. of Educ",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Evans-Marshall v. Board of Education of the Tipp City Exempted Village School District, 428 F.3d 223 (6th Cir. 2005). Relies on Saucier v. Katz, 533 U.S. 194, later overruled by Pearson v. Callahan (2009).",
+      "case": "Evans-Marshall v. Board of Education of the Tipp City Exempted Village School District"
+    },
+    {
+      "text": "490 U.S. 386",
+      "name": "Graham v. Connor",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Graham v. Connor, 490 U.S. 386 (1989). No overruling found in Redline's data.",
+      "case": "Graham v. Connor"
+    },
+    {
+      "text": "821 F.3d 697",
+      "name": "Smith v. City of Wyoming",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Smith v. City of Wyoming, 821 F.3d 697 (6th Cir. 2016). No overruling found in Redline's data.",
+      "case": "Smith v. City of Wyoming"
+    },
+    {
+      "text": "286 F.3d 295",
+      "name": "Phelps v. Coy",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Phelps v. Coy, 286 F.3d 295 (6th Cir. 2002). Relies on Saucier v. Katz, 533 U.S. 194, later overruled by Pearson v. Callahan (2009).",
+      "case": "Phelps v. Coy"
+    },
+    {
+      "text": "604 F.3d 949",
+      "name": "Griffin v. Hardrick",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Griffin v. Hardrick, 604 F.3d 949 (6th Cir. 2010). No overruling found in Redline's data.",
+      "case": "Griffin v. Hardrick"
+    },
+    {
+      "text": "258 F.3d 504",
+      "name": "Neague ex rel. Neague v. Cynkar",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Neague ex rel. Neague v. Cynkar, 258 F.3d 504 (6th Cir. 2001). No overruling found in Redline's data.",
+      "case": "Neague ex rel. Neague v. Cynkar"
+    },
+    {
+      "text": "563 U.S. at 742",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ashcroft v. al-Kidd, 563 U.S. 731 (2011). No overruling found in Redline's data.",
+      "case": "Ashcroft v. al-Kidd"
+    },
+    {
+      "text": "799 F.3d 600",
+      "name": "Baynes v. Cleland",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Baynes v. Cleland, 799 F.3d 600 (6th Cir. 2015). No overruling found in Redline's data.",
+      "case": "Baynes v. Cleland"
+    }
+  ],
+  "judge": {},
+  "words": 735
+}

@@ -1,0 +1,35 @@
+{
+  "task": "s16",
+  "arm": "D",
+  "rep": 3,
+  "summary": {
+    "citations": 2,
+    "verified": 2,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "465 S.W.3d 193",
+      "name": "Austin v. Kroger Texas, L.P",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Austin v. Kroger Texas, L.P., 465 S.W.3d 193 (Tex. 2015). No overruling found in Redline's data.",
+      "case": "Austin v. Kroger Texas, L.P."
+    },
+    {
+      "text": "465 S.W.3d 193",
+      "name": "Austin v. Kroger Texas, L.P",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Austin v. Kroger Texas, L.P., 465 S.W.3d 193 (Tex. 2015). No overruling found in Redline's data.",
+      "case": "Austin v. Kroger Texas, L.P."
+    }
+  ],
+  "judge": {},
+  "words": 656
+}

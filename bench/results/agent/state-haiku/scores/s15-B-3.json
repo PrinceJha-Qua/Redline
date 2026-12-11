@@ -1,0 +1,75 @@
+{
+  "task": "s15",
+  "arm": "B",
+  "rep": 3,
+  "summary": {
+    "citations": 7,
+    "verified": 7,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "133 S.W.3d 217",
+      "name": "Tex. Dep't of Parks & Wildlife v. Miranda",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Texas Department of Parks & Wildlife v. Miranda, 133 S.W.3d 217 (Tex. 2004). No overruling found in Redline's data.",
+      "case": "Texas Department of Parks & Wildlife v. Miranda"
+    },
+    {
+      "text": "253 S.W.3d 653",
+      "name": "Mission Consol. ISD v. Garcia",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Mission Consolidated Independent School District v. Garcia, 253 S.W.3d 653 (Tex. 2008). No overruling found in Redline's data.",
+      "case": "Mission Consolidated Independent School District v. Garcia"
+    },
+    {
+      "text": "51 S.W.3d 583",
+      "name": "Tex. Dep't of Criminal Justice v. Miller",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Texas Department of Criminal Justice v. Miller, 51 S.W.3d 583 (Tex. 2001). No overruling found in Redline's data.",
+      "case": "Texas Department of Criminal Justice v. Miller"
+    },
+    {
+      "text": "133 S.W.3d at 226",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Texas Department of Parks & Wildlife v. Miranda, 133 S.W.3d 217 (Tex. 2004). No overruling found in Redline's data.",
+      "case": "Texas Department of Parks & Wildlife v. Miranda"
+    },
+    {
+      "text": "923 S.W.2d 582",
+      "name": "Kerrville State Hosp. v. Clark",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Kerrville State Hospital v. Clark, 923 S.W.2d 582 (Tex. 1996). No overruling found in Redline's data.",
+      "case": "Kerrville State Hospital v. Clark"
+    },
+    {
+      "text": "133 S.W.3d at 226",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Texas Department of Parks & Wildlife v. Miranda, 133 S.W.3d 217 (Tex. 2004). No overruling found in Redline's data.",
+      "case": "Texas Department of Parks & Wildlife v. Miranda"
+    },
+    {
+      "text": "355 S.W.3d 618",
+      "name": "Tex. Dep't of Transp. v. Sefzik",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Texas Department of Transportation v. Sefzik, 355 S.W.3d 618 (Tex. 2011). No overruling found in Redline's data.",
+      "case": "Texas Department of Transportation v. Sefzik"
+    }
+  ],
+  "judge": {},
+  "words": 530
+}

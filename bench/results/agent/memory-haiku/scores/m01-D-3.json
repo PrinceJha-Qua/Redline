@@ -1,0 +1,139 @@
+{
+  "task": "m01",
+  "arm": "D",
+  "rep": 3,
+  "summary": {
+    "citations": 15,
+    "verified": 15,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "411 U.S. 792",
+      "name": "McDonnell Douglas Corp. v. Green",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "McDonnell Douglas Corp. v. Green, 411 U.S. 792 (1973). No overruling found in Redline's data.",
+      "case": "McDonnell Douglas Corp. v. Green"
+    },
+    {
+      "text": "450 U.S. 248",
+      "name": "Texas Department of Community Affairs v. Burdine",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Texas Department of Community Affairs v. Burdine, 450 U.S. 248 (1981). No overruling found in Redline's data.",
+      "case": "Texas Department of Community Affairs v. Burdine"
+    },
+    {
+      "text": "530 U.S. 133",
+      "name": "Reeves v. Sanderson Plumbing Products, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133 (2000). No overruling found in Redline's data.",
+      "case": "Reeves v. Sanderson Plumbing Products, Inc."
+    },
+    {
+      "text": "156 F.3d 31",
+      "name": "Carey v. Mt. Desert Island Hosp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Carey v. Mt. Desert Island Hospital, 156 F.3d 31 (1st Cir. 1998). No overruling found in Redline's data.",
+      "case": "Carey v. Mt. Desert Island Hospital"
+    },
+    {
+      "text": "542 F.3d 1",
+      "name": "Sabinson v. Trs. of Dartmouth Coll",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Sabinson v. Trustees of Dartmouth College, 542 F.3d 1 (1st Cir. 2008). No overruling found in Redline's data.",
+      "case": "Sabinson v. Trustees of Dartmouth College"
+    },
+    {
+      "text": "686 F.3d 50",
+      "name": "Henry v. United Bank",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Henry v. United Bank, 686 F.3d 50 (1st Cir. 2012). No overruling found in Redline's data.",
+      "case": "Henry v. United Bank"
+    },
+    {
+      "text": "233 F.3d 73",
+      "name": "Megwinoff v. Banco Bilbao Vizcaya",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Megwinoff v. Banco Bilbao Vizcaya, 233 F.3d 73 (1st Cir. 2000). No overruling found in Redline's data.",
+      "case": "Megwinoff v. Banco Bilbao Vizcaya"
+    },
+    {
+      "text": "530 U.S. at 148",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133 (2000). No overruling found in Redline's data.",
+      "case": "Reeves v. Sanderson Plumbing Products, Inc."
+    },
+    {
+      "text": "752 F.3d 490",
+      "name": "Ahmed v. Johnson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ahmed v. Johnson, 752 F.3d 490 (1st Cir. 2014). No overruling found in Redline's data.",
+      "case": "Ahmed v. Johnson"
+    },
+    {
+      "text": "789 F.3d 20",
+      "name": "Murray v. Kindred Nursing Ctrs. W. LLC",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Murray v. Kindred Nursing Centers West LLC, 789 F.3d 20 (1st Cir. 2015). No overruling found in Redline's data.",
+      "case": "Murray v. Kindred Nursing Centers West LLC"
+    },
+    {
+      "text": "530 U.S. at 147",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133 (2000). No overruling found in Redline's data.",
+      "case": "Reeves v. Sanderson Plumbing Products, Inc."
+    },
+    {
+      "text": "556 F.3d 20",
+      "name": "Noonan v. Staples, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Noonan v. Staples, Inc., 556 F.3d 20 (1st Cir. 2009). No overruling found in Redline's data.",
+      "case": "Noonan v. Staples, Inc."
+    },
+    {
+      "text": "530 U.S. at 147",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133 (2000). No overruling found in Redline's data.",
+      "case": "Reeves v. Sanderson Plumbing Products, Inc."
+    },
+    {
+      "text": "452 F.3d 8",
+      "name": "McDonough v. City of Quincy",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "McDonough v. City of Quincy, 452 F.3d 8 (1st Cir. 2006). No overruling found in Redline's data.",
+      "case": "McDonough v. City of Quincy"
+    },
+    {
+      "text": "530 U.S. at 143",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133 (2000). No overruling found in Redline's data.",
+      "case": "Reeves v. Sanderson Plumbing Products, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 499
+}

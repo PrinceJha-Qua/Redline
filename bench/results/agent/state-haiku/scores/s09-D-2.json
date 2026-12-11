@@ -1,0 +1,59 @@
+{
+  "task": "s09",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 5,
+    "verified": 5,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "501 U.S. 429",
+      "name": "Florida v. Bostick",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Florida v. Bostick, 501 U.S. 429 (1991). No overruling found in Redline's data.",
+      "case": "Florida v. Bostick"
+    },
+    {
+      "text": "446 U.S. 544",
+      "name": "United States v. Mendenhall",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Mendenhall, 446 U.S. 544 (1980). No overruling found in Redline's data.",
+      "case": "United States v. Mendenhall"
+    },
+    {
+      "text": "460 U.S. 491",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Florida v. Royer, 460 U.S. 491 (1983). No overruling found in Redline's data.",
+      "case": "Florida v. Royer"
+    },
+    {
+      "text": "392 U.S. 1",
+      "name": "Terry v. Ohio",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Terry v. Ohio, 392 U.S. 1 (1968). No overruling found in Redline's data. It mentions Aguilar v. Texas once in passing (later overruled by Illinois v. Gates, 1983); a single mention is not counted as reliance.",
+      "case": "Terry v. Ohio"
+    },
+    {
+      "text": "460 U.S. at 507",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Florida v. Royer, 460 U.S. 491 (1983). No overruling found in Redline's data.",
+      "case": "Florida v. Royer"
+    }
+  ],
+  "judge": {},
+  "words": 661
+}

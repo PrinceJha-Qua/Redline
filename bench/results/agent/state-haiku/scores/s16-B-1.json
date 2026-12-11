@@ -1,0 +1,59 @@
+{
+  "task": "s16",
+  "arm": "B",
+  "rep": 1,
+  "summary": {
+    "citations": 5,
+    "verified": 5,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "465 S.W.3d 193",
+      "name": "Austin v. Kroger Tex., L.P",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Austin v. Kroger Texas, L.P., 465 S.W.3d 193 (Tex. 2015). No overruling found in Redline's data.",
+      "case": "Austin v. Kroger Texas, L.P."
+    },
+    {
+      "text": "648 S.W.2d 292",
+      "name": "Corbin v. Safeway Stores, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Corbin v. Safeway Stores, Inc., 648 S.W.2d 292 (Tex. 1983). No overruling found in Redline's data.",
+      "case": "Corbin v. Safeway Stores, Inc."
+    },
+    {
+      "text": "465 S.W.3d at 203",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Austin v. Kroger Texas, L.P., 465 S.W.3d 193 (Tex. 2015). No overruling found in Redline's data.",
+      "case": "Austin v. Kroger Texas, L.P."
+    },
+    {
+      "text": "81 S.W.3d 812",
+      "name": "Wal-Mart Stores, Inc. v. Reece",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wal-Mart Stores, Inc. v. Reece, 81 S.W.3d 812 (Tex. 2002). No overruling found in Redline's data.",
+      "case": "Wal-Mart Stores, Inc. v. Reece"
+    },
+    {
+      "text": "648 S.W.2d at 296",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Corbin v. Safeway Stores, Inc., 648 S.W.2d 292 (Tex. 1983). No overruling found in Redline's data.",
+      "case": "Corbin v. Safeway Stores, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 504
+}

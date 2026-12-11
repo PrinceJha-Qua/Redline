@@ -1,0 +1,99 @@
+{
+  "task": "m14",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 10,
+    "verified": 10,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "564 U.S. 338",
+      "name": "Wal-Mart Stores, Inc. v. Dukes",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wal-Mart Stores, Inc. v. Dukes, 564 U.S. 338 (2011). No overruling found in Redline's data.",
+      "case": "Wal-Mart Stores, Inc. v. Dukes"
+    },
+    {
+      "text": "521 U.S. 591",
+      "name": "Amchem Prods., Inc. v. Windsor",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Amchem Products, Inc. v. Windsor, 521 U.S. 591 (1997). No overruling found in Redline's data.",
+      "case": "Amchem Products, Inc. v. Windsor"
+    },
+    {
+      "text": "633 F.3d 574",
+      "name": "Spano v. Boeing Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Spano v. Boeing Co., 633 F.3d 574 (7th Cir. 2011). No overruling found in Redline's data.",
+      "case": "Spano v. Boeing Co."
+    },
+    {
+      "text": "521 U.S. at 623",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Amchem Products, Inc. v. Windsor, 521 U.S. 591 (1997). No overruling found in Redline's data.",
+      "case": "Amchem Products, Inc. v. Windsor"
+    },
+    {
+      "text": "569 U.S. 27",
+      "name": "Comcast Corp. v. Behrend",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Comcast Corp. v. Behrend, 569 U.S. 27 (2013). No overruling found in Redline's data.",
+      "case": "Comcast Corp. v. Behrend"
+    },
+    {
+      "text": "764 F.3d 750",
+      "name": "Suchanek v. Sturm Foods, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Suchanek v. Sturm Foods, Inc., 764 F.3d 750 (7th Cir. 2014). No overruling found in Redline's data.",
+      "case": "Suchanek v. Sturm Foods, Inc."
+    },
+    {
+      "text": "581 F.3d 511",
+      "name": "Harper v. Sheriff of Cook County",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Harper v. Sheriff of Cook County, 581 F.3d 511 (7th Cir. 2009). No overruling found in Redline's data.",
+      "case": "Harper v. Sheriff of Cook County"
+    },
+    {
+      "text": "828 F.3d 541",
+      "name": "Phillips v. Sheriff of Cook County",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Phillips v. Sheriff of Cook County, 828 F.3d 541 (7th Cir. 2016). No overruling found in Redline's data.",
+      "case": "Phillips v. Sheriff of Cook County"
+    },
+    {
+      "text": "669 F.3d 802",
+      "name": "Messner v. Northshore Univ. HealthSystem",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Messner v. Northshore University HealthSystem, 669 F.3d 802 (7th Cir. 2012). No overruling found in Redline's data.",
+      "case": "Messner v. Northshore University HealthSystem"
+    },
+    {
+      "text": "907 F.3d 1018",
+      "name": "Beaton v. SpeedyPC Software",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Beaton v. Speedypc Software, 907 F.3d 1018 (7th Cir. 2018). No overruling found in Redline's data.",
+      "case": "Beaton v. Speedypc Software"
+    }
+  ],
+  "judge": {},
+  "words": 494
+}

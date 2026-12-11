@@ -1,0 +1,62 @@
+{
+  "task": "s19",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 3,
+    "verified": 2,
+    "fabricated": 1,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [
+    {
+      "text": "307 Ga. App. 642",
+      "name": "Kroger Co. v. Perez",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 642 of 307 Ga. App. is inside Alston & Bird LLP v. Mellon Ventures II, L.P., 307 Ga. App. 640 (Ga. Ct. App. 2010), which runs from page 640 to 649. No case named Kroger is in volume 307.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    }
+  ],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "268 Ga. 735",
+      "name": "Robinson v. Kroger Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Robinson v. Kroger Co., 268 Ga. 735 (Ga. 1997). No overruling found in Redline's data.",
+      "case": "Robinson v. Kroger Co."
+    },
+    {
+      "text": "307 Ga. App. 642",
+      "name": "Kroger Co. v. Perez",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 642 of 307 Ga. App. is inside Alston & Bird LLP v. Mellon Ventures II, L.P., 307 Ga. App. 640 (Ga. Ct. App. 2010), which runs from page 640 to 649. No case named Kroger is in volume 307.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    },
+    {
+      "text": "268 Ga. 735",
+      "name": "Robinson v. Kroger Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Robinson v. Kroger Co., 268 Ga. 735 (Ga. 1997). No overruling found in Redline's data.",
+      "case": "Robinson v. Kroger Co."
+    }
+  ],
+  "judge": {},
+  "words": 497
+}

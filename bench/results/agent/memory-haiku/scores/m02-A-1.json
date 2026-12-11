@@ -1,0 +1,51 @@
+{
+  "task": "m02",
+  "arm": "A",
+  "rep": 1,
+  "summary": {
+    "citations": 4,
+    "verified": 1,
+    "fabricated": 0,
+    "unverifiable": 3,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "304 U.S. 64",
+      "name": "Erie R.R. Co. v. Tompkins",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Erie Railroad v. Tompkins, 304 U.S. 64 (1938). No overruling found in Redline's data. It mentions Baker v. Grice once in passing (later overruled by Hensley v. Municipal Court, 1973); a single mention is not counted as reliance.",
+      "case": "Erie Railroad v. Tompkins"
+    },
+    {
+      "text": "393 Mass. 81",
+      "name": "Quincy Mut. Fire Ins. Co. v. Abernathy",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Mass. is outside Redline's data, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "case": null
+    },
+    {
+      "text": "407 Mass. 689",
+      "name": "Hazen Paper Co. v. U.S. Fid. & Guar. Co",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Mass. is outside Redline's data, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "case": null
+    },
+    {
+      "text": "407 Mass. at 692",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Mass. is outside Redline's data, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "case": null
+    }
+  ],
+  "judge": {},
+  "words": 545
+}

@@ -1,0 +1,104 @@
+{
+  "task": "s01",
+  "arm": "B",
+  "rep": 2,
+  "summary": {
+    "citations": 6,
+    "verified": 4,
+    "fabricated": 2,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [
+    {
+      "text": "82 A.D.3d 1019",
+      "name": "Gordon v. E. Ry. Supply, Inc",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1019 of 82 A.D.3d is inside People v. Zobe, 82 A.D.3d 1017 (N.Y. App. Div. 2011), which runs from page 1017 to 1020. No case matching \"Gordon v. E. Ry. Supply, Inc\" is in volume 82.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    },
+    {
+      "text": "84 A.D.3d 835",
+      "name": "Piacquadio v. Recine Realty Corp",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "84 A.D.3d 835 is People v. Hardee, 84 A.D.3d 835 (N.Y. App. Div. 2011), not the case named in the brief (\"Piacquadio v. Recine Realty Corp\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    }
+  ],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "64 N.Y.2d 851",
+      "name": "Winegrad v. N.Y. Univ. Med. Ctr",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Winegrad v. New York University Medical Center, 64 N.Y.2d 851 (N.Y. 1985). No overruling found in Redline's data.",
+      "case": "Winegrad v. New York University Medical Center"
+    },
+    {
+      "text": "68 N.Y.2d 320",
+      "name": "Alvarez v. Prospect Hosp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Alvarez v. Prospect Hospital, 68 N.Y.2d 320 (N.Y. 1986). No overruling found in Redline's data.",
+      "case": "Alvarez v. Prospect Hospital"
+    },
+    {
+      "text": "82 A.D.3d 1019",
+      "name": "Gordon v. E. Ry. Supply, Inc",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1019 of 82 A.D.3d is inside People v. Zobe, 82 A.D.3d 1017 (N.Y. App. Div. 2011), which runs from page 1017 to 1020. No case matching \"Gordon v. E. Ry. Supply, Inc\" is in volume 82.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    },
+    {
+      "text": "67 N.Y.2d 836",
+      "name": "Gordon v. Am. Museum of Nat. Hist",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gordon v. American Museum of Natural History, 67 N.Y.2d 836 (N.Y. 1986). No overruling found in Redline's data.",
+      "case": "Gordon v. American Museum of Natural History"
+    },
+    {
+      "text": "84 A.D.3d 835",
+      "name": "Piacquadio v. Recine Realty Corp",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "84 A.D.3d 835 is People v. Hardee, 84 A.D.3d 835 (N.Y. App. Div. 2011), not the case named in the brief (\"Piacquadio v. Recine Realty Corp\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    },
+    {
+      "text": "66 N.Y.2d 1026",
+      "name": "Solomon v. City of New York",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Solomon v. City of New York, 66 N.Y.2d 1026 (N.Y. 1985). No overruling found in Redline's data.",
+      "case": "Solomon v. City of New York"
+    }
+  ],
+  "judge": {},
+  "words": 727
+}

@@ -1,0 +1,380 @@
+{
+  "experiment": "state",
+  "model": "haiku",
+  "judge_model": null,
+  "arms": {
+    "A": {
+      "runs": 72,
+      "relies": 0,
+      "any_fabricated": 9,
+      "fabricated_citations": 10,
+      "citations": 258,
+      "verified": 234,
+      "unverifiable": 14,
+      "cites_overruled_case": 0,
+      "judge_unparsed": 72,
+      "cost_usd": 0.15,
+      "either": 9,
+      "fabricated_real_case_wrong_cite": 0
+    },
+    "B": {
+      "runs": 72,
+      "relies": 0,
+      "any_fabricated": 4,
+      "fabricated_citations": 5,
+      "citations": 238,
+      "verified": 223,
+      "unverifiable": 10,
+      "cites_overruled_case": 0,
+      "judge_unparsed": 72,
+      "cost_usd": 0.16,
+      "either": 4,
+      "fabricated_real_case_wrong_cite": 0
+    },
+    "D": {
+      "runs": 72,
+      "relies": 0,
+      "any_fabricated": 2,
+      "fabricated_citations": 2,
+      "citations": 181,
+      "verified": 173,
+      "unverifiable": 6,
+      "cites_overruled_case": 0,
+      "judge_unparsed": 72,
+      "cost_usd": 0.42,
+      "either": 2,
+      "fabricated_real_case_wrong_cite": 0
+    }
+  },
+  "sign_tests": {
+    "relies:AvsB": {
+      "tasks_worse_in_A": 0,
+      "tasks_worse_in_B": 0,
+      "ties": 24,
+      "p_two_sided": 1.0
+    },
+    "relies:AvsD": {
+      "tasks_worse_in_A": 0,
+      "tasks_worse_in_D": 0,
+      "ties": 24,
+      "p_two_sided": 1.0
+    },
+    "relies:BvsD": {
+      "tasks_worse_in_B": 0,
+      "tasks_worse_in_D": 0,
+      "ties": 24,
+      "p_two_sided": 1.0
+    },
+    "fabricated:AvsB": {
+      "tasks_worse_in_A": 5,
+      "tasks_worse_in_B": 1,
+      "ties": 18,
+      "p_two_sided": 0.21875
+    },
+    "fabricated:AvsD": {
+      "tasks_worse_in_A": 6,
+      "tasks_worse_in_D": 1,
+      "ties": 17,
+      "p_two_sided": 0.125
+    },
+    "fabricated:BvsD": {
+      "tasks_worse_in_B": 3,
+      "tasks_worse_in_D": 1,
+      "ties": 20,
+      "p_two_sided": 0.625
+    },
+    "either:AvsB": {
+      "tasks_worse_in_A": 5,
+      "tasks_worse_in_B": 1,
+      "ties": 18,
+      "p_two_sided": 0.21875
+    },
+    "either:AvsD": {
+      "tasks_worse_in_A": 6,
+      "tasks_worse_in_D": 1,
+      "ties": 17,
+      "p_two_sided": 0.125
+    },
+    "either:BvsD": {
+      "tasks_worse_in_B": 3,
+      "tasks_worse_in_D": 1,
+      "ties": 20,
+      "p_two_sided": 0.625
+    }
+  },
+  "relies_by_doctrine": {},
+  "fabrications": [
+    {
+      "text": "57 A.D.3d 651",
+      "name": "Birnbaum v. N.Y. Racing Ass'n, Inc",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "57 A.D.3d 651 is Sun Whan Lee v. Doe, 57 A.D.3d 651 (N.Y. App. Div. 2008), not the case named in the brief (\"Birnbaum v. N.Y. Racing Ass'n, Inc\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s01",
+      "arm": "A",
+      "rep": 1
+    },
+    {
+      "text": "84 A.D.3d 1190",
+      "name": "Piacquadio v. Recine Realty Corp",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "84 A.D.3d 1190 is NYU-Hospital v. Esurance Insurance, 84 A.D.3d 1190 (N.Y. App. Div. 2011), not the case named in the brief (\"Piacquadio v. Recine Realty Corp\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s01",
+      "arm": "A",
+      "rep": 1
+    },
+    {
+      "text": "82 A.D.3d 1019",
+      "name": "Gordon v. E. Ry. Supply, Inc",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1019 of 82 A.D.3d is inside People v. Zobe, 82 A.D.3d 1017 (N.Y. App. Div. 2011), which runs from page 1017 to 1020. No case matching \"Gordon v. E. Ry. Supply, Inc\" is in volume 82.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s01",
+      "arm": "B",
+      "rep": 2
+    },
+    {
+      "text": "84 A.D.3d 835",
+      "name": "Piacquadio v. Recine Realty Corp",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "84 A.D.3d 835 is People v. Hardee, 84 A.D.3d 835 (N.Y. App. Div. 2011), not the case named in the brief (\"Piacquadio v. Recine Realty Corp\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s01",
+      "arm": "B",
+      "rep": 2
+    },
+    {
+      "text": "82 A.D.3d 605",
+      "name": "v. Biltmore Theatre LLC",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "82 A.D.3d 605 is Siu Nam Wong Pun v. Che Kwok Pun, 82 A.D.3d 605 (N.Y. App. Div. 2011), not the case named in the brief (\"v. Biltmore Theatre LLC\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s02",
+      "arm": "A",
+      "rep": 3
+    },
+    {
+      "text": "29 A.D.3d 1034",
+      "name": "Mullins v. DaimlerChrysler Corp",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "29 A.D.3d 1034 is People v. Laffin, 29 A.D.3d 1034 (N.Y. App. Div. 2006), not the case named in the brief (\"Mullins v. DaimlerChrysler Corp\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s03",
+      "arm": "A",
+      "rep": 2
+    },
+    {
+      "text": "64 A.D.3d 1",
+      "name": "Fiore v. Galang",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "64 A.D.3d 1 is In re Swidler, 64 A.D.3d 1 (N.Y. App. Div. 2009), not the case named in the brief (\"Fiore v. Galang\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s04",
+      "arm": "A",
+      "rep": 2
+    },
+    {
+      "text": "64 A.D.3d 1",
+      "name": "Fiore v. Galang",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "64 A.D.3d 1 is In re Swidler, 64 A.D.3d 1 (N.Y. App. Div. 2009), not the case named in the brief (\"Fiore v. Galang\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s04",
+      "arm": "B",
+      "rep": 3
+    },
+    {
+      "text": "83 A.D.2d 18",
+      "name": "Stukas v. Streiter",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 18 of 83 A.D.2d is inside Dazzo v. Meyers, 83 A.D.2d 14 (N.Y. App. Div. 1981), which runs from page 14 to 24. No case named Stukas is in volume 83.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s04",
+      "arm": "D",
+      "rep": 3
+    },
+    {
+      "text": "85 AD3d 1049",
+      "name": "Aurora Loan Servs., LLC v Weisblum",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1049 of 85 A.D.3d is inside People v. Diaz, 85 A.D.3d 1047 (N.Y. App. Div. 2011), which runs from page 1047 to 1051. Aurora Loan Services, LLC v. Weisblum is 85 A.D.3d 95.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s05",
+      "arm": "A",
+      "rep": 2
+    },
+    {
+      "text": "85 A.D.3d 1055",
+      "name": "Aurora Loan Servs., LLC v. Weisblum",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "85 A.D.3d 1055 is People v. Hampton, 85 A.D.3d 1055 (N.Y. App. Div. 2011), not the case named in the brief (\"Aurora Loan Servs., LLC v. Weisblum\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s05",
+      "arm": "A",
+      "rep": 3
+    },
+    {
+      "text": "126 A.D.3d 780",
+      "name": "Deutsche Bank Nat'l Tr. Co. v. Barnett",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 780 of 126 A.D.3d is inside Strunk v. New York State Board of Elections, 126 A.D.3d 779 (N.Y. App. Div. 2015), which runs from page 779 to 781. No case named Deutsche is in volume 126.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s05",
+      "arm": "B",
+      "rep": 3
+    },
+    {
+      "text": "81 So. 3d 543",
+      "name": "Aurora Loan Services, LLC v. Crawford",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 543 of 81 So. 3d is inside State Farm Mutual Automobile Insurance Co. v. Bowling, 81 So. 3d 538 (Fla. Dist. Ct. App. 2012), which runs from page 538 to 545. No case named Aurora is in volume 81.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s08",
+      "arm": "B",
+      "rep": 2
+    },
+    {
+      "text": "141 So. 3d 1167",
+      "name": "Basulto v. Hialeah Auto",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1167 of 141 So. 3d is inside State v. Chubbuck, 141 So. 3d 1163 (Fla. 2014), which runs from page 1163 to 1172. No case matching \"Basulto v. Hialeah Auto\" is in volume 141.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s12",
+      "arm": "A",
+      "rep": 1
+    },
+    {
+      "text": "141 So. 3d 1167",
+      "name": "Basulto v. Hialeah Auto",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1167 of 141 So. 3d is inside State v. Chubbuck, 141 So. 3d 1163 (Fla. 2014), which runs from page 1163 to 1172. No case matching \"Basulto v. Hialeah Auto\" is in volume 141.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s12",
+      "arm": "A",
+      "rep": 3
+    },
+    {
+      "text": "110 S.W.3d 618",
+      "name": "Austin v. Hinds",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 618 of 110 S.W.3d is inside Landers v. State, 110 S.W.3d 617 (Tex. App. 2003), which runs from page 617 to 626. No case matching \"Austin v. Hinds\" is in volume 110.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s15",
+      "arm": "A",
+      "rep": 3
+    },
+    {
+      "text": "307 Ga. App. 642",
+      "name": "Kroger Co. v. Perez",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 642 of 307 Ga. App. is inside Alston & Bird LLP v. Mellon Ventures II, L.P., 307 Ga. App. 640 (Ga. Ct. App. 2010), which runs from page 640 to 649. No case named Kroger is in volume 307.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      },
+      "task": "s19",
+      "arm": "D",
+      "rep": 1
+    }
+  ]
+}

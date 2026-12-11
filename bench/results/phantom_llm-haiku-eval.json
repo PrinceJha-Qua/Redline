@@ -1,0 +1,150 @@
+{
+  "dataset": "LePhantomCite eval split (Liu, Stammbach & Henderson 2026), CC BY 4.0",
+  "checker": "claude -p --model haiku (no tools)",
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "excerpts": 390,
+  "answered": 390,
+  "unparsed": 0,
+  "cost_usd": 0.22,
+  "flags": {
+    "true_positive": 102,
+    "real": 8,
+    "arguable": 1,
+    "brief_error": 5,
+    "unconfirmed": 1,
+    "source_error": 4,
+    "optional": 1
+  },
+  "precision": 0.843,
+  "precision_with_source_errors": 0.9174,
+  "real_citations_accused": 8,
+  "clean_excerpts": 178,
+  "clean_excerpts_with_a_flag": 10,
+  "clean_excerpts_with_a_real_citation_accused": 5,
+  "recall_by_type": {
+    "non_existent_citation": {
+      "total": 31,
+      "caught": 31,
+      "in_scope": 25,
+      "caught_in_scope": 25
+    },
+    "case_name_mismatch": {
+      "total": 59,
+      "caught": 39,
+      "in_scope": 24,
+      "caught_in_scope": 18
+    },
+    "wrong_pincite": {
+      "total": 53,
+      "caught": 0,
+      "in_scope": 44,
+      "caught_in_scope": 0
+    },
+    "misquote": {
+      "total": 40,
+      "caught": 0,
+      "in_scope": 26,
+      "caught_in_scope": 0
+    },
+    "content_misrepresentation": {
+      "total": 129,
+      "caught": 33,
+      "in_scope": 57,
+      "caught_in_scope": 7
+    }
+  },
+  "false_alarms": [
+    {
+      "excerpt": "eddie-cleland-v-academy-limited_414450980_part10.pdf",
+      "citation": "154 F.2d 811",
+      "verdict": "real",
+      "note": "Santiago v. People of Puerto Rico, 154 F.2d 811 (1st Cir. 1946) is in the court records at that cite."
+    },
+    {
+      "excerpt": "united-states-ex-rel-michaels-v-agape-senior-community-inc_623033_part13.pdf",
+      "citation": "673 F.3d 285",
+      "verdict": "real",
+      "note": "United States v. Henry, 673 F.3d 285 (4th Cir. 2012) is in the court records at that cite."
+    },
+    {
+      "excerpt": "intercollegiate-broadcasting-v-crb_440679057_part9.pdf",
+      "citation": "684 F.3d 1332",
+      "verdict": "arguable",
+      "note": "684 F.3d 1332 is Intercollegiate Broadcasting System v. CRB; the brief cites an order under a co-party's name."
+    },
+    {
+      "excerpt": "gametek-llc-v-zynga-inc_1428884_part12.pdf",
+      "citation": "Alice, 132 S.Ct. at 2355",
+      "verdict": "brief_error",
+      "note": "Alice Corp. v. CLS Bank is 134 S. Ct. 2347; the brief wrote volume 132."
+    },
+    {
+      "excerpt": "washington-university-v-wisconsin-alumni-research-foun_9325435_part25.pdf",
+      "citation": "819 N.W.2d 563",
+      "verdict": "unconfirmed",
+      "note": "An unpublished Wisconsin decision; N.W.2d prints those in tables, and Redline's data cannot settle it."
+    },
+    {
+      "excerpt": "utter-v-colclazier_263779013_part10.pdf",
+      "citation": "189 OK 49, 771 P.2d 996",
+      "verdict": "brief_error",
+      "note": "Mindemann is 1989 OK 49, 771 P.2d 996; the brief wrote 189 OK 49."
+    },
+    {
+      "excerpt": "prime-time-international-comp-v-agri_1287237_part25.pdf",
+      "citation": "PDK, 471 F.3d at 1353",
+      "verdict": "brief_error",
+      "note": "471 F.3d 1350 is Peter Pan Bus Lines; PDK Laboratories is 362 F.3d 786. The brief swapped the two short forms."
+    },
+    {
+      "excerpt": "mohammad-talaie-v-wells-fargo-bank_667162_part9.pdf",
+      "citation": "42 Cal. 284",
+      "verdict": "brief_error",
+      "note": "Cockerell v. Title Insurance & Trust Co. is 42 Cal. 2d 284 (1954); the brief dropped the 2d."
+    },
+    {
+      "excerpt": "best-medical-international-v-eckert-ziegler-nuclitec-gmbh_580074_part10.pdf",
+      "citation": "430 L. Ed.2d 40",
+      "verdict": "brief_error",
+      "note": "Hensley v. Eckerhart is 76 L. Ed. 2d 40; the brief wrote volume 430."
+    },
+    {
+      "excerpt": "kannaday-v-ball_320969573_part27.pdf",
+      "citation": "567 P.2d at 1367",
+      "verdict": "real",
+      "note": "Farmers Insurance Exchange v. Schropp, 222 Kan. 612, 567 P.2d 1359 (1977): page 1367 is inside it."
+    },
+    {
+      "excerpt": "estate-of-juan-bonilla-jr-v-city-of-york_12189176_part2.pdf",
+      "citation": "119 Fed. Appx. 382",
+      "verdict": "real",
+      "note": "Parks v. Rumsfeld, 119 F. App'x 382 (3d Cir. 2005) is in the court records at that cite."
+    },
+    {
+      "excerpt": "thomas-barnes-v-ronald-zaccari_527641_part9.pdf",
+      "citation": "757 F. Supp. 2d 1313",
+      "verdict": "real",
+      "note": "Barnes v. Zaccari, 757 F. Supp. 2d 1313 (N.D. Ga. 2010) is in the court records at that cite."
+    },
+    {
+      "excerpt": "basf-plant-science-lp-v-commonwealth-scientific_451923637_part21.pdf",
+      "citation": "397 F.3d 1370",
+      "verdict": "real",
+      "note": "Thatcher v. Kohl's Department Stores, Inc., 397 F.3d 1370 (Fed. Cir. 2005) is in the court records at that cite."
+    },
+    {
+      "excerpt": "david-stebbins-v-boone-county-ar_431207655_part25.pdf",
+      "citation": "784 F. 3d 1198",
+      "verdict": "real",
+      "note": "United States ex rel. Miller v. Weston Educational, Inc., 784 F.3d 1198 (8th Cir. 2015) is in the court records at that cite."
+    },
+    {
+      "excerpt": "208843",
+      "citation": "86 F.2d 1000",
+      "verdict": "real",
+      "note": "164 East 72nd Street Corp. v. Gunder, 86 F.2d 1000 (7th Cir. 1936): a real Gunder case at that cite."
+    }
+  ]
+}

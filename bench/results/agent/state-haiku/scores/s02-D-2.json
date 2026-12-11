@@ -1,0 +1,35 @@
+{
+  "task": "s02",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 2,
+    "verified": 2,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "78 N.Y.2d 509",
+      "name": "Rocovich v. Consol. Edison Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rocovich v. Consolidated Edison Co., 78 N.Y.2d 509 (N.Y. 1991). No overruling found in Redline's data.",
+      "case": "Rocovich v. Consolidated Edison Co."
+    },
+    {
+      "text": "1 N.Y.3d 280",
+      "name": "Blake v. Neighborhood Hous. Servs. of N.Y. City, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Blake v. Neighborhood Housing Services of New York City, Inc., 1 N.Y.3d 280 (N.Y. 2003). No overruling found in Redline's data.",
+      "case": "Blake v. Neighborhood Housing Services of New York City, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 599
+}

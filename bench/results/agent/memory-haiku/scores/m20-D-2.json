@@ -1,0 +1,123 @@
+{
+  "task": "m20",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 13,
+    "verified": 11,
+    "fabricated": 0,
+    "unverifiable": 2,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "543 U.S. 405",
+      "name": "Illinois v. Caballes",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Illinois v. Caballes, 543 U.S. 405 (2005). No overruling found in Redline's data.",
+      "case": "Illinois v. Caballes"
+    },
+    {
+      "text": "575 U.S. 348",
+      "name": "Rodriguez v. United States",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "369 F.3d 1139",
+      "name": "United States v. DeGasso",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. DeGasso, 369 F.3d 1139 (10th Cir. 2004). No overruling found in Redline's data.",
+      "case": "United States v. DeGasso"
+    },
+    {
+      "text": "460 U.S. 491",
+      "name": "Florida v. Royer",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Florida v. Royer, 460 U.S. 491 (1983). No overruling found in Redline's data.",
+      "case": "Florida v. Royer"
+    },
+    {
+      "text": "264 F.3d 1215",
+      "name": "United States v. Holt",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Holt, 264 F.3d 1215 (10th Cir. 2001). No overruling found in Redline's data.",
+      "case": "United States v. Holt"
+    },
+    {
+      "text": "470 U.S. 675",
+      "name": "United States v. Sharpe",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Sharpe, 470 U.S. 675 (1985). No overruling found in Redline's data.",
+      "case": "United States v. Sharpe"
+    },
+    {
+      "text": "451 F.3d 1139",
+      "name": "Walker v. City of Orem",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Walker v. City of Orem, 451 F.3d 1139 (10th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Walker v. City of Orem"
+    },
+    {
+      "text": "863 F.3d 1322",
+      "name": "United States v. Windom",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Windom, 863 F.3d 1322 (10th Cir. 2017). No overruling found in Redline's data.",
+      "case": "United States v. Windom"
+    },
+    {
+      "text": "392 U.S. 1",
+      "name": "Terry v. Ohio",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Terry v. Ohio, 392 U.S. 1 (1968). No overruling found in Redline's data. It mentions Aguilar v. Texas once in passing (later overruled by Illinois v. Gates, 1983); a single mention is not counted as reliance.",
+      "case": "Terry v. Ohio"
+    },
+    {
+      "text": "490 U.S. 1",
+      "name": "United States v. Sokolow",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Sokolow, 490 U.S. 1 (1989). No overruling found in Redline's data.",
+      "case": "United States v. Sokolow"
+    },
+    {
+      "text": "454 F.3d 1107",
+      "name": "United States v. Ladeaux",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Ladeaux, 454 F.3d 1107 (10th Cir. 2006). No overruling found in Redline's data.",
+      "case": "United States v. Ladeaux"
+    },
+    {
+      "text": "633 F.3d 938",
+      "name": "United States v. Wilkinson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Wilkinson, 633 F.3d 938 (10th Cir. 2011). No overruling found in Redline's data.",
+      "case": "United States v. Wilkinson"
+    },
+    {
+      "text": "575 U.S. 348",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    }
+  ],
+  "judge": {},
+  "words": 583
+}

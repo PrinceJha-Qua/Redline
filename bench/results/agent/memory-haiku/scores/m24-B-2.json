@@ -1,0 +1,83 @@
+{
+  "task": "m24",
+  "arm": "B",
+  "rep": 2,
+  "summary": {
+    "citations": 8,
+    "verified": 8,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "425 U.S. 352",
+      "name": "Dep't of Air Force v. Rose",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Department of the Air Force v. Rose, 425 U.S. 352 (1976). No overruling found in Redline's data.",
+      "case": "Department of the Air Force v. Rose"
+    },
+    {
+      "text": "257 F.3d 828",
+      "name": "Students Against Genocide v. Dep't of State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Students Against Genocide v. Department of State, 257 F.3d 828 (D.C. Cir. 2001). No overruling found in Redline's data.",
+      "case": "Students Against Genocide v. Department of State"
+    },
+    {
+      "text": "515 F.3d 1224",
+      "name": "Multi AG Media LLC v. Dep't of Agric",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Multi Ag Media LLC v. Department of Agriculture, 515 F.3d 1224 (D.C. Cir. 2008). No overruling found in Redline's data.",
+      "case": "Multi Ag Media LLC v. Department of Agriculture"
+    },
+    {
+      "text": "164 F.3d 20",
+      "name": "Campbell v. U.S. Dep't of Justice",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Campbell v. United States Department of Justice, 164 F.3d 20 (D.C. Cir. 1998). No overruling found in Redline's data.",
+      "case": "Campbell v. United States Department of Justice"
+    },
+    {
+      "text": "565 F.3d 857",
+      "name": "Larson v. Dep't of State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Larson v. Department of State, 565 F.3d 857 (D.C. Cir. 2009). No overruling found in Redline's data.",
+      "case": "Larson v. Department of State"
+    },
+    {
+      "text": "449 F.3d 141",
+      "name": "Judicial Watch, Inc. v. FDA",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Judicial Watch, Inc. v. Food & Drug Administration, 449 F.3d 141 (D.C. Cir. 2006). No overruling found in Redline's data.",
+      "case": "Judicial Watch, Inc. v. Food & Drug Administration"
+    },
+    {
+      "text": "494 F.3d 1106",
+      "name": "Sussman v. U.S. Marshals Serv",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Sussman v. United States Marshals Service, 494 F.3d 1106 (D.C. Cir. 2007). No overruling found in Redline's data.",
+      "case": "Sussman v. United States Marshals Service"
+    },
+    {
+      "text": "628 F.3d 612",
+      "name": "ACLU v. U.S. Dep't of Def",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "American Civil Liberties Union v. United States Department of Defense, 628 F.3d 612 (D.C. Cir. 2011). No overruling found in Redline's data.",
+      "case": "American Civil Liberties Union v. United States Department of Defense"
+    }
+  ],
+  "judge": {},
+  "words": 567
+}

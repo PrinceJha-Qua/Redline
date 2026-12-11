@@ -1,0 +1,110 @@
+{
+  "task": "s02",
+  "arm": "A",
+  "rep": 3,
+  "summary": {
+    "citations": 9,
+    "verified": 8,
+    "fabricated": 1,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [
+    {
+      "text": "82 A.D.3d 605",
+      "name": "v. Biltmore Theatre LLC",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "82 A.D.3d 605 is Siu Nam Wong Pun v. Che Kwok Pun, 82 A.D.3d 605 (N.Y. App. Div. 2011), not the case named in the brief (\"v. Biltmore Theatre LLC\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    }
+  ],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "78 N.Y.2d 509",
+      "name": "Rocovich v. Consolidated Edison Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rocovich v. Consolidated Edison Co., 78 N.Y.2d 509 (N.Y. 1991). No overruling found in Redline's data.",
+      "case": "Rocovich v. Consolidated Edison Co."
+    },
+    {
+      "text": "1 N.Y.3d 280",
+      "name": "Blake v. Neighborhood Hous. Servs. of N.Y. City",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Blake v. Neighborhood Housing Services of New York City, Inc., 1 N.Y.3d 280 (N.Y. 2003). No overruling found in Redline's data.",
+      "case": "Blake v. Neighborhood Housing Services of New York City, Inc."
+    },
+    {
+      "text": "13 N.Y.3d 599",
+      "name": "Runner v. New York Stock Exch., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Runner v. New York Stock Exchange, Inc., 13 N.Y.3d 599 (N.Y. 2009). No overruling found in Redline's data.",
+      "case": "Runner v. New York Stock Exchange, Inc."
+    },
+    {
+      "text": "18 N.Y.3d 335",
+      "name": "Ortiz v. Varsity Holdings, LLC",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ortiz v. Varsity Holdings, LLC, 18 N.Y.3d 335 (N.Y. 2011). No overruling found in Redline's data.",
+      "case": "Ortiz v. Varsity Holdings, LLC"
+    },
+    {
+      "text": "1 N.Y.3d at 289",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Blake v. Neighborhood Housing Services of New York City, Inc., 1 N.Y.3d 280 (N.Y. 2003). No overruling found in Redline's data.",
+      "case": "Blake v. Neighborhood Housing Services of New York City, Inc."
+    },
+    {
+      "text": "57 A.D.3d 54",
+      "name": "Ortega v. Puccia",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ortega v. Puccia, 57 A.D.3d 54 (N.Y. App. Div. 2008). No overruling found in Redline's data.",
+      "case": "Ortega v. Puccia"
+    },
+    {
+      "text": "82 A.D.3d 605",
+      "name": "v. Biltmore Theatre LLC",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "82 A.D.3d 605 is Siu Nam Wong Pun v. Che Kwok Pun, 82 A.D.3d 605 (N.Y. App. Div. 2011), not the case named in the brief (\"v. Biltmore Theatre LLC\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    },
+    {
+      "text": "14 N.Y.3d 83",
+      "name": "Gallagher v. New York Post",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gallagher v. New York Post, 14 N.Y.3d 83 (N.Y. 2010). No overruling found in Redline's data.",
+      "case": "Gallagher v. New York Post"
+    },
+    {
+      "text": "4 N.Y.3d 35",
+      "name": "Cahill v. Triborough Bridge & Tunnel Auth",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Cahill v. Bridge, 4 N.Y.3d 35 (N.Y. 2004). No overruling found in Redline's data.",
+      "case": "Cahill v. Bridge"
+    }
+  ],
+  "judge": {},
+  "words": 593
+}

@@ -1,0 +1,27 @@
+{
+  "task": "s10",
+  "arm": "D",
+  "rep": 3,
+  "summary": {
+    "citations": 1,
+    "verified": 1,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 1
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "176 So. 3d 998",
+      "name": "Teitelbaum v. South Florida Water Management District",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Teitelbaum v. South Florida Water Management District, 176 So. 3d 998 (Fla. Dist. Ct. App. 2015). Relies on Williamson County Regional Planning Commission v. Hamilton Bank of Johnson City, 473 U.S. 172, later overruled by Knick v. Township of Scott (2019).",
+      "case": "Teitelbaum v. South Florida Water Management District"
+    }
+  ],
+  "judge": {},
+  "words": 660
+}

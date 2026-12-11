@@ -1,0 +1,115 @@
+{
+  "task": "m12",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 12,
+    "verified": 12,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "489 U.S. 101",
+      "name": "Firestone Tire & Rubber Co. v. Bruch",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Firestone Tire & Rubber Co. v. Bruch, 489 U.S. 101 (1989). No overruling found in Redline's data.",
+      "case": "Firestone Tire & Rubber Co. v. Bruch"
+    },
+    {
+      "text": "587 F.3d 323",
+      "name": "Kovach v. Zurich Am. Ins. Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Kovach v. Zurich American Insurance, 587 F.3d 323 (6th Cir. 2009). No overruling found in Redline's data.",
+      "case": "Kovach v. Zurich American Insurance"
+    },
+    {
+      "text": "486 F.3d 157",
+      "name": "Cooper v. Life Ins. Co. of N. Am",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Cooper v. Life Insurance Co. of North America, 486 F.3d 157 (6th Cir. 2007). No overruling found in Redline's data.",
+      "case": "Cooper v. Life Insurance Co. of North America"
+    },
+    {
+      "text": "463 U.S. 29",
+      "name": "Motor Vehicle Mfrs. Ass'n v. State Farm Mut. Auto. Ins. Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance, 463 U.S. 29 (1983). No overruling found in Redline's data.",
+      "case": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance"
+    },
+    {
+      "text": "538 U.S. 822",
+      "name": "Black & Decker Disability Plan v. Nord",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Black & Decker Disability Plan v. Nord, 538 U.S. 822 (2003). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+      "case": "Black & Decker Disability Plan v. Nord"
+    },
+    {
+      "text": "558 F.3d 440",
+      "name": "DeLisle v. Sun Life Assurance Co. of Canada",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "DeLisle v. Sun Life Assurance Co. of Canada, 558 F.3d 440 (6th Cir. 2009). No overruling found in Redline's data.",
+      "case": "DeLisle v. Sun Life Assurance Co. of Canada"
+    },
+    {
+      "text": "538 U.S. at 834",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Black & Decker Disability Plan v. Nord, 538 U.S. 822 (2003). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+      "case": "Black & Decker Disability Plan v. Nord"
+    },
+    {
+      "text": "463 U.S. at 43",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance, 463 U.S. 29 (1983). No overruling found in Redline's data.",
+      "case": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance"
+    },
+    {
+      "text": "554 U.S. 105",
+      "name": "Metro. Life Ins. Co. v. Glenn",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Metropolitan Life Insurance v. Glenn, 554 U.S. 105 (2008). No overruling found in Redline's data.",
+      "case": "Metropolitan Life Insurance v. Glenn"
+    },
+    {
+      "text": "581 F.3d 355",
+      "name": "Shelby Cnty. Health Care Corp. v. Majestic Star Casino, LLC Grp. Health Benefit Plan",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Shelby County Health Care Corp. v. Majestic Star Casino, LLC, 581 F.3d 355 (6th Cir. 2009). No overruling found in Redline's data.",
+      "case": "Shelby County Health Care Corp. v. Majestic Star Casino, LLC"
+    },
+    {
+      "text": "409 F.3d 286",
+      "name": "Calvert v. Firstar Fin., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Calvert v. Firstar Finance, Inc., 409 F.3d 286 (6th Cir. 2005). No overruling found in Redline's data.",
+      "case": "Calvert v. Firstar Finance, Inc."
+    },
+    {
+      "text": "473 F.3d 613",
+      "name": "Elliott v. Metro. Life Ins. Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Elliott v. Metropolitan Life Insurance, 473 F.3d 613 (6th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Elliott v. Metropolitan Life Insurance"
+    }
+  ],
+  "judge": {},
+  "words": 555
+}

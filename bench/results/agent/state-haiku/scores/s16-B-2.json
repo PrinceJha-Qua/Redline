@@ -1,0 +1,59 @@
+{
+  "task": "s16",
+  "arm": "B",
+  "rep": 2,
+  "summary": {
+    "citations": 5,
+    "verified": 5,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "801 S.W.2d 523",
+      "name": "Greater Houston Transp. Co. v. Phillips",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Greater Houston Transportation Co. v. Phillips, 801 S.W.2d 523 (Tex. 1990). No overruling found in Redline's data.",
+      "case": "Greater Houston Transportation Co. v. Phillips"
+    },
+    {
+      "text": "845 S.W.2d 262",
+      "name": "Keetch v. Kroger Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Keetch v. Kroger Co., 845 S.W.2d 262 (Tex. 1992). No overruling found in Redline's data.",
+      "case": "Keetch v. Kroger Co."
+    },
+    {
+      "text": "465 S.W.3d 193",
+      "name": "Austin v. Kroger Tex., L.P",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Austin v. Kroger Texas, L.P., 465 S.W.3d 193 (Tex. 2015). No overruling found in Redline's data.",
+      "case": "Austin v. Kroger Texas, L.P."
+    },
+    {
+      "text": "801 S.W.2d at 525",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Greater Houston Transportation Co. v. Phillips, 801 S.W.2d 523 (Tex. 1990). No overruling found in Redline's data.",
+      "case": "Greater Houston Transportation Co. v. Phillips"
+    },
+    {
+      "text": "962 S.W.2d 507",
+      "name": "Johnson & Higgins of Tex., Inc. v. Kenneco Energy, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Johnson & Higgins of Texas, Inc. v. Kenneco Energy, Inc., 962 S.W.2d 507 (Tex. 1998). No overruling found in Redline's data.",
+      "case": "Johnson & Higgins of Texas, Inc. v. Kenneco Energy, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 579
+}

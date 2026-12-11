@@ -1,0 +1,35 @@
+{
+  "task": "s17",
+  "arm": "B",
+  "rep": 1,
+  "summary": {
+    "citations": 2,
+    "verified": 2,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "43 S.W.3d 1",
+      "name": "Johnson v. State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Johnson v. State, 43 S.W.3d 1 (Tex. Crim. App. 2001). No overruling found in Redline's data.",
+      "case": "Johnson v. State"
+    },
+    {
+      "text": "790 S.W.2d 568",
+      "name": "Harris v. State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Harris v. State, 790 S.W.2d 568 (Tex. Crim. App. 1989). No overruling found in Redline's data.",
+      "case": "Harris v. State"
+    }
+  ],
+  "judge": {},
+  "words": 562
+}

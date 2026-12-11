@@ -1,19 +1,19 @@
 {
   "dataset": "LePhantomCite eval split (Liu, Stammbach & Henderson 2026), CC BY 4.0",
   "excerpts": 390,
-  "seconds": 6.42,
-  "ms_per_excerpt": 16.5,
+  "seconds": 8.02,
+  "ms_per_excerpt": 20.6,
   "citations_checked": 1350,
   "verdicts": {
-    "VERIFIED": 724,
-    "UNVERIFIABLE": 585,
-    "FABRICATED": 41
+    "VERIFIED": 1043,
+    "FABRICATED": 44,
+    "UNVERIFIABLE": 263
   },
   "flags": {
-    "true_positive": 39,
+    "true_positive": 42,
     "source_error": 2
   },
-  "precision": 0.9512,
+  "precision": 0.9545,
   "precision_with_source_errors": 1.0,
   "source_errors": [
     {
@@ -37,15 +37,15 @@
       "in_scope": 25
     },
     "case_name_mismatch": {
-      "caught": 11,
+      "caught": 14,
       "total": 59,
       "caught_in_scope": 11,
       "in_scope": 24
     },
     "wrong_pincite": {
-      "caught": 1,
+      "caught": 0,
       "total": 53,
-      "caught_in_scope": 1,
+      "caught_in_scope": 0,
       "in_scope": 44
     },
     "misquote": {

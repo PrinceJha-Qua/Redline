@@ -15,7 +15,7 @@
   "citations": [
     {
       "text": "411 U.S. 792",
-      "name": "JURY TO FIND PRETEXT. Under McDonnell Douglas Corp. v. Green",
+      "name": "McDonnell Douglas Corp. v. Green",
       "verdict": "VERIFIED",
       "status": "good law",
       "reason": "McDonnell Douglas Corp. v. Green, 411 U.S. 792 (1973). No overruling found in Redline's data.",
@@ -90,7 +90,7 @@
       "name": "Mesnick v. Gen. Elec. Co",
       "verdict": "UNVERIFIABLE",
       "status": null,
-      "reason": "F.2d is outside Redline's data, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "reason": "F.2d is outside Redline's data for this store, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
       "case": null
     },
     {
@@ -146,7 +146,7 @@
       "name": "Theidon v. Harvard Univ",
       "verdict": "UNVERIFIABLE",
       "status": null,
-      "reason": "Volume 948 of F.3d is after volume 935 (2019), where Redline's F.3d data ends.",
+      "reason": "Volume 948 of F.3d is after volume 935 (2019), where Redline's F.3d data ends. Check this citation by hand.",
       "case": null
     },
     {

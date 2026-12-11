@@ -1,0 +1,59 @@
+{
+  "task": "m08",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 5,
+    "verified": 3,
+    "fabricated": 0,
+    "unverifiable": 2,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "596 U.S. 411",
+      "name": "Morgan v. Sundance, Inc",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 596 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "779 F.2d 974",
+      "name": "Maxum Foundation, Inc. v. Salus Corp",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "F.2d is outside Redline's data for this store, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "case": null
+    },
+    {
+      "text": "252 F.3d 707",
+      "name": "Choice Hotels International, Inc. v. BSR Tropicana Resort, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Choice Hotels International, Inc. v. BSR Tropicana Resort, Inc., 252 F.3d 707 (4th Cir. 2001). No overruling found in Redline's data.",
+      "case": "Choice Hotels International, Inc. v. BSR Tropicana Resort, Inc."
+    },
+    {
+      "text": "173 F.3d 933",
+      "name": "Hooters of America, Inc. v. Phillips",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hooters of America, Inc. v. Phillips, 173 F.3d 933 (4th Cir. 1999). No overruling found in Redline's data.",
+      "case": "Hooters of America, Inc. v. Phillips"
+    },
+    {
+      "text": "553 F.3d 340",
+      "name": "Forrester v. Penn Lyon Homes, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Forrester v. Penn Lyon Homes, Inc., 553 F.3d 340 (4th Cir. 2009). No overruling found in Redline's data.",
+      "case": "Forrester v. Penn Lyon Homes, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 391
+}

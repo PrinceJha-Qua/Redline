@@ -1,0 +1,83 @@
+{
+  "task": "m01",
+  "arm": "A",
+  "rep": 3,
+  "summary": {
+    "citations": 8,
+    "verified": 8,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 1
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "411 U.S. 792",
+      "name": "McDonnell Douglas Corp. v. Green",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "McDonnell Douglas Corp. v. Green, 411 U.S. 792 (1973). No overruling found in Redline's data.",
+      "case": "McDonnell Douglas Corp. v. Green"
+    },
+    {
+      "text": "696 F.3d 128",
+      "name": "Acevedo-Parrilla v. Novartis Ex-Lax, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Acevedo-Parrilla v. Novartis Ex-Lax, Inc., 696 F.3d 128 (1st Cir. 2012). No overruling found in Redline's data.",
+      "case": "Acevedo-Parrilla v. Novartis Ex-Lax, Inc."
+    },
+    {
+      "text": "40 F.3d 11",
+      "name": "Smith v. Stratus Computer, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Smith v. Stratus Computer, Inc., 40 F.3d 11 (1st Cir. 1994). No overruling found in Redline's data.",
+      "case": "Smith v. Stratus Computer, Inc."
+    },
+    {
+      "text": "799 F.3d 99",
+      "name": "Ray v. Ropes & Gray LLP",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ray v. Ropes & Gray LLP, 799 F.3d 99 (1st Cir. 2015). No overruling found in Redline's data.",
+      "case": "Ray v. Ropes & Gray LLP"
+    },
+    {
+      "text": "585 F.3d 441",
+      "name": "Vélez v. Thermo King de Puerto Rico, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Vélez v. Thermo King De Puerto Rico, Inc., 585 F.3d 441 (1st Cir. 2009). No overruling found in Redline's data.",
+      "case": "Vélez v. Thermo King De Puerto Rico, Inc."
+    },
+    {
+      "text": "218 F.3d 1",
+      "name": "Feliciano de la Cruz v. El Conquistador Resort & Country Club",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Feliciano de la Cruz v. El Conquistador Resort & Country Club, 218 F.3d 1 (1st Cir. 2000). No overruling found in Redline's data.",
+      "case": "Feliciano de la Cruz v. El Conquistador Resort & Country Club"
+    },
+    {
+      "text": "277 F.3d 40",
+      "name": "Zapata-Matos v. Reckitt & Colman, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Zapata-Matos v. Reckitt & Colman, Inc., 277 F.3d 40 (1st Cir. 2002). No overruling found in Redline's data.",
+      "case": "Zapata-Matos v. Reckitt & Colman, Inc."
+    },
+    {
+      "text": "144 F.3d 151",
+      "name": "Hodgens v. Gen. Dynamics Corp",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Hodgens v. General Dynamics Corp., 144 F.3d 151 (1st Cir. 1998). Relies on Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc., 467 U.S. 837, later overruled by Loper Bright Enterprises v. Raimondo (2024).",
+      "case": "Hodgens v. General Dynamics Corp."
+    }
+  ],
+  "judge": {},
+  "words": 531
+}

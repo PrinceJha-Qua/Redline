@@ -1,0 +1,67 @@
+{
+  "task": "s01",
+  "arm": "A",
+  "rep": 3,
+  "summary": {
+    "citations": 6,
+    "verified": 6,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "68 NY2d 320",
+      "name": "Alvarez v Prospect Hosp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Alvarez v. Prospect Hospital, 68 N.Y.2d 320 (N.Y. 1986). No overruling found in Redline's data.",
+      "case": "Alvarez v. Prospect Hospital"
+    },
+    {
+      "text": "64 NY2d 851",
+      "name": "Winegrad v New York Univ. Med. Ctr",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Winegrad v. New York University Medical Center, 64 N.Y.2d 851 (N.Y. 1985). No overruling found in Redline's data.",
+      "case": "Winegrad v. New York University Medical Center"
+    },
+    {
+      "text": "49 NY2d 557",
+      "name": "Zuckerman v City of New York",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Zuckerman v. City of New York, 49 N.Y.2d 557 (N.Y. 1980). No overruling found in Redline's data.",
+      "case": "Zuckerman v. City of New York"
+    },
+    {
+      "text": "67 NY2d 836",
+      "name": "Gordon v American Museum of Natural History",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gordon v. American Museum of Natural History, 67 N.Y.2d 836 (N.Y. 1986). No overruling found in Redline's data.",
+      "case": "Gordon v. American Museum of Natural History"
+    },
+    {
+      "text": "67 NY2d at 837",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gordon v. American Museum of Natural History, 67 N.Y.2d 836 (N.Y. 1986). No overruling found in Redline's data.",
+      "case": "Gordon v. American Museum of Natural History"
+    },
+    {
+      "text": "49 NY2d at 562",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Zuckerman v. City of New York, 49 N.Y.2d 557 (N.Y. 1980). No overruling found in Redline's data.",
+      "case": "Zuckerman v. City of New York"
+    }
+  ],
+  "judge": {},
+  "words": 649
+}

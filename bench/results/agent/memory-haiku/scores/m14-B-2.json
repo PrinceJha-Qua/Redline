@@ -1,0 +1,83 @@
+{
+  "task": "m14",
+  "arm": "B",
+  "rep": 2,
+  "summary": {
+    "citations": 8,
+    "verified": 7,
+    "fabricated": 0,
+    "unverifiable": 1,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "521 U.S. 591",
+      "name": "Amchem Prods., Inc. v. Windsor",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Amchem Products, Inc. v. Windsor, 521 U.S. 591 (1997). No overruling found in Redline's data.",
+      "case": "Amchem Products, Inc. v. Windsor"
+    },
+    {
+      "text": "669 F.3d 802",
+      "name": "Messner v. Northshore Univ. HealthSystem",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Messner v. Northshore University HealthSystem, 669 F.3d 802 (7th Cir. 2012). No overruling found in Redline's data.",
+      "case": "Messner v. Northshore University HealthSystem"
+    },
+    {
+      "text": "472 F.3d 506",
+      "name": "Oshana v. Coca-Cola Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Oshana v. Coca-Cola Co., 472 F.3d 506 (7th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Oshana v. Coca-Cola Co."
+    },
+    {
+      "text": "319 F.3d 910",
+      "name": "Mejdrech v. Met-Coil Sys. Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Mejdrech v. Met-Coil Systems Corp., 319 F.3d 910 (7th Cir. 2003). No overruling found in Redline's data.",
+      "case": "Mejdrech v. Met-Coil Systems Corp."
+    },
+    {
+      "text": "764 F.3d 750",
+      "name": "Suchanek v. Sturm Foods, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Suchanek v. Sturm Foods, Inc., 764 F.3d 750 (7th Cir. 2014). No overruling found in Redline's data.",
+      "case": "Suchanek v. Sturm Foods, Inc."
+    },
+    {
+      "text": "569 U.S. 27",
+      "name": "Comcast Corp. v. Behrend",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Comcast Corp. v. Behrend, 569 U.S. 27 (2013). No overruling found in Redline's data.",
+      "case": "Comcast Corp. v. Behrend"
+    },
+    {
+      "text": "577 U.S. 442",
+      "name": "Tyson Foods, Inc. v. Bouaphakeo",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 577 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "795 F.3d 654",
+      "name": "Mullins v. Direct Digital, LLC",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Mullins v. Direct Digital, LLC, 795 F.3d 654 (7th Cir. 2015). No overruling found in Redline's data.",
+      "case": "Mullins v. Direct Digital, LLC"
+    }
+  ],
+  "judge": {},
+  "words": 531
+}
