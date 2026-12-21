@@ -23,6 +23,9 @@ FIXED_PREFIXES = {"us": "US", "f3d": "F3d", "f2d": "F2d"}
 # citations to it with 0 Redline errors, every flag confirmed as the court's own typo by how the rest of
 # CAP cites that case (bench/results/false_alarms-<prefix>.json; review 2026-12-03). Others verify only.
 PROVES_SLUGS = {'ad2d', 'so3d', 'ad', 'ga-app', 'sw2d', 'f-supp-2d', 'us', 'f3d', 'sw3d', 'ad3d'}
+# Prefixes that may prove a fake in the volumes added from CourtListener (ingest/extend_store.py). Those page maps
+# are a different source, so each needs its own clean run: bench/results/false_alarms_modern.json.
+PROVES_MODERN = set()
 
 # Disambiguate slugs whose CAP short_name strips to the same alphanumeric string.
 PREFIX_OVERRIDES = {

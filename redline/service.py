@@ -5,7 +5,7 @@ import re
 from . import agent, record
 from .status import status_of
 from .store import Store, research_store_path
-from .verify import check, coverage, page_map, store_shape
+from .verify import check, coverage, listed_volumes, page_map, store_shape, volume_shape
 
 _store = None
 _research_store = None
@@ -120,6 +120,15 @@ ORDER BY cited_by DESC, score DESC LIMIT $limit
 """
 
 
+# The most-cited match first: "Chevron" means Chevron.
+_CASE_SEARCH = """
+CALL db.index.fulltext.queryNodes('case_name', $q) YIELD node, score
+RETURN node.id AS id, node.name AS name, node.cite AS cite, node.court AS court, node.year AS year,
+       node.status AS status, node.cited_by AS cited_by, score
+ORDER BY node.cited_by DESC, score DESC LIMIT $limit
+"""
+
+
 def get_case(case_id):
     s = store()
     rs = research_store()
@@ -130,7 +139,7 @@ def get_case(case_id):
     if rows:
         case = rows[0]["case"]
         case["court_name"] = rows[0]["court_name"]
-    elif store_shape(s) == "hybrid":
+    elif volume_shape(s, ":".join(case_id.split(":")[:2])) == "hybrid":
         parts = case_id.split(":")
         if len(parts) < 2:
             return None
@@ -164,16 +173,19 @@ def search(q, limit=10):
     words = [w for w in raw_words if w.lower() not in {"v", "vs"}] or raw_words
     limit = max(1, min(int(limit), 50))
     s = store()
-    if store_shape(s) == "hybrid":
-        lowered = [w.lower() for w in words]
-        rows = s.query(_HYBRID_SEARCH, {"q": " AND ".join(words), "words": lowered, "all": True, "limit": limit})
-        return rows or s.query(_HYBRID_SEARCH, {"q": " OR ".join(words), "words": lowered, "all": False, "limit": limit})
-    query = ("CALL db.index.fulltext.queryNodes('case_name', $q) YIELD node, score "
-             "RETURN node.id AS id, node.name AS name, node.cite AS cite, node.court AS court, node.year AS year, "
-             "node.status AS status, node.cited_by AS cited_by, score "
-             "ORDER BY node.cited_by DESC, score DESC LIMIT $limit")  # the most-cited match first: "Chevron" means Chevron
-    rows = s.query(query, {"q": " AND ".join(words), "limit": limit})
-    return rows or s.query(query, {"q": " OR ".join(words), "limit": limit})
+    lowered = [w.lower() for w in words]
+
+    def find(joiner, every):
+        rows = []
+        if store_shape(s) != "hybrid":
+            rows = s.query(_CASE_SEARCH, {"q": joiner.join(words), "limit": limit})
+        if store_shape(s) == "hybrid" or listed_volumes(s):
+            have = {r["id"] for r in rows}
+            rows += [r for r in s.query(_HYBRID_SEARCH, {"q": joiner.join(words), "words": lowered, "all": every, "limit": limit})
+                     if r["id"] not in have]
+            rows.sort(key=lambda r: -(r["cited_by"] or 0))  # stable: each query's own order breaks ties
+        return rows[:limit]
+    return find(" AND ", True) or find(" OR ", False)
 
 
 def get_coverage():

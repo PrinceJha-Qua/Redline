@@ -1,0 +1,198 @@
+"""False alarms and missed fakes in the volumes added from CourtListener.
+
+    python bench/false_alarms_modern.py --half tune --out /tmp/tune.json   # find and fix mistakes on this half
+    python bench/false_alarms_modern.py      # the other half, reported once: -> bench/results/false_alarms_modern.json
+
+Real citations: opinions since 2020 that ingest/attest.py held back (one in 20, chosen by id), so no citation
+tested here helped to build the page maps. Every FABRICATED verdict on one is listed. It is counted as the court's own
+slip only when the citation is shown to be wrong: the same two parties, in the same year, are in the store at the same
+volume or the same page of the same reporter, or the year cited is before the series began. Anything else is counted as
+a Redline error.
+
+Fakes: the same citations with the page or the volume changed, or with another case's name.
+"""
+import argparse
+import collections
+import gzip
+import json
+import multiprocessing as mp
+import os
+import random
+import re
+import sys
+import time
+import zlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from ingest.attest import CITE, HOLDOUT_OF, _reporter, about_fakes, held_out  # noqa: E402
+from ingest.courtlistener import RAW, REPORTERS  # noqa: E402
+
+OUT = ROOT / "bench" / "results" / "false_alarms_modern.json"
+SEED = 20261221
+_store = None
+
+
+def in_half(cluster, half):
+    """The held-back opinions, split in two: "tune" to find mistakes with, "test" to report."""
+    return (zlib.crc32(cluster.encode()) // HOLDOUT_OF % 2 == 1) == (half == "test")
+
+
+def pick(volumes, target, half):
+    """Held-out opinions, enough to give each reporter `target` citations into the new volumes."""
+    rng, by_rep = random.Random(SEED), collections.defaultdict(list)
+    with gzip.open(RAW / "texts.jsonl.gz", "rt") as f:
+        for line in f:
+            cluster = re.search(r'"cluster": "(\d+)"', line[:200]).group(1)
+            if not held_out(cluster) or not in_half(cluster, half):
+                continue
+            r = json.loads(line)
+            if about_fakes(r["text"]):
+                continue
+            hits = collections.Counter()
+            for m in CITE.finditer(r["text"]):
+                prefix = REPORTERS[_reporter(m.group(2))]
+                hits[prefix] += f"{prefix}:{int(m.group(1))}" in volumes
+            for prefix, n in hits.items():
+                if n:
+                    by_rep[prefix].append((n, r["id"], r["cluster"], r["text"]))
+    chosen, have = {}, collections.Counter()
+    for prefix in sorted(by_rep, key=lambda p: len(by_rep[p])):
+        pool = by_rep[prefix]
+        rng.shuffle(pool)
+        for n, oid, cluster, text in pool:
+            if have[prefix] >= target:
+                break
+            chosen[oid] = (cluster, text)
+            have[prefix] += n
+    return chosen
+
+
+def _open(path):
+    global _store
+    from redline.store import Store
+    _store = Store(path)
+
+
+def _slip(cite, problem):
+    """Where the cited case really is, when that shows the court wrote a wrong volume or page."""
+    from redline.agent import did_you_mean, same_parties
+    from redline.verify import _named_in_volume_pages, reporter_prefixes
+    if problem == "series_not_in_print":
+        return "the series did not exist in the year cited"
+    prefix = reporter_prefixes(_store).get(cite["reporter"])
+    hits = did_you_mean(_store, cite["name"], limit=5)
+    for word in sorted(re.findall(r"[a-z]{4,}", cite["name"].lower()), key=len, reverse=True)[:3]:
+        hits += _named_in_volume_pages(_store, f"{prefix}:{cite['volume']}", word)
+    for h in hits:
+        m = re.fullmatch(r"(\d+) (.+) (\d+)", h["cite"])
+        if not m or m.group(2) != cite["reporter"] or " v" not in cite["name"] or not same_parties(cite["name"], h["name"]):
+            continue
+        vol, page = int(m.group(1)), int(m.group(3))
+        if (vol == cite["volume"]) != (page == cite["page"]) and abs((h.get("year") or cite["year"] or 0) - (cite["year"] or 0)) <= 1:
+            return f"{h['name']} is {h['cite']}"
+    return ""
+
+
+BEFORE, AFTER, LEAD = 1500, 400, 400  # characters of the opinion read around each citation
+
+
+def _passages(text, volumes):
+    """The parts of an opinion around its citations into the new volumes: (passage, first position that counts).
+    A citation near the start of a passage may have lost the start of its case name, so it is not scored."""
+    spans = []
+    for m in CITE.finditer(text):
+        if f"{REPORTERS[_reporter(m.group(2))]}:{int(m.group(1))}" in volumes:
+            a, b = max(0, m.start() - BEFORE), min(len(text), m.end() + AFTER)
+            if spans and a <= spans[-1][1]:
+                spans[-1][1] = b
+            else:
+                spans.append([a, b])
+    return [(text[a:b], LEAD if a else 0) for a, b in spans]
+
+
+def _check(item):
+    from redline.verify import verify
+    from redline.citations import extract
+    from redline.verify import listed_volumes
+    oid, (cluster, whole) = item
+    rng = random.Random(int(oid))
+    real, fakes = [], []
+    cites = [(c, text) for text, lead in _passages(whole, listed_volumes(_store)) for c in extract(text)
+             if c["reporter"] in REPORTERS and c["volume"] and c["page"] and c["span"][0] >= lead]
+    for c, text in cites:
+        r = verify(_store, c)
+        row = {"reporter": c["reporter"], "volume": c["volume"], "verdict": r["verdict"], "short": c["short"], "code": r.get("reason_code")}
+        if r["verdict"] == "FABRICATED":
+            a, b = c["span"]
+            row.update(citation=c["text"], name=c["name"], problem=r["problem"], reason=r["reason"], opinion=cluster,
+                       context=" ".join(text[max(0, a - 160):b + 80].split()), slip=_slip(c, r["problem"]))
+        real.append(row)
+        if r["verdict"] != "VERIFIED" or c["short"] or not c["name"]:
+            continue
+        others = [o for o, _ in cites if o["name"] and o["name"] != c["name"]]
+        for kind in ("page", "volume", "name"):
+            f = dict(c, parties="", short_name="", pin=None)
+            if kind == "page":
+                f["page"] = max(1, c["page"] + rng.choice((-1, 1)) * rng.randint(2, 300))
+            elif kind == "volume":
+                f["volume"] = max(1, c["volume"] + rng.choice((-1, 1)) * rng.randint(1, 20))
+            elif others:
+                f["name"] = rng.choice(others)["name"]
+            else:
+                continue
+            f["text"] = f"{f['volume']} {f['reporter']} {f['page']}"
+            fakes.append({"reporter": c["reporter"], "volume": f["volume"], "kind": kind, "verdict": verify(_store, f)["verdict"],
+                          "cite": f"{f['name']}, {f['text']}"})
+    return real, fakes
+
+
+def main(path, target, workers, out, half):
+    from redline.store import Store
+    from redline.verify import listed_volumes
+    os.environ["REDLINE_TRY_PROVES"] = ",".join(REPORTERS.values())
+    t0 = time.time()
+    s = Store(path)
+    volumes = listed_volumes(s)
+    s.close()
+    chosen = pick(volumes, target, half)
+    print(f"{len(chosen):,} held-out opinions ({time.time() - t0:.0f}s)", flush=True)
+    real, fakes = [], []
+    with mp.get_context("spawn").Pool(workers, _open, (path,)) as pool:
+        for r, f in pool.imap_unordered(_check, chosen.items(), chunksize=8):
+            real += [x for x in r if f"{REPORTERS[x['reporter']]}:{x['volume']}" in volumes]
+            fakes += [x for x in f if f"{REPORTERS[x['reporter']]}:{x['volume']}" in volumes]
+    result = {}
+    for rep, prefix in REPORTERS.items():
+        mine = [x for x in real if x["reporter"] == rep]
+        if not mine:
+            continue
+        flagged = [x for x in mine if x["verdict"] == "FABRICATED"]
+        typos = [x for x in flagged if x["slip"]]
+        kinds = {}
+        for kind in ("page", "volume", "name"):
+            fs = [x["verdict"] for x in fakes if x["reporter"] == rep and x["kind"] == kind]
+            kinds[kind] = {"tested": len(fs), **collections.Counter(fs)}
+        result[prefix] = {"reporter": rep, "citations": len(mine), "verdicts": dict(collections.Counter(x["verdict"] for x in mine)),
+                          "passed_as_real": [x["cite"] for x in fakes if x["reporter"] == rep and x["verdict"] == "VERIFIED"][:12],
+                          "court_typos": len(typos), "redline_errors": len(flagged) - len(typos), "fakes": kinds,
+                          "flagged": sorted(flagged, key=lambda x: (bool(x["slip"]), x["citation"]))}
+        n = len(mine)
+        print(f"  {rep:14} {n:6,} real: verified {sum(x['verdict'] == 'VERIFIED' for x in mine) / n:5.1%}, "
+              f"flagged {len(flagged)} ({len(typos)} court typos, {len(flagged) - len(typos)} errors) | fakes proved: "
+              + ", ".join(f"{k} {v.get('FABRICATED', 0) / max(1, v['tested']):.0%} (passed {v.get('VERIFIED', 0) / max(1, v['tested']):.1%})"
+                          for k, v in kinds.items()))
+    Path(out).write_text(json.dumps({"store": Path(path).name, "seed": SEED, "half": half, "target": target, "opinions": len(chosen),
+                                     "seconds": round(time.time() - t0), "reporters": result}, indent=1, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--store", default=str(ROOT / "data" / "redline-us"))
+    ap.add_argument("--citations", type=int, default=3000)
+    ap.add_argument("--workers", type=int, default=max(1, mp.cpu_count() - 1))
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--half", choices=("tune", "test"), default="test")
+    a = ap.parse_args()
+    main(a.store, a.citations, a.workers, a.out, a.half)

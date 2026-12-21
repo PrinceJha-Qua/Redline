@@ -16,7 +16,7 @@ import re
 
 from .citations import _ABBREVIATIONS as ABBREVIATIONS, extract
 from .status import relies_on, status_of
-from .verify import check, store_shape
+from .verify import check, listed_volumes, store_shape
 
 _STOP = set("""a about above after again against all also although an and any are as at be because been before
 being below between both but by can could did do does doing down during each either even every few for from further
@@ -210,10 +210,12 @@ def did_you_mean(store, name, exclude=None, limit=3):
     words = [w for ws in per_party for w in ws]
     # prefixes, so an abbreviation in the brief ("Telecomms.") still finds the full name
     q = " AND ".join(w[:4] + "*" for w in words)
-    if store_shape(store) == "hybrid":
-        rows = store.query(_VOLUME_BY_NAME, {"q": q, "prefixes": [w[:4].lower() for w in words]})
-    else:
-        rows = store.query(_BY_NAME, {"q": q})
+    hybrid = store_shape(store) == "hybrid"
+    rows = [] if hybrid else store.query(_BY_NAME, {"q": q})
+    if hybrid or listed_volumes(store):
+        have = {r["id"] for r in rows}
+        rows += [r for r in store.query(_VOLUME_BY_NAME, {"q": q, "prefixes": [w[:4].lower() for w in words]})
+                 if r["id"] not in have]
     same = [h for h in rows if h["cite"] != exclude and _same_parties(parties, h["name"])]
     if len(same) > 5:  # "Smith v. Jones": many real cases fit, so any one of them would be a guess
         return []
