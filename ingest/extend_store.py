@@ -108,7 +108,7 @@ def extend(store, modern=MODERN):
         if had:
             row.update(first_vol=min(row["first_vol"], had["first_vol"]), last_vol=max(row["last_vol"], had["last_vol"]),
                        first_year=min(first_year, had["first_year"]), last_year=max(row["last_year"], had["last_year"]),
-                       volumes=len(vols) + had["volumes"], proves=proves if had["proves"] is None else had["proves"],
+                       volumes=len(vols) + had["volumes"], proves=proves or had["proves"] is not False,
                        source="Caselaw Access Project, Harvard Law School Library; " + SOURCE)
         run("UNWIND $rows AS r MERGE (x:Reporter {abbr: r.abbr}) SET x += r", [row])
         run("UNWIND $rows AS r MATCH (x:Reporter {abbr: r.a}), (v:Volume {key: r.k}) CREATE (x)-[:HAS_VOLUME]->(v)",

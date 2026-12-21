@@ -369,13 +369,14 @@ _ANYONE = frozenset(name_tokens("state people commonwealth city county town vill
                                 "matter group services holdings company american association university school"))
 
 
-def _shares_a_party(cite, case):
+def _shares_a_party(readings, case):
     """One name in common, though not enough to call the names the same: "Alexander v. Tex. Dep't of Crim. Just." and
     "Alexander v. TDCJ". It proves nothing either way."""
     real = [w for w in name_tokens(_names(case)) if w not in _ANYONE]
-    return any(_same_word(w, r) for x in _readings(cite) for w in name_tokens(x) if w not in _ANYONE for r in real)
+    return any(_same_word(w, r) for x in readings for w in name_tokens(x) if w not in _ANYONE for r in real)
 
 
+_PARALLEL_TAIL = re.compile(r",\s*\d+\s+[A-Z][^,]*\s.*$")
 # "579 U.S.   3": in a brief copied from numbered pleading paper, a line number can stand where the page was
 _LINE_NUMBER = re.compile(r"\s{2,}(\d{1,2})$")
 
@@ -398,9 +399,11 @@ def verify(store, cite, as_of=None):
     prefix = (prefixes.get(reporter) if held else None) or COVERED.get(reporter)
     try_proving = bool(prefix and prefix in _try_proves_prefixes())
 
+    readings = _readings(cite)
+
     def names_agree(cited, actual):
         if cited is cite:  # compare every reading of the cited name
-            return any(_agree(r, actual, common) for r in _readings(cite)) if _readings(cite) else True
+            return any(_agree(r, actual, common) for r in readings) if readings else True
         return _agree(cited, actual, common)
 
     if cite.get("phantom"):
@@ -466,6 +469,8 @@ def verify(store, cite, as_of=None):
     if not volume:
         return _unverifiable(cite, f"Redline has no page map for volume {vol} of {reporter}.")
     volume = volume[0]
+    if volume["open_ended"]:  # state cases are cited to two reporters: "State v. Keel, 302 Kan. 560, 357 P.3d 251"
+        readings = [r for r in (_PARALLEL_TAIL.sub("", x) for x in readings) if comparable(r)]
     vol_node = {"id": key, "label": f"{vol} {reporter}", "cite": f"{vol} {reporter}", "year": None, "role": "volume"}
 
     page_cypher = at_page_query(store, key)
@@ -505,9 +510,11 @@ def verify(store, cite, as_of=None):
     # Past the pages a case is known to cover, the page may belong to a case Redline does not hold.
     if at_page and not starts and not agreeing and all(_beyond(c, page) for c in at_page):
         case = at_page[0]
-        return _unverifiable(cite, f"Redline knows of no case starting on page {page} of {vol} {reporter}. The one before it, "
-                                   f"{_short(case)}, is known to run only to page {case['sure_last']}, so Redline cannot "
-                                   f"tell what is printed there.", reason_code="page_not_mapped")
+        far = (f"is known to run only to page {case['sure_last']}" if case["sure_last"] > case["first_page"]
+               else "may or may not run that far")
+        return _unverifiable(cite, f"Redline knows of no case starting on page {page} in volume {vol} of {reporter}. The one "
+                                   f"before it, {_short(case)}, {far}, so Redline cannot tell what is printed there.",
+                             reason_code="page_not_mapped")
     if at_page and not starts and (not named or agreeing):
         case = (agreeing or at_page)[0]  # a pin cite: "Havens Realty Corp., 455 U.S. 366" or "Fowler, 344 F.3d at 1211"
         note = [] if cite.get("short") else [f"Cited at page {page}, inside the case, which starts at page {case['first_page']}."]
@@ -540,7 +547,7 @@ def verify(store, cite, as_of=None):
                                    f"it, so Redline does not prove fabrications in this volume.")
 
     if volume["open_ended"]:
-        near = next((c for c in at_page if _shares_a_party(cite, c)), None)
+        near = next((c for c in at_page if _shares_a_party(readings, c)), None)
         if near:
             return _unverifiable(cite, f"Page {page} of {vol} {reporter} is in {_short(near)}. That name and the one in the brief "
                                        f"(\"{raw_name}\") have a party in common but do not match, so Redline cannot tell whether "

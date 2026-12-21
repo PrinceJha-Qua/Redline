@@ -10,7 +10,8 @@ Starts come from two places:
   a page CourtListener does not have, that case is added and marked `attested` with the number of opinions.
 
 Pages a case certainly covers (`sure`) are a lower bound, never a guess at the last page. A page is inside a case
-only if it lies before the next page where any case is known or cited to start, and either
+only if it lies before the next page where any case is known or cited to start, and
+* the reporter's own page numbers, where CourtListener has them in the text, go that far, or
 * the opinion is long enough to reach it, at the densest printing measured for that reporter, or
 * two opinions cite that page, or a later one, inside that case.
 
@@ -27,6 +28,7 @@ from bisect import bisect_right
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from ingest.attest import LONGEST
 from ingest.courtlistener import RAW, RELEASE, REPORTERS, table
 from redline.citations import name_tokens, names_agree
 
@@ -117,9 +119,10 @@ def read_clusters(wanted):
     return out
 
 
-def read_words(wanted):
-    """{cluster: words}. A cluster often holds one combined opinion and its parts again: count the text once."""
-    combined, parts = Counter(), Counter()
+def read_lengths(wanted):
+    """{cluster: words}, {cluster: [(first, last) page numbers printed in the text]}. A cluster often holds one combined
+    opinion and its parts again: count the text once."""
+    combined, parts, printed = Counter(), Counter(), defaultdict(list)
     with gzip.open(RAW / "opinions.tsv.gz", "rt") as f:
         for line in f:
             row = line.rstrip("\n").split("\t")
@@ -128,7 +131,15 @@ def read_words(wanted):
                     combined[row[1]] = max(combined[row[1]], int(row[4]))
                 else:
                     parts[row[1]] += int(row[4])
-    return {c: combined[c] or parts[c] for c in wanted if combined[c] or parts[c]}
+                if len(row[5]) > 2:
+                    printed[row[1]] += json.loads(row[5]).values()
+    return {c: combined[c] or parts[c] for c in wanted if combined[c] or parts[c]}, printed
+
+
+def printed_reach(page, spans):
+    """The last page number printed inside an opinion that starts on `page`. An opinion can carry the numbers of
+    several reporters: the right ones begin on the page after its first."""
+    return max((last for first, last in spans if page < first <= page + 2 and last < page + LONGEST), default=page)
 
 
 def read_attested():
@@ -196,7 +207,7 @@ def build(release=RELEASE):
     clusters = read_clusters(set(cites_of) | citing)
     courts = {cid: (cite, full) for cid, cite, full in table("courts", ("id", "citation_string", "full_name"), release)}
     court_id = {cid: c["court"] for cid, c in clusters.items()}
-    words = read_words(set(cites_of))
+    words, printed = read_lengths(set(cites_of))
     say(f"{len(clusters):,} clusters, {len(words):,} opinion lengths")
 
     agreed = {key: {p: consensus(cs, court_id) for p, cs in pages.items()} for key, pages in attested.items()}
@@ -279,6 +290,8 @@ def build(release=RELEASE):
                 reach = p
                 if cl and words.get(c["cluster"]) and page_words.get(prefix) and len(cases[p]) == 1:
                     reach = p + int(words[c["cluster"]] / page_words[prefix])
+                if cl and len(cases[p]) == 1:
+                    reach = max(reach, printed_reach(p, printed.get(c["cluster"], ())))
                 pins = sorted((a or {}).get("pins", ()), reverse=True)
                 if len(pins) >= 2 and len(cases[p]) == 1:
                     reach = max(reach, pins[1])

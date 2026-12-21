@@ -148,6 +148,20 @@ def _check(item):
     return real, fakes
 
 
+def sanctioned(store, volumes):
+    """Citations US courts found fabricated (bench/wild.py replay) that point into the new volumes."""
+    from redline.verify import check
+    replay = json.loads((ROOT / "bench" / "results" / "replay_all.json").read_text())
+    out = []
+    for f in replay["rows"]:
+        for c in f["citations"]:
+            found = [x for x in check(store, c["court_said"])["citations"] if x["text"] == c["citation"]]
+            if found and f"{REPORTERS.get(found[0]['reporter'])}:{found[0]['volume']}" in volumes:
+                out.append({"case": f["case"], "date": f["date"], "citation": c["citation"], "name": found[0]["name"],
+                            "before": c["verdict"], "now": found[0]["verdict"], "reason": found[0]["reason"]})
+    return out
+
+
 def main(path, target, workers, out, half):
     from redline.store import Store
     from redline.verify import listed_volumes
@@ -155,7 +169,9 @@ def main(path, target, workers, out, half):
     t0 = time.time()
     s = Store(path)
     volumes = listed_volumes(s)
+    courts_found = sanctioned(s, volumes)
     s.close()
+    print("found fabricated by a court: " + str(dict(collections.Counter(x["now"] for x in courts_found))), flush=True)
     chosen = pick(volumes, target, half)
     print(f"{len(chosen):,} held-out opinions ({time.time() - t0:.0f}s)", flush=True)
     real, fakes = [], []
@@ -184,7 +200,7 @@ def main(path, target, workers, out, half):
               + ", ".join(f"{k} {v.get('FABRICATED', 0) / max(1, v['tested']):.0%} (passed {v.get('VERIFIED', 0) / max(1, v['tested']):.1%})"
                           for k, v in kinds.items()))
     Path(out).write_text(json.dumps({"store": Path(path).name, "seed": SEED, "half": half, "target": target, "opinions": len(chosen),
-                                     "seconds": round(time.time() - t0), "reporters": result}, indent=1, ensure_ascii=False))
+                                     "seconds": round(time.time() - t0), "sanctioned": courts_found, "reporters": result}, indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":

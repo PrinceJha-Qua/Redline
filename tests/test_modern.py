@@ -184,3 +184,35 @@ def test_every_modern_reporter_that_proves_has_a_clean_run():
 def test_the_store_in_git_checks_new_cases():
     c = service.check_text("Dobbs v. Jackson Women's Health Org., 597 U.S. 215 (2022).")["citations"][0]
     assert c["verdict"] == "VERIFIED" and c["case"]["cluster"] and "data ends" not in c["reason"]
+
+
+def test_the_reporters_own_page_numbers_show_how_far_a_case_runs():
+    from ingest.modern_maps import printed_reach
+    assert printed_reach(850, [(851, 858), (12, 20)]) == 858
+    assert printed_reach(850, [(900, 910)]) == 850  # another reporter's numbers
+
+
+@pytest.mark.parametrize("text, page, pin", [
+    ("Lomax v. Ortiz-Marquez, 140 S. Ct.  23 1721, 1723 (2020)", 1721, 1723),  # line 23 of pleading paper
+    ("Roe v. Wade, 410 U.S. 113, 120 (1973)", 113, 120),
+    ("Foo v. Bar, 12 U.S. 5, 9 L. Ed. 200 (1810)", 5, None),
+])
+def test_line_numbers_are_not_read_as_pages(text, page, pin):
+    from redline.citations import extract
+    c = extract(text)[0]
+    assert (c["page"], c["pin"]) == (page, pin)
+
+
+def test_a_bare_line_number_proves_nothing(modern_store):
+    c = one(modern_store, "Varghese v. China Southern Airlines, 100 U.S.    4 after the ruling.")
+    assert c["verdict"] == "UNVERIFIABLE"
+
+
+def test_one_party_in_common_is_not_proof(modern_store):
+    c = one(modern_store, "Marlowe v. Tax Commissioner, 12 F.4th 100 (2d Cir. 2021).")
+    assert c["verdict"] != "FABRICATED"
+
+
+def test_a_parallel_cite_to_another_case_is_not_verified():
+    c = service.check_text("Varghese v. China Southern Airlines, 93 S. Ct. 705 (1973).")["citations"][0]
+    assert c["verdict"] != "VERIFIED" and "Roe v. Wade" in c["reason"]
