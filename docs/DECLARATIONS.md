@@ -28,6 +28,9 @@ What Redline uses, what it was built with, and when the work was done.
 | pytest, httpx | Tests | MIT / BSD |
 | pyarrow (optional, `.[audit]`) | `bench/crosscheck.py` reads the store's Parquet files without Relate | Apache 2.0 |
 | Docker, `python:3.12-slim` | The hosted demo (`Dockerfile`) | Apache 2.0 / PSF |
+| fpdf2 | Drawing the proof record PDF (`redline/record_pdf.py`) | LGPL-3.0 |
+| pypdf | Reading the record back out of the PDF | BSD |
+| IBM Plex Serif and Mono (`redline/fonts/`) | The type in the proof record PDF | SIL OFL 1.1 |
 | python-docx | Reading and writing Word files for the redlined output (`redline/markup.py`) | MIT |
 | Caddy (`caddy:2` image) | HTTPS in front of the hosted demo (`scripts/deploy_oracle.sh`) | Apache 2.0 |
 | AI Hallucination Cases database, Damien Charlotin | Citations courts found fabricated (`bench/wild.py`, `/replay`) | CC BY 4.0 |

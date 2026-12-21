@@ -2,10 +2,10 @@
 import os
 import re
 
-from . import agent
+from . import agent, record
 from .status import status_of
 from .store import Store, research_store_path
-from .verify import check, coverage, store_shape
+from .verify import check, coverage, page_map, store_shape
 
 _store = None
 _research_store = None
@@ -54,6 +54,24 @@ def check_text(text, as_of=None, suggest=True):
         raise ValueError(f"The text is {len(text):,} characters; the limit is {MAX_TEXT:,}.")
     result = check(store(), text, as_of_year(as_of))
     return agent.suggest_for(store(), result) if suggest else result
+
+
+def make_record(text, as_of=None, name=None, file_bytes=None):
+    """The proof record for `text` (see redline/record.py)."""
+    if file_bytes is None and len(text) > MAX_TEXT:
+        raise ValueError(f"The text is {len(text):,} characters; the limit is {MAX_TEXT:,}.")
+    return record.build(store(), text, as_of_year(as_of), name, file_bytes)
+
+
+def rerun_record(data, text=None):
+    """Run a saved proof record (the bytes of its .json or .pdf) against this store and compare."""
+    return record.rerun(store(), record.load(data), text)
+
+
+def pages_around(volume, page):
+    """The case on a page of a volume (key such as "F3d:925"), and the cases printed before and after it."""
+    found = page_map(store(), volume, page)
+    return found if found["on"] or found["before"] or found["after"] else None
 
 
 def suggest(name):

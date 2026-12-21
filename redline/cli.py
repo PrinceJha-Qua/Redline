@@ -1,4 +1,4 @@
-"""redline check brief.txt | redline query "MATCH ..." | redline serve | redline mcp"""
+"""redline check brief.txt | redline record brief.docx | redline rerun record.pdf | redline query "MATCH ..." | redline serve | redline mcp"""
 import argparse
 import json
 import sys
@@ -110,6 +110,75 @@ def cmd_markup(args):
     return 0
 
 
+def cmd_record(args):
+    """Write the proof record as a PDF (with the JSON inside), as JSON, or both."""
+    from pathlib import Path
+    from . import markup, record_pdf, service
+
+    src = Path(args.file)
+    data = src.read_bytes()
+    record = service.make_record(markup.read_brief(data, src.name), args.as_of, src.name, data)
+    out = Path(args.out) if args.out else src.with_name(f"{src.stem}.proof-record.pdf")
+    if out.suffix.lower() not in (".pdf", ".json"):
+        raise ValueError("Name the output .pdf or .json.")
+    out.write_bytes(record_pdf.render(record) if out.suffix.lower() == ".pdf"
+                    else json.dumps(record, indent=1, ensure_ascii=False).encode())
+    s = record["summary"]
+    print(f"{out}: {s['citations']} citations, {s['fabricated']} that cannot be right, {s['verified']} that exist, "
+          f"{s['unverifiable']} to look up by hand\nRerun it with: redline rerun \"{out}\"")
+    return 1 if s["fabricated"] else 0
+
+
+RERUN = {"reproduced": "\033[32m", "holds": "\033[32m", "answered": "\033[33m", "changed": "\033[31m", "altered": "\033[31m"}
+
+
+def cmd_rerun(args):
+    """Exit 0 when every answer comes out the same, 1 when something differs, 2 when a file cannot be read."""
+    from pathlib import Path
+    from . import markup, service
+
+    text = markup.read_brief(Path(args.brief).read_bytes(), args.brief) if args.brief else None
+    r = service.rerun_record(Path(args.record).read_bytes(), text)
+    if args.json:
+        print(json.dumps(r, indent=2, ensure_ascii=False))
+        return 0 if r["ok"] else 1
+    on = sys.stdout.isatty() and not args.no_colour
+    for c in r["citations"]:
+        name = f"{c['name']}, " if c["name"] else ""
+        verdict = " ".join(x for x in (c["verdict"], f"({c['status']})" if c["status"] else "") if x)
+        print(f"{_paint(format(c['result'], '<11'), RERUN[c['result']], on)} {name}{c['text']}  {verdict}")
+        if c["also_read_as"]:
+            print(f"            the parties were also read as: {c['also_read_as']}")
+        if c["result"] == "altered":
+            print("            the record's volume, reporter or page does not match the citation it quotes")
+        if c["recorded"]:
+            print(f"            the record says: {c['recorded']['verdict']}. {c['recorded']['reason']}")
+            print(f"            now:             {c['verdict']}. {c['reason']}")
+    k, n = r["checks"], r["counts"]
+    print()
+    if not k["id_matches"]:
+        print("! The record's ID does not match its contents: it was edited or damaged after it was made.")
+    if not k["summary_matches"]:
+        print("! The record's totals do not match its own list of citations.")
+    if k["data_described_correctly"] is False:
+        print("! The record describes its data wrongly.")
+    if not k["same_data"]:
+        print(f"  This copy of Redline holds different data (record: {r['recorded_data']['pack']}, built "
+              f"{r['recorded_data']['built']}; here: {r['data']['pack']}, built {r['data']['built']}).")
+    if not k["same_rules"]:
+        print("  Redline's rules have changed since the record was made.")
+    if r["brief"]:
+        b = r["brief"]
+        print(f"  The record lists exactly the {b['in_brief']} citations in the brief." if b["same_citations"] else
+              f"! The brief has {b['in_brief']} citations and the record lists {b['in_record']}. "
+              f"Not in the record: {', '.join(b['missing']) or 'none'}. Not in the brief: {', '.join(b['extra']) or 'none'}.")
+    end = ("Every answer holds" if r["ok"] else "The record does not match this brief"
+           if r["brief"] and not r["brief"]["same_citations"] else "This record does not hold up as written")
+    print(f"{end}: "
+          + ", ".join(f"{v} {x}" for x, v in n.items() if v or x == "reproduced"))
+    return 0 if r["ok"] else 1
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="redline", description="Catch fabricated and overruled case citations.")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -145,7 +214,24 @@ def main(argv=None):
     mk.add_argument("-o", "--out", help="output file path (default: <name>.redline.<ext>)")
     mk.add_argument("--as-of", help="check as of a year or date, such as the filing date")
     mk.set_defaults(fn=cmd_markup)
+    rc = sub.add_parser("record", help="write a proof record for a brief: a PDF (or .json) that anyone can rerun")
+    rc.add_argument("file")
+    rc.add_argument("-o", "--out", help="output path, .pdf or .json (default: <name>.proof-record.pdf)")
+    rc.add_argument("--as-of", help="check as of a year or date, such as the filing date")
+    rc.set_defaults(fn=cmd_record)
+    rr = sub.add_parser("rerun", help="run a proof record again and compare every answer; exits 1 if any differs")
+    rr.add_argument("record", help="the .pdf or .json proof record")
+    rr.add_argument("--brief", help="the brief it was made from, to confirm no citation is missing")
+    rr.add_argument("--json", action="store_true")
+    rr.add_argument("--no-colour", action="store_true")
+    rr.set_defaults(fn=cmd_rerun)
     args = p.parse_args(argv)
+    if args.fn in (cmd_record, cmd_rerun):
+        try:
+            sys.exit(args.fn(args))
+        except (OSError, ValueError) as e:
+            print(f"redline: {e}", file=sys.stderr)
+            sys.exit(2)
     sys.exit(args.fn(args) or 0)
 
 

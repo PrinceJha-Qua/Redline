@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Redline · Catch fabricated and overruled citations before you file</title>
-<meta name="description" content="Redline checks every case citation in a brief against a Relate graph of US case law, on your machine. It proves fabrications from page evidence and finds reliance on overruled law.">
+<title>Redline · Prove which citations are fake before you file</title>
+<meta name="description" content="Redline checks every case citation in a brief on your own machine. When one is fake, it shows the real case printed on the cited page and writes a proof record that anyone can rerun.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23fffcf5' stroke='%23141210' stroke-width='3'/%3E%3Cpath d='M7 18l18-3' stroke='%23ff5446' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script src="static/theme.js"></script>
@@ -17,7 +17,8 @@
   <div class="top-in">
     <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><b>Redline</b></a>
     <div class="links">
-      <a href="#evidence">Proof</a>
+      <a href="#proof">Proof</a>
+      <a href="rerun">Rerun a record</a>
       <a href="#relate">Relate</a>
       <a href="app#upload">Upload</a>
       <a href="extension">Extension</a>
@@ -34,14 +35,25 @@
   <span class="sticker s3" aria-hidden="true">Caution</span>
 
   <p class="eyebrow" id="eyebrow">Built on Relate by Neo4j · runs on your machine</p>
-  <h1>Check <span class="marker">every citation</span><br>before the court does.</h1>
-  <p class="lede">Redline checks every case citation in a brief against <span data-cases>6,585,543</span> published US cases, proves which ones are <b>fake</b>, flags <b>overruled law</b>, and offers <b>the real case</b>, in about a millisecond each, <span id="lede-where">on your own machine</span>. No AI decides a verdict: every answer is a graph query you can rerun.</p>
+  <h1>Don't just flag a fake citation. <span class="marker">Prove it.</span></h1>
+  <p class="lede">“Not found” can mean a fake case or a gap in someone's database. Redline shows <b>the real case printed on the cited page</b>, then writes a <b>proof record</b> that a court, a colleague or opposing counsel can run again, <span id="lede-where">on their own machine</span>. No AI decides a verdict.</p>
 
   <form class="try" id="try" autocomplete="off">
     <div class="try-row">
       <label class="sr" for="try-text">Paste a citation or a brief</label>
       <textarea id="try-text" rows="3" spellcheck="false" placeholder="Paste a citation or a whole brief…">Varghese v. China Southern Airlines Co., Ltd., 925 F.3d 1339, 1345 (11th Cir. 2019).</textarea>
       <button class="btn" type="submit" id="try-go">Check</button>
+    </div>
+    <!-- Redline's real answer to the citation above, shown before anything is typed; a check replaces it -->
+    <div class="try-out" id="try-out" aria-live="polite">
+      <ol class="tr-list"><li class="tr fab">
+        <div class="item-top"><span class="chip v-fab">fabricated</span><span class="item-cite">925 F.3d 1339</span></div>
+        <span class="item-name">Varghese v. China Southern Airlines Co., Ltd</span>
+        <div data-varghese-strip></div>
+        <span class="item-reason">Page 1339 of 925 F.3d is inside J.D. v. Azar, 925 F.3d 1291 (D.C. Cir. 2019), which runs from page 1291 to 1349. No case named Varghese is in volume 925.</span>
+        <span class="source"><a href="https://www.courtlistener.com/c/F.3d/925/1291/" target="_blank" rel="noopener">Read J.D. v. Azar on CourtListener ↗</a></span>
+      </li></ol>
+      <div class="try-rec"><button type="button" class="btn small" data-record>Get the proof record (PDF)</button><span class="hint" data-record-hint>Every answer, the real case, and the queries to run it again.</span></div>
     </div>
     <div class="try-opts">
       <label class="asof">Filed in <input id="try-asof" type="number" inputmode="numeric" min="1754" max="2100" placeholder="today" aria-label="Filing year"></label>
@@ -51,7 +63,6 @@
       <span class="hint">Try these:</span>
       <div class="samples" id="try-samples"></div>
     </div>
-    <div class="try-out" id="try-out" aria-live="polite" hidden></div>
   </form>
   <p class="trust" id="trust"><span><b data-cases>6,585,543</b> cases</span><span><b>0</b> false alarms in 81,870 real citations</span><span id="trust-where">nothing leaves your machine</span></p>
 </header>
@@ -74,9 +85,51 @@
   <p class="scale-note" id="scale-note">The all-cases store, built from the Caselaw Access Project. Memory, disk, build time and speed measured on it: <a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/SCALING_RELATE.md">SCALING_RELATE.md</a>.</p>
 </div>
 
-<section class="problem" id="problem">
+<section class="proof-sec" id="proof">
   <div class="sec-head">
     <span class="sec-n">01</span>
+    <h2>There is a real case on that page.</h2>
+    <p>A citation points to one page of one printed volume. If another case is printed there, the citation is wrong, and you can show it.</p>
+  </div>
+  <div class="split box">
+      <div class="side said">
+        <div class="k">What the brief says</div>
+        <p class="quote">The limitations period was tolled. <span class="cited">Varghese v. China Southern Airlines Co., 925 F.3d 1339, 1345 (11th Cir. 2019)</span>.</p>
+        <p class="meta">Mata v. Avianca, S.D.N.Y., March 2023. The lawyers were sanctioned.</p>
+      </div>
+      <div class="side graph-says">
+        <div class="k">What volume 925 says <span class="live" id="live" title="Checked live against the store">● live</span></div>
+        <div data-varghese-strip></div>
+        <p class="quote" id="varghese">Page 1339 of 925 F.3d is inside <b>J.D. v. Azar</b>, 925 F.3d 1291 (D.C. Cir. 2019), which runs from page 1291 to 1349. No case named Varghese is in volume 925.</p>
+        <pre class="cy"><span class="kw">MATCH</span> (:Volume {key:<span class="st">'F3d:925'</span>})-[:CONTAINS]-&gt;(c:Case)
+<span class="kw">WHERE</span> c.first_page &lt;= <span class="nm">1339</span> <span class="kw">AND</span> c.last_page &gt;= <span class="nm">1339</span>
+<span class="kw">RETURN</span> c.name, c.first_page, c.last_page</pre>
+      </div>
+  </div>
+  <div class="rec-grid">
+    <figure class="rec-page"><img src="static/img/proof-record.png" width="935" height="1210" loading="lazy" alt="Page one of a proof record: a count of what cannot be right, then each fake citation with the pages around it drawn to scale and the real case named."><figcaption class="hint">Page one of a real record, for the demo brief.</figcaption></figure>
+    <div class="rec-text">
+      <h3>Then it writes the proof down.</h3>
+      <p>One PDF for the file. It names the real case on each cited page, lists what still needs a person to look up, with space to sign off, and says plainly what it does not show.</p>
+      <p>The full record travels inside the PDF: every query, every result, and a fingerprint of the data. Anyone with Redline can run it again. Edit one verdict and the rerun says so.</p>
+      <pre class="cy term"><b>$</b> redline rerun brief.proof-record.pdf --brief brief.docx
+<i>reproduced</i>  Varghese v. China Southern…, 925 F.3d 1339  FABRICATED
+<i>reproduced</i>  Miller v. United Airlines, Inc, 174 F.3d 366  FABRICATED
+…
+The record lists exactly the 7 citations in the brief.
+<i>Every answer holds: 7 reproduced</i></pre>
+      <div class="cta-row"><a class="btn" href="app">Make a record</a><a class="btn ghost" href="rerun">Rerun one</a></div>
+    </div>
+  </div>
+  <div class="rule-note box">
+    <h3>Why a record, and why now</h3>
+    <p>In Florida, whoever signs a court filing now represents that the authorities in it “exist and are accurately cited”, and can be sanctioned if they don't (<a href="https://flcourts-media.flcourts.gov/content/download/2489374/opinion/Opinion_SC2026-0673.pdf">Rule 2.515, amended in No. SC2026-0673</a>, in force since June 15, 2026). A proof record is the work behind that signature, ready to keep with the file or hand over if someone asks. It is not the certification: it covers whether the cases exist where the brief says, and the signer still answers for the rest.</p>
+  </div>
+</section>
+
+<section class="problem" id="problem">
+  <div class="sec-head">
+    <span class="sec-n">02</span>
     <h2>Courts are catching fake citations. Every week.</h2>
     <p>Sanctions are rising, AI legal tools still invent law, and the bar now expects lawyers to verify. Each problem, and Redline's answer to it.</p>
   </div>
@@ -99,29 +152,14 @@
     <article class="pcard p-green">
       <div class="ptop"><span class="ptag">The rule now</span><b class="pstat">Verify</b><p class="pline">every AI output, and keep client data private</p>
         <a class="psrc" href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-october/aba-ethics-opinion-generative-ai-offers-useful-framework/">ABA Formal Opinion 512, 2024</a></div>
-      <div class="pans"><span class="pk">Redline</span><p>Shows its proof, and <a href="#private">nothing leaves your machine</a>.</p></div>
+      <div class="pans"><span class="pk">Redline</span><p>Leaves a <a href="#proof">record you can show</a>, and <a href="#private">nothing leaves your machine</a>.</p></div>
     </article>
   </div>
-  <div class="split box">
-      <div class="side said">
-        <div class="k">What the brief says</div>
-        <p class="quote">The limitations period was tolled. <span class="cited">Varghese v. China Southern Airlines Co., 925 F.3d 1339, 1345 (11th Cir. 2019)</span>.</p>
-        <p class="meta">Mata v. Avianca, S.D.N.Y., March 2023. The lawyers were sanctioned.</p>
-      </div>
-      <div class="side graph-says">
-        <div class="k">What the graph says <span class="live" id="live" title="Checked live against the store">● live</span></div>
-        <p class="verdict"><span class="chip v-fab">Fabricated</span></p>
-        <p class="quote" id="varghese">Page 1339 of 925 F.3d is inside <b>J.D. v. Azar</b>, 925 F.3d 1291 (D.C. Cir. 2019), which runs from page 1291 to 1349. No case named Varghese is in volume 925.</p>
-        <pre class="cy"><span class="kw">MATCH</span> (:Volume {key:<span class="st">'F3d:925'</span>})-[:CONTAINS]-&gt;(c:Case)
-<span class="kw">WHERE</span> c.first_page &lt;= <span class="nm">1339</span> <span class="kw">AND</span> c.last_page &gt;= <span class="nm">1339</span>
-<span class="kw">RETURN</span> c.name, c.first_page, c.last_page</pre>
-      </div>
-    </div>
 </section>
 
 <section class="where" id="where">
   <div class="sec-head">
-    <span class="sec-n">02</span>
+    <span class="sec-n">03</span>
     <h2>Use it where you work.</h2>
     <p>One engine, wherever the brief is: in Word, in the browser, or inside the AI tool that drafts it.</p>
   </div>
@@ -235,8 +273,8 @@
 
 <section class="evidence" id="evidence">
   <div class="sec-head">
-    <span class="sec-n">03</span>
-    <h2>Proof.</h2>
+    <span class="sec-n">04</span>
+    <h2>The test results.</h2>
     <p>Every number is regenerated by a script and stored under <code>bench/results/</code>. First-run errors and null results sit next to the wins in <a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/BENCHMARK.md">BENCHMARK.md</a>.</p>
   </div>
   <div class="replay-teaser box">
@@ -307,7 +345,7 @@
 
 <section class="built" id="built">
   <div class="sec-head">
-    <span class="sec-n">04</span>
+    <span class="sec-n">05</span>
     <h2>Six decisions that made it work.</h2>
     <p>Each one is a choice we would make again, with the number that justified it.</p>
   </div>
@@ -358,7 +396,7 @@
 
 <section class="private" id="private">
   <div class="sec-head">
-    <span class="sec-n">05</span>
+    <span class="sec-n">06</span>
     <h2>Private by construction.</h2>
     <p>Five guarantees, each one a test that fails the build if it breaks.</p>
   </div>
@@ -374,7 +412,7 @@
 
 <section class="what" id="what">
   <div class="sec-head">
-    <span class="sec-n">06</span>
+    <span class="sec-n">07</span>
     <h2>How it works: six things Redline does</h2>
     <p>Each one is a query over the citation graph, not a model's guess. The grey boxes are real output; run the first four yourself.</p>
   </div>
@@ -456,7 +494,7 @@
 <section class="ripple" id="ripple">
   <div class="ripple-text">
     <div class="sec-head left">
-      <span class="sec-n">07</span>
+      <span class="sec-n">08</span>
       <h2>One overruling moves thousands of cases</h2>
     </div>
     <p><i>Chevron</i> was overruled in 2024. Every decision that relied on it, and every decision that relied on those, now stands on a precedent that no longer holds, and deserves a second look before it is cited. Redline walks that chain in milliseconds.</p>
@@ -483,7 +521,7 @@
 
 <section class="cover" id="coverage">
   <div class="sec-head">
-    <span class="sec-n">08</span>
+    <span class="sec-n">09</span>
     <h2>Every published US case, on one machine.</h2>
     <p>Every reporter in the store this page is talking to. Fabrication is proved only where false-alarm tests show none; everywhere else Redline verifies the case and its status. Hover a reporter for its years.</p>
   </div>
@@ -499,7 +537,7 @@
 
 <section class="product" id="product">
   <div class="sec-head">
-    <span class="sec-n">09</span>
+    <span class="sec-n">10</span>
     <h2>From hackathon to product.</h2>
     <p>The checker stays free. The paid tiers are the places a firm already works.</p>
   </div>
@@ -513,10 +551,11 @@
 </section>
 
 <section class="close box">
-  <h2>Paste a brief. Get the evidence.</h2>
+  <h2>Paste a brief. Get the proof.</h2>
   <div class="inbox">
     <p class="k">Everything in the box</p>
     <ul>
+      <li>proof records (PDF and JSON), and the rerun that checks them</li>
       <li>the web checker and Word redlining</li>
       <li>Redline Lens</li>
       <li>MCP (stdio + HTTP), the OpenAPI / ChatGPT schema and the HTTP API</li>
@@ -524,7 +563,7 @@
       <li>what-if overruling, and good law as of a filing date</li>
       <li>repairs, and the sanctions replay</li>
       <li>the hosted demo and Docker</li>
-      <li><span id="box-tests">160</span> tests and mutation testing</li>
+      <li><span id="box-tests">209</span> tests and mutation testing</li>
       <li>the raw cross-check and the equivalence harness</li>
       <li>the Relate issue, <a href="https://github.com/relatedb/relate/issues/1163">#1163</a></li>
     </ul>
@@ -544,6 +583,7 @@ make setup &amp;&amp; make run      # http://127.0.0.1:8000</pre>
 </footer>
 
 <script src="static/samples.js"></script>
+<script src="static/proof.js"></script>
 <script src="static/landing.js"></script>
 </body>
 </html>

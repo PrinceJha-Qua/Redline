@@ -4,6 +4,7 @@
   const text = $("text"), doc = $("doc"), list = $("list"), summary = $("summary");
   const checkBtn = $("check"), editBtn = $("edit"), hint = $("hint");
   const detail = $("detail"), detailBody = $("detail-body"), empty = $("empty"), asof = $("asof");
+  const recordBar = $("record"), proof = window.REDLINE_PROOF;
   let result = null, selected = -1;
 
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
@@ -129,6 +130,7 @@
         <span class="item-reason">${esc(c.reason)}</span>
       </button></li>`).join("");
     empty.hidden = result.citations.length > 0;
+    recordBar.hidden = !result.citations.length;
     if (!result.citations.length) empty.querySelector("p").textContent = "No case citations found in this text.";
   }
 
@@ -151,7 +153,9 @@
     const parts = [];
     parts.push(`<div class="item-top">${chip(VERDICT_CHIP[c.verdict], c.verdict.toLowerCase())}
       ${c.status ? chip(STATUS_CHIP[c.status] || "v-ok", c.status) : ""}<span class="item-cite">${esc(c.text)}</span></div>`);
+    if (c.page_case) parts.push(`<div class="k">What is really on that page</div><div id="page-strip">${c.page_map ? proof.strip(c.page_map, c.page) : ""}</div>`);
     parts.push(`<p class="reason">${esc(c.reason)}</p>`);
+    if (c.page_case && proof.link(c.page_case)) parts.push(`<p class="source"><a href="${esc(proof.link(c.page_case))}" target="_blank" rel="noopener">Read ${esc(c.page_case.name)} on CourtListener ↗</a></p>`);
     for (const w of c.warnings || []) parts.push(`<p class="warn">${esc(w)}</p>`);
     if ((c.suggestions || []).length) {
       parts.push(`<div class="k">The real case${c.suggestions.length > 1 ? "s" : ""} with this name</div>`);
@@ -186,7 +190,22 @@
     }
     detailBody.innerHTML = parts.join("");
     detail.hidden = false;
+    if (c.page_case && !c.page_map) proof.around(c).then((m) => {
+      c.page_map = m;
+      if (result && result.citations[selected] === c && $("page-strip")) $("page-strip").innerHTML = proof.strip(m, c.page);
+    }).catch(() => {});  // the sentence below says the same thing in words
   }
+
+  // ---- the proof record ---------------------------------------------------------------------
+  recordBar.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-record]");
+    if (!b || !result) return;
+    const said = $("record-hint");
+    try {
+      const { name } = await proof.busy(b, () => proof.save("/api/record", { text: result.text, as_of: result.as_of, format: b.dataset.record }));
+      said.textContent = `Saved ${name}. Anyone can check it on the Rerun page.`;
+    } catch (err) { said.textContent = err.message; }
+  });
 
   function openCase(id) {
     const box = $("case-box");
@@ -322,7 +341,7 @@
     $("tab-find").setAttribute("aria-selected", String(find));
     $("mode-check").hidden = find; $("mode-find").hidden = !find;
     $("res-h").textContent = find ? "Authority" : "Citations";
-    list.innerHTML = ""; summary.innerHTML = ""; detail.hidden = true; empty.hidden = find || !!result;
+    list.innerHTML = ""; summary.innerHTML = ""; detail.hidden = true; recordBar.hidden = true; empty.hidden = find || !!result;
     if (!find && result) { render(); select(selected); }
   }
   $("tab-check").addEventListener("click", () => mode("check"));
@@ -420,6 +439,18 @@
     if (!keys.length) return Object.keys(n).length ? `<span class="hint">No case citations found.</span>` : "";
     return keys.map((k) => `<span class="chip ${CHIP[k]}">${n[k]} ${esc(k.replace("_", " "))}</span>`).join("");
   }
+
+  $("up-record").addEventListener("click", async (e) => {
+    const f = file.files[0], proof = window.REDLINE_PROOF;
+    if (!f) { hint.textContent = "Choose the file again to make its proof record."; return; }
+    const body = new FormData();
+    body.append("file", f); body.append("format", "pdf");
+    if ($("asof").value) body.append("as_of", $("asof").value);
+    try {
+      const { name } = await proof.busy(e.currentTarget, () => proof.save("/api/record/file", body));
+      hint.textContent = `Saved ${name}.`;
+    } catch (err) { hint.textContent = err.message; }
+  });
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();

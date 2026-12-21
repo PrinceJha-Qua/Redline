@@ -9,27 +9,38 @@
 
 # Redline
 
-**Check every case citation before the court does.**
+**Don't just flag a fake citation. Prove it.**
 
 [![tests](https://github.com/PrinceJha-Qua/Redline/actions/workflows/ci.yml/badge.svg)](https://github.com/PrinceJha-Qua/Redline/actions/workflows/ci.yml)
 ![Relate](https://img.shields.io/badge/graph-Relate%20by%20Neo4j-0f7c6b)
 ![cases](https://img.shields.io/badge/cases-6%2C585%2C543-c0392b)
-![false alarms](https://img.shields.io/badge/false%20alarms-0%20in%2081%2C870-2e7d32)
-![tests](https://img.shields.io/badge/tests-160-555)
+![false alarms](https://img.shields.io/badge/false%20alarms-0%20in%2091%2C870-2e7d32)
+![tests](https://img.shields.io/badge/tests-209-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
-**[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales on Relate](docs/SCALING_RELATE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)** · **[Relate issue #1163](https://github.com/relatedb/relate/issues/1163)**
+**[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales on Relate](docs/SCALING_RELATE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Proof records](docs/RECORD.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)** · **[Relate issue #1163](https://github.com/relatedb/relate/issues/1163)**
 
 </div>
 
 Redline reads a legal brief and checks every case citation against **6,585,543 published US cases**
 from 387 federal and state reporters, held in one [Relate](https://github.com/relatedb/relate) graph.
-It proves which citations are **fabricated**, flags the ones that are **overruled** or **rest on
-overruled law**, and offers the **real case**, in about a millisecond each, on your own machine.
+When a citation is **fabricated**, it shows the **real case printed on the cited page**, and writes a
+**[proof record](docs/RECORD.md)** that a court, a colleague or opposing counsel can **run again**. It also flags
+cases that are **overruled** or **rest on overruled law**, in about a millisecond each, on your own machine.
 
 > **Brief → citations (eyecite) → page lookup in the Relate graph → status walk (`CITES` → `OVERRULES`) → verdict + evidence + the Cypher that produced it → repair**
 >
 > No language model decides a verdict. Every answer is a graph query you can rerun.
+
+```console
+$ redline record brief.docx                                    # a PDF for the file, with the full record inside
+$ redline rerun brief.proof-record.pdf --brief brief.docx      # anyone, later, on their own copy
+reproduced  Varghese v. China Southern Airlines Co., Ltd, 925 F.3d 1339  FABRICATED
+...
+Every answer holds: 7 reproduced
+```
+
+<p align="center"><img src="web/img/proof-record.png" alt="Page one of a proof record: two citations that cannot be right, each with the pages around it drawn to scale and the real case named" width="60%" /></p>
 
 ---
 
@@ -61,6 +72,7 @@ Southern Airlines, 925 F.3d 1339*, which does not exist. Redline:
 | **Unverifiable** | Redline cannot prove it either way: outside its data, newer than its data (about 2019), or in a reporter it verifies but does not yet prove fakes in. **Never called fake.** |
 
 On top of the verdicts:
+- **Proof records:** every verdict, the real case on each cited page, and the queries behind them, as a PDF that carries its own rerunnable data. Edit a verdict and the rerun catches it ([how](docs/RECORD.md)).
 - **Repairs:** the real case with the cited name, chosen by the court the brief names when several share it.
 - **Good law as of a filing date:** a 2023 brief citing *Chevron* cited good law.
 - **What if:** overrule a case hypothetically, see who relied on it, then roll it back.
@@ -96,7 +108,7 @@ On top of the verdicts:
 | **Word in, redlined Word out** | Fabricated citations become **tracked deletions**, the real case is inserted, and every flag carries its evidence in a **margin comment**. Accept or reject in Word. Also `.md` and `.txt`. |
 | **Redline Lens** (browser extension) | Marks every citation on any page, including ChatGPT and Claude answers as they stream. It talks to Redline on your machine by default. [`extension/`](extension/README.md) |
 | **Your AI tools** | MCP (stdio and HTTP) for Claude Code, Claude Desktop and Cursor; an OpenAPI schema for ChatGPT custom GPTs; plain HTTP. [docs/CONNECT_AI.md](docs/CONNECT_AI.md) |
-| **Command line** | `redline check`, `redline markup`, `redline authority`, `redline what-if`, `redline query` |
+| **Command line** | `redline check`, `redline record`, `redline rerun`, `redline markup`, `redline authority`, `redline what-if`, `redline query` |
 
 <p align="center"><img src="web/img/lens.png" alt="Redline Lens on a chat answer: fabricated citations in red, the evidence card open" width="80%" /></p>
 
@@ -193,6 +205,7 @@ Details: [docs/SCALING_RELATE.md](docs/SCALING_RELATE.md).
 | G4 | Nothing you check leaves the machine, and nothing is kept | `tests/test_privacy.py` (5 tests) |
 | G5 | Every public number comes from a committed results file | `bench/results/`, regenerated by `make bench` / `make verify` |
 | G6 | A reporter proves fakes only with a clean benchmark committed | `tests/test_reporters_all.py` |
+| G7 | An edited answer in a proof record fails its rerun, and nothing in a record is ever executed | `tests/test_record.py` |
 
 ## Privacy
 
@@ -232,6 +245,8 @@ REDLINE_STORE=data/packs/redline-us-all-hybrid REDLINE_RESEARCH_STORE=data/redli
 
 ```bash
 .venv/bin/redline check brief.txt --as-of 2023        # verdicts; exits 1 if anything is fabricated
+.venv/bin/redline record brief.docx                   # -> brief.proof-record.pdf
+.venv/bin/redline rerun brief.proof-record.pdf --brief brief.docx   # exits 1 if any answer differs
 .venv/bin/redline markup brief.docx                   # -> brief.redline.docx with tracked changes
 .venv/bin/redline authority "temporal proximity alone is insufficient" --circuit Third
 .venv/bin/redline what-if US:545:967 --brief brief.txt
@@ -295,6 +310,9 @@ With the Relate CLI: `relate --database data/redline-us --read-only`.
 | Endpoint | Purpose |
 |---|---|
 | `POST /api/markup` | multipart `file` (.docx, .md, .txt, ≤10 MB) and optional `as_of`. Returns the marked-up file; counts in the `X-Redline-Summary` header |
+| `POST /api/record`, `POST /api/record/file` | the proof record for text or a file, as JSON or PDF |
+| `POST /api/rerun` | multipart `record` and optional `brief`: does every answer still come out the same? |
+| `GET /api/page?volume=&page=` | the real case on a page, and the cases before and after it |
 | `GET /api/authority?q=&circuit=&as_of=` | real cases for a proposition |
 | `GET /api/suggest?name=` | real cases with a given name (repairs) |
 | `POST /api/what-if` | `{"case_id": "US:467:837", "text": "..."}`: a hypothetical overruling, rolled back |
@@ -311,15 +329,15 @@ HTTP (`/mcp/`).
 ## Repository structure
 
 ```
-redline/          the product: verify.py (verdicts, guards) · status.py (good law, caution) · agent.py (repairs,
+redline/          the product: verify.py (verdicts, guards) · status.py (good law, caution) · record.py, record_pdf.py (proof records, rerun) · agent.py (repairs,
                   find_authority, what-if) · markup.py (Word/MD/TXT) · api.py · mcp_server.py · cli.py · store.py
 ingest/           fetch_cap.py (CAP download) · build_store.py (core, lean, hybrid packs) · reporters_all.py · overrulings.py
-web/              index.html (landing) · app.html (checker) · replay.html · extension.html · data/replay.json
+web/              index.html (landing) · app.html (checker) · rerun.html · replay.html · extension.html · data/replay.json
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
                   crosscheck_raw.py · equivalence.py · mutations.py · scale_compare.py · relate_repro/ · results/
-tests/            160 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
-docs/             SCALING_RELATE · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST
+tests/            209 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
+docs/             RECORD · SCALING_RELATE · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST
 data/             redline-us/ (committed store) · reporters_all.json · pagemap_audit.json · overrulings.json
 scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh
 ```
@@ -330,7 +348,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 
 | Suite | What it proves | Command | Result |
 |---|---|---|---|
-| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 160 passed |
+| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 209 passed |
 | Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 5 passed |
 | Mutation testing | each of 12 safeguards removed in turn must fail the tests | `python bench/mutations.py` | 12 of 12 caught |
 | False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870 |
