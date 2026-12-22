@@ -52,19 +52,57 @@ NAMES = {"F4th": "Federal Reporter, Fourth Series", "F3d": "Federal Reporter, Th
          "AD3d": "Appellate Division Reports, Third Series", "NY3d": "New York Reports, Third Series",
          "CalApp5th": "California Appellate Reports, Fifth Series", "Cal5th": "California Reports, Fifth Series"}
 
-ATTEST_OPINIONS, ATTEST_COURTS, ATTEST_SHARE = 3, 2, 0.8  # what it takes for citations alone to establish a case
+# What it takes for citations alone to establish a case. The opinions must come from separate lawsuits: one invented
+# citation, copied through the orders of a single case, is one witness.
+ATTEST_OPINIONS, ATTEST_COURTS, ATTEST_SHARE = 3, 2, 0.8
 PROTECT_AT = 2          # opinions citing a page as a start before it is protected from "fabricated"
 MISPLACED = 5           # the same case is cited this many times more often at another page: a repeated typo
 DENSITY_QUANTILE = 0.9  # words a page can hold: measured per reporter, from the densest tenth
 MAX_PAGE = 3000
+VOLUME_GAP = 12         # a volume this far past the one before it is not in print: "2020 U.S. Dist. LEXIS", "991 A.3d" for A.2d
+YEARS_APART = 3         # a case this far from its volume's year is another series: "799 F. App'x 413 (2015)" for 799 F.3d
+FEDERAL = {"US", "SCt", "F3d", "F4th", "FSupp3d", "FAppx", "BR", "FedCl"}
 ORDER_WORDS = 300       # Supreme Court entries shorter than this are orders ("certiorari denied"), as in build_store.py
 # Court abbreviations written as the Caselaw Access Project writes them, so one court has one name in a store.
 COURTS = {"SCOTUS": "U.S.", "3rd Cir.": "3d Cir.", "NY": "N.Y.", "2nd Cir.": "2d Cir."}
+# Reporters that print one court's decisions: what else an opinion writes there is a district or a date.
+ONE_COURT = {"US": "U.S.", "SCt": "U.S.", "AD3d": "N.Y. App. Div.", "NY3d": "N.Y.", "Cal5th": "Cal.", "CalApp5th": "Cal. Ct. App.",
+             "FedCl": "Fed. Cl."}
+_MONTH = r"\s*\b(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.?(?: \d{1,2},?)?$"
+_DISTRICTS = [(r"^(?:Oh|Ohio)\.? (?:Ct\. )?App\..*", "Ohio Ct. App."), (r"^Tex\. App\..*", "Tex. App."), (r"^Mo\. App\..*|^Mo\. Ct\. (?:of )?App.*", "Mo. Ct. App."),
+              (r"^Mo\. banc$|^Mo\. en banc$", "Mo."), (r"^Ky\. App\.$", "Ky. Ct. App."), (r"^Ill\. App\..*", "Ill. App. Ct."),
+              (r"^Cal\. Ct\. App\..*", "Cal. Ct. App."), (r"^Fla\. (?:\d\w+ DCA|Dist\. Ct\. App\.).*", "Fla. Dist. Ct. App."),
+              (r"^La\. App\..*|^La\. Ct\. App\..*", "La. Ct. App.")]
 
 
 def _name(text):
     """CourtListener's caption, with the docket shorthand of a few courts written out ("Com. v. Reed, S.")."""
+    text = re.sub(r"\s*\bRevisions?: .*$", "", text)  # "Murthy v. Missouri Revisions: 6/27/24"
     return re.sub(r"\bCom\.(?= v\. )|(?<= v\. )Com\.$", "Commonwealth", text)
+
+
+_LINE = r"(?:^|(?<=\s))\d{1,2}\s+"  # pleading paper prints line numbers, and some land inside a name: "County of 4 Sacramento"
+
+
+def spelling(names):
+    """The commonest spelling of a case name, without a docket number or a pleading's line number."""
+    names = Counter(re.sub(r"(?<=\w), No\. \S*\d.*$|,? supra$", "", n) for n in names)
+    top = names.most_common(1)[0][0]
+    clean = Counter({n: c for n, c in names.items() if not re.search(_LINE, n)})
+    if re.search(_LINE, top) and clean:  # "Pier 1 Imports" keeps its number: every opinion writes it
+        plain = _key(re.sub(_LINE, "", top))
+        return next((n for n, _ in clean.most_common() if _key(n) == plain), top)
+    return top
+
+
+def last_volume(volumes):
+    """The last volume in print: the end of the run, before any gap of more than VOLUME_GAP."""
+    last = min(volumes)
+    for v in sorted(volumes):
+        if v - last > VOLUME_GAP:
+            break
+        last = v
+    return last
 
 
 def _num(s):
@@ -72,7 +110,22 @@ def _num(s):
 
 
 def _court(text):
-    return COURTS.get(text, text)
+    text = COURTS.get(text, text)
+    for pattern, court in _DISTRICTS:
+        text = re.sub(pattern, court, text)
+    return text
+
+
+def court_of_case(prefix, decided, cited, known):
+    """The court's abbreviation. `decided` is CourtListener's; `cited` is what opinions write, used when it names a court."""
+    if prefix in ONE_COURT:
+        return ONE_COURT[prefix]
+    cited = _court(re.sub(_MONTH, "", cited or ""))
+    for court in (decided, cited if cited in known else ""):
+        # CourtListener files 1,300 decisions of the federal district court in Washington under the appeals court
+        if court and court.endswith("Cir.") == (prefix in ("F3d", "F4th", "FAppx")) or court and prefix not in ("F3d", "F4th", "FAppx", "FSupp3d"):
+            return court
+    return "D.D.C." if prefix == "FSupp3d" and decided == "D.C. Cir." else ""
 
 
 def court_names(held, agreed, clusters, courts):
@@ -113,9 +166,9 @@ def read_clusters(wanted):
     out = {}
     with gzip.open(RAW / "clusters.tsv.gz", "rt") as f:
         for line in f:
-            cid, filed, name, full, short, _, court = line.rstrip("\n").split("\t")
+            cid, filed, name, full, short, docket, court = line.rstrip("\n").split("\t")
             if cid in wanted:
-                out[cid] = {"name": _name(name or full or short)[:160], "title": full, "date": filed, "court": court}
+                out[cid] = {"name": _name(name or full or short)[:160], "title": full, "date": filed, "court": court, "docket": docket}
     return out
 
 
@@ -158,7 +211,7 @@ def _key(name):
     return " ".join(name_tokens(name))
 
 
-def consensus(cites, court_of):
+def consensus(cites, court_of, docket_of):
     """The case most opinions name at a page: {name, court, year, opinions, courts, share, pins}, or None."""
     one_each = {}
     for c in cites:  # an opinion counts once
@@ -169,14 +222,27 @@ def consensus(cites, court_of):
     keys = Counter(_key(c[0]) for c in cites)
     top = keys.most_common(1)[0][0]
     name = Counter(c[0] for c in cites if _key(c[0]) == top).most_common(1)[0][0]
-    same = {k: names_agree(k, name) and names_agree(name, k) for k in keys}
+    same = {k: k == top or names_agree(k, name) and names_agree(name, k) for k in keys}
     agree = [c for c in cites if same[_key(c[0])]]
     year = Counter(c[2] for c in agree if c[2]).most_common(1)
     court = Counter(c[1] for c in agree if c[1] and not re.fullmatch(r"[\d ]*", c[1])).most_common(1)
-    return {"name": name, "year": int(year[0][0]) if year else 0, "court": court[0][0] if court else "",
+    name = spelling([name] * len(agree) + [c[0] for c in agree])
+    rivals = defaultdict(set)  # other names, by the lawsuits that use them
+    for c in cites:
+        if not same[_key(c[0])]:
+            rivals[_key(c[0])].add(docket_of.get(c[4]) or c[4])
+    return {"name": name, "rivals": max(map(len, rivals.values()), default=0), "year": int(year[0][0]) if year else 0, "court": court[0][0] if court else "",
             "opinions": len(agree), "courts": len({court_of.get(c[4]) or "?" for c in agree}),
+            "lawsuits": len({docket_of.get(c[4]) or c[4] for c in agree}),
             "share": len(agree) / len(cites), "pins": [max(c[3]) for c in agree if c[3]],
             "names": [n for n, _ in Counter(c[0] for c in agree).most_common(3)]}
+
+
+def typical_year(decided, cited):
+    """The year most cases of a volume were decided: from CourtListener's dates, or the courts' where it has too few."""
+    years = [int(y) for y in decided if y]
+    years = years if len(years) >= 3 else years + [y for y in cited if y]
+    return statistics.median(years) if years else None
 
 
 def density(held, words, barriers):
@@ -206,12 +272,13 @@ def build(release=RELEASE):
     say(f"{len(cites_of):,} clusters in {len(held):,} volumes; {len(citing):,} citing opinions")
     clusters = read_clusters(set(cites_of) | citing)
     courts = {cid: (cite, full) for cid, cite, full in table("courts", ("id", "citation_string", "full_name"), release)}
-    court_id = {cid: c["court"] for cid, c in clusters.items()}
+    court_id, docket_id = ({cid: c[k] for cid, c in clusters.items()} for k in ("court", "docket"))
     words, printed = read_lengths(set(cites_of))
     say(f"{len(clusters):,} clusters, {len(words):,} opinion lengths")
 
-    agreed = {key: {p: consensus(cs, court_id) for p, cs in pages.items()} for key, pages in attested.items()}
+    agreed = {key: {p: consensus(cs, court_id, docket_id) for p, cs in pages.items()} for key, pages in attested.items()}
     court_name = court_names(held, agreed, clusters, courts)
+    known = {c for c in court_name.values() if c}
     elsewhere = defaultdict(list)  # (prefix, name key) -> places it is cited at, to recognise repeated typos
     for (prefix, vol), pages in agreed.items():
         for p, a in pages.items():
@@ -243,15 +310,21 @@ def build(release=RELEASE):
                 if len(opinions) < len(named):
                     orders.add(p)
                 named = opinions
+            elif any(words.get(c, 0) < ORDER_WORDS for c in named):
+                orders.add(p)  # state reporters print several orders to a page
             unique = []
             for c in named:  # the same case entered twice
                 if not any(names_agree(clusters[c]["name"], clusters[u]["name"]) for u in unique):
                     unique.append(c)
             if unique:
                 cases[p] = [{"cluster": c} for c in unique]
+        typical = typical_year([clusters[c["cluster"]]["date"][:4] for cs in cases.values() for c in cs],
+                               [a["year"] for a in agreed.get(key, {}).values() if a and a["opinions"] >= ATTEST_OPINIONS])
         for p, a in agreed.get(key, {}).items():
             if not a:
                 continue
+            if a["rivals"] >= PROTECT_AT:
+                protect.add(p)  # appeals decided together: "Ozturk v. Hyde" and "Mahdawi v. Trump" share 155 F.4th 187
             here = cases.get(p, [])
             if here:
                 match = [c for c in here if names_agree(a["name"], f"{clusters[c['cluster']]['name']} {clusters[c['cluster']]['title']}")]
@@ -259,17 +332,25 @@ def build(release=RELEASE):
                     match[0]["attest"] = a
                 elif a["opinions"] >= PROTECT_AT:
                     protect.add(p)  # courts name another case here
-                    conflicts += a["opinions"] >= ATTEST_OPINIONS and a["courts"] >= ATTEST_COURTS
+                    conflicts += a["lawsuits"] >= ATTEST_OPINIONS and a["courts"] >= ATTEST_COURTS
                 continue
-            if (a["opinions"] >= ATTEST_OPINIONS and a["courts"] >= ATTEST_COURTS and a["share"] >= ATTEST_SHARE
+            if (a["lawsuits"] >= ATTEST_OPINIONS and a["courts"] >= ATTEST_COURTS and a["share"] >= ATTEST_SHARE
                     and " v. " in a["name"] + " v. " * a["name"].lower().startswith(("in re", "ex parte", "matter of", "in the matter"))
+                    and (not a["year"] or not typical or abs(a["year"] - typical) <= YEARS_APART)
                     and not misplaced(prefix, vol, p, a)):
                 cases[p] = [{"attest": a}]
+                if prefix not in FEDERAL:
+                    orders.add(p)  # it may be one of several orders: Redline has not seen its length
                 stats["attested"] += 1
             elif a["opinions"] >= PROTECT_AT:
                 protect.add(p)
         chosen[key] = (cases, protect, conflicts, orders)
         barriers[key] = sorted(set(cases) | protect | orders)
+    for prefix in FROM:
+        vols = [v for p, v in keys if p == prefix and chosen[p, v][0]]
+        end = last_volume(vols) if vols else 0
+        for key in [k for k in chosen if k[0] == prefix and k[1] > end]:
+            chosen[key][0].clear()
     page_words = density(held, words, barriers)
     say("words a page holds: " + ", ".join(f"{k} {v:.0f}" for k, v in sorted(page_words.items())))
 
@@ -303,14 +384,17 @@ def build(release=RELEASE):
                 v["sure"].append(sure)
                 v["names"].append(name)
                 v["titles"].append(full[:400])
-                v["courts"].append(court_name.get(cl["court"], "") if cl else _court(a["court"]))
+                v["courts"].append(court_of_case(prefix, court_name.get(cl["court"], "") if cl else "", a and a["court"], known))
                 v["years"].append(int(cl["date"][:4]) if cl else a["year"])
                 v["dates"].append(cl["date"] if cl else "")
                 v["clusters"].append(int(c["cluster"]) if cl else 0)
                 v["attested"].append(a["opinions"] if a else 0)
                 stats["cases"] += 1
         volumes[prefix].append(v)
-    names = {court_name[cid]: full for cid, (cite, full) in courts.items() if cite}
+    names = {}
+    for cid, (cite, full) in sorted(courts.items(), key=lambda x: len(x[0])):  # the whole court before its districts
+        if cite:
+            names.setdefault(court_name[cid], full)
 
     relies = overruled_edges(volumes, clusters, release)
     OUT.mkdir(parents=True, exist_ok=True)

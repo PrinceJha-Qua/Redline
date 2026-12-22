@@ -57,7 +57,8 @@ def _cites(*rows):
 def test_consensus_counts_opinions_and_courts_that_agree():
     cites = _cites(("Brown v. Acme Corp", "S.D.N.Y.", "2021", [105]), ("Brown v. Acme Corporation", "S.D.N.Y.", "2021", [130]),
                    ("Brown v. Acme", "", "", []), ("Zelnick v. Porter", "D. Mass.", "2020", []))
-    a = consensus(cites, {"0": "nysd", "1": "nysd", "2": "cand", "3": "mad"})
+    a = consensus(cites, {"0": "nysd", "1": "nysd", "2": "cand", "3": "mad"}, {"0": "77", "1": "77", "2": "80"})
+    assert a["lawsuits"] == 2  # two of the three opinions belong to one case
     assert (a["opinions"], a["courts"], a["year"], a["court"], a["share"]) == (3, 2, 2021, "S.D.N.Y.", 0.75)
     assert sorted(a["pins"]) == [105, 130]
 
@@ -132,12 +133,12 @@ def test_a_page_no_case_is_sure_to_cover_proves_nothing(modern_store, page):
 
 
 def test_a_page_courts_cite_as_a_start_proves_nothing(modern_store):
-    c = one(modern_store, "Varghese v. China Southern Airlines, 12 F.4th 340 (2d Cir. 2021).")
+    c = one(modern_store, "Varghese v. China Southern Airlines, 12 F.4th 340 (9th Cir. 2021).")
     assert c["verdict"] == "UNVERIFIABLE" and "Courts cite a case starting on page 340" in c["reason"]
 
 
 def test_another_name_on_a_first_page_is_a_fake(modern_store):
-    c = one(modern_store, "Varghese v. China Southern Airlines, 12 F.4th 100 (2d Cir. 2021).")
+    c = one(modern_store, "Varghese v. China Southern Airlines, 12 F.4th 100 (9th Cir. 2021).")
     assert c["verdict"] == "FABRICATED" and c["problem"] == "wrong_name"
 
 
@@ -216,3 +217,86 @@ def test_one_party_in_common_is_not_proof(modern_store):
 def test_a_parallel_cite_to_another_case_is_not_verified():
     c = service.check_text("Varghese v. China Southern Airlines, 93 S. Ct. 705 (1973).")["citations"][0]
     assert c["verdict"] != "VERIFIED" and "Roe v. Wade" in c["reason"]
+
+
+def test_a_case_name_loses_line_numbers_and_docket_numbers():
+    from ingest.modern_maps import spelling
+    assert spelling(["Sanchez v. County of 4 Sacramento"] * 3 + ["Sanchez v. County of Sacramento"]) == "Sanchez v. County of Sacramento"
+    assert spelling(["26 Safer Chemicals v. EPA"] * 2 + ["Safer Chemicals v. EPA"]) == "Safer Chemicals v. EPA"
+    assert spelling(["In re Pier 1 Imports, Inc"] * 3) == "In re Pier 1 Imports, Inc"
+    assert spelling(["Commonwealth v. Williams, No. 89 MAL 2019"]) == "Commonwealth v. Williams"
+    assert spelling(["Yoder v. Good Will Steam Fire Engine Co. No. 1"]) == "Yoder v. Good Will Steam Fire Engine Co. No. 1"
+
+
+def test_volumes_that_were_never_printed_are_left_out():
+    from ingest.modern_maps import last_volume
+    assert last_volume([573, 574, 607, 608, 2020]) == 574
+    assert last_volume(list(range(573, 609)) + [641, 2020, 5387]) == 608
+    assert last_volume([311, 315, 323, 326, 329]) == 329
+
+
+def test_a_volumes_year_comes_from_courtlistener_where_it_has_enough_cases():
+    from ingest.modern_maps import typical_year
+    assert typical_year(["2020", "2020", "2021"], [1991]) == 2020
+    assert typical_year(["2017"], [2021, 2021, 2021]) == 2021
+    assert typical_year([], []) is None
+
+
+def test_the_court_of_a_case_is_one_its_reporter_prints():
+    from ingest.modern_maps import court_of_case
+    known = {"D.D.C.", "9th Cir.", "S.D. Tex.", "Tex. App.", "Ohio Ct. App."}
+    assert court_of_case("US", "", "C.D. Cal. Oct.", known) == "U.S."
+    assert court_of_case("FSupp3d", "D.C. Cir.", "", known) == "D.D.C."
+    assert court_of_case("FSupp3d", "", "S.D. Tex. Mar. 3", known) == "S.D. Tex."
+    assert court_of_case("FSupp3d", "", "9th Cir.", known) == ""
+    assert court_of_case("F4th", "", "9th Cir.", known) == "9th Cir."
+    assert court_of_case("SW3d", "", "Tex. App.-Houston [14th Dist.]", known) == "Tex. App."
+    assert court_of_case("NE3d", "", "Oh. Ct. App. 8th Dist. Cuyahoga", known) == "Ohio Ct. App."
+
+
+def test_a_mistyped_year_is_a_warning_when_the_case_is_on_the_page(modern_store):
+    """Four of ten court slips in the F.4th trial were real citations with the wrong year: never call those fake."""
+    c = one(modern_store, "Kestrel Holdings v. Marlowe, 12 F.4th 100 (2d Cir. 2011).")
+    assert c["verdict"] == "VERIFIED" and any("2011" in w for w in c["warnings"])
+    assert one(modern_store, "Brannigan v. Osterhaus, 12 F.4th 100 (2d Cir. 2011).")["problem"] == "series_not_in_print"
+
+
+def test_appeals_decided_together_have_more_than_one_name():
+    from redline.verify import _same_side, _same_time_and_place
+    case = {"name": "United States v. Rivera", "year": 2022, "court": "2d Cir."}
+    assert _same_side(["United States v. Garrett"], case) and _same_side(["U.S. v. Garrett"], case)
+    assert not _same_side(["Garrett v. Marlowe"], case)
+    assert _same_time_and_place({"year": 2022, "court": "2d Cir."}, case)
+    assert not _same_time_and_place({"year": 2022, "court": "9th Cir."}, case)
+    assert not _same_time_and_place({"year": 2019, "court": ""}, case)
+
+
+@pytest.mark.parametrize("name, unclear", [
+    ("Petrucelli v. Meriden, 197 Conn. App. 1, 231 A.3d 231, cert. denied, 335 Conn. 923", True),
+    ("2018 OK CR 14, 422 P.3d 782, LEE v. STATE Discussed 2018 OK CR 33", True),
+    ("United No. 23-3466 United States v. Cervenak Page 5 States", True),
+    ("State v. Dolloff, 2012 ME 130, ¶¶ 35-38, 58 A.3d 1032. 18 Osborn, 2023 ME 19", True),
+    ("Varghese v. China Southern Airlines Co., Ltd", False), ("St. Louis v. Dr. Pepper Co", False),
+    ("In re Granted Holdings", False), ("Tunnell v. State, 464 Md. 589", False)])
+def test_a_name_that_ran_into_other_text_is_not_evidence(name, unclear):
+    from redline.verify import _GARBLED
+    assert bool(_GARBLED.search(name)) == unclear
+
+
+def test_a_name_is_read_past_footnotes_and_line_breaks():
+    from redline.verify import _clean_name
+    assert _clean_name("19Rhomer v. State") == "Rhomer v. State"
+    assert _clean_name("United States v. Per- ryman") == "United States v. Perryman"
+    assert _clean_name("State v. Keel, 302 Kan. 560, 357 P.3d 251").startswith("State v. Keel")
+
+
+def test_state_read_alone_agrees_with_no_case_in_particular(modern_store):
+    text = "Appellant cited a non-existent decision 'Taylor v. State, 12 F.4th 150 (2d Cir. 2021)'; the actual Taylor decision is elsewhere."
+    assert one(modern_store, text)["verdict"] != "VERIFIED"
+
+
+def test_a_page_circuit_and_year_that_all_fit_are_not_called_fake(modern_store):
+    """"Mahdawi v. Trump, 155 F.4th 187 (2d Cir. 2025)" is real: it was decided together with Ozturk v. Hyde."""
+    c = one(modern_store, "Brannigan v. Osterhaus, 12 F.4th 100 (2d Cir. 2021).")
+    assert (c["verdict"], c["reason_code"]) == ("UNVERIFIABLE", "name_differs")
+    assert one(modern_store, "Brannigan v. Osterhaus, 12 F.4th 100 (9th Cir. 2021).")["problem"] == "wrong_name"

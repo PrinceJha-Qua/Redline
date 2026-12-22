@@ -101,8 +101,11 @@ def citations(text):
 
 
 def _read(line):
+    """The citations of one opinion; the opinion itself, unread, when it is held out; None when it is about fakes."""
     r = json.loads(line)
-    if held_out(r["cluster"]) or about_fakes(r["text"]):
+    if held_out(r["cluster"]):
+        return line
+    if about_fakes(r["text"]):
         return None
     return "\n".join("\t".join([rep, str(vol), str(page), name.replace("\t", " "), court.replace("\t", " "), year,
                                ",".join(map(str, pins)), r["cluster"]])
@@ -113,10 +116,13 @@ def main(workers):
     t0, n, skipped, found = time.time(), 0, 0, 0
     out = RAW / "attested.tsv.gz"
     with gzip.open(RAW / "texts.jsonl.gz", "rt") as f, gzip.open(str(out) + ".part", "wt", compresslevel=1) as w, \
-            mp.Pool(workers) as pool:
+            gzip.open(RAW / "held_out.jsonl.gz", "wt", compresslevel=3) as kept, mp.Pool(workers) as pool:
         for block in pool.imap(_read, f, chunksize=200):
             n += 1
             if block is None:
+                skipped += 1
+            elif block.startswith("{"):
+                kept.write(block)
                 skipped += 1
             elif block:
                 w.write(block + "\n")

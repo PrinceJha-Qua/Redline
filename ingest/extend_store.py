@@ -22,7 +22,7 @@ import relate
 
 from ingest.modern_maps import ROOT
 from ingest.modern_maps import OUT as MODERN
-from ingest.reporters_all import PROVES_MODERN
+from ingest.reporters_all import PROVES_MODERN, load
 from redline.verify import common_words_of
 
 SOURCE = "CourtListener bulk data, Free Law Project"
@@ -87,6 +87,13 @@ def extend(store, modern=MODERN):
     def run(query, rows, size=BATCH):
         for i in range(0, len(rows), size):
             db.execute(query, {"rows": rows[i:i + size]})
+    # A reporter that passed its test on the Caselaw Access Project's volumes after this store was built (F. Supp. 3d).
+    for row in load():
+        had = reporters.get(row.get("eyecite"))
+        if row["proves"] and had and had["prefix"] == row["prefix"] and had["proves"] is False:
+            db.execute("MATCH (v:Volume {reporter: $abbr}) SET v.proves = true, v.complete = coalesce(v.audit_ok, false)", {"abbr": had["abbr"]})
+            db.execute("MATCH (r:Reporter {abbr: $abbr}) SET r.proves = true", {"abbr": had["abbr"]})
+            had["proves"] = True
     con_courts, new_names = {}, []
     added = {"volumes": 0, "cases": 0, "edges": 0, "attested": 0}
     for path in sorted(Path(modern).glob("*.json.gz")):

@@ -1,6 +1,6 @@
 PY ?= .venv/bin/python
 
-.PHONY: setup fetch data pack fetch-all all-cases store test run bench verify scale clean
+.PHONY: setup fetch data pack fetch-all all-cases store modern-fetch modern extend test run bench verify scale clean
 
 setup:            ## create the virtualenv and install Redline
 	uv venv --python 3.12 .venv
@@ -33,6 +33,20 @@ store:            ## download the prebuilt all-cases store (about 400 MB) instea
 	mkdir -p data/packs
 	curl -fL --retry 3 "$(STORE_URL)" | tar -xz -C data/packs
 	@echo "REDLINE_STORE=data/packs/redline-us-all-hybrid REDLINE_RESEARCH_STORE=data/redline-us make run"
+
+modern-fetch:     ## download CourtListener's bulk data (about 60 GB; needs about 90 GB free while it runs)
+	$(PY) -m ingest.courtlistener fetch
+	$(PY) -m ingest.courtlistener clusters
+	$(PY) -m ingest.courtlistener opinions
+
+modern: modern-fetch  ## rebuild data/modern/: page maps from 2020 to now (about 3 hours; the results are in git)
+	$(PY) -m ingest.attest
+	$(PY) -m ingest.modern_maps
+
+EXTEND ?= data/redline-us
+
+extend:           ## add the volumes in data/modern to a store: make extend EXTEND=data/packs/redline-us-all-hybrid
+	$(PY) -m ingest.extend_store --store $(EXTEND)
 
 test:
 	$(PY) -m pytest -q

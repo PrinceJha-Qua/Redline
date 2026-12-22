@@ -1,16 +1,15 @@
 """S3: reason_code for too-recent citations."""
-import pytest
-from redline import service
+from redline import service, verify
 
 
-def test_f4th_is_unverifiable_with_after_coverage_code():
-    """F.4th (2021 onward) must be UNVERIFIABLE with reason_code 'after_coverage'."""
-    result = service.check_text("1 F.4th 100 (1st Cir. 2021).")
-    c = result["citations"][0]
+def test_a_new_series_the_store_lacks_has_after_coverage_code(monkeypatch):
+    """A series that began after a store's data ends must be UNVERIFIABLE with reason_code 'after_coverage'."""
+    held = {k: v for k, v in verify.coverage(service.store()).items() if k != "F.4th"}
+    monkeypatch.setattr(verify, "coverage", lambda store: held)
+    c = service.check_text("1 F.4th 100 (1st Cir. 2021).")["citations"][0]
     assert c["verdict"] == "UNVERIFIABLE", c["reason"]
     assert c.get("reason_code") == "after_coverage", f"Expected after_coverage, got: {c.get('reason_code')}"
     assert "2021" in c["reason"]
-    assert "F.3d" in c["reason"]
     assert "hand" in c["reason"]
 
 

@@ -5,20 +5,22 @@
 
 Real citations: opinions since 2020 that ingest/attest.py held back (one in 20, chosen by id), so no citation
 tested here helped to build the page maps. Every FABRICATED verdict on one is listed. It is counted as the court's own
-slip only when the citation is shown to be wrong: the same two parties, in the same year, are in the store at the same
-volume or the same page of the same reporter, or the year cited is before the series began. Anything else is counted as
-a Redline error.
+slip only when the citation is shown to be wrong: the same two parties, in the same year, are in the store, in
+CourtListener or in at least two other opinions at a citation that differs in one number or in the series, or the year
+cited is before the series began. Anything else is counted as a Redline error.
 
-Fakes: the same citations with the page or the volume changed, or with another case's name.
+Fakes: the same citations with the page or the volume changed, or with the name, court and year of another case.
 """
 import argparse
 import collections
+import functools
 import gzip
 import json
 import multiprocessing as mp
 import os
 import random
 import re
+import subprocess
 import sys
 import time
 import zlib
@@ -26,8 +28,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from ingest.attest import CITE, HOLDOUT_OF, _reporter, about_fakes, held_out  # noqa: E402
-from ingest.courtlistener import RAW, REPORTERS  # noqa: E402
+from ingest.attest import CITE, HOLDOUT_OF, _reporter, about_fakes  # noqa: E402
+from ingest.courtlistener import RAW, REPORTERS, table  # noqa: E402
 
 OUT = ROOT / "bench" / "results" / "false_alarms_modern.json"
 SEED = 20261221
@@ -42,10 +44,10 @@ def in_half(cluster, half):
 def pick(volumes, target, half):
     """Held-out opinions, enough to give each reporter `target` citations into the new volumes."""
     rng, by_rep = random.Random(SEED), collections.defaultdict(list)
-    with gzip.open(RAW / "texts.jsonl.gz", "rt") as f:
+    with gzip.open(RAW / "held_out.jsonl.gz", "rt") as f:
         for line in f:
             cluster = re.search(r'"cluster": "(\d+)"', line[:200]).group(1)
-            if not held_out(cluster) or not in_half(cluster, half):
+            if not in_half(cluster, half):
                 continue
             r = json.loads(line)
             if about_fakes(r["text"]):
@@ -70,7 +72,10 @@ def pick(volumes, target, half):
 
 
 def _open(path):
+    """One worker: its store, and eyecite's court lookup remembered (it is half the running time, and courts repeat)."""
     global _store
+    import eyecite.helpers
+    eyecite.helpers.get_court_by_paren = functools.lru_cache(maxsize=None)(eyecite.helpers.get_court_by_paren)
     from redline.store import Store
     _store = Store(path)
 
@@ -93,6 +98,53 @@ def _slip(cite, problem):
         if (vol == cite["volume"]) != (page == cite["page"]) and abs((h.get("year") or cite["year"] or 0) - (cite["year"] or 0)) <= 1:
             return f"{h['name']} is {h['cite']}"
     return ""
+
+
+def _one_slip(cite, vol, rep, page):
+    """The citation differs from (vol, rep, page) in one thing only: the volume, the page or the series."""
+    return (cite["volume"] == vol) + (cite["page"] == page) + (cite["reporter"] == rep) == 2
+
+
+def _lines(path, words):
+    """Lines of a gzipped table that mention one of the words (zgrep reads 10 million rows in about a minute)."""
+    p = subprocess.Popen(["zgrep", "-iE", "|".join(sorted(words)), str(path)], stdout=subprocess.PIPE, text=True)
+    yield from (line.rstrip("\n").split("\t") for line in p.stdout)
+    p.wait()
+
+
+def explain(flagged):
+    """Look for each flagged case in all of CourtListener, and in how other opinions cite it. Where the same parties,
+    in the same year, are found one slip away from the citation as written, the court wrote a wrong number."""
+    from redline.agent import _GENERIC, same_parties
+
+    def key(name):  # its most telling word
+        return max((w for w in re.findall(r"[a-z]{4,}", name.lower()) if w not in _GENERIC), key=len, default="")
+    by_word = collections.defaultdict(list)
+    for x in flagged:
+        x["name"] = re.sub(r"^.*?[.”\"]\s+(?=[A-Z][\w’'-]+ v\. )", "", x["name"])  # "the States.” Trump v. Anderson"
+        if not x["slip"] and " v. " in x["name"] and key(x["name"]):
+            by_word[key(x["name"])].append(x)
+    if not by_word:
+        return
+    found = collections.defaultdict(list)
+    for cid, filed, name, full, *_ in _lines(RAW / "clusters.tsv.gz", by_word):
+        for x in (x for w, xs in by_word.items() if w in f"{name} {full}".lower() for x in xs):
+            if same_parties(x["name"], name or full) and (not x["year"] or abs(int(filed[:4] or 0) - x["year"]) <= 1):
+                found[cid].append((x, name or full))
+    for vol, rep, page, cid in table("citations", ("volume", "reporter", "page", "cluster_id")):
+        for x, name in found.get(cid, ()):
+            if vol.isdigit() and page.isdigit() and _one_slip(x, int(vol), rep, int(page)):
+                x["slip"] = f"{name} is {vol} {rep} {page} (CourtListener)"
+    seen = collections.defaultdict(set)
+    todo = [x for xs in by_word.values() for x in xs]
+    for rep, vol, page, name, _, year, _, citing in _lines(RAW / "attested.tsv.gz", by_word):
+        for i, x in enumerate(todo):
+            if not x["slip"] and _one_slip(x, int(vol), rep, int(page)) and same_parties(x["name"], name) \
+                    and (not x["year"] or not year or abs(int(year) - x["year"]) <= 1):
+                seen[i, name, f"{vol} {rep} {page}"].add(citing)
+    for (i, name, cite), by in sorted(seen.items(), key=lambda kv: len(kv[1])):
+        if len(by) >= 2:
+            todo[i]["slip"] = f"{name} is cited as {cite} by {len(by)} other opinions"
 
 
 BEFORE, AFTER, LEAD = 1500, 400, 400  # characters of the opinion read around each citation
@@ -123,7 +175,7 @@ def _check(item):
              if c["reporter"] in REPORTERS and c["volume"] and c["page"] and c["span"][0] >= lead]
     for c, text in cites:
         r = verify(_store, c)
-        row = {"reporter": c["reporter"], "volume": c["volume"], "verdict": r["verdict"], "short": c["short"], "code": r.get("reason_code")}
+        row = {"reporter": c["reporter"], "volume": c["volume"], "page": c["page"], "year": c["year"], "verdict": r["verdict"], "short": c["short"], "code": r.get("reason_code")}
         if r["verdict"] == "FABRICATED":
             a, b = c["span"]
             row.update(citation=c["text"], name=c["name"], problem=r["problem"], reason=r["reason"], opinion=cluster,
@@ -139,7 +191,8 @@ def _check(item):
             elif kind == "volume":
                 f["volume"] = max(1, c["volume"] + rng.choice((-1, 1)) * rng.randint(1, 20))
             elif others:
-                f["name"] = rng.choice(others)["name"]
+                other = rng.choice(others)
+                f.update(name=other["name"], court=other["court"], year=other["year"] or c["year"])
             else:
                 continue
             f["text"] = f"{f['volume']} {f['reporter']} {f['page']}"
@@ -174,11 +227,15 @@ def main(path, target, workers, out, half):
     print("found fabricated by a court: " + str(dict(collections.Counter(x["now"] for x in courts_found))), flush=True)
     chosen = pick(volumes, target, half)
     print(f"{len(chosen):,} held-out opinions ({time.time() - t0:.0f}s)", flush=True)
-    real, fakes = [], []
+    real, fakes, done = [], [], 0
     with mp.get_context("spawn").Pool(workers, _open, (path,)) as pool:
         for r, f in pool.imap_unordered(_check, chosen.items(), chunksize=8):
             real += [x for x in r if f"{REPORTERS[x['reporter']]}:{x['volume']}" in volumes]
             fakes += [x for x in f if f"{REPORTERS[x['reporter']]}:{x['volume']}" in volumes]
+            done += 1
+            if done % 2000 == 0:
+                print(f"{done:,} opinions, {len(real):,} citations ({time.time() - t0:.0f}s)", flush=True)
+    explain([x for x in real if x["verdict"] == "FABRICATED"])
     result = {}
     for rep, prefix in REPORTERS.items():
         mine = [x for x in real if x["reporter"] == rep]

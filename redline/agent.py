@@ -126,11 +126,11 @@ _BY_NAME = """
 CALL db.index.fulltext.queryNodes('case_name', $q) YIELD node, score
 RETURN node.id AS id, node.name AS name, node.cite AS cite, node.court AS court, node.year AS year,
        node.status AS status, node.cited_by AS cited_by
-LIMIT 300
+ORDER BY score DESC, node.id LIMIT 300
 """
 _VOLUME_BY_NAME = """
 CALL db.index.fulltext.queryNodes('volume_names', $q) YIELD node AS v, score
-WITH v, score LIMIT 300
+WITH v, score ORDER BY score DESC, v.key LIMIT 300
 UNWIND range(0, size(v.names) - 1) AS i
 WITH v, i
 WHERE ALL(p IN $prefixes WHERE toLower(v.names[i]) CONTAINS p)

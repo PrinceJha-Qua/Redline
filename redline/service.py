@@ -106,7 +106,7 @@ RETURN v.ids[i] AS id, v.names[i] AS name, v.titles[i] AS title,
 
 _HYBRID_SEARCH = """
 CALL db.index.fulltext.queryNodes('volume_names', $q) YIELD node AS v, score
-WITH v, score LIMIT 300
+WITH v, score ORDER BY score DESC, v.key LIMIT 300
 UNWIND range(0, size(v.names) - 1) AS i
 WITH v, i, score
 WHERE ($all AND ALL(w IN $words WHERE toLower(v.names[i]) CONTAINS w))

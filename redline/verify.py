@@ -71,12 +71,14 @@ _PARALLEL = f"MATCH (:Citation {{text: $text}})-[:CITATION_OF]->(c:Case) RETURN 
 _NAMED_IN_VOLUME_PAGES = """
 MATCH (:Volume {key: $key})-[:CONTAINS]->(c:Case)
 WHERE toLower(c.name) CONTAINS $word
-RETURN c.name AS name, c.title AS title, c.cite AS cite, c.first_page AS first_page, c.last_page AS last_page LIMIT 10
+RETURN c.name AS name, c.title AS title, c.cite AS cite, c.first_page AS first_page, c.last_page AS last_page
+ORDER BY first_page, name LIMIT 10
 """
 _NAMED_IN_VOLUME_PAGES_NOVOLUME = """
 MATCH (c:Case {vkey: $key})
 WHERE toLower(c.name) CONTAINS $word
-RETURN c.name AS name, c.title AS title, c.cite AS cite, c.first_page AS first_page, c.last_page AS last_page LIMIT 10
+RETURN c.name AS name, c.title AS title, c.cite AS cite, c.first_page AS first_page, c.last_page AS last_page
+ORDER BY first_page, name LIMIT 10
 """
 _NAMED_IN_VOLUME_PAGES_HYBRID = """
 MATCH (v:Volume {key: $key})
@@ -86,17 +88,17 @@ RETURN v.names[i] AS name,
        CASE WHEN v.titles[i] = '' THEN null ELSE v.titles[i] END AS title,
        toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite,
        v.starts[i] AS first_page, v.ends[i] AS last_page
-LIMIT 10
+ORDER BY first_page, name LIMIT 10
 """
 _NAMED_IN_VOLUME = """
 MATCH (:Volume {key: $key})-[:CONTAINS]->(c:Case)
 WHERE toLower(c.name) CONTAINS $word
-RETURN c.name AS name, c.cite AS cite LIMIT 3
+RETURN c.name AS name, c.cite AS cite ORDER BY c.first_page, c.name LIMIT 3
 """
 _NAMED_IN_VOLUME_NOVOLUME = """
 MATCH (c:Case {vkey: $key})
 WHERE toLower(c.name) CONTAINS $word
-RETURN c.name AS name, c.cite AS cite LIMIT 3
+RETURN c.name AS name, c.cite AS cite ORDER BY c.first_page, c.name LIMIT 3
 """
 _NAMED_IN_VOLUME_HYBRID = """
 MATCH (v:Volume {key: $key})
@@ -104,7 +106,7 @@ UNWIND range(0, size(v.names) - 1) AS i
 WITH v, i WHERE toLower(v.names[i]) CONTAINS $word
 RETURN v.names[i] AS name,
        toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite
-LIMIT 3
+ORDER BY v.starts[i], v.names[i] LIMIT 3
 """
 
 
@@ -243,7 +245,8 @@ def _coverage_text(store):
 
 
 def _short(case):
-    return f"{case['name']}, {case['cite']} ({case['court']} {case['year']})".replace("(U.S. ", "(")
+    when = " ".join(str(x) for x in ("" if case["court"] == "U.S." else case["court"], case["year"]) if x)
+    return f"{case['name']}, {case['cite']}" + (f" ({when})" if when else "")
 
 
 def _pages(case):
@@ -381,6 +384,53 @@ _PARALLEL_TAIL = re.compile(r",\s*\d+\s+[A-Z][^,]*\s.*$")
 _LINE_NUMBER = re.compile(r"\s{2,}(\d{1,2})$")
 
 
+# A name that ran into something else: an earlier citation or its history ("Crump v. Commissioner, 290 A.3d 441, cert.
+# denied, 295 A.3d 420"), a page header, or a table of authorities. The page then may not be the named case's.
+_GARBLED = re.compile(r"\b(?:denied|allowed|granted|refused|dismissed|aff.d|rev.d|affirmed|reversed|ante|supra)\b|\bPage \d|\bNo\. \d"
+                      r"|[Dd]iscussed|[Cc]ited|¶|^\W*\d{4} [A-Z]|\d{4} OK\b|[.!?][”\"’']?\s+(?:See|Id)\b|[a-z]{2}\. [A-Z0-9][^.]*\b\d+\s+[A-Z]")
+
+
+def _clean_name(name):
+    """The case name alone: no footnote number ("19Rhomer v. State"), word split across lines ("Per- ryman") or parallel
+    citation. State cases are cited to two reporters: "State v. Keel, 302 Kan. 560, 357 P.3d 251"."""
+    name = re.sub(r"^\d{1,3}(?=[A-Z][a-z])", "", name)
+    return _PARALLEL_TAIL.sub("", re.sub(r"(?<=[a-z])- (?=[a-z])", "", name))
+
+
+def _sides(name):
+    """Each party as its words. "United States" has none that name_tokens keeps, so it stands for itself."""
+    return [frozenset({"united states"} if re.fullmatch(r"\W*(?:united states(?: of america)?|u\.?\s?s\.?)\W*", x, re.I) else name_tokens(x))
+            for x in re.split(r"\s+vs?\.?\s+", name)]
+
+
+def _same_side(readings, case):
+    """One party is the same: "United States v. Garrett" and "United States v. Rivera"."""
+    real = [_sides(x) for x in (case["name"], case.get("title") or "") if x]
+    return any(len(a) == len(b) == 2 and (a[0] and a[0] == b[0] or a[1] and a[1] == b[1])
+               for a in map(_sides, readings) for b in real)
+
+
+def _same_time_and_place(cite, case):
+    ours, theirs = _circuit(cite.get("court")), _circuit(case.get("court"))
+    return ((not cite["year"] or not case.get("year") or abs(cite["year"] - case["year"]) <= 1)
+            and (not ours or not theirs or ours == theirs))
+
+
+def _states_its_court_and_year(cite, case):
+    """The brief gives the circuit and the year of the case that starts there: a made-up citation seldom gets page,
+    circuit and year right. "Mahdawi v. Trump, 155 F.4th 187 (2d Cir. 2025)" was decided with Ozturk v. Hyde."""
+    ours = _circuit(cite.get("court"))
+    return bool(ours and ours == _circuit(case.get("court")) and cite["year"] and cite["year"] == case.get("year"))
+
+
+def _printed_there(store, cite, key, common):
+    """The case named in the brief does start on the cited page: only the year is wrong."""
+    if not cite["volume"] or not cite["page"] or not _readings(cite):
+        return False
+    return any(c["first_page"] == cite["page"] and any(_agree(r, _names(c), common) for r in _readings(cite))
+               for c in store.query(at_page_query(store, key), {"key": key, "page": cite["page"]}))
+
+
 def _maybe_line_number(cite):
     m = _LINE_NUMBER.search(cite.get("text") or "")
     return bool(m) and int(m.group(1)) <= 28
@@ -423,7 +473,7 @@ def verify(store, cite, as_of=None):
     # only proved for a reporter that may prove fabrications (a mistyped year on a real F.2d case is a typo)
     if held and (held.get("proves") is not False or try_proving):
         impossible = year_outside_series(reporter, cite["year"], held["first_year"])
-        if impossible:
+        if impossible and not _printed_there(store, cite, f"{prefix}:{vol}", common):
             return _fabricated(cite, "series_not_in_print", impossible)
 
     if reporter in PARALLEL and vol and page:
@@ -469,8 +519,10 @@ def verify(store, cite, as_of=None):
     if not volume:
         return _unverifiable(cite, f"Redline has no page map for volume {vol} of {reporter}.")
     volume = volume[0]
-    if volume["open_ended"]:  # state cases are cited to two reporters: "State v. Keel, 302 Kan. 560, 357 P.3d 251"
-        readings = [r for r in (_PARALLEL_TAIL.sub("", x) for x in readings) if comparable(r)]
+    if volume["open_ended"]:
+        readings = [r for r in (_clean_name(x) for x in readings) if comparable(r)]
+        # "State", read alone from "Taylor v. State", would agree with every criminal case in the volume
+        readings = [r for r in readings if set(name_tokens(r)) - _ANYONE] or readings
     vol_node = {"id": key, "label": f"{vol} {reporter}", "cite": f"{vol} {reporter}", "year": None, "role": "volume"}
 
     page_cypher = at_page_query(store, key)
@@ -547,6 +599,16 @@ def verify(store, cite, as_of=None):
                                    f"it, so Redline does not prove fabrications in this volume.")
 
     if volume["open_ended"]:
+        if not cite["name"] or _GARBLED.search(cite["name"]):
+            return _unverifiable(cite, f"Redline could not read a clear case name before {cite['text']}, so it cannot tell "
+                                       f"whether the case at that page is the one meant. Check this citation by hand.",
+                                 reason_code="name_unclear")
+        joined = next((c for c in starts if _same_side(readings, c) and _same_time_and_place(cite, c)
+                       or _states_its_court_and_year(cite, c)), None)
+        if joined:
+            return _unverifiable(cite, f"{vol} {reporter} {page} is {_short(joined)}, not \"{raw_name}\". But the year and court "
+                                       f"fit, and appeals decided together are cited under more than one name, so Redline does "
+                                       f"not call this fabricated. Check this citation by hand.", reason_code="name_differs")
         near = next((c for c in at_page if _shares_a_party(readings, c)), None)
         if near:
             return _unverifiable(cite, f"Page {page} of {vol} {reporter} is in {_short(near)}. That name and the one in the brief "
@@ -556,7 +618,8 @@ def verify(store, cite, as_of=None):
         return _unverifiable(cite, f"The number after \"{vol} {reporter}\" may be a line number of the page the text was copied "
                                    f"from, not a page of the reporter. Check this citation by hand.", reason_code="line_number")
     if starts and page in set(volume["order_pages"] or []):
-        return _unverifiable(cite, f"Page {page} of {vol} {reporter} holds several short orders; Redline cannot tell "
+        holds = "may hold" if volume["open_ended"] else "holds"
+        return _unverifiable(cite, f"Page {page} of {vol} {reporter} {holds} several short orders; Redline cannot tell "
                                    f"which one is meant.")
     if starts:
         case = starts[0]
