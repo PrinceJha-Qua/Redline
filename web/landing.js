@@ -296,7 +296,7 @@
   // Reporters CAP lists under the U.S. jurisdiction alone (data/reporters_all.json) count as federal.
   const FEDERAL = new Set(["Alaska Fed.", "B.R.", "B.T.A.", "C.C.P.A.", "C.M.A.", "Cl. Ct.", "Ct. Cl.", "Ct. Cust.",
     "Ct. Int'l Trade", "Cust. Ct.", "D. Haw.", "D.C.", "E.D. Pa.", "F.", "F. App'x", "F. Cas.", "F. Supp.", "F. Supp. 2d",
-    "F. Supp. 3d", "F.2d", "F.3d", "F.R.D.", "Fed. Cl.", "L. Ed. 2d", "M.J.", "N. Mar. I. Commw.", "P.R. Fed.", "S. Ct.",
+    "F. Supp. 3d", "F.2d", "F.3d", "F.4th", "F.R.D.", "Fed. Cl.", "L. Ed. 2d", "M.J.", "N. Mar. I. Commw.", "P.R. Fed.", "S. Ct.",
     "T.C.", "U.S.", "Vet. App."]);
   const isFederal = (r) => (r.jurisdiction ? r.jurisdiction === "federal" : FEDERAL.has(r.abbr));
   const SHOW = 30;

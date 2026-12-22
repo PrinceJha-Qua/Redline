@@ -152,7 +152,7 @@ def test_docx_split_italic_roman_and_all_verdict_types():
     p.add_run(", 925 F.3d 1291 (D.C. Cir. 2019). Recent: ")
     r_rec = p.add_run("Doe v. Roe")
     r_rec.italic = True
-    p.add_run(", 1 F.4th 100 (1st Cir. 2021). Warning: ")
+    p.add_run(", 999 F.4th 100 (1st Cir. 2041). Warning: ")
     r_warn = p.add_run("Celotex Corp. v. Catrett")
     r_warn.italic = True
     p.add_run(", 477 U.S. 317 (1999). Fake: ")
@@ -218,14 +218,14 @@ def test_md_non_fabricated_flags_and_clean_ignored():
     src = (
         "Clean: Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007). "
         "Overruled: Chevron U.S.A. Inc. v. NRDC, 467 U.S. 837 (1984). "
-        "Recent: Doe v. Roe, 1 F.4th 100 (1st Cir. 2021)."
+        "Recent: Doe v. Roe, 999 F.4th 100 (1st Cir. 2041)."
     )
     out, summary = markup_md(src)
     assert summary["citations"] == 3
     assert summary["comments"] == 2
     assert "~~" not in out
     assert "467 U.S. 837[^r1]" in out
-    assert "1 F.4th 100[^r2]" in out
+    assert "999 F.4th 100[^r2]" in out
     assert "[^r1]: Redline: VERIFIED (overruled)." in out
     assert "[^r2]: Redline: UNVERIFIABLE. Too recent for Redline's data: check by hand." in out
     assert "550 U.S. 544[^" not in out

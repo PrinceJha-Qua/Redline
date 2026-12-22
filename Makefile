@@ -34,7 +34,7 @@ store:            ## download the prebuilt all-cases store (about 400 MB) instea
 	curl -fL --retry 3 "$(STORE_URL)" | tar -xz -C data/packs
 	@echo "REDLINE_STORE=data/packs/redline-us-all-hybrid REDLINE_RESEARCH_STORE=data/redline-us make run"
 
-modern-fetch:     ## download CourtListener's bulk data (about 60 GB; needs about 90 GB free while it runs)
+modern-fetch:     ## download CourtListener's bulk data (9 GB of tables, then a 55 GB file read as a stream)
 	$(PY) -m ingest.courtlistener fetch
 	$(PY) -m ingest.courtlistener clusters
 	$(PY) -m ingest.courtlistener opinions

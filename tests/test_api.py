@@ -48,8 +48,9 @@ def test_search(client):
 def test_coverage(client):
     body = client.get("/api/coverage").json()
     assert body["engine"] == "Relate"
-    assert {r["abbr"] for r in body["reporters"]} == {"U.S.", "F.3d"}
-    assert body["cases"] == 170651
+    assert {r["abbr"] for r in body["reporters"] if r["proves"]} == {"U.S.", "F.3d", "F.4th", "F. Supp. 3d", "So. 3d", "S.W.3d",
+                                                                      "Cal. 5th", "Cal. App. 5th"}
+    assert len(body["reporters"]) == 22 and body["cases"] == 362934
 
 
 def test_mcp_lists_and_calls_tools(client):

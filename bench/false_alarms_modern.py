@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT))
 from ingest.attest import CITE, HOLDOUT_OF, _reporter, about_fakes  # noqa: E402
 from ingest.courtlistener import RAW, REPORTERS, table  # noqa: E402
 
+REVIEWS = ROOT / "bench" / "modern_reviews.json"
 OUT = ROOT / "bench" / "results" / "false_alarms_modern.json"
 SEED = 20261221
 _store = None
@@ -215,6 +216,26 @@ def sanctioned(store, volumes):
     return out
 
 
+def tally(flagged):
+    """Court errors and Redline errors among the flags, after the reviews by hand in bench/modern_reviews.json."""
+    reviews = {(r["citation"], r["name"]): r["evidence"] for r in json.loads(REVIEWS.read_text())["reviews"]}
+    for x in flagged:
+        if not x["slip"] and (x["citation"], x["name"]) in reviews:
+            x.update(slip=reviews[x["citation"], x["name"]], reviewed=True)
+    typos = sum(bool(x["slip"]) for x in flagged)
+    return {"court_typos": typos, "redline_errors": len(flagged) - typos,
+            "flagged": sorted(flagged, key=lambda x: (bool(x["slip"]), x["citation"]))}
+
+
+def review(out):
+    """Apply reviews written after a run to its results, without checking the citations again."""
+    run = json.loads(Path(out).read_text())
+    for prefix, row in run["reporters"].items():
+        row.update(tally(row["flagged"]))
+        print(f"  {row['reporter']:14} {row['citations']:6,} real, {row['court_typos']} court typos, {row['redline_errors']} errors")
+    Path(out).write_text(json.dumps(run, indent=1, ensure_ascii=False))
+
+
 def main(path, target, workers, out, half):
     from redline.store import Store
     from redline.verify import listed_volumes
@@ -242,18 +263,17 @@ def main(path, target, workers, out, half):
         if not mine:
             continue
         flagged = [x for x in mine if x["verdict"] == "FABRICATED"]
-        typos = [x for x in flagged if x["slip"]]
+        counted = tally(flagged)
         kinds = {}
         for kind in ("page", "volume", "name"):
             fs = [x["verdict"] for x in fakes if x["reporter"] == rep and x["kind"] == kind]
             kinds[kind] = {"tested": len(fs), **collections.Counter(fs)}
         result[prefix] = {"reporter": rep, "citations": len(mine), "verdicts": dict(collections.Counter(x["verdict"] for x in mine)),
                           "passed_as_real": [x["cite"] for x in fakes if x["reporter"] == rep and x["verdict"] == "VERIFIED"][:12],
-                          "court_typos": len(typos), "redline_errors": len(flagged) - len(typos), "fakes": kinds,
-                          "flagged": sorted(flagged, key=lambda x: (bool(x["slip"]), x["citation"]))}
+                          "fakes": kinds, **counted}
         n = len(mine)
         print(f"  {rep:14} {n:6,} real: verified {sum(x['verdict'] == 'VERIFIED' for x in mine) / n:5.1%}, "
-              f"flagged {len(flagged)} ({len(typos)} court typos, {len(flagged) - len(typos)} errors) | fakes proved: "
+              f"flagged {len(flagged)} ({counted['court_typos']} court typos, {counted['redline_errors']} errors) | fakes proved: "
               + ", ".join(f"{k} {v.get('FABRICATED', 0) / max(1, v['tested']):.0%} (passed {v.get('VERIFIED', 0) / max(1, v['tested']):.1%})"
                           for k, v in kinds.items()))
     Path(out).write_text(json.dumps({"store": Path(path).name, "seed": SEED, "half": half, "target": target, "opinions": len(chosen),
@@ -267,5 +287,6 @@ if __name__ == "__main__":
     ap.add_argument("--workers", type=int, default=max(1, mp.cpu_count() - 1))
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--half", choices=("tune", "test"), default="test")
+    ap.add_argument("--review", action="store_true", help="only apply bench/modern_reviews.json to the results in --out")
     a = ap.parse_args()
-    main(a.store, a.citations, a.workers, a.out, a.half)
+    review(a.out) if a.review else main(a.store, a.citations, a.workers, a.out, a.half)

@@ -35,6 +35,7 @@ What Redline uses, what it was built with, and when the work was done.
 | Caddy (`caddy:2` image) | HTTPS in front of the hosted demo (`scripts/deploy_oracle.sh`) | Apache 2.0 |
 | AI Hallucination Cases database, Damien Charlotin | Citations courts found fabricated (`bench/wild.py`, `/replay`) | CC BY 4.0 |
 | Caselaw Access Project, Harvard Law School Library | Every case, page range and citation in the store: 40,622 volumes in 401 reporters (387 used) | Released without restriction |
+| CourtListener bulk data, Free Law Project (release 2026-09-30) | Cases, dates, courts, page numbers and citations since 2020, and all of F. Supp. 3d and F.4th (`ingest/courtlistener.py`). Page maps derived from it are in `data/modern/`; no opinion text is stored | Free of known copyright restrictions (Public Domain Mark) |
 | Wikipedia, *List of overruled United States Supreme Court decisions* | The 144 overrulings | CC BY-SA 4.0 |
 | Fowler & Jeon, *The Authority of Supreme Court Precedent* (2008) | Method only: HITS authority scores, implemented in `ingest/build_store.py` | — |
 | LePhantomCite (Princeton, 2026) | Benchmark data, downloaded by `make bench`, not redistributed | See the dataset |

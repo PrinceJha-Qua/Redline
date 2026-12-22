@@ -1,7 +1,7 @@
 # Data
 
 Everything in Redline's stores is rebuilt from public sources with `make data` (core store) and
-`make pack` (federal pack). Nothing is hand-edited.
+`make pack` (federal pack), then `make extend` for the volumes since 2020. Nothing is hand-edited.
 
 ## Sources
 
@@ -9,6 +9,7 @@ Everything in Redline's stores is rebuilt from public sources with `make data` (
 |---|---|---|
 | [reporters-db](https://github.com/freelawproject/reporters-db), Free Law Project (ships with eyecite) | Which reporter series exist, to prove "982 N.E.4th 701" impossible | BSD |
 | [Caselaw Access Project](https://static.case.law), Harvard Law School Library: *United States Reports* (vols. 1–572, 1754–2014) and *Federal Reporter, Third Series* (vols. 1–935, 1990–2019) | Every case's name, court, date and page range; parallel citations; the citations each opinion makes, already resolved to case ids; the court's parenthetical on a citation | Released without restriction (March 2024) |
+| [CourtListener bulk data](https://www.courtlistener.com/help/api/bulk-data/), Free Law Project, release 2026-09-30 | Volumes the Harvard data does not reach: case names, dates, courts, how long each opinion is, the page numbers printed inside it, and how 1.4 million opinions since 2020 cite other cases | Free of known copyright restrictions |
 | [Wikipedia: List of overruled United States Supreme Court decisions](https://en.wikipedia.org/wiki/List_of_overruled_United_States_Supreme_Court_decisions), which follows the Library of Congress table | 144 explicit overrulings, including 6 partial ones | CC BY-SA 4.0 |
 
 Downloads land in `data/raw/` (about 2.4 GB, not committed). `ingest/fetch_cap.py` is resumable
@@ -20,6 +21,7 @@ and refuses truncated files.
 |---|---|---|---|---|
 | U.S. | 1–572 | 1754–2014 | 29,144 opinions of 300 words or more | yes: every page of every volume is mapped |
 | F.3d | 1–935 | 1990–2019 | 141,484 | yes |
+| 22 reporters from CourtListener | see below | 2013–2026 | 192,283 | no: a case Redline lacks is unverifiable |
 
 A page map lets Redline call a citation **fabricated**: when the page belongs to a different case,
 or a different case starts on it, the citation cannot be right. Outside these reporters a citation is
@@ -50,6 +52,59 @@ Supreme Court decisions after volume 572 (2014) appear only when the overruling 
 for example *Dobbs* (597 U.S. 215) and *Loper Bright* (603 U.S. 369). They are stored with
 `stub: true`: name and citation, no citations of their own.
 
+## 2020 to now
+
+The Harvard data stops around 2019. `ingest/extend_store.py` adds the volumes after it, built from CourtListener.
+The page maps are in git (`data/modern/`, 8 MB), so adding them to a store takes under a minute and no download:
+
+```
+make extend                                              # the store in this repository (already done)
+make extend EXTEND=data/packs/redline-us-all-hybrid      # the all-cases store: a volume it already has is kept
+```
+
+`make modern` rebuilds the maps from the source. It streams CourtListener's 55 GB opinions file once and needs about
+40 GB of free disk and about 3 hours.
+
+| Reporter | Volumes | Cases | Known only from citations | Proves fakes |
+|---|---|---:|---:|---|
+| F. Supp. 3d | 1–834 | 48,443 | 11,425 | yes |
+| F.4th | 1–186 | 15,910 | 2,960 | yes |
+| So. 3d | 260–429 | 9,760 | 1,739 | yes |
+| S.W.3d | 565–735 | 7,406 | 4,052 | yes |
+| F.3d | 936–999 | 7,345 | 668 | yes |
+| Cal. App. 5th | 1–113 | 2,939 | 295 | yes |
+| U.S. | 573–608 | 836 | 133 | yes |
+| Cal. 5th | 1–18 | 438 | 52 | yes |
+| N.Y.S.3d | 91–233 | 20,963 | 139 | no |
+| A.D.3d | 157–237 | 18,575 | 102 | no |
+| P.3d | 430–587 | 17,473 | 1,192 | no |
+| N.E.3d | 115–280 | 10,517 | 799 | no |
+| A.3d | 200–357 | 9,011 | 2,149 | no |
+| N.W.2d | 920–999 | 6,619 | 896 | no |
+| F. App'x | 739–877 | 5,511 | 5,504 | no |
+| S.E.2d | 820–926 | 4,572 | 849 | no |
+| B.R. | 590–677 | 1,694 | 790 | no |
+| S. Ct. | 134–149 | 1,417 | 629 | no |
+| N.Y.3d | 30–44 | 1,011 | 61 | no |
+| Cal. Rptr. 3d | 240–329 | 1,006 | 58 | no |
+| N.W.3d | 1–36 | 465 | 407 | no |
+| Fed. Cl. | 135–179 | 372 | 372 | no |
+
+CourtListener does not have every case, so these maps work differently from the Harvard ones:
+
+- **Where a case starts** comes from CourtListener, or from the courts. When opinions in at least 3 separate lawsuits
+  and 2 courts cite the same name at a page CourtListener lacks, Redline adds the case and marks it `attested`
+  with the number of opinions. 35,271 cases are known this way, and every answer about one says so.
+- **How far a case runs** is a lower bound (`sure`), never a guess: the page numbers printed inside the opinion, its
+  length at the densest printing measured for that reporter, or a page two opinions cite inside it.
+- **A page proves a fake only inside that bound.** Between it and the next known case, Redline answers "unverifiable".
+- **Pages courts cite as a start** that do not become a case, pages with short orders, and appeals decided together
+  under two names never prove a fake.
+- **Each reporter earns it.** Fabrication is proved only in reporters with 1,500 or more real citations in the
+  held-out test and no Redline error ([results](BENCHMARK.md)).
+
+Known only this far: opinions CourtListener released by 2026-09-30, and state cases thin out after 2020.
+
 ## The two stores
 
 | | Core store `data/redline-us/` | Federal pack `data/packs/redline-federal/` |
@@ -59,7 +114,7 @@ for example *Dobbs* (597 U.S. 215) and *Loper Bright* (603 U.S. 369). They are s
 | Appeals court → Supreme Court citations | 689,038 | same |
 | Appeals court → appeals court citations | — | 1,195,937 |
 | Total citations | 983,247 | 2,179,184 |
-| Size on disk | 51.6 MB | 65.3 MB |
+| Size on disk | 71.4 MB | 65.3 MB |
 | Parentheticals | all of the above | all |
 
 Both are Relate **directory stores**. The same graph written as a single `.rl` file measured
@@ -82,6 +137,10 @@ wanted.
 (:Case)-[:CITES {weight, parenthetical?}]->(:Case)
 (:Case)-[:OVERRULES {partial, topic, source}]->(:Case)
 (:Citation {text})-[:CITATION_OF]->(:Case)          parallel cites: "93 S.Ct. 705"
+
+In the volumes since 2020, cases are lists on the volume, not nodes, unless a query walks them:
+(:Volume {..., starts, ends, sure, ids, names, courts, years, dates, clusters, attested, source})
+
 (:Meta {pack, built, cases, citations, overrulings, volumes, sources})
 ```
 
@@ -104,7 +163,7 @@ Apple Silicon laptop, `python bench/scale.py`, 20 runs per row.
 | Appeals-court cases citing any overruled Supreme Court case | 12,096 | 16 ms |
 | … through one intermediate case | 74,710 | 281 ms |
 
-Build: about 2 minutes from the downloads. Store size: 51.6 MB (it holds each case's full caption,
+Build: about 2 minutes from the downloads. Store size before the volumes since 2020: 51.6 MB (it holds each case's full caption,
 so co-defendants and relators the short name drops can still be matched).
 
 ## Measured on the federal pack

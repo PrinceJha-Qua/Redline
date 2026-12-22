@@ -482,11 +482,12 @@ def verify(store, cite, as_of=None):
         if same:
             return _verified(store, cite, same[0], _warnings({**cite, "pin": None}, same[0]),
                              note=f"Parallel citation of {same[0]['cite']}.", as_of=as_of)
-        if rows and reporter not in cov:
+        mapped = held and vol is not None and held["first_vol"] <= vol <= held["last_vol"]
+        if rows and not mapped:
             return _unverifiable(cite, f"{cite['text']} is a parallel citation of {_short(rows[0])}, not of the case named in the "
                                        f"brief (\"{cite['name'] or cite.get('short_name')}\"). Check this citation by hand.",
                                  reason_code="name_differs")
-        if reporter not in cov:
+        if not mapped:
             return _unverifiable(cite, f"{cite['text']} is a parallel Supreme Court citation that Redline cannot match "
                                        f"to a U.S. Reports page. Redline holds {_coverage_text(store)}.")
 

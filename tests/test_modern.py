@@ -88,12 +88,13 @@ def modern_store(hybrid_store, tmp_path_factory):  # noqa: F811
         (maps / f"{prefix}.json.gz").write_bytes(gzip.compress(json.dumps(body).encode()))
     write("F4th", "F.4th", [VOLUME], {})
     write("F2d", "F.2d", [dict(VOLUME, vol=200), dict(VOLUME, vol=250, years=[1957] * 3)], {"501": [["US:100:1", 4]]})
-    proves = extend_store.PROVES_MODERN
+    proves, load = extend_store.PROVES_MODERN, extend_store.load
     extend_store.PROVES_MODERN = {"F4th"}
+    extend_store.load = lambda: [{"eyecite": "F. Supp.", "prefix": "FSupp", "proves": True}]
     try:
         extend_store.extend(path, maps)
     finally:
-        extend_store.PROVES_MODERN = proves
+        extend_store.PROVES_MODERN, extend_store.load = proves, load
     s = Store(path)
     yield s
     s.close()
@@ -300,3 +301,9 @@ def test_a_page_circuit_and_year_that_all_fit_are_not_called_fake(modern_store):
     c = one(modern_store, "Brannigan v. Osterhaus, 12 F.4th 100 (2d Cir. 2021).")
     assert (c["verdict"], c["reason_code"]) == ("UNVERIFIABLE", "name_differs")
     assert one(modern_store, "Brannigan v. Osterhaus, 12 F.4th 100 (9th Cir. 2021).")["problem"] == "wrong_name"
+
+
+def test_extending_turns_on_a_reporter_that_passed_after_the_store_was_built(modern_store):
+    (r,) = modern_store.query("MATCH (r:Reporter {abbr: 'F. Supp.'}) RETURN r.proves AS proves")
+    (v,) = modern_store.query("MATCH (v:Volume {key: 'FSupp:300'}) RETURN v.proves AS proves, v.complete AS complete")
+    assert r["proves"] and v == {"proves": True, "complete": False}  # this volume has no clean page audit

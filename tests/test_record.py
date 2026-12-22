@@ -20,7 +20,7 @@ SECRET = "Zyxwvut Privileged Strategy Memo 4417"
 BRIEF = (f"{SECRET}. The limitations period was tolled. Varghese v. China Southern Airlines Co., 925 F.3d 1339, 1345 "
          "(11th Cir. 2019). See Chevron U.S.A. Inc. v. NRDC, 467 U.S. 837 (1984); Celotex Corp. v. Catrett, "
          "477 U.S. 317 (1986). Later, Celotex, 477 U.S. at 322. But see Doe v. Roe, 982 N.E.4th 701 (2019); "
-         "New v. Case, 12 F.4th 100 (2d Cir. 2021).")
+         "New v. Case, 999 F.4th 100 (2d Cir. 2041).")
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
 

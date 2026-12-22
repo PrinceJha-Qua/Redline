@@ -2694,7 +2694,7 @@
    "U.S."
   ],
   "prefix": "FSupp3d",
-  "proves": false,
+  "proves": true,
   "eyecite": "F. Supp. 3d",
   "parsed": true,
   "ambiguous": false,

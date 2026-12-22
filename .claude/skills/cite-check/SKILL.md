@@ -15,7 +15,7 @@ description: Check every case citation in a brief, memo or draft with Redline be
    - **VERIFIED, caution**: the case rests on an overruled decision (shown in `stands_on`). Check
      that the brief does not use it for that rule.
    - **UNVERIFIABLE**: Redline could not prove anything either way: the reporter is outside its data,
-     the case is newer than its data (about 2019), or the page map cannot prove a fake there. It is
+     the case is newer than its data (`/api/coverage` gives the last volume of each reporter), or the page map cannot prove a fake there. It is
      not evidence of a fake; tell the user it was not checked and needs checking by hand.
    - When you need authority for a proposition, call `find_authority` instead of citing from memory:
      it returns real cases described in the words of the courts that cited them.
