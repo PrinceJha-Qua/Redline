@@ -1,6 +1,6 @@
 {
-  "mutations": 12,
-  "killed": 12,
+  "mutations": 16,
+  "killed": 16,
   "results": [
     {
       "mutation": "a volume whose page map disagrees with the courts is still used as proof",
@@ -9,16 +9,16 @@
       "caught_by": [
         "tests/test_hybrid.py::test_hybrid_verify_and_status"
       ],
-      "seconds": 23.8
+      "seconds": 40.5
     },
     {
       "mutation": "a page courts cite as a case start, missing from the data, is called fabricated",
       "file": "redline/verify.py",
       "killed": true,
       "caught_by": [
-        "tests/test_verify.py::test_guards_keep_unprovable_citations_unverifiable[2"
+        "tests/test_modern.py::test_a_page_courts_cite_as_a_start_proves_nothing"
       ],
-      "seconds": 50.1
+      "seconds": 58.6
     },
     {
       "mutation": "a page of short orders is called fabricated",
@@ -27,7 +27,7 @@
       "caught_by": [
         "tests/test_verify.py::test_guards_keep_unprovable_citations_unverifiable[1"
       ],
-      "seconds": 49.7
+      "seconds": 196.2
     },
     {
       "mutation": "a shared last page between two opinions is called fabricated",
@@ -36,7 +36,7 @@
       "caught_by": [
         "tests/test_verify.py::test_guards_keep_unprovable_citations_unverifiable[1"
       ],
-      "seconds": 49.1
+      "seconds": 177.0
     },
     {
       "mutation": "names never agree",
@@ -45,7 +45,7 @@
       "caught_by": [
         "tests/test_agent.py::test_chevron_was_good_law_in_2023"
       ],
-      "seconds": 5.4
+      "seconds": 8.3
     },
     {
       "mutation": "a passing mention counts as reliance",
@@ -54,7 +54,7 @@
       "caught_by": [
         "tests/test_verify.py::test_a_passing_mention_is_not_reliance"
       ],
-      "seconds": 48.7
+      "seconds": 189.2
     },
     {
       "mutation": "a case cited after it was overruled counts as resting on it",
@@ -63,7 +63,7 @@
       "caught_by": [
         "tests/test_verify.py::test_a_passing_mention_is_not_reliance"
       ],
-      "seconds": 48.9
+      "seconds": 196.5
     },
     {
       "mutation": "checking as of a date ignores the date",
@@ -72,7 +72,7 @@
       "caught_by": [
         "tests/test_agent.py::test_chevron_was_good_law_in_2023"
       ],
-      "seconds": 5.5
+      "seconds": 8.2
     },
     {
       "mutation": "a repair ignores which side of the 'v.' a party is on",
@@ -81,7 +81,7 @@
       "caught_by": [
         "tests/test_agent.py::test_did_you_mean_suggests_nothing_rather_than_the_wrong_case[Miller"
       ],
-      "seconds": 8.7
+      "seconds": 13.9
     },
     {
       "mutation": "a repair accepts any shorter word as an abbreviation",
@@ -90,7 +90,7 @@
       "caught_by": [
         "tests/test_agent.py::test_did_you_mean_suggests_nothing_rather_than_the_wrong_case[Ford"
       ],
-      "seconds": 9.3
+      "seconds": 16.0
     },
     {
       "mutation": "a what-if is not rolled back",
@@ -99,7 +99,7 @@
       "caught_by": [
         "tests/test_agent.py::test_what_if_rolls_back_and_never_touches_the_store"
       ],
-      "seconds": 13.5
+      "seconds": 23.3
     },
     {
       "mutation": "find_authority ranks overruled cases first",
@@ -108,7 +108,43 @@
       "caught_by": [
         "tests/test_agent.py::test_find_authority_puts_overruled_cases_last"
       ],
-      "seconds": 13.0
+      "seconds": 23.3
+    },
+    {
+      "mutation": "a page past what a case since 2020 is certain to cover is called fabricated",
+      "file": "redline/verify.py",
+      "killed": true,
+      "caught_by": [
+        "tests/test_modern.py::test_a_page_no_case_is_sure_to_cover_proves_nothing[140]"
+      ],
+      "seconds": 58.5
+    },
+    {
+      "mutation": "a name that ran into other text is used as proof",
+      "file": "redline/verify.py",
+      "killed": true,
+      "caught_by": [
+        "tests/test_modern.py::test_the_history_of_another_case_does_not_make_a_citation_fake"
+      ],
+      "seconds": 62.7
+    },
+    {
+      "mutation": "appeals decided together under two names are called fabricated",
+      "file": "redline/verify.py",
+      "killed": true,
+      "caught_by": [
+        "tests/test_modern.py::test_a_page_circuit_and_year_that_all_fit_are_not_called_fake"
+      ],
+      "seconds": 56.9
+    },
+    {
+      "mutation": "a real citation with a mistyped year is called fabricated",
+      "file": "redline/verify.py",
+      "killed": true,
+      "caught_by": [
+        "tests/test_modern.py::test_a_mistyped_year_is_a_warning_when_the_case_is_on_the_page"
+      ],
+      "seconds": 55.9
     }
   ]
 }

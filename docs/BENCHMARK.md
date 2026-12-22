@@ -121,12 +121,12 @@ Each fix came from reading a false alarm:
 
 **An independent implementation.** `bench/crosscheck.py` reads the store's Parquet files directly with pyarrow (219,772 nodes, 1,374,372 relationships), with no Relate and no Cypher, and recomputes the two answers every verdict rests on. Which case owns a page: 264,100 lookups (every case's first and last page, and 40 random pages per volume), 0 disagreements with the Cypher in `redline/verify.py`. What a case stands on: 15,685 cases citing an overruled case, 0 disagreements with `redline/status.py`.
 
-**Would the tests notice?** `bench/mutations.py` breaks one safeguard at a time in a copy of the code and runs the test suite: 12 of 12 mutations are caught.
+**Would the tests notice?** `bench/mutations.py` breaks one safeguard at a time in a copy of the code and runs the test suite: 16 of 16 mutations are caught.
 
 | Safeguard removed | Caught by |
 |---|---|
 | a volume whose page map disagrees with the courts is still used as proof | `test_hybrid_verify_and_status` |
-| a page courts cite as a case start, missing from the data, is called fabricated | `test_guards_keep_unprovable_citations_unverifiable[2` |
+| a page courts cite as a case start, missing from the data, is called fabricated | `test_a_page_courts_cite_as_a_start_proves_nothing` |
 | a page of short orders is called fabricated | `test_guards_keep_unprovable_citations_unverifiable[1` |
 | a shared last page between two opinions is called fabricated | `test_guards_keep_unprovable_citations_unverifiable[1` |
 | names never agree | `test_chevron_was_good_law_in_2023` |
@@ -137,6 +137,10 @@ Each fix came from reading a false alarm:
 | a repair accepts any shorter word as an abbreviation | `test_did_you_mean_suggests_nothing_rather_than_the_wrong_case[Ford` |
 | a what-if is not rolled back | `test_what_if_rolls_back_and_never_touches_the_store` |
 | find_authority ranks overruled cases first | `test_find_authority_puts_overruled_cases_last` |
+| a page past what a case since 2020 is certain to cover is called fabricated | `test_a_page_no_case_is_sure_to_cover_proves_nothing[140]` |
+| a name that ran into other text is used as proof | `test_the_history_of_another_case_does_not_make_a_citation_fake` |
+| appeals decided together under two names are called fabricated | `test_a_page_circuit_and_year_that_all_fit_are_not_called_fake` |
+| a real citation with a mistyped year is called fabricated | `test_a_mistyped_year_is_a_warning_when_the_case_is_on_the_page` |
 
 ## 6. Does Redline change what a model files?
 

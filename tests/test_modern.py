@@ -307,3 +307,8 @@ def test_extending_turns_on_a_reporter_that_passed_after_the_store_was_built(mod
     (r,) = modern_store.query("MATCH (r:Reporter {abbr: 'F. Supp.'}) RETURN r.proves AS proves")
     (v,) = modern_store.query("MATCH (v:Volume {key: 'FSupp:300'}) RETURN v.proves AS proves, v.complete AS complete")
     assert r["proves"] and v == {"proves": True, "complete": False}  # this volume has no clean page audit
+
+
+def test_the_history_of_another_case_does_not_make_a_citation_fake(modern_store):
+    c = check(modern_store, "Brannigan v. Osterhaus, 197 Conn. App. 1, 18, appeal denied, 12 F.4th 100 (9th Cir. 2021).")["citations"][-1]
+    assert (c["verdict"], c["reason_code"]) == ("UNVERIFIABLE", "name_unclear")
