@@ -11,10 +11,13 @@ import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "bench" / "results" / "mutations.json"
+
+WORKERS = 1  # copies tested at once; one full test run needs up to 7 GB of memory
 
 MUTATIONS = [
     ("a volume whose page map disagrees with the courts is still used as proof", "redline/verify.py",
@@ -26,12 +29,12 @@ MUTATIONS = [
     ("a shared last page between two opinions is called fabricated", "redline/verify.py",
      "if at_page and not strictly_inside:", "if False:"),
     ("names never agree", "redline/verify.py",
-     "return any(_agree(r, actual, common) for r in _readings(cite)) if _readings(cite) else True", "return False"),
+     "return any(_agree(r, actual, common) for r in readings) if readings else True", "return False"),
     ("a passing mention counts as reliance", "redline/status.py",
      "if parenthetical and not _NOISE.search(parenthetical):", "if True:"),
     ("a case cited after it was overruled counts as resting on it", "redline/status.py",
-     "WHERE m.status IS NOT NULL AND by.year >= c.year AND by.id <> c.id",
-     "WHERE m.status IS NOT NULL AND by.id <> c.id"),
+     "WHERE by.year >= c.year AND by.id <> c.id",
+     "WHERE by.id <> c.id"),
     ("checking as of a date ignores the date", "redline/status.py",
      "return as_of is None or (year or 0) <= as_of", "return True"),
     ("a repair ignores which side of the 'v.' a party is on", "redline/agent.py",
@@ -46,33 +49,49 @@ MUTATIONS = [
     ("find_authority ranks overruled cases first", "redline/agent.py",
      'ranked.sort(key=lambda e: (e["status"] in ("overruled", "overruled in part"), -e["score"]))',
      'ranked.sort(key=lambda e: -e["score"])'),
+    ("a page past what a case since 2020 is certain to cover is called fabricated", "redline/verify.py",
+     'return case.get("sure_last") is not None and page >= max(case["sure_last"], case["first_page"] + 1)', "return False"),
+    ("a name that ran into other text is used as proof", "redline/verify.py",
+     'if not cite["name"] or _GARBLED.search(cite["name"]):', "if False:"),
+    ("appeals decided together under two names are called fabricated", "redline/verify.py",
+     "        if joined:", "        if False:"),
+    ("a real citation with a mistyped year is called fabricated", "redline/verify.py",
+     'if impossible and not _printed_there(store, cite, f"{prefix}:{vol}", common):', "if impossible:"),
 ]
 
 
 def run(desc, path, old, new):
     with tempfile.TemporaryDirectory(prefix="redline-mut-") as tmp:
         tmp = Path(tmp)
-        for d in ("redline", "tests", "web", "ingest", "bench"):
-            shutil.copytree(ROOT / d, tmp / d, ignore=shutil.ignore_patterns("__pycache__", "results"))
+        for d in ("redline", "tests", "web", "ingest", "bench", "scripts", "docs", "extension"):
+            shutil.copytree(ROOT / d, tmp / d, ignore=shutil.ignore_patterns("__pycache__"))
         (tmp / "data").symlink_to(ROOT / "data")
-        target = tmp / path
-        src = target.read_text()
-        assert src.count(old) == 1, f"mutation anchor not found exactly once in {path}: {old!r}"
-        target.write_text(src.replace(old, new))
+        if path:
+            target = tmp / path
+            src = target.read_text()
+            assert src.count(old) == 1, f"mutation anchor not found exactly once in {path}: {old!r}"
+            target.write_text(src.replace(old, new))
         t = time.time()
         p = subprocess.run([sys.executable, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", "tests"],
                            cwd=tmp, capture_output=True, text=True, env={"PYTHONPATH": str(tmp), "PATH": "/usr/bin:/bin"})
+        if p.returncode not in (0, 1):  # stopped from outside (out of memory), which is not a test noticing anything
+            raise RuntimeError(f"the test run itself broke ({p.returncode}): {p.stderr[-500:]}")
         failed = [line.split(" ")[1] for line in p.stdout.splitlines() if line.startswith("FAILED")]
         return {"mutation": desc, "file": path, "killed": p.returncode != 0, "caught_by": failed[:3],
                 "seconds": round(time.time() - t, 1)}
 
 
 def main():
+    # Unchanged code must pass in the copy, or every "killed" below would mean nothing.
+    control = run("nothing changed", None, None, None)
+    if control["killed"]:
+        sys.exit(f"the tests fail on an unchanged copy: {control['caught_by']}")
     results = []
-    for m in MUTATIONS:
-        r = run(*m)
-        results.append(r)
-        print(f"{'killed  ' if r['killed'] else 'SURVIVED'} {r['mutation']}  {r['caught_by'][:1]}", flush=True)
+    with ThreadPoolExecutor(WORKERS) as pool:
+        done = pool.map(lambda m: run(*m), MUTATIONS)
+        for r in done:
+            results.append(r)
+            print(f"{'killed  ' if r['killed'] else 'SURVIVED'} {r['mutation']}  {r['caught_by'][:1]}", flush=True)
     killed = sum(r["killed"] for r in results)
     OUT.write_text(json.dumps({"mutations": len(results), "killed": killed, "results": results}, indent=2))
     print(f"{killed} of {len(results)} mutations caught by the tests -> {OUT.relative_to(ROOT)}")

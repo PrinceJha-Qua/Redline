@@ -1,16 +1,16 @@
 {
   "format_version": 5,
-  "next_node_id": 219772,
-  "next_rel_id": 1374372,
-  "checkpoint_lsn": 337,
-  "commit_ts": 337,
+  "next_node_id": 228340,
+  "next_rel_id": 1387184,
+  "checkpoint_lsn": 573,
+  "commit_ts": 573,
   "node_parts": [
     {
-      "path": "nodes/0-262144-08ccace2ed4bb017df93e497df0bcd57.parquet",
+      "path": "nodes/0-262144-e288f51b45cab8a81e12dd019b5ae1a7.parquet",
       "id_lo": 0,
       "id_hi": 262144,
-      "rows": 219772,
-      "bytes": 21855767
+      "rows": 228340,
+      "bytes": 41382729
     }
   ],
   "rel_parts": [
@@ -29,15 +29,15 @@
       "bytes": 1179300
     },
     {
-      "path": "relationships/1000000-2000000-c915f3eb680ec00824b1f901b83c7cb3.parquet",
+      "path": "relationships/1000000-2000000-65538272bb2038d9c3830dc78eecde23.parquet",
       "id_lo": 1000000,
       "id_hi": 2000000,
-      "rows": 374372,
-      "bytes": 17690084
+      "rows": 387184,
+      "bytes": 17898499
     }
   ],
-  "bytes_per_node": 100.07383342666441,
-  "bytes_per_rel": 20.492528553234266,
+  "bytes_per_node": 160.10676909441344,
+  "bytes_per_rel": 21.33884300836564,
   "codec": "parquet",
   "indexes": [
     {
@@ -79,6 +79,11 @@
       "name": "volume_key",
       "label": "Volume",
       "property": "key#RANGE#volume_key"
+    },
+    {
+      "name": "volume_names",
+      "label": "Volume",
+      "property": "names_text#FULLTEXT#volume_names"
     }
   ],
   "constraints": [
@@ -236,6 +241,17 @@
           "key"
         ],
         "with_properties": []
+      },
+      "volume_names": {
+        "kind": "Fulltext",
+        "relationship": false,
+        "labels": [
+          "Volume"
+        ],
+        "properties": [
+          "names_text"
+        ],
+        "with_properties": []
       }
     },
     "index_options": {
@@ -274,7 +290,22 @@
       },
       "court_id": {},
       "reporter_abbr": {},
-      "volume_key": {}
+      "volume_key": {},
+      "volume_names": {
+        "indexConfig": {
+          "t": "map",
+          "v": {
+            "fulltext.analyzer": {
+              "t": "string",
+              "v": "standard-no-stop-words"
+            },
+            "fulltext.eventually_consistent": {
+              "t": "bool",
+              "v": false
+            }
+          }
+        }
+      }
     },
     "graph_types": {},
     "current_graph_type": {

@@ -40,7 +40,9 @@ ORDER BY r.weight DESC, by.year DESC
 
 # CAP counts every citation string, parallel citations included: an F.3d opinion citing a Supreme
 # Court case once usually scores 3 (U.S., S.Ct., L.Ed.), a Supreme Court opinion 1.
-SINGLE_MENTION = {"F3d": 3, "F2d": 3, "US": 1}
+# CourtListener's depth counts the same way: 3 is its commonest value for F.4th and F. Supp. 3d opinions, and in the
+# opinions checked it often stands for a single mention with its S. Ct. and L. Ed. 2d citations.
+SINGLE_MENTION = {"F3d": 3, "F2d": 3, "F4th": 3, "FSupp3d": 3, "US": 1}
 _NOISE = re.compile(r"^\s*(quoting|citing|see|cf\.)\b|omitted|emphasis|alteration|brackets|quotation|internal", re.I)
 
 

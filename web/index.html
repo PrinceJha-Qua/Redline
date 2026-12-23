@@ -64,7 +64,7 @@
       <div class="samples" id="try-samples"></div>
     </div>
   </form>
-  <p class="trust" id="trust"><span><b data-cases>6,585,543</b> cases</span><span><b>0</b> false alarms in 81,870 real citations</span><span id="trust-where">nothing leaves your machine</span></p>
+  <p class="trust" id="trust"><span><b data-cases>6,585,543</b> cases</span><span><b>0</b> false alarms in 117,240 real citations</span><span id="trust-where">nothing leaves your machine</span></p>
 </header>
 
 <div class="band scale" aria-label="The scale, and how little it takes">
@@ -310,13 +310,13 @@ The record lists exactly the 7 citations in the brief.
   </div>
   <!-- synthetic:end -->
   <div class="ev">
-    <div class="evc"><b>0</b><span>false alarms in 81,870 real citations from court opinions (69,841 from 1,195 opinions, plus 12,029 to the reporters that prove fakes)</span></div>
+    <div class="evc"><b>0</b><span>false alarms in 117,240 real citations from court opinions (81,870 in the Harvard volumes, 35,370 in the volumes since 2020)</span></div>
     <div class="evc"><b>6,585,520</b><span>cases rebuilt from raw court data by separate code: 0 differences from the store</span></div>
-    <div class="evc"><b>10</b><span>reporters prove fakes, each tested on 1,500+ real citations first</span></div>
+    <div class="evc"><b>14</b><span>reporters prove fakes, each tested on 1,500+ real citations first</span></div>
     <div class="evc"><b>≈1 ms</b><span>per citation (p95 1.1 ms) across all 6.6 M cases</span></div>
     <div class="evc"><b>129 / 129</b><span>citations to reporter series that were never printed, caught on LePhantomCite (Princeton, 2026)</span></div>
     <div class="evc"><b>9 → 0</b><span>false “fabricated” verdicts on 31,877 citations from 495 unseen opinions: first run, then after fixing each one</span></div>
-    <div class="evc"><b>12 / 12</b><span>safeguards removed one at a time by mutation testing, each caught by the tests</span></div>
+    <div class="evc"><b>16 / 16</b><span>safeguards removed one at a time by mutation testing, each caught by the tests</span></div>
     <div class="evc"><b>26 of 142</b><span>overruled Supreme Court decisions that Claude Sonnet, without tools, called good law</span></div>
   </div>
   <figure class="exp box">
@@ -351,10 +351,10 @@ The record lists exactly the 7 citations in the brief.
   </div>
   <ol class="decs">
     <li class="dec"><h3>A citation is a pointer.</h3><p>So a wrong one is proof, not a guess.</p><b><span id="dec-fab">101</span> citations from real sanctioned filings proved fake from page evidence alone</b></li>
-    <li class="dec"><h3>A wrong “fabricated” is worse than a miss.</h3><p>Every doubt goes to “unverifiable”. A reporter earns fake-proving only after 1,500+ real citations with zero false alarms.</p><b>10 reporters have earned it · 0 false alarms in 81,870</b></li>
+    <li class="dec"><h3>A wrong “fabricated” is worse than a miss.</h3><p>Every doubt goes to “unverifiable”. A reporter earns fake-proving only after 1,500+ real citations with zero false alarms.</p><b>14 reporters have earned it · 0 false alarms in 117,240</b></li>
     <li class="dec"><h3>The graph where relationships live, lists where they don't.</h3><p>Only cases a query walks are nodes; every other case lives in its volume's page lists.</p><b>1.9% of cases are nodes · 6.6 M cases in ≈6 GB</b></li>
     <li class="dec"><h3>Prove the shrink changed nothing.</h3><p>Every answer compared with the brute-force graph. A negative control finds 365,458 differences between stores that do differ.</p><b>1,506,331 answers · 0 differences</b></li>
-    <li class="dec"><h3>Trust nothing, cross-check everything.</h3><p>All cases rebuilt from raw data by separate code, and each of 12 safeguards removed in turn.</p><b>0 differences · 12 of 12 caught</b></li>
+    <li class="dec"><h3>Trust nothing, cross-check everything.</h3><p>All cases rebuilt from raw data by separate code, and each of 16 safeguards removed in turn.</p><b>0 differences · 12 of 12 caught</b></li>
     <li class="dec"><h3>Read the database, not just the docs.</h3><p>A Relate query-planner cliff, found and bisected from real data, then reported upstream.</p><b><a href="#relate">The story, below ↓</a></b></li>
   </ol>
   <p class="swipe-hint" aria-hidden="true">Swipe for all six →</p>
@@ -425,7 +425,7 @@ The record lists exactly the 7 citations in the brief.
         <span class="ex-in"><s>Varghese v. China Southern Airlines, 925 F.3d 1339</s></span>
         <span class="ex-out">Page 1339 is inside <b>J.D. v. Azar</b>, which runs from page 1291 to 1349. No case named Varghese is in volume 925.</span>
       <span class="ex-run">Run it ↑</span></button>
-      <footer><b>0 of 81,870</b> real citations called fake</footer>
+      <footer><b>0 of 117,240</b> real citations called fake</footer>
     </article>
 
     <article class="feat f-amber">
@@ -563,7 +563,7 @@ The record lists exactly the 7 citations in the brief.
       <li>what-if overruling, and good law as of a filing date</li>
       <li>repairs, and the sanctions replay</li>
       <li>the hosted demo and Docker</li>
-      <li><span id="box-tests">209</span> tests and mutation testing</li>
+      <li><span id="box-tests">266</span> tests and mutation testing</li>
       <li>the raw cross-check and the equivalence harness</li>
       <li>the Relate issue, <a href="https://github.com/relatedb/relate/issues/1163">#1163</a></li>
     </ul>
@@ -574,7 +574,7 @@ The record lists exactly the 7 citations in the brief.
   </div>
   <pre class="install">git clone https://github.com/PrinceJha-Qua/Redline redline &amp;&amp; cd redline
 make setup &amp;&amp; make run      # http://127.0.0.1:8000</pre>
-  <p class="hint">Evidence for a lawyer to review, not legal advice. Coverage runs through about 2019. Fabrication is proved in 10 reporters, each after a false-alarm test on 1,500+ real citations showed none; every other covered citation is verified and status-checked, and anything outside the data is reported as unverifiable.</p>
+  <p class="hint">Evidence for a lawyer to review, not legal advice. Coverage runs into 2026: nearly complete for federal appeals, thinner for state cases after 2019. Fabrication is proved in 14 reporters, each after a false-alarm test on 1,500+ real citations showed none; every other covered citation is verified and status-checked, and anything outside the data is reported as unverifiable.</p>
 </section>
 
 <footer class="foot">

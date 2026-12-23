@@ -1,0 +1,30 @@
+{
+ "about": "Flags in bench/false_alarms_modern.py that its automatic check could not explain, reviewed by hand. Each citation is wrong as the court wrote it, or the court itself says it is. Evidence is from CourtListener's citation table and from other opinions.",
+ "reviews": [
+  {
+   "citation": "76 F.4th 792",
+   "name": "Sephery-Falzone v. Rice",
+   "evidence": "The opinion itself says the citation is wrong: \"Dr. Adeeb appears to have miscited a case\". No case of that name is in CourtListener."
+  },
+  {
+   "citation": "938 F.3d 2",
+   "name": "Lener v. Amalgamated Clothing & Textile Workers Union",
+   "evidence": "Lerner v. Amalgamated Clothing & Textile Workers Union (2d Cir. 1991) is 938 F.2d 2 in CourtListener: the court wrote F.3d for F.2d."
+  },
+  {
+   "citation": "555 F. Supp. 3d 173",
+   "name": "Morrell v. WW International, Inc",
+   "evidence": "Morrell v. WW International, Inc. (S.D.N.Y. 2021) is cited as 551 F. Supp. 3d 173 by 3 other opinions."
+  },
+  {
+   "citation": "569 S.W.3d 740",
+   "name": "Piranha Partners v. Neuhoﬀ",
+   "evidence": "Piranha Partners v. Neuhoff (Tex. 2020) is cited as 596 S.W.3d 740 by more than 80 other opinions."
+  },
+  {
+   "citation": "575 S.W.3d 170",
+   "name": "Reynolds Forestry Consulting & Real Est., PLLC v. Colbey, 2019 Ark. App. 209, at 13",
+   "evidence": "Reynolds Forestry Consulting & Real Estate, PLLC v. Colbey, 2019 Ark. App. 209, is 575 S.W.3d 176 in CourtListener."
+  }
+ ]
+}

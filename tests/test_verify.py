@@ -35,7 +35,7 @@ EXPECTED = {
         ("347 U.S. 483", "FABRICATED", None),
         ("925 F.3d 1500", "UNVERIFIABLE", None),
         ("14 Cal. 4th 155", "UNVERIFIABLE", None),
-        ("603 U.S. 279", "UNVERIFIABLE", None),
+        ("603 U.S. 279", "VERIFIED", "good law"),
         ("477 U.S. 242", "VERIFIED", "good law"),
     ],
     "state.txt": [
