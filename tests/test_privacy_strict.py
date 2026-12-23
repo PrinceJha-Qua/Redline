@@ -106,7 +106,7 @@ def test_graph_is_opened_read_only(client):
         s.query("CREATE (:Probe {x: 1})")
 
 
-@pytest.mark.parametrize("path", ["/", "/app", "/replay", "/extension", "/api/coverage"])
+@pytest.mark.parametrize("path", ["/", "/app", "/replay", "/rerun", "/extension", "/api/coverage"])
 def test_pages_can_only_talk_to_this_server(client, path):
     r = client.get(path)
     assert r.status_code == 200

@@ -283,6 +283,21 @@ def _ensure_note_comment_rels(doc) -> None:
                     note_part.relate_to(cpart, RT.COMMENTS)
 
 
+def read_brief(data: bytes, filename: str) -> str:
+    """The text Redline checks in a .docx, .md or .txt file: for Word, the body, footnotes and endnotes."""
+    ext = (filename.rsplit(".", 1)[-1] if "." in filename else "").lower()
+    if ext in ("md", "txt"):
+        return data.decode("utf-8")
+    if ext != "docx":
+        raise ValueError(f"Unsupported file type '.{ext}'. Use a .docx, .md, or .txt file.")
+    try:
+        doc = docx.Document(io.BytesIO(data))
+    except Exception:  # python-docx raises zip, key and XML errors on a file that is not Word
+        raise ValueError("This .docx file could not be read as a Word document.") from None
+    texts = (_paragraph_runs(p)[0] for p in _iter_all_paragraphs(doc, {}))
+    return "\n\n".join(t for t in texts if t.strip())
+
+
 def markup_docx(data: bytes, as_of=None) -> tuple[bytes, dict]:
     """Check a .docx brief and return (marked_up_bytes, summary).
 

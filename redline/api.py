@@ -1,6 +1,9 @@
 """HTTP API.
 
     POST /api/check          {"text": "...", "as_of": 2023}  -> verdict for every citation
+    POST /api/record         {"text": "...", "format": "pdf"}  -> a proof record that can be rerun
+    POST /api/rerun          a proof record (.json or .pdf)  -> does every answer still come out the same?
+    GET  /api/page           the real case on a page of a volume, and its neighbours
     GET  /api/suggest?name=  the real cases with a name (the repair for a fabricated citation)
     GET  /api/authority?q=   real cases courts have cited for a proposition (&circuit=3d&as_of=2019)
     GET  /api/related?ids=   cases courts cite together with these
@@ -15,13 +18,14 @@ import os
 import json
 import re
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import markup, service
+from . import markup, record_pdf, service
 from .mcp_server import mcp
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
@@ -79,6 +83,12 @@ class CheckRequest(BaseModel):
     as_of: str | int | None = Field(None, description="Check as of this year or date, such as 2023.")
 
 
+class RecordRequest(BaseModel):
+    text: str = Field(..., description="Brief or memo text containing case citations.")
+    as_of: str | int | None = Field(None, description="Check as of this year or date, such as 2023.")
+    format: Literal["json", "pdf"] = Field("json", description="json, or a PDF with the same record attached.")
+
+
 class WhatIfRequest(BaseModel):
     case_id: str = Field(..., description="The case to overrule hypothetically, such as US:545:967.")
     text: str | None = Field(None, description="A brief to re-check under the hypothetical overruling.")
@@ -86,6 +96,10 @@ class WhatIfRequest(BaseModel):
 
 def _bad(e):
     raise HTTPException(413 if "limit" in str(e) else 422, str(e))
+
+
+def _safe(stem):
+    return re.sub(r"[^A-Za-z0-9._\- ]+", "_", stem).strip() or "brief"
 
 
 @app.post("/api/check")
@@ -114,8 +128,7 @@ async def api_markup(file: UploadFile = File(...), as_of: str | None = Form(None
     except ValueError as e:
         _bad(e)
     stem = filename.rsplit(".", 1)[0] if "." in filename else filename
-    safe_stem = re.sub(r"[^A-Za-z0-9._\- ]+", "_", stem).strip() or "brief"
-    out_name = f"{safe_stem}.redline.{ext}"
+    out_name = f"{_safe(stem)}.redline.{ext}"
     return Response(
         content=out_bytes,
         media_type=media_type,
@@ -124,6 +137,73 @@ async def api_markup(file: UploadFile = File(...), as_of: str | None = Form(None
             "X-Redline-Summary": json.dumps(summary),
         },
     )
+
+
+def _record_response(record, fmt, stem="brief"):
+    out_name = f"{_safe(stem)}.proof-record.{fmt}"
+    body = record_pdf.render(record) if fmt == "pdf" else json.dumps(record, indent=1, ensure_ascii=False).encode()
+    return Response(body, media_type="application/pdf" if fmt == "pdf" else "application/json", headers={
+        "Content-Disposition": f'attachment; filename="{out_name}"', "X-Redline-Summary": json.dumps(record["summary"])})
+
+
+def _read_upload(file):
+    data = file.file.read(MAX_UPLOAD_BYTES + 1)
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "Uploaded file exceeds the 10 MB limit.")
+    return data
+
+
+def _brief_text(data, name):
+    try:
+        return markup.read_brief(data, name)
+    except UnicodeDecodeError:
+        raise HTTPException(422, "Could not read the brief as UTF-8 text.")
+    except ValueError as e:
+        _bad(e)
+
+
+@app.post("/api/record")
+def api_record(req: RecordRequest):
+    """Check a brief and return its proof record: every verdict, the real case on each cited page, and the
+    queries behind them. Rerun it with /api/rerun."""
+    try:
+        return _record_response(service.make_record(req.text, req.as_of), req.format)
+    except ValueError as e:
+        _bad(e)
+
+
+@app.post("/api/record/file")
+def api_record_file(file: UploadFile = File(...), as_of: str | None = Form(None),
+                    format: Literal["json", "pdf"] = Form("pdf")):
+    """The proof record for an uploaded .docx, .md or .txt brief."""
+    name = Path(file.filename or "brief.docx").name
+    data = _read_upload(file)
+    text = _brief_text(data, name)
+    try:
+        return _record_response(service.make_record(text, as_of, name, data), format, name.rsplit(".", 1)[0])
+    except ValueError as e:
+        _bad(e)
+
+
+@app.post("/api/rerun")
+def api_rerun(record: UploadFile = File(...), brief: UploadFile | None = File(None)):
+    """Run a proof record (.json, or the PDF that carries it) again and compare every answer. With the brief,
+    also check that the record lists exactly the citations the brief contains."""
+    data = _read_upload(record)
+    text = _brief_text(_read_upload(brief), Path(brief.filename or "brief.docx").name) if brief else None
+    try:
+        return service.rerun_record(data, text)
+    except ValueError as e:
+        _bad(e)
+
+
+@app.get("/api/page")
+def api_page(volume: str, page: int):
+    """The real case on a page of a volume (key such as F3d:925), with the cases before and after it."""
+    found = service.pages_around(volume, page)
+    if not found:
+        raise HTTPException(404, f"No volume {volume} in this store. Keys look like F3d:925 or US:410.")
+    return found
 
 
 @app.get("/api/suggest")
@@ -190,6 +270,10 @@ if WEB.is_dir():
     @app.get("/app", include_in_schema=False)
     def checker():
         return FileResponse(WEB / "app.html")
+
+    @app.get("/rerun", include_in_schema=False)
+    def rerun():
+        return FileResponse(WEB / "rerun.html")
 
     @app.get("/replay", include_in_schema=False)
     def replay():

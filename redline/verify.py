@@ -128,6 +128,40 @@ def by_id(store, case_id):
     return []
 
 
+# The case printed just before a page and the next one to start after it, for each store shape.
+_BESIDE = """
+MATCH (:Volume {{key: $key}})-[:CONTAINS]->(c:Case)
+WHERE c.first_page {op} $page
+RETURN {columns} ORDER BY c.first_page {order}, c.id LIMIT 1
+"""
+_BESIDE_NOVOLUME = """
+MATCH (c:Case {{vkey: $key}})
+WHERE c.first_page {op} $page
+RETURN {columns} ORDER BY c.first_page {order}, c.id LIMIT 1
+"""
+_BESIDE_HYBRID = """
+MATCH (v:Volume {{key: $key}})
+UNWIND range(0, size(v.starts) - 1) AS i
+WITH v, i WHERE v.starts[i] {op} $page
+RETURN v.ids[i] AS id, v.names[i] AS name,
+       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite,
+       v.courts[i] AS court, v.years[i] AS year,
+       v.starts[i] AS first_page, v.ends[i] AS last_page
+ORDER BY first_page {order}, id LIMIT 1
+"""
+
+
+def page_map(store, key, page):
+    """What volume `key` prints around `page`: the case or cases on it, and the ones before and after."""
+    template = {"hybrid": _BESIDE_HYBRID, "novolume": _BESIDE_NOVOLUME}.get(store_shape(store), _BESIDE)
+    on = store.query(at_page_query(store), {"key": key, "page": page})
+    start = min([c["first_page"] for c in on], default=page)
+    before, after = (store.query(template.format(op=op, order=order, columns=_CASE_COLUMNS), {"key": key, "page": at})
+                     for op, order, at in (("<", "DESC", start), (">", "ASC", page)))
+    return {"key": key, "page": page, "before": _case(before[0]) if before else None, "on": [_case(c) for c in on],
+            "after": _case(after[0]) if after else None}
+
+
 def _named_in_volume_pages(store, key, word):
     shape = store_shape(store)
     q = (_NAMED_IN_VOLUME_PAGES_HYBRID if shape == "hybrid" else
@@ -217,16 +251,25 @@ def _verified(store, cite, case, warnings, note="", as_of=None):
         reason = (f"{case['name']}, {case['cite']} ({case['year']}). Decided after Redline's Supreme Court data ends "
                   f"(2014): the case is known from the overruling record, its own citations are not checked. ") + st["reason"]
     return {**cite, "verdict": "VERIFIED", "status": st["status"], "reason": reason.strip(),
-            "warnings": warnings, "case": {k: case[k] for k in ("id", "name", "cite", "court", "year")},
+            "warnings": warnings, "case": _case(case),
             "overruled_by": st["overruled_by"], "stands_on": st["stands_on"],
             "stands_on_total": st.get("stands_on_total", len(st["stands_on"])),
             "mentions": st.get("mentions", []), "later": st.get("later", []),
             "evidence": {"nodes": uniq, "edges": edges, "query": _query(STANDS_ON, id=case["id"])}}
 
 
-def _fabricated(cite, problem, reason, nodes=(), edges=(), query=None):
+def _case(case):
+    """The case as results report it. Where the store has them: `cluster` (its CourtListener id), `attested`
+    (known only from this many opinions citing it) and `sure_last` (its last page is at least this)."""
+    out = {k: case.get(k) for k in ("id", "name", "cite", "court", "year", "first_page", "last_page")}
+    return out | {k: case[k] for k in ("cluster", "attested", "sure_last") if case.get(k) is not None}
+
+
+def _fabricated(cite, problem, reason, nodes=(), edges=(), query=None, page_case=None):
+    """`page_case` is the real case that holds the cited page: the proof."""
     return {**cite, "verdict": "FABRICATED", "problem": problem, "status": None, "reason": reason, "warnings": [],
-            "case": None, "overruled_by": [], "stands_on": [], "stands_on_total": 0,
+            "case": None, "page_case": _case(page_case) if page_case else None,
+            "overruled_by": [], "stands_on": [], "stands_on_total": 0,
             "evidence": {"nodes": list(nodes), "edges": list(edges), "query": query}}
 
 
@@ -429,7 +472,7 @@ def verify(store, cite, as_of=None):
                            f"(\"{cite['name']}\").",
                            [vol_node, _evidence_case(case, "actual")],
                            [{"source": key, "target": case["id"], "type": "CONTAINS"}],
-                           query=_query(page_cypher, key=key, page=page))
+                           query=_query(page_cypher, key=key, page=page), page_case=case)
 
     strictly_inside = [c for c in at_page if c["first_page"] < page < c["last_page"]]
     if at_page and not strictly_inside:
@@ -459,7 +502,7 @@ def verify(store, cite, as_of=None):
                            f"{case['first_page']} to {case['last_page']}.{missing}",
                            [vol_node, _evidence_case(case, "actual")],
                            [{"source": key, "target": case["id"], "type": "CONTAINS"}],
-                           query=_query(page_cypher, key=key, page=page))
+                           query=_query(page_cypher, key=key, page=page), page_case=case)
 
     if page > volume["last_page"]:
         printed = ("order lists, such as certiorari denials" if reporter == "U.S." else

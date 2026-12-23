@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redline · Rerun a proof record</title>
+<meta name="description" content="Check a Redline proof record: run every query in it again and see whether each answer still holds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23fffcf5' stroke='%23141210' stroke-width='3'/%3E%3Cpath d='M7 18l18-3' stroke='%23ff5446' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="static/theme.js"></script>
+<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/landing.css">
+</head>
+<body class="landing">
+<nav class="top">
+  <div class="top-in">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><b>Redline</b></a>
+    <div class="links"><a href="./#proof">Proof</a><a href="app#upload">Upload</a><a href="extension">Extension</a><a href="replay">Sanctions replay</a><a href="https://github.com/PrinceJha-Qua/Redline">GitHub</a><button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false">☾</button><a class="btn small" href="app">Open the checker</a></div>
+  </div>
+</nav>
+
+<header class="hero rr-hero">
+  <h1>Don't take the record's word for it.</h1>
+  <p class="lede">Put a Redline proof record here, as a PDF or JSON file. Redline reads each citation in it afresh, asks the same questions of its own data, and shows any answer that comes out differently.</p>
+</header>
+
+<section class="rr">
+  <form class="try" id="rr-form">
+    <div class="rr-files">
+      <label class="rr-file"><b>Proof record</b><span id="rr-record-name">Choose a .pdf or .json file</span>
+        <input type="file" id="rr-record" accept=".pdf,.json,application/pdf,application/json" required></label>
+      <label class="rr-file"><b>The brief <i>(optional)</i></b><span id="rr-brief-name">Confirms no citation was left out</span>
+        <input type="file" id="rr-brief" accept=".docx,.md,.txt"></label>
+    </div>
+    <div class="rr-go"><button class="btn" type="submit" id="rr-go" disabled>Rerun it</button>
+      <span class="hint" id="rr-hint">The files are read in memory and not kept.</span></div>
+    <div class="try-samples"><span class="hint">No record to hand?</span>
+      <div class="samples"><button type="button" data-sample="honest">Rerun a sample</button><button type="button" data-sample="edited">Rerun a sample with one verdict edited</button></div></div>
+  </form>
+  <div id="rr-out" aria-live="polite" hidden></div>
+</section>
+
+<section class="rr-notes">
+  <h2>What each result means</h2>
+  <dl class="rr-key">
+    <div><dt><span class="chip v-ok">reproduced</span></dt><dd>The answer and every query result behind it came out identical.</dd></div>
+    <div><dt><span class="chip v-ok">holds</span></dt><dd>Redline's data or rules have changed since the record was made. The verdict and the real case are the same.</dd></div>
+    <div><dt><span class="chip s-cau">answered</span></dt><dd>The record could not check this citation. The data here can.</dd></div>
+    <div><dt><span class="chip v-fab">changed</span></dt><dd>The answer is not the one written down. Both are shown.</dd></div>
+    <div><dt><span class="chip v-fab">altered</span></dt><dd>The record quotes one citation but was filled in for another.</dd></div>
+  </dl>
+  <p class="hint">A rerun shows that the record's answers are Redline's answers. It does not show that a case supports the point it is cited for. The same check runs offline: <code>redline rerun record.pdf --brief brief.docx</code></p>
+</section>
+
+<footer class="foot"><span>Verdicts come from graph queries on a Relate store, never from a language model.</span></footer>
+
+<script src="static/proof.js"></script>
+<script src="static/samples.js"></script>
+<script src="static/rerun.js"></script>
+</body>
+</html>

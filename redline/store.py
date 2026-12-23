@@ -9,6 +9,9 @@ what-if ("overrule this case, then check the brief") uses the production code an
 untouched.
 """
 import atexit
+import contextlib
+import contextvars
+import hashlib
 import os
 import queue
 import threading
@@ -19,6 +22,25 @@ import relate
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_STORE = ROOT / "data" / "redline-us"
+
+
+# The list that `recording` fills, for the thread or task that opened it.
+_LOG = contextvars.ContextVar("redline_query_log", default=None)
+
+
+@contextlib.contextmanager
+def recording():
+    """Collect every parameterised query run in this context as (cypher, params, rows).
+
+    Queries without parameters read the store's own metadata, which Redline caches after the first
+    call; they are left out so a recording is the same on the first check and the thousandth.
+    """
+    log = []
+    token = _LOG.set(log)
+    try:
+        yield log
+    finally:
+        _LOG.reset(token)
 
 
 def store_path():
@@ -47,6 +69,7 @@ class Store:
         self.path = Path(path) if path else store_path()
         if not self.path.exists():
             raise FileNotFoundError(f"No Redline store at {self.path}. Run `make data` to build it.")
+        self._fingerprint = None
         self._jobs = queue.Queue()
         ready = Future()
         self._thread = threading.Thread(target=self._work, args=(ready,), daemon=True, name="redline-store")
@@ -85,7 +108,28 @@ class Store:
         return fut.result()
 
     def query(self, query, params=None):
-        return self._submit(lambda: self._run(query, params))
+        rows = self._submit(lambda: self._run(query, params))
+        log = _LOG.get()
+        if log is not None and params:
+            log.append((query, params, rows))
+        return rows
+
+    def fingerprint(self):
+        """SHA-256 over the store's data files: two stores with one fingerprint hold the same bytes.
+        Lock and schema-cache files, which differ from machine to machine, are left out."""
+        if self._fingerprint is None:
+            root = self.path
+            files = [root] if root.is_file() else sorted(
+                f for pattern in ("manifest.json", "nodes/**/*", "relationships/**/*", "wal/*.log")
+                for f in root.glob(pattern) if f.is_file())
+            total = hashlib.sha256()
+            for f in files:
+                with open(f, "rb") as fh:
+                    digest = hashlib.file_digest(fh, "sha256").hexdigest()
+                name = "store" if f == root else f.relative_to(root).as_posix()
+                total.update(f"{name} {digest}\n".encode())
+            self._fingerprint = total.hexdigest()
+        return self._fingerprint
 
     def hypothetical(self, writes, fn):
         """Apply `writes` (a list of (cypher, params)) inside a transaction, return fn(), then roll back."""
