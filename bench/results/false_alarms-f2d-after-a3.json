@@ -1,0 +1,48 @@
+{
+  "sample": {
+    "f2d": 200
+  },
+  "seed": 20261129,
+  "opinions": 200,
+  "citations": 9404,
+  "verdicts": {
+    "UNVERIFIABLE": 2673,
+    "VERIFIED": 6728,
+    "FABRICATED": 3
+  },
+  "fabricated": 3,
+  "fabricated_rate": 0.00032,
+  "by_problem": {
+    "inside_other_case": 3
+  },
+  "text_errors": 2,
+  "redline_errors": 1,
+  "redline_error_rate": 0.000106,
+  "seconds": 37.6,
+  "flagged": [
+    {
+      "opinion": "Hiett v. United States, 415 F.2d (0664-01)",
+      "citation": "310 U.S. 269",
+      "problem": "inside_other_case",
+      "reason": "Page 269 of 310 U.S. is inside Dannebrog v. Signal Oil & Gas Co., 310 U.S. 268 (1940), which runs from page 268 to 281. Cantwell v. Connecticut is 310 U.S. 296.",
+      "context": "e is another reason for holding vague statutes void, and that is that they furnish insufficient checks on Government discretion. Cantwell v. Connecticut, 1940, 310 U.S. 269, 60 S.Ct. 900, 84 L.Ed. 1213; Herndon v. Lowry, 1936, 301 U",
+      "text_error": "Digits transposed: Cantwell v. Connecticut is 310 U.S. 296 in the store (Hiett v. United States, 415 F.2d 664, cites it as 269)."
+    },
+    {
+      "opinion": "Ad World, Inc. v. Township of Doylestown, 672 F.2d (1136-01)",
+      "citation": "318 U.S. 141",
+      "problem": "inside_other_case",
+      "reason": "Page 141 of 318 U.S. is inside C. J. Hendry Co. v. Moore, 318 U.S. 133 (1943), which runs from page 133 to 162. No case named Martin is in volume 318.",
+      "context": "ng been held that the right of freedom of speech and press embraces the right to distribute literature as well as the right to receive it. Martin v. Struthers, 318 U.S. 141, 143, 63 S.Ct. 862, 863, 87 L.Ed. 1313 (1942). However, fir",
+      "text_error": "Wrong volume: Martin v. Struthers is 319 U.S. 141 in the store (Ad World, Inc. v. Township of Doylestown, 672 F.2d 1136, cites it as 318)."
+    },
+    {
+      "opinion": "Gill v. Rollins Protective Services Co., 773 F.2d (0592-01)",
+      "citation": "623 F.2d at 842",
+      "problem": "inside_other_case",
+      "reason": "Page 842 of 623 F.2d is inside Roe v. Casey, 623 F.2d 829 (3d Cir. 1980), which runs from page 829 to 845. Wyatt v. Interstate & Ocean Transport Co. is 623 F.2d 888.",
+      "context": "e credibility of the witnesses” to see whether the verdict is “against the clear weight of the evidence ... or will result in a miscarriage of justice.” Wyatt, 623 F.2d at 842. In no way was the district court so bound that he had no d",
+      "text_error": null
+    }
+  ]
+}

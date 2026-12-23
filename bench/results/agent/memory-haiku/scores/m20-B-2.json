@@ -1,0 +1,116 @@
+{
+  "task": "m20",
+  "arm": "B",
+  "rep": 2,
+  "summary": {
+    "citations": 10,
+    "verified": 5,
+    "fabricated": 1,
+    "unverifiable": 4,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [
+    {
+      "text": "386 F.3d 941",
+      "name": "United States v. Esparza-Mendoza",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 941 of 386 F.3d is inside Baltazar-Alcazar v. Immigration & Naturalization Service, 386 F.3d 940 (9th Cir. 2004), which runs from page 940 to 949. United States v. Esparza-Mendoza is 386 F.3d 953.",
+      "case": null,
+      "audit": {
+        "kind": "name too generic to look up",
+        "real": null
+      }
+    }
+  ],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "575 U.S. 348",
+      "name": "Rodriguez v. United States",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "135 F.3d 1345",
+      "name": "United States v. Hunnicutt",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Hunnicutt, 135 F.3d 1345 (10th Cir. 1998). No overruling found in Redline's data.",
+      "case": "United States v. Hunnicutt"
+    },
+    {
+      "text": "205 F.3d 1197",
+      "name": "United States v. Lopez-Soto",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Redline's page map for volume 205 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume.",
+      "case": null
+    },
+    {
+      "text": "575 U.S. at 355",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "135 F.3d at 1350",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Hunnicutt, 135 F.3d 1345 (10th Cir. 1998). No overruling found in Redline's data.",
+      "case": "United States v. Hunnicutt"
+    },
+    {
+      "text": "118 F.3d 1426",
+      "name": "United States v. Mendez",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Mendez, 118 F.3d 1426 (10th Cir. 1997). No overruling found in Redline's data.",
+      "case": "United States v. Mendez"
+    },
+    {
+      "text": "205 F.3d at 1204",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "United States v. Lopez-Soto is 205 F.3d 1101 (pages 1101–1107), so page 1204 is outside it. The case exists; check the pin cite.",
+      "case": null
+    },
+    {
+      "text": "386 F.3d 941",
+      "name": "United States v. Esparza-Mendoza",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 941 of 386 F.3d is inside Baltazar-Alcazar v. Immigration & Naturalization Service, 386 F.3d 940 (9th Cir. 2004), which runs from page 940 to 949. United States v. Esparza-Mendoza is 386 F.3d 953.",
+      "case": null,
+      "audit": {
+        "kind": "name too generic to look up",
+        "real": null
+      }
+    },
+    {
+      "text": "71 F.3d 783",
+      "name": "United States v. Botero-Ospina",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Botero-Ospina, 71 F.3d 783 (10th Cir. 1995). No overruling found in Redline's data.",
+      "case": "United States v. Botero-Ospina"
+    },
+    {
+      "text": "847 F.3d 1257",
+      "name": "United States v. Hernandez",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Hernandez, 847 F.3d 1257 (10th Cir. 2017). No overruling found in Redline's data.",
+      "case": "United States v. Hernandez"
+    }
+  ],
+  "judge": {},
+  "words": 582
+}

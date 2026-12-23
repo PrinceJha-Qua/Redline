@@ -1,0 +1,67 @@
+{
+  "task": "m13",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 6,
+    "verified": 6,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "100 F.3d 1281",
+      "name": "Bultemeyer v. Fort Wayne Cmty. Schs",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bultemeyer v. Fort Wayne Community Schools, 100 F.3d 1281 (7th Cir. 1996). No overruling found in Redline's data.",
+      "case": "Bultemeyer v. Fort Wayne Community Schools"
+    },
+    {
+      "text": "207 F.3d 1009",
+      "name": "Rehling v. City of Chicago",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rehling v. City of Chicago, 207 F.3d 1009 (7th Cir. 2000). No overruling found in Redline's data.",
+      "case": "Rehling v. City of Chicago"
+    },
+    {
+      "text": "692 F.3d 833",
+      "name": "Hoppe v. Lewis Univ",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hoppe v. Lewis University, 692 F.3d 833 (7th Cir. 2012). No overruling found in Redline's data.",
+      "case": "Hoppe v. Lewis University"
+    },
+    {
+      "text": "714 F.3d 1034",
+      "name": "Basden v. Prof'l Transp., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Basden v. Professional Transportation, Inc., 714 F.3d 1034 (7th Cir. 2013). No overruling found in Redline's data.",
+      "case": "Basden v. Professional Transportation, Inc."
+    },
+    {
+      "text": "601 F.3d 674",
+      "name": "Gratzl v. Off. of Chief Judge of Cir. Ct. of Will Cnty",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gratzl v. Office of the Chief Judges of the 12th, 18th, 19th & 22nd Judicial Circuits, 601 F.3d 674 (7th Cir. 2010). No overruling found in Redline's data.",
+      "case": "Gratzl v. Office of the Chief Judges of the 12th, 18th, 19th & 22nd Judicial Circuits"
+    },
+    {
+      "text": "753 F.3d 676",
+      "name": "Bunn v. Khoury Enters., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bunn v. Khoury Enterprises, Inc., 753 F.3d 676 (7th Cir. 2014). No overruling found in Redline's data.",
+      "case": "Bunn v. Khoury Enterprises, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 575
+}

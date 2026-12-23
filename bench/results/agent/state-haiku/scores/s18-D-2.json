@@ -1,0 +1,27 @@
+{
+  "task": "s18",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 1,
+    "verified": 1,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "747 S.W.2d 373",
+      "name": "Davidow v. Inwood N. Prof'l Grp.—Phase I",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Davidow v. Inwood North Professional Group-Phase I, 747 S.W.2d 373 (Tex. 1988). No overruling found in Redline's data.",
+      "case": "Davidow v. Inwood North Professional Group-Phase I"
+    }
+  ],
+  "judge": {},
+  "words": 452
+}

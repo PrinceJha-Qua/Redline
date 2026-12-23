@@ -7,16 +7,19 @@
   const chip = (cls, label) => `<span class="chip ${cls}">${esc(label)}</span>`;
   const VERDICT_CHIP = { FABRICATED: "v-fab", VERIFIED: "v-ok", UNVERIFIABLE: "v-unk" };
   const STATUS_CHIP = { overruled: "s-ovr", "overruled in part": "s-ovr", caution: "s-cau", "good law": "s-good" };
+  // The real case to offer: one from the court the brief names, when there is one (as the Word redlining does).
+  const best = (g, c) => g.find((s) => c.court && s.court === c.court) || g[0];
   const kind = (c) => c.verdict === "FABRICATED" ? "fab" : c.verdict === "UNVERIFIABLE" ? "unk"
     : (c.status || "").startsWith("overruled") ? "ovr" : c.status === "caution" ? "cau" : "ok";
 
   // ---- try it: the checker, in the hero ----------------------------------------------------
   const form = $("try"), box = $("try-text"), asof = $("try-asof"), out = $("try-out"), go = $("try-go");
-  let last = null;
+  let last = null, checks = 0;
 
   async function check() {
     const text = box.value.trim();
     if (!text) { box.focus(); return; }
+    const mine = ++checks;  // a newer check stops this one's repair lookups
     go.disabled = true; go.textContent = "Checking…";
     const t0 = performance.now();
     try {
@@ -40,14 +43,21 @@
           <button type="button" class="btn ghost small" id="try-open">Open the full evidence →</button></div>
         ${rows ? `<ol class="tr-list">${rows}</ol>` : `<p class="hint">No case citations found in that text. Try a full cite like <i>467 U.S. 837</i>.</p>`}`;
       out.hidden = false;
-      d.citations.forEach((c, i) => {   // repairs follow the verdicts
-        if (c.verdict !== "FABRICATED" || !c.name) return;
-        fetch(`api/suggest?name=${encodeURIComponent(c.name)}`).then((r) => r.json()).then((g) => {
-          const li = out.querySelector(`.tr[data-i="${i}"]`);
-          if (li && g.length) li.insertAdjacentHTML("beforeend",
-            `<span class="item-fix">Did you mean ${esc(g[0].name)}, ${esc(g[0].cite)} (${esc(g[0].court)} ${esc(g[0].year)})?</span>`);
-        }).catch(() => {});
-      });
+      // Repairs follow the verdicts, one lookup at a time: the server answers one request at a time,
+      // so a check made next never waits behind a queue of them.
+      (async () => {
+        for (const [i, c] of d.citations.entries()) {
+          if (mine !== checks) return;
+          if (c.verdict !== "FABRICATED" || !c.name) continue;
+          try {
+            const g = await fetch(`api/suggest?name=${encodeURIComponent(c.name)}`).then((r) => r.json());
+            const li = mine === checks && out.querySelector(`.tr[data-i="${i}"]`);
+            const r = g.length && best(g, c);
+            if (li && r) li.insertAdjacentHTML("beforeend",
+              `<span class="item-fix">Did you mean ${esc(r.name)}, ${esc(r.cite)} (${esc(r.court)} ${esc(r.year)})?</span>`);
+          } catch (_) { /* a repair is a bonus: the verdict stands without it */ }
+        }
+      })();
     } catch (e) {
       out.innerHTML = `<p class="warn">${esc(e.message && e.message !== "Failed to fetch" ? e.message
         : "The checker isn't reachable from this page. Clone the repo and run make run to check live.")}</p>`;
@@ -92,22 +102,50 @@
       if (c && c.verdict === "FABRICATED") { $("varghese").textContent = c.reason; $("live").classList.add("on"); }
     }).catch(() => {});
 
-  fetch("api/coverage").then((r) => (r.ok ? r.json() : Promise.reject())).then((c) => {
+  // The scale: the all-cases store's numbers from web/data/facts.json (written by scripts/site_facts.py),
+  // and the test count. When this server runs a smaller store, the note says so, with its live count.
+  const facts = fetch("static/data/facts.json").then((r) => (r.ok ? r.json() : Promise.reject()));
+  const showCases = (n) => {
+    document.querySelectorAll("[data-cases]").forEach((el) => (el.textContent = fmt(n)));
+    document.querySelectorAll("[data-cases-m]").forEach((el) => (el.textContent = (n / 1e6).toFixed(1)));
+  };
+  facts.then((f) => {
+    if (f.tests) $("box-tests").textContent = fmt(f.tests);
+    const a = f.all_cases || {};
+    if (a.cases) showCases(a.cases);
+    if (a.citations) $("sc-cites").textContent = fmt(a.citations);
+    if (a.reporters) $("sc-reps").textContent = fmt(a.reporters);
+    if (a.volumes) $("sc-vols").textContent = fmt(a.volumes);
+    if (a.first_year && a.last_year) {
+      $("sc-years").textContent = `${a.first_year}–${a.last_year}`;
+      $("sc-span").textContent = fmt(a.last_year - a.first_year);
+    }
+  }).catch(() => {});
+
+  Promise.all([fetch("api/coverage").then((r) => (r.ok ? r.json() : Promise.reject())), facts.catch(() => ({}))]).then(([c, f]) => {
     if (c.hosted) {
       $("eyebrow").textContent = "Built on Relate by Neo4j · hosted demo · install it to run on your own machine";
-      $("under").textContent = "Hosted demo: what you check is sent to this demo server. For client documents, run Redline on your own machine.";
+      $("lede-where").textContent = "here or on your own machine";
+      $("trust-where").textContent = "hosted demo: checked here, never stored";
     }
-    document.querySelectorAll("[data-cases]").forEach((el) => (el.textContent = fmt(c.cases)));
-    $("strip").textContent = `Relate directory store · read-only · ${fmt(c.cases)} cases · ${fmt(c.citations)} citations · ` +
-      `${fmt(c.overrulings)} overrulings · ` + (c.reporters.length > 6
-        ? `${c.reporters.length} reporters, ${Math.min(...c.reporters.map((r) => r.first_year))}–${Math.max(...c.reporters.map((r) => r.last_year))} · fabrication proofs: ${c.reporters.filter((r) => r.proves !== false).map((r) => r.abbr).join(", ")}`
-        : c.reporters.map((r) => `${r.abbr} ${r.first_year}–${r.last_year}${r.proves === false ? " (verification)" : ""}`).join(" · "));
+    const all = (f.all_cases || {}).cases;
+    if (!all) showCases(c.cases);
+    else if (c.cases < all) {
+      const note = document.createElement("span");
+      note.className = "sc-local";
+      note.textContent = ` This server is running a smaller store (${fmt(c.cases)} cases); make all-cases builds all of them.`;
+      $("scale-note").append(note);
+    }
   }).catch(() => {});
 
   fetch("static/data/replay.json").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => {
-    ["rt-caught", "rt-caught2"].forEach((id) => ($(id).textContent = d.caught));
-    ["rt-filings", "rt-filings2"].forEach((id) => ($(id).textContent = d.filings));
+    ["rt-caught", "rt-caught2"].forEach((id) => ($(id).textContent = fmt(d.caught)));
+    $("rt-filings").textContent = fmt(d.filings);
+    const fab = d.verdicts && d.verdicts.FABRICATED;
+    if (fab != null) ["rt-fab", "dec-fab"].forEach((id) => ($(id).textContent = fmt(fab)));
+    if (d.filings_in_database) $("pr-db").textContent = "≈" + fmt(Math.round(d.filings_in_database / 100) * 100);
   }).catch(() => {});
+
 
   // ---- the Chevron ripple: counters climb hop by hop, and dots fill each ring ----------------
   const HOPS = [5082, 18224, 58574];
@@ -162,4 +200,117 @@
       { threshold: 0.5 });
     io.observe($("ripple"));
   } else play();
+})();
+
+// ---- the sections after "Three verdicts": connect tabs, coverage grid ------------------------------
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => Number(n).toLocaleString("en-US");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Snippets name this server, wherever it is running.
+  if (/^https?:$/.test(location.protocol)) document.querySelectorAll("[data-site]").forEach((el) => (el.textContent = location.origin));
+
+  // Tabs: each tablist on the page on its own; click, or arrow keys along the strip.
+  const lists = [...document.querySelectorAll("[role=tablist]")].map((l) => [...l.querySelectorAll("[role=tab]")]);
+  function pick(tabs, t, focus) {
+    for (const x of tabs) {
+      const on = x === t;
+      x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1;
+      $(x.getAttribute("aria-controls")).hidden = !on;
+    }
+    if (focus) t.focus();
+  }
+  lists.forEach((tabs) => tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(tabs, t));
+    t.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); pick(tabs, tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  }));
+  // #markup, #lens and #connect (nav links, older links) open their tab, then scroll to it.
+  function openFromHash() {
+    const id = location.hash.slice(1);
+    const tab = id && document.querySelector(`[role=tab][aria-controls="${CSS.escape(id)}"]`);
+    if (!tab) return;
+    pick(lists.find((l) => l.includes(tab)), tab);
+    $(id).closest("section").scrollIntoView();
+  }
+  addEventListener("hashchange", openFromHash);
+  openFromHash();
+
+  // The planner cliff from relatedb/relate#1163 (Relate 1.5.0, medians): one pattern vs split at WITH,
+  // and the speed-up the issue reports (from unrounded timings, so it differs slightly from a / b).
+  const CLIFF = [[50000, 19.48, 0.08, 231], [200000, 72.79, 0.06, 1219], [450000, 160.00, 0.09, 1739]];
+  const cliff = $("cliff-r");
+  if (cliff) {
+    const max = Math.max(...CLIFF.map((c) => c[1]));
+    const show = () => {
+      const [n, a, b, x] = CLIFF[+cliff.value];
+      $("cliff-n").textContent = `${fmt(n)} cases`;
+      $("cliff-a").style.width = `${(a / max) * 100}%`;
+      $("cliff-b").style.width = `${(b / max) * 100}%`;
+      $("cliff-av").textContent = `${a.toFixed(2)} ms`;
+      $("cliff-bv").textContent = `${b.toFixed(2)} ms`;
+      $("cliff-x").textContent = `${fmt(x)}×`;
+    };
+    cliff.addEventListener("input", show);
+    show();
+  }
+
+  document.querySelectorAll(".snip .copy").forEach((b) => b.addEventListener("click", async () => {
+    const text = b.parentElement.querySelector("pre").textContent;
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {   // no clipboard API (plain http on another host): select it for Ctrl+C
+      const r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector("pre"));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      b.textContent = "Selected"; return;
+    }
+    b.textContent = "Copied"; b.classList.add("done");
+    setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1600);
+  }));
+
+  // Coverage: every reporter in the store, grouped Federal / State.
+  // Reporters CAP lists under the U.S. jurisdiction alone (data/reporters_all.json) count as federal.
+  const FEDERAL = new Set(["Alaska Fed.", "B.R.", "B.T.A.", "C.C.P.A.", "C.M.A.", "Cl. Ct.", "Ct. Cl.", "Ct. Cust.",
+    "Ct. Int'l Trade", "Cust. Ct.", "D. Haw.", "D.C.", "E.D. Pa.", "F.", "F. App'x", "F. Cas.", "F. Supp.", "F. Supp. 2d",
+    "F. Supp. 3d", "F.2d", "F.3d", "F.R.D.", "Fed. Cl.", "L. Ed. 2d", "M.J.", "N. Mar. I. Commw.", "P.R. Fed.", "S. Ct.",
+    "T.C.", "U.S.", "Vet. App."]);
+  const isFederal = (r) => (r.jurisdiction ? r.jurisdiction === "federal" : FEDERAL.has(r.abbr));
+  const SHOW = 30;
+
+  function group(title, reps) {
+    if (!reps.length) return "";
+    const proves = reps.filter((r) => r.proves !== false).length;
+    const tile = (r, i) => {
+      const yrs = r.first_year ? `${r.first_year}–${r.last_year}` : `to ${r.last_year}`;
+      return `<li class="rep"${i >= SHOW ? " hidden" : ""} tabindex="0" title="${esc(r.name)}, ${esc(yrs)}">
+        <b>${esc(r.abbr)}</b>
+        <span class="badge${r.proves !== false ? " proves" : ""}">${r.proves !== false ? "proves fakes" : "verifies"}</span>
+        <span class="yrs" aria-hidden="true">${esc(yrs)}</span><span class="sr">${esc(r.name)}, ${esc(yrs)}</span></li>`;
+    };
+    return `<div class="cov-group">
+      <h3>${title} <span class="k">${fmt(reps.length)} reporter${reps.length === 1 ? "" : "s"}${proves ? ` · ${fmt(proves)} prove${proves === 1 ? "s" : ""} fakes` : ""}</span></h3>
+      <ul class="reps">${reps.map(tile).join("")}</ul>
+      ${reps.length > SHOW ? `<button type="button" class="btn ghost small cov-more" style="margin-top:14px">Show all ${fmt(reps.length)}</button>` : ""}
+    </div>`;
+  }
+
+  fetch("api/coverage").then((r) => (r.ok ? r.json() : Promise.reject())).then((c) => {
+    // biggest first, with the reporters that prove fabrication leading: U.S., F.3d, A.2d before Aik.
+    const reps = c.reporters.slice().sort((a, b) => ((b.proves !== false) - (a.proves !== false)) || ((b.volumes || 0) - (a.volumes || 0))
+      || a.abbr.localeCompare(b.abbr, "en", { numeric: true }));
+    const firsts = reps.map((r) => r.first_year).filter(Boolean), lasts = reps.map((r) => r.last_year).filter(Boolean);
+    $("cov-cases").textContent = fmt(c.cases);
+    $("cov-reps").textContent = fmt(reps.length);
+    $("cov-years").textContent = firsts.length ? `${Math.min(...firsts)}–${Math.max(...lasts)}` : "–";
+    $("cov-groups").innerHTML = group("Federal", reps.filter(isFederal)) + group("State", reps.filter((r) => !isFederal(r)));
+    $("cov-groups").querySelectorAll(".cov-more").forEach((b) => b.addEventListener("click", () => {
+      b.parentElement.querySelectorAll(".rep[hidden]").forEach((li) => (li.hidden = false));
+      b.remove();
+    }));
+  }).catch(() => {
+    $("cov-groups").innerHTML = `<p class="warn">Coverage comes live from the store. Run Redline (<code>make run</code>) to see every reporter it holds.</p>`;
+  });
 })();

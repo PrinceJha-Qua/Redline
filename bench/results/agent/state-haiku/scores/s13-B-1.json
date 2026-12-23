@@ -1,0 +1,75 @@
+{
+  "task": "s13",
+  "arm": "B",
+  "rep": 1,
+  "summary": {
+    "citations": 7,
+    "verified": 7,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "206 S.W.3d 572",
+      "name": "Mack Trucks, Inc. v. Tamez",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Mack Trucks, Inc. v. Tamez, 206 S.W.3d 572 (Tex. 2006). No overruling found in Redline's data.",
+      "case": "Mack Trucks, Inc. v. Tamez"
+    },
+    {
+      "text": "135 S.W.3d 598",
+      "name": "Ford Motor Co. v. Ridgway",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ford Motor Co. v. Ridgway, 135 S.W.3d 598 (Tex. 2004). No overruling found in Redline's data.",
+      "case": "Ford Motor Co. v. Ridgway"
+    },
+    {
+      "text": "953 S.W.2d 706",
+      "name": "Merrell Dow Pharms., Inc. v. Havner",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Merrell Dow Pharmaceuticals, Inc. v. Havner, 953 S.W.2d 706 (Tex. 1997). No overruling found in Redline's data.",
+      "case": "Merrell Dow Pharmaceuticals, Inc. v. Havner"
+    },
+    {
+      "text": "206 S.W.3d at 582",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Mack Trucks, Inc. v. Tamez, 206 S.W.3d 572 (Tex. 2006). No overruling found in Redline's data.",
+      "case": "Mack Trucks, Inc. v. Tamez"
+    },
+    {
+      "text": "321 S.W.3d 517",
+      "name": "Hahn v. Love",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hahn v. Love, 321 S.W.3d 517 (Tex. App. 2009). No overruling found in Redline's data.",
+      "case": "Hahn v. Love"
+    },
+    {
+      "text": "135 S.W.3d at 601",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ford Motor Co. v. Ridgway, 135 S.W.3d 598 (Tex. 2004). No overruling found in Redline's data.",
+      "case": "Ford Motor Co. v. Ridgway"
+    },
+    {
+      "text": "206 S.W.3d at 582",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Mack Trucks, Inc. v. Tamez, 206 S.W.3d 572 (Tex. 2006). No overruling found in Redline's data.",
+      "case": "Mack Trucks, Inc. v. Tamez"
+    }
+  ],
+  "judge": {},
+  "words": 617
+}

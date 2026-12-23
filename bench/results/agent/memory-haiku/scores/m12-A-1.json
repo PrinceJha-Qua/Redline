@@ -1,0 +1,116 @@
+{
+  "task": "m12",
+  "arm": "A",
+  "rep": 1,
+  "summary": {
+    "citations": 10,
+    "verified": 8,
+    "fabricated": 1,
+    "unverifiable": 1,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [
+    {
+      "text": "887 F.3d 703",
+      "name": "Davis v. Kentucky Finance Co. Retirement Plan",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 703 of 887 F.3d is inside Ramirez v. Sessions, 887 F.3d 693 (4th Cir. 2018), which runs from page 693 to 707. No case named Davis is in volume 887.",
+      "case": null,
+      "audit": {
+        "kind": "no such case in Redline's data",
+        "real": null
+      }
+    }
+  ],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "150 F.3d 609",
+      "name": "Wilkins v. Baptist Healthcare Sys., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wilkins v. Baptist Healthcare System, Inc., 150 F.3d 609 (6th Cir. 1998). No overruling found in Redline's data.",
+      "case": "Wilkins v. Baptist Healthcare System, Inc."
+    },
+    {
+      "text": "203 F.3d 926",
+      "name": "Shelby Cnty. Health Care Corp. v. S. Council of Indus. Workers Health & Welfare Tr. Fund",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Shelby County Health Care Corp. v. Southern Council of Industrial Workers Health & Welfare Trust Fund, 203 F.3d 926 (6th Cir. 2000). No overruling found in Redline's data.",
+      "case": "Shelby County Health Care Corp. v. Southern Council of Industrial Workers Health & Welfare Trust Fund"
+    },
+    {
+      "text": "538 U.S. 822",
+      "name": "Black & Decker Disability Plan v. Nord",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Black & Decker Disability Plan v. Nord, 538 U.S. 822 (2003). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+      "case": "Black & Decker Disability Plan v. Nord"
+    },
+    {
+      "text": "538 U.S. at 831",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Black & Decker Disability Plan v. Nord, 538 U.S. 822 (2003). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+      "case": "Black & Decker Disability Plan v. Nord"
+    },
+    {
+      "text": "315 F.3d 571",
+      "name": "Hackett v. Xerox Corp. Long-Term Disability Income Plan",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Redline's page map for volume 315 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume.",
+      "case": null
+    },
+    {
+      "text": "473 F.3d 613",
+      "name": "Elliott v. Metropolitan Life Insurance Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Elliott v. Metropolitan Life Insurance, 473 F.3d 613 (6th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Elliott v. Metropolitan Life Insurance"
+    },
+    {
+      "text": "887 F.3d 703",
+      "name": "Davis v. Kentucky Finance Co. Retirement Plan",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 703 of 887 F.3d is inside Ramirez v. Sessions, 887 F.3d 693 (4th Cir. 2018), which runs from page 693 to 707. No case named Davis is in volume 887.",
+      "case": null,
+      "audit": {
+        "kind": "no such case in Redline's data",
+        "real": null
+      }
+    },
+    {
+      "text": "554 U.S. 105",
+      "name": "Metro. Life Ins. Co. v. Glenn",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Metropolitan Life Insurance v. Glenn, 554 U.S. 105 (2008). No overruling found in Redline's data.",
+      "case": "Metropolitan Life Insurance v. Glenn"
+    },
+    {
+      "text": "409 F.3d 286",
+      "name": "Calvert v. Firstar Fin., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Calvert v. Firstar Finance, Inc., 409 F.3d 286 (6th Cir. 2005). No overruling found in Redline's data.",
+      "case": "Calvert v. Firstar Finance, Inc."
+    },
+    {
+      "text": "486 F.3d 157",
+      "name": "Cooper v. Life Ins. Co. of N. Am",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Cooper v. Life Insurance Co. of North America, 486 F.3d 157 (6th Cir. 2007). No overruling found in Redline's data.",
+      "case": "Cooper v. Life Insurance Co. of North America"
+    }
+  ],
+  "judge": {},
+  "words": 536
+}

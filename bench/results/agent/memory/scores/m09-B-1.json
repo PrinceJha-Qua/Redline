@@ -146,7 +146,7 @@
       "name": "In re TikTok, Inc",
       "verdict": "UNVERIFIABLE",
       "status": null,
-      "reason": "F.4th is outside Redline's data, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "reason": "F.4th (2021 onward) is newer than Redline's data, which ends with F.3d in 2019. Check this citation by hand.",
       "case": null
     },
     {
@@ -154,7 +154,7 @@
       "name": "",
       "verdict": "UNVERIFIABLE",
       "status": null,
-      "reason": "F.4th is outside Redline's data, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "reason": "F.4th (2021 onward) is newer than Redline's data, which ends with F.3d in 2019. Check this citation by hand.",
       "case": null
     }
   ],

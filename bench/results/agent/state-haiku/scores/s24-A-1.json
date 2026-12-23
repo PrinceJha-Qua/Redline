@@ -1,0 +1,51 @@
+{
+  "task": "s24",
+  "arm": "A",
+  "rep": 1,
+  "summary": {
+    "citations": 4,
+    "verified": 4,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "276 Ga. 683",
+      "name": "Cotton States Mut. Ins. Co. v. Brightman",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Cotton States Mutual Insurance v. Brightman, 276 Ga. 683 (Ga. 2003). No overruling found in Redline's data.",
+      "case": "Cotton States Mutual Insurance v. Brightman"
+    },
+    {
+      "text": "253 Ga. App. 199",
+      "name": "Thomas v. Atlanta Cas. Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Thomas v. Atlanta Casualty Co., 253 Ga. App. 199 (Ga. Ct. App. 2001). No overruling found in Redline's data.",
+      "case": "Thomas v. Atlanta Casualty Co."
+    },
+    {
+      "text": "290 Ga. App. 154",
+      "name": "Allstate Ins. Co. v. Sutton",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Allstate Insurance v. Sutton, 290 Ga. App. 154 (Ga. Ct. App. 2008). No overruling found in Redline's data.",
+      "case": "Allstate Insurance v. Sutton"
+    },
+    {
+      "text": "290 Ga. App. at 159",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Allstate Insurance v. Sutton, 290 Ga. App. 154 (Ga. Ct. App. 2008). No overruling found in Redline's data.",
+      "case": "Allstate Insurance v. Sutton"
+    }
+  ],
+  "judge": {},
+  "words": 604
+}

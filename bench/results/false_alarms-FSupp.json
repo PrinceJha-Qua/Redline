@@ -1,0 +1,2309 @@
+{
+  "reporter": "F. Supp.",
+  "prefix": "FSupp",
+  "slug": "f-supp",
+  "same_jurisdiction_slugs": [
+    "alaska-fed",
+    "br",
+    "bta",
+    "ccpa",
+    "cl-ct",
+    "cma",
+    "ct-cust",
+    "ct-intl-trade",
+    "cust-ct",
+    "d-haw",
+    "dc",
+    "ed-pa",
+    "f",
+    "f-appx",
+    "f-cas",
+    "f-supp-2d",
+    "f-supp-3d",
+    "f2d",
+    "f3d",
+    "fed-cl",
+    "frd",
+    "l-ed-2d",
+    "mj",
+    "n-mar-i-commw",
+    "pr-fed",
+    "s-ct",
+    "tc",
+    "us",
+    "vet-app"
+  ],
+  "min_decision_date": "1931-01-01",
+  "seed": 20261202,
+  "target_citations": 1500,
+  "opinions": 490,
+  "citations": 1501,
+  "verdicts": {
+    "FABRICATED": 225,
+    "VERIFIED": 1241,
+    "UNVERIFIABLE": 35
+  },
+  "fabricated": 225,
+  "fabricated_rate": 0.1499,
+  "by_problem": {
+    "series_not_in_print": 222,
+    "wrong_name": 2,
+    "inside_other_case": 1
+  },
+  "text_errors": 2,
+  "redline_errors": 223,
+  "redline_error_rate": 0.148568,
+  "seconds": 140.8,
+  "flagged": [
+    {
+      "opinion": "Boehm v. Chater, 969 F. Supp. (0031-01)",
+      "citation": "952 F.Supp. 561",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1996 F. Supp. citation cannot exist.",
+      "context": "ill find you disabled if you stopped using drugs or alcohol.” 20 C.F.R. §§ 404.1535(b)(1) and 416.935(b)(1); See Davis v. Chater, 952 F.Supp. 561, 567 (N.D.Ill.1996) (“In determining whether drug addiction ... is a",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Tompkins v. Cyr, 995 F. Supp. (0689-01)",
+      "citation": "982 F.Supp. 445",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1997 F. Supp. citation cannot exist.",
+      "context": "eficiency after the case is removed and fails to take corrective action. Foval, 841 F.2d at 130; McCampbell v. KPMG Peat Marwick, 982 F.Supp. 445, 447 n. 3 (N.D.Tex.1997) (Kaplan, M.J.). In addition, the pretrial or",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Mitchell v. Industrial Credit Corp., 898 F. Supp. (1518-01)",
+      "citation": "789 F.Supp. 720",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "for the sale of such insurance would then be authorized pursuant to the act. See Herndon v. ITT Consumer Financial Corp. et al., 789 F.Supp. 720 (W.D.N.C.1992) aff'd No. 92-1662, 1994 WL 20106 (4th Cir. Jan. 26, 19",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Duhn Oil Tool, Inc. v. Cooper Cameron Corp., 609 F. Supp. 2d (1090-01)",
+      "citation": "805 F.Supp. 549",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "lier issued patent. The district court correctly rejected that assertion. Duhn also cites Ristvedt-Johnson, Inc. v. Brandt, Inc., 805 F.Supp. 549, 556 (N.D.Ill.1992): [T]he unclean hands doctrine does not apply in t",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Slaven v. BP America, Inc., 786 F. Supp. (0853-01)",
+      "citation": "767 F.Supp. 1509",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "xxon Corp., No. CV 90-2184-RG, 1990 WL 180503 (C.D.Cal. July 27, 1990) (TA-PAA incorporated the Robins rule); In re Exxon Valdez, 767 F.Supp. 1509, 1515 (D.Alaska 1991) (TAPAA did preempt Robins ); In re Glacier Bay,",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Slaven v. BP America, Inc., 786 F. Supp. (0853-01)",
+      "citation": "746 F.Supp. 1379",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "ated the Robins rule); In re Exxon Valdez, 767 F.Supp. 1509, 1515 (D.Alaska 1991) (TAPAA did preempt Robins ); In re Glacier Bay, 746 F.Supp. 1379, 1384-86 (DAlaska 1990) (same). The Court is therefore convinced that",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Slaven v. BP America, Inc., 786 F. Supp. (0853-01)",
+      "citation": "767 F.Supp. 1509",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "nt district court cases have also held that Robins applies to general admiralty law in the Ninth Circuit. See In re Exxon Valdez, 767 F.Supp. 1509, 1511 (D.Alaska 1991); Benefiel v. Exxon, 1990 WL 180503 (C.D.Cal.199",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Townshend v. Hazelroth, 875 F. Supp. (1293-01)",
+      "citation": "738 F.Supp. 214",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "e evidence that would be sufficient to require submission of the issue to the jury. Lucas v. Lease-way Multi Transp. Serv., Inc., 738 F.Supp. 214, 217 (E.D.Mich.1990), aff'd, 929 F.2d 701 (6th Cir.1991). The evidenc",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Townshend v. Hazelroth, 875 F. Supp. (1293-01)",
+      "citation": "746 F.Supp. 671",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "do not have a constitutionally recognizable property interest in their continued employment. Bennett v. Marshall Public Library, 746 F.Supp. 671, 674 (W.D.Mich.1990). In the instant case, Townshend has not alleged",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Townshend v. Hazelroth, 875 F. Supp. (1293-01)",
+      "citation": "792 F.Supp. 1238",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "ue v. Windsor Locks Bd. of Fire Com’rs, 834 F.2d 54 (2nd Cir. 1987) (attempt to discharge employee); Green v. City of Montgomery, 792 F.Supp. 1238 (M.D.Ala.1992) (adverse employment actions); Mt. Healthy City Board o",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Townshend v. Hazelroth, 875 F. Supp. (1293-01)",
+      "citation": "748 F.Supp. 1329",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "er’s actions against an employee in retaliation against exercising his First Amendment rights. In Bennett v. Village of Oak Park, 748 F.Supp. 1329 (N.D.Ill.1990), police retaliated against a plaintiff’s exercise of f",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Moore v. Motor Coach Industries, Inc., 487 F. Supp. 2d (1003-01)",
+      "citation": "896 F.Supp. 786",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "ust consider the private interests of the parties as well as the public interest of the court. N. Shore Gas Co. v. Salomon, Inc., 896 F.Supp. 786, 791 (N.D.Ill.1995). The factors relevant to the parties’ private int",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Moore v. Motor Coach Industries, Inc., 487 F. Supp. 2d (1003-01)",
+      "citation": "889 F.Supp. 1052",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "f material events; (3) the convenience of the parties; and (4) the convenience of the witnesses. Coll. Craft Cos., Ltd. v. Perry, 889 F.Supp. 1052, 1054 (N.D.Ill.1995). The factors relevant to the public interest of",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Moore v. Motor Coach Industries, Inc., 487 F. Supp. 2d (1003-01)",
+      "citation": "738 F.Supp. 1195",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "heavily in favor of transfer and that transfer would not merely shift inconvenience from one party to another. Fink v. Declassis, 738 F.Supp. 1195, 1198 (N.D.Ill.1990). A. Plaintiffs Choice of Forum and Situs of Mate",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Moore v. Motor Coach Industries, Inc., 487 F. Supp. 2d (1003-01)",
+      "citation": "877 F.Supp. 1160",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "choice of forum is generally given substantial weight, particularly when it is the plaintiffs home forum. Vandeveld v. Christoph, 877 F.Supp. 1160, 1167 (N.D.Ill.1995). Unless the balance is strongly in favor of the",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Moore v. Motor Coach Industries, Inc., 487 F. Supp. 2d (1003-01)",
+      "citation": "994 F.Supp. 945",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1998 F. Supp. citation cannot exist.",
+      "context": "its employees so the convenience of those witnesses does not weigh in favor or against transfer. See FPC Corp. v. Uniplast, Inc., 994 F.Supp. 945, 947 (N.D.Ill.1998). In fact, MCI itself claims it would be more conv",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "In re Worlds of Wonder Securities Litigation, 814 F. Supp. (0850-01)",
+      "citation": "784 F.Supp. 1471",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "ck to disclose every bit of information that has some bearing on the issuer’s future earnings.” In re Verifone Securities Litig., 784 F.Supp. 1471, 1480 (N.D.Cal.1992). In a fraud on the market case, “[sjilence, abse",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "In re Worlds of Wonder Securities Litigation, 814 F. Supp. (0850-01)",
+      "citation": "789 F.Supp. 1489",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "enter where “overall pattern of conduct” inconsistent with bad faith); see also In re Software Toolworks, Inc. Securities Litig., 789 F.Supp. 1489, 1498-1500 (N.D.Cal.1992) (same). Plaintiffs base their claims under",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "In re Worlds of Wonder Securities Litigation, 814 F. Supp. (0850-01)",
+      "citation": "767 F.Supp. 633",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "on of the cases and arguments considered by the court before rendering its original decision,” Starr v. JCI Data Processing Inc., 767 F.Supp. 633, 635 (D.N.J.1991). The party moving for reconsideration must show mor",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "In re Worlds of Wonder Securities Litigation, 814 F. Supp. (0850-01)",
+      "citation": "793 F.Supp. 543",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "ogies as adopting the bespeaks caution doctrine as the law in the Ninth Circuit. See In re Donald Trump Casino Securities Litig., 793 F.Supp. 543, 551-52 (D.NJ.1992). . \"Professional investors, and most amateur inve",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "In re Worlds of Wonder Securities Litigation, 814 F. Supp. (0850-01)",
+      "citation": "784 F.Supp. 1471",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "imism of corporate executives, who have a personal stake in the future success of the company.” In re Verifone Securities Litig., 784 F.Supp. 1471, 1481 (N.D.Cal.1992) (citations omitted). . The Court in Basic, Inc.",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Hannon v. Beard, 524 F.3d (0275-01)",
+      "citation": "940 F.Supp. 9",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1996 F. Supp. citation cannot exist.",
+      "context": "eign states. See, e.g., Ibrahim v. Dist. of Columbia, 357 F.Supp.2d 187, 192-93 (D.D.C.2004); Meyer v. Federal Bureau of Prisons, 940 F.Supp. 9, 12 (D.D.C.1996); see also Hannon v. Beard, No. 02-1779 (D.D.C. Sept.",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Schmidt v. Safeway Inc., 864 F. Supp. (0991-01)",
+      "citation": "837 F.Supp. 1396",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "dual holds or desires. 42 U.S.C. § 12111(8). Alcoholism is a disability covered by the ADA. Mackey v. Cleveland State University, 837 F.Supp. 1396, 1411-12 (N.D.Ohio 1993); 29 C.F.R. Pt. 1630 App. (interpretive regul",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Hatco Corp. v. W.R. Grace & Co.-Conn., 849 F. Supp. (0987-01)",
+      "citation": "836 F.Supp. 1049",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "urrently pending before the Court are three motions for reconsideration of the Court’s Opinion — Hateo Corp. v. W.R. Grace & Co., 836 F.Supp. 1049 (D.N.J.1993) (the “Apportionment Opinion”), and the related Order dat",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Hatco Corp. v. W.R. Grace & Co.-Conn., 849 F. Supp. (0987-01)",
+      "citation": "760 F.Supp. 432",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": ", 101 (E.D.Va.1983)). Thus, a party “must show more than a disagreement with the court’s decision.” Panna v. Firstrust Sav. Bank, 760 F.Supp. 432, 435 (D.N.J.1991). A mere “recapitulation of the cases and arguments",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Hatco Corp. v. W.R. Grace & Co.-Conn., 849 F. Supp. (0987-01)",
+      "citation": "836 F.Supp. 1049",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "sponse cost allocated to PCB removal.” And it is further ORDERED that the Court’s Opinion, Hatco Corp. v. W.R. Grace & Co.-Conn., 836 F.Supp. 1049 (D.N.J.1993), should be amended as follows: (1) the two references to",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "LaVigna v. WABC Television, Inc., 159 F.R.D. (0432-01)",
+      "citation": "865 F.Supp. 934",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "he 1993 version of Rule 11 as it pertains to the measure of Rule 11 sanctions to be imposed. See Del Canto v. ITT Sheraton Corp., 865 F.Supp. 934, 939 (D.D.C.1994). I note that this holding is in accordance with the",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Cardona v. Corporate Planners, Inc., 895 F. Supp. (0026-01)",
+      "citation": "804 F.Supp. 564",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "literal language of the securities statutes only begins the analysis, it does not end it.” GBJ Corporation v. Sequa Corporation, 804 F.Supp. 564, 568 (S.D.N.Y.1992). The congressional purpose in defining the term ‘",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Cardona v. Corporate Planners, Inc., 895 F. Supp. (0026-01)",
+      "citation": "847 F.Supp. 236",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "As explained in Willco Kuwait (Trading) S.A.K. v. deSavary, 843 F.2d 618, 623 (1st Cir.1988) and in Estate of Soler v. Rodríguez, 847 F.Supp. 236, 239 (D.P.R.1994), in order to state a Rule 10b-5 cause of action, “a",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Castor v. United States, 883 F. Supp. (0344-01)",
+      "citation": "810 F.Supp. 689",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "rtality and an increase in serious irreversible, or incapacitating reversible, illness.... ” Metal Trades, Inc. v. United States, 810 F.Supp. 689, 698 (D.S.C.1992). Positive identification of asbestos cannot'be made",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Lappe v. American Honda Motor Co., 857 F. Supp. (0222-01)",
+      "citation": "734 F.Supp. 54",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "a case easy, expeditious, and inexpensive; and the interest of justice. Aquatic Amusement Assoc., Ltd. v. Walt Disney World Co., 734 F.Supp. 54, 56 (N.D.N.Y.1990) (quoting Vassallo v. Niedermeyer, 495 F.Supp. 757,",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Finkelstein v. United States, 943 F. Supp. (0425-01)",
+      "citation": "925 F.Supp. 261",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1996 F. Supp. citation cannot exist.",
+      "context": "is proper where the facts are undisputed”), cert. denied, 474 U.S. 1010, 106 S.Ct. 537, 88 L.Ed.2d 467 (1985); Estate of Reddert, 925 F.Supp. 261, 265 (D.N.J.1996). In addition, when the nonmoving party bears the bu",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Finkelstein v. United States, 943 F. Supp. (0425-01)",
+      "citation": "859 F.Supp. 1110",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "ted States, 81-1 U.S.T.C. ¶ 9298, 1980 WL 4730 (6th Cir.1981); Daniel, 454 F.2d at 1167 (6th Cir.1972); Stevens v. United States, 859 F.Supp. 1110, 1112 (W.D.Mich.1994). Accordingly, Ethel Finkelstein’s claim for the",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Finkelstein v. United States, 943 F. Supp. (0425-01)",
+      "citation": "768 F.Supp. 1522",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "d 949 (7th Cir.1992) (citing Stratmore v. United States, 463 F.2d 1195 (3d Cir.1972)); First Alabama Bank, N.A. v. United States, 768 F.Supp. 1522 (S.D.Ala.1991), affirmed 981 F.2d 1226 (1993).",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Traxler v. PPG Industries, Inc., 158 F. Supp. 3d (0607-01)",
+      "citation": "886 F.Supp. 1082",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "Indus., Inc., 2005 WL 3113450, at *8, 2005-Ohio-6207, (Ohio App. Dist., Nov. 22, 2005); Hadar v. Concordia Yacht Builders, Inc., 886 F.Supp. 1082, 1099-1100 (S.D.N.Y.1995); PDC Labs. Inc. v. Hach Co., No. 09-1110, 2",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Traxler v. PPG Industries, Inc., 158 F. Supp. 3d (0607-01)",
+      "citation": "903 F.Supp. 439",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "pp v. Takeuchi Mfg. Co. (U.S.) Ltd., No. C07-5446RJB, 2008 WL 4460268, at *11 (W.D.Wash. Oct. 2, 2008); Mastrangelo v. Howmedica, 903 F.Supp. 439, 443 n. 1 (E.D.N.Y.1995). In the instant case, Plaintiffs have failed",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Traxler v. PPG Industries, Inc., 158 F. Supp. 3d (0607-01)",
+      "citation": "944 F.Supp. 179",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1996 F. Supp. citation cannot exist.",
+      "context": "62A.2-715. . See also Demorato v. Carver Boat Corp., 304 Fed.Appx. 100, 102 (3d Cir.2008) (citing Roneker v. Kenworth Truck Co., 944 F.Supp. 179 (W.D.N.Y.1996)); Woolums v. National RV, 530 F.Supp.2d 691, 701 (M.D.",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Traxler v. PPG Industries, Inc., 158 F. Supp. 3d (0607-01)",
+      "citation": "983 F.Supp. 948",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1997 F. Supp. citation cannot exist.",
+      "context": "nc. v. Lewis Refrigeration Co., 556 F.2d 951, 955 (9th Cir.1977); Fiberglass Component Production, Inc. v. Reichhold Chem., Inc., 983 F.Supp. 948, 960 (D.Colo.1997); Lutz Farms v. Asgrow Seed Co., 948 F.2d 638, 646",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Traxler v. PPG Industries, Inc., 158 F. Supp. 3d (0607-01)",
+      "citation": "876 F.Supp. 91",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "ty requirement for cases involving personal injuries. See N.C. Gen. Stat. § 99B-2(b); AT&T Corp. v. Medical Review of N.C., Inc., 876 F.Supp. 91, 95 (E.D.N.C.1995). This case, however, does not involve personal inj",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Kohn v. GTE North, Inc., 754 F. Supp. (0563-01)",
+      "citation": "757 F.Supp. 848",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "ttached to defendant’s memo contra summary judgment. . See this Court’s previous Order in Boden v. Anaconda Minerals Co., et al., 757 F.Supp. 848, 852-53 (S.D.Ohio 1990).",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "5th Bedford Pines Apartments, Ltd. v. Brandon, 262 F. Supp. 2d (1369-01)",
+      "citation": "873 F.Supp. 663",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "e .... ” Lawrence, 919 F.2d at 1529 (quoting Williamson v. Tucker, 645 F.2d 404, 415 (5th Cir. May 1981)); Ivey v. United States, 873 F.Supp. 663, 668 (N.D.Ga.1995). Jurisdiction is inextricably intertwined with the",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "5th Bedford Pines Apartments, Ltd. v. Brandon, 262 F. Supp. 2d (1369-01)",
+      "citation": "732 F.Supp. 111",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "v.P. 12(b). However, documents attached to a complaint or referenced therein may be considered. Fed. Deposit Ins. Corp. v. Young, 732 F.Supp. 111, 113 (N.D.Ga.1990); see Fed.R.Civ.P. 10(c). The pleadings are constru",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "5th Bedford Pines Apartments, Ltd. v. Brandon, 262 F. Supp. 2d (1369-01)",
+      "citation": "774 F.Supp. 1033",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "ntrol and possession of the Secretary. Several courts have distinguished Industrial Indemnity on this basis. E.g., Fryar v. Kemp, 774 F.Supp. 1033, 1035 (W.D.La.1991). In Fryar, for example, the plaintiff had leased",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "5th Bedford Pines Apartments, Ltd. v. Brandon, 262 F. Supp. 2d (1369-01)",
+      "citation": "794 F.Supp. 1141",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "-96 (concluding plaintiffs were not third-party beneficiaries of HUD contract under § 1437d); Smith v. Wash. Heights Apts., Ltd., 794 F.Supp. 1141, 1144 (S.D.Fla.1992) (“The Court simply does not believe that the par",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "5th Bedford Pines Apartments, Ltd. v. Brandon, 262 F. Supp. 2d (1369-01)",
+      "citation": "792 F.Supp. 1566",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "neficiary for redress of the types of grievances raised in this case.”); Kingston Square Tenants Ass’n v. Tuskegee Gardens, Ltd., 792 F.Supp. 1566, 1573 (S.D.Fla.1992) (holding low-income tenants are not beneficiarie",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "5th Bedford Pines Apartments, Ltd. v. Brandon, 262 F. Supp. 2d (1369-01)",
+      "citation": "955 F.Supp. 1393",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1997 F. Supp. citation cannot exist.",
+      "context": "the contract’s terms. A third-party beneficiary can enforce a contract only as written. Deerman v. Fed. Home Loan Mortgage Corp., 955 F.Supp. 1393, 1405 (N.D.Ala.1997). The HAP Contract provides, “[t]he Government ha",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "5th Bedford Pines Apartments, Ltd. v. Brandon, 262 F. Supp. 2d (1369-01)",
+      "citation": "873 F.Supp. 663",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "2) is commonly known as the \"Big Tucker Act,” and grants jurisdiction in the U.S. Court of Federal Claims. Ivey v. United States, 873 F.Supp. 663, 670 n. 4 (N.D.Ga.1995). . Brandon does not argue that she has an imp",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "F.A.I. Electronics Corp. v. Chambers, 944 F. Supp. (0077-01)",
+      "citation": "781 F.Supp. 85",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "tricts that qualify for proper venue. Setco Enterprises Corp. v. Robbins, 19 F.3d 1278 (8th Cir.1994); VDI Technologies v. Price, 781 F.Supp. 85, 94 (D.N.H.1991). Thus, a court need not determine which district was",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "F.A.I. Electronics Corp. v. Chambers, 944 F. Supp. (0077-01)",
+      "citation": "776 F.Supp. 538",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "need not determine which district was the site of the most substantial events or omissions. Merchants National Bank v. Safrabank, 776 F.Supp. 538, 541 (D.Kan. 1991) (venue still proper in Kansas even though more of",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "F.A.I. Electronics Corp. v. Chambers, 944 F. Supp. (0077-01)",
+      "citation": "728 F.Supp. 818",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "y. 28 U.S.C. § 1404(a). The burden rests with the defendant to show that a transfer is warranted. Shipley Company, Inc. v. Clark, 728 F.Supp. 818, 822 (D.Mass.1990). The factors to be considered by a court in ruling",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United States v. Goudy, 836 F. Supp. (0516-01)",
+      "citation": "830 F.Supp. 1101",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "district court improperly instructed the jury on the issue of specific intent); United States v. 105,800 Shares of Common Stock, 830 F.Supp. 1101, 1123 (N.D.Ill.1993) (Section 1344 requires proof of a specific inten",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "St. Paul Mercury Insurance v. Lexington Insurance, 888 F. Supp. (1372-01)",
+      "citation": "775 F.Supp. 985",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "other insurance” clause, are to be considered part and parcel of the St. Paul policy. See Easter v. American Nat’l Fire Ins. Co., 775 F.Supp. 985, 992 (N.D.Tex.1991), aff'd without op., 966 F.2d 676 (5th Cir.1992);",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "St. Paul Mercury Insurance v. Lexington Insurance, 888 F. Supp. (1372-01)",
+      "citation": "857 F.Supp. 549",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "have had any cause of action against either Centennial or St. Paul. See Employers Nat’l Ins. Corp. v. General Accident Ins. Co., 857 F.Supp. 549 (S.D.Tex.1994) (Before an excess carrier can recover under a theory o",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "St. Paul Mercury Insurance v. Lexington Insurance, 888 F. Supp. (1372-01)",
+      "citation": "775 F.Supp. 985",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "s the excess insurer to the 'terms, conditions and exclusions' of the underlying policy.” Laster v. American Nat'l Fire Ins. Co., 775 F.Supp. 985, 992 (N.D.Tex.1991), aff'd without op., 966 F.2d 676 (5th Cir.1992).",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United States v. Ken International Co., 897 F. Supp. (0462-01)",
+      "citation": "854 F.Supp. 430",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "ration. Even present shareholders lack standing to bring writs of error coram nobis. See United States v. Allegheny Bottling Co., 854 F.Supp. 430, 435 (E.D.Va.1994). Mizuno, in his Response, asserts that he has stan",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Kadetsky v. Egg Harbor Township Board of Education, 164 F. Supp. 2d (0425-01)",
+      "citation": "963 F.Supp. 395",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1997 F. Supp. citation cannot exist.",
+      "context": "en the case calls for an interpretation of a state constitution. See Trump Hotels & Casino Resorts, Inc. v. Mirage Resorts, Inc., 963 F.Supp. 395, 408 (D.N.J.1997). The Third Circuit has adopted a conservative appro",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United Engineering & Forging v. United States, 779 F. Supp. (1375-01)",
+      "citation": "739 F.Supp. 1567",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "404 U.S. 244, 246, 92 S.Ct. 402, 404, 30 L.Ed.2d 413 (1971); Nuove Industrie Elettriche di Legnano v. United States, 14 CIT -, -, 739 F.Supp. 1567, 1568 (1990). The intervenor-defendant summarized its motion as follo",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United Engineering & Forging v. United States, 779 F. Supp. (1375-01)",
+      "citation": "735 F.Supp. 1066",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "h reviews or administrative determinations, citing cases like McKechnie Brothers (N.Z.) Ltd. v. U.S. Dep’t of Commerce, 14 CIT -, 735 F.Supp. 1066 (1990), Fabricas El Carmen, S.A. de C. V. v. United States, 12 CIT 12",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United Engineering & Forging v. United States, 779 F. Supp. (1375-01)",
+      "citation": "698 F.Supp. 275",
+      "problem": "wrong_name",
+      "reason": "698 F. Supp. 275 is Monsanto Co. v. United States, 698 F. Supp. 275 (Ct. Int'l Trade 1988), not the case named in the brief (\"v. United States, 12 CIT 937\").",
+      "context": "tnote omitted] This statement of the law is of continuing moment. For example, in Monsanto Com pany v. United States, 12 CIT 937, 698 F.Supp. 275 (1988), the court upheld ITA comparison of chlorinated derivatives of",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "698 F. Supp. 275 is Monsanto Co. v. United States in the store; OCR split 'Com pany' and parallel cite '12 CIT 937' intervened."
+    },
+    {
+      "opinion": "United Engineering & Forging v. United States, 779 F. Supp. (1375-01)",
+      "citation": "741 F.Supp. 947",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "their use differed in the domestic market from that in the foreign market. Kerr-McGee Chemical Corp. v. United States, 14 CIT -, 741 F.Supp. 947 (1990), affirmed agency equation of electrolytic manganese dioxide wi",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United Engineering & Forging v. United States, 779 F. Supp. (1375-01)",
+      "citation": "747 F.Supp. 726",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "linity, which meant different ultimate uses in the marketplace. In NTN Bearing Corporation of America v. United States, 14 CIT -, 747 F.Supp. 726 (1990), the court sustained ITA methodology adopted to weigh six crit",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United Engineering & Forging v. United States, 779 F. Supp. (1375-01)",
+      "citation": "746 F.Supp. 1093",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "c. v. United States, 11 CIT 668, 671 F.Supp. 31 (1987). See also The Budd Company, Wheel & Brake Div. v. United States, 14 CIT -, 746 F.Supp. 1093 (1990); Luciano Pisoni Fabbrica Accessori Instrumenti Musicali v. Uni",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United Engineering & Forging v. United States, 779 F. Supp. (1375-01)",
+      "citation": "746 F.Supp. 1108",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "isit on remand other issues will now enable the ITA to consider the point pressed. Cf. Koyo Seiko Co. v. United States, 14 CIT -, 746 F.Supp. 1108 (1990); Serampore Industries Pvt. Ltd. v. U.S. Dep’t of Commerce, 12",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United Engineering & Forging v. United States, 779 F. Supp. (1375-01)",
+      "citation": "771 F.Supp. 374",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "stinction between the less-than-fair-value investigation and assessment. See Brother Industries, Ltd. v. United States, 15 CIT -, 771 F.Supp. 374 (1991). The defendant also contends that, under “UEF’s theory, only m",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United Engineering & Forging v. United States, 779 F. Supp. (1375-01)",
+      "citation": "758 F.Supp. 1506",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "d States, 12 CIT 518, 522, 688 F.Supp. 639, 644 (1988), aff'd, supra. See also Iwatsu Electric Co. v. United States, 15 CIT -, -, 758 F.Supp. 1506, 1510 (1991); Sandvik AB v. United States, 13 CIT at -, 721 F.Supp. a",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United Engineering & Forging v. United States, 779 F. Supp. (1375-01)",
+      "citation": "746 F.Supp. 1093",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "it barely, if a lagged or daily rate is applied. . See, e.g., The Budd Company, Wheel & Brake Div. v. United States, 14 CIT -, -, 746 F.Supp. 1093, 1100-01 (1990); Amended Final Determination of Sales of Less Than Fa",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Burgos v. United States, 968 F. Supp. (0380-01)",
+      "citation": "847 F.Supp. 580",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "information. 21 U.S.C. § 851(e); United States v. Arango-Montoya, 61 F.3d 1331, 1336-38 (7th Cir.1995); United States v. Velasco, 847 F.Supp. 580, 582 (N.D.Ill.1994). Here, the government filed its information in 19",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "In re Subpoena to Huawei Technologies Co., 720 F. Supp. 2d (0969-01)",
+      "citation": "990 F.Supp. 581",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1998 F. Supp. citation cannot exist.",
+      "context": "tate law). The party seeking to effectuate service bears the burden of establishing the agency relationship. Chung v. Tarom, S.A, 990 F.Supp. 581, 583-84 (N.D.Ill.1998) (Gettleman, J.) (citing Akari Imeji Co. v. Qum",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "In re Subpoena to Huawei Technologies Co., 720 F. Supp. 2d (0969-01)",
+      "citation": "748 F.Supp. 588",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "relationship. Chung v. Tarom, S.A, 990 F.Supp. 581, 583-84 (N.D.Ill.1998) (Gettleman, J.) (citing Akari Imeji Co. v. Qume Corp., 748 F.Supp. 588, 591 (N.D.Ill.1990) (Norgle, J.) (citing Illinois law)). According to",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Sebastian Brown Productions, LLC v. Muzooka, Inc., 143 F. Supp. 3d (1026-01)",
+      "citation": "926 F.Supp. 948",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1996 F. Supp. citation cannot exist.",
+      "context": "endants in one broad allegation fails to satisfy [the] notice requirement of Rule 8(a)(2).” Gen-Probe, Inc. v. Amoco Corp., Inc., 926 F.Supp. 948, 961 (S.D.Cal.1996) (citing Gauvin v. Trombatore, 682 F.Supp. 1067, 1",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Powers v. United Health Plans of New England, Inc., 979 F. Supp. (0064-01)",
+      "citation": "900 F.Supp. 915",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "d. at *2-3. The Powers also cite a district court opinion in the Sixth Circuit, Reynolds v. Massachusetts Casualty Insurance Co., 900 F.Supp. 915 (E.D.Tenn.1995), rev’d on other grounds, 113 F.3d 1450 (6th Cir.1997)",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Powers v. United Health Plans of New England, Inc., 979 F. Supp. (0064-01)",
+      "citation": "818 F.Supp. 1556",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "nd the ERISA plan that gave rise to the right to convert.” Reynolds, 113 F.3d at 1453, quoting Mimbs v. Commercial Life Ins. Co., 818 F.Supp. 1556, 1562 (S.D.Ga.1993). The Sixth Circuit rejected any analogy between R",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Powers v. United Health Plans of New England, Inc., 979 F. Supp. (0064-01)",
+      "citation": "795 F.Supp. 374",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "an, and that ERISA applies to any claim arising under it. Id. at *2. See also Nechero v. Provident Life & Accident Insurance Co., 795 F.Supp. 374, 380 (D.N.M.1992) (a conversion policy mandated by COBRA was governed",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Powers v. United Health Plans of New England, Inc., 979 F. Supp. (0064-01)",
+      "citation": "798 F.Supp. 673",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "conversion policy and the ERISA plan that gave rise to the right to convert. But see Beal v. Jefferson-Pilot Life Insurance Co., 798 F.Supp. 673, 675 (S.D.AIa.1992) (finding conversion policy governed by ERISA beca",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Powers v. United Health Plans of New England, Inc., 979 F. Supp. (0064-01)",
+      "citation": "881 F.Supp. 233",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": ", membership in the employer’s ERISA plan by definition lapses. United also relies upon McCale v. Union Labor Life Insurance Co., 881 F.Supp. 233 (S.D.W.Va.1995) and Vaughn v. Owen Steel Co., Inc., 871 F.Supp. 247 (",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Powers v. United Health Plans of New England, Inc., 979 F. Supp. (0064-01)",
+      "citation": "871 F.Supp. 247",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "ed also relies upon McCale v. Union Labor Life Insurance Co., 881 F.Supp. 233 (S.D.W.Va.1995) and Vaughn v. Owen Steel Co., Inc., 871 F.Supp. 247 (D.S.C.1994), cases which follow Mimbs. The opinion in McCale is part",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Powers v. United Health Plans of New England, Inc., 979 F. Supp. (0064-01)",
+      "citation": "834 F.Supp. 46",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "ence afforded a party seeking to avoid summary judgment as they bear the burden of establishing jurisdiction. Palumbo v. Roberti, 834 F.Supp. 46, 50 (D.Mass.1993). .The parties do not dispute that Lisa Powers’ elig",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United States v. 5709 Hillingdon Road, Charlotte, N.C., 919 F. Supp. (0863-01)",
+      "citation": "830 F.Supp. 1101",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "981(a)(2). This Court has found two courts that appear to read the statute this way. See U.S. v. 105,800 Shares of Common Stock, 830 F.Supp. 1101, 1131 (N.D.Ill.1993) (innocent owner within the meaning of § 981(a)(2",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Dimitropoulos v. Painters Union District Council 9, 893 F. Supp. (0297-01)",
+      "citation": "793 F.Supp. 70",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "o discriminate against him, he would not have suffered adverse employment action. See Suttell v. Manufacturers Hanover Trust Co., 793 F.Supp. 70, 72 (S.D.N.Y.1992), citing, Pena v. Brattleboro Retreat, 702 F.2d 322",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Dong v. Smithsonian Institution, 943 F. Supp. (0069-01)",
+      "citation": "798 F.Supp. 22",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "by the Freedom of Information Act (FOIA), 5 U.S.C. 552, et seq., or the Privacy Act, 5 U.S.C. 552(a) (1994). In Cotton v. Adams, 798 F.Supp. 22 (D.D.C.1992), Judge Charles Richey of this District Court held that t",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Dong v. Smithsonian Institution, 943 F. Supp. (0069-01)",
+      "citation": "878 F.Supp. 244",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "tton v. Adams, that the Smithsonian is an agency within the meaning of FOIA and the Privacy Act. Dong v. Smithsonian Institution, 878 F.Supp. 244 (D.D.C.1995). II. Conclusions of Law Plaintiff’s claim against the Sm",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "German v. Federal Home Loan Mortgage Corp., 899 F. Supp. (1155-01)",
+      "citation": "885 F.Supp. 537",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "Federal Home Loan Mortgage Corp., 1994 WL 319154 (S.D.N.Y. June 28, 1994) (German I); German v. Federal Home Loan Mortgage Corp., 885 F.Supp. 537 (S.D.N.Y.1995) (German II or the “May Opinion”); German v. Federal Ho",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "German v. Federal Home Loan Mortgage Corp., 899 F. Supp. (1155-01)",
+      "citation": "896 F.Supp. 1385",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "Loan Mortgage Corp., 885 F.Supp. 537 (S.D.N.Y.1995) (German II or the “May Opinion”); German v. Federal Home Loan Mortgage Corp., 896 F.Supp. 1385 (S.D.N.Y.1995) (German III). A review of those facts and prior procee",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Maryland Casualty Co. v. Florida Atlantic Orthopedics, 771 F. Supp. 2d (1328-01)",
+      "citation": "787 F.Supp. 1424",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "r of law.” Northland Cas. Co. v. HBE Corp., 160 F.Supp.2d 1348, 1358 (M.D.Fla.2001); see also Nat’l Union Fire Ins. Co. v. Brown, 787 F.Supp. 1424, 1427 (S.D.Fla.1991) (insurer’s duty rests upon the legal effect of t",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Murphy Timber Co. v. Turner, 776 F. Supp. (0533-01)",
+      "citation": "736 F.Supp. 267",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "istrict Court.” Memorandum in Support of Motion to Transfer, p. 3. Cf. Region 8 Forest Serv. Timber Purchasers Council v. Alcock, 736 F.Supp. 267, 270-71 (N.D.Ga.1990) (“Plaintiffs’ carefully pled complaint does not",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Snyder v. City of Topeka, 884 F. Supp. (1504-01)",
+      "citation": "790 F.Supp. 256",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "n. “[Tjhese rules and regulations imply just cause is required for the city to terminate its employees.” Jones v. City of Topeka, 790 F.Supp. 256, 259 (D.Kan.1992). By implicitly limiting the City’s authority to rem",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Snyder v. City of Topeka, 884 F. Supp. (1504-01)",
+      "citation": "741 F.Supp. 879",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "ore the deprivation caused by the random and unauthorized act of a state employee.” Mason v. Board of Educ., School Disk No. 209, 741 F.Supp. 879, 882 (D.Kan.1990); see Winters v. Board of County Com’rs, 4 F.3d 848,",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Snyder v. City of Topeka, 884 F. Supp. (1504-01)",
+      "citation": "848 F.Supp. 938",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "termination cases, the State is typically in a position to provide pre-deprivation process. Anglemeyer v. Hamilton County Hosp., 848 F.Supp. 938, 940 (D.Kan. 1994); Mason, 741 F.Supp. at 882. There are no circumsta",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Snyder v. City of Topeka, 884 F. Supp. (1504-01)",
+      "citation": "782 F.Supp. 1507",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": ".’’); Anglemeyer v. Hamilton County Hosp., 848 F.Supp. at 941; Hartwick v. Board of Trustees of Johnson County Community College, 782 F.Supp. 1507, 1513-14 (D.Kan.1992). In such an instance, it does not matter that a",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Snyder v. City of Topeka, 884 F. Supp. (1504-01)",
+      "citation": "841 F.Supp. 1205",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "ld] so long as it is rationally related to furthering a legitimate governmental interest.’ ” Parks v. City of Warner Robins, Ga., 841 F.Supp. 1205, 1213 (M.D.Ga. 1994) (quoting Henderson v. Scientific-Atlanta, Inc.,",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Philippeaux v. County of Nassau, 921 F. Supp. (1000-01)",
+      "citation": "838 F.Supp. 1328",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "s changes or to take other reasonable steps to ensure delivery of the notice to his current address); Roush v. Kartridge Pak Co., 838 F.Supp. 1328, 1335 (S.D.Iowa 1993) (employing presumption that right-to-sue letter",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Philippeaux v. County of Nassau, 921 F. Supp. (1000-01)",
+      "citation": "886 F.Supp. 260",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "ated on the basis of an unlawful motive. See id., 509 U.S. at 510-11, 113 S.Ct. at 2749; Pearlstein v. Staten Island Univ. Hosp., 886 F.Supp. 260, 265-66 (E.D.N.Y.1995); Williams v. Port Auth., 880 F.Supp. 980, 989-",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Philippeaux v. County of Nassau, 921 F. Supp. (1000-01)",
+      "citation": "880 F.Supp. 980",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "0-11, 113 S.Ct. at 2749; Pearlstein v. Staten Island Univ. Hosp., 886 F.Supp. 260, 265-66 (E.D.N.Y.1995); Williams v. Port Auth., 880 F.Supp. 980, 989-90 (E.D.N.Y.1995). Having set forth the governing analysis, the",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "738 F.Supp. 98",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "med. See, e.g., Morin v. Trupin, 711 F.Supp. 97 (S.D.N.Y.1989); Morin v. Trupin, 728 F.Supp. 952 (S.D.N.Y.1989); Morin v. Trupin, 738 F.Supp. 98 (S.D.N.Y.1990); Morin v. Trupin, 747 F.Supp. 1051 (S.D.N.Y.1990); Mor",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "747 F.Supp. 1051",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "(S.D.N.Y.1989); Morin v. Trupin, 728 F.Supp. 952 (S.D.N.Y.1989); Morin v. Trupin, 738 F.Supp. 98 (S.D.N.Y.1990); Morin v. Trupin, 747 F.Supp. 1051 (S.D.N.Y.1990); Morin v. Trupin, 778 F.Supp. 711 (S.D.N.Y. 1991); Mor",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "778 F.Supp. 711",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "S.D.N.Y.1989); Morin v. Trupin, 738 F.Supp. 98 (S.D.N.Y.1990); Morin v. Trupin, 747 F.Supp. 1051 (S.D.N.Y.1990); Morin v. Trupin, 778 F.Supp. 711 (S.D.N.Y. 1991); Morin v. Trupin, 799 F.Supp. 342 (S.D.N.Y.1992); Mor",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "799 F.Supp. 342",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "D.N.Y.1990); Morin v. Trupin, 747 F.Supp. 1051 (S.D.N.Y.1990); Morin v. Trupin, 778 F.Supp. 711 (S.D.N.Y. 1991); Morin v. Trupin, 799 F.Supp. 342 (S.D.N.Y.1992); Morin v. Trupin, 832 F.Supp. 93 (S.D.N.Y.1993); see a",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "832 F.Supp. 93",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": ".D.N.Y.1990); Morin v. Trupin, 778 F.Supp. 711 (S.D.N.Y. 1991); Morin v. Trupin, 799 F.Supp. 342 (S.D.N.Y.1992); Morin v. Trupin, 832 F.Supp. 93 (S.D.N.Y.1993); see also Ahmed v. Trupin, 781 F.Supp. 1017 (S.D.N.Y.1",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "781 F.Supp. 1017",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "1991); Morin v. Trupin, 799 F.Supp. 342 (S.D.N.Y.1992); Morin v. Trupin, 832 F.Supp. 93 (S.D.N.Y.1993); see also Ahmed v. Trupin, 781 F.Supp. 1017 (S.D.N.Y.1992); Ahmed v. Trupin, 809 F.Supp. 1100 (S.D.N.Y.1993); Aqu",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "809 F.Supp. 1100",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "992); Morin v. Trupin, 832 F.Supp. 93 (S.D.N.Y.1993); see also Ahmed v. Trupin, 781 F.Supp. 1017 (S.D.N.Y.1992); Ahmed v. Trupin, 809 F.Supp. 1100 (S.D.N.Y.1993); Aquino v. Trupin, 833 F.Supp. 336 (S.D.N.Y.1993). Arg",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "833 F.Supp. 336",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "); see also Ahmed v. Trupin, 781 F.Supp. 1017 (S.D.N.Y.1992); Ahmed v. Trupin, 809 F.Supp. 1100 (S.D.N.Y.1993); Aquino v. Trupin, 833 F.Supp. 336 (S.D.N.Y.1993). Argument on the present motions was heard on Septembe",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "771 F.Supp. 632",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "n a Fourth Amended Complaint. This Court considered an analogous motion in Journal Publishing Co. v. American Home Assurance Co., 771 F.Supp. 632 (S.D.N.Y.1991). In that case, after denying cross motions for summary",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "747 F.Supp. 922",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "aider and abettor of two predicate acts can be civilly liable under RICO.” Department of Economic Dev. v. Arthur Andersen & Co., 747 F.Supp. 922 (S.D.N.Y.1990) (quoting Petro-Tech, Inc. v. Western Co. of N. Am., 82",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "812 F.Supp. 1175",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "iding and abetting liability under RICO], all of RICO’s other requirements must be met”); Downing v. Halliburton & Assocs., Inc., 812 F.Supp. 1175, 1182 (M.D.Ala.1993) (“In order to establish aider and abetter liabil",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "773 F.Supp. 342",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "against all of the aiding and abetting defendants. Perez-Rubio, 718 F.Supp. at 242. In In re Sahlen & Assocs., Inc. Secs. Litig., 773 F.Supp. 342 (S.D.Fla.1991), the Southern District of Florida considered a motion",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "832 F.Supp. 93",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "endants had acquired or maintained an interest in any enterprise through a pattern of racketeering activity. See Morin v. Trupin, 832 F.Supp. 93, 98-99 (S.D.N.Y.1993). The second claim of the Fourth Amended Complai",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "774 F.Supp. 129",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "alleging that the defendant aided and abetted the requisite predicate acts. See, e.g., Browning Ave. Realty Corp. v. Rosenshein, 774 F.Supp. 129, 136-37 (S.D.N.Y.1991); United States v. District Council, 778 F.Supp",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "778 F.Supp. 738",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": ". See, e.g., Browning Ave. Realty Corp. v. Rosenshein, 774 F.Supp. 129, 136-37 (S.D.N.Y.1991); United States v. District Council, 778 F.Supp. 738 (S.D.N.Y.1991). In Perez-Rubio v. Wyckoff, 718 F.Supp. 217 (S.D.N.Y.1",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "823 F.Supp. 209",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "iew that ‘almost any involvement in the affairs of an enterprise’ [would state a claim].” Amalgamated, Bank of New York v. Marsh, 823 F.Supp. 209, 219, (S.D.N.Y.1993) (holding Reves standard narrower than existing S",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "820 F.Supp. 794",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "1962(c), but rather in reliance upon the “outsiders” provisions, subsections (a) and (b). Id.; see also United States v. Altman, 820 F.Supp. 794, 795-96 (S.D.N.Y.1993) (dismissing criminal RICO count on the basis o",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "832 F.Supp. 585",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "ctivities without risking liability under Section 1962(c). In Biofeedtrac, Inc. v. Kolinor Optical Enters. & Consultants, S.R.L., 832 F.Supp. 585 (E.D.N.Y.1993), the Eastern District of New York granted a summary ju",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "822 F.Supp. 1303",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "t ultimately benefit the enterprise does not mean that one becomes liable under RICO as a result”); Sassoon v. Altgeld, 777 Inc., 822 F.Supp. 1303 (N.D.Ill.1993) (citing Reves to hold that attorneys’ drafting of limi",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "820 F.Supp. 179",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "ip did not constitute operation or management of enterprise that would support liability under Section 1962(c)); Gilmore v. Berg, 820 F.Supp. 179, 183 (D.N.J.1993) (attorney who prepared false private placement memo",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "747 F.Supp. 1051",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "scope of the enterprise and knowingly agreed to further its affairs through the commission of various offenses.” Morin v. Trupin, 747 F.Supp. 1051, 1067 (S.D.N.Y.1990); see also United States v. Rastelli, 870 F.2d 82",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "779 F.Supp. 276",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "6 F.2d 913, 921 (2d Cir.), cert. denied, 469 U.S. 831, 105 S.Ct. 118, 83 L.Ed.2d 60 (1984); Zaro Licensing, Inc. v. Cinmar, Inc., 779 F.Supp. 276, 283-84 (S.D.N.Y.1991); Browning Ave. Realty Corp. v. Rosenshein, 774",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "774 F.Supp. 129",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "0 (1984); Zaro Licensing, Inc. v. Cinmar, Inc., 779 F.Supp. 276, 283-84 (S.D.N.Y.1991); Browning Ave. Realty Corp. v. Rosenshein, 774 F.Supp. 129, 141 (S.D.N.Y.1991). The Plaintiffs claim that they recently obtained",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Morin v. Trupin, 835 F. Supp. (0126-01)",
+      "citation": "833 F.Supp. 336",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "ons rectify the earlier problems with the 1962(d) conspiracy allegations in the previous Alberti complaints. In Aquino v. Trupin, 833 F.Supp. 336 (S.D.N.Y.1993), this Court held that a Trupin-sired limited partnersh",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Caplan v. International Fidelity Insurance, 885 F. Supp. (0175-01)",
+      "citation": "843 F.Supp. 981",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "conclusory fashion. An allegation of a generalized “conspiracy” is not sufficient. See Loftus v. Southeastern Pa. Transp. Auth., 843 F.Supp. 981, 987 (E.D.Pa.1994) (“WhHe the pleading standard under Rule 8 is a Hbe",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Caplan v. International Fidelity Insurance, 885 F. Supp. (0175-01)",
+      "citation": "841 F.Supp. 825",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "at IFIC knew severe emotional distress was certain or substantially certain to result. See, e.g., Piech v. Arthur Andersen & Co., 841 F.Supp. 825, 832 (N.D.Ill.1994); Morgan, 268 N.J.Super. at 354, 633 A.2d at 993.",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Grossman v. Novell, Inc., 909 F. Supp. (0845-01)",
+      "citation": "804 F.Supp. 1368",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "d be “another blowout winner” was no more than a statement of corporate optimism. See In re Storage Technology Corp. Sec. Litig., 804 F.Supp. 1368, 1372 (D.Colo.1992). Because the defendants’ statements as alleged in",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Grossman v. Novell, Inc., 909 F. Supp. (0845-01)",
+      "citation": "823 F.Supp. 866",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "arnings. See, e.g., In re Convergent Technologies Sec. Litig., 948 F.2d 507, 516 (9th Cir.1991); In re Exabyte Corp. Sec. Litig., 823 F.Supp. 866, 870 (D.Colo.1993). Therefore Grossman has failed to state a claim ag",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Grossman v. Novell, Inc., 909 F. Supp. (0845-01)",
+      "citation": "851 F.Supp. 412",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "eceived him; otherwise, a plaintiff could allege fraud simply by making conclusory assertions about a defendant’s state of mind.” 851 F.Supp. 412, 415 (D.Utah 1994). Oppenheimer requires “ ‘detailed statements’ of t",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Grossman v. Novell, Inc., 909 F. Supp. (0845-01)",
+      "citation": "851 F.Supp. 412",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "sory assertions about a defendant’s state of mind,” which is impermissible for the reasons stated in Oppenheimer v. Novell, Inc., 851 F.Supp. 412, 415 (D.Utah 1994). Finally, Grossman’s bare allegation that the defe",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Grossman v. Novell, Inc., 909 F. Supp. (0845-01)",
+      "citation": "863 F.Supp. 1511",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "ice so requires, a court may refuse to allow amendment where “the proposed changes would be futile.” Reagan v. Bankers Trust Co., 863 F.Supp. 1511, 1518 (D.Utah 1994) (quoting New Beckley Min. Corp. v. International",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Grossman v. Novell, Inc., 909 F. Supp. (0845-01)",
+      "citation": "794 F.Supp. 1265",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "s were mislead about the potential impact of the Word-Perfect merger. See Pompano-Windy City Partners Ltd. v. Bear Stearns & Co., 794 F.Supp. 1265, 1291 (S.D.N.Y.1992) (dismissing securities complaint with prejudice",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Gilmore v. Berg, 807 F. Supp. (1176-01)",
+      "citation": "761 F.Supp. 358",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "s. The issue what limitation period applies to Plaintiffs’ 10b-5 claims was next addressed in April of 1991. See Gilmore v. Berg, 761 F.Supp. 358 (D.N.J.1991). Several Defendants had moved for summary judgment, argu",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Gilmore v. Berg, 807 F. Supp. (1176-01)",
+      "citation": "761 F.Supp. 358",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "iod established in Data Access should be applied retroactively in this case to bar Plaintiffs’ 10b-5 claims. See Gilmore v. Berg, 761 F.Supp. 358, 364-67 (D.N.J.1991). Under the law in this Circuit as it existed at",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Gilmore v. Berg, 807 F. Supp. (1176-01)",
+      "citation": "789 F.Supp. 231",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "v. Home-Stake Prod. Co., 977 F.2d 1533 (10th Cir.1992) (finding section 27A constitutional) with Plant v. Spendthrift Farm, Inc., 789 F.Supp. 231 (E.D.Ky.1992) and In re Brichard Sec. Litig., 788 F.Supp. 1098 (N.D.C",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Gilmore v. Berg, 807 F. Supp. (1176-01)",
+      "citation": "788 F.Supp. 1098",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "g section 27A constitutional) with Plant v. Spendthrift Farm, Inc., 789 F.Supp. 231 (E.D.Ky.1992) and In re Brichard Sec. Litig., 788 F.Supp. 1098 (N.D.Cal.1992) (finding section 27A unconstitutional). That difficult",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Frehling Enterprises, Inc. v. International Select Group, Inc., 994 F. Supp. (1443-01)",
+      "citation": "778 F.Supp. 1206",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "benefit, it may be sufficient to weigh this factor in favor of a finding of likelihood of confusion. Levi Strauss & Co. v. Diaz, 778 F.Supp. 1206, 1208 (S.D.Fla.1991). Plaintiff points out, however, that Defendant a",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Poly Software International, Inc. v. Yu Su, 880 F. Supp. (1487-01)",
+      "citation": "857 F.Supp. 1474",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "the Utah Rules of Professional Conduct, as revised and amended and as interpreted by this court.” See Parkinson v. Phonex Corp., 857 F.Supp. 1474, 1475 (D.Utah 1994). Additionally, “because motions to disqualify cou",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Poly Software International, Inc. v. Yu Su, 880 F. Supp. (1487-01)",
+      "citation": "857 F.Supp. 1474",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "ue to be determined in the context of litigation is whether the alleged misconduct taints the lawsuit” Parkinson v. Phonex Corp., 857 F.Supp. 1474, 1476 (D.Utah 1994). In this casé, Broadbent' received a significant",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United States v. Pownall, 65 F. Supp. (0147-01)",
+      "citation": "47 F.Supp. 943",
+      "problem": "inside_other_case",
+      "reason": "Page 943 of 47 F. Supp. is inside National Broadcasting Co., Inc. v. United States, 47 F. Supp. 940 (S.D.N.Y. 1942), which runs from page 940 to 947. No case matching \"United States v. Anderson, D.C.Calif., 1942\" is in volume 47.",
+      "context": "not only a finished product, but also materials held available for its construction. United States v. Anderson, D.C.Calif., 1942, 47 F.Supp. 943. The aim of the Congress, of course, is apparent. As many implements",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "47 F. Supp. 940-947 is National Broadcasting Co. v. United States; no United States v. Anderson in F. Supp. vol. 47."
+    },
+    {
+      "opinion": "United States v. Pennsylvania, 863 F. Supp. (0217-01)",
+      "citation": "798 F.Supp. 483",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "ion of Judge McCalla denying the defendants’ motion to dismiss or for summary judgment in the case of United States v. Tennessee, 798 F.Supp. 483 (W-D.Tenn.1992), the case discussed in footnote 1 of this Memorandum.",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Quaciari v. Allstate Insurance, 998 F. Supp. (0578-01)",
+      "citation": "949 F.Supp. 353",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1997 F. Supp. citation cannot exist.",
+      "context": "he court determining, as a matter of law, that the insurer had a reasonable basis for its actions. See, e.g., Jung v. Nationwide, 949 F.Supp. 353 (E.D.Pa.1997); Dearry v. Liberty Mutual, 1997 WL 129099 (E.D.Pa.); Le",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Quaciari v. Allstate Insurance, 998 F. Supp. (0578-01)",
+      "citation": "939 F.Supp. 1186",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1996 F. Supp. citation cannot exist.",
+      "context": ", e.g., Jung v. Nationwide, 949 F.Supp. 353 (E.D.Pa.1997); Dearry v. Liberty Mutual, 1997 WL 129099 (E.D.Pa.); Leo v. State Farm, 939 F.Supp. 1186 (E.D.Pa. 1996). . Although § 8371 refers to a court, plaintiff has a'",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Quaciari v. Allstate Insurance, 998 F. Supp. (0578-01)",
+      "citation": "882 F.Supp. 1468",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "he issue of punitive damages, if the action is heard in federal court. Younis Bros. & Co., Inc. v. Cigna Worldwide Insurance Co., 882 F.Supp. 1468 (E.D.Pa.\\1994). Claims for pre-judgment interest and attorney fées, o",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "M.H. v. New York City Department of Education, 685 F.3d (0217-01)",
+      "citation": "930 F.Supp. 83",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1996 F. Supp. citation cannot exist.",
+      "context": "It acts as “ ‘a safeguard against arbitrary or erroneous decisionmaking.’ ” Evans v. Bd. of Educ. of Rhinebeck Cent. Sch. Dist., 930 F.Supp. 83, 93 (S.D.N.Y.1996) (quoting Daniel R.R. v. State Bd. of Educ., 874 F.",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United States v. LaMacchia, 871 F. Supp. (0535-01)",
+      "citation": "739 F.Supp. 414",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "se computer software from other intangible property interests____” Government’s Memorandum at 13. But see United States v. Riggs, 739 F.Supp. 414, 422-423 (N.D.Ill.1990) (“As Dowling ... recognized, the copyright ho",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "MCI Telecommunications Corp. v. John Mezzalingua Associates, Inc., 921 F. Supp. (0936-01)",
+      "citation": "833 F.Supp. 962",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "garding payment of charges for services furnished to customers. American Tel. & Tel. Co. v. New York City Human Resources Admin., 833 F.Supp. 962, 977 (S.D.N.Y.1993). Because this action involves responsibility for",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "MCI Telecommunications Corp. v. John Mezzalingua Associates, Inc., 921 F. Supp. (0936-01)",
+      "citation": "798 F.Supp. 50",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "rge Production’s liability for fraudulently made telephone calls. See MCI Telecommunications Corp. v. Management Solutions, Inc., 798 F.Supp. 50, 52 (D.Me.1992), quoted in Human Resources, 833 F.Supp. at 974. The d",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Briggs v. Dalton, 939 F. Supp. (0753-01)",
+      "citation": "877 F.Supp. 508",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "tain military decisions are subject to judicial review, “‘[t]he federal courts do not sit to run the [Navy].’ ” Cooney v. Dalton, 877 F.Supp. 508, 511 (D.Haw.1995) (quoting Denton v. Sec’y of the Air Force, 483 F.2d",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "780 F.Supp. 1302",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "rt has inferred that the Act of 1991 applies to cases which were pending at the time of enactment. Stender v. Lucky Stores, Inc., 780 F.Supp. 1302 (N.D.Cal.1992) (“[T]he only interpretation of Section 402 that does n",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "778 F.Supp. 83",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "to contemplate that only plaintiffs who have not yet brought their actions are entitled to invoke the new Act. Van Meter v. Barr, 778 F.Supp. 83, 85 (D.D.C.1991). The Van Meter interpretation of section 102, like t",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "780 F.Supp. 1077",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "nt concerning the application of the Act, it took the initiative to state so specifically. See also Khandelwal v. Compuadd Corp., 780 F.Supp. 1077, (E.D.Vir.1992). A Car in Every Garage, a Chicken in Every Pot and Ev",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "779 F.Supp. 157",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "on,” to include in the statute itself a provision for either retroactive or prospective application. King v. Shelby Medical Ctr., 779 F.Supp. 157, 157 (N.D.Ala.1991). While such clarity would have spared many hours",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "778 F.Supp. 1126",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "ng the Act except its retroactivity. 137 Cong.Rec. S15, 483 (daily ed. Oct. 30, 1991). See Hansel v. Public Service Co. of Colo., 778 F.Supp. 1126 (D.Colo.1991). Republican senators and representatives lined up behin",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "779 F.Supp. 94",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "derstood that this case raises a matter of great national concern — remedying sexual discrimination. Mojica v. Gannett Co., Inc., 779 F.Supp. 94, 98 (N.D.Ill.1991). Because JOYNER can be viewed as a “private attorn",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "783 F.Supp. 1379",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "The undersigned recognizes that a different conclusion was reached in Jane Doe v. Bd. of County Comm’r, Palm Beach County, Fla., 783 F.Supp. 1379 (S.D.Fla.1992), wherein the Plaintiff sought to amend Title VII and 4",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "782 F.Supp. 74",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "ecisions hold that the Act should be applied retroactively. Bristow, 1992 WL 14262 (N.D.Ill.1992); Graham v. Bodine Electric Co., 782 F.Supp. 74 (N.D.Ill.1992); King, 779 F.Supp. 157 (N.D.Ala.1991); Stender, 780 F.",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "779 F.Supp. 157",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "applied retroactively. Bristow, 1992 WL 14262 (N.D.Ill.1992); Graham v. Bodine Electric Co., 782 F.Supp. 74 (N.D.Ill.1992); King, 779 F.Supp. 157 (N.D.Ala.1991); Stender, 780 F.Supp. 1302 (N.D.Cal.1991); Mojica, 779",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "780 F.Supp. 1302",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "4262 (N.D.Ill.1992); Graham v. Bodine Electric Co., 782 F.Supp. 74 (N.D.Ill.1992); King, 779 F.Supp. 157 (N.D.Ala.1991); Stender, 780 F.Supp. 1302 (N.D.Cal.1991); Mojica, 779 F.Supp. 94 (N.D.Ill.1991); LaCour v. Harr",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "779 F.Supp. 94",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "ctric Co., 782 F.Supp. 74 (N.D.Ill.1992); King, 779 F.Supp. 157 (N.D.Ala.1991); Stender, 780 F.Supp. 1302 (N.D.Cal.1991); Mojica, 779 F.Supp. 94 (N.D.Ill.1991); LaCour v. Harris County, 57 FEP Cases (BNA) 622 (S.D.",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "783 F.Supp. at 1384",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "’l Bank, No. 90-3907, 1991 WL 274827 (E.D.Pa. Dec. 17, 1991). Eleven hold that the Act should be applied prospectively. Jane Doe, 783 F.Supp. at 1384 (S.D.Fla.1992); Williams v. Healthcare Serv. Group, Inc., No. 87-8659",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "780 F.Supp. 1077",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "783 F.Supp. at 1384 (S.D.Fla.1992); Williams v. Healthcare Serv. Group, Inc., No. 87-8659-CIV-ZLOCH (S.D.Fla.1992); Khan-delwal, 780 F.Supp. 1077 (E.D.Va.1992); Johnson v. Rice, No. 2:85-CV-1318, 1992 WL 16284, 1992",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "780 F.Supp. 202",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "of Commerce, No. 82-3020, 1992 WL 10509, 1992 U.S.Dist. LEXIS 147 (D.D.C. Jan. 10, 1992); Sorlucco v. New York City Police Dept., 780 F.Supp. 202 (S.D.N.Y.1992); Hansel, 778 F.Supp. 1126; Van Meter, 778 F.Supp. 83 (",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "778 F.Supp. 83",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "D.C. Jan. 10, 1992); Sorlucco v. New York City Police Dept., 780 F.Supp. 202 (S.D.N.Y.1992); Hansel, 778 F.Supp. 1126; Van Meter, 778 F.Supp. 83 (D.D.C.1991); Alexander v. AMP, Inc., 57 FEP Cases (BNA) 768 (W.D.Pen",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joyner v. Monier Roof Tile, Inc., 784 F. Supp. (0872-01)",
+      "citation": "782 F.Supp. 74",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "has applied Bradley in the context of a section 1981 action, only to reach an opposite conclusion. Graham v. Bodine Electric Co., 782 F.Supp. 74 (N.D.Ill.1992). . In addition, a Magistrate Judge in the Northern Dis",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Roy v. County of Lexington, 141 F.3d (0533-01)",
+      "citation": "928 F.Supp. 1406",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1996 F. Supp. citation cannot exist.",
+      "context": "ity under the Act, the County’s good faith precluded an award of liquidated damages to the employees. Roy v. County of Lexington, 928 F.Supp. 1406 (D.S.C.1996). Both sides appeal, contesting these and related issues.",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Roy v. County of Lexington, 141 F.3d (0533-01)",
+      "citation": "948 F.Supp. 529",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1996 F. Supp. citation cannot exist.",
+      "context": "k issue, holding that the County could employ the fluctuating workweek method in light of Bailey. See Roy v. County of Lexington, 948 F.Supp. 529 (D.S.C.1996). The district court then referred the case to a special",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Roy v. County of Lexington, 141 F.3d (0533-01)",
+      "citation": "869 F.Supp. 369",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "d calls. See Reich, 121 F.3d at 65; Kohlheim v. Glynn County, 915 F.2d 1473, 1477 (11th Cir.1990); Rotondo v. City of Georgetown, 869 F.Supp. 369, 375 (D.S.C. 1994). This reliance is misplaced. The employers in each",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Concrete Works of Colorado, Inc. v. City & County of Denver, 823 F. Supp. (0821-01)",
+      "citation": "743 F.Supp. 977",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "ed no injury attributable to a preference accorded minority subcontractors. Cf. Harrison & Burrowes Bridge Constructors v. Cuomo, 743 F.Supp. 977 (N.D.N.Y.1990) (finding monetary losses and threatening letters from",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Concrete Works of Colorado, Inc. v. City & County of Denver, 823 F. Supp. (0821-01)",
+      "citation": "762 F.Supp. 354",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "ocess and the resulting uneven playing field is a legally cognizable injury); O’Donnell Construction Co. v. District of Columbia, 762 F.Supp. 354, 362 (D.D.C.1991) (inability to compete for all of district’s contrac",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Concrete Works of Colorado, Inc. v. City & County of Denver, 823 F. Supp. (0821-01)",
+      "citation": "758 F.Supp. 630",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "mary judgment. Anderson v. Liberty Lobby, Inc., 477 U.S. 242, 106 S.Ct. 2505, 91 L.Ed.2d 202 (1986); Allen v. Dayco Prods., Inc., 758 F.Supp. 630, 631 (D.Colo.1990). In reviewing a motion for summary judgment, the c",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Concrete Works of Colorado, Inc. v. City & County of Denver, 823 F. Supp. (0821-01)",
+      "citation": "757 F.Supp. 1152",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": ", the court must view the evidence in the light most favorable to the party opposing the motion. Newport Steel Corp. v. Thompson, 757 F.Supp. 1152, 1155 (D.Colo.1990). All doubts must be resolved in favor of the exis",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Concrete Works of Colorado, Inc. v. City & County of Denver, 823 F. Supp. (0821-01)",
+      "citation": "738 F.Supp. 891",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "s that strict scrutiny does not apply. Rather, the rational basis test applies. Associated Pennsylvania Constructors v. Jannetta, 738 F.Supp. 891, 893 (M.D.Pa.1990) (emphasis in original). The parties do not dispute",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Concrete Works of Colorado, Inc. v. City & County of Denver, 823 F. Supp. (0821-01)",
+      "citation": "791 F.Supp. 941",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "The adequacy, of the factual predicate is a question of law. Associated General Contractors of Connecticut v. City of New Haven, 791 F.Supp. 941 (D.Conn.1992). The predicate required for a race-conscious program is",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Concrete Works of Colorado, Inc. v. City & County of Denver, 823 F. Supp. (0821-01)",
+      "citation": "736 F.Supp. 923",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": ", 108 S.Ct. 1574, 99 L.Ed.2d 889 (1988); Segar v. Smith, 738 F.2d 1249, 1287 (D.C.Cir.1984); Chicago Fire Fighters v. Washington, 736 F.Supp. 923 (N.D.Ill.1990); see also D. Baldus & J. Cole, Statistical Proof of Di",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Concrete Works of Colorado, Inc. v. City & County of Denver, 823 F. Supp. (0821-01)",
+      "citation": "763 F.Supp. 473",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "Hartford, 625 F.2d 416, 425 (2nd Cir.1980), cert, denied, 453 U.S. 913, 101 S.Ct. 3148, 69 L.Ed.2d 997 (1981); Collier v. Krane, 763 F.Supp. 473, 475 (D.Colo.1991); Lu-jan v. Colorado State Board of Education, 649",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Murray v. Internal Revenue Service, 923 F. Supp. (1289-01)",
+      "citation": "779 F.Supp. 1546",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "wis, 4 F.3d 1516, 1519 (9th Cir.1993); California ex rel. Younger v. Andrus, 608 F.2d 1247, 1249 (9th Cir.1979); Poole v. Rourke, 779 F.Supp. 1546, 1553 (E.D.Cal.1991). Further, it is well established that the burden",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "McNeil v. National Football League, 790 F. Supp. (0871-01)",
+      "citation": "764 F.Supp. 1351",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "of 1989, because by then, the players were no longer engaged in an “ongoing collective bargaining relationship” with defendants. 764 F.Supp. 1351, 1358-59 (D.Minn.1991) (holding in McNeil only, although case is capt",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "McNeil v. National Football League, 790 F. Supp. (0871-01)",
+      "citation": "764 F.Supp. 1351",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "he NFLPA no longer represents the football players as a collective bargaining representative. Powell v. National Football League, 764 F.Supp. 1351, 1358-59 (D.Minn.1991) (holding only in McNeil). . The NFL defendants",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Ferrell v. Grange Insurance, 354 F. Supp. 2d (0675-01)",
+      "citation": "903 F.Supp. 980",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "ims can be brought by third parties and result in awards of tort-like damages.” Pen Coal Corp. v. William H. McGee and Co., Inc., 903 F.Supp. 980, 983 (S.D.W.Va.1995). However, the courts are split as whether to pro",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Ferrell v. Grange Insurance, 354 F. Supp. 2d (0675-01)",
+      "citation": "842 F.Supp. 902",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "g local controversies decided at home; and (7) the interests of justice.” AFA Enterprises, Inc. v. American States Insurance Co., 842 F.Supp. 902, 909 (S.D.W.Va.1994). In balancing the relevant factors, a district c",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United States v. Marcy, 777 F. Supp. (1393-01)",
+      "citation": "754 F.Supp. 1161",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "conspiracies could under RICO be tried as a single “enterprise” conspiracy’ in violation of § 1962(d).” United States v. Andrews, 754 F.Supp. 1161, 1169 (N.D.Ill.1990) (quoting United States v. Sutherland, 656 F.2d 1",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Letica Corp. v. Sweetheart Cup Co., 805 F. Supp. (0482-01)",
+      "citation": "738 F.Supp. 214",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "ce evidence that would be sufficient to require submission of the issue to the jury. Lucas v. Leaseway Multi Transp. Serv., Inc., 738 F.Supp. 214, 217 (E.D.Mich.1990), aff'd, 929 F.2d 701 (6th Cir.1991). The evidenc",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Choe v. Fordham University School of Law, 920 F. Supp. (0044-01)",
+      "citation": "751 F.Supp. 1306",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "either the late Summer or early Fall of his third year, Choe began research on the district court decision Fortino v. Quasar Co., 751 F.Supp. 1306 (N.D.Ill.1990), rev’d, 950 F.2d 389 (7th Cir.1991), the case that bec",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Choe v. Fordham University School of Law, 920 F. Supp. (0044-01)",
+      "citation": "807 F.Supp. 1090",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "Act. Id. at 24-25 (quotation omitted). Plaintiff cites also three district court decisions. In Lish v. Harper’s Magazine Found., 807 F.Supp. 1090, 1093 (S.D.N.Y.1992), plaintiff asserted that defendant magazine publ",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Choe v. Fordham University School of Law, 920 F. Supp. (0044-01)",
+      "citation": "764 F.Supp. 902",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "t “Harper’s version of the Letter substantially distorted the original.” Id. at 1107. In Schatt v. Curtis Management Group, Inc., 764 F.Supp. 902, 913 (S.D.N.Y.1991), plaintiff cross-claimed that defendants’ use of",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Choe v. Fordham University School of Law, 920 F. Supp. (0044-01)",
+      "citation": "840 F.Supp. 256",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "idence showing 40% of his work changed failed to meet burden of demonstrating substantial alteration), modified on other grounds, 840 F.Supp. 256 (S.D.N.Y.1993), aff'd in part, rev’d in part, 53 F.3d 549 (2d Cir.199",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Wolff v. United States, 967 F.2d (0222-01)",
+      "citation": "770 F.Supp. 1205",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "d the question in the affirmative and entered summary judgment in favor of the plaintiffs’ predecessor. Wheeler v. United States, 770 F.Supp. 1205 (W.D.Mich.1991). We think the district court’s conclusion was correct",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Tax Cap Committee v. Save Our Everglades, Inc., 933 F. Supp. (1077-01)",
+      "citation": "881 F.Supp. 1457",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "The cases cited by Tax Cap in its opposition memorandum do not alter this conclusion. Committee for Idaho’s High Desert v. Yost, 881 F.Supp. 1457 (D.Idaho 1995), involved one environmental group’s use of another’s t",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Tax Cap Committee v. Save Our Everglades, Inc., 933 F. Supp. (1077-01)",
+      "citation": "856 F.Supp. 472",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "attracting members and support.” Id. at 1471. Similarly, in Brach Van Houten Holding, Inc. v. Save Brach’s Coalition for Chicago, 856 F.Supp. 472 (N.D.Ill.1994), where Save Brach’s was accused of infringing Brach’s",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Sirois v. Business Express, Inc., 906 F. Supp. (0722-01)",
+      "citation": "863 F.Supp. 1567",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "tiff from defeating removal by failing to plead necessary federal questions in a complaint.” Cawthard v. Flagship Airlines, Inc., 863 F.Supp. 1567, 1572 (S.D.Fla.1994) (citing Deford v. Soo L.R. Co., 867 F.2d 1080, 1",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Edwards & Associates, Inc. v. Black & Veatch, L.L.P., 84 F. Supp. 2d (1182-01)",
+      "citation": "918 F.Supp. 1418",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1996 F. Supp. citation cannot exist.",
+      "context": "1279-80 (discussing elements of prima facie case for claim of housing discrimination under section 1982); White v. Denny’s Inc., 918 F.Supp. 1418, 1424 (D.Colo.1996). Plaintiffs argue that they have adequately estab",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Reeves v. Fox Television Network, 983 F. Supp. (0703-01)",
+      "citation": "737 F.Supp. 431",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "ion of privacy. Angelotta v. American Broadcasting Corp., 820 F.2d 806, 808 (6th Cir.1987); Brooks v. American Broadcasting Cos., 737 F.Supp. 431, 442 (N.D.Ohio 1990), aff'd, 999 F.2d 167 (6th Cir.), cert. denied, 5",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Reeves v. Fox Television Network, 983 F. Supp. (0703-01)",
+      "citation": "737 F.Supp. 431",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "proposed Restatement of the Law 2d, Torts, § 652C (Draft No. 13, 1967); see also Brooks v. American Broadcasting Companies, Inc., 737 F.Supp. 431 (N.D.Ohio 1990) (Claim for invasion of privacy based on appropriation",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Reeves v. Fox Television Network, 983 F. Supp. (0703-01)",
+      "citation": "895 F.Supp. 917",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "ted no other alternative; and (3) the circumstances were the result of coercive acts of the other party.” Firestone v. Galbreath, 895 F.Supp. 917, 931 (S.D.Ohio 1995) citing Blodgett v. Blodgett, 49 Ohio St.3d 243,",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Hoostein v. Mental Health Ass'n, 98 F. Supp. 3d (0293-01)",
+      "citation": "886 F.Supp. 162",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "l jurisdiction of all civil actions arising under the Constitution, laws, or treaties of the United States.”); Xuncax v. Gramajo, 886 F.Supp. 162, 194 (D.Mass.1995) (“[Wjhen a federal district court has original sub",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Telebrands Corp. v. Wilton Industries, Inc., 983 F. Supp. (0471-01)",
+      "citation": "906 F.Supp. 178",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": ".2d 312, 317 (2d Cir.1982); SmithKline Beecham Consumer Healthcare, L.P. v. Johnson & Johnson-Merck Consumer Pharmaceuticals Co., 906 F.Supp. 178, 181 (S.D.N.Y.1995), aff'd 100 F.3d 943 (2d Cir.1996); Tripledge Prod",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Telebrands Corp. v. Wilton Industries, Inc., 983 F. Supp. (0471-01)",
+      "citation": "735 F.Supp. 1154",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "o., 906 F.Supp. 178, 181 (S.D.N.Y.1995), aff'd 100 F.3d 943 (2d Cir.1996); Tripledge Products, Inc. v. Whitney Resources, Ltd. ., 735 F.Supp. 1154, 1163 (E.D.N.Y.1990). If an advertisement is literally false, it may",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Telebrands Corp. v. Wilton Industries, Inc., 983 F. Supp. (0471-01)",
+      "citation": "904 F.Supp. 207",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "miliarity with the governing law; (8) trial efficiency; and (9) the interest of justice. See Linzer v. EMI Blackwood Music, Inc., 904 F.Supp. 207, 216 (S.D.N.Y.1995); Dwyer v. General Motors Corp., 853 F.Supp. 690,",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Telebrands Corp. v. Wilton Industries, Inc., 983 F. Supp. (0471-01)",
+      "citation": "853 F.Supp. 690",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "interest of justice. See Linzer v. EMI Blackwood Music, Inc., 904 F.Supp. 207, 216 (S.D.N.Y.1995); Dwyer v. General Motors Corp., 853 F.Supp. 690, 692 (S.D.N.Y.1994). It is the burden of the moving party to demonstr",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Telebrands Corp. v. Wilton Industries, Inc., 983 F. Supp. (0471-01)",
+      "citation": "829 F.Supp. 62",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "her, plaintiffs choice of forum should not be disturbed. See Editorial Musical Latino Americana, S.A. v. Mar Int’l Records, Inc., 829 F.Supp. 62, 67 (S.D.N.Y.1993). An additional factor weighing against transfer is",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "United National Insurance v. Horning, Ltd., 882 F. Supp. (0310-01)",
+      "citation": "842 F.Supp. 319",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1994 F. Supp. citation cannot exist.",
+      "context": "sage — instead all language must be interpreted in accordance with its plain and ordinary meaning.” Her mitage Ins. Co. v. Dahms, 842 F.Supp. 319, 323 (N.D.Ill.1994) (citations omitted). Had UNIC wished to limit the",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Lemons v. Lewis, 963 F. Supp. (1038-01)",
+      "citation": "738 F.Supp. 441",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "he court has mistakenly decided issues outside of those the parties presented for determination. Anderson v. United Auto Workers, 738 F.Supp. 441, 442 (D.Kan.1990); Refrigeration Sales Co. v. Mitchell-Jackson, Inc.,",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Lemons v. Lewis, 963 F. Supp. (1038-01)",
+      "citation": "743 F.Supp. 765",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "30 L.Ed.2d 652 (1972)(per curiam); Fratus v. Deland, 49 F.3d 673, 675 (10th Cir.1995); Haskell v. United States Dep’t of Agric., 743 F.Supp. 765, 767 n. 1 (D.Kan.1990), aff'd, 930 F.2d 816 (10th Cir.1991). Pro se c",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Lemons v. Lewis, 963 F. Supp. (1038-01)",
+      "citation": "955 F.Supp. 1293",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1997 F. Supp. citation cannot exist.",
+      "context": "7 U.S. 800, 818, 102 S.Ct. 2727, 2738, 73 L.Ed.2d 396 (1982); Mick v. Brewer, 76 F.3d 1127, 1134 (10th Cir.1996); Mason v. Stock, 955 F.Supp. 1293 (D.Kan.1997). When faced with a claim of qualified immunity, a court",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Lemons v. Lewis, 963 F. Supp. (1038-01)",
+      "citation": "815 F.Supp. 1300",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "F.3d 996, 1004-05 (6th Cir.1993), cert. denied, 510 U.S. 1119, 114 S.Ct. 1071, 127 L.Ed.2d 389 (1994); Sejnoha v. City of Bisbee, 815 F.Supp. 1300, 1303 (D.Ariz.1993). Here, plaintiff has presented the court with no",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Lemons v. Lewis, 963 F. Supp. (1038-01)",
+      "citation": "905 F.Supp. 1502",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "stitute a violation of civil rights under section 1983. Taylor v. Meacham, 82 F.3d 1556, 1561 (10th Cir.1996); Williams v. Weber, 905 F.Supp. 1502, 1510 (D.Kan.1995). However, defendant has not moved for summary judg",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Newman & Cahn, LLP v. Sharp, 388 F. Supp. 2d (0115-01)",
+      "citation": "910 F.Supp. 130",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1996 F. Supp. citation cannot exist.",
+      "context": "ons to federal court only allow for removal “by the defendant or defendants.” Id.; see, e.g., Geiger v. Arctco Enterprises, Inc., 910 F.Supp. 130, 131 (S.D.N.Y.1996) (“It is clear that the right of removal is vested",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Newman & Cahn, LLP v. Sharp, 388 F. Supp. 2d (0115-01)",
+      "citation": "901 F.Supp. 78",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "1996) (“It is clear that the right of removal is vested exclusively in defendants.”); Adams v. Adminastar Defense Services, Inc., 901 F.Supp. 78, 79 (D.Conn.1995) (only a defendant, who is by implication a party in",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Newman & Cahn, LLP v. Sharp, 388 F. Supp. 2d (0115-01)",
+      "citation": "954 F.Supp. 55",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1996 F. Supp. citation cannot exist.",
+      "context": "authority to remand this action sua sponte and without further notice. See Morrison v. Seafarers Int’l Union of N. Am., AFL-CIO, 954 F.Supp. 55, 56 (E.D.N.Y.1996) (‘Where a case has been improperly removed and the",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Smith v. Manausa, 385 F. Supp. (0443-01)",
+      "citation": "298 F.Supp. 1221",
+      "problem": "wrong_name",
+      "reason": "298 F. Supp. 1221 is United States v. Hill, 298 F. Supp. 1221 (D. Conn. 1969), not the case named in the brief (\"United States v. Hill, D.Conn\").",
+      "context": "s, Inc., 5th Cir., 448 F.2d 680, 685 (1971) ; Gilbert v. Nixon, 10th Cir., 429 F.2d 348 (1970). . United States v. Hill, D.Conn., 298 F.Supp. 1221, 1232 (1969). . Compare Clement A. Evans & Co. v. McAlpine, 5th Cir.,",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "298 F. Supp. 1221 is United States v. Hill in the store; _cited_name kept trailing court ', D.Conn.'."
+    },
+    {
+      "opinion": "Dubee v. Henderson, 56 F. Supp. 2d (0430-01)",
+      "citation": "833 F.Supp. 521",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "ernment in tort . ,.”). FECA is the exclusive remedy for injured federal employees within its coverage, Edwards v. United States, 833 F.Supp. 521 (E.D.Pa.1993); and it preempts federal workers’ tort claims. Greathou",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Dubee v. Henderson, 56 F. Supp. 2d (0430-01)",
+      "citation": "961 F.Supp. 173",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1997 F. Supp. citation cannot exist.",
+      "context": "wards v. United States, 833 F.Supp. 521 (E.D.Pa.1993); and it preempts federal workers’ tort claims. Greathouse v. United States, 961 F.Supp. 173, 174-5 (W.D.Ky.1997) (“Once an injury falls within the coverage of FE",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Dubee v. Henderson, 56 F. Supp. 2d (0430-01)",
+      "citation": "971 F.Supp. 760",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1997 F. Supp. citation cannot exist.",
+      "context": "recovery of Federal Employees Compensation Act benefits did not preclude Title VII remedies for discrimination); Reidy v. Runyon, 971 F.Supp. 760, 769-71 (E.D.N.Y.1997) (FECA does not operate as a bar to a Title VII",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Dubee v. Henderson, 56 F. Supp. 2d (0430-01)",
+      "citation": "761 F.Supp. 256",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "to a Title VII or Rehabilitation Act recovery). See also, Nichols v. Frank, 42 F.3d 503, 515-16 (9th Cir.1994); George v. Frank, 761 F.Supp. 256, 259 (S.D.N.Y.1991); Karnes v.. Runyon, 912 F.Supp. 280, 285 (S.D.Ohi",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Dubee v. Henderson, 56 F. Supp. 2d (0430-01)",
+      "citation": "912 F.Supp. 280",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1995 F. Supp. citation cannot exist.",
+      "context": "o, Nichols v. Frank, 42 F.3d 503, 515-16 (9th Cir.1994); George v. Frank, 761 F.Supp. 256, 259 (S.D.N.Y.1991); Karnes v.. Runyon, 912 F.Supp. 280, 285 (S.D.Ohio 1995). Those opinions are founded upon a perceived dis",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Dubee v. Henderson, 56 F. Supp. 2d (0430-01)",
+      "citation": "953 F.Supp. 561",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1997 F. Supp. citation cannot exist.",
+      "context": "an obligation “to transfer [an] employee solely to allow [her] to work under a different supervisor.” Brace v. Int’l Bus. Mach., 953 F.Supp. 561, 565 (D.Vt.1997) (emphasis added). However, in this case, Dubee has a",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joint Venture Asset Acquisition v. Zellner, 808 F. Supp. (0289-01)",
+      "citation": "746 F.Supp. 316",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "ained for, a process resulting in all of their loan proceeds being transferred to Beam and no one else. See Roth v. Isomed, Inc., 746 F.Supp. 316, 319 (S.D.N.Y.1990); Banque Arabe Internationale et Internationale D’",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joint Venture Asset Acquisition v. Zellner, 808 F. Supp. (0289-01)",
+      "citation": "749 F.Supp. 513",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "nerally must be based on misrepresentations concerning the terms or conditions of the loan itself.” Thornock v. Kinderhill Corp., 749 F.Supp. 513, 518 (S.D.N.Y.1990). The Defendants never saw or executed the Forged",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joint Venture Asset Acquisition v. Zellner, 808 F. Supp. (0289-01)",
+      "citation": "776 F.Supp. 792",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "e Defendants may maintain all of their claims against First City based on the holding in Parnes v. Mast Property Investors, Inc., 776 F.Supp. 792 (S.D.N.Y.1991), wherein it was stated: In New York, a party does not",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joint Venture Asset Acquisition v. Zellner, 808 F. Supp. (0289-01)",
+      "citation": "769 F.Supp. 532",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "hus, despite the similarities in the Notes and waiver clauses at issue here and in Joint Venture Asset Acquisition v. Bhogaonker, 769 F.Supp. 532, 537 (S.D.N.Y.1991), the outcomes of the two cases are distinctly dif",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joint Venture Asset Acquisition v. Zellner, 808 F. Supp. (0289-01)",
+      "citation": "779 F.Supp. 306",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "rs Letters. Therefore, under New York state law, the waiver clause is not valid. See Generale Bank, New York Branch v. Choudhury, 779 F.Supp. 306, 309-10 (S.D.N.Y.1991); Thornock, 749 F.Supp. at 519; Citibank, N.A.",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joint Venture Asset Acquisition v. Zellner, 808 F. Supp. (0289-01)",
+      "citation": "749 F.Supp. 513",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "First City has brought actions against numerous individual investors and limited partnerships. See Thornock v. Kinderhill Corp., 749 F.Supp. 513 (S.D.N.Y. 1990) (consolidating six cases in which First City was plai",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joint Venture Asset Acquisition v. Zellner, 808 F. Supp. (0289-01)",
+      "citation": "769 F.Supp. 519",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": ", No. 90 Civ. 1383 (CSH), 1992 WL 84544 1992 U.S.Dist. LEXIS 4917 (S.D.N.Y. Apr. 15, 1992); Krauss v. Federal Deposit Ins. Corp., 769 F.Supp. 519 (S.D.N.Y.1991); Thornock, 749 F.Supp. 513; Tobias v. First City Nat'l",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joint Venture Asset Acquisition v. Zellner, 808 F. Supp. (0289-01)",
+      "citation": "759 F.Supp. 1048",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "e include the following: Greenberg v. Comptroller of Currency, 938 F.2d 8 (2d Cir.1991); In re First City Nat'l Bank & Trust Co., 759 F.Supp. 1048 (S.D.N.Y.1991); First City Nat'l Bank & Trust Co. v. Federal Deposit",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Joint Venture Asset Acquisition v. Zellner, 808 F. Supp. (0289-01)",
+      "citation": "730 F.Supp. 501",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1990 F. Supp. citation cannot exist.",
+      "context": "irst City Nat'l Bank & Trust Co., 759 F.Supp. 1048 (S.D.N.Y.1991); First City Nat'l Bank & Trust Co. v. Federal Deposit Ins. Co., 730 F.Supp. 501 (E.D.N.Y.1990); Bruce v. Martin, Nos. 87 Civ. 7737 (RWS), 88 Civ. 397",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Yukon-Kuskokwim Health Corp. v. Trust Insurance Plan, 884 F. Supp. (1360-01)",
+      "citation": "801 F.Supp. 329",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "hem. Corp. v. Bonjorno, 494 U.S. 827, 841, 110 S.Ct. 1570, 1579, 108 L.Ed.2d 842 (1990) (Scalia, J., concurring); Kent v. Howard, 801 F.Supp. 329, 335 (S.D.Cal.1992). The genesis of the dispute is found in the Supre",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Yukon-Kuskokwim Health Corp. v. Trust Insurance Plan, 884 F. Supp. (1360-01)",
+      "citation": "801 F.Supp. 329",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "en to follow the Ninth Circuit’s most recent pronouncements on retroactivity and applies the Bradley presumption. Kent v. Howard, 801 F.Supp. 329, 335 (S.D.Cal.1992); Sanders v. Culinary Workers Union Local No. 226,",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Yukon-Kuskokwim Health Corp. v. Trust Insurance Plan, 884 F. Supp. (1360-01)",
+      "citation": "804 F.Supp. 86",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1992 F. Supp. citation cannot exist.",
+      "context": "es the Bradley presumption. Kent v. Howard, 801 F.Supp. 329, 335 (S.D.Cal.1992); Sanders v. Culinary Workers Union Local No. 226, 804 F.Supp. 86, 94 (D.Nev.1992), aff'd on other grounds, Sanders v. Ogden Allied Lei",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Yukon-Kuskokwim Health Corp. v. Trust Insurance Plan, 884 F. Supp. (1360-01)",
+      "citation": "780 F.Supp. 1302",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1991 F. Supp. citation cannot exist.",
+      "context": "aff'd on other grounds, Sanders v. Ogden Allied Leisure Services, Inc., 5 F.3d 539 (9th Cir.1993); Stender v. Lucky Stores, Inc., 780 F.Supp. 1302, 1307 (N.D.Cal. 1991). A. Statutory Direction and Legislative History",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Yukon-Kuskokwim Health Corp. v. Trust Insurance Plan, 884 F. Supp. (1360-01)",
+      "citation": "829 F.Supp. 1169",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "However, where both litigants are private parties, that fact may negate the significance of the statute. Raya v. Maryatt Indus., 829 F.Supp. 1169, 1174 (N.D.Cal.1993) (private nature of the parties negated matters o",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    },
+    {
+      "opinion": "Yukon-Kuskokwim Health Corp. v. Trust Insurance Plan, 884 F. Supp. (1360-01)",
+      "citation": "829 F.Supp. 1169",
+      "problem": "series_not_in_print",
+      "reason": "F. Supp. ended in 1988; a 1993 F. Supp. citation cannot exist.",
+      "context": "obligation, if known would have caused the defendant to alter its conduct.” Campbell, 809 F.2d at 576. In Raya v. Maryatt Indus., 829 F.Supp. 1169 (N.D.Cal.1993), an employee sued her employer under the Americans wit",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "reporters_db lists F. Supp. ending in 1988, but F. Supp. ran through 1998 (vol. 999)."
+    }
+  ]
+}

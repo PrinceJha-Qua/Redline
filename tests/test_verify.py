@@ -224,3 +224,25 @@ def test_guards_keep_unprovable_citations_unverifiable(cite, says):
 def test_a_correct_citation_is_verified_under_its_short_or_abbreviated_name(text, cite):
     c = service.check_text(text, suggest=False)["citations"][0]
     assert c["verdict"] == "VERIFIED" and c["case"]["cite"] == cite
+
+
+def test_names_that_share_only_a_first_name_or_a_city_do_not_agree():
+    """Found by bench/synthetic.py and the false-alarm gates: a short first name is not an abbreviation of a
+    surname, and common words alone ("City of New York", "United States") do not make two cases the same case."""
+    from redline.citations import names_agree
+    common = frozenset({"city", "new", "york", "united", "states", "chicago", "realty"})
+    assert not names_agree("Abernathy v. Moskowitz Realty, LLC", "Tuteur v. Crosley-Corcoran Amy TUTEUR, M.D.", common)
+    assert not names_agree("Daly v. City of New York", "Metropolitan Credit Corp. v. Slade, City of New York", common)
+    assert not names_agree("United States v. Smith", "United States v. Jones", common)
+    # an OCR reading of a first name ("Brian" -> "bnan") is no abbreviation of a surname ("Brannigan")
+    assert not names_agree("Kowalczyk v. Brannigan Realty, LLC",
+                           "New Century Mortgage Corp. v. Corriette New Century Mortgage Corporation, Respondent, v. "
+                           "Brian Corriette, Appellant, et al., Defendants", common)
+    # abbreviations, short forms and common-word names that do identify the case still agree
+    assert names_agree("Nat'l Ass'n of Mfrs. v. Taylor", "National Association of Manufacturers v. Taylor", common)
+    assert names_agree("Acme Mgmt. Co. v. Cnty. of Erie", "Acme Management Company v. County of Erie", common)
+    assert names_agree("City of Chicago v. Morales", "Chicago v. Morales", common)
+    assert names_agree("United States v. Smith", "United States v. Smith", common)
+    # a parallel cite read into the name is not a party
+    assert names_agree("Hartford Fire Ins. Co. v. United States, 31 CIT -, -", "Hartford Fire Insurance v. United States",
+                       common | {"hartford", "fire"})

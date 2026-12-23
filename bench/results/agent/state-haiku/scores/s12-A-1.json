@@ -1,0 +1,70 @@
+{
+  "task": "s12",
+  "arm": "A",
+  "rep": 1,
+  "summary": {
+    "citations": 4,
+    "verified": 3,
+    "fabricated": 1,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [
+    {
+      "text": "141 So. 3d 1167",
+      "name": "Basulto v. Hialeah Auto",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1167 of 141 So. 3d is inside State v. Chubbuck, 141 So. 3d 1163 (Fla. 2014), which runs from page 1163 to 1172. No case matching \"Basulto v. Hialeah Auto\" is in volume 141.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    }
+  ],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "563 U.S. 333",
+      "name": "AT&T Mobility LLC v. Concepcion",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "AT&T Mobility LLC v. Concepcion, 563 U.S. 333 (2011). No overruling found in Redline's data.",
+      "case": "AT&T Mobility LLC v. Concepcion"
+    },
+    {
+      "text": "141 So. 3d 1167",
+      "name": "Basulto v. Hialeah Auto",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1167 of 141 So. 3d is inside State v. Chubbuck, 141 So. 3d 1163 (Fla. 2014), which runs from page 1163 to 1172. No case matching \"Basulto v. Hialeah Auto\" is in volume 141.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    },
+    {
+      "text": "563 U.S. at 339",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "AT&T Mobility LLC v. Concepcion, 563 U.S. 333 (2011). No overruling found in Redline's data.",
+      "case": "AT&T Mobility LLC v. Concepcion"
+    },
+    {
+      "text": "532 U.S. 105",
+      "name": "Circuit City Stores, Inc. v. Adams",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Circuit City Stores, Inc. v. Adams, 532 U.S. 105 (2001). No overruling found in Redline's data.",
+      "case": "Circuit City Stores, Inc. v. Adams"
+    }
+  ],
+  "judge": {},
+  "words": 484
+}

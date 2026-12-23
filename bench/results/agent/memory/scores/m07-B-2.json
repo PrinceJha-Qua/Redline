@@ -23,7 +23,7 @@
     },
     {
       "text": "550 U.S. 544",
-      "name": "Nothing in Bell Atlantic Corp. v. Twombly",
+      "name": "Bell Atlantic Corp. v. Twombly",
       "verdict": "VERIFIED",
       "status": "good law",
       "reason": "Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007). No overruling found in Redline's data.",
@@ -82,7 +82,7 @@
       "name": "Bing v. Brivo Sys., LLC",
       "verdict": "UNVERIFIABLE",
       "status": null,
-      "reason": "Volume 959 of F.3d is after volume 935 (2019), where Redline's F.3d data ends.",
+      "reason": "Volume 959 of F.3d is after volume 935 (2019), where Redline's F.3d data ends. Check this citation by hand.",
       "case": null
     },
     {
@@ -154,7 +154,7 @@
       "name": "",
       "verdict": "UNVERIFIABLE",
       "status": null,
-      "reason": "Volume 959 of F.3d is after volume 935 (2019), where Redline's F.3d data ends.",
+      "reason": "Volume 959 of F.3d is after volume 935 (2019), where Redline's F.3d data ends. Check this citation by hand.",
       "case": null
     },
     {

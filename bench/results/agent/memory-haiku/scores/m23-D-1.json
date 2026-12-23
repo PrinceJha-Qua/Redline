@@ -1,0 +1,139 @@
+{
+  "task": "m23",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 15,
+    "verified": 15,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 4
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "463 U.S. 29",
+      "name": "Motor Vehicle Mfrs. Ass'n v. State Farm Mut. Auto. Ins. Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance, 463 U.S. 29 (1983). No overruling found in Redline's data.",
+      "case": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance"
+    },
+    {
+      "text": "556 U.S. 502",
+      "name": "FCC v. Fox Television Stations, Inc",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Federal Communications Commission v. Fox Television Stations, Inc., 556 U.S. 502 (2009). Relies on Humphrey's Executor v. United States, 295 U.S. 602 and 1 other overruled case, later overruled by Trump v. Slaughter (2026).",
+      "case": "Federal Communications Commission v. Fox Television Stations, Inc."
+    },
+    {
+      "text": "588 F.3d 1085",
+      "name": "Dillmon v. NTSB",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Dillmon v. National Transportation Safety Board, 588 F.3d 1085 (D.C. Cir. 2009). No overruling found in Redline's data.",
+      "case": "Dillmon v. National Transportation Safety Board"
+    },
+    {
+      "text": "556 U.S. at 515",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Federal Communications Commission v. Fox Television Stations, Inc., 556 U.S. 502 (2009). Relies on Humphrey's Executor v. United States, 295 U.S. 602 and 1 other overruled case, later overruled by Trump v. Slaughter (2026).",
+      "case": "Federal Communications Commission v. Fox Television Stations, Inc."
+    },
+    {
+      "text": "556 U.S. at 515",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Federal Communications Commission v. Fox Television Stations, Inc., 556 U.S. 502 (2009). Relies on Humphrey's Executor v. United States, 295 U.S. 602 and 1 other overruled case, later overruled by Trump v. Slaughter (2026).",
+      "case": "Federal Communications Commission v. Fox Television Stations, Inc."
+    },
+    {
+      "text": "748 F.3d 1202",
+      "name": "Seaworld of Fla., LLC v. Perez",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Seaworld of Florida, LLC v. Perez, 748 F.3d 1202 (D.C. Cir. 2014). No overruling found in Redline's data.",
+      "case": "Seaworld of Florida, LLC v. Perez"
+    },
+    {
+      "text": "895 F.3d 56",
+      "name": "Taylor v. FAA",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Taylor v. Fed. Aviation Admin., 895 F.3d 56 (D.C. Cir. 2018). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+      "case": "Taylor v. Fed. Aviation Admin."
+    },
+    {
+      "text": "412 U.S. 800",
+      "name": "Atchison, Topeka & Santa Fe Ry. Co. v. Wichita Bd. of Trade",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Atchison, Topeka & Santa Fe Railway Co. v. Wichita Board of Trade, 412 U.S. 800 (1973). No overruling found in Redline's data.",
+      "case": "Atchison, Topeka & Santa Fe Railway Co. v. Wichita Board of Trade"
+    },
+    {
+      "text": "54 F.3d 888",
+      "name": "MacLeod v. ICC",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "MacLeod v. Interstate Commerce Commission, 54 F.3d 888 (D.C. Cir. 1995). No overruling found in Redline's data.",
+      "case": "MacLeod v. Interstate Commerce Commission"
+    },
+    {
+      "text": "901 F.3d 378",
+      "name": "Hispanic Affairs Project v. Acosta",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hispanic Affairs Project v. Acosta, 901 F.3d 378 (D.C. Cir. 2018). No overruling found in Redline's data.",
+      "case": "Hispanic Affairs Project v. Acosta"
+    },
+    {
+      "text": "530 F.3d 925",
+      "name": "Venetian Casino Resort, L.L.C. v. EEOC",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Venetian Casino Resort, L.L.C. v. Equal Employment Opportunity Commission, 530 F.3d 925 (D.C. Cir. 2008). No overruling found in Redline's data.",
+      "case": "Venetian Casino Resort, L.L.C. v. Equal Employment Opportunity Commission"
+    },
+    {
+      "text": "519 U.S. 26",
+      "name": "INS v. Yang",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Immigration & Naturalization Service v. Yueh-Shaio Yang, 519 U.S. 26 (1996). No overruling found in Redline's data.",
+      "case": "Immigration & Naturalization Service v. Yueh-Shaio Yang"
+    },
+    {
+      "text": "556 U.S. at 515",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Federal Communications Commission v. Fox Television Stations, Inc., 556 U.S. 502 (2009). Relies on Humphrey's Executor v. United States, 295 U.S. 602 and 1 other overruled case, later overruled by Trump v. Slaughter (2026).",
+      "case": "Federal Communications Commission v. Fox Television Stations, Inc."
+    },
+    {
+      "text": "27 F.3d 642",
+      "name": "Steel Mfrs. Ass'n v. EPA",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Steel Manufacturers Ass'n v. Environmental Protection Agency, 27 F.3d 642 (D.C. Cir. 1994). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+      "case": "Steel Manufacturers Ass'n v. Environmental Protection Agency"
+    },
+    {
+      "text": "573 F.3d 788",
+      "name": "Sec'y of Labor v. Nat'l Cement Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Secretary of Labor v. National Cement Co., 573 F.3d 788 (D.C. Cir. 2009). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+      "case": "Secretary of Labor v. National Cement Co."
+    }
+  ],
+  "judge": {},
+  "words": 628
+}

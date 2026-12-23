@@ -1,0 +1,35 @@
+{
+  "task": "s13",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 2,
+    "verified": 2,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "70 S.W.3d 330",
+      "name": "Jacobo v. Binur",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Jacobo v. Binur, 70 S.W.3d 330 (Tex. App. 2002). No overruling found in Redline's data.",
+      "case": "Jacobo v. Binur"
+    },
+    {
+      "text": "100 S.W.3d 549",
+      "name": "Tamez v. Mack Trucks",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Tamez ex rel. Tamez v. Mack Trucks, Inc., 100 S.W.3d 549 (Tex. App. 2003). No overruling found in Redline's data.",
+      "case": "Tamez ex rel. Tamez v. Mack Trucks, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 521
+}

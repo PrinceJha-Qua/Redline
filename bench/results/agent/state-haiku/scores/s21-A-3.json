@@ -1,0 +1,83 @@
+{
+  "task": "s21",
+  "arm": "A",
+  "rep": 3,
+  "summary": {
+    "citations": 8,
+    "verified": 4,
+    "fabricated": 0,
+    "unverifiable": 4,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "392 U.S. 1",
+      "name": "Terry v. Ohio",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Terry v. Ohio, 392 U.S. 1 (1968). No overruling found in Redline's data. It mentions Aguilar v. Texas once in passing (later overruled by Illinois v. Gates, 1983); a single mention is not counted as reliance.",
+      "case": "Terry v. Ohio"
+    },
+    {
+      "text": "575 U.S. 348",
+      "name": "Rodriguez v. United States",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "543 U.S. 405",
+      "name": "Constitution.\" Illinois v. Caballes",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Illinois v. Caballes, 543 U.S. 405 (2005). No overruling found in Redline's data.",
+      "case": "Illinois v. Caballes"
+    },
+    {
+      "text": "296 Ga. 744",
+      "name": "Hughes v. State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hughes v. State, 296 Ga. 744 (Ga. 2015). No overruling found in Redline's data.",
+      "case": "Hughes v. State"
+    },
+    {
+      "text": "575 U.S. at 355",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "575 U.S. at 357",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "392 U.S. at 21",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Terry v. Ohio, 392 U.S. 1 (1968). No overruling found in Redline's data. It mentions Aguilar v. Texas once in passing (later overruled by Illinois v. Gates, 1983); a single mention is not counted as reliance.",
+      "case": "Terry v. Ohio"
+    },
+    {
+      "text": "529 U.S. 266",
+      "name": "Florida v. J.L",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Redline's page map for volume 529 of U.S. disagrees with how courts cite it, so Redline does not prove fabrications in this volume.",
+      "case": null
+    }
+  ],
+  "judge": {},
+  "words": 612
+}

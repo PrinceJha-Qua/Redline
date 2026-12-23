@@ -1,19 +1,19 @@
 {
   "dataset": "LePhantomCite aux_train split (Liu, Stammbach & Henderson 2026), CC BY 4.0",
   "excerpts": 910,
-  "seconds": 13.33,
-  "ms_per_excerpt": 14.6,
+  "seconds": 17.42,
+  "ms_per_excerpt": 19.1,
   "citations_checked": 3250,
   "verdicts": {
-    "UNVERIFIABLE": 1326,
-    "VERIFIED": 1782,
-    "FABRICATED": 142
+    "UNVERIFIABLE": 568,
+    "VERIFIED": 2537,
+    "FABRICATED": 145
   },
   "flags": {
-    "true_positive": 134,
+    "true_positive": 137,
     "source_error": 8
   },
-  "precision": 0.9437,
+  "precision": 0.9448,
   "precision_with_source_errors": 1.0,
   "source_errors": [
     {
@@ -67,7 +67,7 @@
       "in_scope": 104
     },
     "case_name_mismatch": {
-      "caught": 22,
+      "caught": 25,
       "total": 117,
       "caught_in_scope": 22,
       "in_scope": 47
@@ -79,9 +79,9 @@
       "in_scope": 91
     },
     "misquote": {
-      "caught": 3,
+      "caught": 2,
       "total": 125,
-      "caught_in_scope": 3,
+      "caught_in_scope": 2,
       "in_scope": 83
     },
     "content_misrepresentation": {

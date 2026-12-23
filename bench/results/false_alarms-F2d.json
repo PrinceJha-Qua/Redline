@@ -1,0 +1,118 @@
+{
+  "reporter": "F.2d",
+  "prefix": "F2d",
+  "slug": "f2d",
+  "same_jurisdiction_slugs": [
+    "alaska-fed",
+    "br",
+    "bta",
+    "ccpa",
+    "cl-ct",
+    "cma",
+    "ct-cust",
+    "ct-intl-trade",
+    "cust-ct",
+    "d-haw",
+    "dc",
+    "ed-pa",
+    "f",
+    "f-appx",
+    "f-cas",
+    "f-supp",
+    "f-supp-2d",
+    "f-supp-3d",
+    "f3d",
+    "fed-cl",
+    "frd",
+    "l-ed-2d",
+    "mj",
+    "n-mar-i-commw",
+    "pr-fed",
+    "s-ct",
+    "tc",
+    "us",
+    "vet-app"
+  ],
+  "min_decision_date": "1923-01-01",
+  "seed": 20261202,
+  "target_citations": 1500,
+  "opinions": 151,
+  "citations": 1505,
+  "verdicts": {
+    "VERIFIED": 1456,
+    "UNVERIFIABLE": 43,
+    "FABRICATED": 6
+  },
+  "fabricated": 6,
+  "fabricated_rate": 0.00399,
+  "by_problem": {
+    "wrong_name": 5,
+    "inside_other_case": 1
+  },
+  "text_errors": 1,
+  "redline_errors": 5,
+  "redline_error_rate": 0.003322,
+  "seconds": 40.5,
+  "flagged": [
+    {
+      "opinion": "Oilgear Co. v. J. N. Lapointe Co., 65 F.2d (0380-01)",
+      "citation": "21 F.(2d) 696",
+      "problem": "wrong_name",
+      "reason": "21 F.2d 696 is Thompson v. Schwaebe, 21 F.2d 696 (S.D. Cal. 1927), not the case named in the brief (\"Northern Trailer Co. v. La Plant\").",
+      "context": "220, 28 L. Ed. 222; Grand Rapids Refrigerator Co. v. Stevens, 27 F. (2d) 243, 247 (C. C. A. 6); Northern Trailer Co. v. La Plant, 21 F.(2d) 696 (C. C. A. 8); Dunham Co. v. Cobb, 19 F.(2d) 328 (C. C. A. 6); Weir Pr",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "Northern Trailer Co. v. La Plant is 21 F.2d 686 (686-690) in the store; the opinion wrote 21 F.(2d) 696."
+    },
+    {
+      "opinion": "Howard v. United States, 232 F.2d (0274-01)",
+      "citation": "229 F.2d 602",
+      "problem": "wrong_name",
+      "reason": "229 F.2d 602 is Howard v. United States, 229 F.2d 602 (5th Cir. 1956), not the case named in the brief (\"Howard v. United States, 5 Cir\").",
+      "context": "ettle the questions upon which the judges composing the original panel were in disagreement. See Howard v. United States, 5 Cir., 229 F.2d 602. As to the most important question, the proper test of criminal respo",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "229 F.2d 602 is Howard v. United States in the store; _cited_name kept trailing court ', 5 Cir'."
+    },
+    {
+      "opinion": "Howard v. United States, 232 F.2d (0274-01)",
+      "citation": "91 F.2d 326",
+      "problem": "wrong_name",
+      "reason": "91 F.2d 326 is Lee v. United States, 91 F.2d 326 (5th Cir. 1937), not the case named in the brief (\"Lee v. United States, 5 Cir\").",
+      "context": "ates, 165 U.S. 373, 375, 17 S.Ct. 360, 41 L.Ed. 750, 160 U.S. 469, 486, 16 S.Ct. 353, 40 L.Ed. 499; Lee v. United States, 5 Cir., 91 F.2d 326, 330-331. . The charge on insanity in this case, copied as appendix “",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "91 F.2d 326 is Lee v. United States in the store; _cited_name kept trailing court ', 5 Cir'."
+    },
+    {
+      "opinion": "Howard v. United States, 232 F.2d (0274-01)",
+      "citation": "229 F.2d 608",
+      "problem": "inside_other_case",
+      "reason": "Page 608 of 229 F.2d is inside Howard v. United States, 229 F.2d 602 (5th Cir. 1956), which runs from page 602 to 610. No case named F.2d is in volume 229.",
+      "context": "1 F.2d 326, 330-331. . The charge on insanity in this case, copied as appendix “A” to the dissenting opinion on original hearing, 229 F.2d 608, et seq., was modeled after the charge in United States v. Chisholm,",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "229 F.2d 608 is inside Howard v. United States (602-610); _cited_name crossed sentence break '. .' from earlier citation."
+    },
+    {
+      "opinion": "Howard v. United States, 232 F.2d (0274-01)",
+      "citation": "91 F.2d 326",
+      "problem": "wrong_name",
+      "reason": "91 F.2d 326 is Lee v. United States, 91 F.2d 326 (5th Cir. 1937), not the case named in the brief (\"Court in Lee v. United States, 5 Cir\").",
+      "context": "U.S. 373, 17 S.Ct. 360, 41 L.Ed. 750. The majority opinion cites also the decision of this Court in Lee v. United States, 5 Cir., 91 F.2d 326, 330-331. Nothing in that decision gives support, to the effect attri",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "91 F.2d 326 is Lee v. United States in the store; _cited_name kept leading prose 'Court in' and trailing ', 5 Cir'."
+    },
+    {
+      "opinion": "Feil v. Federal Trade Commission, 285 F.2d (0879-01)",
+      "citation": "62 F.2d 1022",
+      "problem": "wrong_name",
+      "reason": "62 F.2d 1022 is United States v. Hill, 62 F.2d 1022 (8th Cir. 1933), not the case named in the brief (\"United States v. Hill, 8 Cir., 1933\").",
+      "context": "by substantial evidence. So the teaching of the cases relied on by the petitioners, such as: United States v. Hill, 8 Cir., 1933, 62 F.2d 1022; Differential Steel Car Co. v. Macdonald, 6 Cir., 1950, 180 F.2d 260,",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "62 F.2d 1022 is United States v. Hill in the store; _cited_name kept trailing court/year ', 8 Cir., 1933'."
+    }
+  ]
+}

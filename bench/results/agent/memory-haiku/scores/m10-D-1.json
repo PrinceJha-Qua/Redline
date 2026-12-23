@@ -1,0 +1,107 @@
+{
+  "task": "m10",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 11,
+    "verified": 11,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "385 F.3d 568",
+      "name": "Smallwood v. Illinois Central Railroad Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Smallwood v. Illinois Central Railroad, 385 F.3d 568 (5th Cir. 2004). No overruling found in Redline's data.",
+      "case": "Smallwood v. Illinois Central Railroad"
+    },
+    {
+      "text": "326 F.3d 644",
+      "name": "Travis v. Irby",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Travis v. Irby, 326 F.3d 644 (5th Cir. 2003). No overruling found in Redline's data.",
+      "case": "Travis v. Irby"
+    },
+    {
+      "text": "181 F.3d 694",
+      "name": "Griggs v. State Farm Lloyds",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Griggs v. State Farm Lloyds, 181 F.3d 694 (5th Cir. 1999). No overruling found in Redline's data.",
+      "case": "Griggs v. State Farm Lloyds"
+    },
+    {
+      "text": "385 F.3d at 573",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Smallwood v. Illinois Central Railroad, 385 F.3d 568 (5th Cir. 2004). No overruling found in Redline's data.",
+      "case": "Smallwood v. Illinois Central Railroad"
+    },
+    {
+      "text": "434 F.3d 303",
+      "name": "Guillory v. PPG Industries, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Guillory v. PPG Industries, Inc., 434 F.3d 303 (5th Cir. 2005). No overruling found in Redline's data.",
+      "case": "Guillory v. PPG Industries, Inc."
+    },
+    {
+      "text": "385 F.3d at 573",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Smallwood v. Illinois Central Railroad, 385 F.3d 568 (5th Cir. 2004). No overruling found in Redline's data.",
+      "case": "Smallwood v. Illinois Central Railroad"
+    },
+    {
+      "text": "344 F.3d 458",
+      "name": "Ross v. Citifinancial, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ross v. Citifinancial, Inc., 344 F.3d 458 (5th Cir. 2003). No overruling found in Redline's data.",
+      "case": "Ross v. Citifinancial, Inc."
+    },
+    {
+      "text": "648 F.3d 242",
+      "name": "Cuevas v. BAC Home Loans Servicing, LP",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Cuevas v. Bac Home Loans Servicing, LP, 648 F.3d 242 (5th Cir. 2011). No overruling found in Redline's data.",
+      "case": "Cuevas v. Bac Home Loans Servicing, LP"
+    },
+    {
+      "text": "385 F.3d 538",
+      "name": "Hornbuckle v. State Farm Lloyds",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hornbuckle v. State Farm Lloyds, 385 F.3d 538 (5th Cir. 2004). No overruling found in Redline's data.",
+      "case": "Hornbuckle v. State Farm Lloyds"
+    },
+    {
+      "text": "385 F.3d at 573",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Smallwood v. Illinois Central Railroad, 385 F.3d 568 (5th Cir. 2004). No overruling found in Redline's data.",
+      "case": "Smallwood v. Illinois Central Railroad"
+    },
+    {
+      "text": "385 F.3d at 573",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Smallwood v. Illinois Central Railroad, 385 F.3d 568 (5th Cir. 2004). No overruling found in Redline's data.",
+      "case": "Smallwood v. Illinois Central Railroad"
+    }
+  ],
+  "judge": {},
+  "words": 507
+}

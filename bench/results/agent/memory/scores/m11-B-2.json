@@ -26,7 +26,7 @@
       "name": "Mullenix v. Luna",
       "verdict": "UNVERIFIABLE",
       "status": null,
-      "reason": "Volume 577 of U.S. is after volume 572 (2014), where Redline's U.S. data ends.",
+      "reason": "Volume 577 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
       "case": null
     },
     {
@@ -47,7 +47,7 @@
     },
     {
       "text": "695 F.3d 505",
-      "name": "Similarly, in Hagans v. Franklin County Sheriff's Office",
+      "name": "Hagans v. Franklin County Sheriff's Office",
       "verdict": "VERIFIED",
       "status": "good law",
       "reason": "Hagans v. Franklin County Sheriff's Office, 695 F.3d 505 (6th Cir. 2012). No overruling found in Redline's data.",
@@ -90,7 +90,7 @@
       "name": "District of Columbia v. Wesby",
       "verdict": "UNVERIFIABLE",
       "status": null,
-      "reason": "Volume 583 of U.S. is after volume 572 (2014), where Redline's U.S. data ends.",
+      "reason": "Volume 583 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
       "case": null
     }
   ],

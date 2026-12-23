@@ -31,7 +31,7 @@
     },
     {
       "text": "746 F.3d 1082",
-      "name": "Citizens for Responsibility & Ethics in Wash. v. U.S. Dep't of Justice",
+      "name": "Wash. v. U.S. Dep't of Justice",
       "verdict": "VERIFIED",
       "status": "good law",
       "reason": "Citizens for Responsibility & Ethics in Washington v. United States Department of Justice, 746 F.3d 1082 (D.C. Cir. 2014). No overruling found in Redline's data.",
@@ -50,7 +50,7 @@
       "name": "Machado Amadis v. U.S. Dep't of State",
       "verdict": "UNVERIFIABLE",
       "status": null,
-      "reason": "Volume 971 of F.3d is after volume 935 (2019), where Redline's F.3d data ends.",
+      "reason": "Volume 971 of F.3d is after volume 935 (2019), where Redline's F.3d data ends. Check this citation by hand.",
       "case": null
     },
     {

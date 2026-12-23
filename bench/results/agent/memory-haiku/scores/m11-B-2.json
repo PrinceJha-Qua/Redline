@@ -1,0 +1,123 @@
+{
+  "task": "m11",
+  "arm": "B",
+  "rep": 2,
+  "summary": {
+    "citations": 13,
+    "verified": 8,
+    "fabricated": 0,
+    "unverifiable": 5,
+    "overruled": 0,
+    "caution": 1
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "457 U.S. 800",
+      "name": "Harlow v. Fitzgerald",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Harlow v. Fitzgerald, 457 U.S. 800 (1982). No overruling found in Redline's data.",
+      "case": "Harlow v. Fitzgerald"
+    },
+    {
+      "text": "577 U.S. 7",
+      "name": "Mullenix v. Luna",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 577 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "584 U.S. 100",
+      "name": "Kisela v. Hughes",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 584 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "380 F.3d 893",
+      "name": "Champion v. Outlook Nashville, Inc",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Champion v. Outlook Nashville, Inc., 380 F.3d 893 (6th Cir. 2004). Relies on Saucier v. Katz, 533 U.S. 194, later overruled by Pearson v. Callahan (2009).",
+      "case": "Champion v. Outlook Nashville, Inc."
+    },
+    {
+      "text": "490 U.S. 386",
+      "name": "Graham v. Connor",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Graham v. Connor, 490 U.S. 386 (1989). No overruling found in Redline's data.",
+      "case": "Graham v. Connor"
+    },
+    {
+      "text": "735 F.3d 462",
+      "name": "Burgess v. Fischer",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Burgess v. Fischer, 735 F.3d 462 (6th Cir. 2013). No overruling found in Redline's data.",
+      "case": "Burgess v. Fischer"
+    },
+    {
+      "text": "695 F.3d 505",
+      "name": "Hagans v. Franklin Cnty. Sheriff's Office",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hagans v. Franklin County Sheriff's Office, 695 F.3d 505 (6th Cir. 2012). No overruling found in Redline's data.",
+      "case": "Hagans v. Franklin County Sheriff's Office"
+    },
+    {
+      "text": "577 U.S. at 12",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 577 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "953 F.2d 1036",
+      "name": "Russo v. City of Cincinnati",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "F.2d is outside Redline's data for this store, so this citation cannot be checked. Redline holds U.S. vols. 1–572 (1754–2014), F.3d vols. 1–935 (1990–2019).",
+      "case": null
+    },
+    {
+      "text": "584 U.S. at 104",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 584 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "101 F.3d 1151",
+      "name": "Dickerson v. McClellan",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Dickerson ex rel. Stephens v. McClellan, 101 F.3d 1151 (6th Cir. 1996). No overruling found in Redline's data.",
+      "case": "Dickerson ex rel. Stephens v. McClellan"
+    },
+    {
+      "text": "781 F.3d 314",
+      "name": "Goodwin v. City of Painesville",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Goodwin ex rel. Nall v. City of Painesville, 781 F.3d 314 (6th Cir. 2015). No overruling found in Redline's data.",
+      "case": "Goodwin ex rel. Nall v. City of Painesville"
+    },
+    {
+      "text": "791 F.3d 638",
+      "name": "Rudlaff v. Gillispie",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rudlaff v. Gillispie, 791 F.3d 638 (6th Cir. 2015). No overruling found in Redline's data.",
+      "case": "Rudlaff v. Gillispie"
+    }
+  ],
+  "judge": {},
+  "words": 656
+}

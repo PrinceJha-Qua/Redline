@@ -174,7 +174,7 @@
    "N.Y."
   ],
   "prefix": "AD",
-  "proves": false,
+  "proves": true,
   "eyecite": "A.D.",
   "parsed": true,
   "ambiguous": false,
@@ -199,7 +199,7 @@
    "N.Y."
   ],
   "prefix": "AD2d",
-  "proves": false,
+  "proves": true,
   "eyecite": "A.D.2d",
   "parsed": true,
   "ambiguous": false,
@@ -224,7 +224,7 @@
    "N.Y."
   ],
   "prefix": "AD3d",
-  "proves": false,
+  "proves": true,
   "eyecite": "A.D.3d",
   "parsed": true,
   "ambiguous": false,
@@ -2669,7 +2669,7 @@
    "U.S."
   ],
   "prefix": "FSupp2d",
-  "proves": false,
+  "proves": true,
   "eyecite": "F. Supp. 2d",
   "parsed": true,
   "ambiguous": false,
@@ -2992,7 +2992,7 @@
    "Ga."
   ],
   "prefix": "GaApp",
-  "proves": false,
+  "proves": true,
   "eyecite": "Ga. App.",
   "parsed": true,
   "ambiguous": false,
@@ -8336,7 +8336,7 @@
    "Regional"
   ],
   "prefix": "So3d",
-  "proves": false,
+  "proves": true,
   "eyecite": "So. 3d",
   "parsed": true,
   "ambiguous": false,
@@ -8491,7 +8491,7 @@
    "Tex."
   ],
   "prefix": "SW2d",
-  "proves": false,
+  "proves": true,
   "eyecite": "S.W.2d",
   "parsed": true,
   "ambiguous": false,
@@ -8523,7 +8523,7 @@
    "U.S."
   ],
   "prefix": "SW3d",
-  "proves": false,
+  "proves": true,
   "eyecite": "S.W.3d",
   "parsed": true,
   "ambiguous": false,

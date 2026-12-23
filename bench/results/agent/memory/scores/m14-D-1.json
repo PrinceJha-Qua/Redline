@@ -15,7 +15,7 @@
   "citations": [
     {
       "text": "669 F.3d 802",
-      "name": "Rule 23. Messner v. Northshore Univ. HealthSystem",
+      "name": "Messner v. Northshore Univ. HealthSystem",
       "verdict": "VERIFIED",
       "status": "good law",
       "reason": "Messner v. Northshore University HealthSystem, 669 F.3d 802 (7th Cir. 2012). No overruling found in Redline's data.",
@@ -106,7 +106,7 @@
       "name": "Tyson Foods, Inc. v. Bouaphakeo",
       "verdict": "UNVERIFIABLE",
       "status": null,
-      "reason": "Volume 577 of U.S. is after volume 572 (2014), where Redline's U.S. data ends.",
+      "reason": "Volume 577 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
       "case": null
     }
   ],

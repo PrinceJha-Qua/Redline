@@ -1,0 +1,155 @@
+{
+  "task": "m20",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 17,
+    "verified": 14,
+    "fabricated": 0,
+    "unverifiable": 3,
+    "overruled": 0,
+    "caution": 1
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "440 U.S. 648",
+      "name": "Delaware v. Prouse",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Delaware v. Prouse, 440 U.S. 648 (1979). No overruling found in Redline's data.",
+      "case": "Delaware v. Prouse"
+    },
+    {
+      "text": "575 U.S. 348",
+      "name": "Rodriguez v. United States",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "369 F.3d 1139",
+      "name": "United States v. DeGasso",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. DeGasso, 369 F.3d 1139 (10th Cir. 2004). No overruling found in Redline's data.",
+      "case": "United States v. DeGasso"
+    },
+    {
+      "text": "460 U.S. 491",
+      "name": "Florida v. Royer",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Florida v. Royer, 460 U.S. 491 (1983). No overruling found in Redline's data.",
+      "case": "Florida v. Royer"
+    },
+    {
+      "text": "264 F.3d 1215",
+      "name": "United States v. Holt",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Holt, 264 F.3d 1215 (10th Cir. 2001). No overruling found in Redline's data.",
+      "case": "United States v. Holt"
+    },
+    {
+      "text": "470 U.S. 675",
+      "name": "United States v. Sharpe",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Sharpe, 470 U.S. 675 (1985). No overruling found in Redline's data.",
+      "case": "United States v. Sharpe"
+    },
+    {
+      "text": "657 F.3d 1026",
+      "name": "United States v. Burleson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Burleson, 657 F.3d 1026 (10th Cir. 2011). No overruling found in Redline's data.",
+      "case": "United States v. Burleson"
+    },
+    {
+      "text": "470 U.S. at 686",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Sharpe, 470 U.S. 675 (1985). No overruling found in Redline's data.",
+      "case": "United States v. Sharpe"
+    },
+    {
+      "text": "765 F.3d 1251",
+      "name": "United States v. Tubens",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Tubens, 765 F.3d 1251 (10th Cir. 2014). No overruling found in Redline's data.",
+      "case": "United States v. Tubens"
+    },
+    {
+      "text": "138 F.3d 1319",
+      "name": "United States v. Soto-Cervantes",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Soto-Cervantes, 138 F.3d 1319 (10th Cir. 1998). No overruling found in Redline's data.",
+      "case": "United States v. Soto-Cervantes"
+    },
+    {
+      "text": "555 U.S. 323",
+      "name": "Arizona v. Johnson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Arizona v. Johnson, 555 U.S. 323 (2009). No overruling found in Redline's data.",
+      "case": "Arizona v. Johnson"
+    },
+    {
+      "text": "703 F.3d 1193",
+      "name": "United States v. De La Cruz",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. De La Cruz, 703 F.3d 1193 (10th Cir. 2013). No overruling found in Redline's data.",
+      "case": "United States v. De La Cruz"
+    },
+    {
+      "text": "863 F.3d 1322",
+      "name": "United States v. Windom",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Windom, 863 F.3d 1322 (10th Cir. 2017). No overruling found in Redline's data.",
+      "case": "United States v. Windom"
+    },
+    {
+      "text": "534 U.S. 266",
+      "name": "United States v. Arvizu",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Arvizu, 534 U.S. 266 (2002). No overruling found in Redline's data.",
+      "case": "United States v. Arvizu"
+    },
+    {
+      "text": "371 U.S. 471",
+      "name": "Wong Sun v. United States",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Wong Sun v. United States, 371 U.S. 471 (1963). Relies on Jones v. United States, 362 U.S. 257, later overruled by United States v. Salvucci (1980).",
+      "case": "Wong Sun v. United States"
+    },
+    {
+      "text": "575 U.S. 348",
+      "name": "Rodriguez v. United States",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "534 U.S. at 273",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "No case in Redline's data begins or runs on page 273 of 534 U.S.. It may be a table of decisions without published opinions, which Redline does not hold.",
+      "case": null
+    }
+  ],
+  "judge": {},
+  "words": 757
+}

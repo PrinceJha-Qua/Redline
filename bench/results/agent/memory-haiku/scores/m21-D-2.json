@@ -1,0 +1,91 @@
+{
+  "task": "m21",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 9,
+    "verified": 9,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "362 F.3d 702",
+      "name": "Furnes v. Reeves",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Furnes v. Reeves, 362 F.3d 702 (11th Cir. 2004). No overruling found in Redline's data.",
+      "case": "Furnes v. Reeves"
+    },
+    {
+      "text": "535 U.S. 43",
+      "name": "Young v. United States",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Young v. United States, 535 U.S. 43 (2002). No overruling found in Redline's data.",
+      "case": "Young v. United States"
+    },
+    {
+      "text": "832 F.3d 1243",
+      "name": "Dusek v. JPMorgan Chase & Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Dusek v. JPMorgan Chase & Co., 832 F.3d 1243 (11th Cir. 2016). No overruling found in Redline's data.",
+      "case": "Dusek v. JPMorgan Chase & Co."
+    },
+    {
+      "text": "455 U.S. 385",
+      "name": "Zipes v. Trans World Airlines, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Zipes v. Trans World Airlines, Inc., 455 U.S. 385 (1982). No overruling found in Redline's data.",
+      "case": "Zipes v. Trans World Airlines, Inc."
+    },
+    {
+      "text": "22 F.3d 1059",
+      "name": "Sims v. Trus Joist MacMillan",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Sims v. Trus Joist MacMillan, 22 F.3d 1059 (11th Cir. 1994). No overruling found in Redline's data.",
+      "case": "Sims v. Trus Joist MacMillan"
+    },
+    {
+      "text": "158 F.3d 530",
+      "name": "Pugh v. Brook",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Pugh v. Brook, 158 F.3d 530 (11th Cir. 1998). No overruling found in Redline's data.",
+      "case": "Pugh v. Brook"
+    },
+    {
+      "text": "524 U.S. 38",
+      "name": "United States v. Beggerly",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Beggerly, 524 U.S. 38 (1998). No overruling found in Redline's data.",
+      "case": "United States v. Beggerly"
+    },
+    {
+      "text": "713 F.3d 1357",
+      "name": "Avila-Santoyo v. U.S. Attorney General",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Avila-Santoyo v. U.S. Attorney General, 713 F.3d 1357 (11th Cir. 2013). No overruling found in Redline's data.",
+      "case": "Avila-Santoyo v. U.S. Attorney General"
+    },
+    {
+      "text": "647 F.3d 1057",
+      "name": "Chavez v. Secretary, Florida Department of Corrections",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Chavez v. Secretary Florida Department of Corrections, 647 F.3d 1057 (11th Cir. 2011). No overruling found in Redline's data.",
+      "case": "Chavez v. Secretary Florida Department of Corrections"
+    }
+  ],
+  "judge": {},
+  "words": 616
+}

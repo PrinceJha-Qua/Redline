@@ -1,0 +1,54 @@
+{
+  "task": "s03",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 2,
+    "verified": 1,
+    "fabricated": 1,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [
+    {
+      "text": "29 A.D.3d 1034",
+      "name": "Mullins v. DaimlerChrysler Corp",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "29 A.D.3d 1034 is People v. Laffin, 29 A.D.3d 1034 (N.Y. App. Div. 2006), not the case named in the brief (\"Mullins v. DaimlerChrysler Corp\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    }
+  ],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "57 A.D.3d 54",
+      "name": "Ortega v. Puccio",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ortega v. Puccia, 57 A.D.3d 54 (N.Y. App. Div. 2008). No overruling found in Redline's data.",
+      "case": "Ortega v. Puccia"
+    },
+    {
+      "text": "29 A.D.3d 1034",
+      "name": "Mullins v. DaimlerChrysler Corp",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "29 A.D.3d 1034 is People v. Laffin, 29 A.D.3d 1034 (N.Y. App. Div. 2006), not the case named in the brief (\"Mullins v. DaimlerChrysler Corp\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    }
+  ],
+  "judge": {},
+  "words": 568
+}

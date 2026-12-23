@@ -24,7 +24,7 @@ ORDER BY o.year
 # by some other case (Brown cites Plessy because Brown overruled it).
 # Written in two stages on purpose: as one pattern, Relate's planner picks a plan that scans every
 # OVERRULES edge once the graph is large (0.2 ms on 170k cases, 274 ms on 446k). Anchoring on the
-# cited case first keeps it a lookup (0.3 ms) with identical rows.
+# cited case first keeps it a lookup (0.3 ms) with identical rows. See docs/SCALING_RELATE.md.
 STANDS_ON = """
 MATCH (c:Case {id: $id})-[r:CITES]->(m:Case)
 WHERE m.status IS NOT NULL

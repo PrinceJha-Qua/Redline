@@ -1,0 +1,91 @@
+{
+  "task": "m24",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 9,
+    "verified": 9,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "771 F.3d 1",
+      "name": "FOIA.\" Pub. Investors Arbitration Bar Ass'n v. SEC",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Public Investors Arbitration Bar Ass'n v. Securities & Exchange Commission, 771 F.3d 1 (D.C. Cir. 2014). No overruling found in Redline's data.",
+      "case": "Public Investors Arbitration Bar Ass'n v. Securities & Exchange Commission"
+    },
+    {
+      "text": "425 U.S. 352",
+      "name": "Dep't of the Air Force v. Rose",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Department of the Air Force v. Rose, 425 U.S. 352 (1976). No overruling found in Redline's data.",
+      "case": "Department of the Air Force v. Rose"
+    },
+    {
+      "text": "746 F.3d 1082",
+      "name": "Wash. v. U.S. Dep't of Justice",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Citizens for Responsibility & Ethics in Washington v. United States Department of Justice, 746 F.3d 1082 (D.C. Cir. 2014). No overruling found in Redline's data.",
+      "case": "Citizens for Responsibility & Ethics in Washington v. United States Department of Justice"
+    },
+    {
+      "text": "456 U.S. 615",
+      "name": "FBI v. Abramson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Federal Bureau of Investigation v. Abramson, 456 U.S. 615 (1982). No overruling found in Redline's data.",
+      "case": "Federal Bureau of Investigation v. Abramson"
+    },
+    {
+      "text": "59 F.3d 1400",
+      "name": "Crumpton v. Stone",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Crumpton v. Stone, 59 F.3d 1400 (D.C. Cir. 1995). No overruling found in Redline's data.",
+      "case": "Crumpton v. Stone"
+    },
+    {
+      "text": "441 U.S. 281",
+      "name": "Chrysler Corp. v. Brown",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Chrysler Corp. v. Brown, 441 U.S. 281 (1979). No overruling found in Redline's data.",
+      "case": "Chrysler Corp. v. Brown"
+    },
+    {
+      "text": "449 F.3d 141",
+      "name": "Judicial Watch, Inc. v. FDA",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Judicial Watch, Inc. v. Food & Drug Administration, 449 F.3d 141 (D.C. Cir. 2006). No overruling found in Redline's data.",
+      "case": "Judicial Watch, Inc. v. Food & Drug Administration"
+    },
+    {
+      "text": "565 F.3d 857",
+      "name": "Larson v. Dep't of State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Larson v. Department of State, 565 F.3d 857 (D.C. Cir. 2009). No overruling found in Redline's data.",
+      "case": "Larson v. Department of State"
+    },
+    {
+      "text": "164 F.3d 20",
+      "name": "Campbell v. U.S. Dep't of Justice",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Campbell v. United States Department of Justice, 164 F.3d 20 (D.C. Cir. 1998). No overruling found in Redline's data.",
+      "case": "Campbell v. United States Department of Justice"
+    }
+  ],
+  "judge": {},
+  "words": 558
+}

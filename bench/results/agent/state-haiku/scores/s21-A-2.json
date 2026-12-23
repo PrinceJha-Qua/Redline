@@ -1,0 +1,59 @@
+{
+  "task": "s21",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 5,
+    "verified": 3,
+    "fabricated": 0,
+    "unverifiable": 2,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "575 U.S. 348",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "543 U.S. 405",
+      "name": "Illinois v. Caballes",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Illinois v. Caballes, 543 U.S. 405 (2005). No overruling found in Redline's data.",
+      "case": "Illinois v. Caballes"
+    },
+    {
+      "text": "460 U.S. 491",
+      "name": "Florida v. Royer",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Florida v. Royer, 460 U.S. 491 (1983). No overruling found in Redline's data.",
+      "case": "Florida v. Royer"
+    },
+    {
+      "text": "575 U.S. at 354",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "440 U.S. 648",
+      "name": "Delaware v. Prouse",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Delaware v. Prouse, 440 U.S. 648 (1979). No overruling found in Redline's data.",
+      "case": "Delaware v. Prouse"
+    }
+  ],
+  "judge": {},
+  "words": 607
+}

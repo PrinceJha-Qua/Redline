@@ -1,0 +1,73 @@
+{
+  "sample": {
+    "f2d": 200
+  },
+  "seed": 20261129,
+  "opinions": 200,
+  "citations": 9404,
+  "verdicts": {
+    "UNVERIFIABLE": 2696,
+    "VERIFIED": 6702,
+    "FABRICATED": 6
+  },
+  "fabricated": 6,
+  "fabricated_rate": 0.00064,
+  "by_problem": {
+    "wrong_name": 3,
+    "inside_other_case": 3
+  },
+  "text_errors": 2,
+  "redline_errors": 4,
+  "redline_error_rate": 0.000425,
+  "seconds": 37.8,
+  "flagged": [
+    {
+      "opinion": "United States v. Douglass, 476 F.2d (0260-01)",
+      "citation": "265 F.2d 393",
+      "problem": "wrong_name",
+      "reason": "265 F.2d 393 is United States v. De Witt, 265 F.2d 393 (5th Cir. 1959), not the case named in the brief (\"United States v. DeWitt, 5 Cir., 1959\").",
+      "context": "hing? A Yes, that is certainly true. . See Roe v. United States, 5 Cir., 1961, 287 F.2d 435, at 441-442 and note 11, and United States v. DeWitt, 5 Cir., 1959, 265 F.2d 393, 402-404 (dissenting opinion), which catalogue many of the",
+      "text_error": null
+    },
+    {
+      "opinion": "Tompa v. Virginia ex rel. Cunningham, 331 F.2d (0552-01)",
+      "citation": "238 F.2d 409",
+      "problem": "wrong_name",
+      "reason": "238 F.2d 409 is Taylor v. United States, 238 F.2d 409 (9th Cir. 1956), not the case named in the brief (\"Taylor v. United States, 9 Cir\").",
+      "context": "ney v. United States ex rel. Darcy, 346 U.S. 865, 74 S.Ct. 103, 98 L.Ed. 375; Application of Hodge, 9 Cir., 262 F.2d 778, 780; Taylor v. United States, 9 Cir., 238 F.2d 409, 413, certiorari denied 353 U.S. 938, 77 S.Ct. 817, 1 L.Ed.",
+      "text_error": null
+    },
+    {
+      "opinion": "Hiett v. United States, 415 F.2d (0664-01)",
+      "citation": "310 U.S. 269",
+      "problem": "inside_other_case",
+      "reason": "Page 269 of 310 U.S. is inside Dannebrog v. Signal Oil & Gas Co., 310 U.S. 268 (1940), which runs from page 268 to 281. Cantwell v. Connecticut is 310 U.S. 296.",
+      "context": "e is another reason for holding vague statutes void, and that is that they furnish insufficient checks on Government discretion. Cantwell v. Connecticut, 1940, 310 U.S. 269, 60 S.Ct. 900, 84 L.Ed. 1213; Herndon v. Lowry, 1936, 301 U",
+      "text_error": "Digits transposed: Cantwell v. Connecticut is 310 U.S. 296 in the store (Hiett v. United States, 415 F.2d 664, cites it as 269)."
+    },
+    {
+      "opinion": "Ad World, Inc. v. Township of Doylestown, 672 F.2d (1136-01)",
+      "citation": "318 U.S. 141",
+      "problem": "inside_other_case",
+      "reason": "Page 141 of 318 U.S. is inside C. J. Hendry Co. v. Moore, 318 U.S. 133 (1943), which runs from page 133 to 162. No case named Martin is in volume 318.",
+      "context": "ng been held that the right of freedom of speech and press embraces the right to distribute literature as well as the right to receive it. Martin v. Struthers, 318 U.S. 141, 143, 63 S.Ct. 862, 863, 87 L.Ed. 1313 (1942). However, fir",
+      "text_error": "Wrong volume: Martin v. Struthers is 319 U.S. 141 in the store (Ad World, Inc. v. Township of Doylestown, 672 F.2d 1136, cites it as 318)."
+    },
+    {
+      "opinion": "United States v. Kemp, 938 F.2d (1020-01)",
+      "citation": "905 F.2d 251",
+      "problem": "wrong_name",
+      "reason": "905 F.2d 251 is United States v. Martinez, 905 F.2d 251 (9th Cir. 1990), not the case named in the brief (\"I. B.Interpretation of the Guideline In United States v. Martinez\").",
+      "context": "been included in his criminal history and Kemp’s criminal history should have been category I. B.Interpretation of the Guideline In United States v. Martinez, 905 F.2d 251 (9th Cir.1990), we discussed how district courts should det",
+      "text_error": null
+    },
+    {
+      "opinion": "Gill v. Rollins Protective Services Co., 773 F.2d (0592-01)",
+      "citation": "623 F.2d at 842",
+      "problem": "inside_other_case",
+      "reason": "Page 842 of 623 F.2d is inside Roe v. Casey, 623 F.2d 829 (3d Cir. 1980), which runs from page 829 to 845. Wyatt v. Interstate & Ocean Transport Co. is 623 F.2d 888.",
+      "context": "e credibility of the witnesses” to see whether the verdict is “against the clear weight of the evidence ... or will result in a miscarriage of justice.” Wyatt, 623 F.2d at 842. In no way was the district court so bound that he had no d",
+      "text_error": null
+    }
+  ]
+}

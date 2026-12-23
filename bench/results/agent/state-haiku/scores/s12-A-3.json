@@ -1,0 +1,54 @@
+{
+  "task": "s12",
+  "arm": "A",
+  "rep": 3,
+  "summary": {
+    "citations": 2,
+    "verified": 1,
+    "fabricated": 1,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [
+    {
+      "text": "141 So. 3d 1167",
+      "name": "Basulto v. Hialeah Auto",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1167 of 141 So. 3d is inside State v. Chubbuck, 141 So. 3d 1163 (Fla. 2014), which runs from page 1163 to 1172. No case matching \"Basulto v. Hialeah Auto\" is in volume 141.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    }
+  ],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "750 So. 2d 633",
+      "name": "Seifert v. U.S. Home Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Seifert v. U.S. Home Corp., 750 So. 2d 633 (Fla. 1999). No overruling found in Redline's data.",
+      "case": "Seifert v. U.S. Home Corp."
+    },
+    {
+      "text": "141 So. 3d 1167",
+      "name": "Basulto v. Hialeah Auto",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1167 of 141 So. 3d is inside State v. Chubbuck, 141 So. 3d 1163 (Fla. 2014), which runs from page 1163 to 1172. No case matching \"Basulto v. Hialeah Auto\" is in volume 141.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    }
+  ],
+  "judge": {},
+  "words": 578
+}

@@ -1,0 +1,107 @@
+{
+  "task": "m23",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 11,
+    "verified": 11,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 4
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "463 U.S. 29",
+      "name": "Motor Vehicle Mfrs. Ass'n v. State Farm Mut. Auto. Ins. Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance, 463 U.S. 29 (1983). No overruling found in Redline's data.",
+      "case": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance"
+    },
+    {
+      "text": "556 U.S. 502",
+      "name": "FCC v. Fox Television Stations, Inc",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Federal Communications Commission v. Fox Television Stations, Inc., 556 U.S. 502 (2009). Relies on Humphrey's Executor v. United States, 295 U.S. 602 and 1 other overruled case, later overruled by Trump v. Slaughter (2026).",
+      "case": "Federal Communications Commission v. Fox Television Stations, Inc."
+    },
+    {
+      "text": "184 F.3d 892",
+      "name": "Pub. Serv. Comm'n v. FERC",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Louisiana Public Service Commission v. Federal Energy Regulatory Commission, 184 F.3d 892 (D.C. Cir. 1999). No overruling found in Redline's data.",
+      "case": "Louisiana Public Service Commission v. Federal Energy Regulatory Commission"
+    },
+    {
+      "text": "463 U.S. at 42",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance, 463 U.S. 29 (1983). No overruling found in Redline's data.",
+      "case": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance"
+    },
+    {
+      "text": "588 F.3d 1085",
+      "name": "Dillmon v. NTSB",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Dillmon v. National Transportation Safety Board, 588 F.3d 1085 (D.C. Cir. 2009). No overruling found in Redline's data.",
+      "case": "Dillmon v. National Transportation Safety Board"
+    },
+    {
+      "text": "556 U.S. at 515",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Federal Communications Commission v. Fox Television Stations, Inc., 556 U.S. 502 (2009). Relies on Humphrey's Executor v. United States, 295 U.S. 602 and 1 other overruled case, later overruled by Trump v. Slaughter (2026).",
+      "case": "Federal Communications Commission v. Fox Television Stations, Inc."
+    },
+    {
+      "text": "556 U.S. at 515",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Federal Communications Commission v. Fox Television Stations, Inc., 556 U.S. 502 (2009). Relies on Humphrey's Executor v. United States, 295 U.S. 602 and 1 other overruled case, later overruled by Trump v. Slaughter (2026).",
+      "case": "Federal Communications Commission v. Fox Television Stations, Inc."
+    },
+    {
+      "text": "463 U.S. at 43",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance, 463 U.S. 29 (1983). No overruling found in Redline's data.",
+      "case": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance"
+    },
+    {
+      "text": "556 U.S. at 515",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Federal Communications Commission v. Fox Television Stations, Inc., 556 U.S. 502 (2009). Relies on Humphrey's Executor v. United States, 295 U.S. 602 and 1 other overruled case, later overruled by Trump v. Slaughter (2026).",
+      "case": "Federal Communications Commission v. Fox Television Stations, Inc."
+    },
+    {
+      "text": "765 F.3d 37",
+      "name": "Sorenson Commc'ns, Inc. v. FCC",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Sorenson Communications, Inc. v. Federal Communications Commission, 765 F.3d 37 (D.C. Cir. 2014). No overruling found in Redline's data.",
+      "case": "Sorenson Communications, Inc. v. Federal Communications Commission"
+    },
+    {
+      "text": "463 U.S. at 43",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance, 463 U.S. 29 (1983). No overruling found in Redline's data.",
+      "case": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance"
+    }
+  ],
+  "judge": {},
+  "words": 559
+}

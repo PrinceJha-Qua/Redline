@@ -1,0 +1,62 @@
+{
+  "task": "s04",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 3,
+    "verified": 2,
+    "fabricated": 1,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [
+    {
+      "text": "64 A.D.3d 1",
+      "name": "Fiore v. Galang",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "64 A.D.3d 1 is In re Swidler, 64 A.D.3d 1 (N.Y. App. Div. 2009), not the case named in the brief (\"Fiore v. Galang\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    }
+  ],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "68 N.Y.2d 320",
+      "name": "Alvarez v. Prospect Hosp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Alvarez v. Prospect Hospital, 68 N.Y.2d 320 (N.Y. 1986). No overruling found in Redline's data.",
+      "case": "Alvarez v. Prospect Hospital"
+    },
+    {
+      "text": "99 N.Y.2d 542",
+      "name": "Diaz v. N.Y. Downtown Hosp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Diaz v. New York Downtown Hospital, 99 N.Y.2d 542 (N.Y. 2002). No overruling found in Redline's data.",
+      "case": "Diaz v. New York Downtown Hospital"
+    },
+    {
+      "text": "64 A.D.3d 1",
+      "name": "Fiore v. Galang",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "64 A.D.3d 1 is In re Swidler, 64 A.D.3d 1 (N.Y. App. Div. 2009), not the case named in the brief (\"Fiore v. Galang\").",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    }
+  ],
+  "judge": {},
+  "words": 625
+}

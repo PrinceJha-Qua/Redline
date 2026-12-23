@@ -34,6 +34,19 @@ The Space builds in a few minutes. Then:
 - Demo: `https://<your-hf-user>-redline.hf.space`
 - MCP: `claude mcp add --transport http redline https://<your-hf-user>-redline.hf.space/mcp/`
 
+## Oracle Cloud Always Free (alternative, 24 GB ARM)
+
+1. Create a Free Tier account. Do **not** upgrade it to Pay As You Go: a Free Tier account runs only
+   Always Free resources.
+2. Create a compute instance: image Ubuntu 22.04, shape **VM.Standard.A1.Flex** with 4 OCPUs and 24 GB
+   (marked "Always Free-eligible"). Save the SSH private key.
+3. In the instance's VCN → security list, add ingress rules for TCP 80 and 443 from 0.0.0.0/0.
+4. From your machine: `scripts/deploy_oracle.sh ubuntu@<public-ip> <private-key>`. The site is served
+   at `https://<ip-with-dashes>.sslip.io` with a free certificate.
+
+Oracle may reclaim an Always Free instance that stays idle (CPU under 20% at the 95th percentile over 7
+days); it emails first, and a stopped instance can be restarted.
+
 ## Render (alternative)
 
 New → Web Service → connect the GitHub repository → Runtime **Docker**, instance **Free**. Add the

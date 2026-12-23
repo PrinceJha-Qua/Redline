@@ -1,0 +1,1844 @@
+{
+ "store": "data/packs/redline-us-all-hybrid",
+ "name": "redline-us-all-hybrid",
+ "size_mb": 630.0,
+ "counts": {
+  "cases": 125886,
+  "volumes": 40120,
+  "cites_edges": 121373,
+  "overrules_edges": 144
+ },
+ "open_ms": 27802.5,
+ "common_words_ms": 1.1,
+ "rss_open_mb": 6087.4,
+ "rss_common_words_mb": 6091.3,
+ "rss_after_check_mb": 6121.5,
+ "check_latency_ms": {
+  "p50": 0.9,
+  "p95": 1.1,
+  "max": 16.0,
+  "n": 200
+ },
+ "status_of_ms": {
+  "p50": 0.3,
+  "p95": 0.3,
+  "n": 25
+ },
+ "verdicts_summary": {
+  "total": 200,
+  "verified": 188,
+  "fabricated": 0,
+  "unverifiable": 12,
+  "verified_pct": 94.0,
+  "fabricated_pct": 0.0,
+  "unverifiable_pct": 6.0
+ },
+ "verdicts": [
+  {
+   "text": "563 U.S. 731",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Ashcroft v. al-Kidd, 563 U.S. 731 (2011). No overruling found in Redline's data.",
+   "case_id": "US:563:731",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "858 F.3d 988",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Arrington-Bey v. City of Bedford Heights, 858 F.3d 988 (6th Cir. 2017). No overruling found in Redline's data.",
+   "case_id": "F3d:858:988",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "490 U.S. 386",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Graham v. Connor, 490 U.S. 386 (1989). No overruling found in Redline's data.",
+   "case_id": "US:490:386",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "695 F.3d 505",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Hagans v. Franklin County Sheriff's Office, 695 F.3d 505 (6th Cir. 2012). No overruling found in Redline's data.",
+   "case_id": "F3d:695:505",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "791 F.3d 638",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Rudlaff v. Gillispie, 791 F.3d 638 (6th Cir. 2015). No overruling found in Redline's data.",
+   "case_id": "F3d:791:638",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "810 F.3d 384",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Kent v. Oakland County, 810 F.3d 384 (6th Cir. 2016). No overruling found in Redline's data.",
+   "case_id": "F3d:810:384",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "781 F.3d 314",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Goodwin ex rel. Nall v. City of Painesville, 781 F.3d 314 (6th Cir. 2015). No overruling found in Redline's data.",
+   "case_id": "F3d:781:314",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "690 F.3d 490",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Austin v. Redford Town Police Department, 690 F.3d 490 (6th Cir. 2012). No overruling found in Redline's data.",
+   "case_id": "F3d:690:490",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "392 U.S. 1",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Terry v. Ohio, 392 U.S. 1 (1968). No overruling found in Redline's data. It mentions Aguilar v. Texas once in passing (later overruled by Illinois v. Gates, 1983); a single mention is not counted as reliance.",
+   "case_id": "US:392:1",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "496 F.3d 1157",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Karam, 496 F.3d 1157 (10th Cir. 2007). No overruling found in Redline's data.",
+   "case_id": "F3d:496:1157",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "219 F.3d 1171",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. West, 219 F.3d 1171 (10th Cir. 2000). No overruling found in Redline's data.",
+   "case_id": "F3d:219:1171",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "106 F.3d 942",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Wood, 106 F.3d 942 (10th Cir. 1997). No overruling found in Redline's data.",
+   "case_id": "F3d:106:942",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "575 U.S. 348",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+   "case_id": null,
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "135 F.3d 1345",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Hunnicutt, 135 F.3d 1345 (10th Cir. 1998). No overruling found in Redline's data.",
+   "case_id": "F3d:135:1345",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "219 F.3d at 1176",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. West, 219 F.3d 1171 (10th Cir. 2000). No overruling found in Redline's data.",
+   "case_id": "F3d:219:1171",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "106 F.3d at 946",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Wood, 106 F.3d 942 (10th Cir. 1997). No overruling found in Redline's data.",
+   "case_id": "F3d:106:942",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "496 F.3d at 1161",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Karam, 496 F.3d 1157 (10th Cir. 2007). No overruling found in Redline's data.",
+   "case_id": "F3d:496:1157",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "609 F.3d 1140",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Simpson, 609 F.3d 1140 (10th Cir. 2010). No overruling found in Redline's data.",
+   "case_id": "F3d:609:1140",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "392 U.S. at 27",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Terry v. Ohio, 392 U.S. 1 (1968). No overruling found in Redline's data. It mentions Aguilar v. Texas once in passing (later overruled by Illinois v. Gates, 1983); a single mention is not counted as reliance.",
+   "case_id": "US:392:1",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "106 F.3d at 948",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Wood, 106 F.3d 942 (10th Cir. 1997). No overruling found in Redline's data.",
+   "case_id": "F3d:106:942",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "135 F.3d at 1350",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Hunnicutt, 135 F.3d 1345 (10th Cir. 1998). No overruling found in Redline's data.",
+   "case_id": "F3d:135:1345",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "219 F.3d at 1179",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Trotter v. Regents of the University of New Mexico, 219 F.3d 1179 (10th Cir. 2000). No overruling found in Redline's data.",
+   "case_id": "F3d:219:1179",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "403 F.3d 1120",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Santos, 403 F.3d 1120 (10th Cir. 2005). No overruling found in Redline's data.",
+   "case_id": "F3d:403:1120",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "575 U.S. at 354",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+   "case_id": null,
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "496 F.3d at 1162",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Karam, 496 F.3d 1157 (10th Cir. 2007). No overruling found in Redline's data.",
+   "case_id": "F3d:496:1157",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "135 F.3d at 1351",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Mora, 135 F.3d 1351 (10th Cir. 1998). No overruling found in Redline's data.",
+   "case_id": "F3d:135:1351",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "342 F.3d 903",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Ritchie, 342 F.3d 903 (9th Cir. 2003). No overruling found in Redline's data.",
+   "case_id": "F3d:342:903",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "14 F.3d 449",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Branch v. Tunnell, 14 F.3d 449 (9th Cir. 1994). No overruling found in Redline's data.",
+   "case_id": "F3d:14:449",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "307 F.3d 1119",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Galbraith v. County of Santa Clara, 307 F.3d 1119 (9th Cir. 2002). No overruling found in Redline's data.",
+   "case_id": "F3d:307:1119",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "146 F.3d 699",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Parrino v. FHP, Inc., 146 F.3d 699 (9th Cir. 1998). No overruling found in Redline's data.",
+   "case_id": "F3d:146:699",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "443 F.3d 676",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Abrego Abrego v. Dow Chemical Co., 443 F.3d 676 (9th Cir. 2006). No overruling found in Redline's data.",
+   "case_id": "F3d:443:676",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "393 F.3d 1068",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Knievel v. ESPN, 393 F.3d 1068 (9th Cir. 2005). No overruling found in Redline's data.",
+   "case_id": "F3d:393:1068",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "450 F.3d 445",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Marder v. Lopez, 450 F.3d 445 (9th Cir. 2006). No overruling found in Redline's data.",
+   "case_id": "F3d:450:445",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "183 F.3d 970",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Janas v. McCracken, 183 F.3d 970 (9th Cir. 1999). No overruling found in Redline's data.",
+   "case_id": "F3d:183:970",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "542 F.3d 776",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "South Ferry LP v. Killinger, 542 F.3d 776 (9th Cir. 2008). No overruling found in Redline's data.",
+   "case_id": "F3d:542:776",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "899 F.3d 988",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Khoja v. Orexigen Therapeutics, Inc., 899 F.3d 988 (9th Cir. 2018). No overruling found in Redline's data.",
+   "case_id": "F3d:899:988",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "393 F.3d at 1076",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Knievel v. ESPN, 393 F.3d 1068 (9th Cir. 2005). No overruling found in Redline's data.",
+   "case_id": "F3d:393:1068",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "342 F.3d at 908",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Ritchie, 342 F.3d 903 (9th Cir. 2003). No overruling found in Redline's data.",
+   "case_id": "F3d:342:903",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "899 F.3d at 1002",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Khoja v. Orexigen Therapeutics, Inc., 899 F.3d 988 (9th Cir. 2018). No overruling found in Redline's data.",
+   "case_id": "F3d:899:988",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "450 F.3d at 448",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Marder v. Lopez, 450 F.3d 445 (9th Cir. 2006). No overruling found in Redline's data.",
+   "case_id": "F3d:450:445",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "899 F.3d at 1003",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Khoja v. Orexigen Therapeutics, Inc., 899 F.3d 988 (9th Cir. 2018). No overruling found in Redline's data.",
+   "case_id": "F3d:899:988",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "555 U.S. 223",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Pearson v. Callahan, 555 U.S. 223 (2009). No overruling found in Redline's data.",
+   "case_id": "US:555:223",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "577 U.S. 7",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "reason": "Volume 577 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+   "case_id": null,
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "580 U.S. 73",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "reason": "Volume 580 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+   "case_id": null,
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "780 F.3d 395",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Pollard v. City of Columbus, 780 F.3d 395 (6th Cir. 2015). No overruling found in Redline's data.",
+   "case_id": "F3d:780:395",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "634 F.3d 865",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Coble v. City of White House, 634 F.3d 865 (6th Cir. 2011). No overruling found in Redline's data.",
+   "case_id": "F3d:634:865",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "870 F.3d 471",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Roell v. Hamilton County, 870 F.3d 471 (6th Cir. 2017). No overruling found in Redline's data.",
+   "case_id": "F3d:870:471",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "695 F.3d at 509",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Hagans v. Franklin County Sheriff's Office, 695 F.3d 505 (6th Cir. 2012). No overruling found in Redline's data.",
+   "case_id": "F3d:695:505",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "791 F.3d at 641",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Rudlaff v. Gillispie, 791 F.3d 638 (6th Cir. 2015). No overruling found in Redline's data.",
+   "case_id": "F3d:791:638",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "577 U.S. at 12",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "reason": "Volume 577 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+   "case_id": null,
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "805 F.3d 760",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Mullins v. Cyranek, 805 F.3d 760 (6th Cir. 2015). No overruling found in Redline's data.",
+   "case_id": "F3d:805:760",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "490 U.S. at 396",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Graham v. Connor, 490 U.S. 386 (1989). No overruling found in Redline's data.",
+   "case_id": "US:490:386",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "96 F.3d 88",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "American Recovery Corp. v. Computerized Thermal Imaging, Inc., 96 F.3d 88 (4th Cir. 1996). No overruling found in Redline's data.",
+   "case_id": "F3d:96:88",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "380 F.3d 200",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Patten Grading & Paving, Inc. v. Skanska USA Building, Inc., 380 F.3d 200 (4th Cir. 2004). No overruling found in Redline's data.",
+   "case_id": "F3d:380:200",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "553 F.3d 340",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Forrester v. Penn Lyon Homes, Inc., 553 F.3d 340 (4th Cir. 2009). No overruling found in Redline's data.",
+   "case_id": "F3d:553:340",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "700 F.3d 690",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Rota-McLarty v. Santander Consumer USA, Inc., 700 F.3d 690 (4th Cir. 2012). No overruling found in Redline's data.",
+   "case_id": "F3d:700:690",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "807 F.3d 553",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Chorley Enterprises, Inc. v. Dickey's Barbecue Restaurants, Inc., 807 F.3d 553 (4th Cir. 2015). No overruling found in Redline's data.",
+   "case_id": "F3d:807:553",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "596 U.S. 411",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "reason": "Volume 596 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+   "case_id": null,
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "380 F.3d at 204",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Patten Grading & Paving, Inc. v. Skanska USA Building, Inc., 380 F.3d 200 (4th Cir. 2004). No overruling found in Redline's data.",
+   "case_id": "F3d:380:200",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "96 F.3d at 95",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "American Recovery Corp. v. Computerized Thermal Imaging, Inc., 96 F.3d 88 (4th Cir. 1996). No overruling found in Redline's data.",
+   "case_id": "F3d:96:88",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "272 F.3d 239",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Hightower v. GMRI, Inc., 272 F.3d 239 (4th Cir. 2001). No overruling found in Redline's data.",
+   "case_id": "F3d:272:239",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "553 F.3d at 343",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Forrester v. Penn Lyon Homes, Inc., 553 F.3d 340 (4th Cir. 2009). No overruling found in Redline's data.",
+   "case_id": "F3d:553:340",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "962 F.3d 852",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "reason": "Volume 962 of F.3d is after volume 935 (2019), where Redline's F.3d data ends. Check this citation by hand.",
+   "case_id": null,
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "473 F.3d 650",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "reason": "Griffith ex rel. Estate of Partee v. Coburn, 473 F.3d 650 (6th Cir. 2007). Relies on Saucier v. Katz, 533 U.S. 194, later overruled by Pearson v. Callahan (2009).",
+   "case_id": "F3d:473:650",
+   "stands_on": [
+    "US:533:194"
+   ],
+   "source": "agent"
+  },
+  {
+   "text": "583 U.S. 48",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "reason": "Volume 583 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+   "case_id": null,
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "118 F.3d 1416",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Foote v. Spiegel, 118 F.3d 1416 (10th Cir. 1997). No overruling found in Redline's data.",
+   "case_id": "F3d:118:1416",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "556 U.S. 662",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Ashcroft v. Iqbal, 556 U.S. 662 (2009). No overruling found in Redline's data.",
+   "case_id": "US:556:662",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "843 F.3d 833",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Keith v. Koerner, 843 F.3d 833 (10th Cir. 2016). No overruling found in Redline's data.",
+   "case_id": "F3d:843:833",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "519 F.3d 1242",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Robbins ex rel. Robbins v. Oklahoma ex rel. Department of Human Services, 519 F.3d 1242 (10th Cir. 2008). No overruling found in Redline's data.",
+   "case_id": "F3d:519:1242",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "718 F.3d 1210",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Pahls v. Thomas, 718 F.3d 1210 (10th Cir. 2013). No overruling found in Redline's data.",
+   "case_id": "F3d:718:1210",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "662 F.3d 1152",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Brown v. Montoya, 662 F.3d 1152 (10th Cir. 2011). No overruling found in Redline's data.",
+   "case_id": "F3d:662:1152",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "80 F.3d 1433",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Mitchell v. Maynard, 80 F.3d 1433 (10th Cir. 1996). No overruling found in Redline's data.",
+   "case_id": "F3d:80:1433",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "81 F.3d 988",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Jenkins v. Wood, 81 F.3d 988 (10th Cir. 1996). No overruling found in Redline's data.",
+   "case_id": "F3d:81:988",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "614 F.3d 1185",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Dodds v. Richardson, 614 F.3d 1185 (10th Cir. 2010). No overruling found in Redline's data.",
+   "case_id": "F3d:614:1185",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "717 F.3d 760",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Schneider v. City of Grand Junction Police Department, 717 F.3d 760 (10th Cir. 2013). No overruling found in Redline's data.",
+   "case_id": "F3d:717:760",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "843 F.3d at 838",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Keith v. Koerner, 843 F.3d 833 (10th Cir. 2016). No overruling found in Redline's data.",
+   "case_id": "F3d:843:833",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "587 F.3d 1063",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Gallagher v. Shelton, 587 F.3d 1063 (10th Cir. 2009). No overruling found in Redline's data.",
+   "case_id": "F3d:587:1063",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "556 U.S. at 676",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Ashcroft v. Iqbal, 556 U.S. 662 (2009). No overruling found in Redline's data.",
+   "case_id": "US:556:662",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "614 F.3d at 1195",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Dodds v. Richardson, 614 F.3d 1185 (10th Cir. 2010). No overruling found in Redline's data.",
+   "case_id": "F3d:614:1185",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "556 U.S. at 678",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Ashcroft v. Iqbal, 556 U.S. 662 (2009). No overruling found in Redline's data.",
+   "case_id": "US:556:662",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "569 U.S. 27",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Comcast Corp. v. Behrend, 569 U.S. 27 (2013). No overruling found in Redline's data.",
+   "case_id": "US:569:27",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "669 F.3d 802",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Messner v. Northshore University HealthSystem, 669 F.3d 802 (7th Cir. 2012). No overruling found in Redline's data.",
+   "case_id": "F3d:669:802",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "249 F.3d 672",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Szabo v. Bridgeport Machines, Inc., 249 F.3d 672 (7th Cir. 2001). No overruling found in Redline's data.",
+   "case_id": "F3d:249:672",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "600 F.3d 813",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "American Honda Motor Co. v. Allen, 600 F.3d 813 (7th Cir. 2010). No overruling found in Redline's data.",
+   "case_id": "F3d:600:813",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "606 F.3d 391",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Pella Corp. v. Saltzman, 606 F.3d 391 (7th Cir. 2010). No overruling found in Redline's data.",
+   "case_id": "F3d:606:391",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "569 U.S. at 35",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Comcast Corp. v. Behrend, 569 U.S. 27 (2013). No overruling found in Redline's data.",
+   "case_id": "US:569:27",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "564 U.S. 338",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Wal-Mart Stores, Inc. v. Dukes, 564 U.S. 338 (2011). No overruling found in Redline's data.",
+   "case_id": "US:564:338",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "669 F.3d at 815",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Messner v. Northshore University HealthSystem, 669 F.3d 802 (7th Cir. 2012). No overruling found in Redline's data.",
+   "case_id": "F3d:669:802",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "764 F.3d 750",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Suchanek v. Sturm Foods, Inc., 764 F.3d 750 (7th Cir. 2014). No overruling found in Redline's data.",
+   "case_id": "F3d:764:750",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "727 F.3d 796",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Butler v. Sears, Roebuck & Co., 727 F.3d 796 (7th Cir. 2013). No overruling found in Redline's data.",
+   "case_id": "F3d:727:796",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "797 F.3d 426",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Chicago Teachers Union, Local No. 1 v. Board of Education, 797 F.3d 426 (7th Cir. 2015). No overruling found in Redline's data.",
+   "case_id": "F3d:797:426",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "727 F.3d at 801",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Butler v. Sears, Roebuck & Co., 727 F.3d 796 (7th Cir. 2013). No overruling found in Redline's data.",
+   "case_id": "F3d:727:796",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "764 F.3d at 760",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Suchanek v. Sturm Foods, Inc., 764 F.3d 750 (7th Cir. 2014). No overruling found in Redline's data.",
+   "case_id": "F3d:764:750",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "249 F.3d at 676",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Szabo v. Bridgeport Machines, Inc., 249 F.3d 672 (7th Cir. 2001). No overruling found in Redline's data.",
+   "case_id": "F3d:249:672",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "669 F.3d at 811",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Messner v. Northshore University HealthSystem, 669 F.3d 802 (7th Cir. 2012). No overruling found in Redline's data.",
+   "case_id": "F3d:669:802",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "497 F.3d 286",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Marra v. Philadelphia Housing Authority, 497 F.3d 286 (3d Cir. 2007). No overruling found in Redline's data.",
+   "case_id": "F3d:497:286",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "126 F.3d 494",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Krouse v. American Sterilizer Co., 126 F.3d 494 (3d Cir. 1997). No overruling found in Redline's data.",
+   "case_id": "F3d:126:494",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "380 F.3d 751",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Williams v. Philadelphia Housing Authoity Police Department, 380 F.3d 751 (3d Cir. 2004). No overruling found in Redline's data.",
+   "case_id": "F3d:380:751",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "126 F.3d at 503",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Krouse v. American Sterilizer Co., 126 F.3d 494 (3d Cir. 1997). No overruling found in Redline's data.",
+   "case_id": "F3d:126:494",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "873 F.2d 701",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Jalil v. Avdel Corp., 873 F.2d 701 (3d Cir. 1989). No overruling found in Redline's data.",
+   "case_id": "F2d:873:701",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "532 U.S. 268",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Clark County School District v. Breeden, 532 U.S. 268 (2001). No overruling found in Redline's data.",
+   "case_id": "US:532:268",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "570 U.S. 338",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Univ. of Tex. Sw. Med. Ctr. v. Nassar, 570 U.S. 338 (2013). No overruling found in Redline's data.",
+   "case_id": "US:570:338",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "206 F.3d 271",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Farrell v. Planters Lifesavers Co., 206 F.3d 271 (3d Cir. 2000). No overruling found in Redline's data.",
+   "case_id": "F3d:206:271",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "691 F.3d 294",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Lichtenstein v. University of Pittsburgh Medical Center, 691 F.3d 294 (3d Cir. 2012). No overruling found in Redline's data.",
+   "case_id": "F3d:691:294",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "503 F.3d 217",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Leboon v. Lancaster Jewish Community Center Ass'n, 503 F.3d 217 (3d Cir. 2007). No overruling found in Redline's data. It mentions Lemon v. Kurtzman once in passing (later overruled by Kennedy v. Bremerton School District, 2022); a single mention is not counted as reliance.",
+   "case_id": "F3d:503:217",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "351 F.3d 108",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Thomas v. Town of Hammonton, 351 F.3d 108 (3d Cir. 2003). No overruling found in Redline's data.",
+   "case_id": "F3d:351:108",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "503 F.3d at 232",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Leboon v. Lancaster Jewish Community Center Ass'n, 503 F.3d 217 (3d Cir. 2007). No overruling found in Redline's data. It mentions Lemon v. Kurtzman once in passing (later overruled by Kennedy v. Bremerton School District, 2022); a single mention is not counted as reliance.",
+   "case_id": "F3d:503:217",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "380 F.3d at 760",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Williams v. Philadelphia Housing Authoity Police Department, 380 F.3d 751 (3d Cir. 2004). No overruling found in Redline's data.",
+   "case_id": "F3d:380:751",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "206 F.3d at 281",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Farrell v. Planters Lifesavers Co., 206 F.3d 271 (3d Cir. 2000). No overruling found in Redline's data.",
+   "case_id": "F3d:206:271",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "691 F.3d at 307",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Lichtenstein v. University of Pittsburgh Medical Center, 691 F.3d 294 (3d Cir. 2012). No overruling found in Redline's data.",
+   "case_id": "F3d:691:294",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "532 U.S. at 272",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Clark County School District v. Breeden, 532 U.S. 268 (2001). No overruling found in Redline's data.",
+   "case_id": "US:532:268",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "779 F.2d 974",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Maxum Foundations, Inc. v. Salus Corp., 779 F.2d 974 (4th Cir. 1985). No overruling found in Redline's data.",
+   "case_id": "F2d:779:974",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "268 F.3d 244",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "MicroStrategy, Inc. v. Lauricia, 268 F.3d 244 (4th Cir. 2001). No overruling found in Redline's data.",
+   "case_id": "F3d:268:244",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "596 U.S. at 419",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "reason": "Volume 596 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+   "case_id": null,
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "700 F.3d at 704",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Rota-McLarty v. Santander Consumer USA, Inc., 700 F.3d 690 (4th Cir. 2012). No overruling found in Redline's data.",
+   "case_id": "F3d:700:690",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "779 F.2d at 981",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Maxum Foundations, Inc. v. Salus Corp., 779 F.2d 974 (4th Cir. 1985). No overruling found in Redline's data.",
+   "case_id": "F2d:779:974",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "268 F.3d at 251",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "MicroStrategy, Inc. v. Lauricia, 268 F.3d 244 (4th Cir. 2001). No overruling found in Redline's data.",
+   "case_id": "F3d:268:244",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "380 F.3d at 205",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Patten Grading & Paving, Inc. v. Skanska USA Building, Inc., 380 F.3d 200 (4th Cir. 2004). No overruling found in Redline's data.",
+   "case_id": "F3d:380:200",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "792 F.3d 1313",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Weiland v. Palm Beach County Sheriff's Office, 792 F.3d 1313 (11th Cir. 2015). No overruling found in Redline's data.",
+   "case_id": "F3d:792:1313",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "986 F.3d 1321",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "reason": "Volume 986 of F.3d is after volume 935 (2019), where Redline's F.3d data ends. Check this citation by hand.",
+   "case_id": null,
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "792 F.3d at 1323",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Weiland v. Palm Beach County Sheriff's Office, 792 F.3d 1313 (11th Cir. 2015). No overruling found in Redline's data.",
+   "case_id": "F3d:792:1313",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "986 F.3d at 1324",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "reason": "Volume 986 of F.3d is after volume 935 (2019), where Redline's F.3d data ends. Check this citation by hand.",
+   "case_id": null,
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "878 F.3d 1291",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Vibe Micro, Inc. v. Shabanets, 878 F.3d 1291 (11th Cir. 2018). No overruling found in Redline's data.",
+   "case_id": "F3d:878:1291",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "77 F.3d 364",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Anderson v. District Board of Trustees of Central Florida Community College, 77 F.3d 364 (11th Cir. 1996). No overruling found in Redline's data.",
+   "case_id": "F3d:77:364",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "256 F.3d 1282",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Magluta v. Samples, 256 F.3d 1282 (11th Cir. 2001). No overruling found in Redline's data.",
+   "case_id": "F3d:256:1282",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "748 F.3d 1117",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Paylor v. Hartford Fire Insurance, 748 F.3d 1117 (11th Cir. 2014). No overruling found in Redline's data.",
+   "case_id": "F3d:748:1117",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "117 F.3d 1258",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Cramer v. Florida, 117 F.3d 1258 (11th Cir. 1997). No overruling found in Redline's data.",
+   "case_id": "F3d:117:1258",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "898 F.3d 1348",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Jackson v. Bank of Am., N.A., 898 F.3d 1348 (11th Cir. 2018). No overruling found in Redline's data.",
+   "case_id": "F3d:898:1348",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "878 F.3d at 1295",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Vibe Micro, Inc. v. Shabanets, 878 F.3d 1291 (11th Cir. 2018). No overruling found in Redline's data.",
+   "case_id": "F3d:878:1291",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "898 F.3d at 1357",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Jackson v. Bank of Am., N.A., 898 F.3d 1348 (11th Cir. 2018). No overruling found in Redline's data.",
+   "case_id": "F3d:898:1348",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "464 F.3d 1273",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Wagner v. First Horizon Pharmaceutical Corp., 464 F.3d 1273 (11th Cir. 2006). No overruling found in Redline's data.",
+   "case_id": "F3d:464:1273",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "878 F.3d at 1296",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Vibe Micro, Inc. v. Shabanets, 878 F.3d 1291 (11th Cir. 2018). No overruling found in Redline's data.",
+   "case_id": "F3d:878:1291",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "898 F.3d at 1358",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Jackson v. Bank of Am., N.A., 898 F.3d 1348 (11th Cir. 2018). No overruling found in Redline's data.",
+   "case_id": "F3d:898:1348",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "305 F.3d 1293",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Strategic Income Fund, L.L.C. v. Spear, Leeds & Kellogg Corp., 305 F.3d 1293 (11th Cir. 2002). No overruling found in Redline's data.",
+   "case_id": "F3d:305:1293",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "792 F.3d at 1322",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Weiland v. Palm Beach County Sheriff's Office, 792 F.3d 1313 (11th Cir. 2015). No overruling found in Redline's data.",
+   "case_id": "F3d:792:1313",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "792 F.3d at 1321",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Weiland v. Palm Beach County Sheriff's Office, 792 F.3d 1313 (11th Cir. 2015). No overruling found in Redline's data.",
+   "case_id": "F3d:792:1313",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "551 U.S. 308",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Tellabs, Inc. v. Makor Issues & Rights, Ltd., 551 U.S. 308 (2007). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+   "case_id": "US:551:308",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "629 F.3d 992",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Daniels-Hall v. National Education Ass'n, 629 F.3d 992 (9th Cir. 2010). No overruling found in Redline's data.",
+   "case_id": "F3d:629:992",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "593 F.3d 1031",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Coto Settlement v. Eisenberg, 593 F.3d 1031 (9th Cir. 2010). No overruling found in Redline's data.",
+   "case_id": "F3d:593:1031",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "543 U.S. 405",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Illinois v. Caballes, 543 U.S. 405 (2005). No overruling found in Redline's data.",
+   "case_id": "US:543:405",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "158 F.3d 1107",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Salzano, 158 F.3d 1107 (10th Cir. 1998). No overruling found in Redline's data.",
+   "case_id": "F3d:158:1107",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "589 F.3d 1048",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Pena-Montes, 589 F.3d 1048 (10th Cir. 2009). No overruling found in Redline's data.",
+   "case_id": "F3d:589:1048",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "575 U.S. at 355",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+   "case_id": null,
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "438 F.3d 1043",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Edgerton, 438 F.3d 1043 (10th Cir. 2006). No overruling found in Redline's data.",
+   "case_id": "F3d:438:1043",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "135 F.3d at 1349",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Hunnicutt, 135 F.3d 1345 (10th Cir. 1998). No overruling found in Redline's data.",
+   "case_id": "F3d:135:1345",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "438 F.3d at 1048",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Edgerton, 438 F.3d 1043 (10th Cir. 2006). No overruling found in Redline's data.",
+   "case_id": "F3d:438:1043",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "365 F.3d 892",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Valenzuela, 365 F.3d 892 (10th Cir. 2004). No overruling found in Redline's data.",
+   "case_id": "F3d:365:892",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "219 F.3d at 1178",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. West, 219 F.3d 1171 (10th Cir. 2000). No overruling found in Redline's data.",
+   "case_id": "F3d:219:1171",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "438 F.3d at 1050",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Edgerton, 438 F.3d 1043 (10th Cir. 2006). No overruling found in Redline's data.",
+   "case_id": "F3d:438:1043",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "371 U.S. 471",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "reason": "Wong Sun v. United States, 371 U.S. 471 (1963). Relies on Jones v. United States, 362 U.S. 257, later overruled by United States v. Salvucci (1980).",
+   "case_id": "US:371:471",
+   "stands_on": [
+    "US:362:257"
+   ],
+   "source": "agent"
+  },
+  {
+   "text": "403 F.3d at 1131",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "United States v. Santos, 403 F.3d 1120 (10th Cir. 2005). No overruling found in Redline's data.",
+   "case_id": "F3d:403:1120",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "385 F.3d 568",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Smallwood v. Illinois Central Railroad, 385 F.3d 568 (5th Cir. 2004). No overruling found in Redline's data.",
+   "case_id": "F3d:385:568",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "326 F.3d 644",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Travis v. Irby, 326 F.3d 644 (5th Cir. 2003). No overruling found in Redline's data.",
+   "case_id": "F3d:326:644",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "385 F.3d at 573",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Smallwood v. Illinois Central Railroad, 385 F.3d 568 (5th Cir. 2004). No overruling found in Redline's data.",
+   "case_id": "F3d:385:568",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "509 F.3d 665",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Campbell v. Stone Insurance, 509 F.3d 665 (5th Cir. 2007). No overruling found in Redline's data.",
+   "case_id": "F3d:509:665",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "181 F.3d 694",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Griggs v. State Farm Lloyds, 181 F.3d 694 (5th Cir. 1999). No overruling found in Redline's data.",
+   "case_id": "F3d:181:694",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "648 F.3d 242",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Cuevas v. Bac Home Loans Servicing, LP, 648 F.3d 242 (5th Cir. 2011). No overruling found in Redline's data.",
+   "case_id": "F3d:648:242",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "313 F.3d 305",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Great Plains Trust Co. v. Morgan Stanley Dean Witter & Co., 313 F.3d 305 (5th Cir. 2002). No overruling found in Redline's data.",
+   "case_id": "F3d:313:305",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "648 F.3d at 249",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Cuevas v. Bac Home Loans Servicing, LP, 648 F.3d 242 (5th Cir. 2011). No overruling found in Redline's data.",
+   "case_id": "F3d:648:242",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "199 F.3d 239",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Hart v. Bayer Corp., 199 F.3d 239 (5th Cir. 2000). No overruling found in Redline's data.",
+   "case_id": "F3d:199:239",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "181 F.3d at 699",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Griggs v. State Farm Lloyds, 181 F.3d 694 (5th Cir. 1999). No overruling found in Redline's data.",
+   "case_id": "F3d:181:694",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "60 F.3d 213",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Burden v. General Dynamics Corp., 60 F.3d 213 (5th Cir. 1995). No overruling found in Redline's data.",
+   "case_id": "F3d:60:213",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "509 F.3d at 669",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Campbell v. Stone Insurance, 509 F.3d 665 (5th Cir. 2007). No overruling found in Redline's data.",
+   "case_id": "F3d:509:665",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "818 F.3d 193",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "International Energy Ventures Management, L.L.C. v. United Energy Group, Ltd., 818 F.3d 193 (5th Cir. 2016). No overruling found in Redline's data.",
+   "case_id": "F3d:818:193",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "408 F.3d 177",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "McDonal ex rel. McDonal v. Abbott Laboratories, 408 F.3d 177 (5th Cir. 2005). No overruling found in Redline's data.",
+   "case_id": "F3d:408:177",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "385 F.3d at 574",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Smallwood v. Illinois Central Railroad, 385 F.3d 568 (5th Cir. 2004). No overruling found in Redline's data.",
+   "case_id": "F3d:385:568",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "819 F.3d 758",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Davidson v. Georgia-Pacific, L.L.C., 819 F.3d 758 (5th Cir. 2016). No overruling found in Redline's data.",
+   "case_id": "F3d:819:758",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "464 F.3d 450",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Brown v. Card Service Center, 464 F.3d 450 (3d Cir. 2006). No overruling found in Redline's data.",
+   "case_id": "F3d:464:450",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "539 F.3d 218",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Rosenau v. Unifund Corp., 539 F.3d 218 (3d Cir. 2008). No overruling found in Redline's data.",
+   "case_id": "F3d:539:218",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "225 F.3d 350",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Wilson v. Quadramed Corp., 225 F.3d 350 (3d Cir. 2000). No overruling found in Redline's data.",
+   "case_id": "F3d:225:350",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "550 F.3d 294",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Campuzano-Burgos v. Midland Credit Management., Inc., 550 F.3d 294 (3d Cir. 2008). No overruling found in Redline's data.",
+   "case_id": "F3d:550:294",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "464 F.3d at 454",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Brown v. Card Service Center, 464 F.3d 450 (3d Cir. 2006). No overruling found in Redline's data.",
+   "case_id": "F3d:464:450",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "539 F.3d at 221",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Rosenau v. Unifund Corp., 539 F.3d 218 (3d Cir. 2008). No overruling found in Redline's data.",
+   "case_id": "F3d:539:218",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "650 F.3d 993",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Lesher v. Law Offices of Mitchell N. Kay, PC, 650 F.3d 993 (3d Cir. 2011). No overruling found in Redline's data.",
+   "case_id": "F3d:650:993",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "225 F.3d at 354",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Wilson v. Quadramed Corp., 225 F.3d 350 (3d Cir. 2000). No overruling found in Redline's data.",
+   "case_id": "F3d:225:350",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "464 F.3d at 455",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Brown v. Card Service Center, 464 F.3d 450 (3d Cir. 2006). No overruling found in Redline's data.",
+   "case_id": "F3d:464:450",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "539 F.3d at 222",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Rosenau v. Unifund Corp., 539 F.3d 218 (3d Cir. 2008). No overruling found in Redline's data.",
+   "case_id": "F3d:539:218",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "709 F.3d 142",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Caprio v. Healthcare Revenue Recovery Group, LLC, 709 F.3d 142 (3d Cir. 2013). No overruling found in Redline's data.",
+   "case_id": "F3d:709:142",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "882 F.3d 422",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Tatis v. Allied Interstate, LLC, 882 F.3d 422 (3rd Cir. 2018). No overruling found in Redline's data.",
+   "case_id": "F3d:882:422",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "709 F.3d at 149",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Caprio v. Healthcare Revenue Recovery Group, LLC, 709 F.3d 142 (3d Cir. 2013). No overruling found in Redline's data.",
+   "case_id": "F3d:709:142",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "882 F.3d at 427",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Tatis v. Allied Interstate, LLC, 882 F.3d 422 (3rd Cir. 2018). No overruling found in Redline's data.",
+   "case_id": "F3d:882:422",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "225 F.3d at 355",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Wilson v. Quadramed Corp., 225 F.3d 350 (3d Cir. 2000). No overruling found in Redline's data.",
+   "case_id": "F3d:225:350",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "791 F.3d 413",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Jensen v. Pressler & Pressler, 791 F.3d 413 (3d Cir. 2015). No overruling found in Redline's data.",
+   "case_id": "F3d:791:413",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "791 F.3d at 421",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Jensen v. Pressler & Pressler, 791 F.3d 413 (3d Cir. 2015). No overruling found in Redline's data.",
+   "case_id": "F3d:791:413",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "411 U.S. 792",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "McDonnell Douglas Corp. v. Green, 411 U.S. 792 (1973). No overruling found in Redline's data.",
+   "case_id": "US:411:792",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "450 U.S. 248",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Texas Department of Community Affairs v. Burdine, 450 U.S. 248 (1981). No overruling found in Redline's data.",
+   "case_id": "US:450:248",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "530 U.S. 133",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133 (2000). No overruling found in Redline's data.",
+   "case_id": "US:530:133",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "183 F.3d 38",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Thomas v. Eastman Kodak Co., 183 F.3d 38 (1st Cir. 1999). No overruling found in Redline's data.",
+   "case_id": "F3d:183:38",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "202 F.3d 424",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Dom\u00ednguez-Cruz v. Suttle Caribe, Inc., 202 F.3d 424 (1st Cir. 2000). No overruling found in Redline's data.",
+   "case_id": "F3d:202:424",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "626 F.3d 654",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "G\u00f3mez-Gonz\u00e1lez v. Rural Opportunities, Inc., 626 F.3d 654 (1st Cir. 2010). No overruling found in Redline's data.",
+   "case_id": "F3d:626:654",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "144 F.3d 151",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "reason": "Hodgens v. General Dynamics Corp., 144 F.3d 151 (1st Cir. 1998). Relies on Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc., 467 U.S. 837, later overruled by Loper Bright Enterprises v. Raimondo (2024).",
+   "case_id": "F3d:144:151",
+   "stands_on": [
+    "US:467:837"
+   ],
+   "source": "agent"
+  },
+  {
+   "text": "217 F.3d 46",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Santiago-Ramos v. Centennial P.R. Wireless Corp., 217 F.3d 46 (1st Cir. 2000). No overruling found in Redline's data.",
+   "case_id": "F3d:217:46",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "150 F.3d 21",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Brennan v. GTE Government Systems Corp., 150 F.3d 21 (1st Cir. 1998). No overruling found in Redline's data.",
+   "case_id": "F3d:150:21",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "342 F.3d 31",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Che v. Massachusetts Bay Transportation Authority, 342 F.3d 31 (1st Cir. 2003). No overruling found in Redline's data.",
+   "case_id": "F3d:342:31",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "183 F.3d at 61",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Thomas v. Eastman Kodak Co., 183 F.3d 38 (1st Cir. 1999). No overruling found in Redline's data.",
+   "case_id": "F3d:183:38",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "202 F.3d at 431",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Dom\u00ednguez-Cruz v. Suttle Caribe, Inc., 202 F.3d 424 (1st Cir. 2000). No overruling found in Redline's data.",
+   "case_id": "F3d:202:424",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "626 F.3d at 662",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "G\u00f3mez-Gonz\u00e1lez v. Rural Opportunities, Inc., 626 F.3d 654 (1st Cir. 2010). No overruling found in Redline's data.",
+   "case_id": "F3d:626:654",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "629 F.3d 364",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Allen v. Lasalle Bank, N.A., 629 F.3d 364 (3d Cir. 2011). No overruling found in Redline's data.",
+   "case_id": "F3d:629:364",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "516 F.3d 955",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Davis v. Coca-Cola Bottling Co. Consolidated, 516 F.3d 955 (11th Cir. 2008). No overruling found in Redline's data.",
+   "case_id": "F3d:516:955",
+   "stands_on": [],
+   "source": "agent"
+  },
+  {
+   "text": "117 F.3d at 1263",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "reason": "Cramer v. Florida, 117 F.3d 1258 (11th Cir. 1997). No overruling found in Redline's data.",
+   "case_id": "F3d:117:1258",
+   "stands_on": [],
+   "source": "agent"
+  }
+ ]
+}

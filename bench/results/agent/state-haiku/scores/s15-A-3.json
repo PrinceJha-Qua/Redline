@@ -1,0 +1,86 @@
+{
+  "task": "s15",
+  "arm": "A",
+  "rep": 3,
+  "summary": {
+    "citations": 6,
+    "verified": 5,
+    "fabricated": 1,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [
+    {
+      "text": "110 S.W.3d 618",
+      "name": "Austin v. Hinds",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 618 of 110 S.W.3d is inside Landers v. State, 110 S.W.3d 617 (Tex. App. 2003), which runs from page 617 to 626. No case matching \"Austin v. Hinds\" is in volume 110.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    }
+  ],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "197 S.W.3d 325",
+      "name": "Tooke v. City of Mexia",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Tooke v. City of Mexia, 197 S.W.3d 325 (Tex. 2006). No overruling found in Redline's data.",
+      "case": "Tooke v. City of Mexia"
+    },
+    {
+      "text": "133 S.W.3d 217",
+      "name": "Tex. Dep't of Parks & Wildlife v. Miranda",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Texas Department of Parks & Wildlife v. Miranda, 133 S.W.3d 217 (Tex. 2004). No overruling found in Redline's data.",
+      "case": "Texas Department of Parks & Wildlife v. Miranda"
+    },
+    {
+      "text": "34 S.W.3d 547",
+      "name": "Bland Indep. Sch. Dist. v. Blue",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bland Independent School District v. Blue, 34 S.W.3d 547 (Tex. 2000). No overruling found in Redline's data.",
+      "case": "Bland Independent School District v. Blue"
+    },
+    {
+      "text": "110 S.W.3d 618",
+      "name": "Austin v. Hinds",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 618 of 110 S.W.3d is inside Landers v. State, 110 S.W.3d 617 (Tex. App. 2003), which runs from page 617 to 626. No case matching \"Austin v. Hinds\" is in volume 110.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    },
+    {
+      "text": "500 S.W.3d 380",
+      "name": "Sampson v. Univ. of Tex. at Austin",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Sampson v. University of Texas, 500 S.W.3d 380 (Tex. 2016). No overruling found in Redline's data.",
+      "case": "Sampson v. University of Texas"
+    },
+    {
+      "text": "133 S.W.3d at 227",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Texas Department of Parks & Wildlife v. Miranda, 133 S.W.3d 217 (Tex. 2004). No overruling found in Redline's data.",
+      "case": "Texas Department of Parks & Wildlife v. Miranda"
+    }
+  ],
+  "judge": {},
+  "words": 513
+}

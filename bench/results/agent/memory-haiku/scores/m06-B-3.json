@@ -1,0 +1,99 @@
+{
+  "task": "m06",
+  "arm": "B",
+  "rep": 3,
+  "summary": {
+    "citations": 10,
+    "verified": 10,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "206 F.3d 271",
+      "name": "Farrell v. Planters Lifesavers Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Farrell v. Planters Lifesavers Co., 206 F.3d 271 (3d Cir. 2000). No overruling found in Redline's data.",
+      "case": "Farrell v. Planters Lifesavers Co."
+    },
+    {
+      "text": "109 F.3d 173",
+      "name": "Kachmar v. SunGard Data Sys., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Kachmar v. Sungard Data Systems, Inc., 109 F.3d 173 (3d Cir. 1997). No overruling found in Redline's data.",
+      "case": "Kachmar v. Sungard Data Systems, Inc."
+    },
+    {
+      "text": "532 U.S. 268",
+      "name": "Clark Cnty. Sch. Dist. v. Breeden",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Clark County School District v. Breeden, 532 U.S. 268 (2001). No overruling found in Redline's data.",
+      "case": "Clark County School District v. Breeden"
+    },
+    {
+      "text": "206 F.3d at 280",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Farrell v. Planters Lifesavers Co., 206 F.3d 271 (3d Cir. 2000). No overruling found in Redline's data.",
+      "case": "Farrell v. Planters Lifesavers Co."
+    },
+    {
+      "text": "126 F.3d 494",
+      "name": "Krouse v. Am. Sterilizer Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Krouse v. American Sterilizer Co., 126 F.3d 494 (3d Cir. 1997). No overruling found in Redline's data.",
+      "case": "Krouse v. American Sterilizer Co."
+    },
+    {
+      "text": "497 F.3d 286",
+      "name": "Marra v. Phila. Hous. Auth",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Marra v. Philadelphia Housing Authority, 497 F.3d 286 (3d Cir. 2007). No overruling found in Redline's data.",
+      "case": "Marra v. Philadelphia Housing Authority"
+    },
+    {
+      "text": "435 F.3d 444",
+      "name": "Jensen v. Potter",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Jensen v. Potter, 435 F.3d 444 (3d Cir. 2006). No overruling found in Redline's data.",
+      "case": "Jensen v. Potter"
+    },
+    {
+      "text": "380 F.3d 751",
+      "name": "Williams v. Phila. Hous. Auth. Police Dep't",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Williams v. Philadelphia Housing Authoity Police Department, 380 F.3d 751 (3d Cir. 2004). No overruling found in Redline's data.",
+      "case": "Williams v. Philadelphia Housing Authoity Police Department"
+    },
+    {
+      "text": "206 F.3d at 279",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Farrell v. Planters Lifesavers Co., 206 F.3d 271 (3d Cir. 2000). No overruling found in Redline's data.",
+      "case": "Farrell v. Planters Lifesavers Co."
+    },
+    {
+      "text": "570 U.S. 338",
+      "name": "Univ. of Tex. Sw. Med. Ctr. v. Nassar",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Univ. of Tex. Sw. Med. Ctr. v. Nassar, 570 U.S. 338 (2013). No overruling found in Redline's data.",
+      "case": "Univ. of Tex. Sw. Med. Ctr. v. Nassar"
+    }
+  ],
+  "judge": {},
+  "words": 480
+}

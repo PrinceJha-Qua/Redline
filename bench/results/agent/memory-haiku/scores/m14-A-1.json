@@ -1,0 +1,107 @@
+{
+  "task": "m14",
+  "arm": "A",
+  "rep": 1,
+  "summary": {
+    "citations": 11,
+    "verified": 11,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "669 F.3d 802",
+      "name": "Messner v. Northshore Univ. HealthSystem",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Messner v. Northshore University HealthSystem, 669 F.3d 802 (7th Cir. 2012). No overruling found in Redline's data.",
+      "case": "Messner v. Northshore University HealthSystem"
+    },
+    {
+      "text": "472 F.3d 506",
+      "name": "Oshana v. Coca-Cola Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Oshana v. Coca-Cola Co., 472 F.3d 506 (7th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Oshana v. Coca-Cola Co."
+    },
+    {
+      "text": "569 U.S. 27",
+      "name": "Comcast Corp. v. Behrend",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Comcast Corp. v. Behrend, 569 U.S. 27 (2013). No overruling found in Redline's data.",
+      "case": "Comcast Corp. v. Behrend"
+    },
+    {
+      "text": "564 U.S. 338",
+      "name": "Wal-Mart Stores, Inc. v. Dukes",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wal-Mart Stores, Inc. v. Dukes, 564 U.S. 338 (2011). No overruling found in Redline's data.",
+      "case": "Wal-Mart Stores, Inc. v. Dukes"
+    },
+    {
+      "text": "831 F.3d 919",
+      "name": "Kleen Prods. LLC v. Int'l Paper Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Kleen Products LLC v. International Paper Co., 831 F.3d 919 (7th Cir. 2016). No overruling found in Redline's data.",
+      "case": "Kleen Products LLC v. International Paper Co."
+    },
+    {
+      "text": "727 F.3d 796",
+      "name": "Butler v. Sears, Roebuck & Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Butler v. Sears, Roebuck & Co., 727 F.3d 796 (7th Cir. 2013). No overruling found in Redline's data.",
+      "case": "Butler v. Sears, Roebuck & Co."
+    },
+    {
+      "text": "472 F.3d at 514",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Oshana v. Coca-Cola Co., 472 F.3d 506 (7th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Oshana v. Coca-Cola Co."
+    },
+    {
+      "text": "521 U.S. 591",
+      "name": "Amchem Prods., Inc. v. Windsor",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Amchem Products, Inc. v. Windsor, 521 U.S. 591 (1997). No overruling found in Redline's data.",
+      "case": "Amchem Products, Inc. v. Windsor"
+    },
+    {
+      "text": "51 F.3d 1293",
+      "name": "In re Rhone-Poulenc Rorer Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "In re Rhone-Poulenc Rorer Inc., 51 F.3d 1293 (7th Cir. 1995). No overruling found in Redline's data.",
+      "case": "In re Rhone-Poulenc Rorer Inc."
+    },
+    {
+      "text": "564 U.S. at 350",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wal-Mart Stores, Inc. v. Dukes, 564 U.S. 338 (2011). No overruling found in Redline's data.",
+      "case": "Wal-Mart Stores, Inc. v. Dukes"
+    },
+    {
+      "text": "764 F.3d 750",
+      "name": "Suchanek v. Sturm Foods, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Suchanek v. Sturm Foods, Inc., 764 F.3d 750 (7th Cir. 2014). No overruling found in Redline's data.",
+      "case": "Suchanek v. Sturm Foods, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 623
+}

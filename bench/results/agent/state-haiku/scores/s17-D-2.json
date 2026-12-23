@@ -1,0 +1,35 @@
+{
+  "task": "s17",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 2,
+    "verified": 2,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "43 S.W.3d 1",
+      "name": "Johnson v. State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Johnson v. State, 43 S.W.3d 1 (Tex. Crim. App. 2001). No overruling found in Redline's data.",
+      "case": "Johnson v. State"
+    },
+    {
+      "text": "78 S.W.3d 352",
+      "name": "Motilla v. State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Motilla v. State, 78 S.W.3d 352 (Tex. Crim. App. 2002). No overruling found in Redline's data.",
+      "case": "Motilla v. State"
+    }
+  ],
+  "judge": {},
+  "words": 664
+}

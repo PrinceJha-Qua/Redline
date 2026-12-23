@@ -1,0 +1,75 @@
+{
+  "task": "m13",
+  "arm": "B",
+  "rep": 2,
+  "summary": {
+    "citations": 7,
+    "verified": 7,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "207 F.3d 1009",
+      "name": "Rehling v. City of Chicago",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rehling v. City of Chicago, 207 F.3d 1009 (7th Cir. 2000). No overruling found in Redline's data.",
+      "case": "Rehling v. City of Chicago"
+    },
+    {
+      "text": "100 F.3d 1281",
+      "name": "Bultemeyer v. Fort Wayne Community Schools",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bultemeyer v. Fort Wayne Community Schools, 100 F.3d 1281 (7th Cir. 1996). No overruling found in Redline's data.",
+      "case": "Bultemeyer v. Fort Wayne Community Schools"
+    },
+    {
+      "text": "207 F.3d at 1016",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rehling v. City of Chicago, 207 F.3d 1009 (7th Cir. 2000). No overruling found in Redline's data.",
+      "case": "Rehling v. City of Chicago"
+    },
+    {
+      "text": "692 F.3d 833",
+      "name": "Hoppe v. Lewis University",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hoppe v. Lewis University, 692 F.3d 833 (7th Cir. 2012). No overruling found in Redline's data.",
+      "case": "Hoppe v. Lewis University"
+    },
+    {
+      "text": "714 F.3d 1034",
+      "name": "Basden v. Professional Transportation, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Basden v. Professional Transportation, Inc., 714 F.3d 1034 (7th Cir. 2013). No overruling found in Redline's data.",
+      "case": "Basden v. Professional Transportation, Inc."
+    },
+    {
+      "text": "604 F.3d 987",
+      "name": "Goelzer v. Sheboygan County",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Goelzer v. Sheboygan County, 604 F.3d 987 (7th Cir. 2010). No overruling found in Redline's data.",
+      "case": "Goelzer v. Sheboygan County"
+    },
+    {
+      "text": "788 F.3d 276",
+      "name": "Stern v. St. Anthony's Health Center",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Stern v. St. Anthony's Health Center, 788 F.3d 276 (7th Cir. 2015). No overruling found in Redline's data.",
+      "case": "Stern v. St. Anthony's Health Center"
+    }
+  ],
+  "judge": {},
+  "words": 612
+}

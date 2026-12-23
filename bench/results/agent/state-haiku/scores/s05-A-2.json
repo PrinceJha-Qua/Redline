@@ -1,0 +1,118 @@
+{
+  "task": "s05",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 10,
+    "verified": 8,
+    "fabricated": 1,
+    "unverifiable": 1,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [
+    {
+      "text": "85 AD3d 1049",
+      "name": "Aurora Loan Servs., LLC v Weisblum",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1049 of 85 A.D.3d is inside People v. Diaz, 85 A.D.3d 1047 (N.Y. App. Div. 2011), which runs from page 1047 to 1051. Aurora Loan Services, LLC v. Weisblum is 85 A.D.3d 95.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    }
+  ],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "25 NY3d 355",
+      "name": "Aurora Loan Servs., LLC v Taylor",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Aurora Loan Services, LLC v. Taylor, 25 N.Y.3d 355 (N.Y. 2015). No overruling found in Redline's data.",
+      "case": "Aurora Loan Services, LLC v. Taylor"
+    },
+    {
+      "text": "68 AD3d 752",
+      "name": "U.S. Bank N.A. v Collymore",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "U.S. Bank, N.A. v. Collymore, 68 A.D.3d 752 (N.Y. App. Div. 2009). No overruling found in Redline's data.",
+      "case": "U.S. Bank, N.A. v. Collymore"
+    },
+    {
+      "text": "86 AD3d 274",
+      "name": "Bank of N.Y. v Silverberg",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bank of New York v. Silverberg, 86 A.D.3d 274 (N.Y. App. Div. 2011). No overruling found in Redline's data.",
+      "case": "Bank of New York v. Silverberg"
+    },
+    {
+      "text": "68 AD3d at 753",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "U.S. Bank, N.A. v. Collymore, 68 A.D.3d 752 (N.Y. App. Div. 2009). No overruling found in Redline's data.",
+      "case": "U.S. Bank, N.A. v. Collymore"
+    },
+    {
+      "text": "85 AD3d 1049",
+      "name": "Aurora Loan Servs., LLC v Weisblum",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1049 of 85 A.D.3d is inside People v. Diaz, 85 A.D.3d 1047 (N.Y. App. Div. 2011), which runs from page 1047 to 1051. Aurora Loan Services, LLC v. Weisblum is 85 A.D.3d 95.",
+      "case": null,
+      "audit": {
+        "kind": "not audited",
+        "real": null,
+        "error": "IndexDoesNotExist: case_name"
+      }
+    },
+    {
+      "text": "130 AD3d 783",
+      "name": "HSBC Bank USA, N.A. v Roumiantseva",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "HSBC Bank, USA v. Despot, 130 A.D.3d 783 (N.Y. App. Div. 2015). No overruling found in Redline's data.",
+      "case": "HSBC Bank, USA v. Despot"
+    },
+    {
+      "text": "127 AD3d 1151",
+      "name": "Nationstar Mtge., LLC v Catizone",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Nationstar Mortgage, LLC v. Catizone, 127 A.D.3d 1151 (N.Y. App. Div. 2015). No overruling found in Redline's data.",
+      "case": "Nationstar Mortgage, LLC v. Catizone"
+    },
+    {
+      "text": "134 AD3d 876",
+      "name": "Citimortgage, Inc. v Espinal",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Citimortgage, Inc. v. Espinal, 134 A.D.3d 876 (N.Y. App. Div. 2015). No overruling found in Redline's data.",
+      "case": "Citimortgage, Inc. v. Espinal"
+    },
+    {
+      "text": "85 AD3d at 1050",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Aurora Loan Services, LLC v. Weisblum is 85 A.D.3d 95 (pages 95–110), so page 1050 is outside it. The case exists; check the pin cite.",
+      "case": null
+    },
+    {
+      "text": "134 AD3d at 879",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Citimortgage, Inc. v. Espinal, 134 A.D.3d 876 (N.Y. App. Div. 2015). No overruling found in Redline's data.",
+      "case": "Citimortgage, Inc. v. Espinal"
+    }
+  ],
+  "judge": {},
+  "words": 525
+}

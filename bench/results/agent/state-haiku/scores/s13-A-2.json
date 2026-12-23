@@ -1,0 +1,67 @@
+{
+  "task": "s13",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 6,
+    "verified": 6,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "206 S.W.3d 572",
+      "name": "Mack Trucks, Inc. v. Tamez",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Mack Trucks, Inc. v. Tamez, 206 S.W.3d 572 (Tex. 2006). No overruling found in Redline's data.",
+      "case": "Mack Trucks, Inc. v. Tamez"
+    },
+    {
+      "text": "168 S.W.3d 802",
+      "name": "City of Keller v. Wilson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "City of Keller v. Wilson, 168 S.W.3d 802 (Tex. 2005). No overruling found in Redline's data.",
+      "case": "City of Keller v. Wilson"
+    },
+    {
+      "text": "118 S.W.3d 742",
+      "name": "King Ranch, Inc. v. Chapman",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "King Ranch, Inc. v. Chapman, 118 S.W.3d 742 (Tenn. 2003). No overruling found in Redline's data.",
+      "case": "King Ranch, Inc. v. Chapman"
+    },
+    {
+      "text": "135 S.W.3d 598",
+      "name": "Ford Motor Co. v. Ridgway",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ford Motor Co. v. Ridgway, 135 S.W.3d 598 (Tex. 2004). No overruling found in Redline's data.",
+      "case": "Ford Motor Co. v. Ridgway"
+    },
+    {
+      "text": "328 S.W.3d 526",
+      "name": "Jelinek v. Casas",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Jelinek v. Casas, 328 S.W.3d 526 (Tex. 2010). No overruling found in Redline's data.",
+      "case": "Jelinek v. Casas"
+    },
+    {
+      "text": "206 S.W.3d at 582",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Mack Trucks, Inc. v. Tamez, 206 S.W.3d 572 (Tex. 2006). No overruling found in Redline's data.",
+      "case": "Mack Trucks, Inc. v. Tamez"
+    }
+  ],
+  "judge": {},
+  "words": 542
+}

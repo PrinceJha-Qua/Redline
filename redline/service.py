@@ -163,6 +163,7 @@ def get_coverage():
     meta = s.query("MATCH (m:Meta) RETURN m AS meta")[0]["meta"]
     return {"engine": "Relate", "store": str(s.path), "hosted": os.getenv("REDLINE_HOSTED") == "1", "pack": meta["pack"], "built": meta["built"],
             "cases": meta["cases"], "citations": meta["citations"], "overrulings": meta["overrulings"],
+            "volumes": meta.get("volumes"),
             "reporters": list(coverage(s).values()), "sources": meta["sources"],
             "verdicts": {"VERIFIED": "The case exists. Status: good law, caution or overruled.",
                          "FABRICATED": "Points into a volume Redline holds in full, and cannot be right.",

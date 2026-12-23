@@ -1,0 +1,115 @@
+{
+  "task": "m15",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 12,
+    "verified": 12,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 1
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "552 U.S. 38",
+      "name": "Gall v. United States",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gall v. United States, 552 U.S. 38 (2007). No overruling found in Redline's data.",
+      "case": "Gall v. United States"
+    },
+    {
+      "text": "909 F.3d 990",
+      "name": "United States v. Michael",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Michael, 909 F.3d 990 (8th Cir. 2018). No overruling found in Redline's data.",
+      "case": "United States v. Michael"
+    },
+    {
+      "text": "552 U.S. at 51",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gall v. United States, 552 U.S. 38 (2007). No overruling found in Redline's data.",
+      "case": "Gall v. United States"
+    },
+    {
+      "text": "634 F.3d 471",
+      "name": "United States v. San-Miguel",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. San-Miguel, 634 F.3d 471 (8th Cir. 2011). No overruling found in Redline's data.",
+      "case": "United States v. San-Miguel"
+    },
+    {
+      "text": "515 F.3d 861",
+      "name": "United States v. Washington",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Washington, 515 F.3d 861 (8th Cir. 2008). No overruling found in Redline's data.",
+      "case": "United States v. Washington"
+    },
+    {
+      "text": "552 U.S. at 50",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gall v. United States, 552 U.S. 38 (2007). No overruling found in Redline's data.",
+      "case": "Gall v. United States"
+    },
+    {
+      "text": "497 F.3d 853",
+      "name": "United States v. Gillmore",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Gillmore, 497 F.3d 853 (8th Cir. 2007). No overruling found in Redline's data.",
+      "case": "United States v. Gillmore"
+    },
+    {
+      "text": "599 F.3d 831",
+      "name": "United States v. Williams",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Williams, 599 F.3d 831 (8th Cir. 2010). No overruling found in Redline's data.",
+      "case": "United States v. Williams"
+    },
+    {
+      "text": "551 U.S. 338",
+      "name": "Rita v. United States",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Rita v. United States, 551 U.S. 338 (2007). Relies on Apodaca v. Oregon, 406 U.S. 404, later overruled by Ramos v. Louisiana (2020).",
+      "case": "Rita v. United States"
+    },
+    {
+      "text": "518 F.3d 942",
+      "name": "United States v. Burnette",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Burnette, 518 F.3d 942 (8th Cir. 2008). No overruling found in Redline's data.",
+      "case": "United States v. Burnette"
+    },
+    {
+      "text": "552 U.S. at 47",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gall v. United States, 552 U.S. 38 (2007). No overruling found in Redline's data.",
+      "case": "Gall v. United States"
+    },
+    {
+      "text": "622 F.3d 961",
+      "name": "United States v. Burrell",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Burrell, 622 F.3d 961 (8th Cir. 2010). No overruling found in Redline's data.",
+      "case": "United States v. Burrell"
+    }
+  ],
+  "judge": {},
+  "words": 370
+}

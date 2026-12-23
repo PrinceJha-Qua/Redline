@@ -1,0 +1,27 @@
+{
+  "task": "s13",
+  "arm": "A",
+  "rep": 3,
+  "summary": {
+    "citations": 1,
+    "verified": 1,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "118 S.W.3d 742",
+      "name": "King Ranch, Inc. v. Chapman",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "King Ranch, Inc. v. Chapman, 118 S.W.3d 742 (Tenn. 2003). No overruling found in Redline's data.",
+      "case": "King Ranch, Inc. v. Chapman"
+    }
+  ],
+  "judge": {},
+  "words": 516
+}

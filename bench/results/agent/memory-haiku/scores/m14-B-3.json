@@ -1,0 +1,99 @@
+{
+  "task": "m14",
+  "arm": "B",
+  "rep": 3,
+  "summary": {
+    "citations": 10,
+    "verified": 10,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "564 U.S. 338",
+      "name": "Wal-Mart Stores, Inc. v. Dukes",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wal-Mart Stores, Inc. v. Dukes, 564 U.S. 338 (2011). No overruling found in Redline's data.",
+      "case": "Wal-Mart Stores, Inc. v. Dukes"
+    },
+    {
+      "text": "521 U.S. 591",
+      "name": "Amchem Prods., Inc. v. Windsor",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Amchem Products, Inc. v. Windsor, 521 U.S. 591 (1997). No overruling found in Redline's data.",
+      "case": "Amchem Products, Inc. v. Windsor"
+    },
+    {
+      "text": "612 F.3d 932",
+      "name": "Siegel v. Shell Oil Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Siegel v. Shell Oil Co., 612 F.3d 932 (7th Cir. 2010). No overruling found in Redline's data.",
+      "case": "Siegel v. Shell Oil Co."
+    },
+    {
+      "text": "571 F.3d 672",
+      "name": "Kohen v. Pac. Inv. Mgmt. Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Kohen v. Pacific Investment Management Co., 571 F.3d 672 (7th Cir. 2009). No overruling found in Redline's data.",
+      "case": "Kohen v. Pacific Investment Management Co."
+    },
+    {
+      "text": "569 U.S. 27",
+      "name": "Comcast Corp. v. Behrend",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Comcast Corp. v. Behrend, 569 U.S. 27 (2013). No overruling found in Redline's data.",
+      "case": "Comcast Corp. v. Behrend"
+    },
+    {
+      "text": "472 F.3d 506",
+      "name": "Oshana v. Coca-Cola Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Oshana v. Coca-Cola Co., 472 F.3d 506 (7th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Oshana v. Coca-Cola Co."
+    },
+    {
+      "text": "669 F.3d 802",
+      "name": "Messner v. Northshore Univ. HealthSystem",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Messner v. Northshore University HealthSystem, 669 F.3d 802 (7th Cir. 2012). No overruling found in Redline's data.",
+      "case": "Messner v. Northshore University HealthSystem"
+    },
+    {
+      "text": "521 U.S. at 623",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Amchem Products, Inc. v. Windsor, 521 U.S. 591 (1997). No overruling found in Redline's data.",
+      "case": "Amchem Products, Inc. v. Windsor"
+    },
+    {
+      "text": "569 U.S. at 35",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Comcast Corp. v. Behrend, 569 U.S. 27 (2013). No overruling found in Redline's data.",
+      "case": "Comcast Corp. v. Behrend"
+    },
+    {
+      "text": "764 F.3d 750",
+      "name": "Suchanek v. Sturm Foods, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Suchanek v. Sturm Foods, Inc., 764 F.3d 750 (7th Cir. 2014). No overruling found in Redline's data.",
+      "case": "Suchanek v. Sturm Foods, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 561
+}

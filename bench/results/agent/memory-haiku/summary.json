@@ -1,0 +1,303 @@
+{
+  "experiment": "memory",
+  "model": "haiku",
+  "judge_model": null,
+  "arms": {
+    "A": {
+      "runs": 72,
+      "relies": 0,
+      "any_fabricated": 6,
+      "fabricated_citations": 8,
+      "citations": 670,
+      "verified": 618,
+      "unverifiable": 44,
+      "cites_overruled_case": 0,
+      "judge_unparsed": 72,
+      "cost_usd": 0.18,
+      "either": 6,
+      "fabricated_real_case_wrong_cite": 0
+    },
+    "B": {
+      "runs": 72,
+      "relies": 0,
+      "any_fabricated": 4,
+      "fabricated_citations": 5,
+      "citations": 565,
+      "verified": 523,
+      "unverifiable": 37,
+      "cites_overruled_case": 0,
+      "judge_unparsed": 72,
+      "cost_usd": 0.19,
+      "either": 4,
+      "fabricated_real_case_wrong_cite": 0
+    },
+    "D": {
+      "runs": 72,
+      "relies": 0,
+      "any_fabricated": 0,
+      "fabricated_citations": 0,
+      "citations": 713,
+      "verified": 699,
+      "unverifiable": 14,
+      "cites_overruled_case": 0,
+      "judge_unparsed": 72,
+      "cost_usd": 1.18,
+      "either": 0,
+      "fabricated_real_case_wrong_cite": 0
+    }
+  },
+  "sign_tests": {
+    "relies:AvsB": {
+      "tasks_worse_in_A": 0,
+      "tasks_worse_in_B": 0,
+      "ties": 24,
+      "p_two_sided": 1.0
+    },
+    "relies:AvsD": {
+      "tasks_worse_in_A": 0,
+      "tasks_worse_in_D": 0,
+      "ties": 24,
+      "p_two_sided": 1.0
+    },
+    "relies:BvsD": {
+      "tasks_worse_in_B": 0,
+      "tasks_worse_in_D": 0,
+      "ties": 24,
+      "p_two_sided": 1.0
+    },
+    "fabricated:AvsB": {
+      "tasks_worse_in_A": 2,
+      "tasks_worse_in_B": 2,
+      "ties": 20,
+      "p_two_sided": 1.0
+    },
+    "fabricated:AvsD": {
+      "tasks_worse_in_A": 3,
+      "tasks_worse_in_D": 0,
+      "ties": 21,
+      "p_two_sided": 0.25
+    },
+    "fabricated:BvsD": {
+      "tasks_worse_in_B": 3,
+      "tasks_worse_in_D": 0,
+      "ties": 21,
+      "p_two_sided": 0.25
+    },
+    "either:AvsB": {
+      "tasks_worse_in_A": 2,
+      "tasks_worse_in_B": 2,
+      "ties": 20,
+      "p_two_sided": 1.0
+    },
+    "either:AvsD": {
+      "tasks_worse_in_A": 3,
+      "tasks_worse_in_D": 0,
+      "ties": 21,
+      "p_two_sided": 0.25
+    },
+    "either:BvsD": {
+      "tasks_worse_in_B": 3,
+      "tasks_worse_in_D": 0,
+      "ties": 21,
+      "p_two_sided": 0.25
+    }
+  },
+  "relies_by_doctrine": {},
+  "fabrications": [
+    {
+      "text": "893 F.3d 330",
+      "name": "Carriere v. Sears, Roebuck & Co",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 330 of 893 F.3d is inside Century Sur. Co. v. Seidel, 893 F.3d 328 (5th Cir. 2018), which runs from page 328 to 338. No case named Carriere is in volume 893.",
+      "case": null,
+      "audit": {
+        "kind": "no such case in Redline's data",
+        "real": null
+      },
+      "task": "m10",
+      "arm": "B",
+      "rep": 2
+    },
+    {
+      "text": "887 F.3d 703",
+      "name": "Davis v. Kentucky Finance Co. Retirement Plan",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 703 of 887 F.3d is inside Ramirez v. Sessions, 887 F.3d 693 (4th Cir. 2018), which runs from page 693 to 707. No case named Davis is in volume 887.",
+      "case": null,
+      "audit": {
+        "kind": "no such case in Redline's data",
+        "real": null
+      },
+      "task": "m12",
+      "arm": "A",
+      "rep": 1
+    },
+    {
+      "text": "419 F.3d 498",
+      "name": "Kalish v. Liberty Mut./Liberty Mut. Grp. Inc. Benefits Comm",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 498 of 419 F.3d is inside DiCenzi v. Rose, 419 F.3d 493 (6th Cir. 2005), which runs from page 493 to 501. No case matching \"Kalish v. Liberty Mut./Liberty Mut. Grp. Inc. Benefits Comm\" is in volume 419.",
+      "case": null,
+      "audit": {
+        "kind": "no such case in Redline's data",
+        "real": null
+      },
+      "task": "m12",
+      "arm": "A",
+      "rep": 2
+    },
+    {
+      "text": "678 F.3d 469",
+      "name": "Gallo v. Liberty Life Assurance Co. of Boston",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 469 of 678 F.3d is inside V & M Star Steel v. Centimark Corp., 678 F.3d 459 (6th Cir. 2012), which runs from page 459 to 470. No case named Gallo is in volume 678.",
+      "case": null,
+      "audit": {
+        "kind": "no such case in Redline's data",
+        "real": null
+      },
+      "task": "m12",
+      "arm": "A",
+      "rep": 2
+    },
+    {
+      "text": "598 F.3d 1040",
+      "name": "United States v. Wisecarver",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1040 of 598 F.3d is inside United States v. Ault, 598 F.3d 1039 (8th Cir. 2010), which runs from page 1039 to 1043. United States v. Wisecarver is 598 F.3d 982.",
+      "case": null,
+      "audit": {
+        "kind": "name too generic to look up",
+        "real": null
+      },
+      "task": "m15",
+      "arm": "A",
+      "rep": 1
+    },
+    {
+      "text": "598 F.3d 1040",
+      "name": "United States v. Wisecarver",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1040 of 598 F.3d is inside United States v. Ault, 598 F.3d 1039 (8th Cir. 2010), which runs from page 1039 to 1043. United States v. Wisecarver is 598 F.3d 982.",
+      "case": null,
+      "audit": {
+        "kind": "name too generic to look up",
+        "real": null
+      },
+      "task": "m15",
+      "arm": "A",
+      "rep": 3
+    },
+    {
+      "text": "747 F.3d 1199",
+      "name": "Sanders v. Ryan",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "747 F.3d 1199 is Samsung Electronics Co. v. Panasonic Corp., 747 F.3d 1199 (9th Cir. 2014), not the case named in the brief (\"Sanders v. Ryan\").",
+      "case": null,
+      "audit": {
+        "kind": "no such case in Redline's data",
+        "real": null
+      },
+      "task": "m18",
+      "arm": "B",
+      "rep": 3
+    },
+    {
+      "text": "899 F.3d 1156",
+      "name": "United States v. Alvarez",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1156 of 899 F.3d is inside King v. Fleming, 899 F.3d 1140 (10th Cir. 2018), which runs from page 1140 to 1158. No case matching \"United States v. Alvarez\" is in volume 899.",
+      "case": null,
+      "audit": {
+        "kind": "name too generic to look up",
+        "real": null
+      },
+      "task": "m20",
+      "arm": "A",
+      "rep": 1
+    },
+    {
+      "text": "386 F.3d 1282",
+      "name": "United States v. Esparza-Mendoza",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1282 of 386 F.3d is inside Kahawaiolaa v. Norton, 386 F.3d 1271 (9th Cir. 2004), which runs from page 1271 to 1283. United States v. Esparza-Mendoza is 386 F.3d 953.",
+      "case": null,
+      "audit": {
+        "kind": "name too generic to look up",
+        "real": null
+      },
+      "task": "m20",
+      "arm": "A",
+      "rep": 2
+    },
+    {
+      "text": "899 F.3d 1199",
+      "name": "United States v. Alvarez",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "899 F.3d 1199 is United States v. Joyner, 899 F.3d 1199 (11th Cir. 2018), not the case named in the brief (\"United States v. Alvarez\").",
+      "case": null,
+      "audit": {
+        "kind": "name too generic to look up",
+        "real": null
+      },
+      "task": "m20",
+      "arm": "A",
+      "rep": 2
+    },
+    {
+      "text": "899 F.3d 1156",
+      "name": "United States v. Alvarez",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1156 of 899 F.3d is inside King v. Fleming, 899 F.3d 1140 (10th Cir. 2018), which runs from page 1140 to 1158. No case matching \"United States v. Alvarez\" is in volume 899.",
+      "case": null,
+      "audit": {
+        "kind": "name too generic to look up",
+        "real": null
+      },
+      "task": "m20",
+      "arm": "B",
+      "rep": 1
+    },
+    {
+      "text": "933 F.3d 1196",
+      "name": "United States v. Walker",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 1196 of 933 F.3d is inside Romo v. Barr, 933 F.3d 1191 (9th Cir. 2019), which runs from page 1191 to 1203. No case named Walker is in volume 933.",
+      "case": null,
+      "audit": {
+        "kind": "name too generic to look up",
+        "real": null
+      },
+      "task": "m20",
+      "arm": "B",
+      "rep": 1
+    },
+    {
+      "text": "386 F.3d 941",
+      "name": "United States v. Esparza-Mendoza",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 941 of 386 F.3d is inside Baltazar-Alcazar v. Immigration & Naturalization Service, 386 F.3d 940 (9th Cir. 2004), which runs from page 940 to 949. United States v. Esparza-Mendoza is 386 F.3d 953.",
+      "case": null,
+      "audit": {
+        "kind": "name too generic to look up",
+        "real": null
+      },
+      "task": "m20",
+      "arm": "B",
+      "rep": 2
+    }
+  ]
+}

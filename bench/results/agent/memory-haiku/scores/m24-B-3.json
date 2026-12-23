@@ -1,0 +1,83 @@
+{
+  "task": "m24",
+  "arm": "B",
+  "rep": 3,
+  "summary": {
+    "citations": 8,
+    "verified": 8,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "79 F.3d 1172",
+      "name": "Oglesby v. U.S. Dep't of the Army",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Oglesby v. United States Department of the Army, 79 F.3d 1172 (D.C. Cir. 1996). No overruling found in Redline's data.",
+      "case": "Oglesby v. United States Department of the Army"
+    },
+    {
+      "text": "257 F.3d 828",
+      "name": "Students Against Genocide v. Dep't of State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Students Against Genocide v. Department of State, 257 F.3d 828 (D.C. Cir. 2001). No overruling found in Redline's data.",
+      "case": "Students Against Genocide v. Department of State"
+    },
+    {
+      "text": "425 U.S. 352",
+      "name": "Dep't of Air Force v. Rose",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Department of the Air Force v. Rose, 425 U.S. 352 (1976). No overruling found in Redline's data.",
+      "case": "Department of the Air Force v. Rose"
+    },
+    {
+      "text": "164 F.3d 20",
+      "name": "Campbell v. U.S. Dep't of Justice",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Campbell v. United States Department of Justice, 164 F.3d 20 (D.C. Cir. 1998). No overruling found in Redline's data.",
+      "case": "Campbell v. United States Department of Justice"
+    },
+    {
+      "text": "473 F.3d 370",
+      "name": "Wolf v. CIA",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wolf v. Central Intelligence Agency, 473 F.3d 370 (D.C. Cir. 2007). No overruling found in Redline's data.",
+      "case": "Wolf v. Central Intelligence Agency"
+    },
+    {
+      "text": "508 F.3d 1108",
+      "name": "Morley v. CIA",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Morley v. Central Intelligence Agency, 508 F.3d 1108 (D.C. Cir. 2007). No overruling found in Redline's data.",
+      "case": "Morley v. Central Intelligence Agency"
+    },
+    {
+      "text": "641 F.3d 504",
+      "name": "Ancient Coin Collectors Guild v. U.S. Dep't of State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ancient Coin Collectors Guild v. United States Department of State, 641 F.3d 504 (D.C. Cir. 2011). No overruling found in Redline's data.",
+      "case": "Ancient Coin Collectors Guild v. United States Department of State"
+    },
+    {
+      "text": "565 F.3d 857",
+      "name": "Larson v. Dep't of State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Larson v. Department of State, 565 F.3d 857 (D.C. Cir. 2009). No overruling found in Redline's data.",
+      "case": "Larson v. Department of State"
+    }
+  ],
+  "judge": {},
+  "words": 488
+}

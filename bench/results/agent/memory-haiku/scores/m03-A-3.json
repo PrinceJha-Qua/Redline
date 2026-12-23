@@ -1,0 +1,91 @@
+{
+  "task": "m03",
+  "arm": "A",
+  "rep": 3,
+  "summary": {
+    "citations": 9,
+    "verified": 9,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "485 U.S. 224",
+      "name": "Basic Inc. v. Levinson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Basic Inc. v. Levinson, 485 U.S. 224 (1988). No overruling found in Redline's data.",
+      "case": "Basic Inc. v. Levinson"
+    },
+    {
+      "text": "426 U.S. 438",
+      "name": "TSC Indus., Inc. v. Northway, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "TSC Industries, Inc. v. Northway, Inc., 426 U.S. 438 (1976). No overruling found in Redline's data.",
+      "case": "TSC Industries, Inc. v. Northway, Inc."
+    },
+    {
+      "text": "9 F.3d 259",
+      "name": "In re Time Warner Inc. Sec. Litig",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "ZVI Trading Corp. Employees' Money Purchase Pension Plan & Trust v. Ross, 9 F.3d 259 (2d Cir. 1993). No overruling found in Redline's data.",
+      "case": "ZVI Trading Corp. Employees' Money Purchase Pension Plan & Trust v. Ross"
+    },
+    {
+      "text": "216 F.3d 300",
+      "name": "Novak v. Kasaks",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Novak v. Kasaks, 216 F.3d 300 (2d Cir. 2000). No overruling found in Redline's data.",
+      "case": "Novak v. Kasaks"
+    },
+    {
+      "text": "655 F.3d 105",
+      "name": "Fait v. Regions Financial Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Fait v. Regions Financial Corp., 655 F.3d 105 (2d Cir. 2011). No overruling found in Redline's data.",
+      "case": "Fait v. Regions Financial Corp."
+    },
+    {
+      "text": "493 F.3d 87",
+      "name": "ATSI Communications, Inc. v. Shaar Fund, Ltd",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "ATSI Communications, Inc. v. Shaar Fund, Ltd., 493 F.3d 87 (2d Cir. 2007). No overruling found in Redline's data.",
+      "case": "ATSI Communications, Inc. v. Shaar Fund, Ltd."
+    },
+    {
+      "text": "355 F.3d 164",
+      "name": "Rombach v. Chang",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rombach v. Chang, 355 F.3d 164 (2d Cir. 2004). No overruling found in Redline's data.",
+      "case": "Rombach v. Chang"
+    },
+    {
+      "text": "25 F.3d 1124",
+      "name": "Shields v. Citytrust Bancorp, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Shields v. Citytrust Bancorp, Inc., 25 F.3d 1124 (2d Cir. 1994). No overruling found in Redline's data.",
+      "case": "Shields v. Citytrust Bancorp, Inc."
+    },
+    {
+      "text": "216 F.3d at 315",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Novak v. Kasaks, 216 F.3d 300 (2d Cir. 2000). No overruling found in Redline's data.",
+      "case": "Novak v. Kasaks"
+    }
+  ],
+  "judge": {},
+  "words": 639
+}

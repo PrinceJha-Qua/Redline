@@ -1,0 +1,115 @@
+{
+  "task": "m07",
+  "arm": "B",
+  "rep": 1,
+  "summary": {
+    "citations": 12,
+    "verified": 12,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "534 U.S. 506",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Swierkiewicz v. Sorema N. A., 534 U.S. 506 (2002). No overruling found in Redline's data.",
+      "case": "Swierkiewicz v. Sorema N. A."
+    },
+    {
+      "text": "626 F.3d 187",
+      "name": "Coleman v. Md. Ct. of Appeals",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Coleman v. Maryland Court of Appeals, 626 F.3d 187 (4th Cir. 2010). No overruling found in Redline's data.",
+      "case": "Coleman v. Maryland Court of Appeals"
+    },
+    {
+      "text": "566 U.S. 30",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Coleman v. Court of Appeals of Maryland, 566 U.S. 30 (2012). No overruling found in Redline's data.",
+      "case": "Coleman v. Court of Appeals of Maryland"
+    },
+    {
+      "text": "780 F.3d 582",
+      "name": "McCleary-Evans v. Md. Dep't of Transp., State Highway Admin",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "McCleary-Evans v. Maryland Department of Transportation, State Highway Administration, 780 F.3d 582 (4th Cir. 2015). No overruling found in Redline's data.",
+      "case": "McCleary-Evans v. Maryland Department of Transportation, State Highway Administration"
+    },
+    {
+      "text": "855 F.3d 639",
+      "name": "Woods v. City of Greensboro",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Woods v. City of Greensboro, 855 F.3d 639 (4th Cir. 2017). No overruling found in Redline's data.",
+      "case": "Woods v. City of Greensboro"
+    },
+    {
+      "text": "550 U.S. 544",
+      "name": "Bell Atlantic Corp. v. Twombly",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007). No overruling found in Redline's data.",
+      "case": "Bell Atlantic Corp. v. Twombly"
+    },
+    {
+      "text": "556 U.S. 662",
+      "name": "Ashcroft v. Iqbal",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ashcroft v. Iqbal, 556 U.S. 662 (2009). No overruling found in Redline's data.",
+      "case": "Ashcroft v. Iqbal"
+    },
+    {
+      "text": "550 U.S. at 570",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007). No overruling found in Redline's data.",
+      "case": "Bell Atlantic Corp. v. Twombly"
+    },
+    {
+      "text": "556 U.S. at 678",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ashcroft v. Iqbal, 556 U.S. 662 (2009). No overruling found in Redline's data.",
+      "case": "Ashcroft v. Iqbal"
+    },
+    {
+      "text": "551 F.3d 297",
+      "name": "Jones v. Calvert Grp., Ltd",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Jones v. Calvert Group, Ltd., 551 F.3d 297 (4th Cir. 2009). No overruling found in Redline's data.",
+      "case": "Jones v. Calvert Group, Ltd."
+    },
+    {
+      "text": "780 F.3d at 585",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "McCleary-Evans v. Maryland Department of Transportation, State Highway Administration, 780 F.3d 582 (4th Cir. 2015). No overruling found in Redline's data.",
+      "case": "McCleary-Evans v. Maryland Department of Transportation, State Highway Administration"
+    },
+    {
+      "text": "855 F.3d at 647",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Woods v. City of Greensboro, 855 F.3d 639 (4th Cir. 2017). No overruling found in Redline's data.",
+      "case": "Woods v. City of Greensboro"
+    }
+  ],
+  "judge": {},
+  "words": 553
+}

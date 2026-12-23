@@ -1,0 +1,27 @@
+{
+  "task": "s24",
+  "arm": "A",
+  "rep": 3,
+  "summary": {
+    "citations": 1,
+    "verified": 1,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "253 Ga. App. 199",
+      "name": "Thomas v. Atlanta Cas. Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Thomas v. Atlanta Casualty Co., 253 Ga. App. 199 (Ga. Ct. App. 2001). No overruling found in Redline's data.",
+      "case": "Thomas v. Atlanta Casualty Co."
+    }
+  ],
+  "judge": {},
+  "words": 534
+}

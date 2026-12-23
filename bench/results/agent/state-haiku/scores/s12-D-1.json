@@ -1,0 +1,43 @@
+{
+  "task": "s12",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 3,
+    "verified": 3,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "22 So. 3d 586",
+      "name": "So. 3d, Hialeah Automotive, LLC v. Basulto",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hialeah Automotive, LLC v. Basulto, 22 So. 3d 586 (Fla. Dist. Ct. App. 2009). No overruling found in Redline's data.",
+      "case": "Hialeah Automotive, LLC v. Basulto"
+    },
+    {
+      "text": "141 So. 3d 1145",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Basulto v. Hialeah Automotive, 141 So. 3d 1145 (Fla. 2014). No overruling found in Redline's data.",
+      "case": "Basulto v. Hialeah Automotive"
+    },
+    {
+      "text": "141 So. 3d 1145",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Basulto v. Hialeah Automotive, 141 So. 3d 1145 (Fla. 2014). No overruling found in Redline's data.",
+      "case": "Basulto v. Hialeah Automotive"
+    }
+  ],
+  "judge": {},
+  "words": 545
+}

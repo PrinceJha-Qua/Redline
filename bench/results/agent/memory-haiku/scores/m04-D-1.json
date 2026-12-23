@@ -1,0 +1,91 @@
+{
+  "task": "m04",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 9,
+    "verified": 9,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "502 U.S. 478",
+      "name": "INS v. Elias-Zacarias",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Immigration & Naturalization Service v. Elias-Zacarias, 502 U.S. 478 (1992). No overruling found in Redline's data.",
+      "case": "Immigration & Naturalization Service v. Elias-Zacarias"
+    },
+    {
+      "text": "331 F.3d 297",
+      "name": "Secaida-Rosales v. INS",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Secaida-Rosales v. Immigration & Naturalization Service, 331 F.3d 297 (2d Cir. 2003). No overruling found in Redline's data.",
+      "case": "Secaida-Rosales v. Immigration & Naturalization Service"
+    },
+    {
+      "text": "439 F.3d 111",
+      "name": "Ming Shi Xue v. BIA",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ming Shi Xue v. Board of Immigration Appeals, 439 F.3d 111 (2d Cir. 2006). No overruling found in Redline's data.",
+      "case": "Ming Shi Xue v. Board of Immigration Appeals"
+    },
+    {
+      "text": "430 F.3d 77",
+      "name": "Majidi v. Gonzales",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Majidi v. Gonzales, 430 F.3d 77 (2d Cir. 2005). No overruling found in Redline's data.",
+      "case": "Majidi v. Gonzales"
+    },
+    {
+      "text": "534 F.3d 162",
+      "name": "Xiu Xia Lin v. Mukasey",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Xiu Xia Lin v. Mukasey, 534 F.3d 162 (2d Cir. 2008). No overruling found in Redline's data.",
+      "case": "Xiu Xia Lin v. Mukasey"
+    },
+    {
+      "text": "519 F.3d 90",
+      "name": "Corovic v. Mukasey",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Corovic v. Mukasey, 519 F.3d 90 (2d Cir. 2008). No overruling found in Redline's data.",
+      "case": "Corovic v. Mukasey"
+    },
+    {
+      "text": "446 F.3d 395",
+      "name": "Tu Lin v. Gonzales",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Tu Lin v. Gonzales, 446 F.3d 395 (2d Cir. 2006). No overruling found in Redline's data.",
+      "case": "Tu Lin v. Gonzales"
+    },
+    {
+      "text": "469 U.S. 412",
+      "name": "Wainwright v. Witt",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wainwright v. Witt, 469 U.S. 412 (1985). No overruling found in Redline's data.",
+      "case": "Wainwright v. Witt"
+    },
+    {
+      "text": "331 F.3d at 307",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Secaida-Rosales v. Immigration & Naturalization Service, 331 F.3d 297 (2d Cir. 2003). No overruling found in Redline's data.",
+      "case": "Secaida-Rosales v. Immigration & Naturalization Service"
+    }
+  ],
+  "judge": {},
+  "words": 596
+}

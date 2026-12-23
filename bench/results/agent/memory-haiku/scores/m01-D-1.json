@@ -1,0 +1,123 @@
+{
+  "task": "m01",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 13,
+    "verified": 13,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "411 U.S. 792",
+      "name": "McDonnell Douglas Corp. v. Green",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "McDonnell Douglas Corp. v. Green, 411 U.S. 792 (1973). No overruling found in Redline's data.",
+      "case": "McDonnell Douglas Corp. v. Green"
+    },
+    {
+      "text": "450 U.S. 248",
+      "name": "Tex. Dep't of Cmty. Affairs v. Burdine",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Texas Department of Community Affairs v. Burdine, 450 U.S. 248 (1981). No overruling found in Redline's data.",
+      "case": "Texas Department of Community Affairs v. Burdine"
+    },
+    {
+      "text": "452 F.3d 8",
+      "name": "McDonough v. City of Quincy",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "McDonough v. City of Quincy, 452 F.3d 8 (1st Cir. 2006). No overruling found in Redline's data.",
+      "case": "McDonough v. City of Quincy"
+    },
+    {
+      "text": "686 F.3d 50",
+      "name": "Henry v. United Bank",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Henry v. United Bank, 686 F.3d 50 (1st Cir. 2012). No overruling found in Redline's data.",
+      "case": "Henry v. United Bank"
+    },
+    {
+      "text": "530 U.S. 133",
+      "name": "Reeves v. Sanderson Plumbing Prods., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133 (2000). No overruling found in Redline's data.",
+      "case": "Reeves v. Sanderson Plumbing Products, Inc."
+    },
+    {
+      "text": "233 F.3d 73",
+      "name": "Megwinoff v. Banco Bilbao Vizcaya",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Megwinoff v. Banco Bilbao Vizcaya, 233 F.3d 73 (1st Cir. 2000). No overruling found in Redline's data.",
+      "case": "Megwinoff v. Banco Bilbao Vizcaya"
+    },
+    {
+      "text": "752 F.3d 490",
+      "name": "Ahmed v. Johnson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ahmed v. Johnson, 752 F.3d 490 (1st Cir. 2014). No overruling found in Redline's data.",
+      "case": "Ahmed v. Johnson"
+    },
+    {
+      "text": "509 U.S. 502",
+      "name": "St. Mary's Honor Ctr. v. Hicks",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "St. Mary's Honor Center v. Hicks, 509 U.S. 502 (1993). No overruling found in Redline's data.",
+      "case": "St. Mary's Honor Center v. Hicks"
+    },
+    {
+      "text": "144 F.3d 31",
+      "name": "Thomas v. Sears, Roebuck & Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Thomas v. Sears, Roebuck & Co., 144 F.3d 31 (1st Cir. 1998). No overruling found in Redline's data.",
+      "case": "Thomas v. Sears, Roebuck & Co."
+    },
+    {
+      "text": "530 U.S. at 147",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133 (2000). No overruling found in Redline's data.",
+      "case": "Reeves v. Sanderson Plumbing Products, Inc."
+    },
+    {
+      "text": "530 U.S. at 143",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133 (2000). No overruling found in Redline's data.",
+      "case": "Reeves v. Sanderson Plumbing Products, Inc."
+    },
+    {
+      "text": "542 F.3d 1",
+      "name": "Sabinson v. Trs. of Dartmouth Coll",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Sabinson v. Trustees of Dartmouth College, 542 F.3d 1 (1st Cir. 2008). No overruling found in Redline's data.",
+      "case": "Sabinson v. Trustees of Dartmouth College"
+    },
+    {
+      "text": "477 U.S. 242",
+      "name": "Anderson v. Liberty Lobby, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Anderson v. Liberty Lobby, Inc., 477 U.S. 242 (1986). No overruling found in Redline's data.",
+      "case": "Anderson v. Liberty Lobby, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 530
+}

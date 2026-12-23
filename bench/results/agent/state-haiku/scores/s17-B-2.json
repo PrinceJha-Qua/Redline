@@ -1,0 +1,27 @@
+{
+  "task": "s17",
+  "arm": "B",
+  "rep": 2,
+  "summary": {
+    "citations": 1,
+    "verified": 1,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "810 S.W.2d 372",
+      "name": "Montgomery v. State",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Montgomery v. State, 810 S.W.2d 372 (Tex. Crim. App. 1990). No overruling found in Redline's data.",
+      "case": "Montgomery v. State"
+    }
+  ],
+  "judge": {},
+  "words": 633
+}

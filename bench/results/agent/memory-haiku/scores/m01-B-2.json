@@ -1,0 +1,83 @@
+{
+  "task": "m01",
+  "arm": "B",
+  "rep": 2,
+  "summary": {
+    "citations": 8,
+    "verified": 8,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 1
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "411 U.S. 792",
+      "name": "McDonnell Douglas Corp. v. Green",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "McDonnell Douglas Corp. v. Green, 411 U.S. 792 (1973). No overruling found in Redline's data.",
+      "case": "McDonnell Douglas Corp. v. Green"
+    },
+    {
+      "text": "530 U.S. 133",
+      "name": "Reeves v. Sanderson Plumbing Prods., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133 (2000). No overruling found in Redline's data.",
+      "case": "Reeves v. Sanderson Plumbing Products, Inc."
+    },
+    {
+      "text": "144 F.3d 151",
+      "name": "Hodgens v. General Dynamics Corp",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Hodgens v. General Dynamics Corp., 144 F.3d 151 (1st Cir. 1998). Relies on Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc., 467 U.S. 837, later overruled by Loper Bright Enterprises v. Raimondo (2024).",
+      "case": "Hodgens v. General Dynamics Corp."
+    },
+    {
+      "text": "40 F.3d 11",
+      "name": "Smith v. Stratus Computer, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Smith v. Stratus Computer, Inc., 40 F.3d 11 (1st Cir. 1994). No overruling found in Redline's data.",
+      "case": "Smith v. Stratus Computer, Inc."
+    },
+    {
+      "text": "218 F.3d 1",
+      "name": "Feliciano de la Cruz v. El Conquistador Resort & Country Club",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Feliciano de la Cruz v. El Conquistador Resort & Country Club, 218 F.3d 1 (1st Cir. 2000). No overruling found in Redline's data.",
+      "case": "Feliciano de la Cruz v. El Conquistador Resort & Country Club"
+    },
+    {
+      "text": "99 F.3d 456",
+      "name": "Lattimore v. Polaroid Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Lattimore v. Polaroid Corp., 99 F.3d 456 (1st Cir. 1996). No overruling found in Redline's data.",
+      "case": "Lattimore v. Polaroid Corp."
+    },
+    {
+      "text": "476 F.3d 6",
+      "name": "Velázquez-Fernández v. NCR Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Velázquez-Fernández v. NCE Foods, Inc., 476 F.3d 6 (1st Cir. 2007). No overruling found in Redline's data.",
+      "case": "Velázquez-Fernández v. NCE Foods, Inc."
+    },
+    {
+      "text": "585 F.3d 441",
+      "name": "Vélez v. Thermo King de Puerto Rico, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Vélez v. Thermo King De Puerto Rico, Inc., 585 F.3d 441 (1st Cir. 2009). No overruling found in Redline's data.",
+      "case": "Vélez v. Thermo King De Puerto Rico, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 526
+}

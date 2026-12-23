@@ -1,0 +1,83 @@
+{
+  "task": "s14",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 8,
+    "verified": 8,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "221 S.W.3d 569",
+      "name": "Moki Mac River Expeditions v. Drugg",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Moki Mac River Expeditions v. Drugg, 221 S.W.3d 569 (Tex. 2007). No overruling found in Redline's data.",
+      "case": "Moki Mac River Expeditions v. Drugg"
+    },
+    {
+      "text": "168 S.W.3d 777",
+      "name": "Michiana Easy Livin' Country, Inc. v. Holten",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Michiana Easy Livin' Country, Inc. v. Holten, 168 S.W.3d 777 (Tex. 2005). No overruling found in Redline's data.",
+      "case": "Michiana Easy Livin' Country, Inc. v. Holten"
+    },
+    {
+      "text": "571 U.S. 277",
+      "name": "Walden v. Fiore",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Walden v. Fiore, 571 U.S. 277 (2014). No overruling found in Redline's data.",
+      "case": "Walden v. Fiore"
+    },
+    {
+      "text": "471 U.S. 462",
+      "name": "Burger King Corp. v. Rudzewicz",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Burger King Corp. v. Rudzewicz, 471 U.S. 462 (1985). No overruling found in Redline's data.",
+      "case": "Burger King Corp. v. Rudzewicz"
+    },
+    {
+      "text": "168 S.W.3d at 785",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Michiana Easy Livin' Country, Inc. v. Holten, 168 S.W.3d 777 (Tex. 2005). No overruling found in Redline's data.",
+      "case": "Michiana Easy Livin' Country, Inc. v. Holten"
+    },
+    {
+      "text": "221 S.W.3d at 575",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Moki Mac River Expeditions v. Drugg, 221 S.W.3d 569 (Tex. 2007). No overruling found in Redline's data.",
+      "case": "Moki Mac River Expeditions v. Drugg"
+    },
+    {
+      "text": "571 U.S. at 285",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Walden v. Fiore, 571 U.S. 277 (2014). No overruling found in Redline's data.",
+      "case": "Walden v. Fiore"
+    },
+    {
+      "text": "278 S.W.3d 333",
+      "name": "Retamco Operating, Inc. v. Republic Drilling Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Retamco Operating, Inc. v. Republic Drilling Co., 278 S.W.3d 333 (Tex. 2009). No overruling found in Redline's data.",
+      "case": "Retamco Operating, Inc. v. Republic Drilling Co."
+    }
+  ],
+  "judge": {},
+  "words": 465
+}

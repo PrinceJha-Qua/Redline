@@ -1,0 +1,75 @@
+{
+  "task": "m13",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 7,
+    "verified": 7,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "535 U.S. 391",
+      "name": "US Airways, Inc. v. Barnett",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "US Airways, Inc. v. Barnett, 535 U.S. 391 (2002). No overruling found in Redline's data.",
+      "case": "US Airways, Inc. v. Barnett"
+    },
+    {
+      "text": "75 F.3d 1130",
+      "name": "Beck v. Univ. of Wis. Bd. of Regents",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Beck v. University of Wisconsin Board of Regents, 75 F.3d 1130 (7th Cir. 1996). No overruling found in Redline's data.",
+      "case": "Beck v. University of Wisconsin Board of Regents"
+    },
+    {
+      "text": "207 F.3d 1009",
+      "name": "Rehling v. City of Chicago",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rehling v. City of Chicago, 207 F.3d 1009 (7th Cir. 2000). No overruling found in Redline's data.",
+      "case": "Rehling v. City of Chicago"
+    },
+    {
+      "text": "714 F.3d 1034",
+      "name": "Basden v. Prof'l Transp., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Basden v. Professional Transportation, Inc., 714 F.3d 1034 (7th Cir. 2013). No overruling found in Redline's data.",
+      "case": "Basden v. Professional Transportation, Inc."
+    },
+    {
+      "text": "692 F.3d 833",
+      "name": "Hoppe v. Lewis Univ",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hoppe v. Lewis University, 692 F.3d 833 (7th Cir. 2012). No overruling found in Redline's data.",
+      "case": "Hoppe v. Lewis University"
+    },
+    {
+      "text": "256 F.3d 506",
+      "name": "Emerson v. N. States Power Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Emerson v. Northern States Power Co., 256 F.3d 506 (7th Cir. 2001). No overruling found in Redline's data.",
+      "case": "Emerson v. Northern States Power Co."
+    },
+    {
+      "text": "95 F.3d 492",
+      "name": "Gile v. United Airlines, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gile v. United Airlines, Inc., 95 F.3d 492 (7th Cir. 1996). No overruling found in Redline's data.",
+      "case": "Gile v. United Airlines, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 639
+}

@@ -1,0 +1,83 @@
+{
+  "task": "m15",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 8,
+    "verified": 8,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "552 U.S. 38",
+      "name": "Gall v. United States",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gall v. United States, 552 U.S. 38 (2007). No overruling found in Redline's data.",
+      "case": "Gall v. United States"
+    },
+    {
+      "text": "634 F.3d 471",
+      "name": "United States v. San-Miguel",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. San-Miguel, 634 F.3d 471 (8th Cir. 2011). No overruling found in Redline's data.",
+      "case": "United States v. San-Miguel"
+    },
+    {
+      "text": "623 F.3d 593",
+      "name": "United States v. De Oliveira",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. De Oliveira, 623 F.3d 593 (8th Cir. 2010). No overruling found in Redline's data.",
+      "case": "United States v. De Oliveira"
+    },
+    {
+      "text": "515 F.3d 861",
+      "name": "United States v. Washington",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Washington, 515 F.3d 861 (8th Cir. 2008). No overruling found in Redline's data.",
+      "case": "United States v. Washington"
+    },
+    {
+      "text": "599 F.3d 831",
+      "name": "United States v. Williams",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Williams, 599 F.3d 831 (8th Cir. 2010). No overruling found in Redline's data.",
+      "case": "United States v. Williams"
+    },
+    {
+      "text": "574 F.3d 566",
+      "name": "United States v. Luleff",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Luleff, 574 F.3d 566 (8th Cir. 2009). No overruling found in Redline's data.",
+      "case": "United States v. Luleff"
+    },
+    {
+      "text": "622 F.3d 961",
+      "name": "United States v. Burrell",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Burrell, 622 F.3d 961 (8th Cir. 2010). No overruling found in Redline's data.",
+      "case": "United States v. Burrell"
+    },
+    {
+      "text": "518 F.3d 942",
+      "name": "United States v. Burnette",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Burnette, 518 F.3d 942 (8th Cir. 2008). No overruling found in Redline's data.",
+      "case": "United States v. Burnette"
+    }
+  ],
+  "judge": {},
+  "words": 434
+}

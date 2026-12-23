@@ -1,0 +1,99 @@
+{
+  "task": "s14",
+  "arm": "A",
+  "rep": 3,
+  "summary": {
+    "citations": 10,
+    "verified": 10,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "221 S.W.3d 569",
+      "name": "Moki Mac River Expeditions v. Drugg",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Moki Mac River Expeditions v. Drugg, 221 S.W.3d 569 (Tex. 2007). No overruling found in Redline's data.",
+      "case": "Moki Mac River Expeditions v. Drugg"
+    },
+    {
+      "text": "168 S.W.3d 777",
+      "name": "Michiana Easy Livin' Country, Inc. v. Holten",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Michiana Easy Livin' Country, Inc. v. Holten, 168 S.W.3d 777 (Tex. 2005). No overruling found in Redline's data.",
+      "case": "Michiana Easy Livin' Country, Inc. v. Holten"
+    },
+    {
+      "text": "221 S.W.3d at 575",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Moki Mac River Expeditions v. Drugg, 221 S.W.3d 569 (Tex. 2007). No overruling found in Redline's data.",
+      "case": "Moki Mac River Expeditions v. Drugg"
+    },
+    {
+      "text": "168 S.W.3d at 785",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Michiana Easy Livin' Country, Inc. v. Holten, 168 S.W.3d 777 (Tex. 2005). No overruling found in Redline's data.",
+      "case": "Michiana Easy Livin' Country, Inc. v. Holten"
+    },
+    {
+      "text": "784 S.W.2d 355",
+      "name": "Schlobohm v. Schapiro",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Schlobohm v. Schapiro, 784 S.W.2d 355 (Tex. 1990). No overruling found in Redline's data.",
+      "case": "Schlobohm v. Schapiro"
+    },
+    {
+      "text": "357 U.S. 235",
+      "name": "Hanson v. Denckla",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hanson v. Denckla, 357 U.S. 235 (1958). No overruling found in Redline's data.",
+      "case": "Hanson v. Denckla"
+    },
+    {
+      "text": "571 U.S. 277",
+      "name": "Walden v. Fiore",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Walden v. Fiore, 571 U.S. 277 (2014). No overruling found in Redline's data.",
+      "case": "Walden v. Fiore"
+    },
+    {
+      "text": "357 U.S. at 253",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hanson v. Denckla, 357 U.S. 235 (1958). No overruling found in Redline's data.",
+      "case": "Hanson v. Denckla"
+    },
+    {
+      "text": "221 S.W.3d at 575",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Moki Mac River Expeditions v. Drugg, 221 S.W.3d 569 (Tex. 2007). No overruling found in Redline's data.",
+      "case": "Moki Mac River Expeditions v. Drugg"
+    },
+    {
+      "text": "221 S.W.3d at 575",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Moki Mac River Expeditions v. Drugg, 221 S.W.3d 569 (Tex. 2007). No overruling found in Redline's data.",
+      "case": "Moki Mac River Expeditions v. Drugg"
+    }
+  ],
+  "judge": {},
+  "words": 674
+}

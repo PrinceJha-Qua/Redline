@@ -1,0 +1,27 @@
+{
+  "task": "s03",
+  "arm": "B",
+  "rep": 1,
+  "summary": {
+    "citations": 1,
+    "verified": 0,
+    "fabricated": 0,
+    "unverifiable": 1,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "31 N.Y.3d 312",
+      "name": "Rodriguez v. City of New York",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 31 of N.Y.3d is after volume 29 (2017), where Redline's N.Y.3d data ends. Check this citation by hand.",
+      "case": null
+    }
+  ],
+  "judge": {},
+  "words": 646
+}

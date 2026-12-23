@@ -1,0 +1,18 @@
+{
+ "prev": {
+  "UNVERIFIABLE": 28,
+  "FABRICATED": 47,
+  "VERIFIED": 11
+ },
+ "now": {
+  "UNVERIFIABLE": 28,
+  "FABRICATED": 47,
+  "VERIFIED": 11
+ },
+ "transitions": {
+  "UNVERIFIABLE->UNVERIFIABLE": 28,
+  "FABRICATED->FABRICATED": 47,
+  "VERIFIED->VERIFIED": 11
+ },
+ "changed": []
+}

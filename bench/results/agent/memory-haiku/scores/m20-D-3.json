@@ -1,0 +1,131 @@
+{
+  "task": "m20",
+  "arm": "D",
+  "rep": 3,
+  "summary": {
+    "citations": 14,
+    "verified": 12,
+    "fabricated": 0,
+    "unverifiable": 2,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "210 F.3d 1184",
+      "name": "United States v. Hudson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Hudson, 210 F.3d 1184 (10th Cir. 2000). No overruling found in Redline's data.",
+      "case": "United States v. Hudson"
+    },
+    {
+      "text": "468 U.S. 420",
+      "name": "Berkemer v. McCarty",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Berkemer v. McCarty, 468 U.S. 420 (1984). No overruling found in Redline's data.",
+      "case": "Berkemer v. McCarty"
+    },
+    {
+      "text": "575 U.S. 348",
+      "name": "Rodriguez v. United States",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "543 U.S. 405",
+      "name": "Illinois v. Caballes",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Illinois v. Caballes, 543 U.S. 405 (2005). No overruling found in Redline's data.",
+      "case": "Illinois v. Caballes"
+    },
+    {
+      "text": "575 U.S. at 355",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "78 F.3d 1497",
+      "name": "United States v. Orrego-Fernandez",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Orrego-Fernandez, 78 F.3d 1497 (10th Cir. 1996). No overruling found in Redline's data.",
+      "case": "United States v. Orrego-Fernandez"
+    },
+    {
+      "text": "264 F.3d 1215",
+      "name": "United States v. Holt",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Holt, 264 F.3d 1215 (10th Cir. 2001). No overruling found in Redline's data.",
+      "case": "United States v. Holt"
+    },
+    {
+      "text": "392 U.S. 1",
+      "name": "Terry v. Ohio",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Terry v. Ohio, 392 U.S. 1 (1968). No overruling found in Redline's data. It mentions Aguilar v. Texas once in passing (later overruled by Illinois v. Gates, 1983); a single mention is not counted as reliance.",
+      "case": "Terry v. Ohio"
+    },
+    {
+      "text": "472 F.3d 784",
+      "name": "United States v. Guerrero",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Guerrero, 472 F.3d 784 (10th Cir. 2007). No overruling found in Redline's data.",
+      "case": "United States v. Guerrero"
+    },
+    {
+      "text": "734 F.3d 1225",
+      "name": "United States v. Ponce",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Ponce, 734 F.3d 1225 (10th Cir. 2013). No overruling found in Redline's data.",
+      "case": "United States v. Ponce"
+    },
+    {
+      "text": "633 F.3d 938",
+      "name": "United States v. Wilkinson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Wilkinson, 633 F.3d 938 (10th Cir. 2011). No overruling found in Redline's data.",
+      "case": "United States v. Wilkinson"
+    },
+    {
+      "text": "543 U.S. at 409",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Illinois v. Caballes, 543 U.S. 405 (2005). No overruling found in Redline's data.",
+      "case": "Illinois v. Caballes"
+    },
+    {
+      "text": "534 U.S. 266",
+      "name": "United States v. Arvizu",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Arvizu, 534 U.S. 266 (2002). No overruling found in Redline's data.",
+      "case": "United States v. Arvizu"
+    },
+    {
+      "text": "901 F.3d 1185",
+      "name": "United States v. Murphy",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Murphy, 901 F.3d 1185 (10th Cir. 2018). No overruling found in Redline's data.",
+      "case": "United States v. Murphy"
+    }
+  ],
+  "judge": {},
+  "words": 539
+}

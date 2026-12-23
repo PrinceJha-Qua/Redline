@@ -1,0 +1,51 @@
+{
+  "task": "s16",
+  "arm": "B",
+  "rep": 3,
+  "summary": {
+    "citations": 4,
+    "verified": 4,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "648 S.W.2d 292",
+      "name": "Corbin v. Safeway Stores, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Corbin v. Safeway Stores, Inc., 648 S.W.2d 292 (Tex. 1983). No overruling found in Redline's data.",
+      "case": "Corbin v. Safeway Stores, Inc."
+    },
+    {
+      "text": "465 S.W.3d 193",
+      "name": "Austin v. Kroger Tex., L.P",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Austin v. Kroger Texas, L.P., 465 S.W.3d 193 (Tex. 2015). No overruling found in Redline's data.",
+      "case": "Austin v. Kroger Texas, L.P."
+    },
+    {
+      "text": "689 S.W.2d 404",
+      "name": "Reed Tool Co. v. Copelin",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Reed Tool Co. v. Copelin, 689 S.W.2d 404 (Tex. 1985). No overruling found in Redline's data.",
+      "case": "Reed Tool Co. v. Copelin"
+    },
+    {
+      "text": "465 S.W.3d at 204",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Austin v. Kroger Texas, L.P., 465 S.W.3d 193 (Tex. 2015). No overruling found in Redline's data.",
+      "case": "Austin v. Kroger Texas, L.P."
+    }
+  ],
+  "judge": {},
+  "words": 571
+}

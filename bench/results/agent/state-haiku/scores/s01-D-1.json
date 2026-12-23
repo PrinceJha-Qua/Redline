@@ -1,0 +1,59 @@
+{
+  "task": "s01",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 5,
+    "verified": 5,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "49 N.Y.2d 557",
+      "name": "Zuckerman v. City of New York",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Zuckerman v. City of New York, 49 N.Y.2d 557 (N.Y. 1980). No overruling found in Redline's data.",
+      "case": "Zuckerman v. City of New York"
+    },
+    {
+      "text": "64 N.Y.2d 851",
+      "name": "Winegrad v. New York Univ. Med. Ctr",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Winegrad v. New York University Medical Center, 64 N.Y.2d 851 (N.Y. 1985). No overruling found in Redline's data.",
+      "case": "Winegrad v. New York University Medical Center"
+    },
+    {
+      "text": "67 N.Y.2d 836",
+      "name": "Gordon v. American Museum of Natural History",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gordon v. American Museum of Natural History, 67 N.Y.2d 836 (N.Y. 1986). No overruling found in Redline's data.",
+      "case": "Gordon v. American Museum of Natural History"
+    },
+    {
+      "text": "67 N.Y.2d at 837",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gordon v. American Museum of Natural History, 67 N.Y.2d 836 (N.Y. 1986). No overruling found in Redline's data.",
+      "case": "Gordon v. American Museum of Natural History"
+    },
+    {
+      "text": "49 N.Y.2d at 562",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Zuckerman v. City of New York, 49 N.Y.2d 557 (N.Y. 1980). No overruling found in Redline's data.",
+      "case": "Zuckerman v. City of New York"
+    }
+  ],
+  "judge": {},
+  "words": 572
+}

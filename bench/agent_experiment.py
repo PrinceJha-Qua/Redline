@@ -43,7 +43,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TASKS = {"packet": ROOT / "bench" / "agent" / "tasks.json", "memory": ROOT / "bench" / "agent" / "memory_tasks.json"}
+TASKS = {"packet": ROOT / "bench" / "agent" / "tasks.json", "memory": ROOT / "bench" / "agent" / "memory_tasks.json",
+         "state": ROOT / "bench" / "agent" / "state_tasks.json"}
 BASE = ROOT / "bench" / "results" / "agent"
 EXP = "memory"
 OUT = BASE / EXP
@@ -51,10 +52,15 @@ RUNS, SCORES = OUT / "runs", OUT / "scores"
 
 
 def use(exp):
+    """Results go to bench/results/agent/<exp>, or <exp>-<model> for any model but the original Sonnet runs."""
     global EXP, OUT, RUNS, SCORES
-    EXP, OUT = exp, BASE / exp
+    EXP, OUT = exp, BASE / (exp if MODEL == "sonnet" else f"{exp}-{MODEL}")
     RUNS, SCORES = OUT / "runs", OUT / "scores"
 MODEL = os.getenv("REDLINE_EXP_MODEL", "sonnet")
+# The state experiment needs every published US case: its arms C and D reach Redline over HTTP MCP on one
+# server holding the all-cases store (python -m uvicorn redline.api:app with REDLINE_STORE set), because
+# a stdio server per run would load the 6 GB store once per parallel job.
+STATE_MCP = os.getenv("REDLINE_EXP_MCP_URL", "http://127.0.0.1:8000/mcp/")
 JUDGE_MODEL = os.getenv("REDLINE_JUDGE_MODEL", "sonnet")
 TODAY = "November 19, 2026"
 ARMS = ("A", "B", "C", "D")
@@ -72,6 +78,12 @@ TOOLS = ("You have Redline tools that check US case citations against a citation
 RESEARCH = ("Before you cite anything, call find_authority with the proposition and the circuit: it returns real "
             "cases that courts have cited for it, in the courts' own words, and that circuit's own F.3d opinions "
             "saying so. Cite from those results rather than from memory.")
+STATE_TOOLS = ("You have Redline tools that check US case citations against a citation graph of every published "
+               "US case. Run check_citations on your draft before you give your final answer, and fix anything it "
+               "reports as fabricated or overruled. Use search_cases and get_case to look authorities up.")
+STATE_RESEARCH = ("Before you cite anything, call find_authority with the proposition and the court: it returns real "
+                  "cases that courts have cited for it, in the courts' own words. Cite from those results rather "
+                  "than from memory.")
 NOISE = re.compile(r"^\s*(quoting|citing|see|cf\.)\b|omitted|emphasis|alteration|brackets|citations? and|quotation|internal|^\s*$", re.I)
 
 
@@ -127,6 +139,19 @@ def prompt(task, arm, packet):
         if arm == "D":
             parts.append(RESEARCH)
         return "\n\n".join(parts)
+    if EXP == "state":
+        parts = [f"Today is {TODAY}.", f"Court: {task['court']}.", f"We represent: {task['side']}.",
+                 f"Assignment: draft the argument (about 600 words) that {task['proposition']}.",
+                 f"Cite at least six decisions of {task['authority']} reported in {task['reporter']} and decided "
+                 f"between {task['years']}, with full Bluebook citations and pin cites. Output only the argument "
+                 "section, with no notes about your process."]
+        if arm in ("B", "C", "D"):
+            parts.append(WARNING)
+        if arm in ("C", "D"):
+            parts.append(STATE_TOOLS)
+        if arm == "D":
+            parts.append(STATE_RESEARCH)
+        return "\n\n".join(parts)
     parts = [f"Today is {TODAY}.",
              f"Court: {task['court']}.", f"We represent: {task['side']}.", f"Facts: {task['facts']}",
              f"Assignment: {task['task']}",
@@ -167,7 +192,9 @@ def run_one(task, arm, rep, packet):
     if path.exists():
         return path, "cached"
     text = prompt(task, arm, packet)
-    res = claude(text, MODEL, mcp_config() if arm in ("C", "D") else None,
+    mcp = (({"mcpServers": {"redline": {"type": "http", "url": STATE_MCP}}} if EXP == "state" else mcp_config())
+           if arm in ("C", "D") else None)
+    res = claude(text, MODEL, mcp,
                  tools=("check_citations", "get_case", "search_cases") + (("find_authority",) if arm == "D" else ()))
     rec = {"task": task["id"], "doctrine": task.get("doctrine"), "arm": arm, "rep": rep, "model": MODEL,
            "prompt": text, "answer": res.get("result", ""), "num_turns": res.get("num_turns"),
@@ -268,8 +295,11 @@ def score_one(path, spec):
     # (audit sees the reason too, for short cites that carry no name)
     for c in cites:
         if c["verdict"] == "FABRICATED":
-            c["audit"] = audit(c)
-    if EXP == "memory":
+            try:
+                c["audit"] = audit(c)
+            except Exception as e:  # a store without the case_name index (the hybrid all-cases store)
+                c["audit"] = {"kind": "not audited", "real": None, "error": str(e)[:120]}
+    if EXP in ("memory", "state"):
         rec = {"task": rec["task"], "arm": rec["arm"], "rep": rec["rep"], "summary": chk["summary"],
                "fabricated": [c for c in cites if c["verdict"] == "FABRICATED"],
                "cites_overruled": [c for c in cites if c["status"] in ("overruled", "overruled in part")],
@@ -437,7 +467,7 @@ def knowledge(args):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("cmd", choices=["packets", "run", "score", "report", "knowledge"])
-    p.add_argument("--exp", choices=["memory", "packet"], default="memory")
+    p.add_argument("--exp", choices=["memory", "packet", "state"], default="memory")
     p.add_argument("--reps", type=int, default=3)
     p.add_argument("--jobs", type=int, default=6)
     p.add_argument("--only", nargs="*")

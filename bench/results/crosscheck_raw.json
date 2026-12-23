@@ -1,0 +1,19 @@
+{
+ "store": "data/packs/redline-us-all-v2",
+ "volumes": 40118,
+ "cases": 6585520,
+ "volumes_differing": 0,
+ "volume_examples": [],
+ "caution_edges_raw": 121373,
+ "caution_edges_store": 121373,
+ "edges_missing_from_store": 0,
+ "edges_only_in_store": 0,
+ "edges_weight_differs": 0,
+ "edge_examples": {
+  "missing": [],
+  "extra": [],
+  "weight": []
+ },
+ "agree": true,
+ "seconds": 475.8
+}

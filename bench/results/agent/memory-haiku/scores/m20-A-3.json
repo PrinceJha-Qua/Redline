@@ -1,0 +1,91 @@
+{
+  "task": "m20",
+  "arm": "A",
+  "rep": 3,
+  "summary": {
+    "citations": 9,
+    "verified": 7,
+    "fabricated": 0,
+    "unverifiable": 2,
+    "overruled": 0,
+    "caution": 1
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "392 U.S. 1",
+      "name": "Terry v. Ohio",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Terry v. Ohio, 392 U.S. 1 (1968). No overruling found in Redline's data. It mentions Aguilar v. Texas once in passing (later overruled by Illinois v. Gates, 1983); a single mention is not counted as reliance.",
+      "case": "Terry v. Ohio"
+    },
+    {
+      "text": "575 U.S. 348",
+      "name": "Rodriguez v. United States",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "399 F.3d 1225",
+      "name": "United States v. Gonzales",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Gonzales, 399 F.3d 1225 (10th Cir. 2005). No overruling found in Redline's data.",
+      "case": "United States v. Gonzales"
+    },
+    {
+      "text": "725 F.3d 1231",
+      "name": "United States v. Esquivel-Rios",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Esquivel-Rios, 725 F.3d 1231 (10th Cir. 2013). No overruling found in Redline's data.",
+      "case": "United States v. Esquivel-Rios"
+    },
+    {
+      "text": "575 U.S. at 355",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 575 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "135 F.3d 1345",
+      "name": "United States v. Hunnicutt",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Hunnicutt, 135 F.3d 1345 (10th Cir. 1998). No overruling found in Redline's data.",
+      "case": "United States v. Hunnicutt"
+    },
+    {
+      "text": "443 F.3d 1280",
+      "name": "United States v. Lopez",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Lopez, 443 F.3d 1280 (10th Cir. 2006). No overruling found in Redline's data.",
+      "case": "United States v. Lopez"
+    },
+    {
+      "text": "118 F.3d 1426",
+      "name": "United States v. Mendez",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Mendez, 118 F.3d 1426 (10th Cir. 1997). No overruling found in Redline's data.",
+      "case": "United States v. Mendez"
+    },
+    {
+      "text": "371 U.S. 471",
+      "name": "Wong Sun v. United States",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Wong Sun v. United States, 371 U.S. 471 (1963). Relies on Jones v. United States, 362 U.S. 257, later overruled by United States v. Salvucci (1980).",
+      "case": "Wong Sun v. United States"
+    }
+  ],
+  "judge": {},
+  "words": 556
+}

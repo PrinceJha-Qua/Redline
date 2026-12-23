@@ -1,0 +1,35 @@
+{
+  "task": "s13",
+  "arm": "D",
+  "rep": 3,
+  "summary": {
+    "citations": 2,
+    "verified": 2,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "100 S.W.3d 549",
+      "name": "Tamez ex rel. Tamez v. Mack Trucks, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Tamez ex rel. Tamez v. Mack Trucks, Inc., 100 S.W.3d 549 (Tex. App. 2003). No overruling found in Redline's data.",
+      "case": "Tamez ex rel. Tamez v. Mack Trucks, Inc."
+    },
+    {
+      "text": "206 S.W.3d 572",
+      "name": "Mack Trucks, Inc. v. Tamez",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Mack Trucks, Inc. v. Tamez, 206 S.W.3d 572 (Tex. 2006). No overruling found in Redline's data.",
+      "case": "Mack Trucks, Inc. v. Tamez"
+    }
+  ],
+  "judge": {},
+  "words": 431
+}

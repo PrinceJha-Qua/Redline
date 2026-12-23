@@ -1,0 +1,91 @@
+{
+  "task": "m23",
+  "arm": "A",
+  "rep": 3,
+  "summary": {
+    "citations": 9,
+    "verified": 9,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 2
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "463 U.S. 29",
+      "name": "Motor Vehicle Mfrs. Ass'n of U.S., Inc. v. State Farm Mut. Auto. Ins. Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance, 463 U.S. 29 (1983). No overruling found in Redline's data.",
+      "case": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance"
+    },
+    {
+      "text": "556 U.S. 502",
+      "name": "FCC v. Fox Television Stations, Inc",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Federal Communications Commission v. Fox Television Stations, Inc., 556 U.S. 502 (2009). Relies on Humphrey's Executor v. United States, 295 U.S. 602 and 1 other overruled case, later overruled by Trump v. Slaughter (2026).",
+      "case": "Federal Communications Commission v. Fox Television Stations, Inc."
+    },
+    {
+      "text": "169 F.3d 1",
+      "name": "Air Transp. Ass'n of Am., Inc. v. FAA",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Air Transport Ass'n of America v. Federal Aviation Administration, 169 F.3d 1 (D.C. Cir. 1999). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+      "case": "Air Transport Ass'n of America v. Federal Aviation Administration"
+    },
+    {
+      "text": "402 F.3d 205",
+      "name": "Central Texas Telephone Cooperative v. FCC",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Central Texas Telephone Cooperative, Inc. v. Federal Communications Commission, 402 F.3d 205 (D.C. Cir. 2005). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+      "case": "Central Texas Telephone Cooperative, Inc. v. Federal Communications Commission"
+    },
+    {
+      "text": "786 F.3d 46",
+      "name": "Dist. Hosp. Partners, L.P. v. Burwell",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "District Hospital Partners, L.P. v. Burwell, 786 F.3d 46 (D.C. Cir. 2015). No overruling found in Redline's data.",
+      "case": "District Hospital Partners, L.P. v. Burwell"
+    },
+    {
+      "text": "921 F.3d 1102",
+      "name": "Nat'l Lifeline Ass'n v. FCC",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Nat Lifeline Association v. FCC, 921 F.3d 1102 (D.C. Cir. 2019). No overruling found in Redline's data.",
+      "case": "Nat Lifeline Association v. FCC"
+    },
+    {
+      "text": "463 U.S. at 43",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance, 463 U.S. 29 (1983). No overruling found in Redline's data.",
+      "case": "Motor Vehicle Manufacturers Ass'n v. State Farm Mutual Automobile Insurance"
+    },
+    {
+      "text": "556 U.S. at 515",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Federal Communications Commission v. Fox Television Stations, Inc., 556 U.S. 502 (2009). Relies on Humphrey's Executor v. United States, 295 U.S. 602 and 1 other overruled case, later overruled by Trump v. Slaughter (2026).",
+      "case": "Federal Communications Commission v. Fox Television Stations, Inc."
+    },
+    {
+      "text": "280 F.3d 1027",
+      "name": "Fox Television Stations, Inc. v. FCC",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Fox Television Stations, Inc. v. Federal Communications Commission, 280 F.3d 1027 (D.C. Cir. 2002). No overruling found in Redline's data. It mentions Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc. once in passing (later overruled by Loper Bright Enterprises v. Raimondo, 2024); a single mention is not counted as reliance.",
+      "case": "Fox Television Stations, Inc. v. Federal Communications Commission"
+    }
+  ],
+  "judge": {},
+  "words": 560
+}

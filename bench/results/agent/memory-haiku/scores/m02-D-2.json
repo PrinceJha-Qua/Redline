@@ -1,0 +1,35 @@
+{
+  "task": "m02",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 2,
+    "verified": 2,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "920 F.3d 111",
+      "name": "Starr Surplus Lines v. Mountaire Farms",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Starr Surplus Lines Ins. Co. v. Mountaire Farms Inc., 920 F.3d 111 (1st Cir. 2019). No overruling found in Redline's data.",
+      "case": "Starr Surplus Lines Ins. Co. v. Mountaire Farms Inc."
+    },
+    {
+      "text": "556 U.S. 662",
+      "name": "Ashcroft v. Iqbal",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ashcroft v. Iqbal, 556 U.S. 662 (2009). No overruling found in Redline's data.",
+      "case": "Ashcroft v. Iqbal"
+    }
+  ],
+  "judge": {},
+  "words": 556
+}

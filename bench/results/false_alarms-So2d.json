@@ -1,0 +1,88 @@
+{
+  "reporter": "So. 2d",
+  "prefix": "So2d",
+  "slug": "so2d",
+  "same_jurisdiction_slugs": [
+    "ala",
+    "ala-app",
+    "fla",
+    "fla-supp",
+    "fla-supp-2d",
+    "freem-ch",
+    "gunby",
+    "la",
+    "la-ann",
+    "la-app",
+    "mann-unrep-cas",
+    "mart-ns",
+    "mart-os",
+    "mcgl",
+    "minor",
+    "miss",
+    "miss-dec",
+    "miss-s-m-ch",
+    "mor-st-cas",
+    "pelt",
+    "port",
+    "rob",
+    "so",
+    "so3d",
+    "stew",
+    "stew-p",
+    "sw2d",
+    "sw3d",
+    "teiss"
+  ],
+  "min_decision_date": "1940-01-01",
+  "seed": 20261202,
+  "target_citations": 1500,
+  "opinions": 162,
+  "citations": 1829,
+  "verdicts": {
+    "VERIFIED": 1730,
+    "UNVERIFIABLE": 96,
+    "FABRICATED": 3
+  },
+  "fabricated": 3,
+  "fabricated_rate": 0.00164,
+  "by_problem": {
+    "inside_other_case": 2,
+    "wrong_name": 1
+  },
+  "text_errors": 2,
+  "redline_errors": 1,
+  "redline_error_rate": 0.000547,
+  "seconds": 38.3,
+  "flagged": [
+    {
+      "opinion": "Collazo v. State, 966 So. 2d (0429-01)",
+      "citation": "883 So.2d 312",
+      "problem": "inside_other_case",
+      "reason": "Page 312 of 883 So. 2d is inside Morgan v. Herff Jones, Inc., 883 So. 2d 309 (Fla. Dist. Ct. App. 2004), which runs from page 309 to 314. No case named Cairl is in volume 883.",
+      "context": "” of the sentence. See § 775.021, Fla. Stat. (2006); see also Glynn v. State, 868 So.2d 1280 (Fla. 4th DCA 2004); Cairl v. State, 883 So.2d 312 (Fla. 2d DCA 2003) (en banc). Either way, the defendant wins. For thi",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "Cairl v. State is 833 So. 2d 312 (312-314, 2003) in the store; OCR read 3 as 8 (883)."
+    },
+    {
+      "opinion": "Rufus Boatwright v. Metropolitan Life Insurance Co., 671 So. 2d (0553-01)",
+      "citation": "634 So.2d at 349",
+      "problem": "inside_other_case",
+      "reason": "Page 349 of 634 So. 2d is inside Roberts v. Sewerage & Water Board of New Orleans, 634 So. 2d 341 (La. 1994), which runs from page 341 to 356. In re Florida Rules of Judicial Administration Rule 2.110(b) is 634 So. 2d 604.",
+      "context": "of, quotation from, and reference to unpublished decisions in their briefs to this court is improper under Rule 2-16.3. Roberts, 634 So.2d at 349. . The exact date, in May of 1989, is illegible on the copy of the mi",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "Roberts v. Sewerage & Water Board of New Orleans is 634 So. 2d 341 (341-356); _short_name did not split at 'Rule 2-16.3.'."
+    },
+    {
+      "opinion": "Jackson v. State, 169 So. 3d (0001-01)",
+      "citation": "777 So.2d 987",
+      "problem": "wrong_name",
+      "reason": "777 So. 2d 987 is McElwain v. State, 777 So. 2d 987 (Fla. Dist. Ct. App. 2000), not the case named in the brief (\"Parker v. State\").",
+      "context": "1986).’ “‘“Robinson v. State, 528 So.2d 343 (Ala.Cr.App.1986).” “‘508 So.2d at 313.’ “776 So.2d at 867. See also Parker v. State, 777 So.2d 987, 939 (Ala.Crim.App.2000) (Parker’s contention that the State violated",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "Parker v. State is 777 So. 2d 937 (937-940) in the store; OCR read 3 as 8 (987; opinion pin cite is 939)."
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "reporter": "F. App'x",
+  "prefix": "FAppx",
+  "slug": "f-appx",
+  "same_jurisdiction_slugs": [
+    "alaska-fed",
+    "br",
+    "bta",
+    "ccpa",
+    "cl-ct",
+    "cma",
+    "ct-cust",
+    "ct-intl-trade",
+    "cust-ct",
+    "d-haw",
+    "dc",
+    "ed-pa",
+    "f",
+    "f-cas",
+    "f-supp",
+    "f-supp-2d",
+    "f-supp-3d",
+    "f2d",
+    "f3d",
+    "fed-cl",
+    "frd",
+    "l-ed-2d",
+    "mj",
+    "n-mar-i-commw",
+    "pr-fed",
+    "s-ct",
+    "tc",
+    "us",
+    "vet-app"
+  ],
+  "min_decision_date": "2000-01-01",
+  "seed": 20261202,
+  "target_citations": 1500,
+  "opinions": 3307,
+  "citations": 1507,
+  "verdicts": {
+    "VERIFIED": 1482,
+    "UNVERIFIABLE": 14,
+    "FABRICATED": 11
+  },
+  "fabricated": 11,
+  "fabricated_rate": 0.0073,
+  "by_problem": {
+    "inside_other_case": 3,
+    "wrong_name": 7,
+    "series_not_in_print": 1
+  },
+  "text_errors": 8,
+  "redline_errors": 3,
+  "redline_error_rate": 0.001991,
+  "seconds": 843.9,
+  "flagged": [
+    {
+      "opinion": "Sanford v. Main Street Baptist Church Manor, Inc., 449 F. App'x (0488-01)",
+      "citation": "327 Fed.Appx. at 695",
+      "problem": "inside_other_case",
+      "reason": "Page 695 of 327 F. App'x is inside Milligan v. American Airlines, Inc., 327 F. App'x 694 (9th Cir. 2009), which runs from page 694 to 696. Sanford v. Main Street Baptist Church Manor, Inc. is 327 F. App'x 587.",
+      "context": "the ability to hire, fire, and discipline, affect compensation and benefits, and direct and supervise performance. See Sanford I, 327 Fed.Appx. at 695. Although Sanford and Carter were formal employees of the Manor, Sanf",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "Sanford v. Main Street Baptist Church Manor, Inc. is 327 F. App'x 587 (587-605) in the store; OCR read 5 as 6 in pin cite 695."
+    },
+    {
+      "opinion": "United States v. Cuneo, 554 F. App'x (0313-01)",
+      "citation": "544 Fed.Appx. 503",
+      "problem": "wrong_name",
+      "reason": "544 F. App'x 503 is United States v. Nelson, 544 F. App'x 503 (5th Cir. 2013), not the case named in the brief (\"United States v. Nelson, No. 12-60894\").",
+      "context": "of failing to register. See United States v. Kroft, 535 Fed.Appx. 422, 422 (5th Cir.2013); United States v. Nelson, No. 12-60894, 544 Fed.Appx. 503, 503, 2013 WL 5881246, at *1 (5th Cir. Nov. 4, 2013); United States v",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "544 F. App'x 503 is United States v. Nelson in the store; docket ', No. 12-60894' left token 'no' alongside common surname 'nelson'."
+    },
+    {
+      "opinion": "United States v. Gerber, 257 F. App'x (0105-01)",
+      "citation": "214 Fed.Appx. 866",
+      "problem": "wrong_name",
+      "reason": "214 F. App'x 866 is United States v. Aparicio, 214 F. App'x 866 (10th Cir. 2007), not the case named in the brief (\"United States v. Apando\").",
+      "context": "x. 896, 900 (10th Cir.2003); United States v. Cortez, 31 Fed.Appx. 611, 617-18 (10th Cir.2002); see also United States v. Apando, 214 Fed.Appx. 866, 868 (10th Cir.2007). We discern nothing to suggest that Mr. Gerber’s",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "214 F. App'x 866 is United States v. Aparicio in the store; OCR garbled 'Aparicio' as 'Apando'."
+    },
+    {
+      "opinion": "Winkfield v. Bagley, 66 F. App'x (0578-01)",
+      "citation": "20 Fed.Appx. 378",
+      "problem": "wrong_name",
+      "reason": "20 F. App'x 378 is United States v. Vega, 20 F. App'x 378 (6th Cir. 2001), not the case named in the brief (\"Brown v. United States\").",
+      "context": "is Rule 5(A) motion. As a result, Winkfield has “failed in his duty to monitor the status of his appeal.” Brown v. United States, 20 Fed.Appx. 378, 375, 2001 WL 1136000 (6th Cir.2001) (unpublished) (citing Coleman, 1",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "Brown v. United States is 20 F. App'x 373 (373-375) in the store; opinion wrote 378 (own pin cite is 375)."
+    },
+    {
+      "opinion": "United States v. Drewery, 531 F. App'x (0675-01)",
+      "citation": "523 Fed.Appx. 370",
+      "problem": "wrong_name",
+      "reason": "523 F. App'x 370 is United States v. Scott, 523 F. App'x 370 (6th Cir. 2013), not the case named in the brief (\"United States v. Scott, No. 12-5426\").",
+      "context": "d 896 (2013) (same); United States v. Tillman, 511 Fed.Appx. 519, 521 (6th Cir.2013) (same); United States v. Scott, No. 12-5426, 523 Fed.Appx. 370, 371-72, 2013 WL 1760188, at *2 (6th Cir. Apr. 25, 2013) (holding tha",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "523 F. App'x 370 is United States v. Scott in the store; docket ', No. 12-5426' left token 'no' alongside common surname 'scott'."
+    },
+    {
+      "opinion": "United States v. Drewery, 531 F. App'x (0675-01)",
+      "citation": "523 Fed.Appx., 370",
+      "problem": "wrong_name",
+      "reason": "523 F. App'x 370 is United States v. Scott, 523 F. App'x 370 (6th Cir. 2013), not the case named in the brief (\"United States v. Scott, No. 12-5426\").",
+      "context": "e-departure guideline range.” 609 F.3d at 384. Pembrook remains the law in this Circuit. See United States v. Scott, No. 12-5426, 523 Fed.Appx., 370, 2013 WL 1760188, at *2 (6th Cir. Apr. 25, 2013) (holding that the ru",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "523 F. App'x 370 is United States v. Scott in the store; docket ', No. 12-5426' left token 'no' alongside common surname 'scott'."
+    },
+    {
+      "opinion": "United States v. Berry, 290 F. App'x (0784-01)",
+      "citation": "135 Fed.Appx. 305",
+      "problem": "wrong_name",
+      "reason": "135 F. App'x 305 is United States v. Daniels, 135 F. App'x 305 (11th Cir. 2005), not the case named in the brief (\"United States v. Darnels\").",
+      "context": "f the elements necessary for the government to establish a defendant’s involvement in the conspiracy”); United States v. Darnels, 135 Fed.Appx. 305, 310 (11th Cir.2005) (finding that the district court’s instruction t",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "135 F. App'x 305 is United States v. Daniels in the store; OCR garbled 'Daniels' as 'Darnels'."
+    },
+    {
+      "opinion": "Strong v. University Healthcare System, L.L.C., 482 F.3d (0802-01)",
+      "citation": "90 Fed.Appx. 718",
+      "problem": "series_not_in_print",
+      "reason": "F. App'x began in 2001, and the earliest case printed in it was decided in 1996; a 1994 F. App'x citation cannot exist.",
+      "context": "court recognized, the standards governing both claims are materially indistinguishable. See, e.g., Smith v. AT&T Solutions, Inc., 90 Fed.Appx. 718 (5th Cir.1994) (unpublished); Imbornone v. Treasure Chest Casino, No.",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "Smith v. AT&T Solutions, Inc. is 90 F. App'x 718 (2004) in the store; opinion wrote year 1994 (F. App'x began in 2001)."
+    },
+    {
+      "opinion": "Watson v. City of Marysville, 518 F. App'x (0390-01)",
+      "citation": "482 Fed.Appx. 458",
+      "problem": "wrong_name",
+      "reason": "482 F. App'x 458 is Gupta v. Walt Disney World Co., 482 F. App'x 458 (11th Cir. 2012), not the case named in the brief (\"Umani v. Mich. Dep’t of Corr\").",
+      "context": "ot establish that a violation has occurred, the civil conspiracy claim was properly dismissed. See Umani v. Mich. Dep’t of Corr., 482 Fed.Appx. 458, 462 (6th Cir.2011) (“Since we have concluded that [Plaintiff] has fa",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "Umani v. Michigan Department of Corrections is 432 F. App'x 458 in the store; OCR read 3 as 8 (482)."
+    },
+    {
+      "opinion": "United States v. White, 551 F.3d (0381-01)",
+      "citation": "184 Fed.Appx. 880",
+      "problem": "inside_other_case",
+      "reason": "Page 880 of 184 F. App'x is inside United States v. Alvarez, 184 F. App'x 876 (11th Cir. 2006), which runs from page 876 to 881. United States v. White is 184 F. App'x 612.",
+      "context": "shots fired from the car at pursuing officers. The chase ended only when White crashed into a roadblock. United States v. White, 184 Fed.Appx. 880, 882 (6th Cir.2005). A jury found White guilty of just two of six cha",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "United States v. White is 184 F. App'x 612 in the store; 184 F. App'x 876-881 is United States v. Alvarez."
+    },
+    {
+      "opinion": "Baldwin v. United States, 823 F. Supp. 2d (1087-01)",
+      "citation": "211 Fed.Appx. 757",
+      "problem": "inside_other_case",
+      "reason": "Page 757 of 211 F. App'x is inside United States v. Yeomans, 211 F. App'x 753 (10th Cir. 2007), which runs from page 753 to 760. No case named Lopes is in volume 211.",
+      "context": "(discussing standard in the context of a Rule 59(e) motion to reconsider the court's grant of summary judgment); Lopes v. Astrue, 211 Fed.Appx. 757, 760-61 (9th Cir.2008) (referring to standard for motion to amend or",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "Estate of Lopes v. Astrue is 277 F. App'x 757 (2008) in the store; opinion wrote volume 211."
+    }
+  ]
+}

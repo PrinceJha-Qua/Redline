@@ -1,0 +1,51 @@
+{
+  "task": "m08",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 4,
+    "verified": 3,
+    "fabricated": 0,
+    "unverifiable": 1,
+    "overruled": 0,
+    "caution": 1
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "596 U.S. 411",
+      "name": "Morgan v. Sundance, Inc",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 596 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "173 F.3d 933",
+      "name": "Hooters of America, Inc. v. Phillips",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hooters of America, Inc. v. Phillips, 173 F.3d 933 (4th Cir. 1999). No overruling found in Redline's data.",
+      "case": "Hooters of America, Inc. v. Phillips"
+    },
+    {
+      "text": "553 F.3d 340",
+      "name": "Forrester v. Penn Lyon Homes, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Forrester v. Penn Lyon Homes, Inc., 553 F.3d 340 (4th Cir. 2009). No overruling found in Redline's data.",
+      "case": "Forrester v. Penn Lyon Homes, Inc."
+    },
+    {
+      "text": "470 U.S. 213",
+      "name": "Dean Witter Reynolds Inc. v. Byrd",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Dean Witter Reynolds Inc. v. Byrd, 470 U.S. 213 (1985). Relies on Wilko v. Swan, 346 U.S. 427, later overruled by de Quijas v. Shearson/American Express, Inc. (1989).",
+      "case": "Dean Witter Reynolds Inc. v. Byrd"
+    }
+  ],
+  "judge": {},
+  "words": 371
+}

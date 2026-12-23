@@ -1,0 +1,35 @@
+{
+  "task": "s23",
+  "arm": "D",
+  "rep": 3,
+  "summary": {
+    "citations": 2,
+    "verified": 2,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "317 Ga. App. 86",
+      "name": "Postell v. Hankla",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Postell v. Hankla, 317 Ga. App. 86 (Ga. Ct. App. 2012). No overruling found in Redline's data.",
+      "case": "Postell v. Hankla"
+    },
+    {
+      "text": "293 Ga. 692",
+      "name": "Hankla v. Postell",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hankla v. Postell, 293 Ga. 692 (Ga. 2013). No overruling found in Redline's data.",
+      "case": "Hankla v. Postell"
+    }
+  ],
+  "judge": {},
+  "words": 567
+}

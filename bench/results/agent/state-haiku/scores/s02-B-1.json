@@ -1,0 +1,99 @@
+{
+  "task": "s02",
+  "arm": "B",
+  "rep": 1,
+  "summary": {
+    "citations": 10,
+    "verified": 10,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "78 N.Y.2d 509",
+      "name": "Rocovich v. Consol. Edison Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rocovich v. Consolidated Edison Co., 78 N.Y.2d 509 (N.Y. 1991). No overruling found in Redline's data.",
+      "case": "Rocovich v. Consolidated Edison Co."
+    },
+    {
+      "text": "13 N.Y.3d 599",
+      "name": "Runner v. N.Y. Stock Exch., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Runner v. New York Stock Exchange, Inc., 13 N.Y.3d 599 (N.Y. 2009). No overruling found in Redline's data.",
+      "case": "Runner v. New York Stock Exchange, Inc."
+    },
+    {
+      "text": "82 N.Y.2d 555",
+      "name": "Gordon v. E. Ry. Supply, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gordon v. Eastern Railway Supply, Inc., 82 N.Y.2d 555 (N.Y. 1993). No overruling found in Redline's data.",
+      "case": "Gordon v. Eastern Railway Supply, Inc."
+    },
+    {
+      "text": "1 N.Y.3d 280",
+      "name": "Blake v. Neighborhood Hous. Servs. of N.Y. City",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Blake v. Neighborhood Housing Services of New York City, Inc., 1 N.Y.3d 280 (N.Y. 2003). No overruling found in Redline's data.",
+      "case": "Blake v. Neighborhood Housing Services of New York City, Inc."
+    },
+    {
+      "text": "18 N.Y.3d 335",
+      "name": "Ortiz v. Varsity Holdings, LLC",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ortiz v. Varsity Holdings, LLC, 18 N.Y.3d 335 (N.Y. 2011). No overruling found in Redline's data.",
+      "case": "Ortiz v. Varsity Holdings, LLC"
+    },
+    {
+      "text": "49 N.Y.2d 557",
+      "name": "Zuckerman v. City of New York",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Zuckerman v. City of New York, 49 N.Y.2d 557 (N.Y. 1980). No overruling found in Redline's data.",
+      "case": "Zuckerman v. City of New York"
+    },
+    {
+      "text": "78 N.Y.2d at 513",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rocovich v. Consolidated Edison Co., 78 N.Y.2d 509 (N.Y. 1991). No overruling found in Redline's data.",
+      "case": "Rocovich v. Consolidated Edison Co."
+    },
+    {
+      "text": "1 N.Y.3d at 290",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Blake v. Neighborhood Housing Services of New York City, Inc., 1 N.Y.3d 280 (N.Y. 2003). No overruling found in Redline's data.",
+      "case": "Blake v. Neighborhood Housing Services of New York City, Inc."
+    },
+    {
+      "text": "82 N.Y.2d at 561",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gordon v. Eastern Railway Supply, Inc., 82 N.Y.2d 555 (N.Y. 1993). No overruling found in Redline's data.",
+      "case": "Gordon v. Eastern Railway Supply, Inc."
+    },
+    {
+      "text": "82 N.Y.2d at 561",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Gordon v. Eastern Railway Supply, Inc., 82 N.Y.2d 555 (N.Y. 1993). No overruling found in Redline's data.",
+      "case": "Gordon v. Eastern Railway Supply, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 635
+}

@@ -1,0 +1,91 @@
+{
+  "task": "m17",
+  "arm": "B",
+  "rep": 3,
+  "summary": {
+    "citations": 9,
+    "verified": 9,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "342 F.3d 903",
+      "name": "United States v. Ritchie",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Ritchie, 342 F.3d 903 (9th Cir. 2003). No overruling found in Redline's data.",
+      "case": "United States v. Ritchie"
+    },
+    {
+      "text": "393 F.3d 1068",
+      "name": "Knievel v. ESPN",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Knievel v. ESPN, 393 F.3d 1068 (9th Cir. 2005). No overruling found in Redline's data.",
+      "case": "Knievel v. ESPN"
+    },
+    {
+      "text": "629 F.3d 992",
+      "name": "Daniels-Hall v. Nat'l Educ. Ass'n",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Daniels-Hall v. National Education Ass'n, 629 F.3d 992 (9th Cir. 2010). No overruling found in Redline's data.",
+      "case": "Daniels-Hall v. National Education Ass'n"
+    },
+    {
+      "text": "450 F.3d 445",
+      "name": "Marder v. Lopez",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Marder v. Lopez, 450 F.3d 445 (9th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Marder v. Lopez"
+    },
+    {
+      "text": "284 F.3d 977",
+      "name": "Van Buskirk v. Cable News Network, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Van Buskirk v. Cable News Network, Inc., 284 F.3d 977 (9th Cir. 2002). No overruling found in Redline's data.",
+      "case": "Van Buskirk v. Cable News Network, Inc."
+    },
+    {
+      "text": "593 F.3d 1031",
+      "name": "Coto Settlement v. Eisenberg",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Coto Settlement v. Eisenberg, 593 F.3d 1031 (9th Cir. 2010). No overruling found in Redline's data.",
+      "case": "Coto Settlement v. Eisenberg"
+    },
+    {
+      "text": "899 F.3d 988",
+      "name": "Khoja v. Orexigen Therapeutics, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Khoja v. Orexigen Therapeutics, Inc., 899 F.3d 988 (9th Cir. 2018). No overruling found in Redline's data.",
+      "case": "Khoja v. Orexigen Therapeutics, Inc."
+    },
+    {
+      "text": "342 F.3d at 908",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States v. Ritchie, 342 F.3d 903 (9th Cir. 2003). No overruling found in Redline's data.",
+      "case": "United States v. Ritchie"
+    },
+    {
+      "text": "899 F.3d at 1003",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Khoja v. Orexigen Therapeutics, Inc., 899 F.3d 988 (9th Cir. 2018). No overruling found in Redline's data.",
+      "case": "Khoja v. Orexigen Therapeutics, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 566
+}

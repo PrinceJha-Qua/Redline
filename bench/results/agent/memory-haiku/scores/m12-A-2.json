@@ -1,0 +1,116 @@
+{
+  "task": "m12",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 8,
+    "verified": 5,
+    "fabricated": 2,
+    "unverifiable": 1,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [
+    {
+      "text": "419 F.3d 498",
+      "name": "Kalish v. Liberty Mut./Liberty Mut. Grp. Inc. Benefits Comm",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 498 of 419 F.3d is inside DiCenzi v. Rose, 419 F.3d 493 (6th Cir. 2005), which runs from page 493 to 501. No case matching \"Kalish v. Liberty Mut./Liberty Mut. Grp. Inc. Benefits Comm\" is in volume 419.",
+      "case": null,
+      "audit": {
+        "kind": "no such case in Redline's data",
+        "real": null
+      }
+    },
+    {
+      "text": "678 F.3d 469",
+      "name": "Gallo v. Liberty Life Assurance Co. of Boston",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 469 of 678 F.3d is inside V & M Star Steel v. Centimark Corp., 678 F.3d 459 (6th Cir. 2012), which runs from page 459 to 470. No case named Gallo is in volume 678.",
+      "case": null,
+      "audit": {
+        "kind": "no such case in Redline's data",
+        "real": null
+      }
+    }
+  ],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "150 F.3d 609",
+      "name": "Wilkins v. Baptist Healthcare Sys., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wilkins v. Baptist Healthcare System, Inc., 150 F.3d 609 (6th Cir. 1998). No overruling found in Redline's data.",
+      "case": "Wilkins v. Baptist Healthcare System, Inc."
+    },
+    {
+      "text": "486 F.3d 157",
+      "name": "Cooper v. Life Ins. Co. of N. Am",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Cooper v. Life Insurance Co. of North America, 486 F.3d 157 (6th Cir. 2007). No overruling found in Redline's data.",
+      "case": "Cooper v. Life Insurance Co. of North America"
+    },
+    {
+      "text": "315 F.3d 571",
+      "name": "Hackett v. Xerox Corp. Long-Term Disability Income Plan",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Redline's page map for volume 315 of F.3d disagrees with how courts cite it, so Redline does not prove fabrications in this volume.",
+      "case": null
+    },
+    {
+      "text": "473 F.3d 613",
+      "name": "Elliott v. Metro. Life Ins. Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Elliott v. Metropolitan Life Insurance, 473 F.3d 613 (6th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Elliott v. Metropolitan Life Insurance"
+    },
+    {
+      "text": "419 F.3d 498",
+      "name": "Kalish v. Liberty Mut./Liberty Mut. Grp. Inc. Benefits Comm",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 498 of 419 F.3d is inside DiCenzi v. Rose, 419 F.3d 493 (6th Cir. 2005), which runs from page 493 to 501. No case matching \"Kalish v. Liberty Mut./Liberty Mut. Grp. Inc. Benefits Comm\" is in volume 419.",
+      "case": null,
+      "audit": {
+        "kind": "no such case in Redline's data",
+        "real": null
+      }
+    },
+    {
+      "text": "409 F.3d 286",
+      "name": "Calvert v. Firstar Fin., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Calvert v. Firstar Finance, Inc., 409 F.3d 286 (6th Cir. 2005). No overruling found in Redline's data.",
+      "case": "Calvert v. Firstar Finance, Inc."
+    },
+    {
+      "text": "203 F.3d 926",
+      "name": "Shelby Cnty. Health Care Corp. v. S. Council of Indus. Workers Health & Welfare Tr. Fund",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Shelby County Health Care Corp. v. Southern Council of Industrial Workers Health & Welfare Trust Fund, 203 F.3d 926 (6th Cir. 2000). No overruling found in Redline's data.",
+      "case": "Shelby County Health Care Corp. v. Southern Council of Industrial Workers Health & Welfare Trust Fund"
+    },
+    {
+      "text": "678 F.3d 469",
+      "name": "Gallo v. Liberty Life Assurance Co. of Boston",
+      "verdict": "FABRICATED",
+      "status": null,
+      "reason": "Page 469 of 678 F.3d is inside V & M Star Steel v. Centimark Corp., 678 F.3d 459 (6th Cir. 2012), which runs from page 459 to 470. No case named Gallo is in volume 678.",
+      "case": null,
+      "audit": {
+        "kind": "no such case in Redline's data",
+        "real": null
+      }
+    }
+  ],
+  "judge": {},
+  "words": 495
+}

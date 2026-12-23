@@ -1,0 +1,107 @@
+{
+  "task": "m07",
+  "arm": "D",
+  "rep": 1,
+  "summary": {
+    "citations": 11,
+    "verified": 11,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "534 U.S. 506",
+      "name": "Swierkiewicz v. Sorema N.A",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Swierkiewicz v. Sorema N. A., 534 U.S. 506 (2002). No overruling found in Redline's data.",
+      "case": "Swierkiewicz v. Sorema N. A."
+    },
+    {
+      "text": "416 F.3d 320",
+      "name": "Hatfill v. N.Y. Times Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hatfill v. New York Times Co., 416 F.3d 320 (4th Cir. 2005). No overruling found in Redline's data.",
+      "case": "Hatfill v. New York Times Co."
+    },
+    {
+      "text": "429 F.3d 480",
+      "name": "Miles v. Dell, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Miles v. Dell, Inc., 429 F.3d 480 (4th Cir. 2005). No overruling found in Redline's data.",
+      "case": "Miles v. Dell, Inc."
+    },
+    {
+      "text": "438 U.S. 567",
+      "name": "Furnco Constr. Corp. v. Waters",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Furnco Construction Corp. v. Waters, 438 U.S. 567 (1978). No overruling found in Redline's data.",
+      "case": "Furnco Construction Corp. v. Waters"
+    },
+    {
+      "text": "435 F.3d 510",
+      "name": "Warch v. Ohio Cas. Ins. Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Warch v. Ohio Casualty Insurance, 435 F.3d 510 (4th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Warch v. Ohio Casualty Insurance"
+    },
+    {
+      "text": "53 F.3d 55",
+      "name": "Ennis v. Nat'l Ass'n of Bus. & Educ. Radio, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ennis v. National Ass'n of Business & Educational Radio, Inc., 53 F.3d 55 (4th Cir. 1995). No overruling found in Redline's data.",
+      "case": "Ennis v. National Ass'n of Business & Educational Radio, Inc."
+    },
+    {
+      "text": "460 U.S. 711",
+      "name": "U.S. Postal Serv. Bd. of Governors v. Aikens",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "United States Postal Service Board of Governors v. Aikens, 460 U.S. 711 (1983). No overruling found in Redline's data.",
+      "case": "United States Postal Service Board of Governors v. Aikens"
+    },
+    {
+      "text": "48 F.3d 1343",
+      "name": "Martin v. Cavalier Hotel Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Martin v. Cavalier Hotel Corp., 48 F.3d 1343 (4th Cir. 1995). No overruling found in Redline's data.",
+      "case": "Martin v. Cavalier Hotel Corp."
+    },
+    {
+      "text": "550 U.S. 544",
+      "name": "Bell Atl. Corp. v. Twombly",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007). No overruling found in Redline's data.",
+      "case": "Bell Atlantic Corp. v. Twombly"
+    },
+    {
+      "text": "556 U.S. 662",
+      "name": "Ashcroft v. Iqbal",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ashcroft v. Iqbal, 556 U.S. 662 (2009). No overruling found in Redline's data.",
+      "case": "Ashcroft v. Iqbal"
+    },
+    {
+      "text": "855 F.3d 639",
+      "name": "Woods v. City of Greensboro",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Woods v. City of Greensboro, 855 F.3d 639 (4th Cir. 2017). No overruling found in Redline's data.",
+      "case": "Woods v. City of Greensboro"
+    }
+  ],
+  "judge": {},
+  "words": 549
+}

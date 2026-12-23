@@ -1,0 +1,170 @@
+{
+  "reporter": "N.C.",
+  "prefix": "NC",
+  "slug": "nc",
+  "same_jurisdiction_slugs": [
+    "nc-app"
+  ],
+  "min_decision_date": "1867-01-01",
+  "seed": 20261202,
+  "target_citations": 1500,
+  "opinions": 146,
+  "citations": 1538,
+  "verdicts": {
+    "VERIFIED": 1505,
+    "UNVERIFIABLE": 19,
+    "FABRICATED": 14
+  },
+  "fabricated": 14,
+  "fabricated_rate": 0.0091,
+  "by_problem": {
+    "inside_other_case": 3,
+    "wrong_name": 11
+  },
+  "text_errors": 9,
+  "redline_errors": 5,
+  "redline_error_rate": 0.003251,
+  "seconds": 20.6,
+  "flagged": [
+    {
+      "opinion": "Credle v. Ayers, 126 N.C. (0011-01)",
+      "citation": "123 N. C., 25",
+      "problem": "inside_other_case",
+      "reason": "Page 25 of 123 N.C. is inside First National Bank v. Eureka Lumber Co., 123 N.C. 24 (N.C. 1898), which runs from page 24 to 30. J. P. Leach & Co. v. Curtin is 123 N.C. 85.",
+      "context": "ould have been appointed to secure the rents and profits. Horton v. White, 84 N. C., 297. This case differs from Leach v. Curtin, 123 N. C., 25, in that possession is here sued for and demanded in the complaint. T",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "J. P. Leach & Co. v. Curtin is 123 N.C. 85 (85-89) in the store; opinion wrote 25."
+    },
+    {
+      "opinion": "Hall v. Giessell, 179 N.C. (0657-01)",
+      "citation": "147 N. C., 469",
+      "problem": "wrong_name",
+      "reason": "147 N.C. 469 is Watson v. Proximity Manufacturing Co., 147 N.C. 469 (N.C. 1908), not the case named in the brief (\"Watson v. Mfg. Co\").",
+      "context": "y its validity, and his liability under it. Sprunt v. May, 156 N. C., 388; McCracken v. R. R., 168 N. C., 62; Watson v. Mfg. Co., 147 N. C., 469. It makes no difference that the mortgage may have been taken in the",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "147 N.C. 469 is Watson v. Proximity Manufacturing Co.; 'watson' is common and _abbreviates('mfg', 'manufacturing') failed (3 < 0.3*13)."
+    },
+    {
+      "opinion": "Cresler v. Asheville, 134 N.C. (0311-01)",
+      "citation": "90 N. C., 131",
+      "problem": "inside_other_case",
+      "reason": "Page 131 of 90 N.C. is inside Young v. Rollins, 90 N.C. 125 (N.C. 1884), which runs from page 125 to 134. Bunch v. Town of Edenton is 90 N.C. 431.",
+      "context": "es of cities and towns to- keep the streets, including the sidewalks, in proper repair, that is, as was said in Bunch v. Edenton, 90 N. C., 131, and Russell v. Monroe, 116 N. C., 120, 47 Am. St. Rep., 823 : “the s",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "Bunch v. Town of Edenton is 90 N.C. 431 (431-436) in the store; opinion wrote 131."
+    },
+    {
+      "opinion": "Albert v. Mutual Life Insurance, 122 N.C. (0092-01)",
+      "citation": "51 N. C., 372",
+      "problem": "wrong_name",
+      "reason": "51 N.C. 372 is Howard ex rel. Brady v. Stutts, 51 N.C. 372 (N.C. 1859), not the case named in the brief (\"Howard v. Stubbs\").",
+      "context": ". Moreover, the admissions of an agent, while he has the business in hand, are competent against the principal. Howard v. Stubbs, 51 N. C., 372; McComb v. Railroad, 70 N. C., 178; Sutherland v. Railroad, 106 N. C.",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "51 N.C. 372 is Howard ex rel. Brady v. Stutts in the store; opinion spelled 'Stutts' as 'Stubbs'."
+    },
+    {
+      "opinion": "Street v. Erskine-Ramsey Coal Co., 196 N.C. (0178-01)",
+      "citation": "120 N. C., 551",
+      "problem": "wrong_name",
+      "reason": "120 N.C. 551 is McIlhaney v. Southern Railway Co., 120 N.C. 551 (N.C. 1897), not the case named in the brief (\"Witsell v. R. R\").",
+      "context": "keep such machinery in such condition as far as this can be done in the exercise of proper care and diligence. Witsell v. R. R., 120 N. C., 551; Marks v. Cotton Mills, 135 N. C., 287.” Steeley v. Lumber Co., 165 N",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "Witsell v. West Asheville & Sulphur Springs Railway Co. is 120 N.C. 557 (557-563) in the store; 120 N.C. 551 is McIlhaney v. Southern Railway Co."
+    },
+    {
+      "opinion": "Street v. Erskine-Ramsey Coal Co., 196 N.C. (0178-01)",
+      "citation": "189 N. C., 275",
+      "problem": "wrong_name",
+      "reason": "189 N.C. 275 is Howell ex rel. Parker v. Utility Manufacturing Co., 189 N.C. 275 (N.C. 1925), not the case named in the brief (\"Parker v. Mfg. Co\").",
+      "context": "hich the conditions disclose.” Medford v. Spinning Co., 188 N. C., 125; Crisp v. Thread Mills, 189 N. C., 89; Parker v. Mfg. Co., 189 N. C., 275; Holeman v. Shipbuilding Co., 192 N. C., 236; Ogle v. R. r., 195 N. C",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "189 N.C. 275 is Howell ex rel. Parker v. Utility Manufacturing Co.; 'parker' is common and _abbreviates('mfg', 'manufacturing') failed."
+    },
+    {
+      "opinion": "State v. Hornsby, 152 N.C. App. (0358-01)",
+      "citation": "296 N.C. 623",
+      "problem": "wrong_name",
+      "reason": "296 N.C. 623 is State v. Ruof, 296 N.C. 623 (N.C. 1979), not the case named in the brief (\"State v. Roof\").",
+      "context": "s “executed with a fixed design to kill notwithstanding defendant was angry or in an emotional state at the time.” State v. Roof, 296 N.C. 623, 636, 252 S.E.2d 720, 728 (1979). Circumstances that are illustrative",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "296 N.C. 623 is State v. Ruof in the store; opinion spelled 'Ruof' as 'Roof'."
+    },
+    {
+      "opinion": "State v. Inman, 224 N.C. (0531-01)",
+      "citation": "215 N. C., 458",
+      "problem": "wrong_name",
+      "reason": "215 N.C. 458 is State v. Cox, 215 N.C. 458 (N.C. 1939), not the case named in the brief (\"8. v. Gox\").",
+      "context": "our statute, G. S., 15-180; G. S., 15-181, does not provide for an appeal in such cases except from a final judgment. 8. v. Gox, 215 N. C., 458, 2 S. E. (2d), 370; 8. v. Blades, 209 N. C., 56, 182 S. E., 714; S. v",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "215 N.C. 458 is State v. Cox in the store; OCR garbled 'S. v. Cox' as '8. v. Gox'."
+    },
+    {
+      "opinion": "State v. Inman, 224 N.C. (0531-01)",
+      "citation": "207 N. C., 275",
+      "problem": "wrong_name",
+      "reason": "207 N.C. 275 is State v. Rooks, 207 N.C. 275 (N.C. 1934), not the case named in the brief (\"S. v. Boohs\").",
+      "context": "pt from a final judgment. 8. v. Gox, 215 N. C., 458, 2 S. E. (2d), 370; 8. v. Blades, 209 N. C., 56, 182 S. E., 714; S. v. Boohs, 207 N. C., 275, 176 S. E., 752; S. v. Nash, 97 N. C., 514, 2 S. E., 645; 8. v. Hazel",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "207 N.C. 275 is State v. Rooks in the store; OCR garbled 'Rooks' as 'Boohs'."
+    },
+    {
+      "opinion": "Snotherly v. Jenrette, 232 N.C. (0605-01)",
+      "citation": "181 N.C. 204",
+      "problem": "wrong_name",
+      "reason": "181 N.C. 204 is Roberts v. Utility Manufacturing Co., 181 N.C. 204 (N.C. 1921), not the case named in the brief (\"Roberts v. Utilities Mfg. Co\").",
+      "context": "and v. Whittington, 215 N.C. 330, 1 S.E. 2d 813; Wilkesboro v. Jordan, 212 N.C. 197, 193 S.E. 155; Roberts v. Utilities Mfg. Co., 181 N.C. 204, 106 S.E. 664. But where several causes of action have been improperl",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "181 N.C. 204 is Roberts v. Utility Manufacturing Co.; 'roberts' is common and 'Utilities Mfg.' failed to match 'Utility Manufacturing'."
+    },
+    {
+      "opinion": "State v. Burrage, 223 N.C. (0129-01)",
+      "citation": "150 N. C., 820",
+      "problem": "wrong_name",
+      "reason": "150 N.C. 820 is State v. Quick, 150 N.C. 820 (N.C. 1909), not the case named in the brief (\"S. v. Quid\").",
+      "context": "tances sufficient to reduce the homicide to manslaughter or to excuse it. S. v. Capps, 134 N. c., 622, 46 S. E., 730; S. v. Quid, 150 N. C., 820, 64 S. E., 168; S. v. Benson, 183 N. C., 795, 111 S. E., 869; S. v. G",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "150 N.C. 820 is State v. Quick in the store; OCR garbled 'Quick' as 'Quid'."
+    },
+    {
+      "opinion": "Sugg v. Pollard, 184 N.C. (0494-01)",
+      "citation": "144 N. C., 26",
+      "problem": "wrong_name",
+      "reason": "144 N.C. 26 is Duffy v. A. & N. C. Railroad, 144 N.C. 26 (N.C. 1907), not the case named in the brief (\"Garrett v. Bear\").",
+      "context": "time is a waiver of the right.” McArthur v. Griffith, 147 N. C., 545; Allen-Fleming Co. v. R. R., 145 N. C., 37; Garrett v. Bear, 144 N. C., 26, and numerous other cases cited under C. S., 470. There is no venue p",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "Garrett & Co. v. Bear is 144 N.C. 23-26 (ending on 26 where Duffy v. A. & N. C. Railroad begins); verify.py ignored the at_page match."
+    },
+    {
+      "opinion": "Cloutier v. State, 57 N.C. App. (0239-01)",
+      "citation": "296 N.C. 38",
+      "problem": "inside_other_case",
+      "reason": "Page 38 of 296 N.C. is inside State v. Carson, 296 N.C. 31 (N.C. 1978), which runs from page 31 to 47. Perry v. Hibriten Furniture Co. is 296 N.C. 88.",
+      "context": "any other reason, she may not receive compensation for permanent partial disability under G.S. 97-30. See Perry v. Furniture Co., 296 N.C. 38, 249 S.E. 2d 397 (1978). The evidence shows that the plaintiff had re",
+      "text_error": null,
+      "classification": "suspected_text_error",
+      "evidence": "Perry v. Hibriten Furniture Co. is 296 N.C. 88 (88-95) in the store; opinion wrote 38."
+    },
+    {
+      "opinion": "Price v. Gray, 246 N.C. (0162-01)",
+      "citation": "240 N.C. 338",
+      "problem": "wrong_name",
+      "reason": "240 N.C. 338 is Graham v. Atlantic Coast Line Railroad, 240 N.C. 338 (N.C. 1954), not the case named in the brief (\"North Carolina: Graham v. R. R\").",
+      "context": "pp. 676, 677, citing cases from courts of last resort in 30 states, including the following from North Carolina: Graham v. R. R., 240 N.C. 338, 82 S.E. 2d 346; Henderson v. Powell, 221 N.C. 239, 19 S.E. 2d 876; L",
+      "text_error": null,
+      "classification": "redline_error",
+      "evidence": "240 N.C. 338 is Graham v. Atlantic Coast Line Railroad; _cited_name kept 'North Carolina: Graham v. R. R'."
+    }
+  ]
+}

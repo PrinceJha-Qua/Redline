@@ -93,6 +93,23 @@ def cmd_mcp(args):
     mcp.run("stdio")
 
 
+def cmd_markup(args):
+    from pathlib import Path
+    from . import markup, service
+
+    src = Path(args.file)
+    out = Path(args.out) if args.out else src.with_name(f"{src.stem}.redline{src.suffix}")
+    as_of_val = service.as_of_year(args.as_of) if args.as_of else None
+    out_bytes, summary, _ = markup.markup_file(src.read_bytes(), src.name, as_of=as_of_val)
+    out.write_bytes(out_bytes)
+    print(
+        f"{out}: {summary['citations']} citations "
+        f"({summary['verified']} verified, {summary['fabricated']} fabricated, {summary['unverifiable']} unverifiable), "
+        f"{summary['comments']} comments, {summary['tracked_changes']} tracked changes"
+    )
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="redline", description="Catch fabricated and overruled case citations.")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -123,6 +140,11 @@ def main(argv=None):
     s.set_defaults(fn=cmd_serve)
     m = sub.add_parser("mcp", help="MCP server over stdio")
     m.set_defaults(fn=cmd_mcp)
+    mk = sub.add_parser("markup", help="mark up a .docx, .md or .txt brief with tracked changes and comments")
+    mk.add_argument("file")
+    mk.add_argument("-o", "--out", help="output file path (default: <name>.redline.<ext>)")
+    mk.add_argument("--as-of", help="check as of a year or date, such as the filing date")
+    mk.set_defaults(fn=cmd_markup)
     args = p.parse_args(argv)
     sys.exit(args.fn(args) or 0)
 

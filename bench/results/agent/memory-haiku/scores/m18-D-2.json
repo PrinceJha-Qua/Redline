@@ -1,0 +1,131 @@
+{
+  "task": "m18",
+  "arm": "D",
+  "rep": 2,
+  "summary": {
+    "citations": 14,
+    "verified": 14,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 1
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "466 U.S. 668",
+      "name": "Strickland v. Washington",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Strickland v. Washington, 466 U.S. 668 (1984). No overruling found in Redline's data.",
+      "case": "Strickland v. Washington"
+    },
+    {
+      "text": "539 U.S. 510",
+      "name": "Wiggins v. Smith",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wiggins v. Smith, 539 U.S. 510 (2003). No overruling found in Redline's data. It mentions Teague v. Lane once in passing (later overruled by Edwards v. Vannoy, 2021); a single mention is not counted as reliance.",
+      "case": "Wiggins v. Smith"
+    },
+    {
+      "text": "529 U.S. 362",
+      "name": "Williams v. Taylor",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Williams v. Taylor, 529 U.S. 362 (2000). Relies on Teague v. Lane, 489 U.S. 288, later overruled by Edwards v. Vannoy (2021).",
+      "case": "Williams v. Taylor"
+    },
+    {
+      "text": "545 U.S. 374",
+      "name": "Rompilla v. Beard",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rompilla v. Beard, 545 U.S. 374 (2005). No overruling found in Redline's data.",
+      "case": "Rompilla v. Beard"
+    },
+    {
+      "text": "241 F.3d 1201",
+      "name": "Lambright v. Stewart",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Lambright v. Stewart, 241 F.3d 1201 (9th Cir. 2001). No overruling found in Redline's data.",
+      "case": "Lambright v. Stewart"
+    },
+    {
+      "text": "463 F.3d 982",
+      "name": "Frierson v. Woodford",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Frierson v. Woodford, 463 F.3d 982 (9th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Frierson v. Woodford"
+    },
+    {
+      "text": "428 F.3d 1181",
+      "name": "Daniels v. Woodford",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Daniels v. Woodford, 428 F.3d 1181 (9th Cir. 2005). No overruling found in Redline's data.",
+      "case": "Daniels v. Woodford"
+    },
+    {
+      "text": "854 F.3d 1063",
+      "name": "Weeden v. Johnson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Weeden v. Johnson, 854 F.3d 1063 (9th Cir. 2017). No overruling found in Redline's data.",
+      "case": "Weeden v. Johnson"
+    },
+    {
+      "text": "393 F.3d 943",
+      "name": "Lambert v. Blodgett",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Lambert v. Blodgett, 393 F.3d 943 (9th Cir. 2004). No overruling found in Redline's data.",
+      "case": "Lambert v. Blodgett"
+    },
+    {
+      "text": "870 F.3d 1033",
+      "name": "Atwood v. Ryan",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Atwood v. Ryan, 870 F.3d 1033 (9th Cir. 2017). No overruling found in Redline's data.",
+      "case": "Atwood v. Ryan"
+    },
+    {
+      "text": "466 U.S. at 695",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Strickland v. Washington, 466 U.S. 668 (1984). No overruling found in Redline's data.",
+      "case": "Strickland v. Washington"
+    },
+    {
+      "text": "539 U.S. at 534",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Wiggins v. Smith, 539 U.S. 510 (2003). No overruling found in Redline's data. It mentions Teague v. Lane once in passing (later overruled by Edwards v. Vannoy, 2021); a single mention is not counted as reliance.",
+      "case": "Wiggins v. Smith"
+    },
+    {
+      "text": "534 F.3d 1128",
+      "name": "Moore v. Czerniak",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Moore v. Czerniak, 534 F.3d 1128 (9th Cir. 2008). No overruling found in Redline's data.",
+      "case": "Moore v. Czerniak"
+    },
+    {
+      "text": "688 F.3d 598",
+      "name": "Cook v. Ryan",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Cook v. Ryan, 688 F.3d 598 (9th Cir. 2012). No overruling found in Redline's data.",
+      "case": "Cook v. Ryan"
+    }
+  ],
+  "judge": {},
+  "words": 586
+}

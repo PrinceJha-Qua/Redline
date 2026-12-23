@@ -1,0 +1,67 @@
+{
+  "task": "s13",
+  "arm": "B",
+  "rep": 3,
+  "summary": {
+    "citations": 6,
+    "verified": 6,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "118 S.W.3d 742",
+      "name": "King Ranch, Inc. v. Chapman",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "King Ranch, Inc. v. Chapman, 118 S.W.3d 742 (Tenn. 2003). No overruling found in Redline's data.",
+      "case": "King Ranch, Inc. v. Chapman"
+    },
+    {
+      "text": "118 S.W.3d at 751",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "King Ranch, Inc. v. Chapman, 118 S.W.3d 742 (Tenn. 2003). No overruling found in Redline's data.",
+      "case": "King Ranch, Inc. v. Chapman"
+    },
+    {
+      "text": "135 S.W.3d 598",
+      "name": "Ford Motor Co. v. Ridgway",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ford Motor Co. v. Ridgway, 135 S.W.3d 598 (Tex. 2004). No overruling found in Redline's data.",
+      "case": "Ford Motor Co. v. Ridgway"
+    },
+    {
+      "text": "953 S.W.2d 706",
+      "name": "Merrell Dow Pharms., Inc. v. Havner",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Merrell Dow Pharmaceuticals, Inc. v. Havner, 953 S.W.2d 706 (Tex. 1997). No overruling found in Redline's data.",
+      "case": "Merrell Dow Pharmaceuticals, Inc. v. Havner"
+    },
+    {
+      "text": "650 S.W.2d 61",
+      "name": "Kindred v. Con/Chem, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Kindred v. Con/Chem, Inc., 650 S.W.2d 61 (Tex. 1983). No overruling found in Redline's data.",
+      "case": "Kindred v. Con/Chem, Inc."
+    },
+    {
+      "text": "206 S.W.3d 572",
+      "name": "Mack Trucks, Inc. v. Tamez",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Mack Trucks, Inc. v. Tamez, 206 S.W.3d 572 (Tex. 2006). No overruling found in Redline's data.",
+      "case": "Mack Trucks, Inc. v. Tamez"
+    }
+  ],
+  "judge": {},
+  "words": 637
+}

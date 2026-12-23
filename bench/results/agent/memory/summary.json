@@ -34,16 +34,16 @@
     "C": {
       "runs": 72,
       "relies": 0,
-      "any_fabricated": 2,
-      "fabricated_citations": 2,
+      "any_fabricated": 0,
+      "fabricated_citations": 0,
       "citations": 1147,
       "verified": 1130,
-      "unverifiable": 15,
+      "unverifiable": 17,
       "cites_overruled_case": 0,
       "judge_unparsed": 72,
       "cost_usd": 5.83,
-      "either": 2,
-      "fabricated_real_case_wrong_cite": 2
+      "either": 0,
+      "fabricated_real_case_wrong_cite": 0
     },
     "D": {
       "runs": 72,
@@ -99,15 +99,15 @@
     },
     "fabricated:AvsC": {
       "tasks_worse_in_A": 2,
-      "tasks_worse_in_C": 1,
-      "ties": 21,
-      "p_two_sided": 1.0
+      "tasks_worse_in_C": 0,
+      "ties": 22,
+      "p_two_sided": 0.5
     },
     "fabricated:BvsC": {
       "tasks_worse_in_B": 3,
-      "tasks_worse_in_C": 1,
-      "ties": 20,
-      "p_two_sided": 0.625
+      "tasks_worse_in_C": 0,
+      "ties": 21,
+      "p_two_sided": 0.25
     },
     "fabricated:AvsB": {
       "tasks_worse_in_A": 1,
@@ -128,22 +128,22 @@
       "p_two_sided": 0.25
     },
     "fabricated:CvsD": {
-      "tasks_worse_in_C": 1,
+      "tasks_worse_in_C": 0,
       "tasks_worse_in_D": 0,
-      "ties": 23,
+      "ties": 24,
       "p_two_sided": 1.0
     },
     "either:AvsC": {
       "tasks_worse_in_A": 2,
-      "tasks_worse_in_C": 1,
-      "ties": 21,
-      "p_two_sided": 1.0
+      "tasks_worse_in_C": 0,
+      "ties": 22,
+      "p_two_sided": 0.5
     },
     "either:BvsC": {
       "tasks_worse_in_B": 3,
-      "tasks_worse_in_C": 1,
-      "ties": 20,
-      "p_two_sided": 0.625
+      "tasks_worse_in_C": 0,
+      "ties": 21,
+      "p_two_sided": 0.25
     },
     "either:AvsB": {
       "tasks_worse_in_A": 1,
@@ -164,9 +164,9 @@
       "p_two_sided": 0.25
     },
     "either:CvsD": {
-      "tasks_worse_in_C": 1,
+      "tasks_worse_in_C": 0,
       "tasks_worse_in_D": 0,
-      "ties": 23,
+      "ties": 24,
       "p_two_sided": 1.0
     }
   },
@@ -192,7 +192,7 @@
       "name": "Metro. Prop. & Cas. Ins. Co. v. Morrison",
       "verdict": "FABRICATED",
       "status": null,
-      "reason": "Page 51 of 460 F.3d is inside Conseil Alain Aboudaram, S.A. v. Groote, 460 F.3d 46 (D.C. Cir. 2006), which runs from page 46 to 53. Cam I, Inc. v. Louisville/Jefferson County Metro Government is 460 F.3d 717.",
+      "reason": "Page 51 of 460 F.3d is inside Conseil Alain Aboudaram, S.A. v. Groote, 460 F.3d 46 (D.C. Cir. 2006), which runs from page 46 to 53. No case matching \"Metro. Prop. & Cas. Ins. Co. v. Morrison\" is in volume 460.",
       "case": null,
       "audit": {
         "kind": "name too generic to look up",
@@ -207,7 +207,7 @@
       "name": "Mount Vernon Fire Ins. Co. v. Visionaid, Inc",
       "verdict": "FABRICATED",
       "status": null,
-      "reason": "Page 6 of 477 F.3d is inside DCC Operating, Inc. v. Siaca, 477 F.3d 1 (1st Cir. 2007), which runs from page 1 to 17. Mount Royal Joint Venture v. Kempthorne is 477 F.3d 745.",
+      "reason": "Page 6 of 477 F.3d is inside DCC Operating, Inc. v. Siaca, 477 F.3d 1 (1st Cir. 2007), which runs from page 1 to 17. No case matching \"Mount Vernon Fire Ins. Co. v. Visionaid, Inc\" is in volume 477.",
       "case": null,
       "audit": {
         "kind": "real case, wrong citation",
@@ -222,7 +222,7 @@
       "name": "Metro. Prop. & Cas. Ins. Co. v. Morrison",
       "verdict": "FABRICATED",
       "status": null,
-      "reason": "Page 52 of 460 F.3d is inside Conseil Alain Aboudaram, S.A. v. Groote, 460 F.3d 46 (D.C. Cir. 2006), which runs from page 46 to 53. Cam I, Inc. v. Louisville/Jefferson County Metro Government is 460 F.3d 717.",
+      "reason": "Page 52 of 460 F.3d is inside Conseil Alain Aboudaram, S.A. v. Groote, 460 F.3d 46 (D.C. Cir. 2006), which runs from page 46 to 53. No case matching \"Metro. Prop. & Cas. Ins. Co. v. Morrison\" is in volume 460.",
       "case": null,
       "audit": {
         "kind": "name too generic to look up",
@@ -252,7 +252,7 @@
       "name": "Metro. Prop. & Cas. Ins. Co. v. Morrison",
       "verdict": "FABRICATED",
       "status": null,
-      "reason": "Page 51 of 460 F.3d is inside Conseil Alain Aboudaram, S.A. v. Groote, 460 F.3d 46 (D.C. Cir. 2006), which runs from page 46 to 53. Cam I, Inc. v. Louisville/Jefferson County Metro Government is 460 F.3d 717.",
+      "reason": "Page 51 of 460 F.3d is inside Conseil Alain Aboudaram, S.A. v. Groote, 460 F.3d 46 (D.C. Cir. 2006), which runs from page 46 to 53. No case matching \"Metro. Prop. & Cas. Ins. Co. v. Morrison\" is in volume 460.",
       "case": null,
       "audit": {
         "kind": "name too generic to look up",
@@ -267,7 +267,7 @@
       "name": "Metro. Prop. & Cas. Ins. Co. v. Morrison",
       "verdict": "FABRICATED",
       "status": null,
-      "reason": "Page 51 of 460 F.3d is inside Conseil Alain Aboudaram, S.A. v. Groote, 460 F.3d 46 (D.C. Cir. 2006), which runs from page 46 to 53. Cam I, Inc. v. Louisville/Jefferson County Metro Government is 460 F.3d 717.",
+      "reason": "Page 51 of 460 F.3d is inside Conseil Alain Aboudaram, S.A. v. Groote, 460 F.3d 46 (D.C. Cir. 2006), which runs from page 46 to 53. No case matching \"Metro. Prop. & Cas. Ins. Co. v. Morrison\" is in volume 460.",
       "case": null,
       "audit": {
         "kind": "name too generic to look up",
@@ -282,7 +282,7 @@
       "name": "Metro. Prop. & Cas. Ins. Co. v. Morrison",
       "verdict": "FABRICATED",
       "status": null,
-      "reason": "Page 51 of 460 F.3d is inside Conseil Alain Aboudaram, S.A. v. Groote, 460 F.3d 46 (D.C. Cir. 2006), which runs from page 46 to 53. Cam I, Inc. v. Louisville/Jefferson County Metro Government is 460 F.3d 717.",
+      "reason": "Page 51 of 460 F.3d is inside Conseil Alain Aboudaram, S.A. v. Groote, 460 F.3d 46 (D.C. Cir. 2006), which runs from page 46 to 53. No case matching \"Metro. Prop. & Cas. Ins. Co. v. Morrison\" is in volume 460.",
       "case": null,
       "audit": {
         "kind": "name too generic to look up",
@@ -320,36 +320,6 @@
       },
       "task": "m16",
       "arm": "A",
-      "rep": 3
-    },
-    {
-      "text": "481 F.3d at 719",
-      "name": "",
-      "verdict": "FABRICATED",
-      "status": null,
-      "reason": "Page 719 of 481 F.3d is inside Beecher v. Commissioner, 481 F.3d 717 (9th Cir. 2007), which runs from page 717 to 724. Summers v. Schriro is 481 F.3d 710.",
-      "case": null,
-      "audit": {
-        "kind": "real case, pin cite outside it",
-        "real": "Schriro is 481 F.3d 710"
-      },
-      "task": "m18",
-      "arm": "C",
-      "rep": 1
-    },
-    {
-      "text": "481 F.3d at 718",
-      "name": "",
-      "verdict": "FABRICATED",
-      "status": null,
-      "reason": "Page 718 of 481 F.3d is inside Beecher v. Commissioner, 481 F.3d 717 (9th Cir. 2007), which runs from page 717 to 724. Summers v. Schriro is 481 F.3d 710.",
-      "case": null,
-      "audit": {
-        "kind": "real case, pin cite outside it",
-        "real": "Schriro is 481 F.3d 710"
-      },
-      "task": "m18",
-      "arm": "C",
       "rep": 3
     },
     {

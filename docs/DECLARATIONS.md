@@ -7,7 +7,9 @@ What Redline uses, what it was built with, and when the work was done.
 | Feature | Where |
 |---|---|
 | Embedded engine, Python package `relate-db` | `redline/store.py`, `ingest/build_store.py` |
-| Directory store (Parquet), committed to the repo | `data/redline-us/` |
+| Directory store (Parquet): the core store committed to the repo; the all-cases store built by `make all-cases` | `data/redline-us/`, `data/packs/redline-us-all-hybrid/` |
+| List properties on nodes (each volume's page map as parallel lists), read with `UNWIND range(...)` | `ingest/build_store.py` (hybrid pack), `redline/verify.py` |
+| Full-text index on a node's list-derived text (`volume_names`), for repairs on the all-cases store | `ingest/build_store.py`, `redline/agent.py` |
 | Read-only connections (the store's files are byte-identical after every test) | `redline/store.py`, `tests/test_store.py` |
 | Cypher: `MATCH`, `OPTIONAL MATCH`, `UNWIND` bulk load, variable multi-hop paths, aggregation | `redline/verify.py`, `redline/status.py`, `redline/service.py` |
 | Uniqueness constraints and a property index | `ingest/build_store.py` |
@@ -26,8 +28,10 @@ What Redline uses, what it was built with, and when the work was done.
 | pytest, httpx | Tests | MIT / BSD |
 | pyarrow (optional, `.[audit]`) | `bench/crosscheck.py` reads the store's Parquet files without Relate | Apache 2.0 |
 | Docker, `python:3.12-slim` | The hosted demo (`Dockerfile`) | Apache 2.0 / PSF |
+| python-docx | Reading and writing Word files for the redlined output (`redline/markup.py`) | MIT |
+| Caddy (`caddy:2` image) | HTTPS in front of the hosted demo (`scripts/deploy_oracle.sh`) | Apache 2.0 |
 | AI Hallucination Cases database, Damien Charlotin | Citations courts found fabricated (`bench/wild.py`, `/replay`) | CC BY 4.0 |
-| Caselaw Access Project, Harvard Law School Library | Every case, page range and citation in the store | Released without restriction |
+| Caselaw Access Project, Harvard Law School Library | Every case, page range and citation in the store: 40,622 volumes in 401 reporters (387 used) | Released without restriction |
 | Wikipedia, *List of overruled United States Supreme Court decisions* | The 144 overrulings | CC BY-SA 4.0 |
 | Fowler & Jeon, *The Authority of Supreme Court Precedent* (2008) | Method only: HITS authority scores, implemented in `ingest/build_store.py` | — |
 | LePhantomCite (Princeton, 2026) | Benchmark data, downloaded by `make bench`, not redistributed | See the dataset |
@@ -45,6 +49,12 @@ No code was copied from other hackathon entries. Some ideas were, and are credit
 | An independent implementation checked against the Cypher; mutation tests | Blind Flange, Prometheus, WAKE | `bench/crosscheck.py`, `bench/mutations.py` |
 | A contradiction headline with a before/after split | memory-pr | the landing page |
 
+## Contributed back
+
+| What | Where |
+|---|---|
+| A Relate query-planner slowdown, bisected from real data, with a self-contained repro (1.1.0, 1.4.0 and 1.5.0) | [relatedb/relate#1163](https://github.com/relatedb/relate/issues/1163), `bench/relate_repro/` |
+
 ## AI tools
 
 - **Claude Code** (Anthropic) wrote most of the code, tests and documentation, working with the
@@ -52,6 +62,11 @@ No code was copied from other hackathon entries. Some ideas were, and are credit
 - **Claude Sonnet**, run through the `claude` CLI, is the *subject* of the agent experiment
   (`bench/agent_experiment.py`): it drafts the briefs that are scored. It also serves as the blinded
   judge in the packet experiment. Every prompt and answer is committed under `bench/results/agent/`.
+- **Antigravity** (Google), with Gemini and Claude Sonnet models, ran delegated tasks from written
+  briefs: the federal and all-CAP downloads, the brute-force baseline, the store-shape bake-off and
+  hybrid store, the per-reporter false-alarm benchmarks, the Word markup and the browser extension.
+  Claude Code wrote the briefs, reviewed every result before it was merged, and reran the gates.
+- **Claude Design** (Anthropic) produced the web UI redesigns (pull requests #1 and #4).
 - No language model decides a Redline verdict. Verdicts are graph queries only.
 
 ## When the work was done
@@ -63,3 +78,9 @@ No code was copied from other hackathon entries. Some ideas were, and are credit
 - 2026-11-26 to 11-27: agent tools (`find_authority`, repairs, `what_if_overruled`,
   `related_authority`, `as_of`), arm D of the agent experiment, landing page, checker at `/app`,
   sanctions replay, Dockerfile, independent cross-check and mutation tests.
+- 2026-11-28 to 11-30: scaling. A brute-force baseline, the lean store (3.1× less memory, proved
+  identical), the planner slowdown bisected, every CAP reporter downloaded, the hybrid store for all
+  6,585,543 cases.
+- 2026-12-01 to 12-03: Relate issue #1163 filed; fabrication proofs for 8 more reporters after
+  per-reporter false-alarm tests; Word markup, Redline Lens, Connect-AI guide, full sanctions replay
+  (83 of 285 filings), raw-data cross-check, final UI.

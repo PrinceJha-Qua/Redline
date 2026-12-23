@@ -1,0 +1,51 @@
+{
+  "task": "s18",
+  "arm": "A",
+  "rep": 2,
+  "summary": {
+    "citations": 4,
+    "verified": 4,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "896 S.W.2d 156",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Prudential Insurance Co. of America v. Jefferson Associates, Ltd., 896 S.W.2d 156 (Tex. 1995). No overruling found in Redline's data.",
+      "case": "Prudential Insurance Co. of America v. Jefferson Associates, Ltd."
+    },
+    {
+      "text": "747 S.W.2d 373",
+      "name": "Davidow v. Inwood North Professional Group–Phase I",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Davidow v. Inwood North Professional Group-Phase I, 747 S.W.2d 373 (Tex. 1988). No overruling found in Redline's data.",
+      "case": "Davidow v. Inwood North Professional Group-Phase I"
+    },
+    {
+      "text": "341 S.W.3d 323",
+      "name": "Italian Cowboy Partners, Ltd. v. Prudential Insurance Co. of America",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Italian Cowboy Partners, Ltd. v. Prudential Insurance Co. of America, 341 S.W.3d 323 (Tex. 2011). No overruling found in Redline's data.",
+      "case": "Italian Cowboy Partners, Ltd. v. Prudential Insurance Co. of America"
+    },
+    {
+      "text": "959 S.W.2d 171",
+      "name": "Schlumberger Technology Corp. v. Swanson",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Schlumberger Technology Corp. v. Swanson, 959 S.W.2d 171 (Tex. 1997). No overruling found in Redline's data.",
+      "case": "Schlumberger Technology Corp. v. Swanson"
+    }
+  ],
+  "judge": {},
+  "words": 464
+}

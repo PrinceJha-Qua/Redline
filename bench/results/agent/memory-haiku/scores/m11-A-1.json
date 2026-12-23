@@ -1,0 +1,131 @@
+{
+  "task": "m11",
+  "arm": "A",
+  "rep": 1,
+  "summary": {
+    "citations": 14,
+    "verified": 10,
+    "fabricated": 0,
+    "unverifiable": 4,
+    "overruled": 0,
+    "caution": 1
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "555 U.S. 223",
+      "name": "Pearson v. Callahan",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Pearson v. Callahan, 555 U.S. 223 (2009). No overruling found in Redline's data.",
+      "case": "Pearson v. Callahan"
+    },
+    {
+      "text": "563 U.S. 731",
+      "name": "Ashcroft v. al-Kidd",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ashcroft v. al-Kidd, 563 U.S. 731 (2011). No overruling found in Redline's data.",
+      "case": "Ashcroft v. al-Kidd"
+    },
+    {
+      "text": "583 U.S. 48",
+      "name": "District of Columbia v. Wesby",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 583 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "577 U.S. 7",
+      "name": "Mullenix v. Luna",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 577 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "695 F.3d 505",
+      "name": "Hagans v. Franklin Cnty. Sheriff's Office",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hagans v. Franklin County Sheriff's Office, 695 F.3d 505 (6th Cir. 2012). No overruling found in Redline's data.",
+      "case": "Hagans v. Franklin County Sheriff's Office"
+    },
+    {
+      "text": "490 U.S. 386",
+      "name": "Graham v. Connor",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Graham v. Connor, 490 U.S. 386 (1989). No overruling found in Redline's data.",
+      "case": "Graham v. Connor"
+    },
+    {
+      "text": "743 F.3d 126",
+      "name": "Shreve v. Franklin Cnty",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Shreve v. Franklin County, 743 F.3d 126 (6th Cir. 2014). No overruling found in Redline's data.",
+      "case": "Shreve v. Franklin County"
+    },
+    {
+      "text": "791 F.3d 638",
+      "name": "Rudlaff v. Gillispie",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Rudlaff v. Gillispie, 791 F.3d 638 (6th Cir. 2015). No overruling found in Redline's data.",
+      "case": "Rudlaff v. Gillispie"
+    },
+    {
+      "text": "695 F.3d at 508",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hagans v. Franklin County Sheriff's Office, 695 F.3d 505 (6th Cir. 2012). No overruling found in Redline's data.",
+      "case": "Hagans v. Franklin County Sheriff's Office"
+    },
+    {
+      "text": "563 U.S. at 743",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ashcroft v. al-Kidd, 563 U.S. 731 (2011). No overruling found in Redline's data.",
+      "case": "Ashcroft v. al-Kidd"
+    },
+    {
+      "text": "577 U.S. at 12",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 577 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "583 U.S. at 63",
+      "name": "",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 583 of U.S. is after volume 572 (2014), where Redline's U.S. data ends. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "380 F.3d 893",
+      "name": "Champion v. Outlook Nashville, Inc",
+      "verdict": "VERIFIED",
+      "status": "caution",
+      "reason": "Champion v. Outlook Nashville, Inc., 380 F.3d 893 (6th Cir. 2004). Relies on Saucier v. Katz, 533 U.S. 194, later overruled by Pearson v. Callahan (2009).",
+      "case": "Champion v. Outlook Nashville, Inc."
+    },
+    {
+      "text": "101 F.3d 1151",
+      "name": "Dickerson v. McClellan",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Dickerson ex rel. Stephens v. McClellan, 101 F.3d 1151 (6th Cir. 1996). No overruling found in Redline's data.",
+      "case": "Dickerson ex rel. Stephens v. McClellan"
+    }
+  ],
+  "judge": {},
+  "words": 638
+}

@@ -1,0 +1,43 @@
+{
+  "task": "s06",
+  "arm": "B",
+  "rep": 2,
+  "summary": {
+    "citations": 3,
+    "verified": 3,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "58 N.Y.2d 293",
+      "name": "Murphy v. American Home Prods. Corp",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Murphy v. American Home Products Corp., 58 N.Y.2d 293 (N.Y. 1983). No overruling found in Redline's data.",
+      "case": "Murphy v. American Home Products Corp."
+    },
+    {
+      "text": "69 N.Y.2d 329",
+      "name": "Sabetay v. Sterling Drug, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Sabetay v. Sterling Drug, Inc., 69 N.Y.2d 329 (N.Y. 1987). No overruling found in Redline's data.",
+      "case": "Sabetay v. Sterling Drug, Inc."
+    },
+    {
+      "text": "69 N.Y.2d at 336",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Sabetay v. Sterling Drug, Inc., 69 N.Y.2d 329 (N.Y. 1987). No overruling found in Redline's data.",
+      "case": "Sabetay v. Sterling Drug, Inc."
+    }
+  ],
+  "judge": {},
+  "words": 555
+}

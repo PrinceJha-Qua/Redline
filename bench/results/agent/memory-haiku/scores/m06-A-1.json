@@ -1,0 +1,107 @@
+{
+  "task": "m06",
+  "arm": "A",
+  "rep": 1,
+  "summary": {
+    "citations": 11,
+    "verified": 11,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "206 F.3d 271",
+      "name": "Farrell v. Planters Lifesavers Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Farrell v. Planters Lifesavers Co., 206 F.3d 271 (3d Cir. 2000). No overruling found in Redline's data.",
+      "case": "Farrell v. Planters Lifesavers Co."
+    },
+    {
+      "text": "109 F.3d 173",
+      "name": "Kachmar v. SunGard Data Sys., Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Kachmar v. Sungard Data Systems, Inc., 109 F.3d 173 (3d Cir. 1997). No overruling found in Redline's data.",
+      "case": "Kachmar v. Sungard Data Systems, Inc."
+    },
+    {
+      "text": "532 U.S. 268",
+      "name": "Clark Cnty. Sch. Dist. v. Breeden",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Clark County School District v. Breeden, 532 U.S. 268 (2001). No overruling found in Redline's data.",
+      "case": "Clark County School District v. Breeden"
+    },
+    {
+      "text": "497 F.3d 286",
+      "name": "Marra v. Phila. Hous. Auth",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Marra v. Philadelphia Housing Authority, 497 F.3d 286 (3d Cir. 2007). No overruling found in Redline's data.",
+      "case": "Marra v. Philadelphia Housing Authority"
+    },
+    {
+      "text": "435 F.3d 444",
+      "name": "Jensen v. Potter",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Jensen v. Potter, 435 F.3d 444 (3d Cir. 2006). No overruling found in Redline's data.",
+      "case": "Jensen v. Potter"
+    },
+    {
+      "text": "126 F.3d 494",
+      "name": "Krouse v. Am. Sterilizer Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Krouse v. American Sterilizer Co., 126 F.3d 494 (3d Cir. 1997). No overruling found in Redline's data.",
+      "case": "Krouse v. American Sterilizer Co."
+    },
+    {
+      "text": "109 F.3d 913",
+      "name": "Woodson v. Scott Paper Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Woodson v. Scott Paper Co., 109 F.3d 913 (3d Cir. 1997). No overruling found in Redline's data.",
+      "case": "Woodson v. Scott Paper Co."
+    },
+    {
+      "text": "691 F.3d 294",
+      "name": "Lichtenstein v. UPMC",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Lichtenstein v. University of Pittsburgh Medical Center, 691 F.3d 294 (3d Cir. 2012). No overruling found in Redline's data.",
+      "case": "Lichtenstein v. University of Pittsburgh Medical Center"
+    },
+    {
+      "text": "126 F.3d at 503",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Krouse v. American Sterilizer Co., 126 F.3d 494 (3d Cir. 1997). No overruling found in Redline's data.",
+      "case": "Krouse v. American Sterilizer Co."
+    },
+    {
+      "text": "109 F.3d at 920",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Woodson v. Scott Paper Co., 109 F.3d 913 (3d Cir. 1997). No overruling found in Redline's data.",
+      "case": "Woodson v. Scott Paper Co."
+    },
+    {
+      "text": "497 F.3d at 302",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Marra v. Philadelphia Housing Authority, 497 F.3d 286 (3d Cir. 2007). No overruling found in Redline's data.",
+      "case": "Marra v. Philadelphia Housing Authority"
+    }
+  ],
+  "judge": {},
+  "words": 522
+}

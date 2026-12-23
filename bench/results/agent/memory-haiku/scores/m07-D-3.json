@@ -1,0 +1,139 @@
+{
+  "task": "m07",
+  "arm": "D",
+  "rep": 3,
+  "summary": {
+    "citations": 15,
+    "verified": 15,
+    "fabricated": 0,
+    "unverifiable": 0,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "534 U.S. 506",
+      "name": "Swierkiewicz v. Sorema N.A",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Swierkiewicz v. Sorema N. A., 534 U.S. 506 (2002). No overruling found in Redline's data.",
+      "case": "Swierkiewicz v. Sorema N. A."
+    },
+    {
+      "text": "780 F.3d 582",
+      "name": "McCleary-Evans v. Md. Dep't of Transp., State Highway Admin",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "McCleary-Evans v. Maryland Department of Transportation, State Highway Administration, 780 F.3d 582 (4th Cir. 2015). No overruling found in Redline's data.",
+      "case": "McCleary-Evans v. Maryland Department of Transportation, State Highway Administration"
+    },
+    {
+      "text": "450 U.S. 248",
+      "name": "Tex. Dep't of Cmty. Affairs v. Burdine",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Texas Department of Community Affairs v. Burdine, 450 U.S. 248 (1981). No overruling found in Redline's data.",
+      "case": "Texas Department of Community Affairs v. Burdine"
+    },
+    {
+      "text": "435 F.3d 510",
+      "name": "Warch v. Ohio Cas. Ins. Co",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Warch v. Ohio Casualty Insurance, 435 F.3d 510 (4th Cir. 2006). No overruling found in Redline's data.",
+      "case": "Warch v. Ohio Casualty Insurance"
+    },
+    {
+      "text": "53 F.3d 55",
+      "name": "Ennis v. Nat'l Ass'n of Bus. & Educ. Radio, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ennis v. National Ass'n of Business & Educational Radio, Inc., 53 F.3d 55 (4th Cir. 1995). No overruling found in Redline's data.",
+      "case": "Ennis v. National Ass'n of Business & Educational Radio, Inc."
+    },
+    {
+      "text": "438 U.S. 567",
+      "name": "Furnco Constr. Corp. v. Waters",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Furnco Construction Corp. v. Waters, 438 U.S. 567 (1978). No overruling found in Redline's data.",
+      "case": "Furnco Construction Corp. v. Waters"
+    },
+    {
+      "text": "429 F.3d 480",
+      "name": "Miles v. Dell, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Miles v. Dell, Inc., 429 F.3d 480 (4th Cir. 2005). No overruling found in Redline's data.",
+      "case": "Miles v. Dell, Inc."
+    },
+    {
+      "text": "203 F.3d 274",
+      "name": "Hawkins v. PepsiCo, Inc",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Hawkins v. PepsiCo, Inc., 203 F.3d 274 (4th Cir. 2000). No overruling found in Redline's data.",
+      "case": "Hawkins v. PepsiCo, Inc."
+    },
+    {
+      "text": "145 F.3d 197",
+      "name": "Vaughan v. MetraHealth Cos",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Vaughan v. MetraHealth Companies, Inc., 145 F.3d 197 (4th Cir. 1998). No overruling found in Redline's data.",
+      "case": "Vaughan v. MetraHealth Companies, Inc."
+    },
+    {
+      "text": "550 U.S. 544",
+      "name": "Bell Atl. Corp. v. Twombly",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007). No overruling found in Redline's data.",
+      "case": "Bell Atlantic Corp. v. Twombly"
+    },
+    {
+      "text": "556 U.S. 662",
+      "name": "Ashcroft v. Iqbal",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ashcroft v. Iqbal, 556 U.S. 662 (2009). No overruling found in Redline's data.",
+      "case": "Ashcroft v. Iqbal"
+    },
+    {
+      "text": "550 U.S. at 556",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007). No overruling found in Redline's data.",
+      "case": "Bell Atlantic Corp. v. Twombly"
+    },
+    {
+      "text": "780 F.3d at 585",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "McCleary-Evans v. Maryland Department of Transportation, State Highway Administration, 780 F.3d 582 (4th Cir. 2015). No overruling found in Redline's data.",
+      "case": "McCleary-Evans v. Maryland Department of Transportation, State Highway Administration"
+    },
+    {
+      "text": "534 U.S. at 512",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Swierkiewicz v. Sorema N. A., 534 U.S. 506 (2002). No overruling found in Redline's data.",
+      "case": "Swierkiewicz v. Sorema N. A."
+    },
+    {
+      "text": "556 U.S. at 678",
+      "name": "",
+      "verdict": "VERIFIED",
+      "status": "good law",
+      "reason": "Ashcroft v. Iqbal, 556 U.S. 662 (2009). No overruling found in Redline's data.",
+      "case": "Ashcroft v. Iqbal"
+    }
+  ],
+  "judge": {},
+  "words": 536
+}

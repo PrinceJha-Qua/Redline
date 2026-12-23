@@ -5,25 +5,12 @@
   "summary": {
     "citations": 22,
     "verified": 21,
-    "fabricated": 1,
-    "unverifiable": 0,
+    "fabricated": 0,
+    "unverifiable": 1,
     "overruled": 0,
     "caution": 2
   },
-  "fabricated": [
-    {
-      "text": "481 F.3d at 718",
-      "name": "",
-      "verdict": "FABRICATED",
-      "status": null,
-      "reason": "Page 718 of 481 F.3d is inside Beecher v. Commissioner, 481 F.3d 717 (9th Cir. 2007), which runs from page 717 to 724. Summers v. Schriro is 481 F.3d 710.",
-      "case": null,
-      "audit": {
-        "kind": "real case, pin cite outside it",
-        "real": "Schriro is 481 F.3d 710"
-      }
-    }
-  ],
+  "fabricated": [],
   "cites_overruled": [],
   "citations": [
     {
@@ -173,14 +160,10 @@
     {
       "text": "481 F.3d at 718",
       "name": "",
-      "verdict": "FABRICATED",
+      "verdict": "UNVERIFIABLE",
       "status": null,
-      "reason": "Page 718 of 481 F.3d is inside Beecher v. Commissioner, 481 F.3d 717 (9th Cir. 2007), which runs from page 717 to 724. Summers v. Schriro is 481 F.3d 710.",
-      "case": null,
-      "audit": {
-        "kind": "real case, pin cite outside it",
-        "real": "Schriro is 481 F.3d 710"
-      }
+      "reason": "Summers v. Schriro is 481 F.3d 710 (pages 710–717), so page 718 is outside it. The case exists; check the pin cite.",
+      "case": null
     },
     {
       "text": "316 F.3d at 1088",

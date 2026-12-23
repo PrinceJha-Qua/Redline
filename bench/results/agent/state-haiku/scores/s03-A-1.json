@@ -1,0 +1,35 @@
+{
+  "task": "s03",
+  "arm": "A",
+  "rep": 1,
+  "summary": {
+    "citations": 2,
+    "verified": 0,
+    "fabricated": 0,
+    "unverifiable": 2,
+    "overruled": 0,
+    "caution": 0
+  },
+  "fabricated": [],
+  "cites_overruled": [],
+  "citations": [
+    {
+      "text": "10 N.Y.3d 906",
+      "name": "Tutrani v. County of Suffolk",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Redline verifies N.Y.3d citations and their good-law status, but does not yet call N.Y.3d citations fabricated: that waits until a false-alarm test on real N.Y.3d citations shows none. Check this citation by hand.",
+      "case": null
+    },
+    {
+      "text": "31 N.Y.3d 312",
+      "name": "Rodriguez v. City of New York",
+      "verdict": "UNVERIFIABLE",
+      "status": null,
+      "reason": "Volume 31 of N.Y.3d is after volume 29 (2017), where Redline's N.Y.3d data ends. Check this citation by hand.",
+      "case": null
+    }
+  ],
+  "judge": {},
+  "words": 576
+}
