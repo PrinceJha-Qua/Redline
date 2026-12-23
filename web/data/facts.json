@@ -1,12 +1,12 @@
 {
- "tests": 266,
+ "tests": 268,
  "all_cases": {
-  "cases": 6585543,
+  "cases": 6707717,
   "citations": 53353216,
-  "volumes": 40120,
+  "volumes": 42417,
   "overrulings": 144,
-  "reporters": 387,
+  "reporters": 390,
   "first_year": 1658,
-  "last_year": 2020
+  "last_year": 2026
  }
 }

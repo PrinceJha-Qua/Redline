@@ -5,8 +5,7 @@
 tests:      how many tests pytest collects. Run this after adding or removing tests.
 all_cases:  the scale of the all-cases store (cases, citations, volumes, overrulings, reporters, years).
             Read from the store's Meta node when data/packs/redline-us-all-hybrid is on this machine;
-            otherwise the values already in facts.json are kept. Reporters and years always come from
-            data/reporters_all.json, the list the store is built from.
+            otherwise the values already in facts.json are kept.
 """
 import json
 import re
@@ -31,15 +30,11 @@ def test_count():
 def store_meta(path):
     sys.path.insert(0, str(ROOT))
     from redline.store import Store
-    meta = Store(path).query("MATCH (m:Meta) RETURN m AS meta")[0]["meta"]
-    return {k: meta[k] for k in ("cases", "citations", "volumes", "overrulings") if meta.get(k) is not None}
-
-
-def reporter_span():
-    reps = [r for r in json.loads((ROOT / "data" / "reporters_all.json").read_text())
-            if r["parsed"] and not r.get("ambiguous") and r.get("eyecite") and r.get("volumes_on_disk")]
-    return {"reporters": len(reps), "first_year": min(r["years"][0] for r in reps),
-            "last_year": max(r["years"][1] for r in reps)}
+    store = Store(path)
+    meta = store.query("MATCH (m:Meta) RETURN m AS meta")[0]["meta"]
+    facts = {k: meta[k] for k in ("cases", "citations", "volumes", "overrulings") if meta.get(k) is not None}
+    return facts | store.query("MATCH (r:Reporter) RETURN count(r) AS reporters, min(r.first_year) AS first_year, "
+                               "max(r.last_year) AS last_year")[0]
 
 
 def main():
@@ -47,7 +42,6 @@ def main():
     all_cases = dict(old.get("all_cases", {}))
     if ALL_CASES.exists():
         all_cases.update(store_meta(ALL_CASES))
-    all_cases.update(reporter_span())
     facts = {"tests": test_count(), "all_cases": all_cases}
     FACTS.write_text(json.dumps(facts, indent=1) + "\n")
     print(f"{FACTS.relative_to(ROOT)}: {facts}")

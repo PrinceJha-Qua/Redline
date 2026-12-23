@@ -225,42 +225,45 @@ def haiku_section(w):
 
 
 def synthetic_section(w):
-    """bench/synthetic.py: 200,000 citations with known answers, built from the court records."""
+    """bench/synthetic.py: citations with known answers, built from the court records."""
     d = load("synthetic")
     if not d:
         return
     s, k = d["summary"], d["summary"]["by_kind"]
-    w("## 7. 200,000 citations with known answers\n")
+    w(f"## 7. {s['real'] + s['fakes']:,} citations with known answers\n")
     w(f"`bench/synthetic.py` builds a labelled test set from the raw Caselaw Access Project metadata, with no model "
-      f"anywhere: {s['real']:,} real citations (10,000 for each of the 10 reporters that prove fakes, each written "
+      f"anywhere: {s['real']:,} real citations (10,000 for each of {len(d['by_reporter'])} reporters that prove fakes, each written "
       f"as a brief would cite it), and {s['fakes']:,} fakes, each made by changing one detail of a real citation "
       "and confirmed against the raw data: no case covering that page shares a distinctive word with the name "
-      f"cited. A further {k['wrong_year']['n']:,} real citations carry a wrong year, which makes a citation sloppy, "
-      "not fake.\n")
+      f"cited. A further {k['wrong_year']['n'] + k['impossible_year']['n']:,} real citations carry a wrong year, which "
+      "makes a citation sloppy, not fake.\n")
     w("| Kind | Citations | Called fabricated | Unverifiable | Verified |")
     w("|---|---:|---:|---:|---:|")
     names = {"real": "**Real citations**", "phantom_series": "Series never printed (\"512 F.5th 100\")",
-             "impossible_year": "Dated before the series began", "invented_name": "Invented party name, real volume and page",
+             "invented_name": "Invented party name, real volume and page",
              "swapped_name": "Another case's name on a real citation", "wrong_page": "Right name, page of another case",
-             "wrong_volume": "Right name and page, wrong volume", "wrong_year": "Real citation, wrong year"}
+             "wrong_volume": "Right name and page, wrong volume", "wrong_year": "Real citation, a few years off",
+             "impossible_year": "Real citation, dated before the series began"}
+    year_kinds = ("wrong_year", "impossible_year")
     for key, name in names.items():
         x = k[key]
         fab = f"**{x['fabricated']:,}**" if key == "real" else f"{x['fabricated']:,} ({pct(x['fabricated'], x['n'])})"
         w(f"| {name} | {x['n']:,} | {fab} | {x['unverifiable']:,} | {x['verified']:,} |")
     w("")
-    fv = sum(k[x]["verified"] for x in names if x not in ("real", "wrong_year"))
+    fv = sum(k[x]["verified"] for x in names if x != "real" and x not in year_kinds)
     w(f"- **Real citations called fabricated: {s['real_false_alarms']} of {s['real']:,}.**")
     w(f"- Fakes proved fabricated: {s['fakes_caught']:,} of {s['fakes']:,} ({pct(s['fakes_caught'], s['fakes'])}). "
       f"{fv:,} ({pct(fv, s['fakes'])}) passed as real, mostly where the name cited shares words with the case "
       "really at that page; the rest are unverifiable, mostly in volumes whose page maps Redline does not yet trust.")
-    w(f"- A wrong year is never treated as a fake: {s['wrong_year_warned']:,} of {k['wrong_year']['n']:,} get a "
-      f"year warning, and the other {k['wrong_year']['fabricated']}, shifted past the years the series was "
-      "printed, are impossible citations and are called so.")
+    w(f"- A wrong year is never treated as a fake: {s['wrong_year_warned'] + s['impossible_year_warned']:,} of "
+      f"{sum(k[x]['n'] for x in year_kinds):,} get a year warning and {sum(k[x]['fabricated'] for x in year_kinds)} are "
+      "called fabricated. Until December 2026 a year before the series began was counted here as a fake, and proving "
+      "those was part of the published 83.0%. The case is real and only its year is mistyped, so it now gets the warning.")
     w(f"- {s['citations_checked']:,} citations checked in {s['check_seconds'] / 60:.0f} minutes, "
       f"{s['ms_per_citation']} ms each, on the all-cases store.\n")
     w("| Reporter | Real | False alarms | Fakes | Proved fabricated |")
     w("|---|---:|---:|---:|---:|")
-    fake_kinds = [x for x in names if x not in ("real", "wrong_year")]
+    fake_kinds = [x for x in names if x != "real" and x not in year_kinds]
     for rep, r in d["by_reporter"].items():
         kk = r["kinds"]
         fakes = sum(kk[x]["n"] for x in fake_kinds)
@@ -294,6 +297,12 @@ def modern_section(w):
       f"{sum(r['redline_errors'] for r in on.values())} of {cites:,}.** Redline flagged {typos} more, and each one is wrong as "
       "the court wrote it: the case is one wrong digit away in CourtListener or in how other opinions cite it, or the "
       "year is before the series began. Five needed a review by hand (`bench/modern_reviews.json`).")
+    whole = load("false_alarms_modern_all_cases")
+    if whole:
+        proving = [whole["reporters"][p] for p in on]
+        w(f"- The all-cases store, after `make extend`, gives the same answer on the same opinions: "
+          f"{sum(r['redline_errors'] for r in proving)} mistakes in {sum(r['citations'] for r in proving):,} citations to the "
+          "volumes it took from CourtListener (it keeps its own Harvard map where it has one).")
     w(f"- Reporters below 1,500 citations, or with any error, verify only. Most of the errors found "
       "are state and Supreme Court pages that hold several short orders.")
     w(f"- Of {len(now)} citations in these volumes that US courts found fabricated, Redline now proves {now.count('FABRICATED')} "

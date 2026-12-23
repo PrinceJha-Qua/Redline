@@ -13,6 +13,7 @@ Fakes: the same citations with the page or the volume changed, or with the name,
 """
 import argparse
 import collections
+import concurrent.futures
 import functools
 import gzip
 import json
@@ -236,21 +237,28 @@ def review(out):
     Path(out).write_text(json.dumps(run, indent=1, ensure_ascii=False))
 
 
-def main(path, target, workers, out, half):
+def _survey(path):
+    """The volumes under test, and the verdicts on fakes courts found. In a process of its own: a store's memory
+    (6 GB for the all-cases store) comes back only when its process ends."""
     from redline.store import Store
     from redline.verify import listed_volumes
-    os.environ["REDLINE_TRY_PROVES"] = ",".join(REPORTERS.values())
-    t0 = time.time()
     s = Store(path)
     volumes = listed_volumes(s)
-    courts_found = sanctioned(s, volumes)
-    s.close()
+    return volumes, sanctioned(s, volumes)
+
+
+def main(path, target, workers, out, half):
+    os.environ["REDLINE_TRY_PROVES"] = ",".join(REPORTERS.values())
+    t0 = time.time()
+    spawn = mp.get_context("spawn")
+    with concurrent.futures.ProcessPoolExecutor(1, spawn) as alone:
+        volumes, courts_found = alone.submit(_survey, path).result()
     print("found fabricated by a court: " + str(dict(collections.Counter(x["now"] for x in courts_found))), flush=True)
     chosen = pick(volumes, target, half)
     print(f"{len(chosen):,} held-out opinions ({time.time() - t0:.0f}s)", flush=True)
     real, fakes, done = [], [], 0
-    with mp.get_context("spawn").Pool(workers, _open, (path,)) as pool:
-        for r, f in pool.imap_unordered(_check, chosen.items(), chunksize=8):
+    with concurrent.futures.ProcessPoolExecutor(workers, spawn, _open, (path,)) as pool:  # raises if a worker is killed
+        for r, f in pool.map(_check, chosen.items(), chunksize=8):
             real += [x for x in r if f"{REPORTERS[x['reporter']]}:{x['volume']}" in volumes]
             fakes += [x for x in f if f"{REPORTERS[x['reporter']]}:{x['volume']}" in volumes]
             done += 1

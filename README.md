@@ -22,8 +22,8 @@
 
 </div>
 
-Redline reads a legal brief and checks every case citation against **6,585,543 published US cases**
-from 387 federal and state reporters, held in one [Relate](https://github.com/relatedb/relate) graph.
+Redline reads a legal brief and checks every case citation against **6,707,717 published US cases**
+from 390 federal and state reporters, held in one [Relate](https://github.com/relatedb/relate) graph.
 When a citation is **fabricated**, it shows the **real case printed on the cited page**, and writes a
 **[proof record](docs/RECORD.md)** that a court, a colleague or opposing counsel can **run again**. It also flags
 cases that are **overruled** or **rest on overruled law**, in about a millisecond each, on your own machine.
@@ -80,7 +80,7 @@ On top of the verdicts:
 
 ### The relationships that matter
 
-- **Volume → case page ranges prove a fake.** A citation is a pointer to a page in a printed volume. The graph knows which case owns every page of 40,120 volumes, so a wrong page is proof, not a hunch.
+- **Volume → case page ranges prove a fake.** A citation is a pointer to a page in a printed volume. The graph knows which case owns the pages of 42,417 volumes, so a wrong page is proof, not a hunch.
 - **Case → cites → case ← overrules ← case shows what a real citation stands on.** A brief that cites a case that rests on *Chevron* is standing on a precedent that no longer holds.
 
 ### Results at a glance
@@ -89,13 +89,13 @@ On top of the verdicts:
 |---|---|---|
 | Real sanctioned filings caught before filing | **83 of 285** US filings (101 citations proved fake) | `bench/results/replay_all.json`, `/replay` |
 | False "fabricated" verdicts on real court citations | **0 in 81,870** (1,195 opinions + 8 × 1,500 per proving reporter) | `bench/results/false_alarms*.json` |
-| 200,000 test citations with known answers, built from the court records (no model) | **0 of 100,000** real citations called fake; **83.0%** of 99,960 one-detail fakes proved fake, 1.2% passed as real | `bench/results/synthetic.json` |
+| 220,000 test citations with known answers, built from the court records (no model) | **0 of 110,000** real citations called fake; **80.8%** of 110,000 one-detail fakes proved fake, 1.4% passed as real | `bench/results/synthetic.json` |
 | Citations to never-printed reporter series (LePhantomCite, Princeton 2026) | **129 of 129** caught | `docs/BENCHMARK.md` |
 | Claude Haiku asked to check the same 390 LePhantomCite excerpts | Haiku accused **8** real citations (confirmed real in the court records); Redline **0** | `bench/results/phantom_llm-haiku-eval.json` |
 | AI drafter with Redline's `check` + `find_authority` | Federal: **0 of 72** briefs with a provably wrong citation for Claude Sonnet (4 with no help) and Claude Haiku (6). State courts, Haiku: **2 of 72** (9 with no help). Small samples (p = 0.125 to 0.5) | `bench/results/agent/` |
 | All cases rebuilt from raw court data by independent code | **6,585,520 cases, 121,373 edges: 0 differences** | `bench/results/crosscheck_raw.json` |
 | Shrunken store vs brute-force graph | **1,506,331 answers: 0 differences** (negative control: 365,458) | `bench/results/equivalence_*.json` |
-| Speed | **≈1 ms per citation** (p95 1.1 ms) across all 6.6 M cases, about 6 GB of RAM | `bench/results/scale_redline-us-all-hybrid.json` |
+| Speed | **≈1 ms per citation** (p95 1.1 ms) across all 6.7 M cases, about 6 GB of RAM | `bench/results/scale_redline-us-all-hybrid.json` |
 | Safeguards removed one at a time | **16 of 16** caught by the tests | `bench/results/mutations.json` |
 
 ---
@@ -118,7 +118,7 @@ On top of the verdicts:
 
 - **Mode: directory.** Two directory stores, both opened **read-only** and in process:
   - `data/redline-us/`: the **core store**, committed to this repo. U.S. Reports, F.3d, F.4th and F. Supp. 3d from volume 1 to 2026, and 18 more reporters from about 2018 on: 362,934 cases, about 70 MB. It runs from a fresh clone with no download.
-  - `data/packs/redline-us-all-hybrid/`: the **all-cases store**. 6,585,543 cases, 630 MB, built from public data with `make all-cases`.
+  - `data/packs/redline-us-all-hybrid/`: the **all-cases store**. 6,707,717 cases, 640 MB, built from public data with `make all-cases`: every case the Caselaw Access Project publishes, plus the volumes since 2020.
 - **Why this mode:**
   - *Inspectable.* Parquet files a judge can open, commit and diff. The same graph as a single `.rl` file measured about eight times larger.
   - *Local and private.* A firm's draft brief never leaves the machine (see [Privacy](#privacy)).
@@ -127,7 +127,7 @@ On top of the verdicts:
 
 ```mermaid
 graph LR
-  R[":Reporter<br/>U.S., F.3d, N.E.2d, … (387)"] -- HAS_VOLUME --> V[":Volume<br/>starts[], ends[], ids[], names[]…<br/>40,120 volumes"]
+  R[":Reporter<br/>U.S., F.3d, N.E.2d, … (390)"] -- HAS_VOLUME --> V[":Volume<br/>starts[], ends[], ids[], names[]…<br/>42,417 volumes"]
   V -- "CONTAINS<br/>(walked cases only)" --> C1[":Case<br/>125,886 nodes"]
   C1 -- "CITES {weight, parenthetical}<br/>121,373 into overruled cases" --> C2[":Case (overruled)"]
   C3[":Case (overruling)"] -- "OVERRULES {partial, topic}<br/>144" --> C2
@@ -136,7 +136,7 @@ graph LR
 
 Most cases are never walked by a graph query, so they live as entries in their volume's lists. A case
 becomes a node only if a query walks it: overruled, overruling, citing an overruled case, or a
-Supreme Court case. That is **1.9%** of cases. This one decision is how 6.6 million cases fit in about
+Supreme Court case. That is **1.9%** of cases. This one decision is how 6.7 million cases fit in about
 6 GB ([the measurements](docs/SCALING_RELATE.md)).
 
 ### How a verdict is made
@@ -174,7 +174,7 @@ As the graph grew, our caution query went from **0.2 ms to 274 ms**. We bisected
 real citation graph: **one node with 256+ outgoing edges** makes a two-hop pattern anchored on a unique
 key scale with the whole graph. It is still present in relate-db 1.5.0, at **up to 1,739× slower**.
 - **Reported upstream:** with a self-contained repro.
-- **Workaround:** split the pattern at `WITH`. The check now takes about 0.3 ms at 6.6 M cases.
+- **Workaround:** split the pattern at `WITH`. The check now takes about 0.3 ms at 6.7 M cases.
 - **Who benefits:** any Relate user writing multi-hop patterns, once it is fixed.
 
 Details: [docs/SCALING_RELATE.md](docs/SCALING_RELATE.md).
@@ -210,7 +210,7 @@ Details: [docs/SCALING_RELATE.md](docs/SCALING_RELATE.md).
 ## Privacy
 
 Lawyers owe their clients confidentiality, so Redline runs where the brief already is.
-- **No network calls while checking:** all 6.6 M cases are in the local store.
+- **No network calls while checking:** all 6.7 M cases are in the local store.
 - **No brief text in logs, no copies on disk:** uploads are processed in memory.
 - **The page can only talk to its own server:** pages ship with `Content-Security-Policy: connect-src 'self'`, and there are no CDNs, analytics or trackers.
 - **Every claim is a test.** See [docs/PRIVACY.md](docs/PRIVACY.md).
@@ -233,10 +233,10 @@ make run                       # http://127.0.0.1:8000, on the committed core st
 Open http://127.0.0.1:8000 and click **Written by an AI**: the fabricated citations turn red,
 each with its proof.
 
-**All 6.6 million cases:**
+**All 6.7 million cases:**
 
 ```bash
-make all-cases                 # download CAP metadata (3.4 GB gzipped), build (≈17 min), cross-check against the raw data
+make all-cases                 # download CAP metadata (3.4 GB gzipped), build (≈27 min), cross-check against the raw data, add the volumes since 2020
 # or: make store               # download the prebuilt store from the GitHub release
 REDLINE_STORE=data/packs/redline-us-all-hybrid REDLINE_RESEARCH_STORE=data/redline-us make run
 ```
@@ -349,7 +349,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 
 | Suite | What it proves | Command | Result |
 |---|---|---|---|
-| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 266 passed |
+| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 268 passed |
 | Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 5 passed |
 | Mutation testing | each of 16 safeguards removed in turn must fail the tests | `python bench/mutations.py` | 16 of 16 caught |
 | False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870 |
@@ -366,7 +366,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 - **Coverage runs into 2026 but is not even.** The Caselaw Access Project covers every case to about 2019. After that Redline uses CourtListener, which has nearly all federal appeals cases, most of F. Supp. 3d, and a thinner share of state cases. 87% to 97% of real citations to the newer federal volumes verify; a case Redline does not have is "unverifiable", never fake.
 - **Some newer cases are known only from the courts that cite them:** at least 3 separate lawsuits in 2 courts citing the same name at the same page. Those answers say so, and Redline does not hold the opinion.
 - **Not every reporter proves fakes.** In the volumes from 2020 on, 8 do: U.S., F.3d, F.4th, F. Supp. 3d, So. 3d, S.W.3d, Cal. 5th and Cal. App. 5th ([the test](docs/BENCHMARK.md)). In the older volumes of the all-cases store, F. Supp. 2d, A.D., A.D.2d, A.D.3d, S.W.2d and Ga. App. do too. The rest verify and status-check only.
-- **The all-cases store needs one step to gain the newer volumes:** `make extend EXTEND=data/packs/redline-us-all-hybrid`.
+- **An all-cases store built before December 2026 needs one step to gain the newer volumes:** `make extend EXTEND=data/packs/redline-us-all-hybrid`.
 - **Good law covers the 142 Supreme Court decisions expressly overruled,** and every case that relies on one. Reversals and circuit overrulings are not yet tracked.
 - **Redline checks that a citation exists and what it stands on,** not whether the case says what the brief claims.
 
@@ -382,7 +382,7 @@ already pay for legal research seats, commonly **$80–$400 per lawyer per month
 | **For firms, per seat** | Word redlining, Lens, and AI-tool integration |
 | **For legal-AI vendors** | a verification API that checks every citation their models write |
 
-One 16 GB server answers for all 6.6 M cases at ≈1 ms per citation.
+One 16 GB server answers for all 6.7 M cases at ≈1 ms per citation.
 
 ## Declarations and licence
 
