@@ -424,10 +424,12 @@ def _states_its_court_and_year(cite, case):
 
 
 def _printed_there(store, cite, key, common):
-    """The case named in the brief does start on the cited page: only the year is wrong."""
-    if not cite["volume"] or not cite["page"] or not _readings(cite):
+    """The case named in the brief does start on the cited page: only the year is wrong. A name Redline could not
+    read ("McLaurin v. Noble Drilling (U.S.), Inc.") contradicts nothing, so any case starting there counts."""
+    if not cite["volume"] or not cite["page"]:
         return False
-    return any(c["first_page"] == cite["page"] and any(_agree(r, _names(c), common) for r in _readings(cite))
+    readings = _readings(cite)
+    return any(c["first_page"] == cite["page"] and (not readings or any(_agree(r, _names(c), common) for r in readings))
                for c in store.query(at_page_query(store, key), {"key": key, "page": cite["page"]}))
 
 

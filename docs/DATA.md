@@ -59,7 +59,7 @@ The page maps are in git (`data/modern/`, 8 MB), so adding them to a store takes
 
 ```
 make extend                                              # the store in this repository (already done)
-make extend EXTEND=data/packs/redline-us-all-hybrid      # the all-cases store: a volume it already has is kept
+make extend EXTEND=data/packs/redline-us-all-hybrid      # an all-cases store built before this: a volume it already has is kept
 ```
 
 `make modern` rebuilds the maps from the source. It streams CourtListener's 55 GB opinions file once and needs about

@@ -156,6 +156,13 @@ def test_impossible_series(text, problem):
     assert c["verdict"] == "FABRICATED" and c["problem"] == problem
 
 
+@pytest.mark.parametrize("name", ["McLaurin v. Noble Drilling (US) Inc.", "McLaurin v. Noble Drilling (U.S.), Inc."])
+def test_a_real_case_with_an_impossible_year_is_a_typo_not_a_fake(name):
+    """Found by bench/synthetic.py: with "(U.S.)" in it the name cannot be read, and the real case was called fake."""
+    c = service.check_text(f"{name}, 529 F.3d 285 (5th Cir. 1970).")["citations"][0]
+    assert c["verdict"] == "VERIFIED" and "Cited as 1970; decided 2008." in c["warnings"]
+
+
 def test_a_page_number_in_a_parenthetical_is_not_a_year():
     c = service.check_text("Fisher, 584 F.3d at 894 (citing Graham, 490 U.S. at 395, 109 S.Ct. 1865).")["citations"][0]
     assert c["verdict"] != "FABRICATED"

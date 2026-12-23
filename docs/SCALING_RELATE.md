@@ -6,6 +6,9 @@ federal and state reporters** in one Relate store:
 - **1.1 ms** per citation at the 95th percentile, the same as at 445,773 cases
 - **630 MB** on disk
 
+In December 2026 the volumes since 2020 brought it to 6,707,717 cases and 390 reporters, in 640 MB on disk and
+the same 6.1 GB of RAM. The measurements below are of the store before that.
+
 This is how we got there, with every number measured and the command that produced it. The short
 version: keep the graph where there are relationships, keep compact lists where there are none, and
 prove that the answers did not change.

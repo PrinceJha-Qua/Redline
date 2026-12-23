@@ -26,6 +26,7 @@ all-cases: fetch-all  ## build the all-cases store: data/packs/redline-us-all-hy
 	$(PY) bench/pagemap_audit.py
 	$(PY) -m ingest.build_store --pack us-all-hybrid
 	$(PY) bench/crosscheck_raw.py data/packs/redline-us-all-hybrid
+	$(PY) -m ingest.extend_store --store data/packs/redline-us-all-hybrid
 
 STORE_URL ?= https://github.com/PrinceJha-Qua/Redline/releases/download/store-v1/redline-us-all-hybrid.tar.gz
 
