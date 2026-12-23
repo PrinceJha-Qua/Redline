@@ -289,6 +289,9 @@ def _short_name(text, start):
     return name
 
 
+_AFTER_LINE_NUMBER = re.compile(r"\s+(\d{2,5})(?=\s*[,(\[;])(?!\s*,?\s*\d+\s+[A-Z])(?:\s*,\s*(\d{1,5})\b)?")
+
+
 def extract(text):
     """Every case citation in `text`, in order: full citations and short forms that name a volume
     ("Fowler, 344 F.3d at 1211"). "Id." and "supra" are skipped: they carry no volume or page."""
@@ -311,9 +314,15 @@ def extract(text):
         court = m.group(1).strip(" ,") if m else ""
         pin = c.metadata.pin_cite or ""
         pin_page = int(re.match(r"\D*(\d+)", pin).group(1)) if re.match(r"\D*(\d+)", pin) else None
-        page = c.groups.get("page") or ""
+        page, matched = c.groups.get("page") or "", c.matched_text()
+        moved = _AFTER_LINE_NUMBER.match(after) if not short and page.isdigit() and int(page) <= 28 else None
+        if moved:  # "140 S. Ct.  23 1721, 1723": 23 is a line number of pleading paper, 1721 the page
+            matched, page = matched[:matched.rfind(page)].rstrip() + " " + moved.group(1), moved.group(1)
+            end += moved.end()
+            pin = moved.group(2) or ""
+            pin_page = int(pin) if pin else None
         found.append({
-            "text": c.matched_text(),
+            "text": matched,
             "span": [start, end],
             "volume": int(c.groups["volume"]) if str(c.groups.get("volume", "")).isdigit() else None,
             "reporter": reporter,

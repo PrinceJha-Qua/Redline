@@ -21,8 +21,11 @@ OUT = ROOT / "data" / "reporters_all.json"
 FIXED_PREFIXES = {"us": "US", "f3d": "F3d", "f2d": "F2d"}
 # Reporters that may prove a citation FABRICATED. Each passed a false-alarm benchmark on 1,500+ real
 # citations to it with 0 Redline errors, every flag confirmed as the court's own typo by how the rest of
-# CAP cites that case (bench/results/false_alarms-<prefix>.json; review 2026-12-03). Others verify only.
-PROVES_SLUGS = {'ad2d', 'so3d', 'ad', 'ga-app', 'sw2d', 'f-supp-2d', 'us', 'f3d', 'sw3d', 'ad3d'}
+# CAP cites that case (bench/results/false_alarms-<prefix>.json; review 2026-12-03, F. Supp. 3d 2026-12-22). Others verify only.
+PROVES_SLUGS = {'ad2d', 'f-supp-3d', 'so3d', 'ad', 'ga-app', 'sw2d', 'f-supp-2d', 'us', 'f3d', 'sw3d', 'ad3d'}
+# Prefixes that may prove a fake in the volumes added from CourtListener (ingest/extend_store.py). Those page maps
+# are a different source, so each needs its own clean run: bench/results/false_alarms_modern.json.
+PROVES_MODERN = {"F4th", "F3d", "FSupp3d", "US", "So3d", "SW3d", "Cal5th", "CalApp5th"}
 
 # Disambiguate slugs whose CAP short_name strips to the same alphanumeric string.
 PREFIX_OVERRIDES = {

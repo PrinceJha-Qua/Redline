@@ -4,11 +4,13 @@
 """
 import csv
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "bench" / "results"
+sys.path.insert(0, str(ROOT))
 OUT = ROOT / "docs" / "BENCHMARK.md"
 TYPE_NAMES = {"non_existent_citation": "Non-existent citation", "case_name_mismatch": "Case name mismatch",
               "wrong_pincite": "Incorrect pin cite", "misquote": "Verbatim misquote",
@@ -273,6 +275,45 @@ def synthetic_section(w):
       "still verify on the citation alone: initials cannot prove a mismatch.\n")
 
 
+def modern_section(w):
+    """bench/false_alarms_modern.py: the volumes added from CourtListener."""
+    d = load("false_alarms_modern")
+    if not d:
+        return
+    from ingest.reporters_all import PROVES_MODERN
+    reps = d["reporters"]
+    on = {p: r for p, r in reps.items() if p in PROVES_MODERN}
+    cites, typos = sum(r["citations"] for r in on.values()), sum(r["court_typos"] for r in on.values())
+    now = [x["now"] for x in d["sanctioned"]]
+    w("## 8. 2020 to now\n")
+    w("The volumes added from CourtListener are a different source, so each reporter had to earn fake-proving again. "
+      "`bench/false_alarms_modern.py` checks citations judges wrote since 2020, in opinions held back from the data "
+      "(one in 20, chosen by id). Half of them were used to find mistakes. The other half was checked once, after the "
+      f"rules were fixed: {d['opinions']:,} opinions, and these are its numbers.\n")
+    w(f"- **Real citations called fabricated by mistake, in the {len(on)} reporters that now prove fakes: "
+      f"{sum(r['redline_errors'] for r in on.values())} of {cites:,}.** Redline flagged {typos} more, and each one is wrong as "
+      "the court wrote it: the case is one wrong digit away in CourtListener or in how other opinions cite it, or the "
+      "year is before the series began. Five needed a review by hand (`bench/modern_reviews.json`).")
+    w(f"- Reporters below 1,500 citations, or with any error, verify only. Most of the errors found "
+      "are state and Supreme Court pages that hold several short orders.")
+    w(f"- Of {len(now)} citations in these volumes that US courts found fabricated, Redline now proves {now.count('FABRICATED')} "
+      f"and leaves {now.count('UNVERIFIABLE')} for a check by hand. {now.count('VERIFIED')} verify: in those the case is real and the "
+      "court objected to something else, or the record gives no case name to compare. (These were seen while the rules were "
+      "being fixed, so they show what is possible; they are not a blind test.)\n")
+    w("| Reporter | Real citations | Verified | Court typos flagged | Redline errors | Proves fakes | Wrong page proved | Wrong name proved |")
+    w("|---|---:|---:|---:|---:|---|---:|---:|")
+    for p, r in sorted(reps.items(), key=lambda x: (x[0] not in on, -x[1]["citations"])):
+        def proved(kind):
+            k = r["fakes"][kind]
+            return pct(k.get("FABRICATED", 0), k["tested"])
+        w(f"| {r['reporter']} | {r['citations']:,} | {pct(r['verdicts'].get('VERIFIED', 0), r['citations'])} | {r['court_typos']} | "
+          f"{r['redline_errors']} | {'yes' if p in on else 'no'} | {proved('page')} | {proved('name')} |")
+    w("")
+    w("The last two columns change one detail of a citation that verified: the page (by up to 300), or the name, court and year "
+      "(to another case in the same opinion). They were measured with fake-proving switched on for every reporter. "
+      "A changed page often lands in a stretch no known case is certain to cover, and Redline then says so instead of guessing.\n")
+
+
 def load(name):
     p = RES / f"{name}.json"
     return json.loads(p.read_text()) if p.exists() else None
@@ -449,6 +490,7 @@ def main():
     agent_section(w)
     haiku_section(w)
     synthetic_section(w)
+    modern_section(w)
 
     w("## Adjudicated errors in the sources\n")
     w("A flag on one of these counts as correct only because the evidence shows the text really is wrong.\n")

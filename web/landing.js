@@ -14,7 +14,12 @@
 
   // ---- try it: the checker, in the hero ----------------------------------------------------
   const form = $("try"), box = $("try-text"), asof = $("try-asof"), out = $("try-out"), go = $("try-go");
-  let last = null, checks = 0;
+  let last = { text: box.value.trim(), as_of: null }, checks = 0;  // the citation the page opens on
+  const proof = window.REDLINE_PROOF;
+  // The pages around Varghese, as the committed store gives them (live below, when the store is reachable).
+  const VARGHESE = {"before": {"name": "United Steel v. Mine Safety & Health Admin.", "first_page": 1279, "last_page": 1291}, "on": [{"name": "J.D. v. Azar", "first_page": 1291, "last_page": 1349}], "after": {"name": "Philipp v. Fed. Republic of Ger.", "first_page": 1349, "last_page": 1359}};
+  const drawVarghese = (m) => document.querySelectorAll("[data-varghese-strip]").forEach((el) => (el.innerHTML = proof.strip(m, 1339)));
+  drawVarghese(VARGHESE);
 
   async function check() {
     const text = box.value.trim();
@@ -36,18 +41,25 @@
             ${c.status ? chip(STATUS_CHIP[c.status] || "v-ok", c.status) : ""}
             <span class="item-cite">${esc(c.text)}</span></div>
           ${c.name ? `<span class="item-name">${esc(c.name)}</span>` : ""}
+          ${c.page_case ? `<div class="tr-strip"></div>` : ""}
           <span class="item-reason">${esc(c.reason)}</span>
+          ${c.page_case && proof.link(c.page_case) ? `<span class="source"><a href="${esc(proof.link(c.page_case))}" target="_blank" rel="noopener">Read ${esc(c.page_case.name)} on CourtListener ↗</a></span>` : ""}
         </li>`).join("");
       out.innerHTML = `
         <div class="try-head"><span class="k">${s.citations} citation${s.citations === 1 ? "" : "s"} · ${ms} ms${d.as_of ? ` · as of ${esc(d.as_of)}` : ""}</span>
           <button type="button" class="btn ghost small" id="try-open">Open the full evidence →</button></div>
-        ${rows ? `<ol class="tr-list">${rows}</ol>` : `<p class="hint">No case citations found in that text. Try a full cite like <i>467 U.S. 837</i>.</p>`}`;
+        ${rows ? `<ol class="tr-list">${rows}</ol>` : `<p class="hint">No case citations found in that text. Try a full cite like <i>467 U.S. 837</i>.</p>`}
+        ${rows ? `<div class="try-rec"><button type="button" class="btn small" data-record>Get the proof record (PDF)</button><span class="hint" data-record-hint>Every answer, the real cases, and the queries to run it again.</span></div>` : ""}`;
       out.hidden = false;
       // Repairs follow the verdicts, one lookup at a time: the server answers one request at a time,
       // so a check made next never waits behind a queue of them.
       (async () => {
         for (const [i, c] of d.citations.entries()) {
           if (mine !== checks) return;
+          if (c.page_case) try {
+            const m = await proof.around(c), el = mine === checks && out.querySelector(`.tr[data-i="${i}"] .tr-strip`);
+            if (el) el.innerHTML = proof.strip(m, c.page);
+          } catch (_) { /* the sentence under it says the same thing in words */ }
           if (c.verdict !== "FABRICATED" || !c.name) continue;
           try {
             const g = await fetch(`api/suggest?name=${encodeURIComponent(c.name)}`).then((r) => r.json());
@@ -66,7 +78,16 @@
   }
   form.addEventListener("submit", (e) => { e.preventDefault(); check(); });
   box.addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); check(); } });
-  out.addEventListener("click", (e) => {
+  out.addEventListener("click", async (e) => {
+    const rec = e.target.closest("[data-record]");
+    if (rec) {
+      const said = out.querySelector("[data-record-hint]");
+      try {
+        const { name } = await proof.busy(rec, () => proof.save("api/record", { ...last, format: "pdf" }));
+        said.textContent = `Saved ${name}.`;
+      } catch (err) { said.textContent = err.message; }
+      return;
+    }
     if (!e.target.closest("#try-open") || !last) return;
     try { sessionStorage.setItem("redline:brief", JSON.stringify(last)); } catch (err) { /* private mode: the app opens on its demo */ }
     location.href = "app";
@@ -99,7 +120,7 @@
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((d) => {
       const c = d.citations[0];
-      if (c && c.verdict === "FABRICATED") { $("varghese").textContent = c.reason; $("live").classList.add("on"); }
+      if (c && c.verdict === "FABRICATED") { $("varghese").textContent = c.reason; $("live").classList.add("on"); if (c.page_case) return proof.around(c).then(drawVarghese); }
     }).catch(() => {});
 
   // The scale: the all-cases store's numbers from web/data/facts.json (written by scripts/site_facts.py),
@@ -125,7 +146,7 @@
   Promise.all([fetch("api/coverage").then((r) => (r.ok ? r.json() : Promise.reject())), facts.catch(() => ({}))]).then(([c, f]) => {
     if (c.hosted) {
       $("eyebrow").textContent = "Built on Relate by Neo4j · hosted demo · install it to run on your own machine";
-      $("lede-where").textContent = "here or on your own machine";
+      $("lede-where").textContent = "here or on their own machine";
       $("trust-where").textContent = "hosted demo: checked here, never stored";
     }
     const all = (f.all_cases || {}).cases;
@@ -275,7 +296,7 @@
   // Reporters CAP lists under the U.S. jurisdiction alone (data/reporters_all.json) count as federal.
   const FEDERAL = new Set(["Alaska Fed.", "B.R.", "B.T.A.", "C.C.P.A.", "C.M.A.", "Cl. Ct.", "Ct. Cl.", "Ct. Cust.",
     "Ct. Int'l Trade", "Cust. Ct.", "D. Haw.", "D.C.", "E.D. Pa.", "F.", "F. App'x", "F. Cas.", "F. Supp.", "F. Supp. 2d",
-    "F. Supp. 3d", "F.2d", "F.3d", "F.R.D.", "Fed. Cl.", "L. Ed. 2d", "M.J.", "N. Mar. I. Commw.", "P.R. Fed.", "S. Ct.",
+    "F. Supp. 3d", "F.2d", "F.3d", "F.4th", "F.R.D.", "Fed. Cl.", "L. Ed. 2d", "M.J.", "N. Mar. I. Commw.", "P.R. Fed.", "S. Ct.",
     "T.C.", "U.S.", "Vet. App."]);
   const isFederal = (r) => (r.jurisdiction ? r.jurisdiction === "federal" : FEDERAL.has(r.abbr));
   const SHOW = 30;

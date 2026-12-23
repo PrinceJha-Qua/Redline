@@ -11,6 +11,8 @@ dependencies = [
   "fastapi>=0.115",
   "uvicorn[standard]>=0.30",
   "mcp>=1.9,<2",
+  "fpdf2>=2.8.3",  # proof records as PDF
+  "pypdf>=6",  # reads the record back out of the PDF
 ]
 
 [project.scripts]
@@ -22,6 +24,9 @@ audit = ["pyarrow>=15"]
 
 [tool.setuptools]
 packages = ["redline", "ingest"]
+
+[tool.setuptools.package-data]
+redline = ["fonts/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -21,6 +21,7 @@
     <a class="nav" href="#upload">Upload</a>
     <a class="nav" href="/extension">Extension</a>
     <a class="nav" href="/#connect">Connect AI</a>
+    <a class="nav" href="/rerun">Rerun a record</a>
     <a class="nav" href="/replay">Sanctions replay</a>
     <a class="nav" href="https://github.com/PrinceJha-Qua/Redline">GitHub</a>
     <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false">☾</button>
@@ -59,7 +60,8 @@
       <p class="hint" id="up-hint">Get the file back with every citation marked up. Uses the “Filed in” year above when you set one.</p>
       <div class="up-out" id="up-out" aria-live="polite" hidden>
         <div class="summary" id="up-chips"></div>
-        <a class="btn" id="up-dl" href="#" download hidden>Download redlined brief</a>
+        <div class="row-btns"><a class="btn small" id="up-dl" href="#" download hidden>Download redlined brief</a>
+        <button class="ghost small" id="up-record" type="button">Proof record (PDF)</button></div>
       </div>
       <p class="warn" id="up-hosted" hidden>Hosted demo: your file is sent to this demo server and not stored. For client documents, run Redline locally.</p>
     </form>
@@ -88,6 +90,15 @@
       <h2 id="res-h">Citations</h2>
       <div class="summary" id="summary"></div>
     </div>
+    <div class="record" id="record" hidden>
+      <div class="record-text"><b>Proof record</b>
+        <span class="hint" id="record-hint">Every verdict, the real case on each cited page, and the queries to run it all again. Your brief's text is not in it.</span></div>
+      <div class="record-btns">
+        <button class="primary small" type="button" data-record="pdf">Download PDF</button>
+        <button class="ghost small" type="button" data-record="json">JSON</button>
+        <a class="nav" href="/rerun">Rerun a record</a>
+      </div>
+    </div>
     <ol class="list" id="list"></ol>
     <div class="empty" id="empty">
       <p>Each citation gets one of three verdicts.</p>
@@ -114,6 +125,7 @@
 </footer>
 
 <script src="/static/samples.js"></script>
+<script src="/static/proof.js"></script>
 <script src="/static/app.js"></script>
 <script src="/static/cursor.js"></script>
 </body>

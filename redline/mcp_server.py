@@ -17,8 +17,8 @@ _HOSTS = ["127.0.0.1", "127.0.0.1:*", "localhost", "localhost:*", "[::1]:*"] + \
 
 mcp = FastMCP("redline", stateless_http=True, json_response=True,
               transport_security=TransportSecuritySettings(allowed_hosts=_HOSTS),
-              instructions="A citation graph of every Supreme Court case (1754-2014) and every F.3d appeals "
-                           "case (1990-2019). Before citing a case from memory, call find_authority with the "
+              instructions="A citation graph of the Supreme Court (1754 to now), the federal appeals courts (F.3d and "
+                           "F.4th, 1990 to now), F. Supp. 3d and state reporters since about 2018. Before citing a case from memory, call find_authority with the "
                            "proposition: it returns real cases in the words of the courts that cited them. Call "
                            "check_citations on any text before relying on its citations; for a FABRICATED "
                            "citation, use its suggestions or drop it. UNVERIFIABLE means outside coverage, not "
