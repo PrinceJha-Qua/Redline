@@ -8,3 +8,4 @@ data/scratch/
 .pytest_cache/
 .DS_Store
 *.egg-info/
+data/opinions/local.sqlite*

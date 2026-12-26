@@ -22,7 +22,9 @@ mcp = FastMCP("redline", stateless_http=True, json_response=True,
                            "proposition: it returns real cases in the words of the courts that cited them. Call "
                            "check_citations on any text before relying on its citations; for a FABRICATED "
                            "citation, use its suggestions or drop it. UNVERIFIABLE means outside coverage, not "
-                           "fake. Never cite a case marked overruled; for caution, read what it stands on.")
+                           "fake. Never cite a case marked overruled; for caution, read what it stands on. "
+                           "check_citations also compares quotations with the opinions (`quotes`): correct any that "
+                           "is ALTERED, WRONG_CASE or NOT_FOUND before you keep it.")
 mcp.settings.streamable_http_path = "/"
 
 
@@ -31,7 +33,12 @@ def check_citations(text: str, as_of: str | None = None) -> dict:
     """Check every case citation in `text`. Returns a verdict per citation (VERIFIED, FABRICATED,
     UNVERIFIABLE), its status (good law, caution, overruled), the reason, what it stands on, and for a
     fabricated citation the real cases with that name (`suggestions`). `as_of` (a year or date, such as
-    the filing date) asks whether each case was good law then."""
+    the filing date) asks whether each case was good law then.
+
+    `quotes` compares each quotation credited to a case with the opinion's own words: MATCHES, ALTERED (the
+    passage is there but the words differ; `passage` is what the court wrote), WRONG_CASE (the words are in
+    another case the text cites), NOT_FOUND, or NOT_CHECKED (with the reason; never evidence of a fake). It does
+    not say whether the case supports the point."""
     result = service.check_text(text, as_of)
     for c in result["citations"]:
         c.pop("evidence", None)

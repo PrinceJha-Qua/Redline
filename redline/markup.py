@@ -16,7 +16,7 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
 from lxml import etree
 
-from . import service
+from . import quotes, service
 
 _XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 _AUTHOR = "Redline"
@@ -42,7 +42,9 @@ def _today_iso() -> str:
 
 
 def _comment_text(c: dict) -> str | None:
-    """Return the Redline comment string for a citation, or None for clean good-law citations."""
+    """Return the Redline comment string for a citation or quotation, or None when there is nothing to flag."""
+    if "differences" in c or c["verdict"] == "NOT_CHECKED":  # a quotation (redline/quotes.py)
+        return quotes.comment(c)
     verdict = c["verdict"]
     if verdict == "FABRICATED":
         parts = [f"Redline: FABRICATED. {c['reason']}"]
@@ -88,6 +90,16 @@ def _comment_text(c: dict) -> str | None:
         return f"Redline: VERIFIED (warning). {' '.join(warnings)}"
 
     return None
+
+
+def _in_order(result) -> list[dict]:
+    """Citations and quotations together, as they come in the text."""
+    return sorted(result["citations"] + result["quotes"], key=lambda c: c["span"][0])
+
+
+def _count_quotes(summary: dict, result: dict) -> None:
+    summary["quotes"] += result["quote_summary"]["quotes"]
+    summary["quotes_flagged"] += sum(q["verdict"] in quotes.FLAGGED for q in result["quotes"])
 
 
 def _display_span(para_text: str, local_start: int, local_end: int, cite: dict) -> tuple[int, int]:
@@ -342,6 +354,8 @@ def markup_docx(data: bytes, as_of=None) -> tuple[bytes, dict]:
         "caution": 0,
         "comments": 0,
         "tracked_changes": 0,
+        "quotes": 0,
+        "quotes_flagged": 0,
         "deletions": 0,
         "insertions": 0,
     }
@@ -354,9 +368,10 @@ def markup_docx(data: bytes, as_of=None) -> tuple[bytes, dict]:
         s = res["summary"]
         for k in ("citations", "verified", "fabricated", "unverifiable", "overruled", "caution"):
             summary[k] += s[k]
+        _count_quotes(summary, res)
 
         p_idx = 0
-        for c in res["citations"]:
+        for c in _in_order(res):
             g_start, g_end = c["span"]
             while p_idx < len(chunk) and chunk[p_idx]["end"] < g_start:
                 p_idx += 1
@@ -475,10 +490,13 @@ def markup_docx(data: bytes, as_of=None) -> tuple[bytes, dict]:
 
 def _check_chunked(text: str, as_of=None) -> tuple[list[dict], dict]:
     """Run service.check_text across text, splitting at paragraph boundaries if > MAX_TEXT."""
-    summary = {"citations": 0, "verified": 0, "fabricated": 0, "unverifiable": 0, "overruled": 0, "caution": 0}
+    counted = ("citations", "verified", "fabricated", "unverifiable", "overruled", "caution")
+    summary = {**dict.fromkeys(counted, 0), "quotes": 0, "quotes_flagged": 0}
     if len(text) <= service.MAX_TEXT:
         res = service.check_text(text, as_of=as_of, suggest=True)
-        return res["citations"], res["summary"]
+        summary.update(res["summary"])
+        _count_quotes(summary, res)
+        return _in_order(res), summary
 
     citations: list[dict] = []
     pos = 0
@@ -491,9 +509,10 @@ def _check_chunked(text: str, as_of=None) -> tuple[list[dict], dict]:
                 end = cut + 2
         chunk = text[pos:end]
         res = service.check_text(chunk, as_of=as_of, suggest=True)
-        for k in summary:
+        for k in counted:
             summary[k] += res["summary"][k]
-        for c in res["citations"]:
+        _count_quotes(summary, res)
+        for c in _in_order(res):
             a, b = c["span"]
             citations.append({**c, "span": [a + pos, b + pos]})
         pos = end
@@ -551,7 +570,7 @@ def markup_txt(text: str, as_of=None) -> tuple[str, dict]:
         if ctext is None:
             continue
         line_no = text.count("\n", 0, c["span"][0]) + 1
-        verdict = c["verdict"] if c["verdict"] != "VERIFIED" else f"VERIFIED ({c.get('status') or 'warning'})"
+        verdict = c["verdict"].replace("_", " ") if c["verdict"] != "VERIFIED" else f"VERIFIED ({c.get('status') or 'warning'})"
         clean_reason = " ".join(ctext.split())
         lines.append(f"{len(lines) + 1}. line {line_no} | {verdict} | {c['text']} | {clean_reason}")
 

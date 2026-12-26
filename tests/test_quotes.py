@@ -1,0 +1,186 @@
+"""Quote checking: which case a quotation belongs to, and whether its words are in the opinion."""
+import io
+import json
+
+import docx
+import pytest
+
+from ingest import opinions as ingest_opinions
+from redline import cli, markup, quotes, service
+from redline.opinions import Shelf
+
+TWOMBLY = "Bell Atlantic Corp. v. Twombly, 550 U.S. 544"
+IQBAL = "Ashcroft v. Iqbal, 556 U.S. 662"
+THREADBARE = "Threadbare recitals of the elements of a cause of action, supported by mere conclusory statements, do not suffice."
+
+
+def check(text):
+    return service.check_text(text, suggest=False)["quotes"]
+
+
+def one(text):
+    found = check(text)
+    assert len(found) == 1, found
+    return found[0]
+
+
+@pytest.mark.parametrize("quote", [
+    THREADBARE,
+    "[t]hreadbare recitals of the elements of a cause of action . . . do not suffice",
+    "Threadbare recitals of [each element], supported by mere conclusory statements, do not suffice",
+    "threadbare recital[s] of the elements of a cause of action, supported by mere conclusory\nstatements, do not suffice",
+])
+def test_words_in_the_opinion_match(quote):
+    q = one(f"The rule is settled. “{quote}” {IQBAL}, 678 (2009).")
+    assert (q["verdict"], q["page"], q["case"]["id"]) == ("MATCHES", 678, "US:556:662")
+    assert q["differences"] == [] and q["notes"] == [] and len(q["source"]["sha256"]) == 64
+
+
+@pytest.mark.parametrize("quote, brief, opinion", [
+    (THREADBARE.replace("do not", "do"), "", "not"),
+    (THREADBARE.replace("mere", "merely"), "merely", "mere"),
+    (THREADBARE.replace("conclusory statements", "conclusory legal statements"), "legal", ""),
+])
+def test_an_unmarked_change_is_altered(quote, brief, opinion):
+    q = one(f"“{quote}” {IQBAL}, 678 (2009).")
+    assert q["verdict"] == "ALTERED"
+    assert [(d["brief"], d["opinion"]) for d in q["differences"]] == [(brief, opinion)]
+    assert "do not suffice" in q["passage"]
+
+
+def test_words_from_another_cited_case():
+    text = ("“against a party who fails to make a showing sufficient to establish the existence of an element essential to that "
+            "party's case.” Anderson v. Liberty Lobby, Inc., 477 U.S. 242, 248 (1986). See Celotex Corp. v. Catrett, 477 U.S. 317 (1986).")
+    q = one(text)
+    assert q["verdict"] == "WRONG_CASE" and q["case"]["id"] == "US:477:317" and q["page"] == 322
+
+
+def test_invented_words_are_not_found():
+    q = one(f"“A plaintiff need only allege sympathy to survive a motion to dismiss.” {TWOMBLY}, 570 (2007).")
+    assert q["verdict"] == "NOT_FOUND" and q["page"] is None and q["differences"] == []
+
+
+@pytest.mark.parametrize("text, code", [
+    ("“Tolling follows the flag of the carrier.” Varghese v. China Southern Airlines Co., 925 F.3d 1339 (11th Cir. 2019).", "fabricated_citation"),
+    ("“Care may not be denied to any minor in custody.” J.D. v. Azar, 925 F.3d 1291, 1300 (D.C. Cir. 2019).", "no_text"),
+    (f"“wholly fanciful pleading” {TWOMBLY}, 570 (2007).", "too_short"),
+    # the witness's words, and the case only supports the point
+    (f"The expert acknowledged that “nobody had read the complaint before it was filed.” See {TWOMBLY}, 570 (2007).", "unclear_source"),
+])
+def test_no_accusation_without_certainty(text, code):
+    q = one(text)
+    assert (q["verdict"], q["reason_code"]) == ("NOT_CHECKED", code)
+
+
+@pytest.mark.parametrize("text", [
+    "The Act reaches “any person who willfully takes a protected species at sea.” 16 U.S.C. § 1372. " + TWOMBLY + " (2007) is not to the contrary.",
+    "The so-called “plausibility” standard is familiar.",
+    "He said “I never read any of the pleadings in this case.” (Compl. ¶ 4.)",
+])
+def test_quotations_of_other_things_are_left_alone(text):
+    assert check(text) == []
+
+
+def test_id_means_the_citing_case_not_the_quoted_one():
+    """After "Iqbal (quoting Twombly)", "Id." is Iqbal."""
+    text = f"A claim must be plausible. {IQBAL}, 678 (2009) (quoting {TWOMBLY}, 570 (2007)). “{THREADBARE}” Id."
+    assert one(text)["case"]["id"] == "US:556:662"
+    text = f"See {TWOMBLY}, 555 (2007). “Our cases have never said anything of the kind before today.” Id. at 912."
+    assert check(text) == []  # Twombly ends on page 597
+
+
+def test_a_parenthetical_quotes_the_case_before_it():
+    text = f"See {IQBAL}, 678 (2009) (“{THREADBARE}”); {TWOMBLY}, 555 (2007)."
+    assert (one(text)["verdict"], one(text)["case"]["id"]) == ("MATCHES", "US:556:662")
+
+
+def test_history_and_string_cites_are_not_accused():
+    history = f"Doe v. Roe, 12 F. Supp. 9999 (1930), overruled by {TWOMBLY} (2007) (“the moon is made entirely of green cheese”)."
+    assert all(q["verdict"] == "NOT_CHECKED" for q in check(history))
+    either = f"“{THREADBARE}” {TWOMBLY}, 555 (2007); {IQBAL}, 678 (2009)."
+    assert (one(either)["verdict"], one(either)["case"]["id"]) == ("MATCHES", "US:556:662")
+
+
+def test_notes_on_the_page_and_a_dissent():
+    q = one(f"“{THREADBARE}” {IQBAL}, 670 (2009).")
+    assert q["verdict"] == "MATCHES" and q["notes"] == ["The brief points to page 670; the words are on page 678."]
+    dissent = next(p for p in Shelf().get("US:550:544")["parts"] if p["type"] == "dissent")
+    words = next(s for s in dissent["text"].split(". ") if 12 < len(s.split()) < 30 and s.isascii() and '"' not in s and not any(c < " " for c in s))
+    said = f"“{words}.” {TWOMBLY}, 575 (2007)"
+    assert any("dissent" in n for n in one(said + ".")["notes"])
+    assert not any("dissent" in n for n in one(said + " (Stevens, J., dissenting).")["notes"])
+
+
+def test_a_stray_quotation_mark_does_not_turn_the_brief_inside_out():
+    text = f'The 6" pipe burst.\n\n"{THREADBARE}" {IQBAL}, 678 (2009).'
+    assert one(text)["verdict"] == "MATCHES"
+
+
+def test_an_ordinary_word_is_never_excused_as_a_scanning_error():
+    shelf = Shelf()
+    assert quotes._misread("the", "tbe", shelf)
+    for a, b in (("now", "not"), ("applicable", "inapplicable"), ("moral", "amoral"), ("may", "must")):
+        assert not quotes._misread(a, b, shelf), (a, b)
+
+
+def test_word_markup_comments_on_the_quotation():
+    d = docx.Document()
+    d.add_paragraph(f"“{THREADBARE.replace('do not', 'do')}” {IQBAL}, 678 (2009).")
+    buf = io.BytesIO()
+    d.save(buf)
+    out, summary = markup.markup_docx(buf.getvalue())
+    assert (summary["quotes"], summary["quotes_flagged"], summary["comments"], summary["tracked_changes"]) == (1, 1, 1, 0)
+    marked = docx.Document(io.BytesIO(out))
+    assert "QUOTATION ALTERED" in next(iter(marked.comments)).text
+    assert marked.paragraphs[0].text == d.paragraphs[0].text  # commented, never rewritten
+
+
+def test_command_line_exit_code_and_missing_text(tmp_path, capsys):
+    brief = tmp_path / "b.txt"
+    brief.write_text(f"“{THREADBARE.replace('do not', 'do')}” {IQBAL}, 678 (2009).\n\n“Care may not be denied to any minor.” J.D. v. Azar, 925 F.3d 1291 (D.C. Cir. 2019).")
+    with pytest.raises(SystemExit) as e:
+        cli.main(["check", str(brief)])
+    out = capsys.readouterr().out
+    assert e.value.code == 1 and "ALTERED" in out and "redline opinions add F3d:925" in out
+
+
+def test_api_returns_quotes(client):
+    r = client.post("/api/check", json={"text": f"“{THREADBARE}” {IQBAL}, 678 (2009)."}).json()
+    assert r["quote_summary"]["matches"] == 1 and r["quotes"][0]["citation"] == 0
+
+
+# ---- the shelf ---------------------------------------------------------------------------------------------------
+
+HTML = """<section class="casebody" data-firstpage="10" data-lastpage="12"><section class="head-matter"><p class="parties">A v. B</p></section>
+<article class="opinion" data-type="majority"><p class="author">Justice Roe</p><p>The rule<a class="footnotemark" href="#footnote_1_1">1</a> is
+<a class="page-label" data-label="11" data-citation-index="1">*11</a>plain, see <a class="citation" href="/us/1/0001-01">1 U.S. 1</a>, and it holds.</p>
+<aside class="footnote" data-label="1" id="footnote_1_1"><a href="#ref_footnote_1_1">1</a><p>A note.</p></aside></article>
+<article class="opinion" data-type="dissent"><p>I <a class="page-label" data-label="12" data-citation-index="1">*12</a>dissent.</p></article></section>"""
+
+
+def test_parsing_keeps_pages_notes_and_who_wrote_what():
+    head, majority, dissent = ingest_opinions.parse(HTML)
+    assert (head["type"], majority["type"], dissent["type"]) == ("head", "majority", "dissent")
+    assert "The rule is" in " ".join(majority["text"].split()) and "\x0111\x02plain" in majority["text"]
+    assert majority["notes"] == [{"label": "1", "page": 10, "text": "A note."}]
+    assert majority["author"] == "Justice Roe" and dissent["first_page"] == 11
+
+
+def test_a_volume_is_added_once_and_used_at_once(tmp_path, monkeypatch):
+    monkeypatch.setenv("REDLINE_OPINIONS", str(tmp_path))
+    text = "“Care may not be denied to any minor.” J.D. v. Azar, 925 F.3d 1291 (D.C. Cir. 2019)."
+    assert one(text)["volume"] == "F3d:925"
+    part = {"type": "majority", "author": "", "first_page": 1291, "text": "Care may not be denied to any minor.", "notes": []}
+    asked = []
+    monkeypatch.setattr(ingest_opinions, "volume", lambda key: asked.append(key) or [("F3d:925:1291", "https://static.case.law/x", [part])])
+    said = []
+    assert ingest_opinions.add(["F3d:925"], say=said.append) == 0
+    assert ingest_opinions.add(["F3d:925"], say=said.append) == 0
+    assert asked == ["F3d:925"] and said[-1].endswith("already here")
+    assert one(text)["verdict"] == "MATCHES"
+
+
+def test_proof_records_do_not_hold_quotations():
+    """A record promises not to contain the brief, and a misquotation is the brief's own words."""
+    record = service.make_record(f"“{THREADBARE.replace('do not', 'do')}” {IQBAL}, 678 (2009).")
+    assert "hreadbare" not in json.dumps(record)
