@@ -58,7 +58,7 @@ rules were being written. Courts quote carefully, so nearly all should match.
 - **The 6 NOT_FOUND, read by hand:** four are right (in three the words are not the Supreme Court's, one is the
   court's own description in quotation marks). One quotes a syllabus our source lacks. One is Redline's mistake: words
   from a statute, credited to the case cited after them.
-- **ALTERED:** a sample of 40 was read. Most are small slips by the court ("the" for "a", a dropped word) or scanning errors in
+- **ALTERED:** the differences in a sample of 40 were read, not each full passage. Most are small slips by the court ("the" for "a", a dropped word) or scanning errors in
   the citing opinion, which a typed brief would not have. This is a sample, not a full review.
 - **One word changed on purpose** in each matching quotation of eight words or more: 2,738 of 2,780 changes caught (98.5%). The 42 missed
   sit next to a bracket or ellipsis, which already tells the reader that words changed there.
