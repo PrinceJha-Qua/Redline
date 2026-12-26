@@ -19,8 +19,14 @@ description: Check every case citation in a brief, memo or draft with Redline be
      not evidence of a fake; tell the user it was not checked and needs checking by hand.
    - When you need authority for a proposition, call `find_authority` instead of citing from memory:
      it returns real cases described in the words of the courts that cited them.
-3. Run `check_citations` again on the revised text, and report the summary line to the user.
-4. If the user wants something to keep or show, run `redline record <brief>` in a shell. It writes a PDF that
+3. Act on `quotes`, the quotations compared with the opinions:
+   - **ALTERED**: replace the quotation with the court's words (`passage`), or mark the change with brackets or an ellipsis.
+   - **WRONG_CASE**: credit it to the case Redline names, after checking that the case fits the point.
+   - **NOT_FOUND**: remove the quotation marks or the quotation. Never reword it until it passes.
+   - **NOT_CHECKED**: say so, with the reason. It is not evidence of a fake.
+   - Read `notes`: a wrong page, or words from a dissent. A quotation that MATCHES may still not support the point.
+4. Run `check_citations` again on the revised text, and report the summary line to the user.
+5. If the user wants something to keep or show, run `redline record <brief>` in a shell. It writes a PDF that
    names the real case on each cited page and can be checked with `redline rerun`. It is not a certification.
 
 Never describe a citation as verified unless Redline returned VERIFIED for it.

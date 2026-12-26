@@ -1,4 +1,4 @@
-"""redline check brief.txt | redline record brief.docx | redline rerun record.pdf | redline query "MATCH ..." | redline serve | redline mcp"""
+"""redline check brief.txt | redline opinions add F3d:925 | redline record brief.docx | redline rerun record.pdf | redline query "MATCH ..." | redline serve | redline mcp"""
 import argparse
 import json
 import sys
@@ -6,6 +6,54 @@ import sys
 COLOURS = {"VERIFIED": "\033[32m", "FABRICATED": "\033[31m", "UNVERIFIABLE": "\033[33m"}
 STATUS = {"overruled": "\033[31m", "overruled in part": "\033[31m", "caution": "\033[33m", "good law": "\033[32m"}
 RESET = "\033[0m"
+QUOTES = {"MATCHES": "\033[32m", "ALTERED": "\033[31m", "WRONG_CASE": "\033[31m", "NOT_FOUND": "\033[31m", "NOT_CHECKED": "\033[33m"}
+
+
+def _short(text, most=90):
+    text = " ".join(text.split())
+    return text if len(text) <= most else text[:most - 1].rstrip() + "…"
+
+
+def _print_quotes(result, on):
+    """The quotations credited to a case, then how to get the opinions that are not on this machine."""
+    from .quotes import summary_line
+    quotes, missing = result["quotes"], []
+    if quotes:
+        print("\nQuotations")
+    for q in quotes:
+        if q.get("volume"):
+            missing.append(q["volume"])
+            continue
+        print(f"{_paint(format(q['verdict'].replace('_', ' '), '<12'), QUOTES[q['verdict']], on)} “{_short(q['text'])}”")
+        print(f"             {q['reason']}")
+        for n in q.get("notes") or []:
+            print(f"             ! {n}")
+    if quotes:
+        print(f"\n{summary_line(result['quote_summary'])}")
+    if missing:
+        volumes = sorted(set(missing))
+        print(f"{len(missing)} not checked because the opinion's text is not on this machine. To get it (downloads whole volumes "
+              f"from static.case.law):\n  redline opinions add {' '.join(volumes[:12])}{' ...' if len(volumes) > 12 else ''}")
+
+
+def cmd_opinions(args):
+    """Download the text of whole volumes, so quotations from them can be checked."""
+    from pathlib import Path
+    from ingest.opinions import add
+    from . import markup, service
+    keys = list(args.volumes)
+    if args.brief:
+        text = markup.read_brief(Path(args.brief).read_bytes(), args.brief)
+        keys += [q["volume"] for part in _parts(text) for q in service.check_text(part, suggest=False)["quotes"] if q.get("volume")]
+    if not keys:
+        print("Nothing to add: name volumes such as F3d:925, or use --brief with a brief whose quotations need them.")
+        return 0
+    return 1 if add(sorted(set(keys))) else 0
+
+
+def _parts(text):
+    from .record import chunks
+    return chunks(text)
 
 
 def _paint(text, colour, on):
@@ -18,7 +66,7 @@ def cmd_check(args):
     result = service.check_text(text, args.as_of)
     if args.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
-        return 1 if result["summary"]["fabricated"] else 0
+        return _verdict(result)
     on = sys.stdout.isatty() and not args.no_colour
     for c in result["citations"]:
         verdict = _paint(f"{c['verdict']:<12}", COLOURS.get(c["verdict"]), on)
@@ -36,7 +84,13 @@ def cmd_check(args):
     s = result["summary"]
     print(f"\n{s['citations']} citations: {s['verified']} verified ({s['overruled']} overruled, {s['caution']} caution), "
           f"{s['fabricated']} fabricated, {s['unverifiable']} unverifiable")
-    return 1 if s["fabricated"] else 0
+    _print_quotes(result, on)
+    return _verdict(result)
+
+
+def _verdict(result):
+    q = result["quote_summary"]
+    return 1 if result["summary"]["fabricated"] or q["altered"] or q["wrong_case"] or q["not_found"] else 0
 
 
 def cmd_authority(args):
@@ -105,7 +159,7 @@ def cmd_markup(args):
     print(
         f"{out}: {summary['citations']} citations "
         f"({summary['verified']} verified, {summary['fabricated']} fabricated, {summary['unverifiable']} unverifiable), "
-        f"{summary['comments']} comments, {summary['tracked_changes']} tracked changes"
+        f"{summary['quotes_flagged']} of {summary['quotes']} quotations flagged, {summary['comments']} comments, {summary['tracked_changes']} tracked changes"
     )
     return 0
 
@@ -182,7 +236,7 @@ def cmd_rerun(args):
 def main(argv=None):
     p = argparse.ArgumentParser(prog="redline", description="Catch fabricated and overruled case citations.")
     sub = p.add_subparsers(dest="cmd", required=True)
-    c = sub.add_parser("check", help="check the citations in a file (or - for stdin); exits 1 if any are fabricated")
+    c = sub.add_parser("check", help="check the citations and quotations in a file (or - for stdin); exits 1 if any is wrong")
     c.add_argument("file")
     c.add_argument("--json", action="store_true")
     c.add_argument("--no-colour", action="store_true")
@@ -209,6 +263,12 @@ def main(argv=None):
     s.set_defaults(fn=cmd_serve)
     m = sub.add_parser("mcp", help="MCP server over stdio")
     m.set_defaults(fn=cmd_mcp)
+    op = sub.add_parser("opinions", help="put the text of opinions on this machine, to check quotations from them")
+    op_sub = op.add_subparsers(dest="action", required=True)
+    oa = op_sub.add_parser("add", help="download whole volumes from the Caselaw Access Project (static.case.law)")
+    oa.add_argument("volumes", nargs="*", help="volumes such as F3d:925 US:550")
+    oa.add_argument("--brief", help="every volume this brief quotes from; only the volume numbers are sent")
+    oa.set_defaults(fn=cmd_opinions)
     mk = sub.add_parser("markup", help="mark up a .docx, .md or .txt brief with tracked changes and comments")
     mk.add_argument("file")
     mk.add_argument("-o", "--out", help="output file path (default: <name>.redline.<ext>)")

@@ -353,3 +353,15 @@ details.cypher pre { margin: 0; padding: 4px 14px 14px; font: 12.5px/1.6 var(--m
 .rl-ink { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2147483646; pointer-events: none; mix-blend-mode: multiply; opacity: .7; }
 [data-theme="dark"] .rl-ink { mix-blend-mode: screen; opacity: .6; }
 @media print { .rl-pen, .rl-ink { display: none !important; } }
+
+/* ---- quotations: the words are checked, not the citation, so they carry a dotted line, not a block of colour ---- */
+.cite.quoted { background: none; box-shadow: none; border: 0; border-radius: 0; padding: 0; color: inherit; font-weight: inherit; text-decoration: underline dotted 2px var(--grey); text-underline-offset: 4px; }
+.cite.quoted.ok { text-decoration-color: var(--green); }
+.cite.quoted.cau { text-decoration-color: var(--amber); }
+.cite.quoted.fab { text-decoration: underline wavy 1.5px var(--red); }
+.cite.quoted.sel { background: var(--amber-soft); }
+.list .k { margin-top: 8px; }
+.quote { margin: 0; padding: 10px 14px; border: 2px solid var(--line); border-radius: 8px; background: var(--input); font: 15.5px/1.5 var(--serif); overflow-wrap: anywhere; }
+.diff { background: var(--red-soft); color: var(--ink); border-bottom: 2.5px solid var(--red); font-weight: 700; padding: 0 2px; }
+.unchecked > summary { cursor: pointer; font-weight: 700; font-size: 14px; padding: 6px 2px; }
+.cmd { margin: 0; padding: 10px 12px; border: 2px solid var(--line); border-radius: 8px; background: var(--input); font: 13px/1.4 var(--mono); overflow-x: auto; }

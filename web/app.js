@@ -21,6 +21,10 @@
   }
   const VERDICT_CHIP = { FABRICATED: "v-fab", VERIFIED: "v-ok", UNVERIFIABLE: "v-unk" };
   const STATUS_CHIP = { overruled: "s-ovr", "overruled in part": "s-ovr", caution: "s-cau", "good law": "s-good" };
+  const QUOTE = {  // how each answer about a quotation looks: [colour class, chip class, words]
+    MATCHES: ["ok", "v-ok", "quote matches"], ALTERED: ["fab", "v-fab", "quote altered"], WRONG_CASE: ["fab", "v-fab", "quote from another case"],
+    NOT_FOUND: ["fab", "v-fab", "quote not found"], NOT_CHECKED: ["unk", "v-unk", "quote not checked"] };
+  const quoteKind = (q) => (q.verdict === "MATCHES" && (q.notes || []).length ? "cau" : QUOTE[q.verdict][0]);
   const chip = (cls, label) => `<span class="chip ${cls}">${esc(label)}</span>`;
 
   // ---- store line -------------------------------------------------------------------------
@@ -65,11 +69,13 @@
       if (!r.ok) throw new Error(data.detail || `The check failed (${r.status}).`);
       result = { text: body, ...data };
       const ms = Math.round(performance.now() - started);
-      hint.textContent = `Checked ${data.summary.citations} citation${data.summary.citations === 1 ? "" : "s"} in ${ms} ms, on this machine` +
+      hint.textContent = `Checked ${data.summary.citations} citation${data.summary.citations === 1 ? "" : "s"}${data.quotes.length ? ` and ${data.quotes.length} quotation${data.quotes.length === 1 ? "" : "s"}` : ""} in ${ms} ms, on this machine` +
         (data.as_of ? `, as of ${data.as_of}.` : ".");
       render();
       const first = data.citations.findIndex((c) => kind(c) === "fab");
-      select(first >= 0 ? first : (data.citations.length ? 0 : -1));
+      const badQuote = data.quotes.findIndex((q) => quoteKind(q) === "fab");
+      if (first < 0 && badQuote >= 0) selectQuote(badQuote);
+      else select(first >= 0 ? first : (data.citations.length ? 0 : -1));
       repairs(result, mine);
     } catch (e) {
       hint.textContent = e.message || "The check failed. Is the server running?";
@@ -100,24 +106,29 @@
   }
 
   function render() {
-    const s = result.summary;
+    const s = result.summary, qs = result.quote_summary, wrong = qs.altered + qs.wrong_case + qs.not_found;
     summary.innerHTML = [
       s.fabricated ? chip("v-fab", `${s.fabricated} fabricated`) : "",
       s.overruled ? chip("s-ovr", `${s.overruled} overruled`) : "",
       s.caution ? chip("s-cau", `${s.caution} caution`) : "",
       chip("v-ok", `${s.verified} verified`),
       s.unverifiable ? chip("v-unk", `${s.unverifiable} unverifiable`) : "",
+      wrong ? chip("v-fab", `${wrong} quote${wrong === 1 ? "" : "s"} wrong`) : "",
+      qs.matches ? chip("v-ok", `${qs.matches} quote${qs.matches === 1 ? "" : "s"} match${qs.matches === 1 ? "es" : ""}`) : "",
     ].join("");
 
-    // the document with each citation marked in place
+    // the document with each citation and quotation marked in place
     let html = "", at = 0;
-    result.citations.forEach((c, i) => {
-      const [a, b] = c.span;
-      if (a < at) return;
+    const marks = result.citations.map((c, i) => ({ span: c.span, cls: `cite ${kind(c)}`, at: `data-i="${i}"`, says: `${c.text}: ${c.verdict.toLowerCase()}` }))
+      .concat(result.quotes.map((q, i) => ({ span: q.span, cls: `cite quoted ${quoteKind(q)}`, at: `data-q="${i}"`, says: QUOTE[q.verdict][2] })))
+      .sort((x, y) => x.span[0] - y.span[0]);
+    for (const m of marks) {
+      const [a, b] = m.span;
+      if (a < at) continue;
       html += esc(result.text.slice(at, a)) +
-        `<span class="cite ${kind(c)}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.text)}: ${esc(c.verdict.toLowerCase())}">${esc(result.text.slice(a, b))}</span>`;
+        `<span class="${m.cls}" ${m.at} tabindex="0" role="button" aria-label="${esc(m.says)}">${esc(result.text.slice(a, b))}</span>`;
       at = b;
-    });
+    }
     doc.innerHTML = html + esc(result.text.slice(at));
     text.hidden = true; doc.hidden = false; editBtn.hidden = false;
 
@@ -128,24 +139,75 @@
           <span class="item-cite">${esc(c.text)}</span></span>
         ${c.name ? `<span class="item-name">${esc(c.name)}</span>` : ""}
         <span class="item-reason">${esc(c.reason)}</span>
-      </button></li>`).join("");
+      </button></li>`).join("") + quoteItems();
     empty.hidden = result.citations.length > 0;
     recordBar.hidden = !result.citations.length;
     if (!result.citations.length) empty.querySelector("p").textContent = "No case citations found in this text.";
   }
 
-  function select(i) {
-    selected = i;
+  // The quotations, wrong ones first; those Redline could not check are folded away.
+  function quoteItems() {
+    const order = { fab: 0, cau: 1, ok: 2 };
+    const all = result.quotes.map((q, i) => ({ q, i })), checked = all.filter((x) => x.q.verdict !== "NOT_CHECKED")
+      .sort((x, y) => order[quoteKind(x.q)] - order[quoteKind(y.q)]);
+    const rest = all.filter((x) => x.q.verdict === "NOT_CHECKED");
+    const item = ({ q, i }) => `
+      <li><button class="item ${quoteKind(q)}" data-q="${i}" type="button">
+        <span class="item-top">${chip(QUOTE[q.verdict][1], QUOTE[q.verdict][2])}</span>
+        <span class="item-name">“${esc(q.text.trim())}”</span>
+        <span class="item-reason">${esc([q.reason].concat(q.notes || []).join(" "))}</span>
+      </button></li>`;
+    return (checked.length ? `<li class="k">Quotations, compared with the opinions</li>${checked.map(item).join("")}` : "") +
+      (rest.length ? `<li><details class="unchecked"><summary>${rest.length} quotation${rest.length === 1 ? "" : "s"} not checked</summary><ol class="list">${rest.map(item).join("")}</ol></details></li>` : "");
+  }
+
+  function mark(attr, i) {
     document.querySelectorAll(".cite.sel, .item.sel").forEach((el) => el.classList.remove("sel"));
     if (i < 0) { detail.hidden = true; return; }
-    document.querySelectorAll(`[data-i="${i}"]`).forEach((el) => el.classList.add("sel"));
-    const span = doc.querySelector(`.cite[data-i="${i}"]`);
+    document.querySelectorAll(`[${attr}="${i}"]`).forEach((el) => el.classList.add("sel"));
+    const span = doc.querySelector(`.cite[${attr}="${i}"]`);
     if (span) {  // scroll the brief pane only, never the page
       const top = span.offsetTop, bottom = top + span.offsetHeight;
       if (top < doc.scrollTop || bottom > doc.scrollTop + doc.clientHeight)
         doc.scrollTo({ top: Math.max(0, top - doc.clientHeight / 3), behavior: "smooth" });
     }
-    showDetail(result.citations[i]);
+  }
+
+  function select(i) {
+    selected = i;
+    mark("data-i", i);
+    if (i >= 0) showDetail(result.citations[i]);
+  }
+
+  function selectQuote(i) {
+    selected = -1;
+    mark("data-q", i);
+    showQuote(result.quotes[i]);
+  }
+
+  // The brief's words above the court's, with every difference marked in both.
+  function showQuote(q) {
+    const strike = (text, words) => {
+      let html = "", rest = text;
+      for (const w of words.filter(Boolean)) {
+        const at = rest.indexOf(w);
+        if (at < 0) continue;
+        html += esc(rest.slice(0, at)) + `<mark class="diff">${esc(w)}</mark>`;
+        rest = rest.slice(at + w.length);
+      }
+      return html + esc(rest);
+    };
+    const d = q.differences || [], parts = [`<div class="item-top">${chip(QUOTE[q.verdict][1], QUOTE[q.verdict][2])}</div>`, `<p class="reason">${esc(q.reason)}</p>`];
+    for (const n of q.notes || []) parts.push(`<p class="warn">${esc(n)}</p>`);
+    const flat = q.text.trim().replace(/\s+/g, " ");
+    parts.push(`<div class="k">The brief</div><blockquote class="quote">${strike(flat, d.map((x) => x.brief))}</blockquote>`);
+    if (q.passage) parts.push(`<div class="k">${q.verdict === "NOT_FOUND" ? "The closest passage in the opinion" : `The opinion${q.page ? `, page ${esc(q.page)}` : ""}`}</div>
+      <blockquote class="quote">${strike(q.passage, d.map((x) => x.opinion))}</blockquote>`);
+    if (q.source) parts.push(`<p class="source"><a href="${esc(q.source.url)}" target="_blank" rel="noopener">Read ${esc(q.case.name)} at the Caselaw Access Project ↗</a></p>`);
+    if (q.volume) parts.push(`<p class="hint">To check quotations from this volume, run this where Redline is installed:</p><pre class="cmd">redline opinions add ${esc(q.volume)}</pre>`);
+    parts.push(`<p class="hint">A word-for-word comparison. Capitals and punctuation are not compared, and it does not say whether the case supports the point.</p>`);
+    detailBody.innerHTML = parts.join("");
+    detail.hidden = false;
   }
 
   // ---- evidence ---------------------------------------------------------------------------
@@ -284,8 +346,9 @@
   });
   text.addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") run(); });
   const pick = (e) => {
-    const el = e.target.closest("[data-i]");
-    if (el) select(Number(el.dataset.i));
+    const el = e.target.closest("[data-i], [data-q]");
+    if (el && el.dataset.q) selectQuote(Number(el.dataset.q));
+    else if (el) select(Number(el.dataset.i));
   };
   doc.addEventListener("click", pick);
   doc.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e); } });

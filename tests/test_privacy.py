@@ -47,7 +47,8 @@ def _docx(text):
 
 
 def test_checking_marking_up_and_researching_make_no_network_connection(no_network):
-    assert service.check_text(BRIEF)["citations"]
+    checked = service.check_text(BRIEF + " “It is emphatically the province and duty of the judicial department to say what the law is.” Marbury v. Madison, 5 U.S. 137, 177 (1803).")
+    assert checked["citations"] and checked["quotes"][-1]["verdict"] == "MATCHES"
     out, summary = markup_docx(_docx(BRIEF))
     assert summary["fabricated"] >= 1 and out[:2] == b"PK"
     assert markup_txt(BRIEF)[1]["citations"]

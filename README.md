@@ -73,6 +73,7 @@ Southern Airlines, 925 F.3d 1339*, which does not exist. Redline:
 
 On top of the verdicts:
 - **Proof records:** every verdict, the real case on each cited page, and the queries behind them, as a PDF that carries its own rerunnable data. Edit a verdict and the rerun catches it ([how](docs/RECORD.md)).
+- **Quote checking:** is the quotation in the case, word for word? Redline shows the court's words next to the brief's, and says when they come from another case, another page or a dissent ([how](docs/QUOTES.md)).
 - **Repairs:** the real case with the cited name, chosen by the court the brief names when several share it.
 - **Good law as of a filing date:** a 2023 brief citing *Chevron* cited good law.
 - **What if:** overrule a case hypothetically, see who relied on it, then roll it back.
@@ -96,6 +97,8 @@ On top of the verdicts:
 | All cases rebuilt from raw court data by independent code | **6,585,520 cases, 121,373 edges: 0 differences** | `bench/results/crosscheck_raw.json` |
 | Shrunken store vs brute-force graph | **1,506,331 answers: 0 differences** (negative control: 365,458) | `bench/results/equivalence_*.json` |
 | Speed | **≈1 ms per citation** (p95 1.1 ms) across all 6.7 M cases, about 6 GB of RAM | `bench/results/scale_redline-us-all-hybrid.json` |
+| 1,363 quotations from real opinions compared with the case they credit | **92% match**; 1 called altered in 13, mostly true slips or scanning errors; **6** called wrong outright, 4 of them rightly | `bench/results/quotes-held-out.json`, [docs/QUOTES.md](docs/QUOTES.md) |
+| The same quotations with one word changed | **98.5%** of 2,780 changes caught | same file |
 | Safeguards removed one at a time | **16 of 16** caught by the tests | `bench/results/mutations.json` |
 
 ---
@@ -108,7 +111,7 @@ On top of the verdicts:
 | **Word in, redlined Word out** | Fabricated citations become **tracked deletions**, the real case is inserted, and every flag carries its evidence in a **margin comment**. Accept or reject in Word. Also `.md` and `.txt`. |
 | **Redline Lens** (browser extension) | Marks every citation on any page, including ChatGPT and Claude answers as they stream. It talks to Redline on your machine by default. [`extension/`](extension/README.md) |
 | **Your AI tools** | MCP (stdio and HTTP) for Claude Code, Claude Desktop and Cursor; an OpenAPI schema for ChatGPT custom GPTs; plain HTTP. [docs/CONNECT_AI.md](docs/CONNECT_AI.md) |
-| **Command line** | `redline check`, `redline record`, `redline rerun`, `redline markup`, `redline authority`, `redline what-if`, `redline query` |
+| **Command line** | `redline check`, `redline opinions add`, `redline record`, `redline rerun`, `redline markup`, `redline authority`, `redline what-if`, `redline query` |
 
 <p align="center"><img src="web/img/lens.png" alt="Redline Lens on a chat answer: fabricated citations in red, the evidence card open" width="80%" /></p>
 
@@ -200,6 +203,7 @@ Details: [docs/SCALING_RELATE.md](docs/SCALING_RELATE.md).
 | # | Guarantee | Enforced by |
 |---|---|---|
 | G1 | A verdict comes only from a Relate query, never from a model | Architecture; every verdict carries its Cypher |
+| G1a | A quotation verdict comes only from a word-for-word comparison with the opinion | `redline/quotes.py`, `tests/test_quotes.py` |
 | G2 | **Fabricated** only from an audited page map in a proving reporter, never from a name alone | `verify.py` guards; `bench/mutations.py` (16 of 12) |
 | G3 | The graph is never written, not even by what-if | `tests/test_api.py::test_check_and_store_unchanged`, `tests/test_agent.py::test_what_if_rolls_back_and_never_touches_the_store` |
 | G4 | Nothing you check leaves the machine, and nothing is kept | `tests/test_privacy.py` (5 tests) |
@@ -244,7 +248,8 @@ REDLINE_STORE=data/packs/redline-us-all-hybrid REDLINE_RESEARCH_STORE=data/redli
 **Command line:**
 
 ```bash
-.venv/bin/redline check brief.txt --as-of 2023        # verdicts; exits 1 if anything is fabricated
+.venv/bin/redline check brief.txt --as-of 2023        # verdicts; exits 1 if a citation is fabricated or a quotation is wrong
+.venv/bin/redline opinions add F3d:925                # the text of a volume, to check quotations from it (downloads it)
 .venv/bin/redline record brief.docx                   # -> brief.proof-record.pdf
 .venv/bin/redline rerun brief.proof-record.pdf --brief brief.docx   # exits 1 if any answer differs
 .venv/bin/redline markup brief.docx                   # -> brief.redline.docx with tracked changes
@@ -271,6 +276,7 @@ own copy (Docker + Caddy + HTTPS, any Ubuntu VM): [docs/DEPLOY.md](docs/DEPLOY.m
 |---|---|---|
 | **`data/redline-us/`** | **The persistent Relate store, committed to this repo:** U.S. Reports, F.3d, F.4th, F. Supp. 3d and recent state volumes, 362,934 cases | ≈70 MB |
 | `data/packs/redline-us-all-hybrid/` | The all-cases Relate store (built or downloaded; not in git) | 630 MB |
+| `data/opinions/core.sqlite` | The text of the 1,000 most-cited Supreme Court cases, for quote checking | 20 MB |
 | `data/reporters_all.json` | All 401 CAP reporters: how citations name them, and which prove fakes | |
 | `data/pagemap_audit.json` | Pages courts cite as a case start where the data has none (protected from "fabricated") | |
 | `data/raw/` | Downloaded CAP metadata (not in git) | 3.4 GB gzipped |
