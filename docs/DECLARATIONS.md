@@ -28,6 +28,8 @@ What Redline uses, what it was built with, and when the work was done.
 | pytest, httpx | Tests | MIT / BSD |
 | pyarrow (optional, `.[audit]`) | `bench/crosscheck.py` reads the store's Parquet files without Relate | Apache 2.0 |
 | Docker, `python:3.12-slim` | The hosted demo (`Dockerfile`) | Apache 2.0 / PSF |
+| rfc3161-client | Asking for and verifying the optional certificate timestamp (`redline/stamp.py`) | Apache-2.0 |
+| DigiCert Trusted Root G4 (`redline/tsa-roots.pem`) | The public root certificate that timestamps are verified against | Public certificate, taken from certifi (MPL-2.0) |
 | fpdf2 | Drawing the proof record PDF (`redline/record_pdf.py`) | LGPL-3.0 |
 | pypdf | Reading the record back out of the PDF | BSD |
 | IBM Plex Serif and Mono (`redline/fonts/`) | The type in the proof record PDF | SIL OFL 1.1 |

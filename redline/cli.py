@@ -1,4 +1,4 @@
-"""redline check brief.txt | redline record brief.docx | redline rerun record.pdf | redline query "MATCH ..." | redline serve | redline mcp"""
+"""redline check brief.txt | redline record brief.docx | redline certify brief.docx | redline rerun record.pdf | redline query "MATCH ..." | redline serve | redline mcp"""
 import argparse
 import json
 import sys
@@ -129,6 +129,43 @@ def cmd_record(args):
     return 1 if s["fabricated"] else 0
 
 
+def cmd_certify(args):
+    """Write a verification certificate to sign. Exit 1 when the brief has a citation that cannot be right."""
+    from pathlib import Path
+    from . import certificate, certificate_pdf, markup, service
+
+    src = Path(args.file)
+    data = src.read_bytes()
+    out = Path(args.out) if args.out else src.with_name(f"{src.stem}.certificate.pdf")
+    if out.suffix.lower() not in (".pdf", ".json"):
+        raise ValueError("Name the output .pdf or .json.")
+    found_in = {}
+    for given in args.found_in:
+        n, eq, where = given.partition("=")
+        if not eq or not n.strip().isdigit():
+            raise ValueError(f"--found-in takes a number and a source, such as 3=\"Westlaw\"; got {given!r}.")
+        found_in[n.strip()] = where
+    details = {k: getattr(args, k) for k in ("title", "case_name", "case_number", "court", "judge", "signer", "bar_number", "firm")}
+    details.update(ai="none" if args.no_ai else "used" if args.ai_used else "", ai_detail=args.ai_used or "", found_in=found_in,
+                   statement={"text": Path(args.statement).read_text(encoding="utf-8") if args.statement else "",
+                              "rule": args.rule, "url": args.rule_url})
+    try:
+        made = service.make_certificate(markup.read_brief(data, src.name), args.as_of, src.name, data, details, args.timestamp)
+    except certificate.CannotCertify as e:
+        print(f"No certificate was written. {e}", file=sys.stderr)
+        return 1
+    out.write_bytes(certificate_pdf.render(made) if out.suffix.lower() == ".pdf"
+                    else json.dumps(made, indent=1, ensure_ascii=False).encode("utf-8", "replace"))
+    blank = [c for c in certificate.left_to_signer(made["record"]) if str(c["n"]) not in found_in]
+    print(f"{out}: {made['record']['summary']['citations']} citations. Not signed.")
+    for c in blank:
+        print(f"  look up by hand: no. {c['n']}, {c['text']}. {c['why']}")
+    when = certificate.dated(made)
+    print(f"Timestamp: {when['time']}, signed by {when['authority']}" if when["state"] == "valid"
+          else "Timestamp: none (add --timestamp to have a public service sign the certificate's hash)")
+    return 0
+
+
 RERUN = {"reproduced": "\033[32m", "holds": "\033[32m", "answered": "\033[33m", "changed": "\033[31m", "altered": "\033[31m"}
 
 
@@ -137,8 +174,9 @@ def cmd_rerun(args):
     from pathlib import Path
     from . import markup, service
 
-    text = markup.read_brief(Path(args.brief).read_bytes(), args.brief) if args.brief else None
-    r = service.rerun_record(Path(args.record).read_bytes(), text)
+    file = Path(args.brief).read_bytes() if args.brief else None
+    text = markup.read_brief(file, args.brief) if args.brief else None
+    r = service.rerun_record(Path(args.record).read_bytes(), text, file)
     if args.json:
         print(json.dumps(r, indent=2, ensure_ascii=False))
         return 0 if r["ok"] else 1
@@ -172,7 +210,23 @@ def cmd_rerun(args):
         print(f"  The record lists exactly the {b['in_brief']} citations in the brief." if b["same_citations"] else
               f"! The brief has {b['in_brief']} citations and the record lists {b['in_record']}. "
               f"Not in the record: {', '.join(b['missing']) or 'none'}. Not in the brief: {', '.join(b['extra']) or 'none'}.")
-    end = ("Every answer holds" if r["ok"] else "The record does not match this brief"
+        if b["same_file"] is not None:
+            print("  This is the exact file that was checked." if b["same_file"] else
+                  "  This is another copy of the file, with the same words." if b["same_text"] else
+                  "! This is not the document that was checked: its words are different.")
+    if cert := r.get("certificate"):
+        when = cert["timestamp"]
+        if not cert["id_matches"]:
+            print("! The certificate's ID does not match its contents: it was edited or damaged after it was made.")
+        if not cert["conflicts_explained"]:
+            print("! The certificate covers a citation that cannot be right, and does not say where the signer found it.")
+        print({"none": f"  No independent timestamp. The computer that made it gave the time as {cert['created']}.",
+               "valid": f"  It existed by {when.get('time')}: timestamp signed by {when.get('authority')}.",
+               "invalid": f"! {when.get('reason')}"}[when["state"]])
+        if when.get("agrees") is False:
+            print(f"! The certificate says it was made at {cert['created']}, after its own timestamp.")
+    end = ("Every answer holds" if r["ok"] else "This certificate does not hold up as written"
+           if r.get("certificate") else "The record does not match this brief"
            if r["brief"] and not r["brief"]["same_citations"] else "This record does not hold up as written")
     print(f"{end}: "
           + ", ".join(f"{v} {x}" for x, v in n.items() if v or x == "reproduced"))
@@ -219,14 +273,32 @@ def main(argv=None):
     rc.add_argument("-o", "--out", help="output path, .pdf or .json (default: <name>.proof-record.pdf)")
     rc.add_argument("--as-of", help="check as of a year or date, such as the filing date")
     rc.set_defaults(fn=cmd_record)
-    rr = sub.add_parser("rerun", help="run a proof record again and compare every answer; exits 1 if any differs")
-    rr.add_argument("record", help="the .pdf or .json proof record")
+    ct = sub.add_parser("certify", help="write a verification certificate for a brief, ready to sign and attach")
+    ct.add_argument("file")
+    ct.add_argument("-o", "--out", help="output path, .pdf or .json (default: <name>.certificate.pdf)")
+    ct.add_argument("--as-of", help="check as of a year or date, such as the filing date")
+    for flag, about in (("title", "the document's title"), ("case-name", "the case's name"), ("case-number", "the docket number"),
+                        ("court", "the court"), ("judge", "the judge"), ("signer", "who will sign"),
+                        ("bar-number", "the signer's bar number"), ("firm", "the signer's firm"),
+                        ("rule", "the rule or order the statement comes from"), ("rule-url", "a link to that rule or order")):
+        ct.add_argument(f"--{flag}", default="", help=about)
+    ct.add_argument("--statement", metavar="FILE", help="a text file with the exact words your court requires")
+    ct.add_argument("--found-in", action="append", default=[], metavar='N="SOURCE"',
+                    help="where you looked up citation N by hand; may be repeated")
+    ai = ct.add_mutually_exclusive_group()
+    ai.add_argument("--no-ai", action="store_true", help="state that generative AI was not used")
+    ai.add_argument("--ai-used", metavar="DETAIL", help="state that generative AI was used: which tool, and for what")
+    ct.add_argument("--timestamp", action="store_true",
+                    help="have a public timestamp service sign the certificate's hash (sends only the hash)")
+    ct.set_defaults(fn=cmd_certify)
+    rr = sub.add_parser("rerun", help="run a proof record or certificate again and compare every answer; exits 1 if any differs")
+    rr.add_argument("record", help="the .pdf or .json proof record or certificate")
     rr.add_argument("--brief", help="the brief it was made from, to confirm no citation is missing")
     rr.add_argument("--json", action="store_true")
     rr.add_argument("--no-colour", action="store_true")
     rr.set_defaults(fn=cmd_rerun)
     args = p.parse_args(argv)
-    if args.fn in (cmd_record, cmd_rerun):
+    if args.fn in (cmd_record, cmd_certify, cmd_rerun):
         try:
             sys.exit(args.fn(args))
         except (OSError, ValueError) as e:

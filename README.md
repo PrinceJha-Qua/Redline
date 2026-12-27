@@ -18,7 +18,7 @@
 ![tests](https://img.shields.io/badge/tests-209-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
-**[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales on Relate](docs/SCALING_RELATE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Proof records](docs/RECORD.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)** · **[Relate issue #1163](https://github.com/relatedb/relate/issues/1163)**
+**[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales on Relate](docs/SCALING_RELATE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Proof records](docs/RECORD.md)** · **[Certificates](docs/CERTIFICATE.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)** · **[Relate issue #1163](https://github.com/relatedb/relate/issues/1163)**
 
 </div>
 
@@ -73,6 +73,7 @@ Southern Airlines, 925 F.3d 1339*, which does not exist. Redline:
 
 On top of the verdicts:
 - **Proof records:** every verdict, the real case on each cited page, and the queries behind them, as a PDF that carries its own rerunnable data. Edit a verdict and the rerun catches it ([how](docs/RECORD.md)).
+- **Verification certificates:** a proof record with a statement to sign and attach, tied to the exact file and data version, with an optional independent timestamp ([how](docs/CERTIFICATE.md)).
 - **Repairs:** the real case with the cited name, chosen by the court the brief names when several share it.
 - **Good law as of a filing date:** a 2023 brief citing *Chevron* cited good law.
 - **What if:** overrule a case hypothetically, see who relied on it, then roll it back.
@@ -108,7 +109,7 @@ On top of the verdicts:
 | **Word in, redlined Word out** | Fabricated citations become **tracked deletions**, the real case is inserted, and every flag carries its evidence in a **margin comment**. Accept or reject in Word. Also `.md` and `.txt`. |
 | **Redline Lens** (browser extension) | Marks every citation on any page, including ChatGPT and Claude answers as they stream. It talks to Redline on your machine by default. [`extension/`](extension/README.md) |
 | **Your AI tools** | MCP (stdio and HTTP) for Claude Code, Claude Desktop and Cursor; an OpenAPI schema for ChatGPT custom GPTs; plain HTTP. [docs/CONNECT_AI.md](docs/CONNECT_AI.md) |
-| **Command line** | `redline check`, `redline record`, `redline rerun`, `redline markup`, `redline authority`, `redline what-if`, `redline query` |
+| **Command line** | `redline check`, `redline record`, `redline certify`, `redline rerun`, `redline markup`, `redline authority`, `redline what-if`, `redline query` |
 
 <p align="center"><img src="web/img/lens.png" alt="Redline Lens on a chat answer: fabricated citations in red, the evidence card open" width="80%" /></p>
 
@@ -311,6 +312,7 @@ With the Relate CLI: `relate --database data/redline-us --read-only`.
 |---|---|
 | `POST /api/markup` | multipart `file` (.docx, .md, .txt, ≤10 MB) and optional `as_of`. Returns the marked-up file; counts in the `X-Redline-Summary` header |
 | `POST /api/record`, `POST /api/record/file` | the proof record for text or a file, as JSON or PDF |
+| `POST /api/certificate` | a certificate for an uploaded brief, ready to sign (`/api/certificate/preview` lists what is left to the signer) |
 | `POST /api/rerun` | multipart `record` and optional `brief`: does every answer still come out the same? |
 | `GET /api/page?volume=&page=` | the real case on a page, and the cases before and after it |
 | `GET /api/authority?q=&circuit=&as_of=` | real cases for a proposition |
@@ -329,11 +331,11 @@ HTTP (`/mcp/`).
 ## Repository structure
 
 ```
-redline/          the product: verify.py (verdicts, guards) · status.py (good law, caution) · record.py, record_pdf.py (proof records, rerun) · agent.py (repairs,
+redline/          the product: verify.py (verdicts, guards) · status.py (good law, caution) · record.py, record_pdf.py (proof records, rerun) · certificate.py, certificate_pdf.py, stamp.py (certificates) · agent.py (repairs,
                   find_authority, what-if) · markup.py (Word/MD/TXT) · api.py · mcp_server.py · cli.py · store.py
 ingest/           fetch_cap.py (CAP download) · build_store.py (core, lean, hybrid packs) · reporters_all.py · overrulings.py
                   courtlistener.py · attest.py · modern_maps.py · extend_store.py (2020 to now, from CourtListener)
-web/              index.html (landing) · app.html (checker) · rerun.html · replay.html · extension.html · data/replay.json
+web/              index.html (landing) · app.html (checker) · rerun.html · certificate.html · replay.html · extension.html · data/replay.json
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · false_alarms_modern.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
                   crosscheck_raw.py · equivalence.py · mutations.py · scale_compare.py · relate_repro/ · results/
@@ -349,7 +351,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 
 | Suite | What it proves | Command | Result |
 |---|---|---|---|
-| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 268 passed |
+| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 304 passed |
 | Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 5 passed |
 | Mutation testing | each of 16 safeguards removed in turn must fail the tests | `python bench/mutations.py` | 16 of 16 caught |
 | False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870 |

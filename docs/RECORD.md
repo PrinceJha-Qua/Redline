@@ -78,6 +78,8 @@ and are accurately cited" (Rule 2.515, amended in
 A proof record is supporting work a signer can keep or hand over. It is not the representation itself, no court
 has endorsed it, and it covers only what the list above says it covers. This is not legal advice.
 
+To put a record behind a statement you sign, make a [verification certificate](CERTIFICATE.md).
+
 ## API
 
 | Endpoint | Body | Returns |

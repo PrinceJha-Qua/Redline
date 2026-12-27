@@ -202,15 +202,24 @@ def build(store, text, as_of=None, name=None, file_bytes=None):
     return {"schema": record["schema"], "id": record_id(record), **{k: v for k, v in record.items() if k != "schema"}}
 
 
-def load(data):
-    """A record from the bytes of a .json record or of the PDF that carries one."""
+def read_json(data):
+    """The JSON in a .json file, or in the PDF that carries it."""
     if data[:1024].lstrip().startswith(b"%PDF"):
         from .record_pdf import attached_record
         data = attached_record(data)
     try:
-        record = json.loads(data)
+        return json.loads(data)
     except (ValueError, RecursionError):
         raise RecordError("This file is not a Redline proof record.") from None
+
+
+def load(data):
+    """A record from the bytes of a .json record or of the PDF that carries one."""
+    return validate(read_json(data))
+
+
+def validate(record):
+    """`record`, once everything a rerun reads from it is known to be well formed."""
     if not isinstance(record, dict) or not str(record.get("schema", "")).startswith("redline-record/"):
         raise RecordError("This file is not a Redline proof record.")
     if record["schema"] != SCHEMA:
@@ -259,18 +268,20 @@ def _answer(entry):
     return entry.get("verdict"), entry.get("status"), entry.get("problem"), case.get("id") if isinstance(case, dict) else None
 
 
-def _brief_check(record, text):
+def _brief_check(record, text, file_bytes=None):
     listed = [c["cited"] for c in record["citations"]]
     found = [{k: c[k] for k in _CITED} for c in _citations(text)]
-    return {"same_text": text_hash(text) == record["document"].get("text_sha256"), "same_citations": found == listed,
+    was = record["document"].get("file_sha256")
+    return {"same_file": _sha(file_bytes) == was if file_bytes is not None and was else None,
+            "same_text": text_hash(text) == record["document"].get("text_sha256"), "same_citations": found == listed,
             "in_brief": len(found), "in_record": len(listed),
             "missing": [c["text"] for c in found if c not in listed][:20],
             "extra": [c["text"] for c in listed if c not in found][:20]}
 
 
-def rerun(store, record, text=None):
+def rerun(store, record, text=None, file_bytes=None):
     """Ask every question in `record` again and compare. With `text` (the brief), also check that the
-    record lists exactly the citations the brief contains.
+    record lists exactly the citations the brief contains; `file_bytes` tells whether it is the same file.
 
     Each citation comes back as
       reproduced  every answer and every query result is identical
@@ -320,7 +331,7 @@ def rerun(store, record, text=None):
         "data_described_correctly": record["data"] == now["data"] if same_data else None,
         "same_data": same_data, "same_rules": same_rules,
     }
-    brief = _brief_check(record, text) if text is not None else None
+    brief = _brief_check(record, text, file_bytes) if text is not None else None
     ok = (not counts["changed"] and not counts["altered"] and checks["id_matches"] and same_summary
           and checks["data_described_correctly"] is not False and (brief is None or brief["same_citations"]))
     return {"ok": ok, "id": str(record.get("id"))[:64], "created": str(record.get("created"))[:20], "as_of": as_of,
