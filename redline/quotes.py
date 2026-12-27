@@ -6,6 +6,9 @@
     NOT_FOUND     the words are not in Redline's copy of the opinion
     NOT_CHECKED   Redline cannot tell: no copy of the opinion, or no certainty about which case is quoted
 
+When the brief also names a page, `pin` says whether the words are on it: ON_PAGE, WRONG_PAGE (with the page they are
+on), NO_PAGE, or NOT_CHECKED with the reason.
+
 This is a comparison of words, not a judgment. No language model takes part, and whether the case supports the
 point is a different question that Redline does not answer. As with citations, a wrong accusation is worse than a
 miss: NOT_FOUND needs the quotation to be tied to one case by the way the sentence is written.
@@ -109,7 +112,7 @@ def _events(text, citations):
             last = out[-1]
             last["bare"], last["end"] = b, end
             if not citations[last["cite"]].get("case") and c.get("case"):
-                last["cite"], last["pins"] = i, _pins(_after_page(text, c))
+                last["cite"], last["pins"], last["notes"] = i, _pins(_after_page(text, c)), _footnotes(_after_page(text, c))
             continue
         name = c.get("name") or c.get("short_name") or ""
         at = text.rfind(name, max(0, a - len(name) - 40), a) if name else -1
@@ -117,11 +120,12 @@ def _events(text, citations):
             m = list(re.finditer(re.escape(name.split(" v. ")[0]).replace(r"\ ", r"\s+") + r"\s+v\.\s", text[max(0, a - 200):a]))
             at = max(0, a - 200) + m[-1].start() if m else -1
         out.append({"start": at if at >= 0 else a, "end": end, "bare": b, "cite": i, "id": False,
-                    "pins": _pins(_after_page(text, c))})
+                    "pins": _pins(_after_page(text, c)), "notes": _footnotes(_after_page(text, c))})
     for m in _ID.finditer(text):
         if any(e["start"] <= m.start() < e["end"] for e in out):
             continue
-        out.append({"start": m.start(), "end": m.end(), "cite": None, "id": True, "pins": _pins(m.group("pin") or ""),
+        out.append({"start": m.start(), "end": m.end(), "cite": None, "id": True, "pins": _pins(text[m.start("pin"):m.end() + 60]) if m.group("pin") else [],
+                    "notes": _footnotes(text[m.start("pin"):m.end() + 60]) if m.group("pin") else [],
                     "record": bool(re.match(r"\s*,?\s*(?:¶|§|\d)", text[m.end():m.end() + 5]))})
     out.sort(key=lambda e: e["start"])
     last, prior = None, None  # the last citation "Id." could mean, and the event just before
@@ -166,16 +170,28 @@ def _after_page(text, cite):
     return text[a + last[0].end():b + 60] if last else text[b:b + 60]
 
 
+_BOOK = re.compile(r"[A-Z][A-Za-z]{0,5}\.")
+
+
 def _pins(after):
     """The pages a citation points to: ", 555-57, 570 (2007)" -> [(555, 557), (570, 570)]."""
     after = re.sub(r"\s*\bnn?\.\s?\d+(?:\s*[-–—]\s*\d+)?", "", after)  # "at 243 n.13"
     stop = re.search(r"[(;A-Za-z]", after)
     out = []
-    for m in re.finditer(r"(\d+)(?:\s*[-–—]\s*(\d+))?", after[:stop.start()] if stop else after):
+    pages = after[:stop.start()] if stop else after
+    if stop and _BOOK.match(after, stop.start()):  # "at 83, 123 S.Ct. 588": 123 is a volume, not a page
+        pages = re.sub(r"\d+\s*$", "", pages)
+    for m in re.finditer(r"(\d+)(?:\s*[-–—]\s*(\d+))?", pages):
         first, last = m.group(1), m.group(2)
         last = first[:len(first) - len(last)] + last if last and len(last) < len(first) else last or first
         out.append((int(first), max(int(first), int(last))))
     return out
+
+
+def _footnotes(after):
+    """The footnotes a citation points to: ", 193 n. 12 (1976)" -> ["12"]."""
+    stop = re.search(r"[(;]|[A-Z]", after)
+    return re.findall(r"\bn{1,2}\.\s?(\d+)", after[:stop.start()] if stop else after)
 
 
 def _attribute(text, a, b, events, bounds):
@@ -482,6 +498,7 @@ def _compare(pat, text, steps, shelf, omitted):
     differences, notes, matched, run, streak = [], [], 0, [], 0
 
     def settle():
+        nonlocal matched
         if not run:
             return
         ours = [i for i, _ in run if i is not None]
@@ -489,7 +506,7 @@ def _compare(pat, text, steps, shelf, omitted):
         mine, real = [pat[i][-1] for i in ours], [text.raw[k] for k in theirs]
         a, b = "".join(_plain(x) for x in mine), "".join(text.words[k] for k in theirs)
         if a == b:
-            pass  # "decision making" / "decision-making"
+            matched += len(ours)  # "decision making" / "decision-making"
         elif not mine and (_is_citation(text, theirs) or omitted and text.words[theirs[0]] in _SIGNALS):
             notes.append("citation")
         elif len(mine) == len(theirs) == 1 and _misread(a, b, shelf):
@@ -513,13 +530,28 @@ def _compare(pat, text, steps, shelf, omitted):
     return matched, differences, sorted(set(notes))
 
 
-def _on(pins, found, slack=0):
-    a, b = found["first_page"], found["last_page"]
-    return a is None or any(x <= b + slack and y >= a - slack for x, y in pins)
+def _on(pins, found):
+    """Whether any of the pages the brief names holds some of the words. Where the source skips a page number, the
+    words may be on any page in between."""
+    a, b = found["span"]
+    return a is None or any(x <= b and y >= a for x, y in pins)
 
 
-def locate(quote, parts, shelf, omitted=False, exact=False, pins=()):
-    """`omitted`: the brief says citations were left out. `exact`: look only for the words without a difference. The best place for `quote` in an opinion read by `texts`, or None: {"share", "differences", "notes", "page", ...}."""
+def _span(text, a, b):
+    """The first and last page words a to b can be on. A footnote may run on to the next page."""
+    first, last = text.page[a], text.page[b]
+    if first is None:
+        return None, None
+    then = next((p for p in text.page[b:] if p != last), None)
+    if then is not None and then != last + 1:
+        first, last = min(first, then), max(last, then - 1)
+    return first, last + (text.note is not None)
+
+
+def locate(quote, parts, shelf, omitted=False, exact=False, pins=(), only_pins=False):
+    """The best place for `quote` in an opinion read by `texts`, or None: {"share", "differences", "notes", ...}.
+    `omitted`: the brief says citations were left out. `exact`: look only for the words without a difference.
+    `pins`: the pages the brief names. When the words are in several places, one of those pages is preferred."""
     pat = pattern(quote)
     size = sum(t[0] != "gap" for t in pat)
     if not size or size > MAX_QUOTE_WORDS:
@@ -527,11 +559,11 @@ def locate(quote, parts, shelf, omitted=False, exact=False, pins=()):
 
     def result(text, at, matched, differences, notes):
         return {"share": min(1.0, matched / size), "differences": differences, "notes": notes, "first_page": text.page[at[0]],
-                "last_page": text.page[at[-1]], "passage": text.passage(at[0], at[-1]), "part": text.part["type"],
+                "last_page": text.page[at[-1]], "span": _span(text, at[0], at[-1]), "passage": text.passage(at[0], at[-1]), "part": text.part["type"],
                 "author": text.part["author"].strip(" ,.:"), "footnote": text.note}
 
     first = None
-    for text in parts:
+    for text in parts if not only_pins else ():
         for at in _exact(pat, text):  # a phrase the opinion repeats: prefer the page the brief points to
             here = result(text, at, size, [], [])
             if not pins or _on(pins, here):
@@ -541,18 +573,24 @@ def locate(quote, parts, shelf, omitted=False, exact=False, pins=()):
         return first
     if size < 3 or exact:
         return None
-    best = None
-    places = [(votes, -n, lo, hi) for n, text in enumerate(parts) for votes, lo, hi in _windows(pat, text)]
+    places_found = []
+    places = [(votes, -n, lo, hi) for n, text in enumerate(parts) for votes, lo, hi in _windows(pat, text)
+              if not only_pins or _on(pins, {"span": _span(text, lo, max(lo, hi - 1))})]
     for _, n, lo, hi in sorted(places, reverse=True)[:4]:
         text = parts[-n]
         steps = _align(pat, text, lo, hi)
         at = [k for i, k in steps if i is not None and k is not None]
         if not at:
             continue
-        found = result(text, at, *_compare(pat, text, steps, shelf, omitted))
-        if best is None or (not found["differences"], found["share"], -len(found["differences"])) > \
-                (not best["differences"], best["share"], -len(best["differences"])):
-            best = found
+        places_found.append(result(text, at, *_compare(pat, text, steps, shelf, omitted)))
+    if only_pins:
+        places_found = [f for f in places_found if _on(pins, f)]
+    if not places_found:
+        return None
+    best = max(places_found, key=lambda f: (not f["differences"], f["share"], -len(f["differences"])))
+    if pins and not _on(pins, best):  # the opinion says nearly the same thing twice, and the brief points to one of them
+        there = [f for f in places_found if _on(pins, f) and f["share"] >= best["share"] - 0.1 and bool(f["differences"]) == bool(best["differences"])]
+        best = max(there, key=lambda f: f["share"], default=best)
     return best
 
 
@@ -565,20 +603,16 @@ def _pages(found):
 
 def _where(found):
     place = _pages(found) or "an unnumbered page"
-    return f"footnote {found['footnote']} on {place}" if (found["footnote"] or "").isdigit() else place
+    return f"in footnote {found['footnote']} on {place}" if (found["footnote"] or "").isdigit() else f"on {place}"
 
 
 def _label(case):
     return f"{case['name']}, {case['cite']}"
 
 
-def _notes(found, event, cite, case, after, size):
+def _notes(found, after):
     """Things a reader should know about a quotation that is there."""
     out = []
-    pins = event["pins"]
-    same_book = (cite.get("reporter") or "").replace(" ", "") == case["cite"].split(" ", 1)[1].rsplit(" ", 1)[0].replace(" ", "")
-    if pins and same_book and size >= MIN_WORDS and not _on(pins, found, 1):  # a page turn is no news
-        out.append(f"The brief points to page {pins[0][0]}; the words are on {_pages(found)}.")
     kind = found["part"]
     if kind == "head":
         out.append("The words are in the syllabus or headnotes, which are not part of the court's opinion.")
@@ -594,9 +628,46 @@ def _notes(found, event, cite, case, after, size):
     return out
 
 
+def _listed(pins):
+    """[(555, 557), (570, 570)] -> "pages 555-557 and 570" """
+    each = [str(a) if a == b else f"{a}-{b}" for a, b in pins]
+    return ("page " if len(pins) == 1 and pins[0][0] == pins[0][1] else "pages ") + " and ".join(filter(None, [", ".join(each[:-1]), each[-1]]))
+
+
+def _pin(found, event, certain, cite, case, size, near):
+    """Whether the words are on the page the brief names. WRONG_PAGE is an accusation, so it needs a sentence that ties
+    the quotation to this citation, pages numbered as in the reporter the brief cites, and enough words to be sure
+    that this is the passage meant. `near`: the closest words on the page the brief names, if any."""
+    pins = event["pins"]
+    page = {"cited": [list(p) for p in pins], "found": [found["first_page"], found["last_page"]]}
+
+    def said(verdict, reason=None):
+        return {"verdict": verdict, "reason": reason, **page}
+
+    if found["first_page"] is None:
+        return said("NOT_CHECKED", "Redline's copy of the opinion has no page numbers.")
+    if not pins:
+        return said("NO_PAGE")
+    if (cite.get("reporter") or "").replace(" ", "") != case["cite"].split(" ", 1)[1].rsplit(" ", 1)[0].replace(" ", ""):
+        return said("NOT_CHECKED", "The brief's page is from another reporter than the one Redline has the page numbers of.")
+    if _on(pins, found) or found["footnote"] in event["notes"]:
+        return said("ON_PAGE")
+    if not certain:
+        return said("NOT_CHECKED", f"The words are on {_pages(found)}, but the brief does not clearly tie them to the citation to {_listed(pins)}.")
+    if size < MIN_WORDS:
+        return said("NOT_CHECKED", f"The words are on {_pages(found)}, but a phrase this short may be from another passage.")
+    if found["share"] < UNSURE_SHARE:
+        return said("NOT_CHECKED", f"The closest passage is on {_pages(found)}, but its words differ too much to be sure it is the one meant.")
+    if near and near["share"] >= UNSURE_SHARE:
+        return said("NOT_CHECKED", f"The words are on {_pages(found)}, and nearly the same words are on {_listed(pins)}.")
+    return said("WRONG_PAGE", f"The brief cites {_listed(pins)}. The words are on {_pages(found)}.")
+
+
 def _describe(d):
     if not d["opinion"]:
         return f"the opinion does not have “{d['brief']}”"
+    if not d["brief"] and " " not in d["opinion"]:
+        return f"the word “{d['opinion']}” was dropped"
     if not d["brief"]:
         return f"the brief leaves out “{d['opinion']}” without an ellipsis"
     return f"the brief has “{d['brief']}” where the opinion has “{d['opinion']}”"
@@ -615,7 +686,7 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
         return opinions[case["id"]]
 
     def unchecked(code, reason, case=None):
-        return {"verdict": "NOT_CHECKED", "reason_code": code, "reason": reason, "case": _case(case) if case else None}
+        return {"verdict": "NOT_CHECKED", "reason_code": code, "reason": reason, "case": _case(case) if case else None, "pin": None}
 
     cite = citations[event["cite"]]
     case = cite.get("case")
@@ -633,12 +704,19 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
     def answer(verdict, reason, where, found, source, **more):
         return {"verdict": verdict, "reason_code": None, "reason": reason, "case": _case(where),
                 "page": found["first_page"] if found else None, "part": found["part"] if found else None,
-                "passage": found["passage"] if found else None, "differences": found["differences"] if found else [],
+                "passage": found["passage"] if found else None, "differences": found["differences"] if found else [], "pin": None,
                 "source": {"url": source["source"], "sha256": source["sha256"]}, **more}
 
+    near = None
+    if found and event["pins"] and not _on(event["pins"], found):
+        near = locate(quote, opinion["words"], shelf, omitted, pins=event["pins"], only_pins=True)
+        if near and not near["differences"]:  # there too, but for a word the scan broke in two
+            found = near
+    pin = _pin(found, event, certain, cite, case, size, near) if found else None
+    where = f"{_where(found)}" + (f", not {_listed(event['pins'])} as the brief says" if pin["verdict"] == "WRONG_PAGE" else "") if found else ""
     if found and not found["differences"]:
-        return answer("MATCHES", f"These words are in {_label(case)}, on {_where(found)}.", case, found, opinion,
-                      notes=_notes(found, event, cite, case, after, size))
+        return answer("MATCHES", f"These words are in {_label(case)}, {where}.", case, found, opinion, pin=pin,
+                      notes=_notes(found, after))
     close = found and found["share"] >= (MIN_SHARE if certain else UNSURE_SHARE) and size >= MIN_WORDS
     # Exactly these words in another case the brief cites: the quotation is real, its citation is not.
     if size >= MIN_WORDS and not close:
@@ -647,8 +725,8 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
             there = locate(quote, theirs["words"], shelf, exact=True) if theirs else None
             if there and there["part"] != "head":
                 if not certain or not opinion:
-                    return answer("MATCHES", f"These words are in {_label(other)}, on {_where(there)}.", other, there, theirs, notes=[])
-                return answer("WRONG_CASE", f"These words are not in {_label(case)}. They are in {_label(other)}, on {_where(there)}.",
+                    return answer("MATCHES", f"These words are in {_label(other)}, {_where(there)}.", other, there, theirs, notes=[])
+                return answer("WRONG_CASE", f"These words are not in {_label(case)}. They are in {_label(other)}, {_where(there)}.",
                               other, there, theirs)
     if not opinion:
         key = ":".join(case["id"].split(":")[:2])
@@ -658,8 +736,8 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
     if close:
         d = found["differences"]
         more = f"; {len(d) - 3} more differences" if len(d) > 3 else ""
-        return answer("ALTERED", f"The passage is in {_label(case)}, on {_where(found)}, but the words differ: "
-                      + "; ".join(_describe(x) for x in d[:3]) + more + ".", case, found, opinion, notes=_notes(found, event, cite, case, after, size))
+        return answer("ALTERED", f"The passage is in {_label(case)}, {where}{', and' if pin['verdict'] == 'WRONG_PAGE' else ', but'} the words differ: "
+                      + "; ".join(_describe(x) for x in d[:3]) + more + ".", case, found, opinion, pin=pin, notes=_notes(found, after))
     if size < MIN_WORDS:
         return unchecked("too_short", f"“{quote.strip()}” is not in {_label(case)}, but a phrase this short may not be a quotation from it.", case)
     if not certain:
@@ -675,10 +753,15 @@ VERDICTS = ("MATCHES", "ALTERED", "WRONG_CASE", "NOT_FOUND", "NOT_CHECKED")
 def summary_line(s):
     """ "9 quotations: 6 match, 1 altered, 2 not checked" """
     said = [("matches", "match"), ("altered", "altered"), ("wrong_case", "from another case"), ("not_found", "not found"), ("not_checked", "not checked")]
-    return f"{s['quotes']} quotation{'' if s['quotes'] == 1 else 's'} credited to a case: " + ", ".join(f"{s[k]} {w}" for k, w in said if s[k])
+    return f"{s['quotes']} quotation{'' if s['quotes'] == 1 else 's'} credited to a case: " + ", ".join(f"{s[k]} {w}" for k, w in said if s[k]) \
+        + (f"; {s['wrong_page']} on another page than the brief says" if s["wrong_page"] else "")
 
 
 FLAGGED = ("ALTERED", "WRONG_CASE", "NOT_FOUND")
+
+
+def wrong_page(q):
+    return bool(q.get("pin")) and q["pin"]["verdict"] == "WRONG_PAGE"
 
 
 def comment(q):
@@ -686,7 +769,11 @@ def comment(q):
     if q["verdict"] in FLAGGED:
         words = {"ALTERED": "QUOTATION ALTERED", "WRONG_CASE": "QUOTATION FROM ANOTHER CASE", "NOT_FOUND": "QUOTATION NOT FOUND"}[q["verdict"]]
         court = f" The opinion says: “{q['passage']}”" if q["verdict"] == "ALTERED" else ""
+        if wrong_page(q):
+            words += ", WRONG PAGE"
         return " ".join([f"Redline: {words}. {q['reason']}{court}", *(q.get("notes") or [])])
+    if wrong_page(q):
+        return " ".join([f"Redline: QUOTATION MATCHES, WRONG PAGE. {q['reason']}", *(q.get("notes") or [])])
     return f"Redline: QUOTATION MATCHES, with a note. {' '.join(q['notes'])}" if q.get("notes") else None
 
 
@@ -705,4 +792,4 @@ def check_quotes(text, citations, shelf):
         r = _judge(text[a:b], event, certain, citations, text[event["end"]:event["end"] + 80], shelf, opinions)
         out.append({"text": text[a:b], "span": [a, b], "citation": event["cite"], **r})
     summary = {v.lower(): sum(q["verdict"] == v for q in out) for v in VERDICTS}
-    return out, {"quotes": len(out), **summary, "unattributed": unattributed}
+    return out, {"quotes": len(out), **summary, "wrong_page": sum(map(wrong_page, out)), "unattributed": unattributed}

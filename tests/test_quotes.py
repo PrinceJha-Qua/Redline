@@ -101,9 +101,62 @@ def test_history_and_string_cites_are_not_accused():
     assert (one(either)["verdict"], one(either)["case"]["id"]) == ("MATCHES", "US:556:662")
 
 
-def test_notes_on_the_page_and_a_dissent():
+def test_a_wrong_page_is_named_with_the_right_one():
     q = one(f"“{THREADBARE}” {IQBAL}, 670 (2009).")
-    assert q["verdict"] == "MATCHES" and q["notes"] == ["The brief points to page 670; the words are on page 678."]
+    assert q["verdict"] == "MATCHES" and q["notes"] == []
+    assert q["pin"] == {"verdict": "WRONG_PAGE", "reason": "The brief cites page 670. The words are on page 678.",
+                        "cited": [[670, 670]], "found": [678, 678]}
+    assert q["reason"].endswith("on page 678, not page 670 as the brief says.")
+
+
+def test_a_wrong_page_and_a_dropped_word_in_one_sentence():
+    text = f"“{THREADBARE.replace('do not', 'do')}” {IQBAL}, 670 (2009)."
+    q = one(text)
+    assert (q["verdict"], q["pin"]["verdict"]) == ("ALTERED", "WRONG_PAGE")
+    assert q["reason"].endswith("on page 678, not page 670 as the brief says, and the words differ: the word “not” was dropped.")
+    assert quotes.comment(q).startswith("Redline: QUOTATION ALTERED, WRONG PAGE.")
+    assert service.check_text(text)["quote_summary"]["wrong_page"] == 1
+
+
+@pytest.mark.parametrize("cite, verdict", [
+    (f"{IQBAL}, 678 (2009)", "ON_PAGE"),
+    (f"{IQBAL}, 677-79 (2009)", "ON_PAGE"),
+    (f"{IQBAL}, 670, 678 (2009)", "ON_PAGE"),
+    (f"{IQBAL}, 678, 129 S. Ct. 1937, 1949 (2009)", "ON_PAGE"),
+    (f"{IQBAL}, 670, 678 S. Ct. 1937 (2009)", "WRONG_PAGE"),  # 678 is a volume here
+    ("Iqbal, 556 U.S. at 679", "WRONG_PAGE"),  # one page off is off
+    (f"{IQBAL} (2009)", "NO_PAGE"),
+])
+def test_which_pages_the_brief_names(cite, verdict):
+    q = one(f"“{THREADBARE}” {cite}.")
+    assert (q["verdict"], q["pin"]["verdict"]) == ("MATCHES", verdict)
+
+
+def test_no_page_is_called_wrong_without_certainty():
+    unclear = one(f"The panel noted “{THREADBARE}” and went on to cite more cases of that kind, {IQBAL}, 670 (2009).")
+    assert unclear["pin"]["verdict"] == "NOT_CHECKED"
+    assert one(f"“plausible on its face” {TWOMBLY}, 560 (2007).")["pin"]["verdict"] == "NOT_CHECKED"  # four words
+
+
+def test_a_footnote_is_cited_by_its_number():
+    """Hochfelder's note 12 starts on page 193, and the words are on 194."""
+    said = "“a mental state embracing intent to deceive, manipulate, or defraud.” Ernst & Ernst v. Hochfelder, 425 U.S. 185, "
+    assert one(said + "193 n.12 (1976).")["pin"]["verdict"] == "ON_PAGE"
+
+
+def test_a_page_number_the_source_skips_is_not_held_against_the_brief():
+    part = {"type": "majority", "author": "", "first_page": 5, "text": "The rule is plain. \x018\x02It holds.", "notes": []}
+    found = quotes.locate("The rule is plain", quotes.texts({"parts": [part]}), Shelf())
+    assert found["span"] == (5, 7) and quotes._on([(6, 6)], found) and not quotes._on([(8, 8)], found)
+
+
+def test_words_a_scan_broke_in_two_are_found_on_the_cited_page():
+    """Turner states its test on page 89 ("peno-logical" in the scan); the dissent repeats it on page 100."""
+    q = one("“reasonably related to legitimate penological interests” Turner v. Safley, 482 U.S. 78, 89 (1987).")
+    assert (q["page"], q["pin"]["verdict"], q["notes"]) == (89, "ON_PAGE", [])
+
+
+def test_a_note_on_a_dissent():
     dissent = next(p for p in Shelf().get("US:550:544")["parts"] if p["type"] == "dissent")
     words = next(s for s in dissent["text"].split(". ") if 12 < len(s.split()) < 30 and s.isascii() and '"' not in s and not any(c < " " for c in s))
     said = f"“{words}.” {TWOMBLY}, 575 (2007)"
@@ -133,6 +186,13 @@ def test_word_markup_comments_on_the_quotation():
     marked = docx.Document(io.BytesIO(out))
     assert "QUOTATION ALTERED" in next(iter(marked.comments)).text
     assert marked.paragraphs[0].text == d.paragraphs[0].text  # commented, never rewritten
+
+
+def test_word_markup_comments_on_a_wrong_page():
+    text = f"“{THREADBARE}” {IQBAL}, 670 (2009)."
+    out, summary = markup.markup_md(text)
+    assert (summary["quotes_flagged"], summary["wrong_pages"], summary["comments"]) == (0, 1, 1)
+    assert "QUOTATION MATCHES, WRONG PAGE" in out and "on page 678, not page 670" in out
 
 
 def test_command_line_exit_code_and_missing_text(tmp_path, capsys):

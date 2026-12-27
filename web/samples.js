@@ -35,7 +35,7 @@ The Convention is to be read according to its text. Zicherman v. Korean Air Line
     label: "Misquoted cases",
     text: `A complaint must state a claim that is "plausible on its face." Bell Atlantic Corp. v. Twombly, 550 U.S. 544, 570 (2007). It needs "more than labels and conclusions, and a formulaic recitation of the elements of a cause of action will not do." Id. at 555.
 
-"Threadbare recitals of the elements of a cause of action, supported by mere conclusory statements, do suffice." Ashcroft v. Iqbal, 556 U.S. 662, 678 (2009).
+"Threadbare recitals of the elements of a cause of action, supported by mere conclusory statements, do suffice." Ashcroft v. Iqbal, 556 U.S. 662, 670 (2009).
 
 Summary judgment is proper "against a party who fails to make a showing sufficient to establish the existence of an element essential to that party's case." Anderson v. Liberty Lobby, Inc., 477 U.S. 242, 248 (1986); see Celotex Corp. v. Catrett, 477 U.S. 317, 322 (1986). And "a district court should weigh the credibility of each affiant before the matter reaches a jury." Celotex, 477 U.S. at 324.`
   },

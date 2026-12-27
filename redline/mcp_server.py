@@ -37,7 +37,8 @@ def check_citations(text: str, as_of: str | None = None) -> dict:
 
     `quotes` compares each quotation credited to a case with the opinion's own words: MATCHES, ALTERED (the
     passage is there but the words differ; `passage` is what the court wrote), WRONG_CASE (the words are in
-    another case the text cites), NOT_FOUND, or NOT_CHECKED (with the reason; never evidence of a fake). It does
+    another case the text cites), NOT_FOUND, or NOT_CHECKED (with the reason; never evidence of a fake). Its
+    `pin` says whether the words are on the page the text cites: for WRONG_PAGE, cite `pin.found` instead. It does
     not say whether the case supports the point."""
     result = service.check_text(text, as_of)
     for c in result["citations"]:

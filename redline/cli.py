@@ -16,7 +16,7 @@ def _short(text, most=90):
 
 def _print_quotes(result, on):
     """The quotations credited to a case, then how to get the opinions that are not on this machine."""
-    from .quotes import summary_line
+    from .quotes import summary_line, wrong_page
     quotes, missing = result["quotes"], []
     if quotes:
         print("\nQuotations")
@@ -24,7 +24,7 @@ def _print_quotes(result, on):
         if q.get("volume"):
             missing.append(q["volume"])
             continue
-        print(f"{_paint(format(q['verdict'].replace('_', ' '), '<12'), QUOTES[q['verdict']], on)} “{_short(q['text'])}”")
+        print(f"{_paint(format(q['verdict'].replace('_', ' '), '<12'), QUOTES[q['verdict']], on)} {_paint('WRONG PAGE ', COLOURS['UNVERIFIABLE'], on) if wrong_page(q) else ''}“{_short(q['text'])}”")
         print(f"             {q['reason']}")
         for n in q.get("notes") or []:
             print(f"             ! {n}")
@@ -159,7 +159,7 @@ def cmd_markup(args):
     print(
         f"{out}: {summary['citations']} citations "
         f"({summary['verified']} verified, {summary['fabricated']} fabricated, {summary['unverifiable']} unverifiable), "
-        f"{summary['quotes_flagged']} of {summary['quotes']} quotations flagged, {summary['comments']} comments, {summary['tracked_changes']} tracked changes"
+        f"{summary['quotes_flagged']} of {summary['quotes']} quotations flagged, {summary['wrong_pages']} cited to the wrong page, {summary['comments']} comments, {summary['tracked_changes']} tracked changes"
     )
     return 0
 

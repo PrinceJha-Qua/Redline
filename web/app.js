@@ -24,7 +24,9 @@
   const QUOTE = {  // how each answer about a quotation looks: [colour class, chip class, words]
     MATCHES: ["ok", "v-ok", "quote matches"], ALTERED: ["fab", "v-fab", "quote altered"], WRONG_CASE: ["fab", "v-fab", "quote from another case"],
     NOT_FOUND: ["fab", "v-fab", "quote not found"], NOT_CHECKED: ["unk", "v-unk", "quote not checked"] };
-  const quoteKind = (q) => (q.verdict === "MATCHES" && (q.notes || []).length ? "cau" : QUOTE[q.verdict][0]);
+  const wrongPage = (q) => !!q.pin && q.pin.verdict === "WRONG_PAGE";
+  const quoteChips = (q) => chip(QUOTE[q.verdict][1], QUOTE[q.verdict][2]) + (wrongPage(q) ? " " + chip("s-cau", "wrong page") : "");
+  const quoteKind = (q) => (q.verdict === "MATCHES" && (wrongPage(q) || (q.notes || []).length) ? "cau" : QUOTE[q.verdict][0]);
   const chip = (cls, label) => `<span class="chip ${cls}">${esc(label)}</span>`;
 
   // ---- store line -------------------------------------------------------------------------
@@ -114,13 +116,14 @@
       chip("v-ok", `${s.verified} verified`),
       s.unverifiable ? chip("v-unk", `${s.unverifiable} unverifiable`) : "",
       wrong ? chip("v-fab", `${wrong} quote${wrong === 1 ? "" : "s"} wrong`) : "",
+      qs.wrong_page ? chip("s-cau", `${qs.wrong_page} wrong page${qs.wrong_page === 1 ? "" : "s"}`) : "",
       qs.matches ? chip("v-ok", `${qs.matches} quote${qs.matches === 1 ? "" : "s"} match${qs.matches === 1 ? "es" : ""}`) : "",
     ].join("");
 
     // the document with each citation and quotation marked in place
     let html = "", at = 0;
     const marks = result.citations.map((c, i) => ({ span: c.span, cls: `cite ${kind(c)}`, at: `data-i="${i}"`, says: `${c.text}: ${c.verdict.toLowerCase()}` }))
-      .concat(result.quotes.map((q, i) => ({ span: q.span, cls: `cite quoted ${quoteKind(q)}`, at: `data-q="${i}"`, says: QUOTE[q.verdict][2] })))
+      .concat(result.quotes.map((q, i) => ({ span: q.span, cls: `cite quoted ${quoteKind(q)}`, at: `data-q="${i}"`, says: QUOTE[q.verdict][2] + (wrongPage(q) ? ", wrong page" : "") })))
       .sort((x, y) => x.span[0] - y.span[0]);
     for (const m of marks) {
       const [a, b] = m.span;
@@ -153,7 +156,7 @@
     const rest = all.filter((x) => x.q.verdict === "NOT_CHECKED");
     const item = ({ q, i }) => `
       <li><button class="item ${quoteKind(q)}" data-q="${i}" type="button">
-        <span class="item-top">${chip(QUOTE[q.verdict][1], QUOTE[q.verdict][2])}</span>
+        <span class="item-top">${quoteChips(q)}</span>
         <span class="item-name">“${esc(q.text.trim())}”</span>
         <span class="item-reason">${esc([q.reason].concat(q.notes || []).join(" "))}</span>
       </button></li>`;
@@ -197,8 +200,9 @@
       }
       return html + esc(rest);
     };
-    const d = q.differences || [], parts = [`<div class="item-top">${chip(QUOTE[q.verdict][1], QUOTE[q.verdict][2])}</div>`, `<p class="reason">${esc(q.reason)}</p>`];
+    const d = q.differences || [], parts = [`<div class="item-top">${quoteChips(q)}</div>`, `<p class="reason">${esc(q.reason)}</p>`];
     for (const n of q.notes || []) parts.push(`<p class="warn">${esc(n)}</p>`);
+    if (q.pin && q.pin.verdict === "NOT_CHECKED") parts.push(`<p class="hint">Page not checked. ${esc(q.pin.reason)}</p>`);
     const flat = q.text.trim().replace(/\s+/g, " ");
     parts.push(`<div class="k">The brief</div><blockquote class="quote">${strike(flat, d.map((x) => x.brief))}</blockquote>`);
     if (q.passage) parts.push(`<div class="k">${q.verdict === "NOT_FOUND" ? "The closest passage in the opinion" : `The opinion${q.page ? `, page ${esc(q.page)}` : ""}`}</div>

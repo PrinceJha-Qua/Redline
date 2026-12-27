@@ -1,0 +1,1133 @@
+{
+ "volumes": [
+  "F3d:800",
+  "F3d:750",
+  "F3d:610",
+  "FSupp3d:120"
+ ],
+ "opinions": 444,
+ "answers": {
+  "ALTERED": 105,
+  "MATCHES": 1341,
+  "NOT_CHECKED:case_not_verified": 3716,
+  "NOT_CHECKED:fabricated_citation": 10,
+  "NOT_CHECKED:no_text": 6542,
+  "NOT_CHECKED:too_short": 96,
+  "NOT_CHECKED:unclear_source": 79,
+  "NOT_FOUND": 4
+ },
+ "notes": {
+  "The brief leaves out a citation that the opin": 18,
+  "The words are from a separate concurring opin": 14,
+  "The words are from a dissent , and the brief ": 8,
+  "One word differs only in letters that scanned": 6
+ },
+ "one_word_changed": {
+  "negation dropped: caught": 263,
+  "negation dropped: missed": 11,
+  "word added: caught": 900,
+  "word added: missed": 1,
+  "word dropped: caught": 879,
+  "word dropped: missed": 22,
+  "word swapped: caught": 900,
+  "word swapped: missed": 1
+ },
+ "pages": {
+  "NOT_CHECKED": 59,
+  "NO_PAGE": 209,
+  "ON_PAGE": 998,
+  "WRONG_PAGE": 10
+ },
+ "page_changed": {
+  "NOT_CHECKED: a phrase this short may be from another passage.": 28,
+  "NOT_CHECKED: its words differ too much to be sure it is the one meant.": 2,
+  "NOT_CHECKED: nearly the same words are on page .": 2,
+  "NOT_CHECKED: the brief does not clearly tie them to the citation to page .": 73,
+  "ON_PAGE": 9,
+  "WRONG_PAGE": 515,
+  "not tied to the case": 1
+ },
+ "wrong_pages": [
+  {
+   "in": "F3d:800:154",
+   "reason": "These words are in Brigham City v. Stuart, 547 U.S. 398, on page 403, not page 398 as the brief says.",
+   "passage": "the warrant requirement is subject to certain exceptions",
+   "context": "se, Hogan, 722 F.3d at 731. Although a warrantless search of a home is presumptively unreasonable, “the warrant requirement is subject to certain exceptions.” Stuart, 547 U.S. at 398, 126 S.Ct. 1943. We address each of the Carrolls’ Fourth Amendment claims against Deputy Viruette in turn below.\n\n1. Deputy Viruette Is Entitled to Qualiñed Immunity for His "
+  },
+  {
+   "in": "F3d:750:608",
+   "reason": "These words are in Gasperini v. Center for Humanities, Inc., 518 U.S. 415, on page 427, not page 417 as the brief says.",
+   "passage": "federal courts sitting in diversity apply state substantive law and federal procedural law",
+   "context": "y case is the law of the state.” 304 U.S. 64, 78, 58 S.Ct. 817, 82 L.Ed. 1188 (1938). Accordingly, “federal courts sitting in diversity apply state substantive law and federal procedural law.” Gasperini v. Ctr. for Humanities, Inc., 518 U.S. 415, 417, 116 S.Ct. 2211, 135 L.Ed.2d 659 (1996). When a conflict of law arises during such an action, “the choice-of-law rules of the forum state” g"
+  },
+  {
+   "in": "F3d:750:619",
+   "reason": "The passage is in Jackson v. Virginia, 443 U.S. 307, on page 319, not page 310 as the brief says, and the words differ: the word “essential” was dropped.",
+   "passage": "viewing the evidence in the light most favorable to the prosecution, any rational trier of fact could have found the essential elements of the crime beyond a reasonable doubt",
+   "context": "he evidence to convict him. We may overturn the jury’s verdict on these four counts only if, after “viewing the evidence in the light most favorable to the prosecution, [no] rational trier of fact could have found the elements of the crime beyond a reasonable doubt.” Jackson v. Virginia, 443 U.S. 307, 310, 99 S.Ct. 2781, 61 L.Ed.2d 560 (1979).\n\nTo convict Dimora under the Hobbs Act, the government needed to show that Dimora “obtained a payment to which he was no"
+  },
+  {
+   "in": "F3d:750:1077",
+   "reason": "These words are in National Cable & Telecommunications Ass'n v. Brand X Internet Services, 545 U.S. 967, on page 980, not page 981 as the brief says.",
+   "passage": "If a statute is ambiguous, and if the implementing agency’s construction is reasonable, Chevron requires a federal court to accept the agency’s construction of the statute, even if the agency’s reading differs from what the court believes is the best statutory interpretation",
+   "context": "t only if the interpretation is reasonable. See Brand X Internet, 545 U.S. at 981, 125 S.Ct. 2688 (“If a statute is ambiguous, and if the implementing agency’s construction is reasonable, Chevron requires a federal court to accept the agency’s construction of the statute, even if the agency’s reading differs from what the court believes is the best statutory interpretation.”) (citation omitted). If we were to conclude that the BIA’s interpretation is not reasonable, we need not accept it; two circuits have in fact heretofore invalidated the BIA’s previous formulation of"
+  },
+  {
+   "in": "FSupp3d:120:620",
+   "reason": "These words are in Tinker v. Des Moines Independent Community School District, 393 U.S. 503, on page 514, not page 509 as the brief says.",
+   "passage": "facts which might reasonably have led school authorities to forecast substantial disruption of or material interference with school activities, and no disturbances or disorders on the school premises",
+   "context": " school officials could constitutionally ban student speech on campus only if they had ascertained “facts which might reasonably have led [them] to forecast substantial disruption of or material interference with school activities, ... or disorders on the school premises.” 393 U.S. 503, 509, 89 S.Ct. 733, 21 L.Ed.2d 731 (1969). The “substantial disruption” standard has thus been an integral part of school discipline for many years; courts have repeatedly upheld school"
+  },
+  {
+   "in": "FSupp3d:120:637",
+   "reason": "These words are in Faragher v. City of Boca Raton, 524 U.S. 775, on page 807, not page 778 as the brief says.",
+   "passage": "suitable to the employment circumstances",
+   "context": "needs of the employees. Faragher, 524 U.S. at 778, 118 S.Ct. 2275 (stating that the policy must be “suitable to the employment circumstances”). Certainly, to be unreasonable, employees must forego available remedies that do not risk bodily harm or loss of employment. Here, there is evidence of a compromised corporate culture.\n\nIt is true "
+  },
+  {
+   "in": "FSupp3d:120:637",
+   "reason": "These words are in Oncale v. Sundowner Offshore Services, Inc., 523 U.S. 75, on page 81, not page 80 as the brief says.",
+   "passage": "tinged with offensive sexual connotations",
+   "context": "sues of material fact for the jury.\n\n5. Conclusion\n\nConduct is not actionable solely because it is “tinged with offensive sexual connotations.” Oncale, 523 U.S. at 80, 118 S.Ct. 998. And Title VII is not to be used as a “civility code” for the workplace. Id. at 81-82, 118 S.Ct. 998. But-extreme and outrageous conduct that demeans a worker o"
+  },
+  {
+   "in": "FSupp3d:120:669",
+   "reason": "These words are in Terry v. Ohio, 392 U.S. 1, in footnote 16 on page 19, not page 16 as the brief says.",
+   "passage": "by means of physical force or show of authority, has in some way restrained the liberty",
+   "context": "end. IV. A person is seized within the meaning of the Fourth Amendment when a government official, “by means of physical force or show of authority, has in some way restrained [his] liberty.” Terry v. Ohio, 392 U.S. 1, 16, 88 S.Ct. 1868, 20 L.Ed.2d 889 (1968). The test for whether a seizure has occurred is whether “a reasonable person would have believed that he was not free to leave.” U"
+  },
+  {
+   "in": "FSupp3d:120:669",
+   "reason": "These words are in Florida v. Bostick, 501 U.S. 429, on page 439, not page 438 as the brief says.",
+   "passage": "in order to determine whether a particular encounter constitutes a seizure, a court must consider all the circumstances surrounding the encounter to determine whether the police conduct would have communicated to a reasonable person that the person was not free to decline the officers’ requests or otherwise terminate the encounter",
+   "context": " to leave.” United States v. Mendenhall, 446 U.S. 544, 554, 100 S.Ct. 1870, 64 L.Ed.2d 497 (1980). “[I]n order to determine whether a particular encounter constitutes a seizure,- a court must consider all the circumstances surrounding the, encounter to determine whether the police • conduct would have communicated to a reasonable person that the person was not free to decline the officers’ requests or otherwise terminate the encounter.” Florida v. Bostick, 501 U.S. 429, 438, 111 S.Ct. 2382, 115 L.Ed.2d 389 (1991). “In addition, an individual must actually submit to the show of authority to be seized within the Fourth Amendment.” Un"
+  },
+  {
+   "in": "FSupp3d:120:669",
+   "reason": "These words are in Herring v. United States, 555 U.S. 135, on page 146, not page 156 as the brief says.",
+   "passage": "If the police have been shown to be reckless in maintaining a warrant system, or to have knowingly made false entries to lay the groundwork for future false arrests, exclusion would certainly be justified",
+   "context": "ain citizens. That further supports suppression here. Cf. Herring, 555 U.S. at 156, 129 S.Ct. 695 (“If the police have been shown to be reckless in maintaining a warrant system ... exclusion would certainly be justified....”).\n\nFinally, declining to suppress here would create a perverse incentive for officers. Not excluding the evidence seized from Fuller would reward Deputy Montgomery (and others in his position) for r"
+  }
+ ],
+ "flagged": [
+  {
+   "in": "F3d:800:1",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Wong Sun v. United States, 371 U.S. 471, on page 484, but the words differ: the word “could” was dropped.",
+   "passage": "evidence seized during an unlawful search could not constitute proof against the victim of the search",
+   "context": "ey dropped from a poisonous tree (the illegal search of the flower box), and no “good faith” exception applied.\n\nSee Wong Sun v. United States, 371 U.S. 471, 484, 83 S.Ct. 407, 9 L.Ed.2d 441 (1963) (“[E]vidence seized during an unlawful search [can]not constitute proof against the victim of the search.”).\n\nAs for Cruz-Ramos’s statement to the police, the court found that it could not be suppressed as fruit of the poisonous search because the search of the house was not poisonous (i.e., illegal). Th"
+  },
+  {
+   "in": "F3d:800:1",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Wong Sun v. United States, 371 U.S. 471, on page 484, but the words differ: the word “could” was dropped.",
+   "passage": "evidence seized during an unlawful search could not constitute proof against the victim of the search",
+   "context": "e\n\nWe must next consider whether the evidence seized as a result of the illegal search should also have been suppressed at trial. It is well established under the “exclusionary rule” that generally, “evidence seized during an unlawful search [ean]not constitute proof against the victim of the search.” Wong Sun, 371 U.S. at 484, 83 S.Ct. 407. That is, the government “may make no use of evidence illegally seized.” Mapp v. Ohio, 367 U.S. 643, 657, 81 S.Ct. 1684, 6 L.Ed.2d 1081 (1961). It’s clear, th"
+  },
+  {
+   "in": "F3d:800:154",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133, on page 151, but the words differ: the brief has “unimpeached” where the opinion has “unimpeaehed”.",
+   "passage": "That is, the court should give credence to the evidence favoring the nonmovant as well as that “evidence supporting the moving party that is uncontradicted and unimpeaehed, at least to the extent that that evidence comes from disinterested witnesses",
+   "context": "is not required to believe.” Abraham v. Alpha Chi Omega, 708 F.3d 614, 620 (5th Cir.), cert. denied, — U.S. -, 134 S.Ct. 88, 187 L.Ed.2d 254 (2013) (internal alteration and quotation marks omitted). “That is, the court should give credence to the evidence favoring the nonmovant as well as that evidence supporting the moving party that is uncontradicted and unimpeached, at least to the extent that that evidence comes from disinterested witnesses.” Reeves, 530 U.S. at 151, 120 S.Ct. 2097 (internal quotation marks omitted).\n\n“[T]he standard for granting summary judgment ‘mirrors’ the standard for judgment as a matter of law, such that the inqui"
+  },
+  {
+   "in": "F3d:800:154",
+   "verdict": "ALTERED",
+   "reason": "The passage is in California v. Hodari D., 499 U.S. 621, on pages 626 to 629, but the words differ: the brief has “is no” where the opinion has “says that a person has been seized “only if,” not that he has been seized “whenever”; it states a necessary, but not a sufficient, condition for”.",
+   "passage": "yelling “Stop, in the name of the law!” at a fleeing form that continues to flee. That is no seizure. Nor can the result respondent wishes to achieve be produced — indirectly, as it were — by suggesting that Pertoso’s uncomplied-with show of authority was a common-law arrest, and then appealing to the principle that all common-law arrests are seizures. An arrest requires either physical force (as described above) or, where that is absent, submission to the assertion of authority. “Mere words will not constitute an arrest, while, on the other hand, no actual, physical touching is essential. The apparent inconsistency in the two parts of this statement is explained by the fact that an assertion of authority and purpose to arrest followed by submission of the arrestee constitutes an arrest. There can be no arrest without either touching or submission.” Perkins, The Law of Arrest, 25 Iowa L. Rev. 201, 206 (1940) (footnotes omitted). We do not think it desirable, even as a policy matter, to stretch the Fourth Amendment beyond its words and beyond the meaning of arrest, as respondent urges. Street pursuits always place the public at some risk, and compliance with police orders to stop should therefore be encouraged. Only a few of those orders, we must presume, will be without adequate basis, and since the addressee has no ready means of identifying the deficient ones it almost invariably is the responsible course to comply. Unlawful orders will not be deterred, moreover, by sanctioning through the exclusionary rule those of them that are not obeyed. Since policemen do not command “Stop!” expecting to be ignored, or give chase hoping to be outrun, it fully suffices to apply the deterrent to their genuine, successful seizures. Respondent contends that his position is sustained by the so-called Mendenhall test, formulated by Justice Stewart’s opinion in United States v. Mendenhall, 446 U. S. 544, 554 (1980), and adopted by the Court in later cases, see Michigan v. Chesternut, 486 U. S. 567, 573 (1988); INS v. Delgado, 466 U. S. 210, 215 (1984): “[A] person has been ‘seized’ within the meaning of the Fourth Amendment only if, in view of all the circumstances surrounding the incident, a reasonable person would have believed that he was not free to leave.” 446 U. S., at 554. See also Florida v. Royer, 460 U. S. 491, 502 (1983) (opinion of White, J.). In seeking to rely upon that test here, respondent fails to read it carefully. It says that a person has been seized “only if,” not that he has been seized “whenever”; it states a necessary, but not a sufficient, condition for seizure — or, more precisely, for seizure effected through a “show of authority.” Mendenhall establishes that the test for existence of a “show of authority” is an objective one: not whether the citizen perceived that he was being ordered to restrict his movement, but whether the officer’s words and actions would have conveyed that to a reasonable person. Application of this objective test was the basis for our decision in the other case principally relied upon by respondent, Chesternut, supra, where we concluded that the police cruiser’s slow following of the defendant did not convey the message that he was not free to disregard the police and go about his business. We did not address in Chester-nut, however, the question whether, if the Mendenhall test was met — if the message that the defendant was not free to leave had been conveyed — a Fourth Amendment seizure would have occurred. See 486 U. S., at 577 (Kennedy, J., concurring). Quite relevant to the present case, however, was our decision in Brower v. Inyo County, 489 U. S. 593, 596 (1989). In that case, police cars with flashing lights had chased the decedent for 20 miles — surely an adequate “show of authority”— but he did not stop until his fatal crash into a police-erected blockade. The issue was whether his death could be held to be the consequence of an unreasonable seizure in violation of the Fourth Amendment. We did not even consider the possibility that a seizure could have occurred during the course of the chase because, as we explained, that “show of authority” did not produce his stop. Id., at 597. And we discussed, ibid., an opinion of Justice Holmes, involving a situation not much different from the present case, where revenue agents had picked up containers dropped by moonshiners whom they were pursuing without adequate warrant. The containers were not excluded as the product of an unlawful seizure because “[t]he defendant’s own acts, and those of his associates, disclosed the jug, the jar and the bottle — and there was no seizure in the sense of the law when the officers examined the contents of each after they had been abandoned.” Hester v. United States, 265 U. S. 57, 58 (1924). The same is true here. In sum, assuming that Pertoso’s pursuit in the present case constituted a “show of authority” enjoining Hodari to halt, since Hodari did not comply with that injunction he was not seized until he was tackled",
+   "context": "atrol car, because Barnes walked away into his garage and did not submit to Viruette’s show of authority. See California v. Hodari D., 499 U.S. 621, 626, 629, 111 S.Ct. 1547, 113 L.Ed.2d 690 (1991) (“[Y]elling ‘Stop, in the name of the law!’ at a fleeing form that continues to flee ... is no seizure.... [S]ince Hodari did not comply with that injunction he was not seized until he was tackled.”).\n\nWe conclude that Viruette’s initial seizure of Barnes by restraining his arm was a physical Terry stop, not an arrest. A seizure rises to the level of an arrest only if “a reasonable person in th"
+  },
+  {
+   "in": "F3d:800:154",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Sokolow, 490 U.S. 1, on page 7, but the words differ: the brief has “lackfed” where the opinion has “lacks”.",
+   "passage": "even if the officer lacks probable cause",
+   "context": "one arm — did not restrain Barnes’s freedom to the degree of a formal arrest, we conclude that Viruette’s physical restraint was a Terry stop, which would be lawful if based on reasonable suspicion, “even if [he] lackfed] probable cause,” Sokolow, 490 U.S. at 7, 109 S.Ct. 1581.\n\nThus, we must next assess whether Barnes’s initial detention was supported by reasonable suspicion. “[P]olice officers may stop and briefly detain an individ"
+  },
+  {
+   "in": "F3d:800:186",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Eastman Kodak Co. v. Image Technical Services, Inc., 504 U.S. 451, on page 466, but the words differ: the brief has “PJresumptions” where the opinion has “presumptions”.",
+   "passage": "presumptions that rest on formalistic distinctions rather than actual market realities are generally disfavored",
+   "context": "on to adopt presumptions that conflict with the factual reality in the case at hand. Cf. Eastman Kodak Co. v. Image Technical Servs., Inc., 504 U.S. 451, 466, 112 S.Ct. 2072, 119 L.Ed.2d 265 (1992) (“[PJresumptions that [do not] rest on ... actual ... realities are generally disfavored....”).\n\nHow, then, should future courts separate those employees who “customarily and regularly receive tips” from those who do not? What is needed is a neutral analysis, applicable in all circumstances,"
+  },
+  {
+   "in": "F3d:800:224",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Edwards v. Arizona, 451 U.S. 477, on page 485, but the words differ: the brief has “initiating” where the opinion has “initiates”.",
+   "passage": "himself initiates further communication, exchanges, or conversations with the police",
+   "context": "be] subject to further interrogation by the authorities until counsel has been made available to him,” the Court also held that the accused may later waive this right — and the prior invocation — by “himself initiating] further communication, exchanges, or conversations with the police.” Edwards, 451 U.S. at 484-85, 101 S.Ct. 1880. Detective Robbins instructed Raupp to limit Holland’s polygraph examination to questions regarding the Shaw murder and Raupp himself knew nothing of Holl"
+  },
+  {
+   "in": "F3d:800:518",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Board of Trustees v. Fox, 492 U.S. 469, on page 480, but the words differ: the brief leaves out “Posadas, sitpra, at 341” without an ellipsis.",
+   "passage": "What our decisions require is a “ ‘fit’ between the legislature’s ends and the means chosen to accomplish those ends,” Posadas, sitpra, at 341 — a fit that is not necessarily perfect, but reasonable; that represents not necessarily the single best disposition but one whose scope is “in proportion to the interest served",
+   "context": "the Supreme Court “has made clear that the government’s burden ... is to show [only] a ‘reasonable fit’ or a ‘reasonable proportion’ between means and ends.” AMI, 760 F.3d at 26 (citations omitted). “What [the Court’s] decisions require is a ‘fit between the legislature’s ends and the means chosen to accomplish those ends’ — a fit that is not necessarily perfect, but reasonable; that represents not necessarily the single best disposition but one whose scope is ‘in proportion to the interest served.’ ” Bd. of Trs. of State Univ. of N.Y. v. Fox, 492 U.S. 469, 480, 109 S.Ct. 3028, 106 L.Ed.2d 388 (1989) (quoting Posadas de P.R. Assocs. v. Tourism Co. of P.R., 478 U.S. 328, 341, 106 S.Ct. 2968, 92 L."
+  },
+  {
+   "in": "F3d:800:559",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Friends of the Earth, Inc. v. Laidlaw Environmental Services (TOC), Inc., 528 U.S. 167, on page 180, but the words differ: the brief has “show” where the opinion has “satisfy Article Ill’s”; the word “requirements” was dropped; the brief has “demonstrate” where the opinion has “show (1) it has suffered”; 1 more differences.",
+   "passage": "to satisfy Article Ill’s standing requirements, a plaintiff must show (1) it has suffered an “injury in fact” that is (a) concrete and particularized and (b) actual or imminent, not conjectural or hypothetical",
+   "context": "gs, but would direct its dismissal.\n\nAs my colleagues recognize, in order to bring a cause within the jurisdiction of the court, the plaintiffs must demonstrate, inter alia, that they have standing. “[T]o show standing, a plaintiff must demonstrate an ‘injury in fact’ that is ‘actual or' imminent, not conjectural or hypothetical.’ ” Williams Op. at 566 (quoting Friends of the Earth, Inc. v. Laidlaw Envt’l Servs. (TOC), Inc., 528 U.S. 167, 180, 120 S.Ct. 693, 145 L.Ed.2d 610 (2000)). As Judge Williams goes on to note, “[p]lainti"
+  },
+  {
+   "in": "F3d:800:570",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Richardson v. Marsh, 481 U.S. 200, in footnote 5 on page 211, but the words differ: the brief has “expressed” where the opinion has “express”.",
+   "passage": "express no opinion on the admissibility of a confession in which the defendant’s name has been replaced with a symbol or neutral pronoun",
+   "context": " but left intact some of the statements’ descriptions of people doing things to advance the crimes with which the defendants were charged. Indeed, the Court in Richardson was careful to note that it “expressed] no opinion on the admissibility of a confession in which the defendant’s name has been replaced with a symbol or neutral pronoun.” 481 U.S. at 211 n. 5, 107 S.Ct. 1702. The redactions in this case fall somewhere between the full redaction that Richardson sustained, and the obviously inculpatory blank spaces and deletions that G"
+  },
+  {
+   "in": "F3d:800:570",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Kyles v. Whitley, 514 U.S. 419. Read the opinion before relying on them.",
+   "passage": "the defense, turns on the cumulative effect of all such evidence suppressed by the government, and we hold that the prosecutor remains responsible for gauging that effect regardless of any failure by the police to bring favorable evidence to the prosecutor’s attention. Because the net effect of the evidence withheld by the",
+   "context": ". Taking all the errors together thus keeps the Brady inquiry from devolving into a game of evidentiary whack-a-mole. See Kyles v. Whitley, 514 U.S. 419, 420, 115 S.Ct. 1555, 131 L.Ed.2d 490 (1995) (“[T]he state’s disclosure obligation turns on the cumulative effect of all suppressed evidence favorable to the defense, not on the evidence considered item by item.”).\n\nBut a cumulative approach does not help the defendants here. Each alleged violation only affected one of the defendants, and no two errors affected the same defendants. There simply was no defend"
+  },
+  {
+   "in": "F3d:800:633",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Saucier v. Katz, 533 U.S. 194, on page 201, but the words differ: the opinion does not have “cases”; the brief leaves out “of the case” without an ellipsis.",
+   "passage": "in light of the specific context of the case, not as a broad general proposition",
+   "context": "5, 639, 107 S.Ct. 3034, 97 L.Ed.2d 523 (1987). We are thus required to frame the right at issue “in a more particularized, and hence more relevant, sense,” Anderson, 483 U.S. at 640, 107 S.Ct. 3034, “in light of the case’s specific context, not as a broad general proposition,” Saucier, 533 U.S. at 201, 121 S.Ct. 2151.\n\nIn this case, the specific context is a student who experiences a brief submersion under water, exits the pool and complains of chest pain, is ordered to \""
+  },
+  {
+   "in": "F3d:800:633",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Wilson v. Layne, 526 U.S. 603, on page 617, but the words differ: the brief has “cases” where the opinion has “eases”; the brief has “which” where the opinion has “that”; the brief has “cases” where the opinion has “eases”.",
+   "passage": "any eases of controlling authority in their jurisdiction at the time of the incident that clearly established the rule on which they seek to rely, nor have they identified a consensus of eases of persuasive authority",
+   "context": "one slap, even if made for no legitimate purpose, rises to the level of a constitutional violation.”).\n\nAside from Kneipp and Sciotto, Spady has “not brought to our attention” — and we cannot find — “any cases of controlling authority in [any] jurisdiction at the time of the incident which clearly established the rule on which [she] seek[s] to rely, nor [has she] identified a consensus of cases of persuasive authority,” Wilson v. Layne, 526 U.S. 603, 617, 119 S.Ct. 1692, 143 L.Ed.2d 818 (1999) (modifications added), whereby a reasonable gym teacher would have been aware that his actions were unconstitutional. Accor"
+  },
+  {
+   "in": "F3d:800:783",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Johnson v. Zerbst, 304 U.S. 458, on page 464, but the words differ: the brief has “an” where the opinion has “ah”; the word “the” was dropped.",
+   "passage": "The determination of whether there has been ah intelligent waiver of the right to counsel must depend, in each case, upon the particular facts and circumstances surrounding'that case, including the background, experience, and conduct of the accused",
+   "context": "he accused must knowingly and intelligently” waive the fight to counsel. Id. (internal quotation marks omitted), citing Johnson v. Zerbst, 304 U.S. 458, 464-65, 58 S.Ct. 1019, 82 L.Ed. 1461 (1938).\n\n“The determination of whether there has been an intelligent waiver of right to counsel must depend, in each case, upon the particular facts and circumstances surrounding that case, including the background, experience, and conduct of the accused.” Johnson, 304 U.S. at 464, 58 S.Ct. 1019. Two other relevant “case-specific factors” are “the complex or easily-grasped nature of the charge” and “the stage of the proceeding.” Iowa v. Tovar, 541 U.S"
+  },
+  {
+   "in": "F3d:800:783",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Johnson v. Zerbst, 304 U.S. 458, on page 464, but the words differ: the brief has “surrounding that ease” where the opinion has “surrounding'that case”.",
+   "passage": "the particular facts and circumstances surrounding'that case, including the background, experience, and conduct of the accused",
+   "context": " of his trial was knowing, voluntary, and intelligent. The Indiana Supreme Court did not apply that clearly established federal law unreasonably by holding that Kubsch’s waiver was valid in light of “the particular facts and circumstances surrounding that ease, including the background, experience, and conduct of the accused,” see Johnson, 304 U.S. at 464, 58 S.Ct. 1019, and the stage of the proceeding, see United States v. Hoskins, 243 F.3d at 410.\n\nAccordingly, we AFFIRM the district court’s judgment denying relief.\n\nWO"
+  },
+  {
+   "in": "F3d:800:913",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Burdick v. Takushi, 504 U.S. 428, on page 434, but the words differ: the brief leaves out “First and Fourteenth Amendment” without an ellipsis.",
+   "passage": "imposes only “reasonable, nondiscriminatory restrictions” upon the First and Fourteenth Amendment rights of voters, “the State’s important regulatory interests are generally sufficient to justify” the restrictions",
+   "context": "must be ‘narrowly drawn to advance a state interest of compelling importance.’ ” Id. (quoting Norman v. Reed, 502 U.S. 279, 289, 112 S.Ct. 698, 116 L.Ed.2d 711, (1992)). When the' state election law “imposes only ‘reasonable, nondiscriminatory restrictions’ upon the rights of voters, ‘the State’s important regulatory interests are generally sufficient to justify’ the restrictions.” Id. (quoting Anderson, 460 U.S. at 788, 103 S.Ct. 1564). We apply this standard in considering Common Cause’s challenge to the constitutionality of the Statute.\n\nA. Severity of the Burden on the Rig"
+  },
+  {
+   "in": "F3d:800:913",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Anderson v. Celebrezze, 460 U.S. 780, on pages 787 to 788, but the words differ: the word “campaign” was dropped.",
+   "passage": "The exclusion of candidates also burdens voters’ freedom of association, because an election campaign is an effective platform for the expression of views on the issues of the day, and a candidate serves as a rallying point for like-minded citizens",
+   "context": "bility to learn about the candidate and consider his abilities and ideas within the marketplace of ideas that supports our democratic system. See, e.g., Anderson, 460 U.S. at 787-88, 103 S.Ct. 1564 (“The exclusion of candidates also burdens voters’ freedom of association, because an election is an effective platform for the expression of views on the issues of the day, and a candidate serves as a rallying-point for like-minded citizens.”).\n\nOf course, the State can serve its interest in protecting judicial elections from the often contentious and extreme partisanship prevalent in elections for the other branehes of government throug"
+  },
+  {
+   "in": "F3d:800:913",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Anderson v. Celebrezze, 460 U.S. 780, on page 789, but the words differ: the brief leaves out “of each” without an ellipsis.",
+   "passage": "the Court must not only determine the legitimacy and strength of each of those interests, it also must consider the extent to which those interests make it necessary to burden the plaintiff’s rights",
+   "context": "out restricting voters’ opportunity to exercise their voice as to which candidates should fill the open positions.\n\nIn balancing the asserted injury to the plaintiff with the interests of the State, “the Court must not only determine the legitimacy and strength of those interests; it also must consider the extent to which those interests make it necessary to burden the plaintiffs rights.” Anderson, 460 U.S. at 789, 103 S.Ct. 1564. In light of the burden placed upon the right to vote, the interests put forward by the State do not justify the burden. In the context of partisan judicial"
+  },
+  {
+   "in": "F3d:800:955",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Goss v. Lopez, 419 U.S. 565, on page 579, but the words differ: the brief has “avoiding” where the opinion has “avoid”.",
+   "passage": "avoid unfair or mistaken exclusion from the educational process",
+   "context": "suspension and the consequent interference with a protected property interest must be given some kind of notice and afforded some kind of hearing”). The Court characterized the students’ interest as “avoiding] unfair or mistaken exclusion from the educational process.” Id.; see also id. at 581, 95 S.Ct. 729 (“The Clause requires at least these rudimentary precautions against unfair or mistaken findings of misconduct and arbitrary exclusion from school.” (footnote "
+  },
+  {
+   "in": "F3d:800:1151",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Bowen v. Massachusetts, 487 U.S. 879, on page 895, but the words differ: the brief has “attempts” where the opinion has “attempt”.",
+   "passage": "attempt to give the plaintiff the very thing to which he was entitled",
+   "context": "elief is not equitable.” 547 U.S. at 363, 126 S.Ct. 1869. OTET also points out that the Supreme Court has, outside the ERISA context, explained that specific performance of reimbursement obligations “attempts] to give the plaintiff the very thing to which he was entitled,” and is therefore equitable relief. Bowen v. Massachusetts, 487 U.S. 879, 895, 108 S.Ct. 2722, 101 L.Ed.2d 749 (1988) (internal quotation marks omitted).\n\nBut OTET’s claim for “specific performance o"
+  },
+  {
+   "in": "F3d:800:1262",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Havens Realty Corp. v. Coleman, 455 U.S. 363, on page 372, but the words differ: the brief has “Ill” where the opinion has “III”.",
+   "passage": "the sole requirement for standing to sue under § 812 is the Art. III minima of injury in fact: that the plaintiff allege that as a result of the defendant’s actions he has suffered “a distinct and palpable injury",
+   "context": "and ... the courts accordingly lack the authority to create prudential barriers to standing in suits brought under [the FHA].” Id. at 372, 102 S.Ct. 1114 (quotation omitted). As the Court explained, “the sole requirement for standing to sue under [the FHA] is the Art. Ill minima of injury in fact: that the plaintiff allege that as a result of the defendant’s actions he has suffered ‘a distinct and palpable injury.’” Id. (quoting Warth v. Seldin, 422 U.S. 490, 501, 95 S.Ct. 2197, 45 L.Ed.2d 343 (1975)). The organization’s allegation that the racial steering “perceptibly impaired [its] ability to provide counseli"
+  },
+  {
+   "in": "F3d:800:1295",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Carey v. Piphus, 435 U.S. 247, on page 266, but the words differ: the brief has “vindicate” where the opinion has “vindicated”.",
+   "passage": "vindicated deprivations of certain “absolute” rights that are not shown to have caused actual injury",
+   "context": "g nominal damages for a constitutional violation without a showing of physical injury.\n\nIt has long been recognized in the case-law of the Supreme Court and our Circuit that nominal damages serve to “vindicate!] deprivations of certain ‘absolute’ rights that are not shown to have caused actual injury.” Carey v. Piphus, 435 U.S. 247, 266, 98 S.Ct. 1042, 55 L.Ed.2d 252 (1978); see also Memphis Cmty. Sch. Dist. v. Stachura, 477 U.S. 299, 308 n. 11, 106 S.Ct. 2537, 91 L.Ed.2d 249 (1986) (“[Nominal dam"
+  },
+  {
+   "in": "F3d:750:121",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Heck v. Humphrey, 512 U.S. 477, on page 484, but the words differ: the brief has “elaimant[’s]” where the opinion has “claimant [sic”.",
+   "passage": "avoids parallel litigation over the issues of probable cause and guilt. . . and it precludes the possibility of the claimant [sic] succeeding in the tort action after having been convicted in the underlying criminal prosecution, in contravention of a strong judicial policy against the creation of two conflicting resolutions arising out of the same or identical transaction",
+   "context": "4, 114 S.Ct. 2364. The Court focused on the favorable termination requirement, an “element that must be alleged and proved in a malicious prosecution action.” Id. The benefit of this rule is that it “ ‘avoids parallel litigation over the issues of probable cause and guilt and it precludes the possibility of the elaimant[’s] succeeding in the tort action after having been convicted in the underlying criminal prosecution, in contravention of a strong judicial policy against the creation of two conflicting resolutions arising out of the same or identical transaction.’ ” Id. (quoting 8 S. Speiser, C. Krause, & A. Gans, American Law of Torts § 28:5, at 24 (1991)) (alteration omitted). To preserve “finality and consistency,” id. at 485, 114 S.Ct. 2364, the Court appli"
+  },
+  {
+   "in": "F3d:750:121",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Brady v. Maryland, 373 U.S. 83, on page 90, but the words differ: the brief has “appellant” where the opinion has “appel-]ant”.",
+   "passage": "that nothing in the suppressed copfession.“could have reduced the appel-]ant Brady’s offense below murder in the first degree",
+   "context": "5 (1942) (Lehman, Chief Judge, concurring). In Brady, the Court held that Maryland violated the defendant’s constitutional rights by withholding evidence relevant to his sentencing, despite the fact “that nothing in the suppressed confession could have reduced the appellant Brady’s offense below murder in the first degree” or related to his guilt or innocence. 373 U.S. at 90, 83 S.Ct. 1194 (internal quotation marks omitted).\n\nHeck requires that “a § 1983 plaintiff must prove that the conviction or sentence has been .."
+  },
+  {
+   "in": "F3d:750:121",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Heck v. Humphrey, 512 U.S. 477, on pages 486 to 487, but the words differ: the brief leaves out “or sentence” without an ellipsis.",
+   "passage": "prove that the conviction or sentence has been reversed on direct appeal, expunged by executive order, declared invalid by a state tribunal authorized to make such determination, or called into question by a federal court’s issuance of a writ of habeas corpus",
+   "context": ".2d 424 (1999).\n\nThe majority opinion does not dispute that, if the success of a § 1983 claim would necessarily impugn a criminal conviction, the complaint must be dismissed unless the plaintiff can \"prove that the conviction has been reversed on direct appeal, expunged by executive order, declared invalid by a state tribunal authorized to make such determination, or called into question by a federal court's issuance of a writ of habeas corpus.\" Heck, 512 U.S. at 486-87, 114 S.Ct. 2364; see also Wallace v. Kato, 549 U.S. 384, 393, 127 S.Ct. 1091, 166 L.Ed.2d 973 (2007)(noting that Heck bar applies where § 1983 claim would necessarily \"impug"
+  },
+  {
+   "in": "F3d:750:121",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Strickler v. Greene, 527 U.S. 263, on page 281, but the words differ: the brief has “disculpatory” where the opinion has “exculpatory”.",
+   "passage": "any breach of the broad obligation to disclose exculpatory evidence",
+   "context": " proposition that several courts of appeals and district courts in our Circuit have rejected.\n\nAccordingly, as the Supreme Court said in Strickler v. Greene, a Brady claim is not made out by showing “any breach of the broad obligation to disclose disculpatory evidence,” because “there is never a real ‘Brady violation’ unless the nondisclosure was so serious that there is a reasonable probability that the suppressed evidence would have produced a different verdict.”"
+  },
+  {
+   "in": "F3d:750:227",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Ashcroft v. Iqbal, 556 U.S. 662, on page 678, but the words differ: the brief has “aecepted” where the opinion has “accepted”.",
+   "passage": "To survive a motion to dismiss, a complaint must contain sufficient factual matter, accepted as true, to “state a claim to relief that is plausible on its face",
+   "context": "te a claim de novo, “accepting the complaint’s factual allegations as true and drawing all reasonable inferences in the plaintiffs favor.” Steginsky v. Xcelera Inc., 741 F.3d 365, 368 (2d Cir.2014). “To survive a motion to dismiss, a complaint must contain sufficient factual matter, aecepted as true, to ‘state a claim to relief that is plausible on its face.’ ” Ashcroft v. Iqbal, 556 U.S. 662, 678, 129 S.Ct. 1937, 173 L.Ed.2d 868 (2009) (quoting Bell Atl. Corp. v. Twombly, 550 U.S. 544, 570, 127 S.Ct. 1955, 167 L.Ed.2d 929 (2007)).\n\nTo maintain a private d"
+  },
+  {
+   "in": "F3d:750:320",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Williams v. New York, 337 U.S. 241, on page 250, but the words differ: the brief leaves out “in a retrial” without an ellipsis.",
+   "passage": "endlessly delay criminal administration- in a retrial of collateral issues",
+   "context": "frontation Clause applies only to testimonial evidence, and would only be implicated in a narrow range of aggravating factors, suggesting that recognizing Mr. Umafia’s Sixth Amendment right will not “endlessly delay criminal administration of collateral issues.” Maj. Op. at 347 (quoting Williams, 337 U.S. at 250, 69 S.Ct. 1079). As recognized in Crawford, the Confrontation Clause only reaches “material such as affidavits, custodial examinations, prior testi"
+  },
+  {
+   "in": "F3d:750:320",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Crawford v. Washington, 541 U.S. 36, on page 51, but the words differ: the brief has “prosecutorially” where the opinion has “proseeuto”.",
+   "passage": "material such as affidavits, custodial examinations, prior testimony that the defendant was unable to cross-examine, or similar pretrial statements that declarants would reasonably expect to be used proseeuto",
+   "context": "t “endlessly delay criminal administration of collateral issues.” Maj. Op. at 347 (quoting Williams, 337 U.S. at 250, 69 S.Ct. 1079). As recognized in Crawford, the Confrontation Clause only reaches “material such as affidavits, custodial examinations, prior testimony that the defendant was unable to cross-examine, or similar pretrial statements that declarants would reasonably expect to be used prosecutorially.” Crawford, 541 U.S. at 51, 124 S.Ct. 1354. Even testimonial evidence continues to be admissible so long as the defendant has a prior chance to cross-examine the witness and the witness is unavailable"
+  },
+  {
+   "in": "F3d:750:413",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Oncale v. Sundowner Offshore Services, Inc., 523 U.S. 75, on pages 81 to 82, but the words differ: the brief has “eonstellation” where the opinion has “constellation”.",
+   "passage": "The real social impact of workplace behavior often depends on a constellation of surrounding circumstances, expectations, and relationships which are not fully captured by a simple recitation of the words used or the physical acts performed",
+   "context": "r it unreasonably interferes with an employee’s work performance.” Sunbelt, 521 F.3d at 315 (quotation marks omitted). “[N]o single factor is” dispositive, Harris, 510 U.S. at 23 [114 S.Ct. 367], as “[t]he real social impact of workplace behavior often depends on a eonstellation of surrounding circumstances, expectations, and relationships which are not fully captured by a simple recitation of the words used or the physical acts performed,” Oncale v. Sundowner Offshore Services, Inc., 523 U.S. 75, 82 [118 S.Ct. 998, 140 L.Ed.2d 201] (1998).\n\nCent. Wholesalers, Inc., 573 F.3d at 176.\n\nHere, the record is replete with evidence of frequen"
+  },
+  {
+   "in": "F3d:750:492",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Metropolitan Life Insurance v. Massachusetts, 471 U.S. 724. Read the opinion before relying on them.",
+   "passage": "NLRA within the larger body of state law promoting public health and safety. The States traditionally have had great latitude under their police powers to legislate as “ ‘to the protection of the lives, limbs, health, comfort, and quiet of all persons",
+   "context": "n.’ ” (quoting United States v. Enmons, 410 U.S. 396, 411-12, 93 S.Ct. 1007, 35 L.Ed.2d 379 (1973))); Metro. Life Ins. Co. v. Massachusetts, 471 U.S. 724, 756, 105 S.Ct. 2380, 85 L.Ed.2d 728 (1985) (“Throughout our history the several States have exercised their police powers to protect the health and safety of their citizens. Because these are primarily, and historically, ... matter[s] of local concern, the States traditionally have had great latitude under their police powers to legislate as to the protection of the lives, limbs, health, comfort, and quiet of all persons.” (internal quotation marks and citation omitted)); Morrison, 529 U.S. at 661 n. 8, 120 S.Ct. 1740 (“The regulation and punishment of intrastate violence that is not directed at the instrumentalities,"
+  },
+  {
+   "in": "F3d:750:492",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Morrison, 529 U.S. 598, on page 618, but the words differ: the brief leaves out “See, e. g., Cohens v. Virginia, 6 Wheat. 264, 426, 428 (1821) (Marshall, C. J.) (stating that Congress “has no general right to punish murder committed within any of the States,” and that it is “clear . . . that congress cannot punish felonies generally” without an ellipsis; the brief has “[T]he principle that” where the opinion has “S., at 566”; the brief has “created a Federal Government of limited powers while reserving” where the opinion has “withhold[s] from Congress”; 2 more differences.",
+   "passage": "The regulation and punishment of intrastate violence that is not directed at the instrumentalities, channels, or goods involved in interstate commerce has always been the province of the States. See, e. g., Cohens v. Virginia, 6 Wheat. 264, 426, 428 (1821) (Marshall, C. J.) (stating that Congress “has no general right to punish murder committed within any of the States,” and that it is “clear . . . that congress cannot punish felonies generally”). Indeed, we can think of no better example of the police power, which the Founders denied the National Government and reposed in the States, than the suppression of violent crime and vindication of its victims. See, e. g., Lopez, 514 U. S., at 566 (“The Constitution . . . withhold[s] from Congress a plenary police power”); id., at 584-585 (Thomas, J., concurring) (“[W]e always have",
+   "context": "s to legislate as to the protection of the lives, limbs, health, comfort, and quiet of all persons.” (internal quotation marks and citation omitted)); Morrison, 529 U.S. at 661 n. 8, 120 S.Ct. 1740 (“The regulation and punishment of intrastate violence that is not directed at the instrumentalities, channels, or goods involved in interstate commerce has always been the province of the States. Indeed, we can think of no better example of the police power, which the Founders denied the National Government and reposed in the States, than the suppression of violent crime and vindication of its victims .... [T]he principle that [t]he Constitution created a Federal Government of limited powers, while reserving a generalized police power to the States, is deeply ingrained in our constitutional history.” (internal quotation marks and citation omitted)).\n\nThe Supreme Court has articulated limits to Congress’s power under the Commerce Clause out of concern for balance within our federal system. Thus, "
+  },
+  {
+   "in": "F3d:750:514",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Buckhannon Board & Care Home, Inc. v. West Virginia Department of Health, 532 U.S. 598, on page 603, but the words differ: the brief has “a” where the opinion has “the”.",
+   "passage": "one who has been awarded some relief by the court",
+   "context": "s, including the ICARA. Accordingly, this inquiry reviews the term of art “the prevailing party” in the context of awarding attorneys’ fees.\n\nThe Supreme Court has identified the prevailing party as “one who has been awarded some relief by a court,” such that, in addition to judgments on the merits, settlement agreements enforced through a consent decree may serve as the basis for an award of attorneys’ fees. Buckhannon, 532 U.S. at 604, 121 S."
+  },
+  {
+   "in": "F3d:750:514",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Buckhannon Board & Care Home, Inc. v. West Virginia Department of Health, 532 U.S. 598, on page 604, but the words differ: the brief has “chang[e]” where the opinion has “ehang[e”.",
+   "passage": "Although a consent decree does not always include an admission of liability by the defendant, see, e. g., id., at 126, n. 8, it nonetheless is a court-ordered “ehang[e] [in] the legal relationship between [the plaintiff] and the defendant",
+   "context": "ttlement agreements enforced through a consent decree may serve as the basis for an award of attorneys’ fees. Buckhannon, 532 U.S. at 604, 121 S.Ct. 1835 (citing Maher, 448 U.S. 122,100 S.Ct. 2570). “Although a consent decree does not always include an admission of liability by the defendant, it nonetheless is a court-ordered ‘chang[e] [in] the legal relationship between [the plaintiff] and the defendant.’ ” Id. (citing Texas State Teachers Assn. v. Garland Independent School Dist., 489 U.S. 782, 792, 109 S.Ct. 1486, 103 L.Ed.2d 866 (1989)). The alteration in legal relationship is distinguished from pri"
+  },
+  {
+   "in": "F3d:750:514",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Budinich v. Becton Dickinson & Co., 486 U.S. 196, on page 200, but the words differ: the brief has “[s]ueh” where the opinion has “Such”.",
+   "passage": "indisputable that a claim for attorney’s fees is not part of the merits of the action to which the fees pertain. Such an award does not remedy the injury giving rise to the action",
+   "context": "on his obligation to present evidence on the question of attorney’s fees.” Order at 723 (citing Budinich v. Becton Dickinson and Co., 486 U.S. 196, 200, 108 S.Ct. 1717, 108 L.Ed.2d 178 (1988) (It is “indisputable that a claim for attorney’s fees is not part of the merits of the action to which the fees pertain, [for] [s]ueh an award does not remedy the injury giving rise to the action.”)).\n\nMaimón did not raise an adequate factual dispute in responding to Salazar’s motion for attorneys’ fees to warrant an evidentiary hearing. Once the district court ordered the child returned to Sa"
+  },
+  {
+   "in": "F3d:750:563",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Hughey v. United States, 495 U.S. 411, on page 415, but the words differ: the brief has “eases” where the opinion has “cases”.",
+   "passage": "in all cases involving statutory interpretation, we look first to the language of the statute itself",
+   "context": "9 F.3d 645, 659 (6th Cir.2012). Kumar is right, and this argument has strong appeal. However, none of these cases addressed the law we must construe, 14 U.S.C. § 88(c). As the Court noted in Hughey, “in all eases involving statutory interpretation, we look first to the language of the statute itself.” Hughey, 495 U.S. at 415, 110 S.Ct. 1979. Section 88(c) does not mention “restitution.” Yes, it functions in a manner akin to restitution, and Kumar’s judgment of sentence refers to restitution, but "
+  },
+  {
+   "in": "F3d:750:585",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Jackson v. Virginia, 443 U.S. 307, on page 319, but the words differ: the word “essential” was dropped.",
+   "passage": "any rational trier of fact could have found the essential elements of the crime beyond a reasonable doubt",
+   "context": "hat we “view [the evidence] ... in the light most favorable to the government,” United States v. Arnold, 486 F.3d 177, 180 (6th Cir.2007) (en banc) (internal quotation marks omitted), asking whether “any rational trier of fact could have found the elements of the crime beyond a reasonable doubt.” Jackson v. Virginia, 443 U.S. 307, 319, 99 S.Ct. 2781, 61 L.Ed.2d 560 (1979).\n\nWire fraud. Nancy challenges the sufficiency of the evidence supporting her wire fraud conviction. The statute prohibit"
+  },
+  {
+   "in": "F3d:750:619",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Jackson v. Virginia, 443 U.S. 307, on page 319, not page 310 as the brief says, and the words differ: the word “essential” was dropped.",
+   "passage": "viewing the evidence in the light most favorable to the prosecution, any rational trier of fact could have found the essential elements of the crime beyond a reasonable doubt",
+   "context": " (involving Gina Coppers). As for the rest, Dimora says nothing with respect to the sufficiency of the evidence to convict him. We may overturn the jury’s verdict on these four counts only if, after “viewing the evidence in the light most favorable to the prosecution, [no] rational trier of fact could have found the elements of the crime beyond a reasonable doubt.” Jackson v. Virginia, 443 U.S. 307, 310, 99 S.Ct. 2781, 61 L.Ed.2d 560 (1979).\n\nTo convict Dimora under the Hobbs Act, the government needed to show that Dimora “obtained a payment to which he was no"
+  },
+  {
+   "in": "F3d:750:619",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Kotteakos v. United States, 328 U.S. 750, on page 764, but the words differ: the word “that” was dropped.",
+   "passage": "sure that the error did not influence the jury, or had but very slight effect",
+   "context": "tack inference on inference for a jury. It is our job to preserve trial by jury and leave such subjective conclusions to the jury. This is precisely why we must lean on harmless error only if we are “sure the error did not influence the jury, or had but very slight effect.” Kotteakos v. United States, 328 U.S. 750, 764, 66 S.Ct. 1239, 90 L.Ed. 1557 (1946). Until then, we “will presume that the district court’s error was reversible.” United States v. Haywood, 280 F.3d 7"
+  },
+  {
+   "in": "F3d:750:653",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Matsushita Electric Industrial Co. v. Zenith Radio Corp., 475 U.S. 574, on page 587, but the words differ: the word “that” was dropped.",
+   "passage": "the nonmoving party must come forward with “specific facts showing that there is a genuine issue for trial",
+   "context": ".2d 202 (1986). “[T]he mere existence of some alleged factual dispute between the parties will not defeat an otherwise properly supported motion for summary judgment.” Id. at 247-48, 106 S.Ct. 2505. “[T]he non-moving party must come forward with ‘specific facts showing there is a genuine issue for trial.’ ” Matsushita Elec. Indus. Co., Ltd. v. Zenith Radio Corp., 475 U.S. 574, 587, 106 S.Ct. 1348, 89 L.Ed.2d 538 (1986). “Where the record taken as a whole could not lead a rational trier of fact to find "
+  },
+  {
+   "in": "F3d:750:687",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Manson v. Brathwaite, 432 U.S. 98, on page 116, but the words differ: the brief has “EJvidence” where the opinion has “evidence”.",
+   "passage": "evidence with some element of untrustworthiness is customary grist for the jury mill. Juries are not so susceptible that they cannot measure intelligently the weight of identification testimony that has some questionable feature",
+   "context": "dence that is properly examined, but these are issues for the jury to decide in weighing any questionable discrepancies. Manson v. Brathwaite, 432 U.S. 98, 116, 97 S.Ct. 2243, 53 L.Ed.2d 140 (1977) (“[EJvidence with some element of untrustworthiness is customary grist for the jury mill. Juries are not so susceptible that they cannot measure intelligently the weight of identification testimony that has some questionable feature.”) Accordingly, we find no error.\n\nB. Ineffective Assistance of Counsel\n\nLee also contends that he is entitled to an evidentiary hearing on his claim of ineffective assistance of counsel. Lee’s counse"
+  },
+  {
+   "in": "F3d:750:700",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Illinois v. Gates, 462 U.S. 213, on page 232, but the words differ: the brief has “PJrobable” where the opinion has “probable”.",
+   "passage": "probable cause is a fluid concept — turning on the assessment of probabilities in particular factual contexts — not readily, or even usefully, reduced to a neat set of legal rules",
+   "context": "y previous case including the four-year-old information that was deemed stale in Prideaux-Wentz. Instead, as is well understood, each case is sui generis. See Gates, 462 U.S. at 232, 103 S.Ct. 2317 (“[PJrobable cause is a fluid concept-turning on the assessment of probabilities in particular factual contexts-not readily, or even usefully, reduced to a neat set of legal rules.”).\n\nThe facts presented to the issuing judge distinguish this case from Prideaux-Wentz and demonstrate a likelihood of retention that was greater than could be expected in the normal child pornograph"
+  },
+  {
+   "in": "F3d:750:776",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Ashcroft v. Iqbal, 556 U.S. 662. Read the opinion before relying on them.",
+   "passage": null,
+   "context": "llegations in CNS’s complaint as true for the purpose of reviewing the district court’s decision to abstain. In his motion to dismiss, Planet explicitly represented to the district court that it was “obligated to assume the truth of the complaint’s allegations,” citing Ashcroft v. Iqbal, 556 U.S. 662, 129 S.Ct. 1937, 173 L.Ed.2d 868 (2009). This representation suggests that Planet’s motion was a motion to dismiss for failure to state a claim upon which reli"
+  },
+  {
+   "in": "F3d:750:843",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Morris v. Slappy, 461 U.S. 1, on pages 11 to 12, but the words differ: the brief has “Bjroad” where the opinion has “broad”.",
+   "passage": "broad discretion must be granted trial courts on matters of continuances; only an unreasoning and arbitrary “insistence upon expeditiousness in the face of a justifiable request for delay",
+   "context": "udge at the time the request is denied.” Ungar v. Sarafite, 376 U.S. 575, 589, 84 S.Ct. 841, 11 L.Ed.2d 921 (1964); see also Moms v. Slappy, 461 U.S. 1, 11-12, 103 S.Ct. 1610, 75 L.Ed.2d 610 (1983) (“[Bjroad discretion must be granted trial courts on matters of continuances; only an unreasoning and arbitrary ‘insistence upon expeditiousness in the face of a justifiable request for delay”’ would violate a constitutional right) (quoting Ungar, 376 U.S. at 589, 84 S.Ct. 841).\n\nAt the first hearing after the court discovered the conversation between Moore and Hernandez, on Friday mornin"
+  },
+  {
+   "in": "F3d:750:927",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States Department of Justice v. Reporters Committee for Freedom of the Press, 489 U.S. 749, on page 776, but the words differ: the brief has “balancing” where the opinion has “balance”.",
+   "passage": "balance the public interest in disclosure against the interest Congress intended the Exemption to protect",
+   "context": "eaning of Exemption 7(C) requires, as the Supreme Court held in U.S. Department of Justice v. Reporters Committee for Freedom of the Press, 489 U.S. 749, 776, 109 S.Ct. 1468, 103 L.Ed.2d 774 (1989), “balancing] the public interest in disclosure against the interest [in privacy] Congress intended the Exemption to protect.”\n\nIn Reporters Committee, the Supreme Court considered the applicability of Exemption 7(C) to a request for an alleged mob figure’s “rap sheet” — a document compiled by the FBI that “contain[ed] cert"
+  },
+  {
+   "in": "F3d:750:927",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States Department of Justice v. Reporters Committee for Freedom of the Press, 489 U.S. 749, on page 769, but the words differ: the brief has “an” where the opinion has “the”; the word “surely” was dropped; the brief has “privacy” where the opinion has “similar”.",
+   "passage": "the ordinary citizen surely has a similar interest in the aspects of his or her criminal history that may have been wholly forgotten",
+   "context": "8 U.S.C. § 924(d)); United States v. Foster, 19 F.3d 1452, 1455 (D.C.Cir.1994) (noting that virtually every circuit permits enhancement of sentence based on acquitted conduct).\n\nThe proposition that “an ‘ordinary citizen’ has a privacy interest ‘in the aspects of his or her criminal history that may have been wholly forgotten,’ ” Majority Op. at 934 (citing Reporters Committee, 489 U.S. at 769, 109 S.Ct. 1468), is thus inapt. Thanks to the Internet (for better or worse), information that was once scattered, localized, and fo"
+  },
+  {
+   "in": "F3d:750:956",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Ashcroft v. Iqbal, 556 U.S. 662, on page 678, but the words differ: the brief has “recitáis” where the opinion has “recitals”.",
+   "passage": "Threadbare recitals of the elements of a cause of action, supported by mere conclusory statements, do not suffice",
+   "context": "content that allows the court to draw the reasonable inference that the defendant is liable for the misconduct alleged.” Ashcroft v. Iqbal, 556 U.S. 662, 678, 129 S.Ct. 1937, 173 L.Ed.2d 868 (2009). “Threadbare recitáis of the elements of a cause of action, supported by mere conclusory statements, do not suffice.” Id.\n\nThe plaintiffs argue that even if the district court had jurisdiction, it erred in dismissing their complaint for failure to plead facts sufficient to demonstrate pecuniary loss. Under Missouri"
+  },
+  {
+   "in": "F3d:750:1027",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Boyde v. California, 494 U.S. 370, on page 380, but the words differ: the brief has “coneededly” where the opinion has “concededly”.",
+   "passage": "concededly erroneous, nor found so by a court",
+   "context": "disputed instruction is erroneous rather than ambiguous. See Boyde, 494 U.S. at 380, 110 S.Ct. 1190 (distinguishing situations when the test would apply from those where the instruction at issue was “coneededly erroneous [or] found so by a court”); see also Ho v. Carey, 332 F.3d 587, 592 (9th Cir.2003).\n\nWhen the Nevada Supreme Court addressed the instructional error on direct appeal, it held that the instruction “incorrectly states that an "
+  },
+  {
+   "in": "F3d:750:1036",
+   "verdict": "ALTERED",
+   "reason": "The passage is in General Electric Co. v. Joiner, 522 U.S. 136, on page 146, but the words differ: the brief has “tjrained” where the opinion has “Trained”.",
+   "passage": "Trained experts commonly extrapolate from existing data",
+   "context": "tainty. Under Daubert, however, such a “certainty” is not required, thus making this an invalid basis to exclude expert testimony. 509 U.S. at 590, 113 S.Ct. 2786.\n\nThe Supreme Court has stated that “[tjrained experts commonly extrapolate from existing data.” General Elec. Co. v. Joiner, 522 U.S. 136, 146, 118 S.Ct. 512, 139 L.Ed.2d 508 (1997). It is where expert opinion is “connected to existing data only by the ipse dixit of the expert” that there may "
+  },
+  {
+   "in": "F3d:750:1036",
+   "verdict": "ALTERED",
+   "reason": "The passage is in General Electric Co. v. Joiner, 522 U.S. 136, on page 146, but the words differ: the brief has “preferred” where the opinion has “proffered”.",
+   "passage": "too great an analytical gap between the data and the opinion proffered",
+   "context": "neral Elec. Co. v. Joiner, 522 U.S. 136, 146, 118 S.Ct. 512, 139 L.Ed.2d 508 (1997). It is where expert opinion is “connected to existing data only by the ipse dixit of the expert” that there may be “too great an analytical gap between the data and the opinion preferred” to support inclusion of the testimony. Id. Joiner requires an expert to justify a foundational assumption or refute contrary record evidence.\n\nChischilly is illuminating on this point. In that ease,"
+  },
+  {
+   "in": "F3d:750:1036",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Anderson v. Liberty Lobby, Inc., 477 U.S. 242, on page 255, but the words differ: the brief has “cjredibility” where the opinion has “Credibility”.",
+   "passage": "Credibility determinations, the weighing of the evidence, and the drawing of legitimate inferences from the facts are jury functions, not those of a judge, whether he is ruling on a motion for summary judgment",
+   "context": "ence in the light most favorable to the nonmovant and draw all reasonable inferences in the nonmovant’s favor. Clicks Billiards Inc. v. Sixshooters Inc., 251 F.3d 1252, 1257 (9th Cir.2001). Although “[cjredibility determinations, the weighing of the evidence, and the drawing of legitimate inferences from the facts are jury functions, not those of a judge ... ruling on a motion for summary judgment,” the “mere existence of a scintilla of evidence in support of the plaintiffs position [is] insufficient....” Anderson v. Liberty Lobby, Inc., 477 U.S. 242, 252, 255, 106 S.Ct. 2505, 91 L.Ed.2d 202 (1"
+  },
+  {
+   "in": "F3d:750:1061",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Plyler v. Doe, 457 U.S. 202, on page 216, but the words differ: the brief has “that” where the opinion has “which”.",
+   "passage": "t]he Constitution does not require things which are different in fact or opinion to be treated in law as though they were the.same",
+   "context": "e and Freedom Party.” To the extent this is an argument that state officials can’t draw distinctions between candidates who are clearly ineligible to become president and those who aren’t, it fails: “The Constitution does not require things that are different in fact or opinion to be treated in law as though they were the same.” Plyler v. Doe, 457 U.S. 202, 216, 102 S.Ct. 2382, 72 L.Ed.2d 786 (1982) (internal quotation marks and alterations omitted); see also Am. Party of Tex. v. White, 415 U.S. 767, 781, 94 S.Ct. 1296, 39 "
+  },
+  {
+   "in": "F3d:750:1226",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Williams v. Taylor, 529 U.S. 420, on page 433, but the words differ: the brief has “oh” where the opinion has “on”.",
+   "passage": "in requiring that prisoners who have not been diligent satisfy § 2254(e)(2)’s provisions rather than show cause and prejudice, and in eliminating a freestanding “miscarriage of justice” exception, Congress raised the bar Keeney imposed on prisoners who were not diligent in state-court proceedings",
+   "context": " by non-diligent petitioners unless they can satisfy its more exacting standard. 28 U.S.C. § 2254(e)(2); see also Williams v. Taylor, 529 U.S. 420, 433, 120 S.Ct. 1479, 1489, 146 L.Ed.2d 435 (2000) (“[I]n requiring that prisoners who have not been diligent satisfy § 2254(e)(2)’s provisions rather than show cause and prejudice, ... Congress raised the bar Keeney imposed oh prisoners who were not diligent in state-court proceedings.”).\n\nBut this change in the law is irrelevant to whether the district court should have granted Henry an evidentiary hearing on cause and prejudice. When a petitioner asks for an evidentiary hearing o"
+  },
+  {
+   "in": "F3d:750:1238",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Edelman v. Jordan, 415 U.S. 651, on page 666, but the words differ: the brief has “reliefl” where the opinion has “relief”.",
+   "passage": "any form of relief may be awarded against a state officer, no matter how closely it may in practice resemble a money judgment payable out of the state treasury, so long as the relief may be labeled “equitable” in nature",
+   "context": "tory judgment. The Tribe labels the relief it seeks as a declaratory judgment, but that label does not end out-inquiry. In Edelman, the Supreme Court rejected the argument that Ex parte Young allows “any form of reliefl,] ... no matter how closely it may in practice resemble a money judgment payable out of the state treasury, so long as the relief may be labeled ‘equitable’ in nature.” 415 U.S. at 666-67, 94 S.Ct. at 1357; see also Papasan v. Attain, 478 U.S. 265, 279, 106 S.Ct. 2932, 2941, 92 L.Ed.2d 209 (1986) (“[W]e look to the substance rather than to the form of the relief so"
+  },
+  {
+   "in": "F3d:750:1238",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Exxon Mobil Corp. v. Saudi Basic Industries Corp., 544 U.S. 280, on page 284, but the words differ: the brief leaves out “we hold today” without an ellipsis.",
+   "passage": "The Rooker-Feldman doctrine, we hold today, is confined to cases of the kind from which the doctrine acquired its name: cases brought by state-court losers complaining of injuries caused by state-court judgments rendered before the district court proceedings commenced and inviting district court review and rejection of those judgments",
+   "context": " therefore reverse the district court’s dismissal of the Tribe’s claims under the TIA.\n\nI would also set aside the district court’s dismissal of the Tribe’s claims under the Rooker-Feldman doctrine. “The Rooker-Feldman doctrine is ... confined to ... cases brought by state-court losers complaining of injuries caused by state-court judgments rendered before the district court proceedings commenced and inviting district court review and rejection of those judgments.” Exxon Mobil Corp. v. Saudi Basic Indus. Corp., 544 U.S. 280, 284, 125 S.Ct. 1517, 161 L.Ed.2d 454 (2005). See also Brown v. R.J. Reynolds Tobacco Co., 611 F.3d 1324, 1330 (11th Cir.2010) (“The doctr"
+  },
+  {
+   "in": "F3d:750:1274",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Board of Regents of State Colleges v. Roth, 408 U.S. 564, on page 577, but the words differ: the opinion does not have “but”.",
+   "passage": "Property interests, of course, are not created by the Constitution. Rather, they are created and their dimensions are defined by existing rules or understandings that stem from an independent source such as state law",
+   "context": "9, 325, 58 S.Ct. 149, 152, 82 L.Ed. 288 (1937)). Fundamental rights are those rights created by the Constitution. DeKalb Stone, Inc. v. County of DeKalb, Ga., 106 F.3d 956, 959 n. 6 (11th Cir.1997). “Property interests, of course, are not created by the Constitution!, but rather] ... by existing rules or understandings that stem from an independent source such as state law.” Board of Regents of State Colls. v. Roth, 408 U.S. 564, 577, 92 S.Ct. 2701, 2709, 33 L.Ed.2d 548 (1972); see also Vinyard v. Wilson, 311 F.3d 1340, 1356 (11th Cir.2002). As a result, there is genera"
+  },
+  {
+   "in": "F3d:610:84",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Baker v. Carr, 369 U.S. 186, on page 212, but the words differ: the brief has “Ojnce” where the opinion has “once”.",
+   "passage": "once sovereignty over an area is politically determined and declared, courts may examine the resulting status and decide independently whether a statute applies to that area",
+   "context": "ole in this case is to determine the constitutionality of a congressional enactment. And this role is well within the constitutional authority of the judiciary. Baker, 369 U.S. at 212, 82 S.Ct. 691 (“[Ojnce sovereignty over an area is politically determined and declared, courts may examine the resulting status and decide independently whether a statute applies to that area.”); Vermilya-Brown Co., 335 U.S. at 380-81, 69 S.Ct. 140 (Whether the Fair Labor Standards Act covered employees allegedly engaged in commerce or production of goods for commerce on a leasehold of the"
+  },
+  {
+   "in": "F3d:610:84",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Powell v. McCormack, 395 U.S. 486, on page 521, but the words differ: the brief has “Wjhether” where the opinion has “whether”.",
+   "passage": "whether there is a “textually demonstrable constitutional commitment of the issue to a coordinate political department” of government and what is the scope of such commitment are questions we must resolve",
+   "context": "on, 506 U.S. at 238, 113 S.Ct. 732 (“[C]ourts possess power to review either legislative or executive action that transgresses identifiable textual limits.”); Powell, 395 U.S. at 521, 89 S.Ct. 1944 (“[Wjhether there is a ‘textually demonstrable constitutional commitment of the issue to a coordinate political department’ of government and what is the scope of such commitment are questions we must resolve.”); Baker, 369 U.S. at 211, 82 S.Ct. 691 (“Deciding whether a matter has in any measure been committed by the Constitution to another branch of government, or whether the action of that branch exceeds"
+  },
+  {
+   "in": "F3d:610:110",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Stevens, 559 U.S. 460, on page 472, but the words differ: the brief has “lack” where the opinion has “lacks”.",
+   "passage": "that no set of circumstances exists under which [§ 48] would be valid,” United States v. Salerno, 481 U. S. 739, 745 (1987), or that the statute lacks any “plainly legitimate sweep",
+   "context": "lthough the precise standard for facial challenges remains “a matter of dispute,” United States v. Stevens, — U.S.-, 130 S.Ct. 1577, 1587, 176 L.Ed.2d 435 (2010), to prevail GE must establish either “ ‘that no set of circumstances exists under which [CERCLA’s UAO provisions] would be valid,’ or that [those provisions] lack [ ] any ‘plainly legitimate sweep,’” id. (quoting Salerno, 481 U.S. at 745, 107 S.Ct. 2095, and Washington v. Glucksberg, 521 U.S. 702, 740 n. 7, 117 S.Ct. 2258, 138 L.Ed.2d 772 (1997) (Stevens, J., concurring in the judgments) (citati"
+  },
+  {
+   "in": "F3d:610:110",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Board of Regents of State Colleges v. Roth, 408 U.S. 564, on page 577, but the words differ: the brief has “for” where the opinion has “of”.",
+   "passage": "He must, instead, have a legitimate claim of entitlement to it",
+   "context": "693, 710, 96 S.Ct. 1155, 47 L.Ed.2d 405 (1976). For due process purposes, then, it is not enough that one has “an abstract need or desire” for the asserted property; to merit due process protection, “[h]e must ... have a legitimate claim for entitlement to it.” Roth, 408 U.S. at 577, 92 S.Ct. 2701.\n\nGE points to no “independent source such as state law,” id., for its purported property interests. Nor does it deny, as EPA points out, that the company’s clai"
+  },
+  {
+   "in": "F3d:610:155",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Beck v. Ohio, 379 U.S. 89, on page 91, but the words differ: the brief has “circumstances” where the opinion has “circumstances1”.",
+   "passage": "the facts and circumstances1 within their knowledge and of which they had reasonably trustworthy information were sufficient to warrant a prudent man in believing that the petitioner had committed or was committing an offense",
+   "context": "ction is brought under state law or under § 1983.” Weyant v. Okst, 101 F.3d 845, 852 (2d Cir.1996) (internal quotation marks and citation omitted). Probable cause exists if at the time of the arrest “the facts and circumstances within th[e officer’s] knowledge and of which [he] had reasonably trustworthy information were sufficient to warrant a prudent man in believing that the [suspect] had committed or was committing an offense.” Beck v. Ohio, 379 U.S. 89, 91, 85 S.Ct. 223, 13 L.Ed.2d 142 (1964); accord, Zellner v. Summerlin, 494 F.3d 344, 369 (2d Cir.2007).\n\nIn determining whether an officer is entitled to qualified immunit"
+  },
+  {
+   "in": "F3d:610:217",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Bowen v. Georgetown University Hospital, 488 U.S. 204, on page 212, but the words differ: the brief has “litigatpon” where the opinion has “litigating”; the brief has “ruling” where the opinion has “rulings”.",
+   "passage": "agency litigating positions that are wholly unsupported by regulations, rulings, or administrative practice",
+   "context": " is the federal agency in charge of overseeing ERISA, see Mack Boring & Parts v. Meeker Sharkey Moffitt, Actuarial Consultants, 930 F.2d 267, 276 (3d Cir. 1991), we do not apply Chevron deference to “agency litigatpon] positions that are wholly unsupported by regulations, ruling, or administrative practice,” Bowen v. Georgetown Univ. Hosp., 488 U.S. 204, 212, 109 S.Ct. 468, 102 L.Ed.2d 493 (1988). In Passaic Valley, we relied on the Secretary’s Final Decision and Order. 992 F.2d at 477. Here, in contras"
+  },
+  {
+   "in": "F3d:610:231",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Sutton v. United Air Lines, Inc., 527 U.S. 471, on page 491, but the words differ: the brief has “wjhen” where the opinion has “When”.",
+   "passage": "When the major life activity under consideration is that of working, the statutory phrase “substantially limits” requires, at a minimum, that plaintiffs allege they are unable to work in a broad class of jobs",
+   "context": "ly limited in the life activity of hearing.\n\nHis claim that AKAL and USMS regarded him as substantially limited in the major life activity of working fares no better. The Supreme Court has held that “[wjhen the major life activity under consideration is that of working, the statutory phrase ‘substantially limits’ requires, at a minimum, that [Kemp] allege [he is] unable to work in a broad class of jobs.” Sutton, 527 U.S. at 491, 119 S.Ct. 2139. The breadth of the exclusion is significant, as the ADA endeavored to leave employers\n\nfree to decide that physical characteristics or medical conditions tha"
+  },
+  {
+   "in": "F3d:610:239",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Ashcroft v. Iqbal, 556 U.S. 662. Read the opinion before relying on them.",
+   "passage": "says, these allegations are not conclusory",
+   "context": "ve a Rule 12(b)(6) motion to dismiss, Plaintiffs’ Amended Complaint need only include “a short and plain statement of the claim showing that the pleader is entitled to relief.” Fed.R.Civ.P. 8(a)(2). “ ‘[Detailed factual allegations’ are not required.” Ashcroft v. Iqbal, — U.S.-,-, 129 S.Ct. 1937, 1949, 173 L.Ed.2d 868 (2009) (quoting Bell Atl. Corp. v. Twombly, 550 U.S. 544, 555, 127 S.Ct. 1955, 167 L.Ed.2d 929 (2007)).\n\nHowever, the complaint mu"
+  },
+  {
+   "in": "F3d:610:308",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Olano, 507 U.S. 725, on page 736, but the words differ: the brief has “affected” where the opinion has “affect”; the opinion does not have “the”.",
+   "passage": "seriously affect the fairness, integrity or public reputation of judicial proceedings",
+   "context": "t no obligation to do so. Id. (citing Olano, 507 U.S. at 736, 113 S.Ct. 1770) (emphasis in original). In fact, the Supreme Court advises that the reviewing court ought to remedy the error only if it “ ‘seriously affected the fairness, integrity or public reputation of the judicial proceedings.’ ” Olano, 507 U.S. at 735-36, 113 S.Ct. 1770 (quoting United States v. Atkinson, 297 U.S. 157, 56 S.Ct. 391, 80 L.Ed. 555 (1936)) (emphasis added). It goes without saying that meeting all four requirem"
+  },
+  {
+   "in": "F3d:610:371",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Wilton v. Seven Falls Co., 515 U.S. 277, on pages 289 to 290, but the words differ: the brief has “Djistrict” where the opinion has “district”.",
+   "passage": "district courts’ decisions about the propriety of hearing declaratory judgment actions, which are necessarily bound up with their decisions about the propriety of granting declaratory relief, should be reviewed for abuse of discretion",
+   "context": "ting the standard for discretion where parallel state proceedings are pending). We thus review the district court’s decision only for abuse of discretion. Wilton, 515 U.S. at 289-90, 115 S.Ct. 2137 (“[Djistrict courts’ decisions about the propriety of hearing declaratory judgment actions, which are necessarily bound up with their decisions about the propriety of granting declaratory relief, should be reviewed for abuse of discretion.”); Envision Healthcare, Inc. v. Preferred One Ins. Co., No. 09-2019, slip op. at 5, 2009 WL 1900142 (7th Cir. May 12, 2010). The question whether an abstention doctrine is applicable, in contrast, is"
+  },
+  {
+   "in": "F3d:610:404",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Beck v. Ohio, 379 U.S. 89, on page 91, but the words differ: the brief has “circumstances” where the opinion has “circumstances1”.",
+   "passage": "the facts and circumstances1 within their knowledge and of which they had reasonably trustworthy information were sufficient to warrant a prudent man in believing that the petitioner had committed or was committing an offense",
+   "context": "o quash his arrest and suppress his confession would have been meritorious because the courts relied on unreliable evidence to find probable cause.\n\nPolice have probable cause to make an arrest when “the facts and circumstances within their knowledge and of which they had reasonably trustworthy information were sufficient to warrant a prudent man in believing that the petitioner had committed or was committing an offense.” Beck v. Ohio, 379 U.S. 89, 91, 85 S.Ct. 223, 13 L.Ed.2d 142 (1964). Probable cause “is a practical, nontechnical conception,” id. (quoting Brinegar v. United States, 338 U.S. 160, 176, 69 S.Ct. 1302"
+  },
+  {
+   "in": "F3d:610:505",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Maryland v. Buie, 494 U.S. 325, on pages 335 to 336, but the words differ: the brief has “last” where the opinion has “lasts”.",
+   "passage": "lasts no longer than is necessary to dispel the reasonable suspicion of danger and in any event no longer than it takes to complete the arrest and depart the premises",
+   "context": "27, 88 S.Ct. 1868, 20 L.Ed.2d 889 (1968)). In order to limit the scope of a protective sweep, the search “may extend only to a cursory inspection of those spaces where a person may be found” and may “last no longer than is necessary to dispel the reasonable suspicion of danger and in any event no longer than it takes to complete the arrest and depart the premises.” Buie, 494 U.S. at 335-36, 110 S.Ct. 1093. In determining the reasonableness of the protective sweep, an individual’s Fourth Amendment interest (expectation of privacy) must be balanced against legit"
+  },
+  {
+   "in": "F3d:610:546",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Brosseau v. Haugen, 543 U.S. 194, on page 200, but the words differ: the brief has “shootfing” where the opinion has “shoot”.",
+   "passage": "shoot a disturbed felon, set on avoiding capture through vehicular flight, when persons in the immediate area are at risk from that flight",
+   "context": "m. The driver of the minivan had failed to yield to police sirens as well as to direct commands to put his hands up and to stop the vehicle. Cf. Brosseau, 543 U.S. at 200, 125 S.Ct. 596(finding that “shootfing] a disturbed felon, set on avoiding capture through vehicular flight, when persons in the immediate area are at risk from that flight” was not a clearly established Fourth Amendment violation). The minivan was accelerating, its tires were spinning, mud was flying up, and a fellow officer was nearby either lying fallen on the ground"
+  },
+  {
+   "in": "F3d:610:546",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Mitchell v. Forsyth, 472 U.S. 511, on page 530, but the words differ: the word “that” was dropped.",
+   "passage": "the extent that it turns on an issue of law",
+   "context": "238 (1995); Mitchell v. Forsyth, 472 U.S. 511, 530, 105 S.Ct. 2806, 86 L.Ed.2d 411 (1985) (holding that a “district court’s denial of a claim of qualified immunity” is immediately appealable only to “the extent it turns on an issue of law”); see also Jeffers, 267 F.3d at 905-06 (concluding that jurisdiction extends only to whether, based on the undisputed facts, the officer is entitled to immunity as a matter of law); Collins v. Jorda"
+  },
+  {
+   "in": "F3d:610:588",
+   "verdict": "ALTERED",
+   "reason": "The passage is in County of Sacramento v. Lewis, 523 U.S. 833, on page 848, but the words differ: the brief has “imposte” where the opinion has “imposing”.",
+   "passage": "imposing liability whenever someone cloaked with state authority causes harm",
+   "context": "ke the dissent, however, in determining whether Garrett’s conduct was so brutal and inhumane as to amount to a constitutional violation, we have remained mindful that the Due Process Clause does not “imposte] liability whenever someone cloaked with state authority causes harm.” Lewis, 523 U.S. at 848, 118 S.Ct. at 1717. Even viewing all the evidence in the light most favorable to T.W. and drawing all reasonable inferences in his favor, T.W.’s claim against Garrett fails as"
+  },
+  {
+   "in": "F3d:610:628",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Tellabs, Inc. v. Makor Issues & Rights, Ltd., 551 U.S. 308, on page 314, but the words differ: the brief has “defendants” where the opinion has “defendant”.",
+   "passage": "strong inference that the defendant acted with the required state of mind",
+   "context": "cate Relation-Serve had contracted with Summit;” and (6) there were “accounting irregularities” in RelationServe’s financial statements.\n\nThese conclusory allegations are insufficient to establish a “strong inference that the defendants acted with the required state of mind.” See Tellabs, 551 U.S. at 314, 127 S.Ct. at 2504. The inference that the individual defendants purposely failed to disclose the use of unregistered brokers to mislead the public regarding the company"
+  },
+  {
+   "in": "F3d:610:877",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Bell Atlantic Corp. v. Twombly, 550 U.S. 544, on page 555, but the words differ: the brief has “fjactual” where the opinion has “Factual”.",
+   "passage": "Factual allegations must be enough to raise a right to relief above the speculative level, see 5 C. Wright & A. Miller, Federal Practice and Procedure § 1216, pp. 235-236 (3d ed. 2004) (hereinafter Wright & Miller) (“[T]he pleading must contain something more . . . than ... a statement of facts that merely creates a suspicion [of] a legally cognizable right of action”), on the assumption that all the allegations in the complaint are true (even if doubtful in fact",
+   "context": "istrict court’s determination of a Rule 12(b)(6) motion de novo. In re S. Scrap Material Co., LLC, 541 F.3d 584, 587 (5th Cir.2008). For a complaint to be dismissed for failure to state a claim, the “[fjactual allegations must be enough to raise a right to relief above the speculative level, ... on the assumption that all the allegations in the complaint are true (even if doubtful in fact)” and the non-moving party must plead “enough facts to state a claim to relief that is plausible on its face.” Bell Atlantic Corp. v. Twombly, 550 U.S. 544, 555, 570, 127 S.Ct. 1955, 167 L.Ed.2d 929 ("
+  },
+  {
+   "in": "F3d:610:877",
+   "verdict": "ALTERED",
+   "reason": "The passage is in West Virginia State Board of Education v. Barnette, 319 U.S. 624, on page 645, but the words differ: the brief has “protected” where the opinion has “and of religion as guaranteed”; the brief has “First Amendment” where the opinion has “Constitution”.",
+   "passage": "freedom of thought and of religion as guaranteed by the Constitution against State action includes both the right to speak freely and the right to refrain from speaking at all",
+   "context": "ette, 319 U.S. at 634, 63 S.Ct. 1178; see also Wallace v. Jaffree, 472 U.S. 38, 51, 105 S.Ct. 2479, 86 L.Ed.2d 29 (1985) (citing Barnette, 319 U.S. at 633-34, 63 S.Ct. 1178, for the proposition that “freedom of thought protected by the First Amendment against state action includes both the right to speak freely and the right to refrain from speaking at all”).\n\nTwenty-six years after Barnette, the Supreme Court reiterated that the First Amendment Free Speech Clause applied to all students while in school:\n\nFirst Amendment rights, applied in light of the"
+  },
+  {
+   "in": "F3d:610:1032",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Sandin v. Conner, 515 U.S. 472, on page 484, but the words differ: the brief has “or” where the opinion has “and”.",
+   "passage": "atypical and significant hardship on the inmate in relation to the ordinary incidents of prison life",
+   "context": "e, liberty, or property by government action.” Phillips v. Norris, 320 F.3d 844, 846 (8th Cir.2003). To show he was deprived of a protected liberty interest, Orr must identify conditions that impose “atypical or significant hardship ... in relation to the ordinary incidents of prison life.” Sandin v. Conner, 515 U.S. 472, 484, 115 S.Ct. 2293, 132 L.Ed.2d 418 (1995). “In order to determine whether an inmate possesses a liberty interest, we compare the conditions to which the inmate was "
+  },
+  {
+   "in": "FSupp3d:120:7",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Anderson v. Liberty Lobby, Inc., 477 U.S. 242, on page 248, but the words differ: the brief has “in favor of” where the opinion has “for”.",
+   "passage": "the evidence is such that a reasonable jury could return a verdict for the nonmoving party",
+   "context": "e only “if the movant shows, that there is- no-genuine dispute as to any material fact and the movant is entitled -to judgment as ■ a matter of law.” Fed. R. Civ. P. 56(a); A dispute is “genuine” if “the evidence is such that a reasonable jury could return á verdict in favor of the nonmoving party.” Anderson v. Liberty Lobby, Inc., 477 U.S. 242, 248, 106 S.Ct. 2505, 91 L.Ed.2d 202 (1986). A “material” .fact is one that “might affect the outcome.of the suit under the governing law.” Id. The movi"
+  },
+  {
+   "in": "FSupp3d:120:68",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Board of Regents of State Colleges v. Roth, 408 U.S. 564, on page 569, but the words differ: the brief has “protections” where the opinion has “protection”.",
+   "passage": "The requirements of procedural due process apply only to the deprivation of interests encompassed by the Fourteenth Amendment’s protection of liberty and property",
+   "context": "rley, 514 F.3d 87, 101 (1st Cir.2008). Although Plaintiffs fail to specify which type of due process claim they are pursuing in their complaint, their allegations solely point to procedural aspects. “The requirements of procedural due process apply only to the deprivation of interests encompassed by the Fourteenth Amendment’s protections of liberty and property” by state action. Bd. of Regents v. Roth, 408 U.S. 564, 569, 92 S.Ct. 2701, 33 L.Ed.2d 548 (1972). The Due Process Clause of the Fourteenth Amendment protects government employees who possess a prope"
+  },
+  {
+   "in": "FSupp3d:120:68",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Board of Regents of State Colleges v. Roth, 408 U.S. 564, on page 577, but the words differ: the brief has “does not create property interests instead” where the opinion has “Rather”.",
+   "passage": "the Constitution. Rather, they are created and their dimensions are defined by existing rules or understandings that stem from an independent source such as state law",
+   "context": "ns of the employment arrangement. See Torres v. House of Representatives of the Commonwealth of P.R., 858 F.Supp.2d 172, 183 (D.P.R.2012); see also Roth, 408 U.S. at 577, 92 S.Ct. 2701 (holding that “the Constitution does not create property interests; instead, they are created and their dimensions are defined by existing rules or understandings that stem from an independent source such as state law.”); see also Ruiz-Casillas v. Camacho-Morales, 415 F.3d 127, 134 (1st Cir.2005). Further, to establish the violation of a property right, Plaintiffs must show more than an abstract' need or desire for"
+  },
+  {
+   "in": "FSupp3d:120:93",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Ashcroft v. Iqbal, 556 U.S. 662, on page 678, but the words differ: the brief has “eonclusory” where the opinion has “conclusory”.",
+   "passage": "Threadbare recitals of the elements of a cause of action, supported by mere conclusory statements, do not suffice",
+   "context": "late and ignore statements in the complaint that simply offer legal labels and conclusions or merely rehash cause-of-action elements.” Id. A complaint does not need detailed factual allegations, but “[t]hreadbare recitals of the elements of a cause of action, supported by mere eonclusory statements, do not suffice.” Iqbal, 556 U.S. at 678-79, 129 S.Ct. 1937. Second, the court must then “take the complaint’s well-pled (i.e., non-conclusory, non-speculative) facts as true, drawing all reasonable inferences in the"
+  },
+  {
+   "in": "FSupp3d:120:110",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Anderson v. Liberty Lobby, Inc., 477 U.S. 242, on page 248, but the words differ: the brief leaves out “will properly preclude the entry of summary judgment” without an ellipsis.",
+   "passage": "might affect the outcome of the suit under the governing law will properly preclude the entry of summary judgment. Factual disputes that are irrelevant or unnecessary will not be counted",
+   "context": "disputed material facts, together with inferences drawn against the movant, “must lead to one reasonable conclusion in favor of the movant”, to justify summary judgment). A material fact is one that “might affect the outcome of the suit under the governing law — - Factual disputes that are irrelevant or unnecessary will not be counted.” Anderson v. Liberty Lobby, Inc., 477 U.S. 242, 248, 106 S.Ct. 2505, 91 L.Ed.2d 202 (1986).\n\nSummary judgment deprives the parties of the opportunity to have a jury determine the outcome. ’ But it se"
+  },
+  {
+   "in": "FSupp3d:120:110",
+   "verdict": "ALTERED",
+   "reason": "The passage is in St. Mary's Honor Center v. Hicks, 509 U.S. 502, on page 509, but the words differ: the word “ultimately” was dropped.",
+   "passage": "evidence (whether ultimately persuasive or not) of nondiscriminatory reasons",
+   "context": "omply” with the Keating Memorandum serves as a legitimate business interest justifying the occupancy policy at issue.\n\nThird Step\n\nThe Defendants’ burden of production is simply to come forward with “evidence (whether persuasive or not) of nondiscriminatory reasons, ...” St. Mary’s Honor Center v. Hicks, 509 U.S. 502, 509, 113 S.Ct. 2742, 125 L.Ed.2d 407 (1993). The proffered reason need not be taken at face value. E.E.O.C. v. Costello, 850 F.Supp. 74, 77 (D.Mass.19"
+  },
+  {
+   "in": "FSupp3d:120:132",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Lujan v. Defenders of Wildlife, 504 U.S. 555, in footnote 1 on page 560, but the words differ: the brief has “affects” where the opinion has “affect”.",
+   "passage": "affect the plaintiff in a personal and individual way",
+   "context": "nding. See Lujan v. Defs. of Wildlife, 504 U.S. 555, 560 & n. 1, 112 S.Ct. 2130, 119 L.Ed.2d 351 (1992) (defining the injury in fact aspect of standing to require a particularized injury or one that “affects the plaintiff in a personal and individual way.”) (citations omitted); Mahon, 683 F.3d at 64 {“with respect to each asserted claim, ‘[a] plaintiff must always have suffered a distinct and palpable injury to [himjself.’”) (emphasis in original) (ci"
+  },
+  {
+   "in": "FSupp3d:120:148",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Lujan v. Defenders of Wildlife, 504 U.S. 555, in footnote 1 on page 560, but the words differ: the brief has “affects” where the opinion has “affect”.",
+   "passage": "affect the plaintiff in a personal and individual way",
+   "context": "See Lujan v. Defs. of Wildlife, 504 U.S. 555, 560 & n. 1, 112 S.Ct. 2130, 119 L.Ed.2d 351 (1992) (defining the injury in fact aspect of standing to require a particularized injury, which is one that “affects the plaintiff in a personal and individual way.”) (citations omitted); Mahon, 683 F.3d.at 64 (“with respect to each asserted claim, ‘[a] plaintiff must always have suffered, a distinct and palpable injury to [himjself.’ ”) (emphasis in original) ("
+  },
+  {
+   "in": "FSupp3d:120:178",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Ashcroft v. Iqbal, 556 U.S. 662, on page 678, but the words differ: the brief has “for” where the opinion has “to”.",
+   "passage": "To survive a motion to dismiss, a complaint must contain sufficient factual matter, accepted as true, to “state a claim to relief that is plausible on its face",
+   "context": "a claim, with the district court “accepting all factual allegations in the complaint as. true and drawing all inferences in the plaintiff’s favor.” Walker v. Schult, 717 F.3d 119, 124 (2d Cir.2013). “To survive a motion to dismiss, a complaint must contain sufficient factual matter, accepted as true, to state a claim for relief that is plausible on its face.” Ashcroft v. Iqbal, 556 U.S. 662, 678, 129 S.Ct. 1937, 173 L.Ed.2d 868 (2009) (internal quotation marks omitted). To state a plausible claim, the complaint’s “[factual allegations must be enough to r"
+  },
+  {
+   "in": "FSupp3d:120:223",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Daniels v. Williams, 474 U.S. 327, on page 337, but the words differ: the opinion does not have “wrongful”.",
+   "passage": "bars certain arbitrary government actions “regardless of the fairness of the procedures used to implement them",
+   "context": "e Due Process\n\nThe Due Process Clause contains both a procedural and substantive component. See Zinermon v. Burch, 494 U.S. 113, 125, 110 S.Ct. 975, 108 L.Ed.2d 100 (1990). The substantive component “bars certain arbitrary, wrongful government actions ‘regardless of the fairness of the procedures used to implement them.’ ” Id (quoting Daniels v. Williams, 474 U.S. 327, 331, 106 S.Ct. 662, 88 L.Ed.2d 662 (1986)).\n\nTo state a substantive due process claim, a plaintiff must demonstrate that (1) he was deprived of “a vali"
+  },
+  {
+   "in": "FSupp3d:120:327",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Ashcroft v. Iqbal, 556 U.S. 662, on page 678, but the words differ: the brief has “Ljabels” where the opinion has “labels”.",
+   "passage": "labels and conclusions” or “a formulaic recitation of the elements of a cause of action will not do",
+   "context": "lausible on its face.’ ” Ashcroft v. Iqbal, 556 U.S. 662, 678, 129 S.Ct. 1937, 173 L.Ed.2d 868 (2009) (quoting Bell Atl. Corp. v. Twombly, 550 U.S. 544, 570, 127 S.Ct. 1955, 167 L.Ed.2d 929 (2007)). “ ‘[Ljabels and conclusions’ or ‘a formulaic recitation of the elements of a. cause of action will not do.’ ” Id. (quoting Twombly, 550 U.S. at 555, 127 S.Ct. 1955). • A plaintiff must plead “factual content that allows the court to draw the reasonable inference that the defendant is liable for the miscondu"
+  },
+  {
+   "in": "FSupp3d:120:479",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Winter v. Natural Resources Defense Council, Inc., 555 U.S. 7, on page 20, but the words differ: the brief has “prehminary” where the opinion has “preliminary”.",
+   "passage": "A plaintiff seeking a preliminary injunction must establish that he is likely to succeed on the merits, that he is likely to suffer irreparable harm in the absence of preliminary relief, that the balance of equities tips in his favor, and that an injunction is in the public interest",
+   "context": "on within the State’s jurisdiction against intentional and arbitrary discrimination,” including that caused “by [the] express terms of a statute”) (internal alteration and quotation marks omitted).\n\n“A plaintiff seeking a preliminary injunction must establish that he is likely to succeed on the merits, that he is likely to suffer irreparable harm in the absence of prehminary relief, that the balance of equities tips in his favor, and that an injunction is in the public interest.” See Winter v. Natural Res. Def. Council, Inc., 555 U.S. 7, 20, 129 S.Ct. 365, 172 L.Ed.2d 249 (2008); see also Martinez v. RegisterFly, Inc., No. 1:07CV00188, 2007 WL 1028516, at *1 (M.D.N.C. Mar. 2"
+  },
+  {
+   "in": "FSupp3d:120:479",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Reynolds v. Sims, 377 U.S. 665, on pages 692 to 693, but the words differ: the brief has “representative” where the opinion has “rep-sentative”.",
+   "passage": "the fundamental principle of rep-sentative government in this country is one of equal representation for equal numbers of people, without regard to race, sex, economic status, or place of residence within a State",
+   "context": "ion. The Court will grant the plaintiffs’ motion for a preliminary injunction.\n\nB. Redistricting\n\nIn Reynolds v. Sims, 377 U.S. 533, 84 S.Ct. 1362, 12 L.Ed.2d 506 (1964), the Supreme Court held that “the fundamental principle of representative government in this country is one of equal representation for equal numbers of people, without regard to race, sex, economic status, or place of residence within a State.” Reynolds, 377 U.S. at 560-61, 84 S.Ct. 1362. The Court held that “the right of suffrage can be denied by a debasement or dilution of the weight of a citizen’s vote just as effectively as by wholly p"
+  },
+  {
+   "in": "FSupp3d:120:547",
+   "verdict": "ALTERED",
+   "reason": "The passage is in General Electric Co. v. Joiner, 522 U.S. 136, on page 146, but the words differ: the brief has “toci” where the opinion has “too”.",
+   "passage": "too great an analytical gap between the data and the opinion proffered",
+   "context": "humans or animals based, on the carcinogenicity of one of its components, benzene.”). Without demonstrating how the benzene literature applies to gasoline exposure, Dr. Harrison’s methodology leaves “toci .great an analytical gap between the data and the opinion proffered.” Joiner, 522 U.S. at 146, 118 S.Ct. 512.\n\nDr. Harrison makes the omnibus statement >that' he reviewed the relevant medical and scientific- literature, but he fails to cite any gasoline-specific liter"
+  },
+  {
+   "in": "FSupp3d:120:588",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Anderson v. Liberty Lobby, Inc., 477 U.S. 242, on pages 249 to 250, but the words differ: the brief has “Tjhere” where the opinion has “there”; the brief has “honmoving” where the opinion has “nonmoving”; the brief has “i” where the opinion has “289”.",
+   "passage": "there is no issue for trial unless there is sufficient evidence favoring the nonmoving party for a jury to return a verdict for that party. Cities Service, supra, at 288-289. If the evidence is merely colorable, Dombrowski v. Eastland, 387 U. S. 82 (1967) (per curiam), or is not significantly probative, Cities Service, swpra, at 290, summary judgment maybe granted",
+   "context": "t do more than simply show that there is some metaphysical doubt as to the material facts.” Matsushita Elec. Industrial Co. v. Zenith Radio, 475 U.S. 574, 586, 106 S.Ct. 1348, 89 L.Ed.2d 538 (1986). “[Tjhere is no issue for trial unless there is sufficient evidence favoring the honmoving party for a jury to return a verdict for that party.. .i. ..If the evidence is merely colorable ... or is not significantly probative ... summary judgment may be granted.” Anderson v. Liberty Lobby, Inc., 477 U.S. 242, 249-50, 106 S.Ct. 2505, 91 L.Ed.2d 202 (1986) (emphasis added).\n\nEven if Ms. Archie made these representations to Mr. Jacobs, the fact that Mr. Jacobs "
+  },
+  {
+   "in": "FSupp3d:120:588",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Firestone Tire & Rubber Co. v. Bruch, 489 U.S. 101, on page 115, but the words differ: the brief has “generally” where the opinion has “to be”.",
+   "passage": "denial of benefits challenged under § 1132(a)(1)(B) is to be reviewed under a de novo standard unless the benefit plan gives the administrator or fiduciary discretionary authority to determine eligibility for benefits or to construe the terms of the plan",
+   "context": "ns. .29 U.S.C. § 1132(a)(1)(B). A district court mubt generally limit its review to an analysis of the administrative record. Vega v. Nat. Life Ins. Services, Inc., 188 F.3d 287, 300 (5th Cir.1999). “[A] denial of benefits challenged under § 1132(a)(1)(B) is generally reviewed under a - de novo standard unless the benefit plan gives the administrator or fiduciary discretionary authority to determine eligibility for benefits or to construe the terms of the plan.” Firestone Tire & Rubber Co. v. Bruch, 489 U.S. 101, 115, 109 S.Ct. 948, 103 L.Ed.2d 80 (1989). “[W]hen an administrator has discretionary authority with respect to the decision at issue, the standar"
+  },
+  {
+   "in": "FSupp3d:120:588",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Metropolitan Life Insurance v. Glenn, 554 U.S. 105, on page 117, but the words differ: the word “of” was dropped.",
+   "passage": "when judges review the lawfulness of benefit denials, they will often take account of several different considerations of which a conflict of interest is one",
+   "context": " (5th Cir.2007) (quoting Vega, 188 F.3d at 297).\n\nUnder Fifth Circuit precedent, courts may apply a less deferential standard of review when the claims administration evinces a conflict of interest. “[W]hen judges review the lawfulness of benefit denials, they will often take account several different’ considerations of which a conflict of interest is one.” Metropolitan Life Ins. Co. v. Glenn, 554 U.S. 105, 117, 128 S.Ct. 2343, 171 L.Ed.2d 299 (2008). Weighing a conflict of interest does not “impl[y] a change in the standard of review, say, from defere"
+  },
+  {
+   "in": "FSupp3d:120:588",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Metropolitan Life Insurance v. Glenn, 554 U.S. 105, on page 117, but the words differ: the brief has “performance” where the opinion has “importance”.",
+   "passage": "In such instances, any one factor will act as a tiebreaker when the other factors are closely balanced, the degree of closeness necessary depending upon the tiebreaking factor’s inherent or case-specific importance",
+   "context": "to account,’ ” and “the specific facts of the conflict will dictate its importance.” Holland v. Int’l Paper Co. Retirement Plan, 576 F.3d 240, 247-48 (quoting Glenn 554 U.S. at 117, 128 S.Ct. 2343). “In such instances, any one factor will act as a tiebreaker when the other factors are closely balanced, the degree of closeness necessary depending upon the tiebreaking factor’s inherent or case-specific performance.” Glenn 554 U.S. at 117, 128 S.Ct. 2343.\n\nA conflict of interest should prove more important ... where circumstances sug.gest a higher, likelihood that it affected the benefits decision, including, bu"
+  },
+  {
+   "in": "FSupp3d:120:620",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United Mine Workers of America v. Gibbs, 383 U.S. 715, on page 725, but the words differ: the brief has “facts” where the opinion has “fact”.",
+   "passage": "common nucleus of operative fact",
+   "context": " Farm Fire & Cas. Co., 603 F.3d 290, 293 (5th Cir.2010) (quoting United Mine Workers of Am. v. Gibbs, 383 U.S. 715, 725, 86 S.Ct. 1130, 16 L.Ed.2d 218 (1966)). Thus, the Court must find that Gibbs’s “common nucleus of operative facts” test is satisfied — as it unquestionably was for S.B.’s state procedural due process claims — before it can exercise jurisdiction over the remaining state law claims.\n\n.In her state court petition, "
+  },
+  {
+   "in": "FSupp3d:120:669",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Mendenhall, 446 U.S. 544, on page 554, but the words differ: the opinion does not have “a”.",
+   "passage": "language or tone of voice indicating that compliance with the officer’s request might be compelled",
+   "context": " him. Accordingly, a reasonable person in Fuller’s position would have believed that he was not free to leave. See Mendenhall, 446 U.S. at 554, 100 S.Ct. 1870 (a seizure occurs where an officer uses “language or a tone of voice indicating that compliance with the officer’s request might -be compelled.”) Indeed, the Government has not cited a single case in which any court has found a citizen-officer encounter to have been consensual where, as here, the officer hdmitted that the citizen was not fre"
+  },
+  {
+   "in": "FSupp3d:120:669",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Wong Sun v. United States, 371 U.S. 471, on page 486, but the words differ: the brief has “sufficient” where the opinion has “This contention, however, takes insufficient account of the circumstances. Six or seven officers had broken the door and followed on Toy’s heels into the bedroom where his wife and child wTere sleeping. He had been almost immediately handcuffed and arrested. Under such circumstances it is unreasonable to infer that Toy’s response was sufficiently an act of free will”.",
+   "passage": "an intervening independent act of a free will.” This contention, however, takes insufficient account of the circumstances. Six or seven officers had broken the door and followed on Toy’s heels into the bedroom where his wife and child wTere sleeping. He had been almost immediately handcuffed and arrested. Under such circumstances it is unreasonable to infer that Toy’s response was sufficiently an act of free will to purge the primary taint of the unlawful invasion",
+   "context": "h or seizure.” United States v. Pearce, 531 F.3d 374, 381 (6th Cir.2008). However, evidence obtained following an unlawful search is not the fruit of the poisonous tree if its discovery results from “an intervening independent act of a free will sufficient to purge the primary: taint of the unlawful invasion.” Wong Sun v. United States, 371 U.S. 471, 486, 83 S.Ct. 407, 9 L.Ed.2d 441 (1963). To assess-whether evidenced fruit of the poisonous tree, a court must cpnsider. whether “the unlawful conduct has be"
+  },
+  {
+   "in": "FSupp3d:120:704",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Anderson v. Liberty Lobby, Inc., 477 U.S. 242, on pages 249 to 251, but the words differ: the brief has “may grant judgment” where the opinion has “long ago said”.",
+   "passage": "If the evidence is merely colorable, Dombrowski v. Eastland, 387 U. S. 82 (1967) (per curiam), or is not significantly probative, Cities Service, swpra, at 290, summary judgment maybe granted. That this is the proper focus of the inquiry is strongly suggested by the Rule itself. Rule 56(e) provides that, when a properly supported motion for summary judgment is made, the adverse party “must set forth specific facts showing that there is a genuine issue for trial.” And, as we noted above, Rule 56(c) provides that the trial judge shall then grant summary judgment if there is no genuine issue as to any material fact and if the moving party is entitled to judgment as a matter of law. There is no requirement that the trial judge make findings of fact. The inquiry performed is the threshold inquiry of determining whether there is the need for a trial — whether, in other words, there are any genuine factual issues that properly can be resolved only by a finder of fact because they may reasonably be resolved in favor of either party. Petitioners suggest, and we agree, that this standard mirrors the standard for a directed verdict under Federal Rule of Civil Procedure 50(a), which is that the trial judge must direct a verdict if, under the governing law, there can be but one reasonable conclusion as to the verdict. Brady v. Southern R. Co., 320 U. S. 476, 479-480 (1943). If reasonable minds could differ as to the import of the evidence, however, a verdict should not be directed. Wilkerson v. McCarthy, 336 U. S. 53, 62 (1949). As the Court long ago said",
+   "context": "ther words, there are any genuine factual issues that properly can be resolved only by a finder of fact because they may reasonably be resolved in favor of either party.” Id. at 250, 106 S.Ct. 2505. “If the evidence is merely colorable,... or is not significantly probative,... the court may grant judgment.” Anderson, 477 U.S. at 249-50, 106 S.Ct. 2505 (citations omitted). The court must construe the record in the light most favorable to the non-movant, and draw all justifiable inferences in the non-mov"
+  },
+  {
+   "in": "FSupp3d:120:751",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Anderson v. Liberty Lobby, Inc., 477 U.S. 242, on page 250, but the words differ: the brief has “a” where the opinion has “the”.",
+   "passage": "The inquiry performed is the threshold inquiry of determining whether there is the need for a trial — whether, in other words, there are any genuine factual issues that properly can be resolved only by a finder of fact because they may reasonably be resolved in favor of either party",
+   "context": "Id. at 249, 106 S.Ct. 2505. Nor does the Court search the record “to establish that it is bereft of a genuine issue of fact.” Street v. J.C. Bradford & Co., 886 F.2d 1472, 1479 (6th Cir.1989). Thus, “the inquiry performed is the threshold inquiry of determining whether there is a need for a trial — whether, in other words, there are any genuine factual issues that properly can be resolved only by a finder of fact because they may -reasonably be resolved in favor of either party.” Anderson, 477 U.S. at 250, 106 S.Ct. 2505.\n\nIII. Factual Background\n\nMarvin Sutton, also known as “Popcorn” Sutton, was the husband of Defendant Pamela Sutton. Plaintiff Regina Sutton Chennault is M"
+  },
+  {
+   "in": "FSupp3d:120:757",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Bell Atlantic Corp. v. Twombly, 550 U.S. 544, on page 555, but the words differ: the brief has “fjactual” where the opinion has “Factual”.",
+   "passage": "Factual allegations must be enough to raise a right to relief above the speculative level",
+   "context": " and the grounds upon which it rests.” Bell Atl. Corp. v. Twombly, 550 U.S. 544, 555, 127 S.Ct. 1955, 167 L.Ed.2d 929 (2007) (ellipsis omitted). Under federal notice-pleading standards, a plaintiffs “[fjactual .allegations must be enough to raise a right to relief above the speculative level.” Id. Stated differently, “a complaint must contain sufficient factual matter, accepted as true, to ‘state a claim to relief that is plausible on its face.’” Ashcroft v. Iqbal, 556 U.S. 662, 678, 129 "
+  },
+  {
+   "in": "FSupp3d:120:905",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Board of Regents of State Colleges v. Roth, 408 U.S. 564, on page 577, but the words differ: the brief has “rales” where the opinion has “rules”.",
+   "passage": "Property interests, of course, are not created by the Constitution. Rather, they are created and their dimensions are defined by existing rules or understandings that stem from an independent source such as state law — rules or understandings that secure certain benefits and that support claims of entitlement to those benefits",
+   "context": "her she has an interest in the position of chief justice that is protected by the Federal Constitution. The court must look to, Wisconsin law to determine whether Abrahamson has such- an interest. ■ “Property interests, of course, are not created by the Constitution. Rather they are .created and their dimensions are defined by existing rules or understandings that stem from an independent source such as state law — rales or understandings that secure certain benefits and that support claims of entitlement to those benefits.” Bd. of Regents of State Colleges v. Roth, 408 U.S. 564, 577, 92 S.Ct. 2701, 33 L.Ed.2d 548 (1972). In this case, the source of Abrahamson’s potential entitlement to the position of chief justice is'"
+  },
+  {
+   "in": "FSupp3d:120:1050",
+   "verdict": "ALTERED",
+   "reason": "The passage is in General Telephone Co. v. Falcon, 457 U.S. 147, in footnote 13 on pages 157 to 158, but the words differ: the opinion does not have “We have previously stated in this context that”.",
+   "passage": "The commonality and typicality requirements of Rule 23(a) tend to merge. Both serve as guideposts for determining whether under the particular circumstances maintenance of a class action is economical and whether the named plaintiffs claim and the class claims are so interrelated that the interests of the class members will be fairly and adequately protected in their absence. Those requirements therefore also tend to merge with the adequacy-of-representation requirement, although the latter requirement also raises concerns about the competency of class counsel and conflicts of interest",
+   "context": "d at 1020. Indeed, in practice, “[t]he commonality and typicality requirements of Rule 23(a) tend to merge.” Falcon, 457 U.S. at 157-58 n. 13, 102 S.Ct. 2364. See also Dukes, 131 S.Ct. at 2551 n. 5 (“We have previously stated in this context that ‘[t]he commonality and typicality, requirements of Rule 23(a) tend to merge. Both serve . as guideposts for determining whether under the particular circumstances maintenance of a class action is economical and whether the named plaintiffs claim and the class claims are so interrelated that the interests of the class members will be fairly \"and adequately protected in their absence. Those requirements therefore also tend to merge with the adequacy-of-representation requirement, although the latter requirement also raises concerns about the competency of class counsel and conflicts of interest,’” citing Falcon, 457 U.S. at 158 n. 13, 102 S.Ct. 2364).\n\nTypicality may be lacking “if ‘there is a danger that absent class members will suffer [because] their representative is preoccupied with defe"
+  },
+  {
+   "in": "FSupp3d:120:1050",
+   "verdict": "ALTERED",
+   "reason": "The passage is in General Telephone Co. v. Falcon, 457 U.S. 147, in footnote 13 on pages 157 to 158, but the words differ: the opinion does not have “often”.",
+   "passage": "The commonality and typicality requirements of Rule 23(a) tend to merge. Both serve as guideposts for determining whether under the particular circumstances maintenance of a class action is economical and whether the named plaintiffs claim and the class claims are so interrelated that the interests of the class members will be fairly and adequately protected in their absence. Those requirements therefore also tend to merge with the adequacy-of-representation requirement, although the latter requirement also raises concerns about the competency of class counsel and conflicts of interest",
+   "context": "R.D. 1, 7 (N.D.Ill.1977). As respects class counsel, adequacy of representation turns on counsel’s competence and the absence of conflicts of interest. Falcon, 457 U.S. at 157 n. 13, 102 S.Ct. 2364 (“The commonality and typicality requirements of Rule 23(a) tend to merge. Both serve as guideposts for determining whether under the particular circumstances maintenance of a class action is economical and whether the named plaintiffs claim and the class claims are so interrelated that the interests of the class members will be fairly and adequately protected in their absence. Those requirements therefore also often tend to merge with the adequacy-of-representation requirement, although the latter requirement also raises concerns about the competency of class counsel and conflicts of interest”); Staton, 327 F.3d at 957 (“To determine whether the representation meets [Rule 23(a)(4)’s] standard, we ask two questions: (1) Do the representative plaintiffs and their counsel have any conflicts "
+  },
+  {
+   "in": "FSupp3d:120:1123",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Bell Atlantic Corp. v. Twombly, 550 U.S. 544, on page 555, but the words differ: the brief leaves out “see 5 C. Wright & A. Miller, Federal Practice and Procedure § 1216, pp. 235-236 (3d ed. 2004) (hereinafter Wright & Miller) (“[T]he pleading must contain something more . . . than ... a statement of facts that merely creates a suspicion [of] a legally cognizable right of action” without an ellipsis.",
+   "passage": "Factual allegations must be enough to raise a right to relief above the speculative level, see 5 C. Wright & A. Miller, Federal Practice and Procedure § 1216, pp. 235-236 (3d ed. 2004) (hereinafter Wright & Miller) (“[T]he pleading must contain something more . . . than ... a statement of facts that merely creates a suspicion [of] a legally cognizable right of action”), on the assumption that all the allegations in the complaint are true (even if doubtful in fact",
+   "context": "e inference that the defendant is liable for the misconduct alleged.” Ashcroft v. Iqbal, 556 U.S. 662, 678, 129 S.Ct. 1937, 173 L.Ed.2d 868 (2009); see also Twombly, 550 U.S. at 555, 127 S.Ct. 1955 (“Factual allegations must be enough to raise a right to relief above the speculative level on the assumption that all the allegations in the complaint are true (even if doubtful in fact)” (citations omitted)); Moss v. United States Secret Service, 572 F.3d 962, 969 (9th Cir.2009) (“[F]or a complaint to survive a motion to dismiss, the non-conclusory ‘factual content,’ and reasonable "
+  },
+  {
+   "in": "FSupp3d:120:1173",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Bell Atlantic Corp. v. Twombly, 550 U.S. 544, on page 555, but the words differ: the brief has “prove” where the opinion has “provide”.",
+   "passage": "a plaintiff’s obligation to provide the “grounds” of his “entitle[ment] to relief” requires more than labels and conclusions, and a formulaic recitation of the elements of a cause of action will not do",
+   "context": "e not required, but factual allegations “must be enough to raise a right to relief above the speculative level.” Bell Atlantic v. Twombly, 550 U.S. 544, 555, 127 S.Ct. 1955, 167 L.Ed.2d 929 (2007).\n\n“A plaintiffs obligation to prove the ‘grounds’ of his ‘entitle[ment] to relief requires more than labels and conclusions, and a formulaic recitation of the elements of a cause of action will not do.” Twombly, 550 U.S. at 555, 127 S.Ct. 1955. “[W]here the well-pleaded facts do not permit the court to infer more than the mere possibility of misconduct, the complaint has alleged — but it has not sh"
+  },
+  {
+   "in": "FSupp3d:120:1287",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Celotex Corp. v. Catrett, 477 U.S. 317, on pages 322 to 323, but the words differ: the brief leaves out “any, show that” without an ellipsis.",
+   "passage": "if any, show that there is no genuine issue as to any material fact and that the moving party is entitled to a judgment as a matter of law.” In our view, the plain language of Rule 56(c) mandates the entry of summary judgment, after adequate time for discovery and upon motion, against a party who fails to make a showing sufficient to establish the existence of an element essential to that party’s case, and on which that party will bear the burden of proof at trial. In such a situation, there can be “no genuine issue as to any material fact,” since a complete failure of proof concerning an essential element of the nonmoving party’s case necessarily renders all other facts immaterial. The moving party is “entitled to a judgment as a matter of law",
+   "context": "under § 504 of the Rehabilitation Act and the ADA.\n\nFor the reasons to be discussed, the Motion- for Summary Judgment is due to be GRANTED.\n\nII. SUMMARY JUDGMENT STANDARD\n\nSummary judgment is proper “if there is no genuine issue as to any material fact and ... the moving party is entitled to a judgment as a matter of law.” Celotex Corp. v. Catrett, 477 U.S. 317, 322, 106 S.Ct. 2548, 91 L.Ed.2d 265 (1986).\n\nThe party asking for summary judgment “always bears the initial responsibility of informing the district court of"
+  },
+  {
+   "in": "FSupp3d:120:1287",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Matsushita Electric Industrial Co. v. Zenith Radio Corp., 475 U.S. 574, on page 586, but the words differ: the word “simply” was dropped.",
+   "passage": "must do more than simply show that there is some metaphysical doubt as to the material facts",
+   "context": "idavits or declarations, stipulations (including those made for purposes of the motion only), admissions, interrogatory answers, or other materials.”\n\nTo avoid summary judgment, the non-moving party “must do more than show' that there is some metaphysical doubt as to the material facts.” Matsushita Elec. Indus. Co. v. Zenith Radio Corp., 475 U.S. 574, 586, 106 S.Ct. 1348, 89 L.Ed.2d 538 (1986). On the other hand, the evidence of the nonmovant must be believed and all justifiable inf"
+  },
+  {
+   "in": "FSupp3d:120:1368",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Ashcroft v. Iqbal, 556 U.S. 662, on page 678, but the words differ: the brief has “pleading standards” where the opinion has “but it”.",
+   "passage": "but it demands more than an unadorned, the-defendant-unlawfully-harmed-me accusation",
+   "context": "Atl. Corp. v. Twombly, 550 U.S. 544, 555, 127 S.Ct. 1955, 167 L.Ed.2d 929 (2007); see Ashcroft v. Iqbal, 556 U.S. 662, 678, 129 S.Ct. 1937, 173 L.Ed.2d 868 (2009) (explaining that the Rule 8(a)(2)’s \"pleading standards “demands more than an unadorned, the-defendant-unlawfully-harmed-me accusation”). Nor can a complaint rest on''“naked assertion[s]’ devoid of ‘further factual-enhancement.’ ” Iqbal, 556 U.S. at 678, 129 S.Ct. 1937 (quoting Twombly, 550 U.S. at 557, 127 S.Ct. 1955 (alteration in"
+  },
+  {
+   "in": "FSupp3d:120:1368",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Ashcroft v. Iqbal, 556 U.S. 662, on page 678, but the words differ: the brief has “ti ue” where the opinion has “true”.",
+   "passage": "To survive a motion to dismiss, a complaint must contain sufficient factual matter, accepted as true, to “state a claim to relief that is plausible on its face",
+   "context": "complaint rest on''“naked assertion[s]’ devoid of ‘further factual-enhancement.’ ” Iqbal, 556 U.S. at 678, 129 S.Ct. 1937 (quoting Twombly, 550 U.S. at 557, 127 S.Ct. 1955 (alteration in original)). “To survive a motion to dismiss, a complaint must contain sufficient factual matter, accepted as ti-ue, to ‘state a claim to relief that is plausible on its face.’ ” Id. (quoting Twombly, 550 U.S. at 570, 127 S.Ct. 1955).\n\nWhen reviewing a motion to dismiss, a court, as a general rule, must accept the plaintiffs’ allegations as true and evaluate all plausible in"
+  },
+  {
+   "in": "FSupp3d:120:1368",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Ashcroft v. Iqbal, 556 U.S. 662, on page 678, but the words differ: the brief has “matters” where the opinion has “matter”; the brief has “for” where the opinion has “to”.",
+   "passage": "contain sufficient factual matter, accepted as true, to “state a claim to relief that is plausible on its face",
+   "context": "ion purposes at this time.” ECF No. [93] at 17.\n\nThe Court finds that the allegations contained in Plaintiffs Amended Complaint against Defendants Homeward Residential, Inc. and Deutsche Bank do not “contain sufficient factual matters, accepted as true, to ‘state a claim for relief that is plausible on its face.’ ” Iqbal, 556 U.S. at 678, 129 S.Ct. 1937 (quoting Twombly, 550 U.S. at 570, 127 S.Ct. 1955). Accordingly, Plaintiffs Amended -Complaint is dismissed with respect to Defendants Homeward Residential, In"
+  }
+ ],
+ "missed": [
+  {
+   "change": "negation dropped",
+   "was": "[a] search unlawful at its inception may [not] be validated by what it turns up.",
+   "now": "[a] search unlawful at its inception [not] be validated by what it turns up.",
+   "passage": "search unlawful at its inception may be validated by what it turns up",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "certain minimum contacts with [the forum state] such that the maintenance of the suit does not offend traditional notions of fair play and substantial justice.",
+   "now": "certain minimum contacts with [the state] such that the maintenance of the suit does not offend traditional notions of fair play and substantial justice.",
+   "passage": "certain minimum contacts with it such that the maintenance of the suit does not offend “traditional notions of fair play and substantial justice",
+   "notes": []
+  },
+  {
+   "change": "negation dropped",
+   "was": "having expressed his desire to deal with the police only through counsel, [may not be] subject to further interrogation by the authorities until counsel has been made available to him,",
+   "now": "having expressed his desire to deal with the police only through counsel, [may be] subject to further interrogation by the authorities until counsel has been made available to him,",
+   "passage": "having expressed his desire to deal with the police only through counsel, is not subject to further interrogation by the authorities until counsel has been made available to him",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "heightens the risk that an individual will not be ‘accorded his privilege under the Fifth Amendment ... not to be compelled to incriminate himself,’ ",
+   "now": "heightens the risk that an individual will not be ‘accorded his privilege under the Fifth ... not to be compelled to incriminate himself,’ ",
+   "passage": "heightens the risk that an individual will not be “accorded his privilege under the Fifth Amendment... not to be compelled to incriminate himself",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "subject [him] to further interrogation ... unless [Straker] himself initiate[d] further communication, exchanges, or conversations with the[m].",
+   "now": "subject [him] to further ... unless [Straker] himself initiate[d] further communication, exchanges, or conversations with the[m].",
+   "passage": "subject to further interrogation by the authorities until counsel has been made available to him, unless the accused himself initiates further communication, exchanges, or conversations with the",
+   "notes": []
+  },
+  {
+   "change": "negation dropped",
+   "was": "Congress has ... softened the impact of the common-law presumption [that ignorance of the law is no defense] by making specific intent to violate the law an element of certain federal criminal tax offenses.",
+   "now": "Congress has ... softened the impact of the common-law presumption [that ignorance of the law is defense] by making specific intent to violate the law an element of certain federal criminal tax offenses.",
+   "passage": "Congress has accordingly softened the impact of the common-law presumption by making specific intent to violate the law an element of certain federal criminal tax offenses",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "exclusion of candidates ... burdens voters’ freedom of association, because an election campaign is an effective platform for the expression of views on the issues of the day.",
+   "now": "exclusion of candidates ... voters’ freedom of association, because an election campaign is an effective platform for the expression of views on the issues of the day.",
+   "passage": "exclusion of candidates also burdens voters’ freedom of association, because an election campaign is an effective platform for the expression of views on the issues of the day",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "convince the trier of fact that [they] actually suffered distress because of the denial of procedural due process itself.",
+   "now": "convince the trier of fact that [they] suffered distress because of the denial of procedural due process itself.",
+   "passage": "convince the trier of fact that he actually suffered distress because of the denial of procedural due process itelf",
+   "notes": [
+    "scan"
+   ]
+  },
+  {
+   "change": "word dropped",
+   "was": "a determination that [they were] entitled to immediate release or a speedier release from [state] imprisonment.",
+   "now": "a determination that [they were] to immediate release or a speedier release from [state] imprisonment.",
+   "passage": "a determination that he is entitled to immediate release or a speedier release from that imprisonment",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "a § 1983 plaintiff must prove that the conviction or sentence has been ... declared invalid by a state tribunal authorized to make such determination,",
+   "now": "a § 1983 plaintiff must prove that the conviction or sentence has been ... invalid by a state tribunal authorized to make such determination,",
+   "passage": "a § 1983 plaintiff must prove that the conviction or sentence has been reversed on direct appeal, expunged by executive order, declared invalid by a state tribunal authorized to make such determination",
+   "notes": []
+  },
+  {
+   "change": "negation dropped",
+   "was": "a constitutional error occurs ... only if the evidence is material in the sense that its suppression undermines confidence in the outcome of the trial",
+   "now": "a constitutional error occurs ... if the evidence is material in the sense that its suppression undermines confidence in the outcome of the trial",
+   "passage": "a constitutional error occurs, and the conviction must be reversed, only if the evidence is material in the sense that its suppression undermines confidence in the outcome of the trial",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "[A]lmost the only conduct subject to [the prohibition] is the religious exercise of Santería church members.",
+   "now": "[A]lmost the only conduct subject to [the prohibition] the religious exercise of Santería church members.",
+   "passage": "almost the only conduct subject to Ordinances 87-40,87-52, and 87-71 is the religious exercise of Santería church members",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "the type and extent of this information [necessary to the ‘practice of individualizing punishments’] make totally impractical if not impossible open court testimony with cross-examination.",
+   "now": "the type and extent of this information [necessary to the ‘practice of individualizing punishments’] totally impractical if not impossible open court testimony with cross-examination.",
+   "passage": "The type and' extent of this information make totally impractical if not impossible open court testimony with cross-exámination",
+   "notes": []
+  },
+  {
+   "change": "word added",
+   "was": "the type and extent of this information [necessary to the ‘practice of individualizing punishments’] make totally impractical if not impossible open court testimony with cross-examination.",
+   "now": "the type and extent of this information [necessary to the ‘practice hardly of individualizing punishments’] make totally impractical if not impossible open court testimony with cross-examination.",
+   "passage": "The type and' extent of this information make totally impractical if not impossible open court testimony with cross-exámination",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "the Confrontation Clause’s very mission ... is to advance the accuracy of the truth-determining process in criminal trials.",
+   "now": "the Confrontation Clause’s very mission ... to advance the accuracy of the truth-determining process in criminal trials.",
+   "passage": "the ‘Confrontation Clause’s very mission’ which is to ‘advance the accuracy of the truth-determining process in criminal trials",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "‘procedural errors at sentencing ... are routinely subject to harmlessness review ",
+   "now": "‘procedural errors at ... are routinely subject to harmlessness review ",
+   "passage": "procedural errors at sentencing, which are routinely subject to harmlessness review",
+   "notes": []
+  },
+  {
+   "change": "negation dropped",
+   "was": "what the error meant to [the jury], not singled out and standing alone, but in relation to all else that happened",
+   "now": "what the error meant to [the jury], singled out and standing alone, but in relation to all else that happened",
+   "passage": "what the error meant to them, not singled out and standing alone, but in relation to all else that happened",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "the test for determining whether a constitutional error is harmless ... is whether it appears ‘beyond a reasonable doubt that the error complained of did not contribute to the verdict obtained.’ ",
+   "now": "the test for determining whether a constitutional error is harmless ... whether it appears ‘beyond a reasonable doubt that the error complained of did not contribute to the verdict obtained.’ ",
+   "passage": "the test for determining whether a constitutional error is harmless. That test, we said, is whether it appears “beyond a reasonable doubt that the error complained of did not contribute to the verdict obtained",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "enable [Henry] to prove the petition’s factual allegations, which, if true, would entitle [him] to federal habeas relief.",
+   "now": "enable [Henry] to prove the petition’s factual allegations, which, if true, would entitle [him] federal habeas relief.",
+   "passage": "enable an applicant to prove the petition's factual allegations, which, if true, would entitle the applicant to federal habeas relief",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "a common-law remedy for a contractual commitment voluntarily undertaken should not be regarded as a ‘requirement ... imposed under State law ’ within the meaning of [the Cigarette Labeling and Advertising Act]",
+   "now": "a common-law remedy for a contractual commitment voluntarily undertaken should not be regarded as a ‘requirement ... imposed under State law ’ within the meaning of [the Cigarette and Advertising Act]",
+   "passage": "a common-law remedy for a contractual commitment voluntarily -undertaken should not be regarded as a “requirement... imposed under State law” within the meaning of",
+   "notes": []
+  },
+  {
+   "change": "negation dropped",
+   "was": "Since the judgment below is vacated on the basis of an event that mooted the controversy before the [district court’s] judgment issued, [the Plaintiffs were] not, at that stage, ... ‘prevailing part[ies]’ as [they] must be to recover fees under § 1988.",
+   "now": "Since the judgment below is vacated on the basis of an event that mooted the controversy before the [district court’s] judgment issued, [the Plaintiffs were] not, at that stage, ... ‘prevailing part[ies]’ as [they] be to recover fees under § 1988.",
+   "passage": "Since the judgment below is vacated on the basis of an event that mooted the controversy-before the Court of Appeals’ judgment issued, Continental was not, at that stage, a “prevailing party” as it must be to recover fees under § 1988",
+   "notes": []
+  },
+  {
+   "change": "negation dropped",
+   "was": "[t]he necessary effect and result of [CERCLA] must be to preclude a resort to the courts ... for the purpose of testing [a UAO’s] validity.",
+   "now": "[t]he necessary effect and result of [CERCLA] be to preclude a resort to the courts ... for the purpose of testing [a UAO’s] validity.",
+   "passage": "The necessary effect and result of such legislation must be to preclude a resort to the courts (either state or Federal) for the purpose of testing its validity",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "[t]aken in the light most favorable to the [plaintiff,] ... the facts alleged show [that] the officer’s conduct violated a constitutional right,",
+   "now": "[t]aken in the light most favorable to the [plaintiff,] ... facts alleged show [that] the officer’s conduct violated a constitutional right,",
+   "passage": "Taken in the light most favorable to the party asserting the injury, do the facts alleged show the officer’s conduct violated a constitutional right",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "inferences from conduct that is constitutionally protected ... for example ... the request for trial by jury, ... due process of law would require that the jury’s decision to impose death be set aside.",
+   "now": "inferences from conduct that is constitutionally protected ... for example ... the request for trial by , ... due process of law would require that the jury’s decision to impose death be set aside.",
+   "passage": "inferences from conduct that is constitutionally protected. Georgia has not, for example, sought to characterize the display of a red flag, cf. Stromberg v. California, the expression of unpopular political views, cf. Terminiello v. Chicago, 337 U. S. 1 (1949), or the request for trial by jury, cf. United States v. Jackson, 390 U. S. 570 (1968), as an aggravating circumstance. Nor has Georgia attached the “aggravating” label to factors that are constitutionally impermissible or totally irrelevant to the sentencing process, such as for example the race, religion, or political affiliation of the defendant, cf. Herndon v. Lowry, 301 U. S. 242 (1937), or to conduct that actually should militate in favor of a lesser penalty, such as perhaps the defendant’s mental illness. Cf. Miller v. Florida, 373 So. 2d 882, 885-886 (Fla. 1979). If the aggravating circumstance at issue in this case had been invalid for reasons such as these, due process of law would require that the jury’s decision to impose death be set aside",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "[T]he Fifth Amendment ... forbids either comment by the prosecution on the accused’s silence or instructions by the court that such silence is evidence of guilt.",
+   "now": "[T]he Fifth Amendment ... either comment by the prosecution on the accused’s silence or instructions by the court that such silence is evidence of guilt.",
+   "passage": "the Fifth Amendment outlaws. It is a penalty imposed by courts for exercising a constitutional privilege. It cuts down on the privilege by making its assertion costly. It is said, however, that the inference of guilt for failure to testify as to facts peculiarly within the accused’s knowledge is in any event natural and irresistible, and .that comment on the failure does not magnify that inference into a penalty for asserting a constitutional privilege. People v. Modesto, 62 Cal. 2d 436, 452-453, 398 P. 2d 753, 762-763. What the jury may infer, given no help from the court, is one thing. What it may infer when the court solemnizes the silence of the accused into evidence against him is quite another. That the inference of guilt is not always so natural or irresistible is brought out in the Modesto opinion itself: “Defendant contends that the reason a defendant refuses to testify is that his prior convictions will be introduced in evidence to impeach him ([Cal.] Code Civ. Proc. § 2051) and not that he is unable to deny the accusations. It is true that the defendant might fear that his prior convictions will prejudice the jury, and therefore another possible inference can be drawn from his refusal to take the stand.” Id., p. 453, 398 P. 2d, p. 763. We said in Malloy v. Hogan, supra, p. 11, that “the same standards must determine whether an accused’s silence in either a federal or state proceeding is justified.” We take that in its literal sense and hold that the Fifth Amendment, in its direct application to the Federal Government, and in its bearing on the States by reason of the Fourteenth Amendment, forbids either comment by the prosecution on the accused’s silence or instructions by the court that such silence is evidence of guilt",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "may constitute substantial evidence supportive of a finding by the hearing examiner adverse to the claimant, when the claimant has not exercised his right to subpoena the [declarant] and thereby provide himself with the opportunity for cross-examination",
+   "now": "may constitute substantial evidence supportive of a finding by the hearing examiner adverse to the claimant, when the claimant has not exercised his right to subpoena [declarant] and thereby provide himself with the opportunity for cross-examination",
+   "passage": "may constitute substantial evidence supportive of a finding by the hearing examiner adverse to the claimant, when the claimant has not exercised his right to subpoena the reporting physician and thereby provide himself with the opportunity for cross-examination",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": " ‘affect[ ] substantive rights, liabilities, or duties [on the basis of] conduct arising before [its] enactment,’ ",
+   "now": " ‘affect[ ] substantive rights, liabilities, or duties [on the of] conduct arising before [its] enactment,’ ",
+   "passage": "affecting substantive rights, liabilities, or duties to conduct arising before their enactment",
+   "notes": []
+  },
+  {
+   "change": "negation dropped",
+   "was": "which guards the individual’s right to speak his own mind, [does not leave] it open to public authorities to compel him to utter what is not in his mind.",
+   "now": "which guards the individual’s right to speak his own mind, [does leave] it open to public authorities to compel him to utter what is not in his mind.",
+   "passage": "which guards the individual’s right to speak his own mind, left it open to public authorities to compel him to utter what is not in his mind",
+   "notes": []
+  },
+  {
+   "change": "negation dropped",
+   "was": "[T]he obligation imposed by Title VII is to provide an equal opportunity for each applicant regardless of [sex], without regard to whether members of the applicant’s [sex] are already proportionately represented in the work force.",
+   "now": "[T]he obligation imposed by Title VII is to provide an equal opportunity for each applicant regardless of [sex], regard to whether members of the applicant’s [sex] are already proportionately represented in the work force.",
+   "passage": "the obligation imposed by Title VII is to provide an equal opportunity for each applicant regardless of race, without regard to whether members of the applicant’s race are already proportionately represented in the work force",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "[Wjhere the well-pleaded facts do not permit the court to infer more than the mere possibility of misconduct, the complaint has alleged — but it has not ‘showfn]’ — ‘that the pleader is entitled to relief.’ ",
+   "now": "[Wjhere the well-pleaded facts do not permit the court to infer more than mere possibility of misconduct, the complaint has alleged — but it has not ‘showfn]’ — ‘that the pleader is entitled to relief.’ ",
+   "passage": "that the pleader is entitled to relief",
+   "notes": []
+  },
+  {
+   "change": "word swapped",
+   "was": "[Wjhere the well-pleaded facts do not permit the court to infer more than the mere possibility of misconduct, the complaint has alleged — but it has not ‘showfn]’ — ‘that the pleader is entitled to relief.’ ",
+   "now": "[Wjhere the well-pleaded facts do not permit the court to infer more than the mere zoning of misconduct, the complaint has alleged — but it has not ‘showfn]’ — ‘that the pleader is entitled to relief.’ ",
+   "passage": "that the pleader is entitled to relief",
+   "notes": []
+  },
+  {
+   "change": "negation dropped",
+   "was": "[Wjhere the well-pleaded facts do not permit the court to infer more than the mere possibility of misconduct, the complaint has alleged — but it has not ‘showfn]’ — ‘that the pleader is entitled to relief.’ ",
+   "now": "[Wjhere the well-pleaded facts do not permit the court to infer more than the mere possibility of misconduct, the complaint has alleged — but it has ‘showfn]’ — ‘that the pleader is entitled to relief.’ ",
+   "passage": "that the pleader is entitled to relief",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "§ 212(c) relief remains available for aliens ... whose convictions were obtained through plea agreements and who, notwithstanding those convictions, would have been eligible for § 212(c) relief at the time of their plea under the law then in effect.",
+   "now": "§ 212(c) relief remains available for aliens ... convictions were obtained through plea agreements and who, notwithstanding those convictions, would have been eligible for § 212(c) relief at the time of their plea under the law then in effect.",
+   "passage": "§ 212(c) relief remains available for aliens, like respondent, whose convictions were obtained through plea agreements and who, notwithstanding those convictions, would have been eligible for § 212(c) relief at the time of their plea under the law then in effect",
+   "notes": []
+  },
+  {
+   "change": "word dropped",
+   "was": "nudged [his] claims across the line from conceivable to plausible, [the] complaint must be dismissed.",
+   "now": "nudged [his] claims across the line from conceivable to , [the] complaint must be dismissed.",
+   "passage": "nudged their claims across the line from conceivable to plausible, their complaint must be dismissed",
+   "notes": []
+  },
+  {
+   "change": "negation dropped",
+   "was": "Recognizing and classifying child pornography as a category of material outside the protection of the First Amendment is not [-] incompatible with our earlier decisions.",
+   "now": "Recognizing and classifying child pornography as a category of material outside the protection of the First Amendment is [-] incompatible with our earlier decisions.",
+   "passage": "Recognizing and classifying child pornography as a category of material outside the protection of the First Amendment is not incompatible with our earlier decisions",
+   "notes": []
+  }
+ ],
+ "wrong_pages_read_by_hand": {
+  "read": 10,
+  "right": 9,
+  "mistakes": [
+   "FSupp3d:120:669, Herring v. United States, 555 U.S. 135, 156: the dissent on page 156 repeats part of the words, in another order; the passage itself is on page 146."
+  ]
+ }
+}

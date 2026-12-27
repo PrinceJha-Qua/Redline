@@ -73,7 +73,8 @@ Southern Airlines, 925 F.3d 1339*, which does not exist. Redline:
 
 On top of the verdicts:
 - **Proof records:** every verdict, the real case on each cited page, and the queries behind them, as a PDF that carries its own rerunnable data. Edit a verdict and the rerun catches it ([how](docs/RECORD.md)).
-- **Quote checking:** is the quotation in the case, word for word? Redline shows the court's words next to the brief's, and says when they come from another case, another page or a dissent ([how](docs/QUOTES.md)).
+- **Quote checking:** is the quotation in the case, word for word? Redline shows the court's words next to the brief's, and says when they come from another case or a dissent ([how](docs/QUOTES.md)).
+- **Pin-cite checking:** is it on the page the brief cites? "On page 678, not page 670 as the brief says, and the word 'not' was dropped" ([how](docs/QUOTES.md#the-page)).
 - **Repairs:** the real case with the cited name, chosen by the court the brief names when several share it.
 - **Good law as of a filing date:** a 2023 brief citing *Chevron* cited good law.
 - **What if:** overrule a case hypothetically, see who relied on it, then roll it back.
@@ -99,6 +100,7 @@ On top of the verdicts:
 | Speed | **≈1 ms per citation** (p95 1.1 ms) across all 6.7 M cases, about 6 GB of RAM | `bench/results/scale_redline-us-all-hybrid.json` |
 | 1,363 quotations from real opinions compared with the case they credit | **92% match**; 1 called altered in 13, mostly true slips or scanning errors; **6** called wrong outright, 4 of them rightly | `bench/results/quotes-held-out.json`, [docs/QUOTES.md](docs/QUOTES.md) |
 | The same quotations with one word changed | **98.5%** of 2,780 changes caught | same file |
+| Pages courts cited for 1,008 quotations | **10** called wrong, 9 of them rightly | `bench/results/quotes-pins-held-out.json` |
 | Safeguards removed one at a time | **16 of 16** caught by the tests | `bench/results/mutations.json` |
 
 ---

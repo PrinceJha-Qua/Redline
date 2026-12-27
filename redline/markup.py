@@ -100,6 +100,7 @@ def _in_order(result) -> list[dict]:
 def _count_quotes(summary: dict, result: dict) -> None:
     summary["quotes"] += result["quote_summary"]["quotes"]
     summary["quotes_flagged"] += sum(q["verdict"] in quotes.FLAGGED for q in result["quotes"])
+    summary["wrong_pages"] += result["quote_summary"]["wrong_page"]
 
 
 def _display_span(para_text: str, local_start: int, local_end: int, cite: dict) -> tuple[int, int]:
@@ -356,6 +357,7 @@ def markup_docx(data: bytes, as_of=None) -> tuple[bytes, dict]:
         "tracked_changes": 0,
         "quotes": 0,
         "quotes_flagged": 0,
+        "wrong_pages": 0,
         "deletions": 0,
         "insertions": 0,
     }
@@ -491,7 +493,7 @@ def markup_docx(data: bytes, as_of=None) -> tuple[bytes, dict]:
 def _check_chunked(text: str, as_of=None) -> tuple[list[dict], dict]:
     """Run service.check_text across text, splitting at paragraph boundaries if > MAX_TEXT."""
     counted = ("citations", "verified", "fabricated", "unverifiable", "overruled", "caution")
-    summary = {**dict.fromkeys(counted, 0), "quotes": 0, "quotes_flagged": 0}
+    summary = {**dict.fromkeys(counted, 0), "quotes": 0, "quotes_flagged": 0, "wrong_pages": 0}
     if len(text) <= service.MAX_TEXT:
         res = service.check_text(text, as_of=as_of, suggest=True)
         summary.update(res["summary"])

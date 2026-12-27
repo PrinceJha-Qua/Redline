@@ -11,10 +11,29 @@ the text of that opinion, word for word. No language model takes part.
 | **NOT_FOUND** | The words are not in Redline's copy of the opinion. |
 | **NOT_CHECKED** | Redline cannot tell, and says why. Never evidence of a fake. |
 
-A match can carry a note: the words are on another page than the brief says, come from a dissent or concurrence the brief
-does not mention, or had a citation inside them that the brief left out.
+A match can carry a note: the words come from a dissent or concurrence the brief does not mention, or had a citation inside them that the brief left out.
 
 **It does not say whether the case supports the point.** That is a different question.
+
+## The page
+
+When the brief names a page, Redline also says whether the words are on it (`pin` in the JSON):
+
+> The passage is in Ashcroft v. Iqbal, 556 U.S. 662, on page 678, not page 670 as the brief says, and the words differ: the word
+> "not" was dropped.
+
+| Answer | Meaning |
+|---|---|
+| **ON_PAGE** | At least some of the words are on a page the brief names, or in the footnote it names. |
+| **WRONG_PAGE** | The words are on another page, which Redline names. One page off counts. |
+| **NO_PAGE** | The brief names no page. The answer still says which page the words are on. |
+| **NOT_CHECKED** | Redline cannot tell, and says why. |
+
+- A wrong page is a warning (amber, a margin comment in Word). It does not make `redline check` exit 1.
+- WRONG_PAGE needs a sentence that ties the quotation to the citation, five words or more, and pages from the reporter
+  Redline has the numbers of ("127 S. Ct. at 1965" is not compared with U.S. pages). If nearly the same words are also on
+  the cited page, or the source skips a page number there, Redline does not call the page wrong.
+- Only quotations are placed on a page. For a citation without one, Redline checks that the page is inside the case.
 
 ## How it works
 
@@ -63,8 +82,29 @@ rules were being written. Courts quote carefully, so nearly all should match.
 - **One word changed on purpose** in each matching quotation of eight words or more: 2,738 of 2,780 changes caught (98.5%). The 42 missed
   sit next to a bracket or ellipsis, which already tells the reader that words changed there.
 
+### Pages
+
+`python bench/quotes.py --out pins-held-out F3d:800 F3d:750 F3d:610 FSupp3d:120`: 444 other opinions, not used while the page rules
+were written.
+
+| | |
+|---|---:|
+| Quotations with a page Redline could decide on | 1,008 |
+| ON_PAGE | 998 |
+| WRONG_PAGE | 10 |
+
+- **The 10 WRONG_PAGE, read by hand:** nine are the court's slips, such as *Jackson v. Virginia* cited to 310 for its test on 319. One is
+  Redline's mistake: a dissent repeats part of the words, in another order, on the cited page.
+- **The page changed on purpose** to one three pages away, for 630 quotations: 515 called WRONG_PAGE (82%). 105 were not
+  checked, mostly because the sentence does not clearly tie the quotation to the citation, or the phrase is short. 9 were ON_PAGE again; the one looked up is a phrase the opinion repeats there.
+- 59 more quotations had a page that was NOT_CHECKED, and 209 had none.
+
+The word-for-word answers on these opinions: 1,341 MATCHES, 105 ALTERED, 4 NOT_FOUND.
+
+### Earlier rounds
+
 Two earlier rounds on eight other volumes found mistakes that are now fixed, such as reading "aff'd" history as the source of a
-quotation. The numbers above are from the last round only.
+quotation. The word-for-word table above is from the round after them.
 
 ## Limits
 

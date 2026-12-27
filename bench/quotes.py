@@ -6,7 +6,8 @@
 Real opinions quote real cases, so nearly every quotation a court credits to a case should be found there. Each
 ALTERED, WRONG_CASE or NOT_FOUND answer is either the court's own slip, a scanning error, or Redline's mistake, and
 is written out to be read by hand. Then every quotation that matched is changed in one place and checked again:
-each one must stop matching.
+each one must stop matching. The page each quotation is cited to is checked too, and every quotation found on its
+cited page is checked again with the brief pointing three pages away.
 """
 import argparse
 import json
@@ -50,11 +51,26 @@ def changes(quote, rng):
         yield "negation dropped", quote[:w.start()] + quote[w.end():].lstrip(" ")
 
 
+def another_page(text, q, cites):
+    """The quotation and its citation alone, with the page three away from any the words are on, or None when the
+    citation does not follow the quotation at once."""
+    a, b = q["span"]
+    after = text[b:b + 200]
+    first, last = q["pin"]["found"]
+    m = re.match(r"[”\"’.,\s]*([^“”\"()]{0,120}?\b\d+ U\. ?S\. ?(?:\d+, |at ))(\d+)(?:[-–]\d+)?(?=[,. ])", after)
+    if not m or q["pin"]["cited"][0][0] != int(m.group(2)):
+        return None
+    case = cites[q["citation"]]["case"]
+    page = last + 3 if last + 3 <= case["last_page"] else first - 3
+    return f"“{q['text'].strip()}” {m.group(1)}{page}." if page > case["first_page"] else None
+
+
 def one_volume(key):
     from redline import service
-    from redline.quotes import check_quotes, locate, texts
+    from redline.quotes import check_quotes, locate, texts, wrong_page
     shelf, rng, held = Shelf(), random.Random(key), {}
     counts, notes, flagged, changed, missed, opinions = Counter(), Counter(), [], Counter(), [], 0
+    pages, moved, wrong_pages = Counter(), Counter(), []
     for case_id, _, parts in volume(key):
         text = prose(parts)[:service.MAX_TEXT]
         if "“" not in text and '"' not in text:
@@ -67,6 +83,15 @@ def one_volume(key):
             for n in q.get("notes") or []:
                 notes[re.sub(r"\(.*?\)|\d+", "", n)[:45]] += 1
             a, b = q["span"]
+            if q["pin"]:
+                pages[q["pin"]["verdict"]] += 1
+            if wrong_page(q):
+                wrong_pages.append({"in": case_id, "reason": q["reason"], "passage": q["passage"], "context": text[max(0, a - 100):b + 200]})
+            if q["pin"] and q["pin"]["verdict"] == "ON_PAGE" and (elsewhere := another_page(text, q, cites)):
+                again = next((x for x in check_quotes(elsewhere, service.check(service.store(), elsewhere)["citations"], shelf)[0]
+                              if x["text"] == q["text"].strip() and x["pin"]), None)
+                moved[(again["pin"]["verdict"] + (": " + re.sub(r"^.*?, (?:but|and) |[\d-]+", "", again["pin"]["reason"]) if again["pin"]["verdict"] == "NOT_CHECKED" else ""))
+                      if again else "not tied to the case"] += 1
             if q["verdict"] in ("ALTERED", "WRONG_CASE", "NOT_FOUND"):
                 flagged.append({"in": case_id, "verdict": q["verdict"], "reason": q["reason"], "passage": q["passage"],
                                 "context": text[max(0, a - 200):b + 200]})
@@ -80,7 +105,8 @@ def one_volume(key):
                     changed[f"{kind}: {'caught' if caught else 'missed'}"] += 1
                     if not caught:
                         missed.append({"change": kind, "was": q["text"], "now": new, "passage": r["passage"], "notes": r["notes"]})
-    return {"volume": key, "opinions": opinions, "counts": counts, "notes": notes, "flagged": flagged, "changed": changed, "missed": missed}
+    return {"volume": key, "opinions": opinions, "counts": counts, "notes": notes, "flagged": flagged, "changed": changed, "missed": missed,
+            "pages": pages, "moved": moved, "wrong_pages": wrong_pages}
 
 
 def main():
@@ -93,8 +119,10 @@ def main():
     counts, changed = sum((r["counts"] for r in runs), Counter()), sum((r["changed"] for r in runs), Counter())
     result = {"volumes": a.volumes, "opinions": sum(r["opinions"] for r in runs), "answers": dict(sorted(counts.items())),
               "notes": dict(sum((r["notes"] for r in runs), Counter()).most_common()), "one_word_changed": dict(sorted(changed.items())),
-              "flagged": [f for r in runs for f in r["flagged"]], "missed": [m for r in runs for m in r["missed"]]}
-    print(json.dumps({k: v for k, v in result.items() if k not in ("flagged", "missed")}, indent=1))
+              "pages": dict(sorted(sum((r["pages"] for r in runs), Counter()).items())),
+              "page_changed": dict(sorted(sum((r["moved"] for r in runs), Counter()).items())),
+              "wrong_pages": [w for r in runs for w in r["wrong_pages"]], "flagged": [f for r in runs for f in r["flagged"]], "missed": [m for r in runs for m in r["missed"]]}
+    print(json.dumps({k: v for k, v in result.items() if k not in ("flagged", "missed", "wrong_pages")}, indent=1))
     path = ROOT / "bench" / "results" / f"quotes-{a.out}.json" if a.out else Path("/tmp/quotes.json")
     path.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(path)
