@@ -12,6 +12,7 @@ dependencies = [
   "uvicorn[standard]>=0.30",
   "mcp>=1.9,<2",
   "fpdf2>=2.8.3",  # proof records as PDF
+  "cryptography>=43",  # the localhost certificate for the Word add-in
   "pypdf>=6",  # reads the record back out of the PDF
 ]
 

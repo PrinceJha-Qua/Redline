@@ -1,4 +1,4 @@
-"""redline check brief.txt | redline record brief.docx | redline rerun record.pdf | redline query "MATCH ..." | redline serve | redline mcp"""
+"""redline check brief.txt | redline record brief.docx | redline rerun record.pdf | redline query "MATCH ..." | redline serve | redline word | redline mcp"""
 import argparse
 import json
 import sys
@@ -86,6 +86,18 @@ def cmd_query(args):
 def cmd_serve(args):
     import uvicorn
     uvicorn.run("redline.api:app", host=args.host, port=args.port)
+
+
+def cmd_word(args):
+    from . import word_addin
+    if args.remove:
+        print("\n".join(word_addin.remove()))
+        return 0
+    print("\n".join(word_addin.install(args.port)))
+    if not args.no_serve:
+        print("Leave this running while you write. Press Ctrl+C to stop.", flush=True)
+        word_addin.serve(args.port)
+    return 0
 
 
 def cmd_mcp(args):
@@ -207,6 +219,11 @@ def main(argv=None):
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8000)
     s.set_defaults(fn=cmd_serve)
+    wd = sub.add_parser("word", help="underline wrong citations in Word as you type: install the add-in and run it")
+    wd.add_argument("--port", type=int, default=8765)
+    wd.add_argument("--no-serve", action="store_true", help="install only")
+    wd.add_argument("--remove", action="store_true", help="take the add-in and its certificate off this machine")
+    wd.set_defaults(fn=cmd_word)
     m = sub.add_parser("mcp", help="MCP server over stdio")
     m.set_defaults(fn=cmd_mcp)
     mk = sub.add_parser("markup", help="mark up a .docx, .md or .txt brief with tracked changes and comments")
@@ -226,7 +243,7 @@ def main(argv=None):
     rr.add_argument("--no-colour", action="store_true")
     rr.set_defaults(fn=cmd_rerun)
     args = p.parse_args(argv)
-    if args.fn in (cmd_record, cmd_rerun):
+    if args.fn in (cmd_record, cmd_rerun, cmd_word):
         try:
             sys.exit(args.fn(args))
         except (OSError, ValueError) as e:
