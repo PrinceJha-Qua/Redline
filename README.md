@@ -15,7 +15,7 @@
 ![Relate](https://img.shields.io/badge/graph-Relate%20by%20Neo4j-0f7c6b)
 ![cases](https://img.shields.io/badge/cases-6%2C585%2C543-c0392b)
 ![false alarms](https://img.shields.io/badge/false%20alarms-0%20in%2091%2C870-2e7d32)
-![tests](https://img.shields.io/badge/tests-209-555)
+![tests](https://img.shields.io/badge/tests-310-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
 **[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales on Relate](docs/SCALING_RELATE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Proof records](docs/RECORD.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)** · **[Relate issue #1163](https://github.com/relatedb/relate/issues/1163)**
@@ -73,6 +73,7 @@ Southern Airlines, 925 F.3d 1339*, which does not exist. Redline:
 
 On top of the verdicts:
 - **Proof records:** every verdict, the real case on each cited page, and the queries behind them, as a PDF that carries its own rerunnable data. Edit a verdict and the rerun catches it ([how](docs/RECORD.md)).
+- **Table of authorities:** built from the brief, or checked against it: cases left out, wrong pages, entries never cited, and cases that do not exist. A Word brief comes back with its citations marked and the table in it ([how](docs/TOA.md)).
 - **Repairs:** the real case with the cited name, chosen by the court the brief names when several share it.
 - **Good law as of a filing date:** a 2023 brief citing *Chevron* cited good law.
 - **What if:** overrule a case hypothetically, see who relied on it, then roll it back.
@@ -108,7 +109,7 @@ On top of the verdicts:
 | **Word in, redlined Word out** | Fabricated citations become **tracked deletions**, the real case is inserted, and every flag carries its evidence in a **margin comment**. Accept or reject in Word. Also `.md` and `.txt`. |
 | **Redline Lens** (browser extension) | Marks every citation on any page, including ChatGPT and Claude answers as they stream. It talks to Redline on your machine by default. [`extension/`](extension/README.md) |
 | **Your AI tools** | MCP (stdio and HTTP) for Claude Code, Claude Desktop and Cursor; an OpenAPI schema for ChatGPT custom GPTs; plain HTTP. [docs/CONNECT_AI.md](docs/CONNECT_AI.md) |
-| **Command line** | `redline check`, `redline record`, `redline rerun`, `redline markup`, `redline authority`, `redline what-if`, `redline query` |
+| **Command line** | `redline check`, `redline record`, `redline rerun`, `redline markup`, `redline toa`, `redline authority`, `redline what-if`, `redline query` |
 
 <p align="center"><img src="web/img/lens.png" alt="Redline Lens on a chat answer: fabricated citations in red, the evidence card open" width="80%" /></p>
 
@@ -248,6 +249,7 @@ REDLINE_STORE=data/packs/redline-us-all-hybrid REDLINE_RESEARCH_STORE=data/redli
 .venv/bin/redline record brief.docx                   # -> brief.proof-record.pdf
 .venv/bin/redline rerun brief.proof-record.pdf --brief brief.docx   # exits 1 if any answer differs
 .venv/bin/redline markup brief.docx                   # -> brief.redline.docx with tracked changes
+.venv/bin/redline toa brief.docx -o brief.toa.docx    # its table of authorities, built and checked
 .venv/bin/redline authority "temporal proximity alone is insufficient" --circuit Third
 .venv/bin/redline what-if US:545:967 --brief brief.txt
 ```
@@ -312,6 +314,7 @@ With the Relate CLI: `relate --database data/redline-us --read-only`.
 | `POST /api/markup` | multipart `file` (.docx, .md, .txt, ≤10 MB) and optional `as_of`. Returns the marked-up file; counts in the `X-Redline-Summary` header |
 | `POST /api/record`, `POST /api/record/file` | the proof record for text or a file, as JSON or PDF |
 | `POST /api/rerun` | multipart `record` and optional `brief`: does every answer still come out the same? |
+| `POST /api/toa`, `POST /api/toa/file` | multipart `file` (.docx, .pdf, .txt, .md) and optional `as_of`: the table of authorities and what is wrong with the one in the brief, or the Word file (`passim=true` to shorten long page lists) |
 | `GET /api/page?volume=&page=` | the real case on a page, and the cases before and after it |
 | `GET /api/authority?q=&circuit=&as_of=` | real cases for a proposition |
 | `GET /api/suggest?name=` | real cases with a given name (repairs) |
@@ -320,7 +323,7 @@ With the Relate CLI: `relate --database data/redline-us --read-only`.
 | `GET /api/case/{id}`, `GET /api/search?q=`, `GET /api/coverage` | lookups and what the store holds |
 | `GET /openapi.json` | the schema (ChatGPT Actions), with short operation ids: `check`, `authority`, … |
 
-**MCP tools:** `check_citations`, `find_authority`, `related_authority`, `what_if_overruled`,
+**MCP tools:** `check_citations`, `table_of_authorities`, `find_authority`, `related_authority`, `what_if_overruled`,
 `get_case`, `search_cases`, `coverage`. These are available over stdio (`redline mcp`) and over
 HTTP (`/mcp/`).
 
@@ -330,15 +333,15 @@ HTTP (`/mcp/`).
 
 ```
 redline/          the product: verify.py (verdicts, guards) · status.py (good law, caution) · record.py, record_pdf.py (proof records, rerun) · agent.py (repairs,
-                  find_authority, what-if) · markup.py (Word/MD/TXT) · api.py · mcp_server.py · cli.py · store.py
+                  find_authority, what-if) · markup.py (Word/MD/TXT) · pages.py, toa.py, toa_docx.py (table of authorities) · api.py · mcp_server.py · cli.py · store.py
 ingest/           fetch_cap.py (CAP download) · build_store.py (core, lean, hybrid packs) · reporters_all.py · overrulings.py
                   courtlistener.py · attest.py · modern_maps.py · extend_store.py (2020 to now, from CourtListener)
-web/              index.html (landing) · app.html (checker) · rerun.html · replay.html · extension.html · data/replay.json
+web/              index.html (landing) · app.html (checker) · rerun.html · toa.html · replay.html · extension.html · data/replay.json
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · false_alarms_modern.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
                   crosscheck_raw.py · equivalence.py · mutations.py · scale_compare.py · relate_repro/ · results/
-tests/            209 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
-docs/             RECORD · SCALING_RELATE · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST
+tests/            310 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
+docs/             RECORD · TOA · SCALING_RELATE · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST
 data/             redline-us/ (committed store) · modern/ (page maps since 2020) · reporters_all.json · pagemap_audit.json · overrulings.json
 scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh
 ```
@@ -349,7 +352,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 
 | Suite | What it proves | Command | Result |
 |---|---|---|---|
-| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 268 passed |
+| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 310 passed |
 | Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 5 passed |
 | Mutation testing | each of 16 safeguards removed in turn must fail the tests | `python bench/mutations.py` | 16 of 16 caught |
 | False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870 |

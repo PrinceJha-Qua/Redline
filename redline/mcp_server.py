@@ -39,6 +39,14 @@ def check_citations(text: str, as_of: str | None = None) -> dict:
 
 
 @mcp.tool()
+def table_of_authorities(text: str) -> dict:
+    """The table of authorities for a brief's `text`: every case, statute, rule, regulation and secondary source
+    it cites, sorted and grouped, each case with its verdict. Pages are given only when the text has a form feed
+    between pages (as `pdftotext` writes). If the text already has a table, `problems` lists what is wrong with it."""
+    return service.table_of_authorities(text.encode(), "brief.txt")
+
+
+@mcp.tool()
 def find_authority(proposition: str, circuit: str | None = None, limit: int = 5, as_of: str | None = None) -> dict:
     """Real cases that courts have cited for `proposition`, each with the courts' own descriptions of it
     ("holding that ..."), its status, and, with `circuit` (such as "Third" or "9th"), that circuit's own
