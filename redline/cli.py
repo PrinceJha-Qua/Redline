@@ -129,6 +129,30 @@ def cmd_record(args):
     return 1 if s["fabricated"] else 0
 
 
+def cmd_rules(args):
+    """Exit 0 when a rule in force is on file, 1 when none is, 2 when the court or judge is not clear."""
+    from . import rules
+    r = rules.lookup(args.court, args.judge, args.on)
+    if args.json:
+        print(json.dumps(r, indent=2, ensure_ascii=False))
+    else:
+        print(f"{r['court']['name']}{', ' + r['judge'] if r['judge'] else ''}, on {r['on']}")
+        for x in r["rules"]:
+            print(f"\n[{x['status']}] {x['title']}\n  {x['requires_label']}. {x['summary']}")
+            for w in x["wording"]:
+                print(f"\n  {w['label']}:\n    {w['text']}")
+            if x["quote"] and not x["wording"]:
+                print("\n  What the document says:")
+                for q in x["quote"]:
+                    print(f"    {q}")
+            s = x["source"]
+            print(f"\n  Source, {'read ' + s['read_on'] if s['read'] else 'NOT READ BY REDLINE, open it'}: {x['url']}")
+        print()
+        for n in r["notes"] + [r["caution"]]:
+            print(f"! {n}")
+    return 0 if any(x["status"] == "in force" for x in r["rules"]) else 1
+
+
 RERUN = {"reproduced": "\033[32m", "holds": "\033[32m", "answered": "\033[33m", "changed": "\033[31m", "altered": "\033[31m"}
 
 
@@ -225,8 +249,14 @@ def main(argv=None):
     rr.add_argument("--json", action="store_true")
     rr.add_argument("--no-colour", action="store_true")
     rr.set_defaults(fn=cmd_rerun)
+    ru = sub.add_parser("rules", help="the AI rules on file for a court and judge, with the exact certification wording")
+    ru.add_argument("court", help='such as "N.D. Tex." or "Florida state courts"')
+    ru.add_argument("--judge", help="a surname is enough")
+    ru.add_argument("--on", help="the rules on this date (YYYY-MM-DD), such as the filing date")
+    ru.add_argument("--json", action="store_true")
+    ru.set_defaults(fn=cmd_rules)
     args = p.parse_args(argv)
-    if args.fn in (cmd_record, cmd_rerun):
+    if args.fn in (cmd_record, cmd_rerun, cmd_rules):
         try:
             sys.exit(args.fn(args))
         except (OSError, ValueError) as e:

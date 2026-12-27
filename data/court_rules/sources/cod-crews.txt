@@ -1,0 +1,32 @@
+Standing Order for Civil Cases § C(2) (D. Colo., rev. Jan. 1, 2026) (Crews, J.)
+https://www.cod.uscourts.gov/Portals/0/Documents/Judges/SKC/SKC_Standing_Order_Civil_Cases.pdf
+Read 2026-12-27
+
+[Excerpt: the part of the document that contains the rule.]
+2. Certification Re: Use of Generative Artificial Intelligence (AI) for
+Drafting
+The Court takes no position on attorneys’ use of generative AI in their filings,
+other than it is imperative that attorneys who use AI double (and triple) check AI’s
+work to avoid filing documents with erroneous and fictitious case law or other
+references that mislead the Court and waste time. See, e.g., Colorado RPC 3.3. (“A
+lawyer shall not knowingly: (1) make a false statement of material fact or law to a
+tribunal or fail to correct a false statement of material fact or law previously made to
+the tribunal by the lawyer[.]”). Thus, every substantive motion—including, but not
+necessarily limited to, motions under Fed. R. Civ. P. 12, 56, and 65—and the
+corresponding response and reply, shall contain an AI Certification regarding the use,
+or non-use, of generative AI in preparing the filing.
+The preparer of the filing must certify either that (1) no portion of the filing
+was drafted by AI, or that (2) any language drafted by AI (even if later edited by a
+human) was personally reviewed by the filer or another human for accuracy and all
+legal citations are to actual, non-fictitious cases or cited authority. The Court will
+strike any filing (without prejudice) from a party who fails to include the AI
+Certification in the above-mentioned motions. The AI Certification does not count
+against any page limitations.
+3. Format of Pleadings and Documents Presented for Filing
+The parties should follow Uniform Practice Standard 10.1 except that all
+papers filed with this Court shall be in Century Schoolbook 12-point font,
+including footnotes, and conform to the other formatting requirements (margins,
+line spacing, etc.) of D.C.COLO.LCivR 10.1.
+4. Motions for Summary Judgment
+These rules apply over Uniform Practice Standard 7.1D:
+a. Single Motion. Absent leave of Court and exceptional circumstances, a

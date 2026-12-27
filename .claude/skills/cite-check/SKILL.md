@@ -22,5 +22,7 @@ description: Check every case citation in a brief, memo or draft with Redline be
 3. Run `check_citations` again on the revised text, and report the summary line to the user.
 4. If the user wants something to keep or show, run `redline record <brief>` in a shell. It writes a PDF that
    names the real case on each cited page and can be checked with `redline rerun`. It is not a certification.
+5. If the user asks what their court requires about AI, call `court_ai_rules`. Quote its wording exactly, give the link,
+   and never read "nothing on file" as "no rule".
 
 Never describe a citation as verified unless Redline returned VERIFIED for it.

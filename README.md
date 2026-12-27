@@ -15,7 +15,7 @@
 ![Relate](https://img.shields.io/badge/graph-Relate%20by%20Neo4j-0f7c6b)
 ![cases](https://img.shields.io/badge/cases-6%2C585%2C543-c0392b)
 ![false alarms](https://img.shields.io/badge/false%20alarms-0%20in%2091%2C870-2e7d32)
-![tests](https://img.shields.io/badge/tests-209-555)
+![tests](https://img.shields.io/badge/tests-344-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
 **[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales on Relate](docs/SCALING_RELATE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Proof records](docs/RECORD.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)** · **[Relate issue #1163](https://github.com/relatedb/relate/issues/1163)**
@@ -106,9 +106,10 @@ On top of the verdicts:
 |---|---|
 | **Web checker** (`/app`) | Paste a brief: every citation marked, with an evidence graph, the Cypher behind the verdict, a repair, and a what-if. |
 | **Word in, redlined Word out** | Fabricated citations become **tracked deletions**, the real case is inserted, and every flag carries its evidence in a **margin comment**. Accept or reject in Word. Also `.md` and `.txt`. |
+| **Court rule finder** (`/rules`) | Pick your court and judge: which AI rules apply, the certification wording where the court supplies one, and a link to the official document. [docs/COURT_RULES.md](docs/COURT_RULES.md) |
 | **Redline Lens** (browser extension) | Marks every citation on any page, including ChatGPT and Claude answers as they stream. It talks to Redline on your machine by default. [`extension/`](extension/README.md) |
 | **Your AI tools** | MCP (stdio and HTTP) for Claude Code, Claude Desktop and Cursor; an OpenAPI schema for ChatGPT custom GPTs; plain HTTP. [docs/CONNECT_AI.md](docs/CONNECT_AI.md) |
-| **Command line** | `redline check`, `redline record`, `redline rerun`, `redline markup`, `redline authority`, `redline what-if`, `redline query` |
+| **Command line** | `redline check`, `redline record`, `redline rerun`, `redline markup`, `redline authority`, `redline what-if`, `redline query`, `redline rules` |
 
 <p align="center"><img src="web/img/lens.png" alt="Redline Lens on a chat answer: fabricated citations in red, the evidence card open" width="80%" /></p>
 
@@ -318,10 +319,11 @@ With the Relate CLI: `relate --database data/redline-us --read-only`.
 | `POST /api/what-if` | `{"case_id": "US:467:837", "text": "..."}`: a hypothetical overruling, rolled back |
 | `GET /api/related?ids=` | co-cited good-law authority |
 | `GET /api/case/{id}`, `GET /api/search?q=`, `GET /api/coverage` | lookups and what the store holds |
+| `GET /api/courts`, `GET /api/court-rules?court=&judge=&on=` | every court and the judges on file; the AI rules for one of them on a date |
 | `GET /openapi.json` | the schema (ChatGPT Actions), with short operation ids: `check`, `authority`, … |
 
 **MCP tools:** `check_citations`, `find_authority`, `related_authority`, `what_if_overruled`,
-`get_case`, `search_cases`, `coverage`. These are available over stdio (`redline mcp`) and over
+`get_case`, `search_cases`, `coverage`, `court_ai_rules`. These are available over stdio (`redline mcp`) and over
 HTTP (`/mcp/`).
 
 ---
@@ -330,17 +332,17 @@ HTTP (`/mcp/`).
 
 ```
 redline/          the product: verify.py (verdicts, guards) · status.py (good law, caution) · record.py, record_pdf.py (proof records, rerun) · agent.py (repairs,
-                  find_authority, what-if) · markup.py (Word/MD/TXT) · api.py · mcp_server.py · cli.py · store.py
+                  find_authority, what-if) · markup.py (Word/MD/TXT) · api.py · mcp_server.py · cli.py · store.py · rules.py (court AI rules)
 ingest/           fetch_cap.py (CAP download) · build_store.py (core, lean, hybrid packs) · reporters_all.py · overrulings.py
                   courtlistener.py · attest.py · modern_maps.py · extend_store.py (2020 to now, from CourtListener)
-web/              index.html (landing) · app.html (checker) · rerun.html · replay.html · extension.html · data/replay.json
+web/              index.html (landing) · app.html (checker) · rules.html (court rules) · rerun.html · replay.html · extension.html · data/replay.json
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · false_alarms_modern.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
                   crosscheck_raw.py · equivalence.py · mutations.py · scale_compare.py · relate_repro/ · results/
-tests/            209 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
-docs/             RECORD · SCALING_RELATE · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST
-data/             redline-us/ (committed store) · modern/ (page maps since 2020) · reporters_all.json · pagemap_audit.json · overrulings.json
-scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh
+tests/            344 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
+docs/             RECORD · SCALING_RELATE · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST · COURT_RULES
+data/             redline-us/ (committed store) · modern/ (page maps since 2020) · reporters_all.json · pagemap_audit.json · overrulings.json · court_rules/ (AI rules and the source texts)
+scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh · check_court_rules.py (have the orders changed?)
 ```
 
 ---
@@ -368,6 +370,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 - **Not every reporter proves fakes.** In the volumes from 2020 on, 8 do: U.S., F.3d, F.4th, F. Supp. 3d, So. 3d, S.W.3d, Cal. 5th and Cal. App. 5th ([the test](docs/BENCHMARK.md)). In the older volumes of the all-cases store, F. Supp. 2d, A.D., A.D.2d, A.D.3d, S.W.2d and Ga. App. do too. The rest verify and status-check only.
 - **An all-cases store built before December 2026 needs one step to gain the newer volumes:** `make extend EXTEND=data/packs/redline-us-all-hybrid`.
 - **Good law covers the 142 Supreme Court decisions expressly overruled,** and every case that relies on one. Reversals and circuit overrulings are not yet tracked.
+- **The court rule finder is not a complete list.** It holds 61 rules, 59 read at the source on December 27, 2026. Nothing on file does not mean no rule ([what is missing](docs/COURT_RULES.md)).
 - **Redline checks that a citation exists and what it stands on,** not whether the case says what the brief claims.
 
 ## From hackathon to product
