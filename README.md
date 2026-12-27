@@ -351,7 +351,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 
 | Suite | What it proves | Command | Result |
 |---|---|---|---|
-| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 304 passed |
+| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 305 passed |
 | Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 5 passed |
 | Mutation testing | each of 16 safeguards removed in turn must fail the tests | `python bench/mutations.py` | 16 of 16 caught |
 | False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870 |

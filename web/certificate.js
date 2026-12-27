@@ -21,10 +21,18 @@
     }
   } catch (e) { wording = null; }
 
+  // The blanks a court's form leaves for the signer (as _BLANK in redline/certificate.py).
+  const BLANK = /\[[^[\]]*\s[^[\]]*\]|_{3,}/;
+  const exact = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // Still the court's words, once the signer has filled in its blanks?
+  const theirs = (text) => new RegExp(`^${wording.text.split(new RegExp(BLANK, "g")).map(exact).join("[^]+?")}$`).test(text);
+
   function source() {
-    const used = wording && wording.text && field("text").value.trim() === wording.text;
+    const text = field("text").value.trim(), blank = BLANK.exec(text);
+    const used = !!(wording && wording.text && theirs(text));
+    field("text").setCustomValidity(blank ? `Fill in the blank: ${blank[0]}` : "");
     const link = wording && wording.url ? ` <a href="${esc(wording.url)}" target="_blank" rel="noopener">Read the source ↗</a>` : "";
-    $("ct-source").innerHTML = used ? `These are the words from ${esc(wording.rule || wording.judge || wording.court || "the rule finder")}.${link}`
+    $("ct-source").innerHTML = used ? `These are the words from ${esc(wording.rule || wording.judge || wording.court || "the rule finder")}. Fill in any blanks, and check that your answer about AI above does not repeat or contradict them.${link}`
       : wording && wording.disclose ? `${esc(wording.rule || "This rule")} asks you to disclose AI use. Answer the question above.${link}`
       : "If your court or judge prescribes the words, paste them over this statement.";
     return used;
@@ -35,7 +43,7 @@
     const used = field("ai").value === "used";
     $("ct-ai").hidden = !used;
     field("ai_detail").required = used;
-    field("ai").required = !!(wording && wording.disclose);
+    field("ai").required = !!(wording && wording.disclose && !wording.text);  // the court's own words disclose it
   }
   field("ai").addEventListener("change", aiChoice);
 

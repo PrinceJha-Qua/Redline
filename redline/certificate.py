@@ -11,6 +11,7 @@ where they found the case.
 The certificate's id is the SHA-256 of its contents. An optional timestamp (redline/stamp.py) signs that same
 hash, so it covers the record, the document's fingerprint, the data version and the statement together.
 """
+import re
 from datetime import datetime, timedelta, timezone
 from typing import Literal
 
@@ -21,6 +22,10 @@ from . import stamp
 from .record import RecordError, _json, _sha
 
 SCHEMA = "redline-certificate/1"
+
+
+# A blank a court's form leaves for the signer, such as "[insert description]" or "____". Not "[t]he" or "[sic]".
+_BLANK = re.compile(r"\[[^\[\]]*\s[^\[\]]*\]|_{3,}")
 
 
 class CannotCertify(ValueError):
@@ -96,6 +101,8 @@ def build(record, details=None, timestamp=False):
         raise CannotCertify("Redline found no case citations in this document, so there is nothing to certify.")
     if d["ai"] == "used" and not d["ai_detail"]:
         raise ValueError("Say which AI tool was used, and for what.")
+    if blank := _BLANK.search(d["statement"]["text"]):
+        raise ValueError(f"The statement still has a blank to fill in: {blank.group()[:80]}")
     d["found_in"] = {k: v.strip() for k, v in d["found_in"].items() if v.strip()}
     numbers = {str(c["n"]) for c in left_to_signer(record)}
     if stray := sorted(d["found_in"].keys() - numbers):

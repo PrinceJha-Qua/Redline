@@ -145,6 +145,13 @@ def test_a_courts_own_words_are_printed_exactly_with_their_source():
     assert "I am responsible for the contents" not in page
 
 
+def test_a_blank_in_a_courts_form_has_to_be_filled_in():
+    for blank in ("[identify AI tool name]", "____"):
+        with pytest.raises(ValueError, match="blank to fill in"):
+            make(details={"statement": {"text": f"Prepared with {blank}."}})
+    assert make(details={"statement": {"text": "“[T]he cases [sic] exist.”"}})["details"]["statement"]["text"]
+
+
 def test_ai_use_is_stated_only_when_the_signer_says_so(made):
     assert "Generative AI" not in words(certificate_pdf.render(made))
     assert "Generative AI was not used" in words(certificate_pdf.render(make(details={"ai": "none"})))

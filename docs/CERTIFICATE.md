@@ -20,6 +20,7 @@ blank lines.
   law, or cited with a wrong pin, year or court), with room for the source and initials.
 - **The statement is yours.** The standard one names no rule. If your court or judge prescribes words, supply them
   (`--statement FILE --rule NAME --rule-url LINK`) and they are printed exactly, with their source.
+  A blank left in them, such as `[insert description]`, has to be filled in first.
 - **AI use is stated only if you say so** (`--no-ai` or `--ai-used "tool, and for what"`).
 
 ## Which courts want one
