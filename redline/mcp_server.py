@@ -29,7 +29,7 @@ mcp.settings.streamable_http_path = "/"
 
 
 @mcp.tool()
-def check_citations(text: str, as_of: str | None = None) -> dict:
+def check_citations(text: str, as_of: str | int | None = None) -> dict:
     """Check every case citation in `text`. Returns a verdict per citation (VERIFIED, FABRICATED,
     UNVERIFIABLE), its status (good law, caution, overruled), the reason, what it stands on, and for a
     fabricated citation the real cases with that name (`suggestions`). `as_of` (a year or date, such as
@@ -55,7 +55,7 @@ def table_of_authorities(text: str) -> dict:
 
 
 @mcp.tool()
-def find_authority(proposition: str, circuit: str | None = None, limit: int = 5, as_of: str | None = None) -> dict:
+def find_authority(proposition: str, circuit: str | None = None, limit: int = 5, as_of: str | int | None = None) -> dict:
     """Real cases that courts have cited for `proposition`, each with the courts' own descriptions of it
     ("holding that ..."), its status, and, with `circuit` (such as "Third" or "9th"), that circuit's own
     F.3d opinions saying it. Use this instead of recalling citations from memory."""

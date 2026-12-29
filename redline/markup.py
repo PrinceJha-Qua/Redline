@@ -177,28 +177,53 @@ def _split_pieces(pieces: list[tuple[str, str]], offset: int) -> tuple[list[tupl
     return left, right
 
 
+def runs_of(p):
+    """The runs of a paragraph that are in the document's current text, wherever they sit: in a tracked insertion, a
+    link, a content control or a field. Tracked deletions do not count. Runs of a text box inside the paragraph belong
+    to the box's paragraphs."""
+    skip = {qn("w:del"), qn("w:moveFrom")}
+    for r in p.iter(qn("w:r")):
+        up = r.getparent()
+        while up is not p and up.tag not in skip and up.tag != qn("w:p"):
+            up = up.getparent()
+        if up is p:
+            yield r
+
+
+def paragraphs_of(root):
+    """Every paragraph once. Word stores a text box twice, the second time for old programs."""
+    for p in root.iter(qn("w:p")):
+        if next(p.iterancestors(_FALLBACK), None) is None:
+            yield p
+
+
+_FALLBACK = "{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback"
+
+
 def _paragraph_runs(p_elem) -> tuple[str, list[dict]]:
     """Return (plain_text, run_records) for all text-bearing w:r elements in a paragraph."""
     records: list[dict] = []
     buf: list[str] = []
     pos = 0
-    for child in list(p_elem):
-        tag = child.tag
-        if tag == qn("w:r"):
-            r_list = [child]
-        elif tag == qn("w:hyperlink"):
-            r_list = [sub for sub in child if sub.tag == qn("w:r")]
-        else:
+    for r in list(runs_of(p_elem)):
+        pieces = _run_pieces(r)
+        txt = "".join(val for _, val in pieces)
+        if not txt:
             continue
-        for r in r_list:
-            pieces = _run_pieces(r)
-            txt = "".join(val for _, val in pieces)
-            if not txt:
-                continue
-            records.append({"elem": r, "start": pos, "end": pos + len(txt), "pieces": pieces})
-            buf.append(txt)
-            pos += len(txt)
+        records.append({"elem": r, "start": pos, "end": pos + len(txt), "pieces": pieces})
+        buf.append(txt)
+        pos += len(txt)
     return "".join(buf), records
+
+
+# Where a comment mark or a new insertion may stand; inside these, it goes beside the element instead.
+_WRAPS = {qn(f"w:{t}") for t in ("ins", "moveTo", "fldSimple", "smartTag")}
+
+
+def _outside(elem):
+    while elem.getparent().tag in _WRAPS:
+        elem = elem.getparent()
+    return elem
 
 
 def _split_record_at(records: list[dict], idx: int, offset: int) -> int:
@@ -261,8 +286,7 @@ def _iter_note_paragraphs(doc, rel_type: str, item_tag: str, part_cache: dict):
 
 def _iter_all_paragraphs(doc, part_cache: dict):
     """Yield paragraph elements across document body, footnotes, and endnotes."""
-    for p in doc.element.body.xpath(".//w:p"):
-        yield p
+    yield from paragraphs_of(doc.element.body)
     yield from _iter_note_paragraphs(doc, RT.FOOTNOTES, "w:footnote", part_cache)
     yield from _iter_note_paragraphs(doc, RT.ENDNOTES, "w:endnote", part_cache)
 
@@ -271,7 +295,7 @@ def _next_rev_id(doc, part_cache: dict) -> int:
     """Find the highest existing w:id on w:del / w:ins across the document and start after it."""
     max_id = 0
     for p in _iter_all_paragraphs(doc, part_cache):
-        for el in p.xpath(".//w:del | .//w:ins"):
+        for el in p.xpath(".//w:del | .//w:ins | .//w:moveFrom | .//w:moveTo"):
             val = el.get(qn("w:id"))
             if val and val.isdigit():
                 max_id = max(max_id, int(val))
@@ -296,20 +320,46 @@ def _ensure_note_comment_rels(doc) -> None:
                     note_part.relate_to(cpart, RT.COMMENTS)
 
 
+def decode(data: bytes) -> str:
+    """The text of a .txt or .md file: UTF-8, UTF-16 with its mark (Notepad's "Unicode"), or Windows-1252, which older
+    Windows programs write. A file that is not text is refused."""
+    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        try:
+            return data.decode("utf-16")
+        except UnicodeDecodeError:
+            raise ValueError("This file could not be read as text.") from None
+    if b"\0" in data:
+        raise ValueError("This file could not be read as text. Save it as .docx, .pdf or .txt first.")
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        pass
+    try:
+        return data.decode("cp1252")
+    except UnicodeDecodeError:
+        raise ValueError("This file could not be read as text. Save it as .docx, .pdf or .txt first.") from None
+
+
+def _open_docx(data: bytes):
+    try:
+        doc = docx.Document(io.BytesIO(data))
+        doc.element.body.tag  # a file can open and still have no body
+        return doc
+    except Exception:  # python-docx raises zip, key and XML errors on a file that is not Word
+        raise ValueError("This .docx file could not be read as a Word document.") from None
+
+
 def read_brief(data: bytes, filename: str) -> str:
     """The text Redline checks in a .pdf, .docx, .md or .txt file: for Word, the body, footnotes and endnotes."""
     ext = (filename.rsplit(".", 1)[-1] if "." in filename else "").lower()
     if ext in ("md", "txt"):
-        return data.decode("utf-8")
+        return decode(data)
     if ext == "pdf":
         from . import pages  # pages reads Word files with this module
         return pages.paragraphs(pages.read(data, filename).text)
     if ext != "docx":
         raise ValueError(f"Unsupported file type '.{ext}'. Use a .pdf, .docx, .md, or .txt file.")
-    try:
-        doc = docx.Document(io.BytesIO(data))
-    except Exception:  # python-docx raises zip, key and XML errors on a file that is not Word
-        raise ValueError("This .docx file could not be read as a Word document.") from None
+    doc = _open_docx(data)
     texts = (_paragraph_runs(p)[0] for p in _iter_all_paragraphs(doc, {}))
     return "\n\n".join(t for t in texts if t.strip())
 
@@ -321,7 +371,7 @@ def markup_docx(data: bytes, as_of=None) -> tuple[bytes, dict]:
     preserving w:rPr; wraps FABRICATED citations in w:del (with w:ins when one unambiguous repair
     exists); and attaches comments in comments.xml for all flagged citations.
     """
-    doc = docx.Document(io.BytesIO(data))
+    doc = _open_docx(data)
     part_cache: dict = {}
     today = _today_iso()
     rev_id = _next_rev_id(doc, part_cache)
@@ -420,10 +470,6 @@ def markup_docx(data: bytes, as_of=None) -> tuple[bytes, dict]:
             span_recs = records[first_idx:last_idx + 1]
             first_r = span_recs[0]["elem"]
             last_r = span_recs[-1]["elem"]
-            parent = first_r.getparent()
-            if parent is not last_r.getparent():
-                continue  # safety guard if a citation somehow spans hyperlink boundary
-
             cid = _add_comment(doc, ctext)
             summary["comments"] += 1
             if in_note:
@@ -438,29 +484,26 @@ def markup_docx(data: bytes, as_of=None) -> tuple[bytes, dict]:
             c_ref.set(qn("w:id"), str(cid))
             c_ref_r.append(c_ref)
 
-            pos = list(parent).index(first_r)
-            parent.insert(pos, c_start)
-
+            _outside(first_r).addprevious(c_start)
             if c["verdict"] == "FABRICATED":
-                del_el = OxmlElement("w:del")
-                del_el.set(qn("w:id"), str(rev_id))
-                rev_id += 1
-                del_el.set(qn("w:author"), _AUTHOR)
-                del_el.set(qn("w:date"), today)
-
-                insert_at = list(parent).index(first_r)
+                # one deletion for each stretch of runs that share a parent (a citation can be half inside a link)
+                del_el = None
                 for rec in span_recs:
-                    rel_el = rec["elem"]
-                    parent.remove(rel_el)
-                    _convert_run_to_del(rel_el)
-                    del_el.append(rel_el)
-                parent.insert(insert_at, del_el)
+                    run = rec["elem"]
+                    if del_el is None or run.getparent() is not del_el.getparent() or run.getprevious() is not del_el:
+                        del_el = OxmlElement("w:del")
+                        del_el.set(qn("w:id"), str(rev_id))
+                        rev_id += 1
+                        del_el.set(qn("w:author"), _AUTHOR)
+                        del_el.set(qn("w:date"), today)
+                        run.addprevious(del_el)
+                    del_el.append(run)
+                    _convert_run_to_del(run)
                 summary["deletions"] += 1
                 summary["tracked_changes"] += 1
-
-                after_pos = list(parent).index(del_el) + 1
-                parent.insert(after_pos, c_end)
-                parent.insert(after_pos + 1, c_ref_r)
+                after = _outside(del_el)
+                after.addnext(c_end)
+                c_end.addnext(c_ref_r)
 
                 s = _one_repair(c)
                 if s:
@@ -474,13 +517,12 @@ def markup_docx(data: bytes, as_of=None) -> tuple[bytes, dict]:
                         ins_el.append(_make_run_from_pieces(last_r, [("t", f", {s['cite']}")]))
                     else:
                         ins_el.append(_make_run_from_pieces(last_r, [("t", f"{s['name']}, {s['cite']}")]))
-                    parent.insert(after_pos + 2, ins_el)
+                    c_ref_r.addnext(ins_el)
                     summary["insertions"] += 1
                     summary["tracked_changes"] += 1
             else:
-                after_pos = list(parent).index(last_r) + 1
-                parent.insert(after_pos, c_end)
-                parent.insert(after_pos + 1, c_ref_r)
+                _outside(last_r).addnext(c_end)
+                c_end.addnext(c_ref_r)
 
     if any_notes_comment:
         _ensure_note_comment_rels(doc)
@@ -597,11 +639,11 @@ def markup_file(data: bytes, filename: str, as_of=None) -> tuple[bytes, dict, st
     if ext == "docx":
         out_bytes, summary = markup_docx(data, as_of=as_of)
         return out_bytes, summary, "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-    text = data.decode("utf-8")
+    if ext not in ("md", "txt"):
+        raise ValueError(f"Unsupported file type '.{ext}'. Upload a .docx, .md, or .txt file.")
+    text = decode(data)
     if ext == "md":
         out_str, summary = markup_md(text, as_of=as_of)
         return out_str.encode("utf-8"), summary, "text/markdown; charset=utf-8"
-    if ext == "txt":
-        out_str, summary = markup_txt(text, as_of=as_of)
-        return out_str.encode("utf-8"), summary, "text/plain; charset=utf-8"
-    raise ValueError(f"Unsupported file type '.{ext}'. Upload a .docx, .md, or .txt file.")
+    out_str, summary = markup_txt(text, as_of=as_of)
+    return out_str.encode("utf-8"), summary, "text/plain; charset=utf-8"

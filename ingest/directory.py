@@ -378,7 +378,7 @@ def lawsuits(release=RELEASE):
             for office, key in docket_keys(number)[:6]:
                 batch.append((courts[court][0], key, office, _name(name)[:80], int(filed[:4]) if filed else None))
             if len(batch) >= 500_000:
-                db.executemany(insert, sorted(batch))
+                db.executemany(insert, sorted(batch, key=lambda r: r[:4]))
                 n, batch = n + len(batch), []
     db.executemany(insert, batch)
     db.executemany("INSERT INTO courts VALUES (?, ?, ?, ?)", ((i, k, c, kind == "FD") for k, (i, c, kind) in courts.items()))
