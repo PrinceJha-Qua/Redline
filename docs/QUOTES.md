@@ -127,5 +127,26 @@ run had 8 false flags: 7 scanning errors, spellings, or words quoted from the ot
 parenthetical credited to the case cited after it. Those are fixed, and the rules were written from these same briefs, so this is
 not a held-out test. Every flag that was right is still there: 7 quotations not found, 3 altered, 5 on another page.
 
+**Briefs Redline had not seen.** Two sets of briefs, chosen before looking at any result, were then checked, and every flag was
+read against the opinion. All of them are from US federal courts, most in California.
+
+| | Set 1: 22 briefs, 9 cases | Set 2: 21 briefs, 4 other cases |
+|---|---|---|
+| Version | before the fixes from set 1 | after them |
+| Flags | 62 | 42 |
+| Right | 46 | 31 |
+| **False** | **16** | **11** |
+| Briefs with a false flag | 10 | 10 |
+| Real citations called fabricated | 1 | 0 |
+
+So about one flag in four was false, both times. The fabrication was a citation split by a page break: "533 U.S." ended one page, and
+footnote 5 came before the "678" on the next. Footnotes now go after the body, as in a Word file. The other causes were scanning errors, brackets
+that mark a change ("tak[es]" for "taking"), and words credited to the wrong one of two cases. Most are fixed, with a test for each;
+three from set 2 are not. Neither set is held out any more, so the next new brief may well show another
+kind. **Read each flag against the opinion before you act on it or show it to anyone.**
+
 On two volumes of court opinions (`python bench/quotes.py F3d:900 F3d:905`), before and after: ALTERED went from 27 to 25 of 1,125
 compared, with no new flags, and the changes made on purpose were caught as often (97.5%).
+
+After the fixes from sets 1 and 2, the same benchmark was run with more opinions at hand (2,273 compared): it caught 98.3% of the changes made on purpose.
+The 15 correct flags on the first thirteen briefs are all still there.

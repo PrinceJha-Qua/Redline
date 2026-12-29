@@ -126,7 +126,7 @@ def _events(text, citations):
             continue
         out.append({"start": m.start(), "end": m.end(), "cite": None, "id": True, "pins": _pins(text[m.start("pin"):m.end() + 60]) if m.group("pin") else [],
                     "notes": _footnotes(text[m.start("pin"):m.end() + 60]) if m.group("pin") else [],
-                    "record": bool(re.match(r"\s*,?\s*(?:¶|§|\d)", text[m.end():m.end() + 5]))})
+                    "record": bool(re.match(r"\s*,?\s*(?:¶|§|\d)", text[m.end():m.end() + 5].split("\n\n")[0]))})
     out.sort(key=lambda e: e["start"])
     last, prior = None, None  # the last citation "Id." could mean, and the event just before
     for e in out:
@@ -227,7 +227,8 @@ def _attribute(text, a, b, events, bounds):
             # "..." A; B: the words may be from either
             k = events.index(after) + 1
             string = k < len(events) and re.fullmatch(r"\s*;\s*", text[after["end"]:events[k]["start"]])
-            return after, after["sure"] and not string and not _WEAK_SIGNAL.search(gap) and not _SOMEONE_ELSE.search(_sentence(text[lo:a]))  # "..." Smith v. Jones, 1 U.S. 1 (1990)
+            subject = re.match(r"\s+(?!and\b|or\b)[a-z]", text[after["end"]:after["end"] + 12])  # "..." Smith, 1 U.S. 1 (1990) shows why
+            return after, after["sure"] and not string and not subject and not _WEAK_SIGNAL.search(gap) and not _SOMEONE_ELSE.search(_sentence(text[lo:a]))  # "..." Smith v. Jones, 1 U.S. 1 (1990)
         body = gap.lstrip(" .,;:!?”\"’')\n")
         if not _SENTENCE_END.search(" xx" + gap.rstrip() + " ") and not _SENTENCE_END.search(gap) and not _OTHER_SOURCE.search(gap) and len(body) < 400 \
                 and not re.match(r"[”\"’)]*[.?!][”\"’)]*\s+[A-Z“\"]", text[b - 1:b + 6] if text[b - 1] in ".?!" else gap):
@@ -281,6 +282,8 @@ def pattern(quote):
             inside = re.findall(r"\[([^\[\]]*)\]", raw)
             if not "".join(outside):  # "[the defendant]" stands for words of the brief's own
                 gap(SKIP if _GAP.search(inside[0]) else 15, raw)
+            elif not "".join(inside).strip() and outside[0] and outside[-1]:  # "can[]not": the space was taken out
+                out.append(("word", _plain("".join(outside)), "".join(outside)))
             elif re.search(r"\w\s+\w", inside[0]) and outside[0]:  # "abridg[e a defendant's] right"
                 out.append(("part", _plain(outside[0]), "", outside[0]))
                 gap(15, raw)
@@ -360,6 +363,10 @@ def _fits(token, word):
         return token[1] == word
     _, start, end, raw = token
     whole = _plain(raw.replace("[", "").replace("]", ""))
+    kept = _plain(re.sub(r"\[\w*\]", "", raw))  # "tak[es]" for "taking", "[A]llow[ing]" for "allow"
+    if len(kept) >= 3 and raw.endswith("]") and word[:len(kept) + 1].find(kept[:-1] if kept[-1] == "e" and len(kept) > 3 else kept) in (0, 1) \
+            and len(word) <= len(kept) + 4 or kept == "use" and word == "using":
+        return True
     if any(whole in forms and word in forms for forms in _FORMS):
         return True
     return word in (whole, start + end) or (len(start + end) >= 2 and word.startswith(start) and word.endswith(end) and len(word) >= len(start + end)) \
@@ -491,17 +498,19 @@ _LOOKALIKE = str.maketrans({"b": "h", "e": "c", "o": "c", "l": "i", "1": "i", "t
 
 
 def _shape(word):
-    return word.replace("rn", "m").replace("in", "m").replace("vv", "w").replace("cl", "d").translate(_LOOKALIKE)
+    return word.replace("rn", "m").replace("vv", "w").replace("cl", "d").translate(_LOOKALIKE)
 
 
 def _misread(brief, scan, shelf):
     """The opinion's word looks like a scanning error for the brief's: it has the same outline and is far rarer, or it is
     no word any core case uses. Never when one word contains the other: "applicable" is not a misread "inapplicable"."""
-    if _shape(brief) == _shape(scan):  # "it" and "if": both are words, so the note shows the reader the two of them
+    if _shape(brief) == _shape(scan) or _shape(brief) == _shape(scan.replace("in", "m")):  # "it" and "if": both are words, so the note shows the reader the two of them
         return not (brief.isdigit() and scan.isdigit())
     if scan[1:2] == "j" and scan[:1] + scan[2:] == brief:  # "[wjhether": the scan read "[w]hether"
         return True
     ours, theirs = shelf.word_cases(brief), shelf.word_cases(scan)
+    if len(brief) == len(scan) <= 4 and brief[0] == scan[0] and ours > 0 and theirs == 0:  # "oto" for "own"
+        return True
     return ours > 0 and theirs == 0 and brief not in scan and scan not in brief and SequenceMatcher(None, brief, scan).ratio() >= 0.7
 
 
@@ -541,6 +550,8 @@ def _compare(pat, text, steps, shelf, omitted):
             matched += len(ours)  # "decision making" / "decision-making"
         elif len(theirs) == 1 and _SPELLINGS.get(a, a) == _SPELLINGS.get(b, b):
             notes.append("spelling")
+        elif not mine and [text.words[k] for k in theirs] == ["and"] and all(text.words[k].isdigit() for k in (theirs[0] - 1, theirs[0] + 1) if 0 <= k < len(text.words)):
+            pass  # "§§ 102-103" for "§§ 102 and 103"
         elif not mine and (_is_citation(text, theirs) or omitted and text.words[theirs[0]] in _SIGNALS):
             notes.append("citation")
         elif len(mine) == 1 and (len(theirs) == 1 or len(theirs) == 2 and text.hyphenated(theirs[0])) and _misread(a, b, shelf):

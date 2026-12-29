@@ -264,6 +264,12 @@ def found(quote, opinion):
     ("and whether or not discovery will be permitted here", "and “[wjhether or not discovery will be permitted here"),
     ("statement from the government that dismissal is appropriate", "statement from the gov-eminent that dismissal is appropriate"),
     ("it [i]s unrealistic to expect police to distinguish", "it was unrealistic to expect police to distinguish"),
+    ("he may tak[es], cop[ies], or use[s] the information in the database", "he may taking, copying, or using the information in the database"),
+    ("[A]llow[ing] putative class members to seek a remedy", "allow putative class members to seek a remedy"),
+    ("the subject matter described in 17 U.S.C. §§ 102-103", "the subject matter described in 17 U.S.C. §§ 102 and 103"),
+    ("must allege their own reliance on the statements", "must allege their oto reliance on the statements"),
+    ("wrongdoing and can[]not discover the claims with diligence", "wrongdoing and can not discover the claims with diligence"),
+    ("information such as what LinkedIn profile pages are viewed", "information such as what Linkedln profile pages are viewed"),
     ("a case in which a[] [noncitizen] who received inadequate notice", "a case in which an alien who received inadequate notice"),
 ])
 def test_scanning_errors_and_spellings_are_not_alterations(quote, opinion):
@@ -305,4 +311,14 @@ def test_words_quoted_after_quoting_or_before_citing_are_not_pinned_on_the_wrong
 
 def test_words_after_an_amended_opinion_may_be_from_the_first_one():
     text = (f"{IQBAL}, 678 (2009), amended, 550 U.S. 544 (2007) (“{THREADBARE}”).")
+    assert [q["verdict"] for q in check(text)] == ["MATCHES"]
+
+
+def test_a_citation_that_begins_the_next_sentence_is_not_the_source_of_the_words():
+    text = f"The license allowed use on “one computer and no more at a time.” {TWOMBLY} (2007) shows why that matters."
+    assert [q["verdict"] for q in check(text)] == ["NOT_CHECKED"]
+
+
+def test_the_number_of_the_next_footnote_does_not_belong_to_id():
+    text = f"2 {IQBAL}, 678 (2009), is clear. Id. at 678. The Court found that “{THREADBARE}” Id.\n\n3 See also the record."
     assert [q["verdict"] for q in check(text)] == ["MATCHES"]
