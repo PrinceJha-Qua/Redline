@@ -674,5 +674,13 @@
  "us~468~0222-01~437 U. S. 153": {
   "verdict": "redline",
   "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or an older way of writing the citation"
+ },
+ "f-supp-3d~376~0345-01~432 F.3d 78": {
+  "verdict": "redline",
+  "evidence": "the page holds the case cited: FBI and Fed. Bureau of Investigation are the same party"
+ },
+ "ga-app~44~0324-01~44 Ga. App. 161": {
+  "verdict": "redline",
+  "evidence": "the page number is missing in the text (\"44 Ga. App. 161 S. E. 160\"): 161 is the volume of the next reporter"
  }
 }

@@ -44,6 +44,14 @@ def same_case(cited, record):
     return bool(ours) and all(any(same_word(a, b) for a in side for b in everything) for side in ours)
 
 
+def surely_same(cited, record):
+    """The same, for evidence in Redline's favour: a word counts as another's beginning only where the text cuts it short
+    with a full stop or a hyphen ("Colum." for Columbia, not "Wood" for Woodall)."""
+    theirs = set().union(*sides(record)) if sides(record) else set()
+    cut = {w.lower() for w in re.findall(r"([A-Za-z]{3,})[.-]", cited + ("." if len(cited) else ""))}
+    return same_case(cited, record) and all(any(a == b or (a in cut and len(a) >= 4 and b.startswith(a)) for a in side for b in theirs) for side in sides(cited))
+
+
 def digit_slip(a, b):
     """One digit changed, added or dropped, or two neighbours swapped."""
     a, b = str(a), str(b)
@@ -72,15 +80,15 @@ class Records:
         near = lambda c: not year or not c[3] or abs(c[3] - year) <= 1
         for c in self.vol.get((rep, vol), ()):
             ok = c[0] <= (f["page"] or 0) <= c[1]
-            if not ok and near(c) and same_case(name, c[2]):
+            if not ok and near(c) and surely_same(name, c[2]):
                 found.append((digit_slip(page, c[0]), "page", f"{c[2]}, {vol} {rep} {c[0]} ({c[3]})", f"{vol} {rep} {c[0]}"))
         for v, c in self.page.get((rep, page), ()):
-            if v != vol and near(c) and same_case(name, c[2]):
+            if v != vol and near(c) and surely_same(name, c[2]):
                 found.append((digit_slip(vol, v), "volume", f"{c[2]}, {v} {rep} {page} ({c[3]})", f"{v} {rep} {page}"))
         for fam in FAMILY:
             for r in fam if rep in fam else ():
                 for c in self.vol.get((r, vol), ()) if r != rep else ():
-                    if c[0] == page and near(c) and same_case(name, c[2]):
+                    if c[0] == page and near(c) and surely_same(name, c[2]):
                         found.append((True, "series", f"{c[2]}, {vol} {r} {page} ({c[3]})", f"{vol} {r} {page}"))
         return sorted(found, reverse=True)
 
@@ -153,7 +161,7 @@ def judge(f, records):
             return "text", f"one slip: {what}", evidence
     for text, other, year in f["others"]:
         m = re.match(r"(\d+)\s+(.+?)\s+(\d+)$", text)
-        if m and squash(text) not in squash(f["context"]) and same_case(name, other):
+        if m and squash(text) not in squash(f["context"]) and surely_same(name, other):
             v, r, p = int(m[1]), squash(m[2]), int(m[3])
             if (v == f["volume"]) + (p == f["page"]) + (r == squash(f["reporter"])) == 2 and (digit_slip(v, f["volume"]) or digit_slip(p, f["page"]) or r != squash(f["reporter"])):
                 return "text", "one slip: cited right elsewhere in the opinion", f"{other}, {text}"

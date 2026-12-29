@@ -44,15 +44,15 @@
   },
   "accusations": {
    "name": 156,
-   "text": 662,
-   "redline": 231
+   "text": 660,
+   "redline": 233
   },
   "accusation_rules": {
    "text: one slip: volume": 230,
    "text: series never printed": 191,
-   "text: one slip: page": 161,
+   "text: one slip: page": 159,
    "name: right page, name misspelled in the text": 141,
-   "redline: read by hand": 117,
+   "redline: read by hand": 119,
    "redline: the records have this case at this page": 95,
    "text: read by hand": 40,
    "text: series did not exist in the year cited": 20,
@@ -64,29 +64,29 @@
    "text: one slip: cited right elsewhere in the opinion": 1
   },
   "redline_errors": {
-   "k": 231,
+   "k": 233,
    "n": 655111,
-   "rate": 0.0003526120001037992,
+   "rate": 0.00035566491785361565,
    "ci95": [
-    0.0003086096605384571,
-    0.00040112665577746176
+    0.0003114661773158131,
+    0.0004043755325721654
    ],
    "ci95_by_opinion": [
     0.00030529177498164436,
-    0.0004029851429757705
+    0.0004075645196004952
    ]
   },
   "redline_errors_with_misspelled_names": {
-   "k": 387,
+   "k": 389,
    "n": 655111,
-   "rate": 0.0005907395845894818,
+   "rate": 0.0005937925023392982,
    "ci95": [
-    0.0005333576229769161,
-    0.0006526097604669379
+    0.000536258743650401,
+    0.0006558142554266566
    ],
    "ci95_by_opinion": [
     0.0005296812295931529,
-    0.0006579037750854436
+    0.00066095669283526
    ]
   },
   "why_sent_for_checking": {
@@ -135,8 +135,8 @@
     "V": 141651,
     "F": 197,
     "U": 1762,
-    "judged:redline": 33,
-    "judged:text": 120,
+    "judged:redline": 34,
+    "judged:text": 119,
     "judged:name": 44
    },
    "F.2d": {
@@ -195,8 +195,8 @@
     "V": 36621,
     "U": 115,
     "F": 83,
-    "judged:text": 41,
-    "judged:redline": 30,
+    "judged:text": 40,
+    "judged:redline": 31,
     "judged:name": 12
    },
    "S.W.3d": {

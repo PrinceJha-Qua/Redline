@@ -129,3 +129,6 @@ A missed mark is published as missed.
     of the first run are left out of the draw. Accusations of the second run are judged by the same rules.
 - **2026-12-29:** the draw of real filings asks for 900 cases instead of 300, because the first draw gave too few briefs.
   It was changed before Redline had been run on any of them.
+- **2026-12-29, after judging the first run:** a check of the judge itself found two accusations it had wrongly excused,
+  because "Wood" counted as the beginning of "Woodall" and "Johnson" of "John". A beginning now counts only where the text
+  cuts the word short. Both were read and count against Redline (231 errors became 233).
