@@ -89,6 +89,16 @@ squash = lambda s: re.sub(r"[\s.]", "", s).lower()
 letters = lambda s: re.sub(r"[^a-z]", "", s.lower())
 
 
+SHORT = [(r"\bCom(?:m(?:w|onw)?)?\.", "Commonwealth"), (r"\bN\. ?Y\.", "New York"), (r"\b(?:State|People|Commonwealth) of (?!the State)(?=[A-Z])", ""), (r"\bUnited States of America\b", "United States"),
+         (r",\s*(?:Ky|Mo|Tenn|Tex|Ark|Ga|Fla)\.?(?:\s*App\.?)?$", ""), (r"\bU\. ?S\.(?: A\.)?(?= v|$)", "United States"), (r"\bN\. ?L\. ?R\. ?B\.", "National Labor Relations Board")]
+
+
+def spelled_out(name):
+    for short, full in SHORT:
+        name = re.sub(short, full, name)
+    return name
+
+
 def last_name(name):
     """The case name nearest the citation, without a docket number, earlier history or a word that ran into it."""
     name = re.split(r",\s*(?:Nos?\.|\d+(?:st|nd|rd|d|th)? Cir)", name)[0]
@@ -102,7 +112,8 @@ def last_name(name):
 
 def at_the_page(f, records):
     """What the raw records print at the flagged citation itself, compared with the name in the text."""
-    for name in {f["name"] or f["short_name"], last_name(f["name"] or f["short_name"])}:
+    given = f["name"] or f["short_name"]
+    for name in dict.fromkeys((given, last_name(given), spelled_out(given), spelled_out(last_name(given)))):
         for c in records.vol.get((f["reporter"], f["volume"]), ()):
             if c[0] != f["page"]:
                 continue
@@ -129,6 +140,10 @@ def judge(f, records):
     if here := at_the_page(f, records):
         return here
     name = f["name"] or f["short_name"]
+    if re.search(r"\d+ [A-Z][\w. ]{0,14} \d+", name):
+        return "redline", "an earlier citation of the case was read as part of its name", f["reason"][:160]
+    if re.search(re.escape(f["citation"]) + r"\. ?c\.", f["context"]):
+        return "redline", "\"l. c.\" (loc. cit.) was read as page 1", f["reason"][:160]
     if not f["year"] and (y := re.search(re.escape(f["citation"]) + r"[^()\[\];]{0,40}[(\[][^()\[\]]{0,30}?\b(1[789]\d\d|20\d\d)[)\]]", f["context"])):
         f = {**f, "year": int(y[1])}  # New York writes the year in brackets
     for slip, what, evidence, where in records.one_slip(f):
@@ -142,6 +157,8 @@ def judge(f, records):
             v, r, p = int(m[1]), squash(m[2]), int(m[3])
             if (v == f["volume"]) + (p == f["page"]) + (r == squash(f["reporter"])) == 2 and (digit_slip(v, f["volume"]) or digit_slip(p, f["page"]) or r != squash(f["reporter"])):
                 return "text", "one slip: cited right elsewhere in the opinion", f"{other}, {text}"
+    if f["pin"] and len(str(f["pin"])) == len(str(f["page"])) and f["pin"] < f["page"] and not f["short"]:
+        return "text", "its own pin cite is before its first page", f"{f['citation']}, {f['pin']}"
     return "read", "", ""
 
 

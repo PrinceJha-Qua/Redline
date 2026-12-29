@@ -117,5 +117,8 @@ A missed mark is published as missed.
   page is right and the *name* is misspelled by the court or the scanner ("Smith v Cari, LLC" for *Smith v. Carl, LLC*).
   It is counted as its own group, and the result is given with and without it. A second automatic rule was added
   *against* Redline: when the raw records do have the named case at that page, it is a Redline error without a reading.
+- **2026-12-29, after the first 114 volumes:** three more automatic rules. Two count against Redline (an earlier citation of
+  the case read as part of its name; the old "l. c." read as page 1). One is evidence that the text is wrong: a pin cite
+  before the first page ("904 S.W.2d 388, 347-48").
 - **2026-12-29:** to save time, workers read a volume's lists once instead of once per question. One answer in 50 is
   asked again in Redline's own query, and any difference stops the run. The number compared is in the results.

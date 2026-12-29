@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import pool  # noqa: E402
 
-SEED, CASES, DOCS, PER_CASE = 20261229, 300, 12, 4
+SEED, CASES, DOCS, PER_CASE = 20261229, 900, 12, 4
 COURTS = {"cand": (350000, 440000), "nysd": (480000, 630000), "txsd": (1400000, 1950000), "ilnd": (340000, 470000),
           "flsd": (550000, 680000), "dcd": (200000, 285000), "mad": (200000, 280000), "cod": (180000, 240000),
           "wawd": (270000, 340000), "njd": (400000, 560000)}
