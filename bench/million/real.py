@@ -1,0 +1,128 @@
+"""Track 1: does Redline accuse citations that judges wrote? (docs/BENCHMARK_PROTOCOL.md)
+
+    python bench/million/real.py            # run, about 9 minutes at a time; run again to go on
+"""
+import collections
+import io
+import json
+import random
+import re
+import sys
+import time
+import urllib.request
+import zipfile
+from pathlib import Path
+
+sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).parents[1])]
+import pool  # noqa: E402
+
+BASE = "https://static.case.law"
+SEED, PER_PROVING, OTHERS = 20261229, 25, 225
+FRAME = pool.SCRATCH / "volumes.json"
+TUNED = pool.SCRATCH / "tuned.json"
+
+
+def get(url):
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "redline-bench/1"}), timeout=180) as r:
+                return r.read()
+        except Exception:
+            if attempt == 4:
+                raise
+            time.sleep(2 ** attempt)
+
+
+def registry():
+    return json.loads((pool.ROOT / "data" / "reporters_all.json").read_text())
+
+
+def proving():
+    """What eyecite calls each reporter where Redline proves fakes in the volumes of the Caselaw Access Project."""
+    return {r["slug"]: r["eyecite"] for r in registry() if r.get("proves")}
+
+
+def draw():
+    """The volumes to read, "slug~folder"."""
+    if not FRAME.exists():
+        FRAME.parent.mkdir(parents=True, exist_ok=True)
+        FRAME.write_bytes(get(f"{BASE}/VolumesMetadata.json"))
+    by = collections.defaultdict(set)
+    for v in json.loads(FRAME.read_text()):
+        if v.get("reporter_slug") and v.get("volume_folder"):
+            by[v["reporter_slug"]].add(v["volume_folder"])
+    rng, jobs = random.Random(SEED), []
+    for slug in sorted(proving()):
+        folders = sorted(by[slug])
+        jobs += [f"{slug}~{f}" for f in rng.sample(folders, min(PER_PROVING, len(folders)))]
+    rest = sorted(f"{s}~{f}" for s, fs in by.items() if s not in proving() for f in fs)
+    jobs += rng.sample(rest, OTHERS)
+    rng.shuffle(jobs)  # so a part of the run is itself a random sample
+    return jobs
+
+
+def tuned():
+    """Opinions the earlier samples used while Redline's rules were being written."""
+    if not TUNED.exists():
+        import false_alarms as fa
+        seen = [list(c[:3]) for seed in (20261117, 20261118) for c in fa.pick_seed(seed)]
+        fa.SAMPLE = {"f2d": 200}
+        seen += [list(c[:3]) for c in fa.pick_seed(20261129)]
+        TUNED.write_text(json.dumps(seen))
+    return {tuple(x) for x in json.loads(TUNED.read_text())}
+
+
+def why(r):
+    """A short code for the reason a citation was sent for checking."""
+    if r["verdict"] != "UNVERIFIABLE":
+        return ""
+    s = r["reason"]
+    for start, code in (("Courts cite a case starting", "courts_cite_page"), ("Redline has no page map", "volume_not_held"),
+                        ("No case in Redline's data begins", "gap_in_map")):
+        if s.startswith(start):
+            return code
+    for part, code in (("disagrees with how courts cite", "volume_not_trusted"), ("Without a case name", "no_name"),
+                       ("it may be a short name", "short_name"), ("is the last page of", "shared_page"),
+                       ("short order", "order_page"), ("after the last opinion", "after_last"),
+                       ("parallel Supreme Court citation", "parallel"), ("parallel citation of", "parallel_differs")):
+        if part in s:
+            return code
+    return r.get("reason_code") or "other"
+
+
+def check_volume(store, job):
+    from redline.verify import check
+    slug, folder = job.split("~")
+    skip = {n for s, f, n in _tuned if s == slug and f == folder}
+    z = zipfile.ZipFile(io.BytesIO(get(f"{BASE}/{slug}/{folder}.zip")))
+    out, n = [], 0
+    for name in sorted(x for x in z.namelist() if re.search(r"(^|/)json/[^/]+\.json$", x)):
+        stem = Path(name).stem
+        if stem in skip:
+            continue
+        case = json.loads(z.read(name))
+        text = "\n\n".join(o.get("text") or "" for o in (case.get("casebody") or {}).get("opinions") or [])
+        if not text.strip():
+            continue
+        cites = check(store, text)["citations"]
+        if not cites:
+            continue
+        rows, flags = [], []
+        for c in cites:
+            rows.append([c["reporter"], c["volume"], c["page"], c["verdict"][0], why(c), int(c["short"]), c["status"] or ""])
+            if c["verdict"] == "FABRICATED":
+                a, b = c["span"]
+                same = [[o["text"], o["name"], o["year"]] for o in cites if o is not c and not o["short"]
+                        and o["volume"] and o["page"] and o["reporter"]]
+                flags.append({"citation": c["text"], "reporter": c["reporter"], "volume": c["volume"], "page": c["page"],
+                              "year": c["year"], "name": c["name"], "short_name": c["short_name"], "short": c["short"],
+                              "pin": c["pin"], "problem": c["problem"], "reason": c["reason"],
+                              "context": " ".join(text[max(0, a - 220):b + 120].split()), "others": same})
+        n += len(rows)
+        out.append({"id": stem, "name": case.get("name_abbreviation"), "date": case.get("decision_date"), "rows": rows, "flags": flags})
+    return {"n": n, "job": job, "opinions": out}
+
+
+if __name__ == "__main__":
+    _tuned = tuned()
+    pool.run("real", draw(), check_volume, workers=5)

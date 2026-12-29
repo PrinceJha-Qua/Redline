@@ -1,0 +1,90 @@
+# The rules of the million-citation benchmark
+
+Written and pushed **before** the first run, so the samples, the scoring and the pass marks cannot be fitted to the
+results. The commit that adds this file is the proof of the date. Later changes are listed at the end, never made
+silently.
+
+**Engine under test, first run:** commit `b4e5412`, with the all-cases store of December 23, 2026
+(`redline-us-all-hybrid.tar.gz`). No rule in `redline/` may be changed between this commit and the first run. Later
+engines are run on the same samples and published *next to* the first run, not in place of it.
+
+## Two questions, never mixed
+
+1. **Does Redline accuse real citations?** Asked on citations judges wrote, in published opinions.
+2. **Does Redline let fakes through?** Asked on fakes planted by us, because nobody has a million labelled real ones.
+
+Planted fakes show how Redline behaves on known errors. They do not show how often a flag in a lawyer's brief is right.
+That is a third question, answered on real filings Redline has never seen, with a far smaller sample, and always
+reported on its own.
+
+## Words
+
+| Word | Meaning |
+|---|---|
+| **Proved fake** | Redline says FABRICATED and names the real case on that page. An accusation. |
+| **Sent for checking** | Redline says UNVERIFIABLE: "check this by hand". Not an accusation and not an approval. |
+| **Passed as real** | Redline says VERIFIED. For a planted fake, this is the failure that hurts. |
+| **Stopped** | Proved fake or sent for checking. Always shown split into its two parts, and next to the share of *real* citations that are also sent for checking: a tool that sent everything for checking would score 100% here. |
+
+## Track 1: citations judges wrote
+
+- **Frame:** every volume of the Caselaw Access Project (`VolumesMetadata.json`).
+- **Draw:** seed `20261229`. 25 volumes from each of the 11 reporters in that project where Redline proves fakes, and
+  225 volumes from all its other reporters together, each volume equally likely. Whole volumes, every opinion in them.
+- **Left out:** the opinions of the earlier tuning and hold-out samples of `bench/false_alarms.py` (F.3d, U.S., F.2d).
+  The smaller per-reporter samples used before cannot be excluded by id here, so a small share of opinions may have
+  been seen before.
+- **Counted:** every case citation Redline reads in the text, full and short forms. Repeats count, because each is a
+  chance to be wrong; the number of different citations is given too.
+- **Each FABRICATED verdict is judged**, and is a **court or scanning error** only with evidence:
+  1. the same parties, within a year, are in the raw court records at a citation that differs in one thing only (the
+     volume, the page or the series); or
+  2. the same opinion cites the same case elsewhere at a citation that differs in one thing only; or
+  3. the series was never printed, or did not exist in the year cited; or
+  4. a reading by hand, with the evidence written down.
+
+  Anything else is a **Redline error**. A flag nobody can settle counts as a Redline error.
+- **Known leak, disclosed:** Redline protects pages that two or more courts cite as the start of a case although the
+  data has none there. That list was built from these same opinions. The number of verdicts it decided is reported, and
+  opinions since 2020, which it never saw, are tested apart (Track 1b, when the coverage data is ready).
+
+## Track 2: planted fakes
+
+- **Source:** the raw court records of the same 11 reporters, with no model anywhere. Seed `20261229`.
+- **15,000 of each kind for each reporter**, or as many as the reporter allows:
+
+| Kind | What is changed |
+|---|---|
+| `wrong_page` | right name and volume, a page of another case |
+| `wrong_volume` | right name and page, a volume up to 15 away |
+| `digit_typo` | right name and volume, one digit of the page changed |
+| `swapped_name` | a real citation under the name of another real case |
+| `invented_name` | a real citation under a made-up name (*Mata v. Avianca*) |
+| `invented_case` | a made-up name at a random page of a random volume |
+| `phantom_series` | a series never printed ("512 F.5th 100") |
+
+- **A fake is used only if it is one:** no case covering that page shares a distinctive word with the name cited.
+- **The headline is the plain average over kinds and reporters.** Every kind and reporter is published, worst included.
+- **Controls:** 5,000 citations per reporter copied from the records unchanged, and 5,000 with only the year wrong.
+  These must verify. They are controls, not evidence for question 1: the store was built from the same records.
+
+## Statistics
+
+- 95% intervals. For Track 1 the opinion is the unit (bootstrap over opinions), because citations in one opinion are
+  not independent. With no errors, the upper limit is the rule of three on *opinions* and on *citations*, both given.
+- For Track 2, Clopper-Pearson.
+- No result is dropped. A job that fails is rerun; the count that never succeeded is published.
+
+## Pass marks, set in advance
+
+| | Mark |
+|---|---|
+| Real citations wrongly called fake, of those to reporters where Redline proves fakes | below 1 in 10,000 |
+| Planted fakes passed as real | below 2% |
+| Planted fakes proved fake | above 80% |
+
+A missed mark is published as missed.
+
+## Changes after the first commit
+
+None.
