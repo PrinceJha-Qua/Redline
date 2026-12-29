@@ -14,6 +14,7 @@ law, and the overruling that came later (Loper Bright, 2024) is reported in `lat
            Planned Parenthood v. Casey once, and does not rest on it.
 """
 import gzip
+import hashlib
 import json
 import re
 from functools import lru_cache
@@ -28,6 +29,11 @@ GROUNDS = {"": "", "part": " in part", "other": " on other grounds"}
 def treatments():
     """What later opinions say was done to each case: {case id: [row]}, the best attested first."""
     return json.loads(gzip.decompress(TREATMENTS.read_bytes())) if TREATMENTS.exists() else {}
+
+
+def treatments_digest():
+    """Which edition of that data answered: a proof record names it (record.engine)."""
+    return hashlib.sha256(TREATMENTS.read_bytes()).hexdigest() if TREATMENTS.exists() else ""
 
 
 def _said(case_id):

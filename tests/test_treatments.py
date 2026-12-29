@@ -45,6 +45,7 @@ def test_a_statement_is_tied_to_both_cases(text, expected):
     "The State asks that we overrule Jackson v. State, 276 Ga. 408 (2003).",
     "We are bound by prior decisions unless or until we overrule them. United States v. Jordan, 635 F.3d 1181 (11th Cir. 2011).",
     "We overrule Martin’s fifth proposition of law on the authority of State v. Belton, 149 Ohio St.3d 165 (2016).",
+    "We must overrule Bailies v. City Council of Des Moines, 127 Iowa 124, 102 N.W. 813, if they are to prevail.",
     "We overrule appellant’s sole issue. See Jackson v. Denno, 378 U.S. 368 (1964).",
     "Auer v. Robbins, 519 U.S. 452, 117 S.Ct. 905 (1997), should be overruled.",
     "Jackson v. State, 276 Ga. 408 (2003), was not overruled by Smith v. State, 280 Ga. 1 (2005).",
@@ -73,6 +74,10 @@ def case(court, id=None, year=1990):
     ("9th Cir.", "9th Cir.", True), ("Fed.Cir.", "Fed. Cir.", True), ("9th Cir.", "D. Haw.", True), ("D. Haw.", "9th Cir.", False),
     ("Tex. Crim. App.", "Tenn. Crim. App.", False), ("Cal.", "Cal. Ct. App.", True), ("Cal.", "9th Cir.", True),
     ("9th Cir.", "Cal. Ct. App.", False), ("9th Cir.", "B.A.P. 9th Cir.", True), ("Fed. Cir.", "Ct. Cl.", True), ("", "Cal.", None),
+    ("Cal. Dist. Ct. App.", "Cal.", False), ("Ind. App.", "Ind.", False), ("Ky.", "Ky. Ct. App.", True), ("Tex. App.", "Tex. App.", True),
+    ("3d Cir.", "D.N.J.", True), ("N.J. Super. Ct. App. Div.", "Mercer Cty. Dist. Ct.", True), ("Montgomery Cty. C.P.", "Pa.", None),
+    ("Tex. Crim. App.", "Tex. App.", True), ("Va.", "W. Va.", False), ("Cal.", "N.D. Cal.", True),
+    ("S.D.", "S.D.", True), ("8th Cir.", "S.D.", False), ("Cal. Ct. App.", "9th Cir.", False),
 ])
 def test_only_a_court_with_the_power_can_overrule(by, of, expected):
     assert t.could_overrule(case(by), case(of)) is expected

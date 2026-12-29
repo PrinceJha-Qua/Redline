@@ -46,6 +46,8 @@ MISTAKEN = {
     ("US:395:752", "US:556:332"),   # and Arizona v. Gant applied Chimel; it was Belton that it limited
     ("US:463:277", "US:501:957"),   # Solem v. Helm: only two justices in Harmelin would have overruled it
     ("US:443:307", "US:513:298"),   # Jackson v. Virginia: Schlup v. Delo set a different test for a different claim
+    ("US:453:454", "US:564:229"),   # New York v. Belton: limited by Arizona v. Gant, as Davis v. United States recounts
+    ("US:422:332", "US:432:173"),   # Hicks v. Miranda: Mandel v. Bradley explained its rule on summary affirmances
     ("US:409:205", "US:562:170"),   # Trafficante: Thompson v. North American Stainless declined to extend its dictum
     ("US:555:122", "US:576:591"),   # Chambers v. United States: Johnson overruled James and Sykes
 }
@@ -240,7 +242,10 @@ class _Passage:
                 continue
             stop = re.search(r"(?:[a-z]{2}|[\])])\.(?= [A-Z]|$)", t[c["span"][1]:])
             end = c["span"][1] + (stop.end() if stop else 80)
-            part = _PART.search(t[m.start():end]) or re.search(r"(?:to the extent|insofar)[^.;]*$", t[max(0, m.start() - 160):m.start()])
+            part = _PART.search(t[m.start():end]) or re.search(r"(?:to the extent|insofar)[^.;]*$", t[max(0, m.start() - 160):m.start()],
+                                                                re.I)
+            if "must" in m.group(0) and re.search(r"\bif\b|\bin order\b|\bbefore\b", t[m.end():end]):
+                continue   # "we must overrule Bailies v. Des Moines if they are to prevail"
             yield {"form": "we", "verb": m["verb"].lower(), "q": "in part" if part else "", "how": "here", "of": [c], "by": None,
                    "said": t[self._sentence(m.start()):end]}
 
@@ -310,8 +315,8 @@ def find(work):
 _STATE = re.compile(
     r"^(?:Tex|Cal|N\.Y|Fla|Ill|Ohio|Pa|Mich|N\.J|Ga|Va|N\.C|Mass|Wash|Ind|Mo|Tenn|Wis|Md|Minn|Colo|Ala|S\.C|La|Ky|Or|Okla|Conn|"
     r"Iowa|Miss|Ark|Kan|Utah|Nev|N\.M|W\. ?Va|Neb|Idaho|Haw|Me|N\.H|R\.I|Mont|Del|S\.D|N\.D|Alaska|Vt|Wyo|Ariz|D\.C|P\.R|Guam)\b")
-_TRIAL = re.compile(r"[NSEWMC]\.D\.|^D\. |Bankr|B\.A\.P|Fed\. Cl|Cl\. Ct|Int'l|C\.I\.T|T\.C|Tax|D\.C")
-_FEDERAL = re.compile(r"Cir\.|[NSEWMC]\.D\.|^D\. |Bankr|Fed\. Cl|T\.C")
+_TRIAL = re.compile(r"[NSEWMC]\.D\. ?[A-Z]|^D\. ?[A-Z]|Bankr|B\.A\.P|Fed\. Cl|Cl\. Ct|Int'l|C\.I\.T|T\.C|Tax|D\.C")
+_FEDERAL = re.compile(r"Cir\.|[NSEWMC]\.D\. ?[A-Z]|^D\. ?(?!C\.$)[A-Z]|Bankr|Fed\. Cl|T\.C")
 _UNDER_FED_CIR = re.compile(r"Ct\. Cl|C\.C\.P\.A|CCPA|Vet\.|Fed\. Cl|Cl\. Ct|C\.I\.T|[NSEWMC]\.D|^D\. ")
 _MONTH = re.compile(r"(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)\w*\.? *\d*.*$")
 _BY_LAW = re.compile(r"statute|recogni[sz]ed|stated in|noted in|superseded|\bact\b|amend|legislat|constitutional")
@@ -323,8 +328,17 @@ def _court(name):
 
 
 def _state(court):
-    m = _STATE.match(court)
+    m = not _FEDERAL.search(court) and _STATE.match(court)   # "N.D. Cal." is not North Dakota
     return re.sub(r"\W", "", m.group(0)) if m else None
+
+
+def _rank(court, year):
+    """2 for a State's highest court, 1 for the court of appeals below it, 0 for a trial court."""
+    if not re.search(r"[A-Za-z]", _STATE.sub("", court)):
+        return 2
+    if re.search(r"Err", court) or re.match(r"(?:Tex|Okla)\. Crim", court) or (court == "Ky. Ct. App." and year < 1976):
+        return 2
+    return 1 if re.search(r"App|Super|Commw|Gen\. Term", court) and not re.search(r"^Del\.", court) else 0
 
 
 def could_overrule(by, of):
@@ -344,9 +358,12 @@ def could_overrule(by, of):
         if b == "Fed. Cir.":
             return bool(_UNDER_FED_CIR.search(o))
         return "Cir." in b and (o.startswith("B.A.P") or "Cir." not in o and bool(_TRIAL.search(o)))
-    if not _state(b):
-        return None
-    return _state(b) == _state(o) if _state(o) else True   # a State's court on its own law, read earlier by a federal one
+    if not _state(b) or not _state(o):
+        # A State's highest court on its own law, read earlier by a federal court.
+        if not _state(b):
+            return None
+        return "Cty." in o or _rank(b, by["year"]) == 2 and bool("Cir." in o or _TRIAL.search(o))
+    return _state(b) == _state(o) and _rank(b, by["year"]) >= _rank(o, of["year"])
 
 
 def _between(f):
@@ -447,7 +464,9 @@ def _overruler(f, look):
             or _EARLIER.search(b["name"]) or re.search(r",? \d+ \d*$", b["name"]) \
             or not re.search(r" v\. |In re|Ex parte|Matter of|State|Estate", b["name"]):
         return None
-    return {"id": None, "name": b["name"], "cite": b["text"], "court": b["court"], "year": year}
+    name = re.sub(r",?\s*[—–-]+\s*U\. ?S\.?.*$", "", b["name"])   # "Jones v. Bock, — U.S. —" before a page was printed
+    court = "U.S." if b["reporter"] in ("U.S.", "S. Ct.", "S.Ct.", "L. Ed.", "L.Ed.", "L. Ed. 2d", "L.Ed.2d") else b["court"]
+    return {"id": None, "name": name, "cite": b["text"], "court": court, "year": year}
 
 
 def shorten(said):
