@@ -139,3 +139,36 @@ def test_a_disapproved_case_is_a_caution_not_an_overruling(monkeypatch):
     monkeypatch.setattr(status, "treatments", lambda: {"F3d:925:1291": [row]})
     c = status.status_of(service.store(), {"id": "F3d:925:1291"})
     assert c["status"] == "caution" and c["reason"].startswith("Disapproved by Holy Cross v. Wolf")
+
+
+@pytest.fixture(scope="module")
+def look(tmp_path_factory):
+    return t._Lookup(tmp_path_factory.mktemp("seen") / "seen.json")
+
+
+AUBURN = "City of Auburn v. Qwest Corp., 260 F.3d 1160 (9th Cir. 2001), overruled on other grounds by "
+
+
+def test_an_overruler_named_in_short_form_is_found_by_its_name_and_page(look):
+    out, why = t.gather(finds(AUBURN + "Sprint Telephony, 543 F.3d at 578."), look)
+    assert out["F3d:260:1160"][0][:3] == ["F3d:543:571", "Sprint Telephony PCS, L.P. v. County of San Diego", "543 F.3d 571"]
+    assert t.gather(finds(AUBURN + "Twombly, 543 F.3d at 578."), look)[0] == {}
+
+
+def test_one_opinion_alone_does_not_overrule_a_supreme_court_case(look):
+    text = "Preiser v. Rodriguez, 411 U.S. 475 (1973), overruled on other grounds by Heck v. Humphrey, 512 U.S. 477 (1994)."
+    (f,) = finds(text)
+    another = {**f, "src": ["x~2~3", *f["src"][1:]]}
+    assert t.gather([f], look)[0] == {} and list(t.gather([f, another], look)[0]) == ["US:411:475"]
+
+
+def test_a_claim_checked_by_hand_and_wrong_is_left_out(look):
+    (f,) = finds("Solem v. Helm, 463 U.S. 277 (1983), overruled by Harmelin v. Michigan, 501 U.S. 957 (1991).")
+    out, why = t.gather([f, {**f, "src": ["x~2~3", *f["src"][1:]]}], look)
+    assert out == {} and why["checked by hand and wrong"] == 2
+
+
+def test_a_newer_case_cannot_be_overruled_by_an_older_one(look):
+    out, why = t.gather(finds("Sprint Telephony PCS, L.P. v. County of San Diego, 543 F.3d 571 (9th Cir. 2008), overruled by "
+                              "City of Auburn v. Qwest Corp., 260 F.3d 1160 (9th Cir. 2001)."), look)
+    assert out == {} and why["the years do not fit"] == 1

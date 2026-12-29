@@ -5,7 +5,7 @@ import re
 from . import agent, certificate, record
 from .opinions import Shelf
 from .quotes import check_quotes
-from .status import listed, status_of
+from .status import listed, status_of, treatments
 from .store import Store, research_store_path
 from .verify import check, coverage, listed_volumes, page_map, store_shape, volume_shape
 
@@ -239,6 +239,7 @@ def get_coverage():
     meta = s.query("MATCH (m:Meta) RETURN m AS meta")[0]["meta"]
     return {"engine": "Relate", "store": str(s.path), "hosted": os.getenv("REDLINE_HOSTED") == "1", "pack": meta["pack"], "built": meta["built"],
             "cases": meta["cases"], "citations": meta["citations"], "overrulings": meta["overrulings"],
+            "treated": len(treatments()),   # cases that later opinions call overruled, abrogated or disapproved
             "volumes": meta.get("volumes"),
             "opinion_texts": shelf().count(),
             "reporters": list(coverage(s).values()), "sources": meta["sources"],

@@ -7,6 +7,7 @@ script reads every volume of the Caselaw Access Project for both, and keeps a se
 - the case overruled is one Redline verifies, by name, volume and page;
 - the overruling case is named, is not older, and its court could overrule the other (its own court, a higher court
   of the same State, a circuit over its district courts, the Supreme Court over anyone);
+- at least two opinions say it, when the case is the Supreme Court's, unless the Supreme Court says it itself;
 - it is a statement, not a wish: "should be overruled" and "until we overrule" are left out, and so are dissents that
   announce an overruling.
 
@@ -16,7 +17,8 @@ script reads every volume of the Caselaw Access Project for both, and keeps a se
     python -m ingest.treatments find WORK     take the sentences apart (about 40 minutes on two cores)
     python -m ingest.treatments tie WORK      check both cases against the store, write data/treatments.json.gz
 
-`tie` needs the store with every reporter: REDLINE_STORE=data/packs/redline-us-all-hybrid.
+`tie` needs the store with every reporter: REDLINE_STORE=data/packs/redline-us-all-hybrid. `tie WORK volumes.txt out.json.gz`
+leaves the listed volumes unread, for a test on opinions the data was not built from.
 """
 import concurrent.futures as cf
 import gzip
@@ -38,7 +40,15 @@ LONGEST = 430   # characters of a court's sentence kept
 PER_CASE = 4    # overrulings kept for one case
 
 # Said by a court, checked by hand, and wrong or disputed: (case, the case said to have overruled it).
-MISTAKEN = set()
+MISTAKEN = {
+    ("US:383:301", "US:570:529"),   # South Carolina v. Katzenbach: Shelby County struck a later coverage formula
+    ("US:395:752", "US:564:229"),   # Chimel v. California: Davis v. United States is about the exclusionary rule
+    ("US:395:752", "US:556:332"),   # and Arizona v. Gant applied Chimel; it was Belton that it limited
+    ("US:463:277", "US:501:957"),   # Solem v. Helm: only two justices in Harmelin would have overruled it
+    ("US:443:307", "US:513:298"),   # Jackson v. Virginia: Schlup v. Delo set a different test for a different claim
+    ("US:409:205", "US:562:170"),   # Trafficante: Thompson v. North American Stainless declined to extend its dictum
+    ("US:555:122", "US:576:591"),   # Chambers v. United States: Johnson overruled James and Sykes
+}
 
 # ---- scan: the passages that speak of overruling -------------------------------------------------------------------
 _SAYS = re.compile(r"[Oo]verrul|OVERRUL|[Aa]brogat|ABROGAT|[Dd]isapprov|[Ss]uperseded by|no longer good law")
@@ -133,6 +143,7 @@ _WE = re.compile(rf"\b[Ww]e(?:,? (?:{_NOW}|must|do|further|similarly|consequentl
                  r"(?P<verb>overrule|abrogate|disapprove(?: of)?)\b")
 _IS = re.compile(rf"^(?P<gap>[^;“\"]{{0,90}}?)\b(?P<be>is|are|was|were|must be)(?: (?:{_NOW}))* "
                  r"(?P<verb>overruled|abrogated|disapproved)\b(?P<rest>[^.;]{0,160})")
+_TOLD = re.compile(r"\b(?:is|are|was|were|be)\b[^.;]{0,40}(?:overruled|abrogated|disapproved)")
 # Between "we overrule" and the case, only words like these: "our prior decision in".
 _GAP = re.compile(
     r"^[\s,(\[]*(?:(?:the|our|this|that|both|its|own|parts?|portion|of|in|those|these|courts?|court[’']s|Courts?|Court[’']s|"
@@ -270,8 +281,8 @@ class _Passage:
 def finds(opinion):
     """Every statement in one opinion's passages that a case was overruled, abrogated or disapproved."""
     for kind, text in opinion["p"]:
-        if not re.search(r"(?i:overrul|abrogat|disapprov)", text):
-            continue
+        if not (_HISTORY.search(text) or _WE.search(text) or _TOLD.search(text)):
+            continue   # reading the citations is the slow part
         p = _Passage(text)
         told = list(p.histories())
         if not re.search(r"dissent|concur|counsel", kind or "", re.I):
@@ -283,8 +294,10 @@ def finds(opinion):
 
 def _find_one(job):
     raw, _, out = job
-    out.write_text(json.dumps([f for o in json.loads(gzip.decompress(raw.read_bytes())) for f in finds(o)],
+    tmp = out.with_suffix(".tmp")
+    tmp.write_text(json.dumps([f for o in json.loads(gzip.decompress(raw.read_bytes())) for f in finds(o)],
                               ensure_ascii=False), encoding="utf-8")
+    tmp.rename(out)
 
 
 def find(work):
@@ -382,14 +395,31 @@ class _Lookup:
 
     def __call__(self, cite):
         from redline.verify import verify
-        if cite.get("short") or cite["reporter"] in ("WL", "LEXIS"):
+        if cite["reporter"] in ("WL", "LEXIS"):
             return None
+        if cite.get("short"):
+            return self.short(cite)
         key = _key(cite)
         if key not in self.seen:
             v = verify(self.store, dict(cite))
             self.seen[key] = [v["verdict"], v.get("case") and {k: v["case"][k] for k in ("id", "name", "cite", "court", "year")}]
         verdict, case = self.seen[key]
         return case if verdict == "VERIFIED" else None
+
+    def short(self, cite):
+        """ "Killinger, 542 F.3d at 784": the case of that name in the volume, when page 784 is in it and no other fits."""
+        from redline.verify import _named_in_volume_pages, page_map, reporter_prefixes
+        word, prefix = (cite["short_name"] or "").lower().strip(), reporter_prefixes(self.store).get(cite["reporter"])
+        if not cite["pin"] or len(word) < 4 or not prefix or not isinstance(cite["volume"], int):
+            return None
+        key = f"{prefix}:{cite['volume']}"
+        at = f"{key} at {cite['pin']} {word}"
+        if at not in self.seen:
+            fits = {c["cite"] for c in _named_in_volume_pages(self.store, key, word)
+                    if c["first_page"] <= cite["pin"] <= (c["last_page"] or 0)}
+            case = next((c for c in page_map(self.store, key, cite["pin"])["on"] if c["cite"] in fits), None) if len(fits) == 1 else None
+            self.seen[at] = ["VERIFIED", {k: case[k] for k in ("id", "name", "cite", "court", "year")}] if case else ["", None]
+        return self.seen[at][1]
 
     def first(self, cites):
         return next((case for c in cites if (case := self(c))), None)
@@ -478,20 +508,29 @@ def gather(statements, look):
             why["kept"] += 1
     out = {}
     for case_id, overrulings in sorted(cases.items()):
+        if case_id.startswith("US:"):   # one court's slip about a Supreme Court case would reach thousands of briefs
+            overrulings = {k: s for k, s in overrulings.items()
+                           if len({x["src"][0] for x in s}) > 1 or s[0]["src"][3] == "U.S."}
+            if not overrulings:
+                why["one opinion alone on a Supreme Court case"] += 1
+                continue
         rows = [row(s) for s in overrulings.values()]
         out[case_id] = sorted(rows, key=lambda r: (r[5] == "disapproved", bool(r[6]), -r[7], r[2]))[:PER_CASE]
     return out, why
 
 
-def tie(work):
+def tie(work, without=None, out_file=OUT):
+    """`without`: a file of volumes ("f3d~543", one a line) to leave unread, to test on opinions the data was not built from."""
+    held_out = set(Path(without).read_text().split()) if without else set()
     look = _Lookup(work / "seen.json")
-    out, why = gather((f for p in sorted((work / "found").glob("*.json")) for f in json.loads(p.read_text(encoding="utf-8"))), look)
+    files = [p for p in sorted((work / "found").glob("*.json")) if p.stem not in held_out]
+    out, why = gather((f for p in files for f in json.loads(p.read_text(encoding="utf-8"))), look)
     look.save()
-    OUT.write_bytes(gzip.compress(json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0))
-    print(f"{len(out):,} cases, {OUT.stat().st_size >> 10:,} KB")
+    Path(out_file).write_bytes(gzip.compress(json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0))
+    print(f"{len(out):,} cases from {len(files):,} volumes, {Path(out_file).stat().st_size >> 10:,} KB")
     print(Counter((rows[0][5], rows[0][6]) for rows in out.values()).most_common())
     print(why.most_common())
 
 
 if __name__ == "__main__":
-    {"scan": scan, "find": find, "tie": tie}[sys.argv[1]](Path(sys.argv[2]))
+    {"scan": scan, "find": find, "tie": tie}[sys.argv[1]](Path(sys.argv[2]), *sys.argv[3:])
