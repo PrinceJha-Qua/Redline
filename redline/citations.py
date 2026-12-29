@@ -334,6 +334,10 @@ def without_history(name):
     return _EARLIER_CITE.sub("", name)
 
 
+# "J.D. v. Azar, 925 F.3d 1291 Ashcroft v. Iqbal": nothing stands between one citation and the next name.
+_RUN_ON = re.compile(r",\s\d+\s[A-Z][\w.' ]{0,20}?\s\d+(?:,\s[\d\-–]+)*\s(?=[A-Z][^,;]*\sv\.?\s)")
+
+
 def _cited_name(text, cite, start, paragraph=0):
     """The words before the citation, back to the previous citation boundary. `paragraph` is where the paragraph (or the
     page of a PDF) begins: a name may run over that, but nothing before a whole name is part of it."""
@@ -352,6 +356,8 @@ def _cited_name(text, cite, start, paragraph=0):
     joined = list(re.finditer(r"\d[\d\-–]*\)?,?\s+(?:and|or)\s+", window))
     if joined:  # "Brown, 334 F.3d 1161, and United States v. Turner": the name starts after "and"
         window = window[joined[-1].end():]
+    if run_on := list(_RUN_ON.finditer(window)):
+        window = window[run_on[-1].end():]
     at = max(window.rfind(" v. "), window.rfind(" v "))
     if at < 0:
         m = re.search(r"\b(?:In re|Ex parte|Matter of|In the Matter of)\s.*$", window)

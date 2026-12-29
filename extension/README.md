@@ -4,7 +4,7 @@ Marks US case citations on any web page with Redline verdicts:
 
 - **Red underline**: `FABRICATED`
 - **Amber wavy underline**: `VERIFIED` (`caution` or `overruled`)
-- **Green underline**: `VERIFIED` (`good law`)
+- **Green underline**: `VERIFIED`, with no overruling found
 - **Grey dotted underline**: `UNVERIFIABLE`
 
 Hover any marked citation for a card showing the verdict, full reason, and **Open in Redline**.

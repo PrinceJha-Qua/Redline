@@ -31,7 +31,7 @@ mcp.settings.streamable_http_path = "/"
 @mcp.tool()
 def check_citations(text: str, as_of: str | int | None = None) -> dict:
     """Check every case citation in `text`. Returns a verdict per citation (VERIFIED, FABRICATED,
-    UNVERIFIABLE), its status (good law, caution, overruled), the reason, what it stands on, and for a
+    UNVERIFIABLE), its status ("good law" means only that no overruling is in the data; caution; overruled), the reason, what it stands on, and for a
     fabricated citation the real cases with that name (`suggestions`). `as_of` (a year or date, such as
     the filing date) asks whether each case was good law then.
 

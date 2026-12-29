@@ -21,6 +21,7 @@
   }
   const VERDICT_CHIP = { FABRICATED: "v-fab", VERIFIED: "v-ok", UNVERIFIABLE: "v-unk" };
   const STATUS_CHIP = { overruled: "s-ovr", "overruled in part": "s-ovr", caution: "s-cau", "good law": "s-good" };
+  const said = (s) => (s === "good law" ? "no overruling found" : s);  // the data cannot promise more than that
   const QUOTE = {  // how each answer about a quotation looks: [colour class, chip class, words]
     MATCHES: ["ok", "v-ok", "quote matches"], ALTERED: ["fab", "v-fab", "quote altered"], WRONG_CASE: ["fab", "v-fab", "quote from another case"],
     NOT_FOUND: ["fab", "v-fab", "quote not found"], NOT_CHECKED: ["unk", "v-unk", "quote not checked"] };
@@ -138,7 +139,7 @@
     list.innerHTML = result.citations.map((c, i) => `
       <li><button class="item ${kind(c)}" data-i="${i}" type="button">
         <span class="item-top">${chip(VERDICT_CHIP[c.verdict], c.verdict.toLowerCase())}
-          ${c.status ? chip(STATUS_CHIP[c.status] || "v-ok", c.status) : ""}
+          ${c.status ? chip(STATUS_CHIP[c.status] || "v-ok", said(c.status)) : ""}
           <span class="item-cite">${esc(c.text)}</span></span>
         ${c.name ? `<span class="item-name">${esc(c.name)}</span>` : ""}
         <span class="item-reason">${esc(c.reason)}</span>
@@ -218,7 +219,7 @@
   function showDetail(c) {
     const parts = [];
     parts.push(`<div class="item-top">${chip(VERDICT_CHIP[c.verdict], c.verdict.toLowerCase())}
-      ${c.status ? chip(STATUS_CHIP[c.status] || "v-ok", c.status) : ""}<span class="item-cite">${esc(c.text)}</span></div>`);
+      ${c.status ? chip(STATUS_CHIP[c.status] || "v-ok", said(c.status)) : ""}<span class="item-cite">${esc(c.text)}</span></div>`);
     if (c.page_case) parts.push(`<div class="k">What is really on that page</div><div id="page-strip">${c.page_map ? proof.strip(c.page_map, c.page) : ""}</div>`);
     parts.push(`<p class="reason">${esc(c.reason)}</p>`);
     if (c.page_case && proof.link(c.page_case)) parts.push(`<p class="source"><a href="${esc(proof.link(c.page_case))}" target="_blank" rel="noopener">Read ${esc(c.page_case.name)} on CourtListener ↗</a></p>`);
@@ -428,7 +429,7 @@
       summary.innerHTML = chip("v-ok", `${d.authorities.length} authorities`) +
         (d.circuit_opinions.length ? chip("v-unk", `${d.circuit_opinions.length} ${d.circuit} opinions`) : "");
       const auth = d.authorities.map((a) => `<li class="auth"><div class="item-top">
-          ${chip(STATUS_CHIP[a.status] || "v-ok", a.status)}<span class="item-cite">${esc(a.case.cite)}</span></div>
+          ${chip(STATUS_CHIP[a.status] || "v-ok", said(a.status))}<span class="item-cite">${esc(a.case.cite)}</span></div>
           <span class="item-name">${esc(a.case.name)} (${esc(a.case.year)})</span>
           ${a.described_as.map((x) => `<span class="paren">“${esc(unq(x.parenthetical))}”</span>
             <span class="by">${esc(x.by.court)}, ${esc(x.by.name)}, ${esc(x.by.cite)} (${esc(x.by.year)})</span>`).join("")}
@@ -493,7 +494,9 @@
     name.textContent = f.name;
     const good = OK.test(f.name);
     go.disabled = !good || form.classList.contains("up-off");
-    if (!good) hint.textContent = "Redline reads .docx, .md and .txt files.";
+    if (!good) hint.innerHTML = /\.pdf$/i.test(f.name)
+      ? 'A PDF cannot be marked up. Make a <a href="/certificate">certificate</a> or check its <a href="/toa">table of authorities</a> instead, or choose the Word file.'
+      : "This box takes .docx, .md and .txt files.";
   });
 
   function counts(raw) {

@@ -52,7 +52,7 @@ def as_of_year(value):
         return None
     m = re.match(r"\s*(\d{4})", str(value))
     if not m or not (1754 <= int(m.group(1)) <= 2100):
-        raise ValueError(f"as_of must be a year or a date, such as 2023 or 2023-05-01; got {value!r}.")
+        raise ValueError(f"The filing date (as_of) must be a year or a date, such as 2023 or 2023-05-01; got {value!r}.")
     return int(m.group(1))
 
 

@@ -15,7 +15,7 @@
 ![Relate](https://img.shields.io/badge/graph-Relate%20by%20Neo4j-0f7c6b)
 ![cases](https://img.shields.io/badge/cases-6%2C585%2C543-c0392b)
 ![false alarms](https://img.shields.io/badge/false%20alarms-0%20in%2091%2C870-2e7d32)
-![tests](https://img.shields.io/badge/tests-588-555)
+![tests](https://img.shields.io/badge/tests-595-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
 **[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales on Relate](docs/SCALING_RELATE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Proof records](docs/RECORD.md)** · **[Certificates](docs/CERTIFICATE.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)** · **[Relate issue #1163](https://github.com/relatedb/relate/issues/1163)**
@@ -68,7 +68,7 @@ Southern Airlines, 925 F.3d 1339*, which does not exist. Redline:
 | Verdict | Meaning |
 |---|---|
 | **Fabricated** | The citation cannot be right: the page belongs to another case, another case starts there, or the reporter series was never printed ("982 N.E.4th 701"). Proved only in reporters whose false-alarm tests show none: U.S. Reports, F.3d, F. Supp. 2d, A.D., A.D.2d, A.D.3d, S.W.2d, S.W.3d, So. 3d, Ga. App., F.4th, F. Supp. 3d, Cal. 5th and Cal. App. 5th. |
-| **Verified** | The case exists. Status: **good law**, **overruled**, or **caution**: it relies on a case later overruled (more than a passing mention). |
+| **Verified** | The case exists. Status: **no overruling found** (`good law` in the API), **overruled**, or **caution**: it relies on a case later overruled (more than a passing mention). |
 | **Unverifiable** | Redline cannot prove it either way: outside its data, newer than its data, or in a reporter it verifies but does not yet prove fakes in. **Never called fake.** |
 
 On top of the verdicts:
@@ -355,7 +355,7 @@ web/              index.html (landing) · app.html (checker) · rules.html (cour
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · false_alarms_modern.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
                   crosscheck_raw.py · equivalence.py · mutations.py · brief_sweep.py · scale_compare.py · relate_repro/ · results/
-tests/            588 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
+tests/            595 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
 docs/             RECORD · WORD · TOA · SCALING_RELATE · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST · COURT_RULES
 data/             redline-us/ (committed store) · modern/ (page maps since 2020) · reporters_all.json · pagemap_audit.json · overrulings.json · companions.json · court_rules/ (AI rules and the source texts)
 scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh · check_court_rules.py (have the orders changed?)
@@ -367,7 +367,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 
 | Suite | What it proves | Command | Result |
 |---|---|---|---|
-| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 588 passed |
+| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 595 passed |
 | Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 5 passed |
 | Mutation testing | each of 16 safeguards removed in turn must fail the tests | `python bench/mutations.py` | 16 of 16 caught |
 | False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870 |
