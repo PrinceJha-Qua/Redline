@@ -154,3 +154,8 @@ A missed mark is published as missed.
   opinions since 2020 (the tested opinions are not among them). If more of those courts cite the named case at the accused place than
   anywhere else, Redline is counted wrong, even where the courts may be copying one mistake. If at least two cite it at a place that
   differs in one thing only, the text is wrong.
+- **2026-12-29, before the third run:** the fixes that came out of the first two runs were merged as `f7bf493`. The **third run** (seed
+  `20261231`) asks how good Redline is after them. Its draw leaves out every volume of the first and second runs, and the 373
+  volumes (`bench/million/tuned_volumes.txt`) whose opinions the fixes were tried on. Its fakes are made with the new seed. The
+  rules and the marks do not change. A name where only one party fits is now "check this" instead of "fake", so expect fewer
+  proved fakes and more sent for checking; both are reported.

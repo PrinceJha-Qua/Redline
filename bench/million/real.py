@@ -48,6 +48,8 @@ def draw(seed=SEED):
     other seed leaves out those of the first."""
     earlier = RUNS[:RUNS.index(seed)] if seed in RUNS else RUNS[:1]
     old = {v for s in earlier for v in draw(s)}
+    if seed != SEED and seed != RUNS[1]:  # volumes the fixes after the second run were tried on
+        old |= set((Path(__file__).parent / "tuned_volumes.txt").read_text().split())
     if not FRAME.exists():
         FRAME.parent.mkdir(parents=True, exist_ok=True)
         FRAME.write_bytes(get(f"{BASE}/VolumesMetadata.json"))
