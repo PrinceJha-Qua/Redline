@@ -224,6 +224,55 @@ def haiku_section(w):
       "`bench/results/agent/state-haiku/`.\n")
 
 
+def million_section(w):
+    """bench/million/: the rules are in docs/BENCHMARK_PROTOCOL.md, and were published before the first run."""
+    runs = [(label, load(f"million-{name}")) for name, label in (("first-run", "First run"), ("second-run", "Second run, fresh citations")) if (RES / f"million-{name}.json").exists()]
+    if not runs:
+        return
+    last = runs[-1][1]
+    one = lambda r: f"{r['k']:,} of {r['n']:,} (1 in {round(r['n'] / r['k']):,})" if r["k"] else f"0 of {r['n']:,}"
+    share = lambda r: f"{100 * r['rate']:.2f}%"
+    w("## The million benchmark\n")
+    w("The newest and largest test, with [the rules](BENCHMARK_PROTOCOL.md) and three pass marks published before it ran. The sections below it are older and smaller, "
+      "and most of them were tuned on: their zeros say that every error found was fixed, not that none is left. This is the test of what is left.\n")
+    w("| | " + " | ".join(label for label, _ in runs) + " | Mark |\n|---|" + "---:|" * (len(runs) + 1))
+    t1, t2 = [r["track1"] for _, r in runs], [r["track2"]["all"] for _, r in runs]
+    for label, cells, mark in (
+            ("Engine", [f"`{r['engine']}`" for _, r in runs], ""),
+            ("Real citations judges wrote", [f"{t['citations']:,}" for t in t1], ""),
+            ("...to reporters where Redline proves fakes", [f"{t['to_proving_reporters']['n']:,}" for t in t1], ""),
+            ("**...of those, wrongly called fake**", [one(t["redline_errors"]) for t in t1], "1 in 10,000: missed"),
+            ("...counting garbled names as errors too", [one(t["redline_errors_with_misspelled_names"]) for t in t1], ""),
+            ("...sent for checking", [f"{100 * t['to_proving_reporters']['sent_for_checking'] / t['to_proving_reporters']['n']:.1f}%" for t in t1], ""),
+            ("Fakes planted", [f"{t['n']:,}" for t in t2], ""),
+            ("**Proved fake**", [share(t["proved"]) for t in t2], "80%: missed"),
+            ("Sent for checking", [share(t["sent_for_checking"]) for t in t2], ""),
+            ("**Passed as real**", [share(t["passed_as_real"]) for t in t2], "below 2%: met")):
+        w(f"| {label} | " + " | ".join(cells) + f" | {mark} |")
+    w("\n| Fakes of the last run | Proved | Sent for checking | Passed as real |\n|---|---:|---:|---:|")
+    for k, r in last["track2"]["by_kind"].items():
+        w(f"| {k.replace('_', ' ').capitalize()} | {share(r['proved'])} | {share(r['sent_for_checking'])} | {share(r['passed_as_real'])} |")
+    w("")
+    if (RES / "million-modern.json").exists():
+        t = load("million-modern")["track1"]
+        w(f"**Opinions since 2020** that nothing in Redline was built from: {t['opinions']:,} opinions, {t['citations']:,} citations. Wrongly called fake: {one(t['redline_errors'])}.\n")
+    if (RES / "million-quotes.json").exists():
+        q = load("million-quotes")
+        w(f"**Quotations.** {q['compared']:,} compared with the case they credit, {share(q['matched'])} match. One word changed: {share(q['changed_all'])} of {q['changed_all']['n']:,} caught. "
+          f"Page number moved: {share(q['page_moved_caught'])} of {q['page_moved_caught']['n']:,} caught.\n")
+    if (RES / "million-overruled.json").exists():
+        o = load("million-overruled")
+        a, b = o["U.S. Reports"]["outright"], o["everything else"]["outright"]
+        w(f"**Overruled cases**, as courts themselves describe them. Reported by Redline: {a['says_overruled']['k']} of {a['cases']} Supreme Court cases and "
+          f"{b['says_overruled']['k']} of {b['cases']} from every other court. No warning is not a promise that a case is good law.\n")
+    if (RES / "million-filings.json").exists():
+        f = load("million-filings")
+        k = f["flags"]
+        of = lambda c: f"{c.get('right', 0)} of {c.get('right', 0) + c.get('wrong', 0)}"
+        w(f"**Real filings.** {f['filings']} briefs and motions from {f['cases']} federal cases, drawn at random, {f['citations']:,} citations. Every flag was read: "
+          f"{f['right']['k']} of {f['right']['n']} were right ({of(k['citation'])} on citations, {of(k['page'])} on page numbers, {of(k['quotation'])} on quotations).\n")
+
+
 def synthetic_section(w):
     """bench/synthetic.py: citations with known answers, built from the court records."""
     d = load("synthetic")
@@ -359,6 +408,7 @@ def main():
     w("Redline's promise is narrow: when it says **fabricated**, the citation cannot be right. So the first "
       "question is how often it calls a real citation fake, and only then how many fakes it catches.\n")
 
+    million_section(w)
     w("## 1. Real citations: how often does Redline cry wolf?\n")
     w(f"A fixed random sample (seed {fa['seed']}) of {fa['opinions']} published opinions from the Caselaw Access "
       f"Project: {fa['sample']['f3d']} F.3d and {fa['sample']['us']} Supreme Court opinions. Every citation the "

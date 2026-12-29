@@ -62,11 +62,36 @@ def run(name):
             "controls": {k: [*short(v), v["year_warnings"]] for k, v in b["controls"].items()}, "why": b["why_sent_for_checking"]}
 
 
+def filings():
+    r = read("filings")
+    if not r:
+        return None
+    f, right = r["flags"], r["right"]
+    n = {k: (c.get("right", 0), c.get("right", 0) + c.get("wrong", 0)) for k, c in f.items()}
+    return {"headline": f"On real filings, {right['k']} of {right['n']} flags were right.",
+            "text": f"We drew {r['filings']} briefs and motions at random from {r['cases']} federal cases, ran Redline on them, and read every flag against the filing and the opinion. "
+                    f"They hold {r['citations']:,} citations. When we could not be sure, we counted the flag as Redline's mistake.",
+            "rows": [[f"{n['citation'][0]} of {n['citation'][1]}", "flags on a citation were right. Lawyers had filed the wrong volume, page or series, and the case is somewhere else."],
+                     [f"{n['page'][0]} of {n['page'][1]}", "flags on a page number were right. The quoted words are on another page of the opinion."],
+                     [f"{n['quotation'][0]} of {n['quotation'][1]}", "flags on a quotation were right: a word dropped, added or changed. The rest are Redline's weak spot. It reads line numbers and footnote numbers as words, and trips over citations left out of a quotation."],
+                     [f"{r['filings'] - r['filings_with_a_wrong_flag']} of {r['filings']}", "filings came back with no wrong flag at all."]]}
+
+
+def modern():
+    """Track 1b has real citations only."""
+    r = read("modern")
+    if not r:
+        return None
+    a = r["track1"]
+    return {"engine": r["engine"], "opinions": a["opinions"], "citations": a["citations"], "verified": a["verified"]["k"], "checking": a["sent_for_checking"]["k"],
+            "accused": a["called_fabricated"]["k"], "judged": a["accusations"], "errors": a["redline_errors"]}
+
+
 def main():
     over = read("overruled")
     if over:
         over.pop("rows")
-    out = {"first": run("first-run"), "second": run("second-run"), "quotes": read("quotes"), "overruled": over, "filings": read("filings"), "slips": slips(),
+    out = {"first": run("first-run"), "second": run("second-run"), "quotes": read("quotes"), "overruled": over, "filings": filings(), "modern": modern(), "slips": slips(),
            "examples": [[NAMES[k], r["rows"]] for k, r in pool.results("examples")]}
     path = pool.ROOT / "web" / "data" / "benchmark.json"
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")

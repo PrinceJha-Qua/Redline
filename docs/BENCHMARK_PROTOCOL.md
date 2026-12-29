@@ -147,3 +147,6 @@ A missed mark is published as missed.
   page of orders, so ten such pages were left out.
 - **2026-12-29, one volume into Track 3, before any result was read:** a volume takes minutes, not seconds, so the run is
   cut to the first 40 volumes of the draw (which is in random order) instead of 240.
+- **2026-12-29, real filings.** Repeated citations in one filing count once. A flag whose cause is a line number, a footnote number, a
+  scanning fault, a properly marked change or a quotation of another source is counted as Redline's mistake; so is one that could not be settled.
+  Every judgement is in `bench/million/filings_read_by_hand.json`.

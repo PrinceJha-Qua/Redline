@@ -71,3 +71,5 @@ i.f { background: var(--red); } i.u { background: var(--amber); } i.v { backgrou
 #tip { position: fixed; z-index: 30; pointer-events: none; max-width: 270px; background: var(--ink); color: var(--paper); border-radius: 6px; padding: 7px 11px; font-size: 13.5px; line-height: 1.45; }
 #filings .evc { background: var(--paper); }
 #fil-b { display: grid; gap: 14px; }
+.judged.wide .jrow { grid-template-columns: 124px minmax(0, 1fr); } .judged.wide .jrow b { white-space: nowrap; }
+@media (max-width: 700px) { .judged.wide .jrow { grid-template-columns: minmax(0, 1fr); gap: 2px; } }

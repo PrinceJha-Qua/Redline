@@ -26,7 +26,7 @@
     <p class="lede">Each one is a real citation from the court records with something changed: a page, a volume, a digit, a name. We know every one is wrong. This is what Redline said about them.</p>
     <dl class="bm-key">
       <div><dt><i class="f"></i>Proved fake</dt><dd data-n="proved"></dd><dd class="w">Redline shows what is really printed on that page.</dd></div>
-      <div><dt><i class="u"></i>Sent for checking</dt><dd data-n="checking"></dd><dd class="w">It cannot prove it, says so, and a person looks.</dd></div>
+      <div><dt><i class="u"></i>Sent for checking</dt><dd data-n="checking"></dd><dd class="w">It cannot prove it, says so, and a person looks. Of real citations to the same reporters, <span data-n="real-checking"></span> get this answer.</dd></div>
       <div><dt><i class="v"></i>Passed as real</dt><dd data-n="passed"></dd><dd class="w">The misses. They are shown here too.</dd></div>
     </dl>
   </div>
@@ -69,6 +69,12 @@
   </div>
 </section>
 
+<section id="modern">
+  <div class="sec-head left"><h2 id="mod-h"></h2><p id="mod-p"></p></div>
+  <div class="box bars" id="mod-b"></div>
+  <p class="under-note" id="mod-n"></p>
+</section>
+
 <section id="runs">
   <div class="sec-head left"><h2>Two runs, because the first one taught us something.</h2>
     <p>The first run’s errors were read and fixed. The second run uses volumes and fakes that nobody had looked at.</p></div>
@@ -106,7 +112,7 @@
   <div class="box rerun">
     <div><h2>Don’t take our word for it.</h2>
     <p>Everything is open: the rules, the code, every accusation and how it was judged. The data is public, no account is needed, and a run takes about an hour on four processors with 16 GB of memory.</p>
-    <p class="links2"><a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/BENCHMARK_PROTOCOL.md">The rules</a><a href="https://github.com/PrinceJha-Qua/Redline/tree/main/bench/million">The code</a><a href="https://github.com/PrinceJha-Qua/Redline/tree/main/bench/results">The raw results</a></p></div>
+    <p class="links2"><a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/BENCHMARK_PROTOCOL.md">The rules</a><a href="https://github.com/PrinceJha-Qua/Redline/tree/main/bench/million">The code</a><a href="https://github.com/PrinceJha-Qua/Redline/tree/main/bench/results">The raw results</a><a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/BENCHMARK_NEXT.md">What would raise the scores</a></p></div>
 <pre class="install"># pick any number nobody has used before
 python bench/million/run.py --seed 7 --name mine
 python bench/million/judge.py --name mine

@@ -59,7 +59,7 @@
 
   function page(d) {
     const run = d.second || d.first, [n, f, u, v] = run.fakes, P = run.proving, E = run.errors;
-    const fill = { fakes: num(n), stopped: pct(f + u, n), proved: pct(f, n), checking: pct(u, n), passed: pct(v, n, 2) };
+    const fill = { fakes: num(n), stopped: pct(f + u, n), proved: pct(f, n), checking: pct(u, n), "real-checking": pct(P.sent_for_checking, P.n), passed: pct(v, n, 2) };
     document.querySelectorAll("[data-n]").forEach((e) => { e.textContent = fill[e.dataset.n]; });
     field(run);
 
@@ -104,6 +104,15 @@
       return `<li><span class="c"><s>${esc(cite)}</s> <ins>${esc(m ? m[1] : right)}</ins></span><small>${esc(name)}, as cited in ${esc(op)} (${esc(year)})</small></li>`;
     }).join("");
 
+    const M = d.modern;
+    if (M) {
+      const bad = (M.judged.redline || 0) + (M.judged.read || 0);
+      $("mod-h").textContent = `On ${num(M.opinions)} opinions since 2020: ${oneIn(M.errors.k, M.errors.n)}.`;
+      $("mod-p").textContent = `The runs above use printed volumes that end around 2018. These opinions are newer, from courts all over the country, and nothing in Redline was built from them.`;
+      $("mod-b").innerHTML = bar("What it said", [["g", M.verified, "verified"], ["u", M.checking, "sent for checking"], ["f", M.accused, "called fake"]], M.citations, [pct(M.verified, M.citations, 0), pct(M.checking, M.citations, 0)], `${num(M.citations)} citations`);
+      $("mod-n").textContent = `Of the ${num(M.accused)} it called fake, ${num(M.judged.text || 0)} are wrong as printed, ${num(M.judged.name || 0)} have a garbled name, and ${num(bad)} are Redline’s mistakes or could not be settled.`;
+    } else $("modern").hidden = true;
+
     if (d.first && d.second) {
       const rows = [["Real citations judges wrote", (r) => num(r.citations)], ["Fakes planted", (r) => num(r.fakes[0])],
         ["Fakes proved", (r) => pct(r.fakes[1], r.fakes[0])], ["Fakes sent for checking", (r) => pct(r.fakes[2], r.fakes[0])], ["Fakes passed as real", (r) => pct(r.fakes[3], r.fakes[0], 2)],
@@ -125,8 +134,8 @@
     const o = d.overruled;
     if (o) {
       const a = o["U.S. Reports"].outright, b = o["everything else"].outright;
-      $("over-h").textContent = `Overruled cases: good on the Supreme Court, blind below it.`;
-      $("over-p").textContent = `We searched the same opinions for cases that courts themselves describe as overruled or abrogated, then asked Redline about each. Its list comes from one official table, which covers Supreme Court decisions only.`;
+      $("over-h").textContent = `Overruled cases are Redline’s weakest answer.`;
+      $("over-p").textContent = `We searched the same opinions for cases that courts themselves describe as overruled or abrogated, then asked Redline about each. Its list comes from one official table, which covers Supreme Court decisions only and leaves some of those out. No warning does not mean the case is still good law.`;
       $("over-b").innerHTML = head("knows", "misses") + [["Supreme Court cases", a], ["Cases of every other court", b]].map(([l, r]) =>
         bar(l, [["g", r.says_overruled.k, "reported as overruled"], ["v", r.cases - r.says_overruled.k, "not reported"]], r.cases, [pct(r.says_overruled.k, r.cases, 0), pct(r.cases - r.says_overruled.k, r.cases, 0)], `${num(r.cases)} cases`)).join("");
       $("over-n").textContent = o.note || "";
@@ -135,7 +144,7 @@
     const F = d.filings;
     if (F) {
       $("fil-h").textContent = F.headline; $("fil-p").textContent = F.text;
-      $("fil-b").innerHTML = `<div class="box judged"><div class="jd">${F.rows.map(([k, t]) => `<div class="jrow"><b>${esc(k)}</b><p>${esc(t)}</p></div>`).join("")}</div></div>`;
+      $("fil-b").innerHTML = `<div class="box judged wide"><div class="jd">${F.rows.map(([k, t]) => `<div class="jrow"><b>${esc(k)}</b><p>${esc(t)}</p></div>`).join("")}</div></div>`;
     } else $("filings").hidden = true;
     document.querySelectorAll(".links a[href^='#']").forEach((a) => { if ($(a.hash.slice(1)).hidden) a.hidden = true; });
     $("foot").textContent = `Engine ${run.engine}, seed ${run.seed}. Court records: Caselaw Access Project, Harvard Law School Library.`;
