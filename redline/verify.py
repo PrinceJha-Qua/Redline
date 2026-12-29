@@ -14,7 +14,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-from .citations import COVERED, PARALLEL, comparable, extract, is_caption, names_agree as _agree, name_tokens, NEWER_SERIES, party_missing, shares_agency, without_history, _same_word
+from .citations import COVERED, PARALLEL, both_parties, comparable, extract, is_caption, names_agree as _agree, name_tokens, nearly, NEWER_SERIES, party_missing, shares_agency, without_history, _same_word
 from .reporters import year_outside_series
 from .status import STANDS_ON, status_of
 
@@ -24,7 +24,7 @@ _CASE_COLUMNS = ("c.id AS id, c.name AS name, c.title AS title, c.cite AS cite, 
 
 def _names(case):
     """Short name plus full caption, so co-defendants and relators match."""
-    return f"{case['name']} {case.get('title') or ''}"
+    return f"{case['name']}\t{case.get('title') or ''}"
 
 _AT_PAGE = f"""
 MATCH (:Volume {{key: $key}})-[:CONTAINS]->(c:Case)
@@ -372,11 +372,14 @@ def _cited(cite):
 def _readings(cite):
     """The ways the brief names the case: the name Redline read, and eyecite's guess at the parties.
     Each is compared on its own, so noise in one cannot hide agreement in the other."""
-    out = [y for x in (cite["name"] or cite.get("short_name", ""), cite.get("parties", "")) if x and comparable(y := without_history(x))]
+    short = cite.get("short_name", "")
+    if re.search(r"\d|\bCourt\b|^(?:Wall|Pet|How|Cranch|Wheat|Dall)\b", short):  # "14 Wall. 511, 81 U.S. 511", "affirmed by the Supreme Court in 1915"
+        short = ""
+    out = [y for x in (cite["name"] or short, cite.get("parties", "")) if x and comparable(y := without_history(x))]
     # "...to pass FACE, United States v. Wilson": the word before the comma may belong to the sentence
     for x in list(out):
         left, v, right = x.partition(" v. ")
-        if v and ", " in left and comparable(tail := left.rsplit(", ", 1)[1] + v + right):
+        if v and ", " in left and (comparable(own := left.rsplit(", ", 1)[1]) or own == "United States") and comparable(tail := own + v + right):
             out.append(tail)
     return out
 
@@ -411,7 +414,7 @@ _GARBLED = re.compile(r"\b(?:denied|allowed|granted|refused|dismissed|aff.d|rev.
                       r"|[Dd]iscussed|[Cc]ited|¶|^\W*\d{4} [A-Z]|\d{4} OK\b|[.!?][”\"’']?\s+(?:See|Id)\b|[a-z]{2}\. [A-Z0-9][^.]*\b\d+\s+[A-Z]")
 
 
-_HISTORY = re.compile(r"\b(?:denied|granted|dismissed|aff.d|rev.d|affirmed|reversed|vacated|remanded|sub nom)\b")
+_HISTORY = re.compile(r"\b(?:denied|granted|dismissed|aff.d|rev.d|affirmed|reversed|vacated|remanded|sub nom)\b|\b(?:cert|reh.?g|review|lv)\.? den\b")
 
 
 def _clean_name(name):
@@ -444,6 +447,15 @@ def _one_party(readings, case):
             if words and any(all(any(_same_word(w, r) for r in side_) for w in words) for side_ in real):
                 return True
     return False
+
+
+def _other_party(readings, case, common):
+    """The brief's name and the real one share a party or a word, but not both parties: "Bell Atlantic v. MCI Worldcom" for
+    "Monotype Corp. v. International Typeface". One shared word must not make a made-up name "verified"."""
+    if readings and is_caption(readings[0]):
+        return False
+    readings = [r for r in readings if not is_caption(r) and re.search(r"\S\s+v\.?\s+\S", r)] or readings
+    return bool(readings) and not any(both_parties(r, (case["name"], case.get("title")), common) for r in readings)
 
 
 def _same_time_and_place(cite, case):
@@ -516,7 +528,7 @@ def verify(store, cite, as_of=None):
 
     if reporter in PARALLEL and vol and page:
         rows = store.query(_PARALLEL, {"text": f"{vol} {PARALLEL[reporter]} {page}"})
-        same = [r for r in rows if names_agree(cite, _names(r))]
+        same = [r for r in rows if names_agree(cite, _names(r)) and not (cite["name"] and not cite.get("short") and _other_party(readings, r, common))]
         if same:
             return _verified(store, cite, same[0], _warnings({**cite, "pin": None}, same[0]),
                              note=f"Parallel citation of {same[0]['cite']}.", as_of=as_of)
@@ -567,14 +579,37 @@ def verify(store, cite, as_of=None):
     page_cypher = at_page_query(store, key)
     at_page = store.query(page_cypher, {"key": key, "page": page})
     starts = [] if cite.get("short") else [c for c in at_page if c["first_page"] == page]
-    for case in starts:
-        if names_agree(cite, _names(case)):
+    def differs(case):
+        return cite["name"] and not cite.get("short") and _other_party(readings, case, common)
+
+    def one_party_only(case, where=""):
+        return _unverifiable(cite, f"{case['cite']} is {_short(case)}.{where} The brief calls it \"{cite['name']}\": only part of that name "
+                                   f"fits. Check that this is the case you mean.", reason_code="name_differs")
+
+    fits = [c for c in starts if names_agree(cite, _names(c))]
+    for case in fits:
+        if not differs(case):
             return _verified(store, cite, case, _warnings(cite, case), as_of=as_of)
     for case in starts:
         same = next((n for n in companions().get(case["id"], ()) if readings and names_agree(cite, n)), None)
         if same:  # "Alberts v. California" on the first page of Roth v. United States
             return _verified(store, cite, case, _warnings({**cite, "name": "", "parties": ""}, case), as_of=as_of,
                              note=f"{same} was decided in the same opinion.")
+    if fits:
+        return one_party_only(fits[0])
+    if starts and cite["name"] and not cite.get("short"):
+        # "United States v. Atlantic Dredging Co., 253 U.S. 12": the last page of 253 U.S. 1, where the next case starts
+        for case in at_page:
+            if case not in starts and not _beyond(case, page) and names_agree(cite, _names(case)) and not differs(case):
+                return _verified(store, cite, case, _warnings(cite, case) + [
+                    f"Cited at page {page}, inside the case, which starts at page {case['first_page']}."], as_of=as_of)
+    if cite.get("unprinted") and cite["name"]:
+        return _unverifiable(cite, "The brief says this decision was unpublished or is only listed in a table. Redline's data does not hold "
+                                   "those, so this citation cannot be checked.", reason_code="unpublished")
+    if starts and " v. " in cite["name"] and not any(" v. " in x or " v. " in x.lower() or is_caption(x) for x in (starts[0]["name"], starts[0].get("title") or "")):
+        return _unverifiable(cite, f"{starts[0]['cite']} is {_short(starts[0])}. The brief calls it \"{cite['name']}\", and a case printed under a "
+                                   f"title without parties can be cited by its parties. Check that this is the case you mean.",
+                             reason_code="name_differs")
     raw_name = cite["name"] or cite.get("short_name")
     # A name read from the brief itself, not guessed. "In re" captions don't count: the data names those
     # cases by their parties.
@@ -620,7 +655,10 @@ def verify(store, cite, as_of=None):
             return _unverifiable(cite, f"Redline knows of no case starting on page {page} in volume {vol} of {reporter}, and cannot tell "
                                        f"whether {_short(case)}, the one before it, runs that far.", reason_code="page_not_mapped")
     if at_page and not starts and (not named or agreeing):
-        case = (agreeing or at_page)[0]  # a pin cite: "Havens Realty Corp., 455 U.S. 366" or "Fowler, 344 F.3d at 1211"
+        case = next((c for c in agreeing if not differs(c)), (agreeing or at_page)[0])
+        if agreeing and differs(case):
+            return one_party_only(case, f" It covers page {page}.")
+        # a pin cite: "Havens Realty Corp., 455 U.S. 366" or "Fowler, 344 F.3d at 1211"
         note = [] if cite.get("short") else [f"Cited at page {page}, inside the case, which starts at page {case['first_page']}."]
         return _verified(store, cite, case, _warnings(cite, case) + note, as_of=as_of)
     if starts and not named:
@@ -642,9 +680,9 @@ def verify(store, cite, as_of=None):
                                  reason_code="agency_only")
 
     for case in starts:
-        if _one_party(_readings(cite), case):
-            return _unverifiable(cite, f"{case['cite']} is {_short(case)}. The brief calls it \"{raw_name}\": one party is the same and "
-                                       f"the other is not. The name may be mistyped, or that of a case decided with it. Check that this "
+        if _one_party(_readings(cite), case) or any(nearly(r, (case["name"], case.get("title"))) for r in _readings(cite)):
+            return _unverifiable(cite, f"{case['cite']} is {_short(case)}. The brief calls it \"{raw_name}\": part of the name is the "
+                                       f"same and the rest is not. The name may be mistyped, or that of a case decided with it. Check that this "
                                        f"is the case you mean.", reason_code="name_differs")
 
     # Everything below would call the citation fabricated. Only a page map that agrees with how courts
@@ -680,8 +718,8 @@ def verify(store, cite, as_of=None):
             return _unverifiable(cite, f"Page {page} of {vol} {reporter} is in {_short(near)}. That name and the one in the brief "
                                        f"(\"{raw_name}\") have a party in common but do not match, so Redline cannot tell whether "
                                        f"they are the same case. Check this citation by hand.", reason_code="name_differs")
-    if starts and _HISTORY.search(cite["name"] or ""):
-        return _unverifiable(cite, f"{vol} {reporter} {page} is {_short(starts[0])}. The brief gives it as the later history of another "
+    if at_page and _HISTORY.search(cite["name"] or ""):
+        return _unverifiable(cite, f"{vol} {reporter} {page} is {'' if starts else 'inside '}{_short((starts or at_page)[0])}. The brief gives it as the later history of another "
                                    f"citation (\"{raw_name}\"), and a case can change its name on appeal. Check this citation by hand.",
                              reason_code="name_unclear")
     if _maybe_line_number(cite):

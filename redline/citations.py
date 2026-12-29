@@ -7,6 +7,7 @@ another.
 """
 import logging
 import re
+from functools import lru_cache
 import unicodedata
 from bisect import bisect_left
 from difflib import SequenceMatcher
@@ -103,7 +104,7 @@ def _abbreviates(short, long):
 
 
 def _same_word(c, a):
-    if c == a:
+    if c == a or {c, a} == {"railroad", "railway"}:
         return True
     short, long = sorted((c, a), key=len)
     if _abbreviates(short, long):
@@ -128,6 +129,8 @@ _TRAIL_COURT = re.compile(
     r"|D\.?\s*(?:C\.?\s*)?[A-Z][a-z]{1,10}\.?"
     r")(?:\s*(?:1[7-9]\d\d|20\d\d))?\.?\s*$"
 )
+# "Skadal v. Brown, Mo., 351 S.W.2d 684": Missouri and Kentucky courts name the state before the volume
+_TRAIL_STATE = re.compile(r"(?<=\w)\.?,\s*(?:Mo|Ky|Tex|Tenn|Ark|Ala|Fla|Ga|Miss|Okl|Okla|La|supra)(?:\.\s*(?:Civ\.\s*|Cr\.\s*)?App)?\.?\s*$")
 _JUNK_SIGNAL = re.compile(r"\b(?:In|See|Also|Compare|Accord|Cf|Under|Following|Citing|Quoting|Contra|But)\b\.?\s+(?=[A-Z])", re.I)
 
 
@@ -137,6 +140,7 @@ def _strip_court_tail(name):
     while True:
         nxt = _TRAIL_YEAR.sub("", out)
         nxt = _TRAIL_COURT.sub("", nxt)
+        nxt = _TRAIL_STATE.sub("", nxt)
         nxt = nxt.strip(" ,")
         if nxt == out:
             return out
@@ -152,7 +156,7 @@ def _strip_leading_junk(name):
     head, rest = name[:m_v.start()], name[m_v.start():]
     # 0. A colon or an opening quote ends what came before: "Plaintiff's Sur-Reply: 'Parker" -> "Parker"
     # (a quote only at the start of a word: never the apostrophe in "O'Brien" or "McDonald's")
-    marks = [m.end() for m in re.finditer(r":\s|(?:^|\s)['‘“\"]", head)]
+    marks = [m.end() for m in re.finditer(r":\s|(?<=[a-z])—(?=[A-Z])|(?:^|\s)['‘“\"]", head)]
     if marks and head[marks[-1]:].strip(" '‘“\"")[:1].isupper():
         head = head[marks[-1]:].strip(" '‘“\"")
     # 1. Sentence break before "v.": "... opinion. United States" or "... 1990. United States" or ". ."
@@ -195,30 +199,35 @@ def _agency_acronym(word, plain):
     if len(word) < 3 or not word.isalpha():
         return False
     sides = [[w for w in re.findall(r"[a-z]+", side) if w not in {"the", "and", "for", "in", "on"}] for side in re.split(r"\bv\b", plain)]
-    return any(word in "".join(w[0] for w in side) or _syllables(word, [w for w in side if w != "of"]) for side in sides)
+    return any(word in "".join(w[0] for w in side) or _syllables(word, tuple(w for w in side if w != "of")) for side in sides)
 
 
+@lru_cache(maxsize=65536)
 def _syllables(word, party):
     """"SEPTA" for "SouthEastern Pennsylvania Transportation Authority": the first letter of every word of the party, in
     order, with a letter or two from inside them."""
     if len(word) < 4:
         return False
-    spans = (party[i:i + n] for n in range(3, len(word)) for i in range(len(party) - n + 1))
+    firsts = [w[0] for w in party]
+    spans = (party[i:i + n] for i in range(len(party) - 2) if firsts[i] == word[0]
+             for n in range(3, min(len(word), len(party) - i + 1)) if firsts[i + n - 1] in word)
     return any(re.fullmatch("".join(w[0] + "".join(f"{ch}?" for ch in w[1:]) for w in span), word) for span in spans)
 
 
 # Bluebook abbreviations too short, or too unlike the word, to be matched letter by letter.
-_SHORT_FORMS = [(re.compile(r"\bR\. ?Rs?\."), "Railroad"), (re.compile(r"\bRys?\."), "Railway"), (re.compile(r"\bAm\."), "American"),
+_SHORT_FORMS = [(re.compile(r"\bR\. ?Rs?\."), "Railroad"), (re.compile(r"\bRys?\."), "Railway"), (re.compile(r"\bAm(?:\.|$)"), "American"),
                 (re.compile(r"\bAmtrak\b", re.I), "National Railroad Passenger"), (re.compile(r"\bFannie Mae\b", re.I), "Federal National Mortgage"),
-                (re.compile(r"\bFreddie Mac\b", re.I), "Federal Home Loan Mortgage")]
+                (re.compile(r"\bFreddie Mac\b", re.I), "Federal Home Loan Mortgage"),
+                (re.compile(r"\bTr\."), "Trust"), (re.compile(r"\bMfg\b\.?"), "Manufacturing"), (re.compile(r"\bS\.?[Ww]\."), "Southwest"), (re.compile(r"\bN\.?[Ww]\."), "Northwest"), (re.compile(r"\bGE\b"), "General Electric"),
+                (re.compile(r"\bCHAMPUS\b"), "Civilian Health Medical Program Uniformed Services")]
 
 
 _SHORT_FORMS += [(re.compile(rf"\b{short}"), word) for short, word in (
     (r"N\. ?Y\.?(?![\w.])", "New York"), (r"N\. ?J\.?(?![\w.])", "New Jersey"), (r"N\. ?H\.?(?![\w.])", "New Hampshire"), (r"N\. ?M(?:ex)?\.?(?![\w.])", "New Mexico"),
     (r"N\. ?C\.?(?![\w.])", "North Carolina"), (r"N\. ?D\.?(?![\w.])", "North Dakota"), (r"S\. ?C\.?(?![\w.])", "South Carolina"), (r"S\. ?D\.?(?![\w.])", "South Dakota"),
     (r"R\. ?I\.?(?![\w.])", "Rhode Island"), (r"D\. ?C\.?(?![\w.])", "District of Columbia"), (r"L\. ?A\.?(?![\w.])", "Los Angeles"), (r"W\. ?Va\.?(?!\w)", "West Virginia"),
-    (r"Ga\.?(?!\w)", "Georgia"), (r"Ky\.?(?!\w)", "Kentucky"), (r"La\.(?!\w)", "Louisiana"), (r"Md\.?(?!\w)", "Maryland"), (r"Me\.(?!\w)", "Maine"), (r"Mo\.(?!\w)", "Missouri"),
-    (r"Pa\.(?!\w)", "Pennsylvania"), (r"(?<!W\. )(?<!W\.)Va\.?(?!\w)", "Virginia"), (r"Vt\.?(?!\w)", "Vermont"))]
+    (r"Ga\.?(?!\w)", "Georgia"), (r"Ky\.?(?!\w)", "Kentucky"), (r"La(?:\.(?!\w)|$)", "Louisiana"), (r"Md\.?(?!\w)", "Maryland"), (r"Me(?:\.(?!\w)|$)", "Maine"), (r"Mo(?:\.(?!\w)|$)", "Missouri"),
+    (r"Pa(?:\.(?!\w)|$)", "Pennsylvania"), (r"(?<!W\. )(?<!W\.)Va\.?(?!\w)", "Virginia"), (r"Vt\.?(?!\w)", "Vermont"))]
 # "State of Ga." and "Commonwealth of Pennsylvania" are "State" and "Commonwealth" in many captions.
 _STATE_OF = re.compile(r"\b(State|Commonwealth|People) of (?:the State of )?[A-Z][\w.]*(?: (?:York|Jersey|Hampshire|Mexico|Carolina|Dakota|Island|Virginia|Y\.|J\.|H\.|M\.|C\.|D\.|I\.|Va\.?))?")
 
@@ -235,7 +244,17 @@ def _initials(plain):
                    if w not in {"of", "the", "and", "v", "for", "in", "on", "ex", "rel", "a", "an"})
 
 
+def _letters(name):
+    return re.sub(r"[^a-z]", "", _fold(name))
+
+
 def names_agree(cited, actual, common=frozenset()):
+    """Whether the cited name can be the real one, with "State of La." read as "State" and as "Louisiana"."""
+    return _agree_as(_STATE_OF.sub(r"\1", cited), actual, common) or bool(_STATE_OF.search(cited)) and _agree_as(
+        re.sub(r"\b(?:State|Commonwealth|People) of (?:the State of )?(?=[A-Z])", "", cited), actual, common)
+
+
+def _agree_as(cited, actual, common):
     """True unless the cited name and the real name share nothing that identifies a case.
 
     Lenient on purpose: abbreviations ("Nat'l"), acronyms ("NRDC"), short forms ("Chevron"), spelling and
@@ -243,10 +262,12 @@ def names_agree(cited, actual, common=frozenset()):
     "Smith") is weak evidence on its own: two of them must match, so "Parker v. Blauvelt Volunteer
     Fire Co." does not match "Mount Vernon Fire Insurance".
     """
-    cited_clean = _spelled_out(_STATE_OF.sub(r"\1", _strip_leading_junk(_strip_court_tail(cited))))
+    cited_clean = _spelled_out(_strip_leading_junk(_strip_court_tail(cited)))
     cited_t, actual_t = name_tokens(cited_clean), name_tokens(actual)
     if not cited_t or not actual_t:
         return True  # nothing to compare
+    if _letters(cited) == _letters(actual.split("\t")[0]):
+        return True  # "D Amato" and "D'Amato", "J olivet" and "Jolivet", "AF.F" and "A.F.F."
     cited_joined = [cited_t[i] + cited_t[i + 1] for i in range(len(cited_t) - 1)]
     actual_joined = {actual_t[i] + actual_t[i + 1] for i in range(len(actual_t) - 1)}
     raw = [w for w in re.findall(r"[a-z]+", _fold(actual)) if w != "v"]  # "DiRe" for "Di Re": "re" alone is no word of a name
@@ -274,7 +295,8 @@ def names_agree(cited, actual, common=frozenset()):
         return False
     # Enough common words still identify the case ("City of Chicago v. Morales");
     # one alone does not ("Parker v. Blauvelt Volunteer Fire Co." vs "Mount Vernon Fire Insurance").
-    effective_cited = max(1, len(set(cited_t)) - len(joined_hits))
+    # (counted before "La." became "La. Louisiana")
+    effective_cited = max(1, len(set(name_tokens(_strip_leading_junk(_strip_court_tail(cited))))) - len(joined_hits))
     return len(set(matched) | set(joined_hits)) >= min(2, effective_cited)
 
 
@@ -309,7 +331,56 @@ def party_missing(cited, actual):
     return gone[0] if len(gone) == 1 and len(re.sub(r"[^A-Za-z]", "", gone[0])) > 3 and not re.fullmatch(r"(?:[A-Z]\.?\s?)+", gone[0]) else None
 
 
-_CAPTION = re.compile(r"\b(?:In re|Ex parte|In the Matter of|Matter of|ex rel\.)", re.I)
+_NATION = re.compile(r"\b(?:united states|u\.?\s?s\.?(?=\W|$))", re.I)
+
+
+def _party_fits(party, real, common):
+    """Whether one party of a cited name can be this party of the real one. When it has a word of its own ("Fairbanks"), a
+    word found in many names ("City", "Transit") is not enough."""
+    words = name_tokens(party)
+    if not words:
+        if _NATION.search(party):
+            return bool(_NATION.search(real))
+        own = re.findall(r"\d+", party)  # "United States v. $125,938.62"
+        return not own or own == re.findall(r"\d+", real)[:len(own)]
+    plain = re.sub(r"['’]", "", _fold(real))
+    there = name_tokens(real)
+    raw = re.findall(r"[a-z]+", plain)
+    joined, initials = {a + b for a, b in zip(raw, raw[1:])}, _initials(plain)
+    fits = [w for w in words if any(_same_word(w, a) for a in there) or w in joined or len(w) >= 3 and w in initials or _agency_acronym(w, plain)]
+    if any(a + b in there for a, b in zip(words, words[1:])):
+        return True
+    if re.fullmatch(r"\W*(?:[A-Z]\W*){3,5}", party) and _letters(party) in initials:  # "W. P. A"
+        return True
+    return any(w not in common for w in fits) or bool(fits) and (len(fits) >= 2 or all(w in common for w in words))
+
+
+def both_parties(cited, names, common=frozenset()):
+    """Whether each party of "A v. B" can be a party of its own in the real case, in either order. `names` holds its short
+    name and its full caption. True when there is nothing to compare: a caption without two parties."""
+    if is_caption(cited):
+        return True
+    clean = _spelled_out(re.split(r",\s*\d\w*\s+[A-Z]", _strip_leading_junk(_strip_court_tail(cited)))[0])
+    ours = re.split(r"\s+v\.?\s+", clean)
+    if len(ours) != 2 or not all(x.strip() for x in ours):
+        return True
+    if _letters(cited) in map(_letters, filter(None, names)):
+        return True
+    known = [sides for n in names if n and not is_caption(n) and len(sides := re.split(r"\s+v\.?\s+", n)) == 2]
+    return not known or any(_party_fits(ours[0], a, common) and _party_fits(ours[1], b, common)
+                            for left, right in known for a, b in ((left, right), (right, left)))
+
+
+def nearly(cited, names):
+    """Each party reads almost like the real one: "United States v. Martinez-Madas" for "United States v. Martinez-Macias". A typing
+    error, more likely than an invention."""
+    ours = [_letters(x) for x in re.split(r"\s+v\.?\s+", _strip_court_tail(cited))]
+    known = [[_letters(x) for x in re.split(r"\s+v\.?\s+", n)] for n in names if n]
+    return len(ours) == 2 and any(len(k) == 2 and all(min(len(a), len(b)) >= 4 and a[0] == b[0] and SequenceMatcher(None, a, b).ratio() >= 0.75
+                                                      for a, b in zip(ours, k)) for k in known)
+
+
+_CAPTION = re.compile(r"\b(?:In re|Ex parte|In the Matter of|Matter of|ex rel\b)", re.I)
 
 
 def is_caption(name):
@@ -346,10 +417,11 @@ def _cited_name(text, cite, start, paragraph=0):
     window = text[max(0, start - 160):start].replace("*", "").replace("_", " ")
     # A short parenthetical inside a party's name is not a boundary: "Standard Oil Co. (Indiana) v. ...",
     # "United States v. Jick (USA) Industries Corp." (no digits, so never a court-and-year parenthetical).
-    window = re.sub(r"\s\([A-Z][A-Za-z.]{1,20}\)(?=\s+(?:v\.|[A-Z]))", "", window)
+    window = re.sub(r"\s\([A-Z][A-Za-z.]{1,20}\)(?=,?\s+(?:v\.|[A-Z]))", "", window)
     cut = max(window.rfind(";"), window.rfind(")"), window.rfind("("), window.rfind("\n"))
     window = window[cut + 1:] if cut >= 0 else window
     window = _VERSUS.sub(" v. ", window)
+    window = re.sub(r",?\s+(?:et\s+al|etc)\b\.?,?(?=\s+v\.|\s*,)", "", window)
     if not re.search(r",[\s*_]*$", window) and not _NO_COMMA.search(window):
         return ""  # "...established in BMW v. Gore. 312 F.3d 998": the name belongs to another sentence
     window = re.sub(r"\s+", " ", window).strip(" ,.")
@@ -367,7 +439,7 @@ def _cited_name(text, cite, start, paragraph=0):
     # Walk back from "v." over the plaintiff's name: capitalised words and the small words inside names.
     left, kept = window[:at].split(" "), []
     for word in reversed(left):
-        bare = word.strip(",.;:()\"'")
+        bare = word.strip(",.;:()\"'“”‘’[]")
         if word.rstrip(",").endswith(".") and not _abbreviation(word.rstrip(",")) and kept:
             break  # "...the Clean Water Act. Southwestern Elec. Power Co. v. EPA": the sentence ended
         if bare and (bare[0].isupper() or bare[0].isdigit() or bare.lower() in _JOINERS) and len(kept) < 8:
@@ -377,7 +449,7 @@ def _cited_name(text, cite, start, paragraph=0):
     while kept and kept[-1].strip(",.").lower() in _JOINERS | _SIGNALS:
         kept.pop()  # a name does not start with "of" or "See"
     raw = (" ".join(reversed(kept)) + _DOCKET.sub("", window[at:]))[-140:].strip(" ,.")
-    return _strip_leading_junk(_strip_court_tail(raw))
+    return _strip_leading_junk(_strip_court_tail(raw)).lstrip("“‘[")
 
 
 _SHORT_NAME = re.compile(r"([A-Z][\w.'’&\- ]{1,60}?)[\s*_]*,\s*$")
@@ -433,7 +505,11 @@ _MISTYPED = [(re.compile(pattern), right) for pattern, right in (
     (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?4th\.?,? ?(?=(?:at )?\d)", "F.4th "),
     (r"(?<=\d )(?:F|f)\.? ?(?:S|s)upp\.? ?(?:2d|2nd)\.? ?(?=(?:at )?\d)", "F. Supp. 2d "),
     (r"(?<=\d )(?:F|f)\.? ?(?:S|s)upp\.? ?(?:3d|3rd)\.? ?(?=(?:at )?\d)", "F. Supp. 3d "),
-    (r"(?<=\d )(?:S\.? ?Ct|s\. ?ct)\.? ?(?=(?:at )?\d)", "S. Ct. "))]
+    (r"(?<=\d )(?:S\.? ?Ct|s\. ?ct)\.? ?(?=(?:at )?\d)", "S. Ct. "),
+    # "493 S.W.2d 1. c. 35" is "l. c." (at the place cited), with an l read as a 1: never page 1
+    (r"(?<=\d S\.W\.[23]d),? [1lI]\.? ?c\.(?= ?\d)", " at"),
+    (r"(?<=\d U\.S\.) \d{1,2} (?:Pet|How|Wall|Cranch|Wheat|Dall|Black)\.(?= \d)", ""),  # "32 U.S. 7 Pet. 404"
+    (r"(?<=\d U\.S\.)(?=, \d+ (?:S\. ?Ct|L\. ?Ed))", " ___"))]  # "539 U.S., 123 S.Ct. 2472": the page was not known yet
 
 
 def _readable(text):
@@ -495,6 +571,8 @@ def _typed(text, a, b):
     return " ".join(_NOISE.sub("", text[a:b]).split())
 
 
+# "(unpublished table opinion)", "(table decision)", "[decided herewith]": the page maps do not hold these
+_UNPRINTED = re.compile(r"[^;“\"]{0,110}?[\[(](?:[^()\[\]]*\b)?(?:unpublished|unpub\.|table|decided herewith)\b", re.I)
 _PAGES_BEFORE = re.compile(r"(\d{1,3})((?:, ?\d{1,3})*) (?=[A-Z])")
 _TABLE_HEAD = re.compile(r"^.*\b(?:AUTHORITIES|CASES|Cases|Pages?|PAGES?|Page\(s\)) (?=[A-Z][^ ]* .*v\. )")
 
@@ -536,6 +614,7 @@ def extract(text):
                   or m.group(1).rstrip().endswith("-")):
             m = None  # "(citing Graham, 490 U.S. at 395, 109 S.Ct. 1865)": 1865 is a page, not a year
         year = int(m.group(2)) if m else None
+        unprinted = bool(_UNPRINTED.match(flat[end:end + 160]))
         court = m.group(1).strip(" ,") if m else ""
         pin = c.metadata.pin_cite or ""
         pin_page = int(re.match(r"\D*(\d+)", pin).group(1)) if re.match(r"\D*(\d+)", pin) else None
@@ -559,7 +638,7 @@ def extract(text):
             "reporter": reporter,
             "page": int(page) if page.isdigit() else None,
             "page_text": page,
-            "pin": pin_page,
+            "pin": pin_page, **({"unprinted": True} if unprinted else {}),
             "year": year,
             "court": court,
             "name": "" if short else named(start),

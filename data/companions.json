@@ -1,4 +1,7 @@
 {
+"US:244:12": [
+"North German Lloyd v. Guaranty Trust Co."
+],
 "US:284:125": [
 "Louisiana v. United States"
 ],
@@ -1436,7 +1439,9 @@
 ],
 "US:400:112": [
 "Texas v. Mitchell, Attorney General",
-"United States v. Idaho"
+"United States v. Idaho",
+"Texas v. Mitchell",
+"United States v. Arizona"
 ],
 "US:400:297": [
 "Burns & Roe, Inc., v. Local 825, International Union of Operating Engineers, AFL-CIO"
@@ -1650,6 +1655,9 @@
 "US:418:717": [
 "Allen Park Public Schools v. Bradley",
 "Grosse Pointe Public School System v. Bradley"
+],
+"US:419:102": [
+"Blanchette v. Connecticut General Insurance Corps."
 ],
 "US:419:281": [
 "Johnson Motor Lines, Inc. v. Arkansas-Best Freight System, Inc",
@@ -3098,5 +3106,8 @@
 ],
 "US:572:489": [
 "American Lung Association v. EME Homer City Generation, L.P"
+],
+"US:88:503": [
+"Kieley v. McGlynn"
 ]
 }
