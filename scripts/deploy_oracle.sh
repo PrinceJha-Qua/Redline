@@ -18,6 +18,7 @@ tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 git -C "$ROOT" archive "$REF" | tar -x -C "$tmp"
 rm -rf "$tmp/AGENTS.md" "$tmp/docs/handoff" "$tmp/docs/SCALING.md"   # private notes never ship
 mkdir -p "$tmp/data/packs" && cp -rL "$STORE" "$tmp/data/packs/"
+[ -d "$ROOT/data/directory" ] && cp -rL "$ROOT/data/directory" "$tmp/data/"  # parallel, Westlaw and Lexis citations (1.7 GB)
 
 echo "== preparing the VM (Docker, firewall)"
 "${SSH[@]}" 'set -e

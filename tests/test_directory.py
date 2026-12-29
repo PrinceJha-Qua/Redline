@@ -163,3 +163,21 @@ def test_a_short_mention_takes_the_docket_number_of_the_full_citation():
     from redline.citations import extract
     a, b = extract("Smith v. Sandoz, Inc., No. 19 Civ. 4080, 2025 WL 3470502, at *4 (S.D.N.Y. Aug. 13, 2025). As in Sandoz, Inc., 2025 WL 3470502, at *6.")
     assert (b["docket"], b["court"], b["name"]) == (a["docket"], a["court"], a["name"])
+
+
+def test_a_page_header_is_not_a_case_name():
+    from redline.citations import extract
+    [c] = extract("Case: 21-1 Page: 16 Filed: 10/04/2021 16 HYUNDAI ELECTRIC v. US, 407 F.3d 1211, 1215 (Fed. Cir. 2005)")
+    assert c["name"] == "" and "Filed" not in c["parties"]
+
+
+def test_a_blank_page_is_not_the_next_volume():
+    from redline.citations import extract
+    found = extract("California v. Texas, 593 U.S. , 141 S. Ct. 2104 (2021)")
+    assert found[-1]["text"] == "141 S. Ct. 2104" and all(c["page"] != 141 for c in found)
+
+
+def test_names_split_across_lines_and_s_f():
+    from redline.citations import extract, names_agree
+    assert extract("United States v. See- ger, 380 U.S. 163, 184 (1965)")[0]["name"] == "United States v. Seeger"
+    assert names_agree("City & Cty. of S.F. v. United States", "City & County of San Francisco v. United States")

@@ -217,7 +217,7 @@ _SHORT_FORMS = [(re.compile(r"\bR\. ?Rs?\."), "Railroad"), (re.compile(r"\bRys?\
 _SHORT_FORMS += [(re.compile(rf"\b{short}"), word) for short, word in (
     (r"N\. ?Y\.?(?![\w.])", "New York"), (r"N\. ?J\.?(?![\w.])", "New Jersey"), (r"N\. ?H\.?(?![\w.])", "New Hampshire"), (r"N\. ?M(?:ex)?\.?(?![\w.])", "New Mexico"),
     (r"N\. ?C\.?(?![\w.])", "North Carolina"), (r"N\. ?D\.?(?![\w.])", "North Dakota"), (r"S\. ?C\.?(?![\w.])", "South Carolina"), (r"S\. ?D\.?(?![\w.])", "South Dakota"),
-    (r"R\. ?I\.?(?![\w.])", "Rhode Island"), (r"D\. ?C\.?(?![\w.])", "District of Columbia"), (r"L\. ?A\.?(?![\w.])", "Los Angeles"), (r"W\. ?Va\.?(?!\w)", "West Virginia"),
+    (r"R\. ?I\.?(?![\w.])", "Rhode Island"), (r"D\. ?C\.?(?![\w.])", "District of Columbia"), (r"L\. ?A\.?(?![\w.])", "Los Angeles"), (r"S\. ?F\.?(?![\w.])", "San Francisco"), (r"W\. ?Va\.?(?!\w)", "West Virginia"),
     (r"Ga\.?(?!\w)", "Georgia"), (r"Ky\.?(?!\w)", "Kentucky"), (r"La\.(?!\w)", "Louisiana"), (r"Md\.?(?!\w)", "Maryland"), (r"Me\.(?!\w)", "Maine"), (r"Mo\.(?!\w)", "Missouri"),
     (r"Pa\.(?!\w)", "Pennsylvania"), (r"(?<!W\. )(?<!W\.)Va\.?(?!\w)", "Virginia"), (r"Vt\.?(?!\w)", "Vermont"))]
 # "State of Ga." and "Commonwealth of Pennsylvania" are "State" and "Commonwealth" in many captions.
@@ -431,6 +431,7 @@ _FULL_WIDTH = {c: chr(c - 0xFEE0) for c in range(0xFF01, 0xFF5F)}
 # Reporters typed in ways eyecite does not know: "410 U.S 113", "410 U.S.113", "925 f.3d 1339", "925 F.3rd 1339".
 _MISTYPED = [(re.compile(pattern), right) for pattern, right in (
     (r"(?<=\d )(?:U\. ?S\.?|u\. ?s\.?) ?(?=(?:at )?\d)", "U.S. "),
+    (r"(?<=\d )U\. ?S\. ?, ?(?=\d+ S\. ?Ct)", "U.S. ___, "),  # the page left blank: "593 U.S. , 141 S. Ct. 2104"
     (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?(?:2d|2nd)\.?,? ?(?=(?:at )?\d)", "F.2d "),
     (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?(?:3d|3rd)\.?,? ?(?=(?:at )?\d)", "F.3d "),
     (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?4th\.?,? ?(?=(?:at )?\d)", "F.4th "),
@@ -502,6 +503,11 @@ _PAGES_BEFORE = re.compile(r"(\d{1,3})((?:, ?\d{1,3})*) (?=[A-Z])")
 _TABLE_HEAD = re.compile(r"^.*\b(?:AUTHORITIES|CASES|Cases|Pages?|PAGES?|Page\(s\)) (?=[A-Z][^ ]* .*v\. )")
 
 
+# The line printed at the top of a page, run into the text: "Page: 16 Filed: 10/04/2021 16 HYUNDAI ELECTRIC v. US".
+_PAGE_HEADER = re.compile(r"\bPage:? \d|\bFiled:|\b\d\d/\d\d/\d{4}\b|\bStatement of [A-Z]|\bOpinions? of the Court\b|\bLAW JOURNAL\b|"
+                          r"\b(?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER),? \d{4}\b")
+
+
 def extract(text):
     """Every case citation in `text`, in order: full citations and short forms that name a volume
     ("Fowler, 344 F.3d at 1211"). "Id." and "supra" are skipped: they carry no volume or page."""
@@ -567,6 +573,8 @@ def extract(text):
             name = "" if not_a_case(flat[max(0, start - 120):start]) else plain_name(_cited_name(before, None, len(before)) or name)
             place, decided, _ = after_number(after + flat[end + 80:end + 170])
             court, year = (place, decided) if decided else (court, year)
+        name = "" if _PAGE_HEADER.search(name) else re.sub(r"(?<=[a-z])- (?=[a-z])", "", name)  # "See- ger", split across lines
+        parties = "" if short else " v. ".join(_DOCKET.sub("", x) for x in (c.metadata.plaintiff, c.metadata.defendant) if x)
         found.append({
             "text": matched,
             "span": [start, end],
@@ -583,7 +591,7 @@ def extract(text):
             "short": short,
             # eyecite's reading of the parties; used only to be more lenient when matching names
             # (joined with "v." so names_agree can ask that each party match, as for the name Redline read)
-            "parties": "" if short else " v. ".join(_DOCKET.sub("", x) for x in (c.metadata.plaintiff, c.metadata.defendant) if x),
+            "parties": "" if _PAGE_HEADER.search(parties) else parties,
         })
     full = {(f["volume"], f["reporter"], f["page"]): f for f in reversed(found) if f["docket"] and f["name"]}
     for f in found:  # "Sandoz, 2025 WL 3470502, at *6": its docket number and court stand where the brief first cites it

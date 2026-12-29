@@ -105,6 +105,47 @@ CourtListener does not have every case, so these maps work differently from the 
 
 Known only this far: opinions CourtListener released by 2026-09-30, and state cases thin out after 2020.
 
+## The citation directory
+
+`data/directory/` answers the citations the graph has no page map for. It is two SQLite files on disk, looked up by key, so
+it costs a server no memory. Redline runs without it, and then says it cannot check those citations.
+
+| File | Size | Holds |
+|---|---|---|
+| `citations.sqlite` | 655 MB | 12,624,766 citations of 7,489,408 cases, in 1,274 series |
+| `lawsuits.sqlite` | 1,039 MB | 19,123,477 lawsuits by court and docket number |
+
+- **Listed by CourtListener:** 11,352,699 citations. Parallel reporters ("123 P.2d 456"), Westlaw and Lexis numbers, the numbers
+  states give their own opinions ("2021 IL App (1st) 200123") and hundreds of smaller reporters.
+- **Written by the courts:** Redline has no access to Westlaw or Lexis. Judges who cite a Westlaw number write the case name, docket
+  number, court and date next to it, so 10.9 million opinions give the rest. A name known from one lawsuit only
+  counts if the opinion was written before 2023, when chatbots began to invent citations.
+- **Lawsuits:** when nobody has listed a Westlaw or Lexis number, Redline looks up the docket number. The answer stays
+  `UNVERIFIABLE`, with the reason `lawsuit_found` or `docket_differs`. Bankruptcies, warrants and criminal cases without an opinion are
+  left out.
+
+The directory can only turn an answer into `VERIFIED` or explain an `UNVERIFIABLE`. It never makes anything `FABRICATED`.
+
+`make directory` builds it after `make modern-fetch` and `python -m ingest.attest` (about 1 hour, 7 GB of memory).
+
+### How much of what judges cite is covered
+
+`make coverage` checks every full case citation in opinions since 2020 that were held back from the data (one in 20, chosen by id).
+
+| Citations to | Checked | Before the directory | Now |
+|---|---|---|---|
+| State reporters | 35,363 | 65.0% | 89.8% |
+| Federal appeals courts | 32,077 | 97.1% | 97.6% |
+| Supreme Court | 15,077 | 94.3% | 95.2% |
+| Westlaw numbers | 12,816 | 0.0% | 69.3% |
+| Official state numbers | 5,568 | 0.0% | 89.2% |
+| Federal trial courts | 5,038 | 93.0% | 96.5% |
+| Lexis numbers | 1,001 | 0.0% | 38.5% |
+| **All** | **106,940** | **68.3%** | **90.3%** |
+
+For another 1.9% the lawsuit is confirmed by its docket number. 109 were called fabricated, against 142 without the directory, and no
+new one. Nearly all are typing mistakes in the opinions; every one is listed in `bench/results/coverage.json`. `bench/results/coverage_before.json` is the run without the directory.
+
 ## The two stores
 
 | | Core store `data/redline-us/` | Federal pack `data/packs/redline-federal/` |

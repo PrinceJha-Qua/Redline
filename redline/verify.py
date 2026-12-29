@@ -511,9 +511,12 @@ def _from_directory(store, cite, result, as_of):
     rows = book.at(cite["reporter"], cite["volume"], cite["page_text"])
     common = common_words(store)
     readings = [x for x in map(_clean_name, _readings(cite)) if comparable(x) and (" v" in x or not _NOT_A_NAME.fullmatch(x))]
+    every = readings
+    if not cite["name"]:  # only eyecite's guess is left: heed it when it reads like a name, not like a line of the page
+        readings = [x for x in readings if " v" in x and not re.search(r"[\d()§\[\]:]", x)]
     if not rows:
         return _from_lawsuits(book, cite, common) if cite.get("docket") and readings else None
-    same = [r for r in rows if any(_agree(x, r["name"], common) for x in readings)]
+    same = [r for r in rows if any(_agree(x, r["name"], common) for x in every)]
     if same or not readings and len(rows) == 1 and result["verdict"] != "FABRICATED":
         return _verified_by_directory(store, cite, (same or rows)[0], as_of)
     if result["verdict"] == "FABRICATED" or result.get("reason_code") not in _NO_ANSWER or not readings:
