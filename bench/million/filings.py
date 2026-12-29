@@ -42,8 +42,10 @@ def flags(name):
     seen = set()
     for stem, r in pool.results(name):
         for c in r["cites"]:
-            if c["verdict"] == "FABRICATED":
-                yield f"{stem}~{c['text']}", "citation", c
+            key = f"{stem}~{c['text']}"
+            if c["verdict"] == "FABRICATED" and key not in seen:
+                seen.add(key)
+                yield key, "citation", c
         for q in r["quotes"]:
             wrong_page = (q.get("pin") or {}).get("verdict") == "WRONG_PAGE"
             if q["verdict"] in BAD_QUOTE or wrong_page:
@@ -64,7 +66,7 @@ def report(name, engine):
             unread.append(key)
         ok = bool(said and said["right"])
         out[kind]["right" if ok else "wrong"] += 1
-        listed.append({"key": key, "kind": kind, "right": ok, "why": (said or {}).get("why", "not read"), **{k: f.get(k) for k in ("text", "verdict", "reason", "case", "context")}})
+        listed.append({"key": key, "kind": kind, "right": ok, "why": (said or {}).get("why", "not read"), **{k: f.get(k) for k in ("text", "verdict", "reason", "case")}})
     cites = [c for _, r in runs for c in r["cites"]]
     quotes = [q for _, r in runs for q in r["quotes"]]
     right, total = sum(c["right"] for c in out.values()), sum(sum(c.values()) for c in out.values())
