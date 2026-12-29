@@ -127,6 +127,11 @@ def test_a_page_a_case_certainly_covers_proves_a_fake(modern_store):
     assert c["page_case"]["sure_last"] == 140
 
 
+def test_one_shared_party_does_not_stretch_a_case_past_its_known_pages(modern_store):
+    c = one(modern_store, "Marlowe v. Overbrook Township, 12 F.4th 260 (2d Cir. 2021).")
+    assert c["verdict"] == "UNVERIFIABLE", c["reason"]
+
+
 @pytest.mark.parametrize("page", [140, 170, 199, 250, 310, 330, 900])
 def test_a_page_no_case_is_sure_to_cover_proves_nothing(modern_store, page):
     c = one(modern_store, f"Varghese v. China Southern Airlines, 12 F.4th {page} (2d Cir. 2021).")

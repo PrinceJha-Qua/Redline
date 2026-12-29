@@ -570,6 +570,14 @@ def verify(store, cite, as_of=None):
         return _unverifiable(cite, f"Redline knows of no case starting on page {page} in volume {vol} of {reporter}. The one "
                                    f"before it, {_short(case)}, {far}, so Redline cannot tell what is printed there.",
                              reason_code="page_not_mapped")
+    if at_page and not starts and not cite.get("short") and all(_beyond(c, page) for c in agreeing or at_page):
+        # Past the known pages, one shared party is not enough: 768 F. Supp. 3d 1239 is Washington v. Trump, a case of
+        # its own, and not a page of Pacito v. Trump, 768 F. Supp. 3d 1199.
+        from .agent import same_parties
+        case = (agreeing or at_page)[0]
+        if not cite["name"] or not same_parties(cite["name"], case["name"]):
+            return _unverifiable(cite, f"Redline knows of no case starting on page {page} in volume {vol} of {reporter}, and cannot tell "
+                                       f"whether {_short(case)}, the one before it, runs that far.", reason_code="page_not_mapped")
     if at_page and not starts and (not named or agreeing):
         case = (agreeing or at_page)[0]  # a pin cite: "Havens Realty Corp., 455 U.S. 366" or "Fowler, 344 F.3d at 1211"
         note = [] if cite.get("short") else [f"Cited at page {page}, inside the case, which starts at page {case['first_page']}."]

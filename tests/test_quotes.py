@@ -261,6 +261,10 @@ def found(quote, opinion):
     ("instead of making such inquiry he willfully republishes", "instead of making such inquiry he wilfully republishes"),
     ("lies outside this limited jurisdiction, and the burden rests", "lies outside this limited jurisdiction, Turner v. Bank of North-America, "
                                                                      "4 Dali. 8, 11 (1799), and the burden rests"),
+    ("and whether or not discovery will be permitted here", "and “[wjhether or not discovery will be permitted here"),
+    ("statement from the government that dismissal is appropriate", "statement from the gov-eminent that dismissal is appropriate"),
+    ("it [i]s unrealistic to expect police to distinguish", "it was unrealistic to expect police to distinguish"),
+    ("a case in which a[] [noncitizen] who received inadequate notice", "a case in which an alien who received inadequate notice"),
 ])
 def test_scanning_errors_and_spellings_are_not_alterations(quote, opinion):
     assert found(quote, f"Before it. {opinion}. Then more.")["differences"] == []
@@ -269,6 +273,7 @@ def test_scanning_errors_and_spellings_are_not_alterations(quote, opinion):
 @pytest.mark.parametrize("quote, opinion", [
     ("the plaintiff's jurisdictional assertions that were at odds", "the plaintiff's factual assertions that were at odds"),
     ("the award was for $1,100 in all and no more", "the award was for $1,700 in all and no more"),
+    ("it is unrealistic to expect police to distinguish", "it was unrealistic to expect police to distinguish"),
     ("the rule applies [to all] and the officer reported it", "the rule never applies and the officer reported it"),
 ])
 def test_real_changes_are_still_alterations(quote, opinion):
@@ -289,3 +294,15 @@ def test_a_quotation_inside_a_parenthetical_is_not_from_the_case_cited_after_it(
 def test_words_quoted_from_the_other_side_are_not_credited_to_a_case():
     text = f"The reliance on {IQBAL}, 678 (2009), is inapt. Far from upholding a “blanket ban on every such recital,” Opp’n 5, the Court did not."
     assert check(text) == []
+
+
+def test_words_quoted_after_quoting_or_before_citing_are_not_pinned_on_the_wrong_case():
+    text = (f"See Momot v. Mastro, 652 F.3d 982, 988 (9th Cir. 2011), quoting {TWOMBLY}, 555 (2007) (“delegating to the arbitrators the "
+            f"authority to determine the validity of the clause”). See also {IQBAL}, 678 (2009) (the claim “need only be thinly pleaded in "
+            f"every such case” without “any detail”) (emphasis added) (citing {TWOMBLY}, 555 (2007)).")
+    assert not [q for q in check(text) if q["verdict"] in ("WRONG_CASE", "NOT_FOUND") and q["case"]["id"] == "US:550:544"]
+
+
+def test_words_after_an_amended_opinion_may_be_from_the_first_one():
+    text = (f"{IQBAL}, 678 (2009), amended, 550 U.S. 544 (2007) (“{THREADBARE}”).")
+    assert [q["verdict"] for q in check(text)] == ["MATCHES"]

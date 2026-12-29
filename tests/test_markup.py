@@ -331,3 +331,32 @@ def test_a_quotation_that_never_closes_spoils_one_paragraph_of_a_pdf():
     text = markup.read_brief(_pdf(BRIEF_PDF[0], 'The witness said "nothing of the kind was ever shown to me by anyone at that company, and I would '
                                   "have remembered it.", BRIEF_PDF[1]), "b.pdf")
     assert "ALTERED" in [q["verdict"] for q in service.check_text(text)["quotes"]]
+
+
+def test_a_footnote_does_not_break_the_sentence_that_runs_over_the_page():
+    """"533 U.S." at the foot of one page and "678" on the next, with footnote 1 between them, was read as 533 U.S. 1."""
+    from fpdf import FPDF
+    from redline import pages, service
+    out = FPDF()
+    for lines, note in ((['The rule is settled.', 'Cf. Zadvydas v. Davis, 533 U.S.'], ("1", " Defendants rely on another case.")),
+                        (['678, 693 (2001). See also', '8 U.S.C. § 1226 and the cases there.'], ("2", " That case is no longer good law."))):
+        out.add_page()
+        out.set_font("Times", size=12)
+        for line in lines:
+            out.cell(0, 6, line, new_x="LMARGIN", new_y="NEXT")
+        out.set_y(200)
+        out.set_font("Times", size=8)
+        out.write(6, note[0])
+        out.set_font("Times", size=12)
+        out.write(6, note[1])
+    brief = pages.read(bytes(out.output()), "b.pdf")
+    assert "533 U.S.\n678, 693" in brief.text and "8 U.S.C." in brief.text[:brief.notes]
+    assert [brief.page_at(brief.text.index(x)) for x in ("Defendants rely", "That case")] == ["1", "2"]
+    assert [c["verdict"] for c in service.check_text(brief.text)["citations"]] == ["VERIFIED"]
+
+
+def test_a_page_number_and_running_footer_is_not_a_footnote():
+    from redline import pages
+    page = [("Some of the body text of a brief that is long enough.\n", 12.0), ("%d ATTORNEY GENERAL\n", 8.0), ("More body text.", 12.0)]
+    drawn = [[(t % n if "%" in t else t, s) for t, s in page] for n in range(1, 6)]
+    assert pages._footnote_lines(drawn) == [{}] * 5
