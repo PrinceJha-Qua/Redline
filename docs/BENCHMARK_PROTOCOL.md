@@ -48,6 +48,12 @@ reported on its own.
   data has none there. That list was built from these same opinions. The number of verdicts it decided is reported, and
   opinions since 2020, which it never saw, are tested apart (Track 1b, when the coverage data is ready).
 
+## Track 1b: opinions since 2020
+
+- **Sample:** CourtListener opinions since 2020, one in twenty by number, kept out of everything Redline's data was built from.
+- Checked, judged and scored as Track 1, on the newest engine. The raw records used for judging end in 2020, so every
+  accusation in a newer volume is read by hand, and one that cannot be settled counts against Redline.
+
 ## Track 2: planted fakes
 
 - **Source:** the raw court records of the same 11 reporters, with no model anywhere. Seed `20261229`.
@@ -136,3 +142,6 @@ A missed mark is published as missed.
 - **2026-12-29, 30 jobs into the second run:** one function of the new engine (`_syllables`) took half the running time, so
   the workers use a faster form that skips cases which cannot match. One call in 50 is also answered by the engine's own
   function, and any difference stops the job.
+- **2026-12-29, after the second run:** Track 1b was written down, before Redline had been run on any of it. Tracks 1b, 3, 4 and
+  5 use the newest engine, `77e3851`. In Track 4, "cert. denied, 453 U.S. 922, overruled by" speaks of the case before the
+  page of orders, so ten such pages were left out.

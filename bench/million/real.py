@@ -91,6 +91,23 @@ def why(r):
     return r.get("reason_code") or "other"
 
 
+def opinion(check, store, text):
+    """Every citation in one opinion, and the words around each one called fabricated."""
+    cites = check(store, text)["citations"]
+    rows, flags = [], []
+    for c in cites:
+        rows.append([c["reporter"], c["volume"], c["page"], c["verdict"][0], why(c), int(c["short"]), c["status"] or ""])
+        if c["verdict"] == "FABRICATED":
+            a, b = c["span"]
+            same = [[o["text"], o["name"], o["year"]] for o in cites if o is not c and not o["short"]
+                    and o["volume"] and o["page"] and o["reporter"]]
+            flags.append({"citation": c["text"], "reporter": c["reporter"], "volume": c["volume"], "page": c["page"],
+                          "year": c["year"], "name": c["name"], "short_name": c["short_name"], "short": c["short"],
+                          "pin": c["pin"], "problem": c["problem"], "reason": c["reason"],
+                          "context": " ".join(text[max(0, a - 220):b + 120].split()), "others": same})
+    return {"rows": rows, "flags": flags} if cites else None
+
+
 def check_volume(store, job):
     from redline.verify import check
     slug, folder = job.split("~")
@@ -105,22 +122,9 @@ def check_volume(store, job):
         text = "\n\n".join(o.get("text") or "" for o in (case.get("casebody") or {}).get("opinions") or [])
         if not text.strip():
             continue
-        cites = check(store, text)["citations"]
-        if not cites:
-            continue
-        rows, flags = [], []
-        for c in cites:
-            rows.append([c["reporter"], c["volume"], c["page"], c["verdict"][0], why(c), int(c["short"]), c["status"] or ""])
-            if c["verdict"] == "FABRICATED":
-                a, b = c["span"]
-                same = [[o["text"], o["name"], o["year"]] for o in cites if o is not c and not o["short"]
-                        and o["volume"] and o["page"] and o["reporter"]]
-                flags.append({"citation": c["text"], "reporter": c["reporter"], "volume": c["volume"], "page": c["page"],
-                              "year": c["year"], "name": c["name"], "short_name": c["short_name"], "short": c["short"],
-                              "pin": c["pin"], "problem": c["problem"], "reason": c["reason"],
-                              "context": " ".join(text[max(0, a - 220):b + 120].split()), "others": same})
-        n += len(rows)
-        out.append({"id": stem, "name": case.get("name_abbreviation"), "date": case.get("decision_date"), "rows": rows, "flags": flags})
+        if found := opinion(check, store, text):
+            n += len(found["rows"])
+            out.append({"id": stem, "name": case.get("name_abbreviation"), "date": case.get("decision_date"), **found})
     return {"n": n, "job": job, "opinions": out}
 
 
