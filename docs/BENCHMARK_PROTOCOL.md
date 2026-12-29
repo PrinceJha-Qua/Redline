@@ -68,6 +68,31 @@ reported on its own.
 - **Controls:** 5,000 citations per reporter copied from the records unchanged, and 5,000 with only the year wrong.
   These must verify. They are controls, not evidence for question 1: the store was built from the same records.
 
+## Track 3: quotations and page numbers
+
+- **Volumes:** 240 drawn with seed `20261229` from F.3d (120), F. Supp. 2d (60) and F. Supp. 3d (60), none used by an
+  earlier quotation test. The words of every Supreme Court case in volumes 266 to 572 are added first.
+- **Real:** every quotation an opinion credits to a case Redline has the words of. Nearly all should match. "Altered" is
+  not an error count: courts and scanners do change words, and no sample this size can be read in full.
+- **Planted:** in each quotation that matched, one word is dropped, swapped or added, and a negation removed where there
+  is one. Each quotation found on its cited page is moved three pages. A change Redline does not notice is a miss.
+
+## Track 4: overruled cases, by the courts' own word
+
+- Every "overruled by" and "abrogated by" that directly follows a citation in the volumes of Track 1.
+- Redline is asked about the case so described. The score is the share it reports as overruled, for U.S. Reports and for
+  everything else apart. Redline's list covers Supreme Court cases only, so a low score is expected for the rest.
+
+## Track 5: real court filings
+
+- **Sample:** `bench/million/draw_briefs.py`. Case numbers drawn at random in ten federal trial courts, looked up in the
+  public RECAP archive. A fixed rule keeps lawyers' filings that argue law. At most four from one case.
+- **Every flag is read**: each citation called FABRICATED, and each quotation called ALTERED, WRONG_CASE or NOT_FOUND.
+  The reading is by Claude, not by a lawyer, against the filing and the source, and each one is published with its
+  evidence so that anyone can disagree.
+- **Score:** wrong flags out of all flags, and flags per filing. An undecided flag counts as wrong.
+- Once read, these filings are used up: any later engine needs a new draw (another seed) for its own number.
+
 ## Statistics
 
 - 95% intervals. For Track 1 the opinion is the unit (bootstrap over opinions), because citations in one opinion are
@@ -87,4 +112,10 @@ A missed mark is published as missed.
 
 ## Changes after the first commit
 
-None.
+- **2026-12-29, while Track 1 was running:** Tracks 3, 4 and 5 were written down, before any of them was run.
+- **2026-12-29, after reading the first 56 accusations of Track 1:** those showed a kind the rules above do not name: the
+  page is right and the *name* is misspelled by the court or the scanner ("Smith v Cari, LLC" for *Smith v. Carl, LLC*).
+  It is counted as its own group, and the result is given with and without it. A second automatic rule was added
+  *against* Redline: when the raw records do have the named case at that page, it is a Redline error without a reading.
+- **2026-12-29:** to save time, workers read a volume's lists once instead of once per question. One answer in 50 is
+  asked again in Redline's own query, and any difference stops the run. The number compared is in the results.
