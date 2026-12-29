@@ -11,6 +11,7 @@ Everything in Redline's stores is rebuilt from public sources with `make data` (
 | [Caselaw Access Project](https://static.case.law), Harvard Law School Library: *United States Reports* (vols. 1–572, 1754–2014) and *Federal Reporter, Third Series* (vols. 1–935, 1990–2019) | Every case's name, court, date and page range; parallel citations; the citations each opinion makes, already resolved to case ids; the court's parenthetical on a citation | Released without restriction (March 2024) |
 | [CourtListener bulk data](https://www.courtlistener.com/help/api/bulk-data/), Free Law Project, release 2026-09-30 | Volumes the Harvard data does not reach: case names, dates, courts, how long each opinion is, the page numbers printed inside it, and how 1.4 million opinions since 2020 cite other cases | Free of known copyright restrictions |
 | [Wikipedia: List of overruled United States Supreme Court decisions](https://en.wikipedia.org/wiki/List_of_overruled_United_States_Supreme_Court_decisions), which follows the Library of Congress table | 144 explicit overrulings, including 6 partial ones | CC BY-SA 4.0 |
+| Every opinion in the [Caselaw Access Project](https://static.case.law), all 40,622 volumes | 14,706 cases a later opinion calls overruled, abrogated or disapproved, with the sentence that says so | Released without restriction |
 
 Downloads land in `data/raw/` (about 2.4 GB, not committed). `ingest/fetch_cap.py` is resumable
 and refuses truncated files.
@@ -162,6 +163,30 @@ opinions start on the same page, the longer one keeps the plain id and the other
 `authority` is the HITS authority score over the citation graph (Kleinberg 1999), the measure
 Fowler and Jeon used for Supreme Court precedent. `cited_by` counts distinct citing cases.
 `status` is `overruled` or `overruled in part` where the overruling list says so.
+
+## Overrulings from every court
+
+`data/treatments.json.gz` holds 14,706 cases, whichever store is in use: 2,460 overruled or abrogated outright, 10,872 in part or on
+other grounds, 1,374 disapproved. `python -m ingest.treatments` reads them from what opinions say themselves, in two ways: the
+history courts add to a citation ("abrogated by Bell Atl. Corp. v. Twombly, 550 U.S. 544 (2007)") and the overruling court's
+own announcement ("we overrule Griffin v. State, 533 So.2d 444"). A sentence counts only when Redline verifies the overruled
+case, the overruling case is named and not older, and its court had the power to overrule. A claim about a Supreme Court case
+needs two opinions, or the Supreme Court's own.
+
+| What courts say | Status |
+|---|---|
+| overruled, abrogated | `overruled` |
+| the same "in part", "to the extent", or "on other grounds" | `overruled in part`, and the reason says which |
+| disapproved | `caution` |
+| "should be overruled", "abrogated by statute", a dissent's announcement | nothing |
+
+When opinions differ, the overruling court's words decide, and otherwise what most opinions say.
+
+**How often it is right.** Of 100 rows drawn at random and read by hand, 98 were right; the two mistakes are fixed and are now
+tests. Another 60 of the overruling courts' own announcements were all right. **How much it finds:** 433 cases that Redline
+verifies are called overruled or abrogated in the opinions of the benchmark's sample. With all 157 volumes those opinions came
+from left unread, Redline still warned on 354 of them (82%); before, it warned on 22. With every volume read it warns on 415 (96%),
+so most of the rest are cases whose overruling only one opinion mentions. The check and the reading were done by the same hand, so an independent test belongs in the benchmark.
 
 ## Measured on the core store
 

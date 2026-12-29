@@ -207,7 +207,8 @@ class _Passage:
             return first
         run = [first]
         for c in after[1:4]:
-            if c.get("short") or not _only_filler(self.text[run[-1]["span"][1]:c["span"][0]]):
+            another = c["name"] and c["name"] != first["name"] and not _EARLIER.search(c["name"])
+            if c.get("short") or another or not _only_filler(self.text[run[-1]["span"][1]:c["span"][0]]):
                 break
             run.append(c)
         return {**first, "also": [_slim(c) for c in run[1:]]}
@@ -236,8 +237,8 @@ class _Passage:
             c = next((c for c in self.full if c["span"][0] >= m.end()), None)
             if not c or not c["name"]:
                 continue
-            i = t.find(c["name"][:12], m.end())
-            if not 0 <= i - m.end() <= 110 or i > c["span"][0] or not _GAP.match(t[m.end():i]) \
+            i = t.rfind(c["name"][:12], m.end(), c["span"][0])
+            if not 0 <= i - m.end() <= 110 or not _GAP.match(t[m.end():i]) \
                     or _NOT_YET.search(t[max(0, m.start() - 60):m.start()]):
                 continue
             stop = re.search(r"(?:[a-z]{2}|[\])])\.(?= [A-Z]|$)", t[c["span"][1]:])

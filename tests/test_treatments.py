@@ -46,6 +46,7 @@ def test_a_statement_is_tied_to_both_cases(text, expected):
     "We are bound by prior decisions unless or until we overrule them. United States v. Jordan, 635 F.3d 1181 (11th Cir. 2011).",
     "We overrule Martin’s fifth proposition of law on the authority of State v. Belton, 149 Ohio St.3d 165 (2016).",
     "We must overrule Bailies v. City Council of Des Moines, 127 Iowa 124, 102 N.W. 813, if they are to prevail.",
+    "We overrule Double Diamond’s sole issue. For the facts, see Double Diamond, Inc. v. Hilco Elec. Coop., Inc., 127 S.W.3d 260 (2003).",
     "We overrule appellant’s sole issue. See Jackson v. Denno, 378 U.S. 368 (1964).",
     "Auer v. Robbins, 519 U.S. 452, 117 S.Ct. 905 (1997), should be overruled.",
     "Jackson v. State, 276 Ga. 408 (2003), was not overruled by Smith v. State, 280 Ga. 1 (2005).",
@@ -177,3 +178,9 @@ def test_a_newer_case_cannot_be_overruled_by_an_older_one(look):
     out, why = t.gather(finds("Sprint Telephony PCS, L.P. v. County of San Diego, 543 F.3d 571 (9th Cir. 2008), overruled by "
                               "City of Auburn v. Qwest Corp., 260 F.3d 1160 (9th Cir. 2001)."), look)
     assert out == {} and why["the years do not fit"] == 1
+
+
+def test_the_next_case_in_the_list_is_not_a_parallel_citation_of_the_overruler():
+    (f,) = finds("Ciaffone v. District Court, 113 Nev. 1165 (1997), overruled on other grounds by Leibowitz v. Dist. Ct., 119 Nev. "
+                 "523, 78 P.3d 515 (2003), and Waid v. Dist. Ct., 121 Nev. 605 (2005).")
+    assert [c["text"] for c in f["by"]["also"]] == ["78 P.3d 515"]
