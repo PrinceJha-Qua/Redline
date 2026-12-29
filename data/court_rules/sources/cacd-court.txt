@@ -1,0 +1,29 @@
+Standing Order § 1(a) (C.D. Cal.) (Court, J.)
+https://apps.cacd.uscourts.gov/JpsApi/file/7e7a0336-d4d0-4af7-317f-08df0388792c
+Read 2026-12-27
+
+[Excerpt: the part of the document that contains the rule.]
+that the parties file in the record in this case are cautioned that generative AI
+technologies sometimes may produce factually or legally inaccurate content. Federal
+Rule of Civil Procedure 11(b) requires that all parties who present papers to the Court
+certify “that to the best of the person’s knowledge, information, and belief, formed after
+an inquiry reasonable under the circumstances,” the factual and legal contentions are
+“warranted,” “nonfrivolous,” and “have evidentiary support.” Fed. R. Civ. P.
+11(b)(2)–(3).
+a. Declaration Certifying Use or Non-Use of Artificial Intelligence
+Every motion, pleading, or other paper must attach to the filing a separate
+declaration, signed under penalty of perjury, disclosing the use or non-use of generative
+Artificial Intelligence (“AI”) (e.g., Claude, ChatGPT, Harvey, CoCounsel, or Google
+Board). The preparer of the filing must certify that either (a) no portion of the filing
+was drafted by AI, or that (b) AI was used in drafting a portion of the filing, and that
+the filer has reviewed the source material and verified that the artificially generated
+content is accurate and complies with the filer’s Rule 11 obligations. The declaration
+must identify which, if any, portion of the filing incorporates Generative AI outputs.
+The Court warns that a party who presents to the Court a pleading, written motion, or
+other paper incorporating inaccurate or undeclared Generative AI outputs may be
+subject to sanctions, including referral to the State Bar, without further warning. See
+Fed. R. Civ. P. 11(c). Failure to submit a declaration attesting to the use or non-
+use of AI may result in the Court striking the filing.
+2. Civility
+All counsel 1 who appear in this action must immediately review and comply with
+the Civility and Professionalism Guidelines, which can be found on the Court’s website

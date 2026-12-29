@@ -1,0 +1,24 @@
+Standing Order re: GenAI (E.D. Pa.) (Marston, J.)
+https://www.paed.uscourts.gov/sites/paed/files/documents/procedures/marpold.pdf
+Read 2026-12-27
+
+IN THE UNITED STATES DISTRICT COURT
+FOR THE EASTERN DISTRICT OF PENNSYLVANIA
+STANDING ORDER RE: USE OF GENERATIVE ARTIFICIAL INTELLIGENCE
+(“GenAI”) IN CASES BEFORE JUDGE MARSTON
+Consistent with Rule 11(b) of the Federal Rules of Civil Procedure, any party, whether
+appearing pro se or through counsel, who uses a GenAI tool (e.g., ChatGPT, Claude, CoCounsel,
+Copilot, DeepSeek, Gemini, Harvey, Legora, or Perplexity) in the preparation or drafting of any
+document 1 filed with this Court shall disclose that GenAI has been used at the time of filing. This
+disclosure must take the form of a certification that (1) identifies the GenAI tool(s) used;
+(2) explains, in a short, clear, and plain factual statement, how the GenAI tool(s) were used;
+(3) verifies that the filer diligently reviewed each citation to the law or record in the filing and that
+all are authentic and accurate; and (4) includes the filer’s wet signature.
+Failure to comply with this Standing Order may result in sanctions; the filing being
+stricken; revocation of pro hac vice status or filing privileges; or other remedies that the Court
+deems appropriate, including referrals to the relevant State Bar. See Fed. R. Civ. P. 11(c).
+IT IS SO ORDERED.
+/s/ Karen Spencer Marston
+KAREN SPENCER MARSTON, J.
+This includes, but is not limited to, complaints, answers, counterclaims, motions, briefs, letters,
+proposed orders, and any other filings that a party files on the docket in their case.

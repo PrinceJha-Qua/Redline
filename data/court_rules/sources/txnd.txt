@@ -1,0 +1,33 @@
+N.D. Tex. L.R. 7.2(f)
+https://www.txnd.uscourts.gov/sites/default/files/documents/CIVRULES.pdf
+Read 2026-12-27
+
+[Excerpt: the part of the document that contains the rule.]
+(1) a table of contents with page references; and
+(2) an alphabetically arranged table of cases, statutes, and other authorities
+cited, with page references to the location of all citations.
+(e) Citations to Appendix. If a party’s motion or response is accompanied by an
+appendix, the party’s brief must include citations to each page of the appendix that supports
+each assertion that the party makes concerning any documentary or non-documentary
+materials on which the party relies to support or oppose the motion.
+(f) Disclosure of Use of Generative Artificial Intelligence.
+(1) A brief prepared using generative artificial intelligence must disclose this
+fact on the first page under the heading “Use of Generative Artificial
+Intelligence.” If the presiding judge so directs, the party filing the brief must
+disclose the specific parts prepared using generative artificial intelligence.
+(2) “Generative Artificial Intelligence” means a computer tool (whether
+referred to as “Generative Artificial Intelligence” or by another name) that
+is capable of generating new content (such as images and text) in response
+to a submitted prompt (such as a query) by learning from a large reference
+database of examples.
+(3) A party who files a brief that does not contain the disclosure required by
+subsection (f)(1) of this rule certifies that no part of the brief was prepared
+using generative artificial intelligence.
+LR 7.3 Confirmation of Informal Leave of Court.
+When a presiding judge informally grants leave, such as an extension of time to file a
+response, an attorney for the party to whom leave is granted must file a document confirming the
+leave and must serve the document on all other parties.
+LR 7.4 Certificate of Interested Persons.
+The initial responsive pleading or motion filed in lieu of a responsive pleading that a
+defendant files in a civil action must be accompanied by a separately signed certificate of interested
+persons that complies with LR 3.1(c) or 3.2(e). If the defendant concurs in the accuracy of another

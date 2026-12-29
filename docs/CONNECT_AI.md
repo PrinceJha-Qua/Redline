@@ -27,6 +27,7 @@ The tools:
 | `related_authority` | good-law cases courts cite together with yours |
 | `what_if_overruled` | overrule a Supreme Court case hypothetically (rolled back) and see what relies on it |
 | `get_case`, `search_cases`, `coverage` | look up cases and what the store holds |
+| `court_ai_rules` | the AI disclosure and certification rules on file for a court and judge, with the wording and the official link |
 
 Run Redline locally (`make setup && make run`) and your text never leaves your machine. Point the tools
 at a hosted copy instead, and the text goes to that server.

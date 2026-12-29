@@ -1,0 +1,23 @@
+Judge Johnston's standing order on AI (N.D. Ill.)
+https://www.ilnd.uscourts.gov/judge_display.php?LastName=Johnston
+Read 2026-12-27
+
+[Excerpt: the part of the document that contains the rule.]
+These motions should contain representation by counsel that the motion is agreed and should be captioned as such. These motions will not require an appearance and need not be set on the motion calendar unless, in the unlikely event, the Court notifies counsel that an appearance is necessary.
+These motions should be filed and a proposed order submitted to Proposed_Order_Johnston@ilnd.uscourts.gov. All other motions must be presented in open court.
+Artificial Intelligence (AI)
+chevron_right
+print
+Some of the Court's standing orders address the Court's idiosyncrasies, such as its procedures for filing summary judgment motions.
+But other standing orders—which are unfortunately necessary—are often terse reminders that all filers need to follow statutes,
+the Federal Rules of Civil Procedure, and the Local Rules for the U.S. District Court for the Northern District of Illinois.
+The Court believes that a reasonable standing order on the use of artificial intelligence (AI) would fall into the latter category. So here's this Court's standing order on AI: Anyone—counsel and unrepresented parties alike—using AI in connection with the filing of a pleading, motion, or paper in this Court or the serving/delivering of a request, response, or objection to discovery must comply with Rule 11(b) and Rule 26(g) of the Federal Rules of Civil Procedure, and any other relevant rule,
+including any applicable ethical rule. See Maura R. Grossman, Paul W. Grimm & Daniel G. Brown, Is Disclosure and Certification of the Use of Generative AI Really Necessary?,
+107 Judicature 68 (2023).
+Bench Trials
+chevron_right
+print
+Parties to a bench trial shall comply with the following procedures and requirements. The parties must order the transcript upon the completion of the trial. Thirty-five days after completion of the transcript, the parties must jointly file a Proposed Statement of Stipulated Facts. The parties must reasonably agree on the Proposed Statement of Stipulated Facts. The Court understands that facts and the inferences drawn from facts can be—and usually are—very different. Undisputed facts should be admitted and the inferences drawn from those facts can be litigated in the memoranda of law. The Proposed Statement of Stipulated Facts should be filed with the Court and a courtesy copy provided in Word format through the Court’s proposed order portal.
+Twenty-one days after the filing of the Proposed Statement of Stipulated Facts, the plaintiff shall file a memorandum of law with citations to the trial transcript and pertinent authority, along with any supplemental statements of fact not in the Statement of Stipulated Facts. Twenty-one days after the filing of the plaintiff’s memorandum, the defendant shall file a response brief, along with any supplemental statements of fact not in the Statement of Stipulated Facts and responses to the plaintiff’s supplemental statements of fact. Fourteen days after the filing of the response brief, the plaintiff shall file a reply brief and responses to the defendant’s supplemental statements of fact. All supplemental statements of fact and responses to supplemental statements of fact shall include citations to the transcript.
+The court shall rule by mail unless the parties are otherwise notified. If counsel think of a better process, they are free to propose it to the Court. It’s all ears.
+Case Management Orders

@@ -8,7 +8,7 @@ import os
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 
-from . import service
+from . import rules, service
 
 # MCP over HTTP only answers requests addressed to these hosts (protection against DNS rebinding).
 # A deployment adds its own name: REDLINE_ALLOWED_HOSTS="redline.example.org,redline.example.org:*"
@@ -81,6 +81,18 @@ def get_case(case_id: str) -> dict:
 def search_cases(query: str, limit: int = 10) -> list:
     """Find cases by name, such as "Chevron" or "Loper Bright"."""
     return service.search(query, limit)
+
+
+@mcp.tool()
+def court_ai_rules(court: str, judge: str | None = None) -> dict:
+    """The AI rules on file for a US court (such as "N.D. Tex." or "Florida state courts") and `judge`: what must be
+    certified or disclosed, the exact wording where the court prescribes one, and the official source. Quote
+    `wording` word for word and never write certification wording yourself. A rule whose source has
+    `read: false` has no wording here: send the user to its link. Nothing on file does not mean no rule."""
+    try:
+        return rules.lookup(court, judge)
+    except ValueError as e:
+        return {"error": str(e)}
 
 
 @mcp.tool()

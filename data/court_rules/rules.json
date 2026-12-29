@@ -1,0 +1,1476 @@
+{
+ "checked": "2026-12-27",
+ "courts": [
+  {
+   "id": "casb",
+   "group": "Bankruptcy courts on file",
+   "short": "Bankr. S.D. Cal.",
+   "name": "U.S. Bankruptcy Court, Southern District of California",
+   "site": "https://www.casb.uscourts.gov"
+  },
+  {
+   "id": "okwb",
+   "group": "Bankruptcy courts on file",
+   "short": "Bankr. W.D. Okla.",
+   "name": "U.S. Bankruptcy Court, Western District of Oklahoma",
+   "site": "https://www.okwb.uscourts.gov"
+  },
+  {
+   "id": "bap10",
+   "group": "Bankruptcy courts on file",
+   "short": "B.A.P. 10th Cir.",
+   "name": "Bankruptcy Appellate Panel, Tenth Circuit",
+   "site": "https://www.bap10.uscourts.gov"
+  }
+ ],
+ "rules": [
+  {
+   "id": "fl",
+   "court": "state-fl",
+   "judge": null,
+   "requires": "signature",
+   "title": "Rule 2.515(d)(2): what your signature represents",
+   "cite": "Fla. R. Gen. Prac. & Jud. Admin. 2.515(d)(2)",
+   "summary": "Signing a filing in any Florida state court represents that every authority in it exists and is accurately cited. It covers lawyers and people without one, whether or not AI was used. There is nothing separate to file.",
+   "url": "https://flcourts-media.flcourts.gov/content/download/2489374/opinion/Opinion_SC2026-0673.pdf",
+   "dated": "May 28, 2026",
+   "effective": "2026-06-15",
+   "disclose_ai": false,
+   "quote": [
+    "(2) Representation by Signer. On filing, each signer represents that:",
+    "(D) the legal authorities identified exist and are accurately cited.",
+    "The Court may, on its own motion or the motion of a party, impose sanctions for any filing inconsistent with this representation after providing the signer notice and an opportunity to be heard. Such sanctions may include reprimand, contempt, striking of the document, dismissal of proceedings, costs, attorneys’ fees, or other sanctions."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "4548dc0d089c65934f01270e230a9e3643edad528174514512db4fb834515df5"
+   }
+  },
+  {
+   "id": "fl-ao",
+   "court": "state-fl",
+   "judge": null,
+   "requires": "bars_extra",
+   "title": "Florida courts may not add their own AI requirements",
+   "cite": "Fla. Sup. Ct. Admin. Order AOSC26-12",
+   "summary": "The Florida Supreme Court told courts across the state to rely on Rule 2.515(d)(2). Earlier circuit orders and judges' own AI certificates no longer apply.",
+   "url": "https://flcourts-media.flcourts.gov/content/download/2489379/file/AOSC26-12.pdf",
+   "dated": "May 28, 2026",
+   "effective": "2026-06-15",
+   "disclose_ai": false,
+   "quote": [
+    "The amendments to rule 2.515(d)(2) obviate the need for circuit-level disclosure or certification requirements about the use of artificial intelligence and the accuracy of information in court filings. Accordingly, courts may not impose such requirements – whether through local administrative orders, court policies, judicial practices and procedures, or other means. Rather, courts should rely on amended rule 2.515(d)(2), including the enforcement authority expressly set out in the rule."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "ac0d95053424a07232993105f738cc966eca882552db4473f7a620a9f0374fef"
+   }
+  },
+  {
+   "id": "tx",
+   "court": "state-tx",
+   "judge": null,
+   "requires": "signature",
+   "title": "Rule 13(c): what your signature represents",
+   "cite": "Tex. R. Civ. P. 13(c)",
+   "summary": "From January 1, 2027, signing a filing in a Texas court represents that you checked it, including that citations, quotations and holdings are not fabricated, or made sure another attorney did. Rule of Appellate Procedure 9.1(d) says the same for appeals and adds record citations.",
+   "url": "https://www.txcourts.gov/media/1463808/269092.pdf",
+   "dated": "December 4, 2026",
+   "effective": "2027-01-01",
+   "disclose_ai": false,
+   "quote": [
+    "(c) Representations by Signer. By signing a court filing, the signer represents to the court that:\n(1) the signer reviewed the filing and either:\n(A) verified its accuracy, including that the legal citations, quotations, and holdings are not fabricated; or\n(B) ensured another attorney verified its accuracy; and\n(2) to the best of the signer’s knowledge, information, and belief formed after reasonable inquiry the filing is not groundless, brought in bad faith, or brought for the purpose of harassment."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "fcf003c57d302c7439300a339284b7cf8485f3821a6c5f44d15ec3c86e0739b7"
+   }
+  },
+  {
+   "id": "in",
+   "court": "state-in",
+   "judge": null,
+   "requires": "signature",
+   "title": "Trial Rules 11 and 11.1: what your signature certifies",
+   "cite": "Ind. Trial Rules 11(B), 11.1(C)",
+   "summary": "Signing certifies that any cited legal authority is authentic. Rule 11(B) covers lawyers and Rule 11.1(C) people without one. Both say they include filings prepared with the help of AI.",
+   "url": "https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf",
+   "dated": "July 14, 2026",
+   "effective": "2026-08-01",
+   "disclose_ai": false,
+   "quote": [
+    "This rule applies to all pleadings, motions, and other submissions to the court by parties represented by an attorney, including without limitation those prepared with the assistance of artificial intelligence, the internet, or other resources.",
+    "The signature certifies that the signer has read the pleading, motion, or other submission; that to the best of the signer’s knowledge, information, and belief, the factual contentions have evidentiary support or, if specifically so identified, will likely have evidentiary support after a reasonable opportunity for investigation or discovery, and denials of factual contentions are warranted on the evidence or reasonably based on belief or lack of information; that the claims, defenses, and other legal contentions are warranted by existing law or a nonfrivolous argument for extending, modifying, or reversing existing law or for establishing new law; that any cited legal authority is authentic; and that it is not presented to delay or harass."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "feb71acdfeda15d0895d858f54788e90ca9e49db1c1230a7f7ba105af713569f"
+   }
+  },
+  {
+   "id": "ct",
+   "court": "state-ct",
+   "judge": null,
+   "requires": "signature",
+   "title": "Practice Book § 4-9: verify what AI produced",
+   "cite": "Conn. Practice Book §§ 4-2(b), 4-9",
+   "summary": "Anyone who uses generative AI on a filing must independently verify every citation, authority and piece of evidence it produced. Under § 4-2(b), the signature certifies that this was done. There is nothing separate to file.",
+   "url": "https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf",
+   "dated": "June 23, 2026",
+   "effective": "2026-06-23",
+   "disclose_ai": false,
+   "quote": [
+    "(b) Due to the risk that generative AI can create inaccurate factual and legal information, including, without limitation, faulty citations to legal authority, fabricated quotations from such authority, and inaccurate or fabricated evidence, any person who uses generative AI in the creation or editing of any document filed with the court shall independently verify all citations, legal authorities or evidence produced by generative AI. The failure to do so may result in court-imposed sanctions, including, without limitation, the entry of a nonsuit or default judgment.",
+    "(c) Any person who files documents with the court represents that they have reviewed this rule and, by filing the document, represents that they have made good faith, diligent efforts to ensure compliance with their obligations under this rule, all other rules of practice, the Rules of Professional Conduct, and any applicable provision of Connecticut law regarding the use of or reliance on generative AI."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "abedee45c50bb9eaad291714b52af240a6feae9b999a10a439e4666b042a7a00"
+   }
+  },
+  {
+   "id": "ny",
+   "court": "state-ny",
+   "judge": null,
+   "requires": "optional",
+   "title": "Part 161: AI in court papers",
+   "cite": "22 NYCRR Part 161",
+   "summary": "Search results say that New York does not require disclosure of AI use statewide, and that each court may adopt a model rule under which the signature certifies a check for fabricated material. Look up your judge's part rules.",
+   "url": "https://www.nycourts.gov/rules/part-161-use-artificial-intelligence-technology",
+   "dated": null,
+   "effective": "2026-06-01",
+   "disclose_ai": false,
+   "quote": [],
+   "wording": [],
+   "source": {
+    "read": false
+   }
+  },
+  {
+   "id": "txnd",
+   "court": "txnd",
+   "judge": null,
+   "requires": "disclose",
+   "title": "Local Civil Rule 7.2(f): disclose AI on the first page",
+   "cite": "N.D. Tex. L.R. 7.2(f)",
+   "summary": "A brief prepared using generative AI must say so on its first page, under the heading “Use of Generative Artificial Intelligence.” A brief without that disclosure certifies that no part of it was. Local Criminal Rule 47.2(e) covers criminal cases.",
+   "url": "https://www.txnd.uscourts.gov/sites/default/files/documents/CIVRULES.pdf",
+   "dated": "Local rules effective September 1, 2026",
+   "effective": null,
+   "disclose_ai": true,
+   "quote": [
+    "(1) A brief prepared using generative artificial intelligence must disclose this fact on the first page under the heading “Use of Generative Artificial Intelligence.” If the presiding judge so directs, the party filing the brief must disclose the specific parts prepared using generative artificial intelligence.",
+    "(3) A party who files a brief that does not contain the disclosure required by subsection (f)(1) of this rule certifies that no part of the brief was prepared using generative artificial intelligence."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "46a817694c28c41732b91b2b672fe23ee08ad28f8c633a97534312a1b1f29dba"
+   }
+  },
+  {
+   "id": "txnd-starr",
+   "court": "txnd",
+   "judge": "Brantley Starr",
+   "requires": "none",
+   "title": "Judge Starr's certificate is withdrawn",
+   "cite": "Judge Starr, N.D. Tex.",
+   "summary": "The certification that Judge Starr made well known in 2023 is no longer required. Local Civil Rule 7.2(f) applies instead.",
+   "url": "https://www.txnd.uscourts.gov/judge/judge-brantley-starr",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "Judge Starr no longer requires a certification on the use of artificial intelligence in light of the Court's adoption of Local Civil Rule 7.2(f) and Local Criminal Rule 47.2(e), requiring the disclosure of the use of generative AI in documents that lawyers prepared using generative AI."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "page"
+   }
+  },
+  {
+   "id": "txed",
+   "court": "txed",
+   "judge": null,
+   "requires": "verify",
+   "title": "Local Rules CV-11(g), AT-3(m) and CR-57: review and verify",
+   "cite": "E.D. Tex. L.R. CV-11(g), AT-3(m), CR-57",
+   "summary": "If you use generative AI, you must review and verify everything it produced. The rules cover lawyers, people without one, and criminal cases. They ask for nothing separate to be filed, but some judges here do.",
+   "url": "https://www.txed.uscourts.gov/sites/default/files/HR_Docs/TXED%20Local%20Rules%202026.Updated%20as%20of%20GO%2026-10_Final.pdf",
+   "dated": "Local rules as amended November 4, 2026",
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "(g) Use of Generative Artificial Intelligence Technology. All litigants remain responsible for the accuracy and quality of legal documents produced with the assistance of generative artificial intelligence technology. Litigants are cautioned that certain generative artificial intelligence technologies may produce factually or legally inaccurate content. If a litigant chooses to employ generative artificial intelligence technology, the litigant continues to be bound by the requirements of Fed. R. Civ. P. 11 and must review and verify all content to ensure that it complies with all such standards."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "9548e8afb5d44e38c4c6634a627718ae45a7c3d6ada8c81dc11da84b0abb083e"
+   }
+  },
+  {
+   "id": "txed-love",
+   "court": "txed",
+   "judge": "John D. Love (Magistrate Judge)",
+   "requires": "certify",
+   "title": "Certificate of Generative Artificial Intelligence Usage",
+   "cite": "Standing Order (E.D. Tex. Apr. 9, 2025) (Love, Mag. J.)",
+   "summary": "The order asks for this certificate with all filings, saying whether AI was used, which tool, how, and that the result was checked. A filing without one is taken to certify that no AI was used.",
+   "url": "https://www.txed.uscourts.gov/sites/default/files/judgeFiles/JDL%20Standing%20Order%20on%20AI%204.9.25.pdf",
+   "dated": "April 9, 2025",
+   "effective": "2025-04-09",
+   "disclose_ai": true,
+   "quote": [
+    "Consistent with Federal Rule of Civil Procedure 11(b), and the certifications required thereunder, any party, whether appearing pro se or through counsel, must include with all filings a “Certificate of Generative Artificial Intelligence Usage” that discloses:\n(1) “generative artificial intelligence” was used (or not used);\n(2) the specific tool the party used;\n(3) how the party used the tool in preparing the relevant document; and\n(4) that the party certifies they have checked the accuracy of any portion of the document drafted or assisted by the tool, including all factual and procedural background, citations, and legal authority.",
+    "The court presumes that a party who files a document that does not contain this certification certifies that no part of the document was prepared using generative artificial intelligence."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "b7a54638266faadc91d625da94224539b236790f6c91ca9662aa0330445d664a"
+   }
+  },
+  {
+   "id": "txed-crone",
+   "court": "txed",
+   "judge": "Marcia A. Crone",
+   "requires": "certify_if_ai",
+   "title": "Certificate of Generative Artificial Intelligence Usage",
+   "cite": "E.D. Tex. Standing Order MC-11 (July 20, 2026) (Crone, J.)",
+   "summary": "If AI helped draft a pleading, include this certificate. It must disclose the use, certify that you verified the result, and certify that no confidential or privileged information was disclosed.",
+   "url": "https://www.txed.uscourts.gov/sites/default/files/judgeFiles/Standing%20Order%20MC-11%20(7.15.26).pdf",
+   "dated": "July 20, 2026",
+   "effective": "2026-07-20",
+   "disclose_ai": true,
+   "quote": [
+    "If a party utilizes AI to draft or assist in drafting a pleading, the party must include with the pleading a “Certificate of Generative Artificial Intelligence Usage.” The certificate must disclose the use of AI and certify that the party has independently verified the accuracy of any portion of the document drafted or assisted by the tool. The party must further certify that the use of AI has not resulted in the disclosure of confidential or privileged information to an unauthorized party."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "64889ec90c7cd41812f0495a2d17dc5af7eb4388e6f3d175fc09ce53959fd380"
+   }
+  },
+  {
+   "id": "txwd-gonzalez",
+   "court": "txwd",
+   "judge": "Ernest Gonzalez",
+   "requires": "certify_if_ai",
+   "title": "Certificate of Generative Artificial Intelligence Usage",
+   "cite": "Standing Order (W.D. Tex. June 25, 2026) (Gonzalez, J.)",
+   "summary": "If AI helped draft a pleading, include this certificate. It applies to civil and criminal cases, with or without a lawyer.",
+   "url": "https://www.txwd.uscourts.gov/wp-content/uploads/2026/06/EG-Standing-Order-on-AI-1st-draft-6-24-2026.pdf",
+   "dated": "June 25, 2026",
+   "effective": "2026-06-25",
+   "disclose_ai": true,
+   "quote": [
+    "If counsel utilizes generative artificial intelligence to draft or assist in drafting a pleading, counsel must include with the pleading a “Certificate of Generative Artificial Intelligence Usage,” an example of which is appended to this Standing Order as Appendix C. The certificate must disclose the use of generative artificial intelligence and certify that counsel has independently verified the accuracy of any portion of the document drafted or assisted by the tool. Counsel must further certify that the use of generative artificial intelligence has not resulted in the disclosure of confidential or privileged information to an unauthorized party.",
+    "The Court hereby extends the certification requirements of Section 11(a) to parties appearing before the Court in all cases, including civil cases. An example of such certificate is appended to this Order as Appendix A."
+   ],
+   "wording": [
+    {
+     "label": "The court's example certificate (Appendix A)",
+     "text": "This document was generated with the assistance of [Name of Program], a generative artificial intelligence tool. I hereby certify that I have independently verified the accuracy of the legal and factual assertions contained in this document. I further certify that the use of generative artificial intelligence has not resulted in the disclosure of any confidential or privileged information to any unauthorized party."
+    }
+   ],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "7db1d58fa8e713fadbf16b59bdaf70e4150409e30933083c1ab8d990c6ea1c04"
+   }
+  },
+  {
+   "id": "txsd",
+   "court": "txsd",
+   "judge": null,
+   "requires": "verify",
+   "title": "General Order 2025-04: check before you file",
+   "cite": "S.D. Tex. Gen. Order 2025-04",
+   "summary": "The court warns against filing anything drafted with generative AI without checking it. Whoever signs is responsible under Rule 11. There is nothing separate to file, but some judges here ask for a certificate.",
+   "url": "https://www.txs.uscourts.gov/sites/txs/files/general-orders/General_Order_2025-04_Use_of_Generative_AI_in_Court_Filings.pdf",
+   "dated": "May 7, 2025",
+   "effective": "2025-05-07",
+   "disclose_ai": false,
+   "quote": [
+    "Attorneys and self-represented litigants are cautioned against submitting to the Court any pleading, written motion, or other paper drafted using generative artificial intelligence (e.g., ChatGPT, Harvey.AI, generative AI services) without checking the submission for accuracy as certain technologies may produce factually or legally inaccurate content and should never replace the lawyer’s independent legal judgment. Any attorney or self-represented litigant who signs a pleading, written motion, or other paper submitted to the Court will be held responsible for the contents of that filing under Rule 11, regardless of whether generative artificial intelligence drafted any portion of that filing."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "930d57465e0e90e145a4d1d9f67200558855bc997724e667cd2e526892b99c58"
+   }
+  },
+  {
+   "id": "txsd-olvera",
+   "court": "txsd",
+   "judge": "Rolando Olvera",
+   "requires": "certify",
+   "title": "Mandatory certificate regarding generative AI",
+   "cite": "Judge Olvera's Local Rules (Civil) § 8(C) (S.D. Tex. Oct. 6, 2026)",
+   "summary": "Every lawyer and every party without one must file this certificate with the proposed scheduling order, whether or not AI is used. Filings from a party who does not will be struck.",
+   "url": "https://www.txs.uscourts.gov/sites/txs/files/Judge%20Olvera%20Local%20Rules%20(Civil)%2010-06-26%20.pdf",
+   "dated": "October 6, 2026",
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "(1) All attorneys and pro se litigants appearing before the Court must, together with their proposed scheduling order, file a certificate attesting either that no portion of any filing will be drafted by generative artificial intelligence (such as ChatGPT, Claude, Harvey.AI, or Google Bard) or that any language drafted by generative artificial intelligence will be checked for accuracy, using print reporters or traditional legal databases, by a person."
+   ],
+   "wording": [
+    {
+     "label": "The court's sample certificate",
+     "text": "I hereby certify that I have read and will comply with all of Judge Rolando Olvera’s local rules related to generative artificial intelligence. I further certify that no portion of any filing will be drafted by generative artificial intelligence or that any language drafted by generative artificial intelligence—including quotations, citations, paraphrased assertions, and legal analysis—will be checked for accuracy, using print reporters or traditional legal databases, by a person before it is submitted to the Court. I understand that any attorney or pro se litigant who signs any filing here will be held responsible for the contents according to applicable rules of attorney or civil discipline, whether or not generative artificial intelligence drafted any portion of that filing."
+    }
+   ],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "5199b53f7f076c1ed9441f0e8bbcdefb20c97443a5f1c7180c1a590e89722e0c"
+   }
+  },
+  {
+   "id": "txsd-marmolejo",
+   "court": "txsd",
+   "judge": "Marina Garcia Marmolejo",
+   "requires": "verify",
+   "title": "Review AI-assisted filings before submission",
+   "cite": "Judge Marmolejo's Civil Court Procedures § 8 (S.D. Tex. Apr. 2026)",
+   "summary": "Anything prepared with generative AI must be thoroughly reviewed for factual and legal accuracy. The judge also adopts General Order 2025-04. There is nothing separate to file.",
+   "url": "https://www.txs.uscourts.gov/sites/txs/files/Civ_MGM_April2026.Final_.pdf",
+   "dated": "April 2026",
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "Attorneys and self-represented litigants must ensure that any filing prepared with the assistance of generative artificial intelligence (e.g., ChatGPT, Harvey.AI, or similar tools) is thoroughly reviewed for factual and legal accuracy prior to submission. These tools are capable of producing content that may be factually incorrect or legally unsound. All counsel and pro se parties are reminded that, consistent with Federal Rule of Civil Procedure 11, the person signing any pleading, motion, or other paper remains fully responsible for its content, regardless of whether it was drafted in whole or in part by generative AI. The Court will not accept the excuse that such content was prepared by AI, staff, or others when assessing potential violations of Rule 11 or applicable ethical obligations."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "7743640e4f2423f32b333c5496aceed6b063c159517d5496261c38bb79300035"
+   }
+  },
+  {
+   "id": "txsd-kazen",
+   "court": "txsd",
+   "judge": "John A. Kazen",
+   "requires": "verify",
+   "title": "Review AI-assisted filings before submission",
+   "cite": "Judge Kazen's Civil Court Procedures § 8 (S.D. Tex. Apr. 2026)",
+   "summary": "Anything prepared with generative AI must be thoroughly reviewed for factual and legal accuracy. The judge also adopts General Order 2025-04. There is nothing separate to file.",
+   "url": "https://www.txs.uscourts.gov/sites/txs/files/Civ%20Court%20Procedures_JAK_April%202026%20v2%20Final.pdf",
+   "dated": "April 2026",
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "Attorneys and self-represented litigants must ensure that any filing prepared with the assistance of generative artificial intelligence (e.g. ChatGPT, Harvey.AI, or similar tools), is thoroughly reviewed for factual and legal accuracy prior to submission. These tools are capable of producing content that may be factually incorrect or legally unsound. All counsel and pro se parties are reminded that, consistent with Federal Rule of Civil Procedure 11, the person signing any pleading, motion, or other paper remains fully responsible for its content, regardless of whether it was drafted in whole or in part by generative AI. The Court will not accept the excuse that such content was prepared by AI, staff, or others when assessing potential violations of Rule 11 or applicable ethical obligations."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "2cadda18e0dcefcba01dc4a290fb95c7c3574466cedd7375aae6ddd059b7f74a"
+   }
+  },
+  {
+   "id": "ca5",
+   "court": "ca5",
+   "judge": null,
+   "requires": "none",
+   "title": "No special AI rule for briefs",
+   "cite": "5th Cir., Court Decision on Proposed Rule",
+   "summary": "The court considered a certificate for briefs and decided not to adopt one. The usual duty to check a filing for truthfulness and accuracy applies.",
+   "url": "https://www.ca5.uscourts.gov/docs/50decee8-be93-41d3-89f4-6ab796859e84/Court%20Decision%20on%20Proposed%20Rule.pdf",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "The court, having considered the proposed rule, the accompanying comments, and the use of artificial intelligence in the legal practice, has decided not to adopt a special rule regarding the use of artificial intelligence in drafting briefs at this time. Parties and counsel are reminded of their duties regarding their filings before the court under Federal Rule of Appellate Procedure 46(b)(1)(B). Parties and counsel are responsible for ensuring that their filings with the court, including briefs, shall be carefully checked for truthfulness and accuracy as the rules already require. “I used AI” will not be an excuse for an otherwise sanctionable offense."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "55244e41b5b47dcaa0c4982a0b0aa5fa2c2a77c9b80dd625b02d81918c9f7d72"
+   }
+  },
+  {
+   "id": "njd",
+   "court": "njd",
+   "judge": null,
+   "requires": "verify",
+   "title": "Standing Order 2026-05: check before you file",
+   "cite": "D.N.J. Standing Order 2026-05",
+   "summary": "The court warns against filing anything drafted with generative AI without first checking it. Whoever signs is responsible under Rule 11. There is nothing separate to file.",
+   "url": "https://www.njd.uscourts.gov/sites/njd/files/StandingOrder2026-05.pdf",
+   "dated": "December 21, 2026",
+   "effective": "2026-12-21",
+   "disclose_ai": false,
+   "quote": [
+    "IT IS ORDERED, effective immediately, that counsel and pro se litigants are reminded of their obligations under Rule 11 and are cautioned against submitting to the Court any pleading, written motion, or other paper drafted using generative AI without first checking the submission to ensure its accuracy; and it is further ORDERED that any attorney or self-represented litigant who signs a pleading, written motion, or other paper submitted to the Court will be held responsible for the contents of that filing under Rule 11, regardless of whether generative AI drafted any portion of that filing."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "4d8a3801e2f669292457218ab7f553ca21be9c67fdedce3c7907c03b208db09d"
+   }
+  },
+  {
+   "id": "ksd",
+   "court": "ksd",
+   "judge": null,
+   "requires": "on_request",
+   "title": "Standing Order 26-01: verify, and be ready to swear to it",
+   "cite": "D. Kan. Standing Order 26-01",
+   "summary": "You must review and verify everything AI drafted or helped with. The court may order a sworn statement naming the tool and certifying your review, but does not ask for one by default.",
+   "url": "https://ksd.uscourts.gov/sites/ksd/files/Standing%20Order%2026-01%20Use%20of%20AI.pdf",
+   "dated": "January 28, 2026",
+   "effective": "2026-01-28",
+   "disclose_ai": false,
+   "quote": [
+    "Litigants are therefore responsible for reviewing and verifying the accuracy of all content filed with this court that was drafted or assisted by an AI tool. This includes citations to legal authority, quotations, paraphrased assertions, legal analysis, factual and procedural backgrounds, and the like.",
+    "The court also has broad discretion to require a party in any case to include a sworn statement in all filings disclosing the extent to which AI was used to generate the filing, naming the AI tool used, identifying which portion of the filing includes AI-generated content, and/or certifying that the filer personally reviewed and verified the accuracy of each legal authority cited therein."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "eb94d44765329585593db77b40bc7ffe7ddebb584b709e2b600ab1b1dce1656e"
+   }
+  },
+  {
+   "id": "oknd",
+   "court": "oknd",
+   "judge": null,
+   "requires": "on_request",
+   "title": "General Order 26-7: verify, and be ready to swear to it",
+   "cite": "N.D. Okla. Gen. Order 26-7",
+   "summary": "You must review and verify everything AI drafted or helped with. The court may order a sworn statement naming the tool and certifying your review, but does not ask for one by default.",
+   "url": "https://www.oknd.uscourts.gov/sites/default/files/general-orders/2026go07.pdf",
+   "dated": "September 9, 2026",
+   "effective": "2026-09-09",
+   "disclose_ai": false,
+   "quote": [
+    "Litigants are therefore responsible for reviewing and verifying the accuracy of all content filed with this Court that was drafted or assisted by an AI tool. This includes citations to legal authority, quotations, paraphrased assertions, legal analysis, factual and procedural backgrounds, and the like.",
+    "The Court also has broad discretion to require a party in any case to include a sworn statement in all filings disclosing the extent to which AI was used to generate the filing, naming the AI tool used, identifying which portion of the filing includes AI-generated content, and/or certifying that the filer personally reviewed and verified the accuracy of each legal authority cited therein."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "c517efedbc2aa0c24f5ce1d39cc1c8e5f2e7c8c1681c6056fcb7efdf0c4545b4"
+   }
+  },
+  {
+   "id": "bap10",
+   "court": "bap10",
+   "judge": null,
+   "requires": "verify",
+   "title": "General Order 11: you are responsible for every word",
+   "cite": "B.A.P. 10th Cir. Gen. Order 11",
+   "summary": "The panel treats every filing as a certification under Rule 9011(b), however it was written, and will strike a pleading that AI made inaccurate. There is nothing separate to file.",
+   "url": "https://www.bap10.uscourts.gov/sites/bap10/files/orders/General%20Order%2011.pdf",
+   "dated": "September 30, 2025",
+   "effective": "2025-09-30",
+   "disclose_ai": false,
+   "quote": [
+    "1. Parties are advised they will be held singularly responsible for verifying the content and veracity of any pleading that is submitted to this Court, regardless of whether generative artificial intelligence was used to draft all or part of their pleading.",
+    "3. Rule 9011 of the Federal Rules of Bankruptcy Procedure continues to apply to all documents filed with the Court, and the Court construes all filings as a certification by the person signing the filed document of compliance with Rule 9011(b), and thus reserves discretion to impose an appropriate sanction as if the party itself had provided untruthful information to this court."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "172d9f64616a564c201c58950998ebdf28af6ddbd17ac1fc8a1e19f816afda70"
+   }
+  },
+  {
+   "id": "casb",
+   "court": "casb",
+   "judge": null,
+   "requires": "certify_if_ai",
+   "title": "General Order 210: attach a certification",
+   "cite": "Bankr. S.D. Cal. Gen. Order 210",
+   "summary": "If AI helped prepare any part of a filing, attach a signed certification that names the program and says you checked the result. The court has a form for it, CSD 5013.",
+   "url": "https://www.casb.uscourts.gov/sites/casb/files/documents/general-orders/General%20Order%20210_2025-11-18.pdf",
+   "dated": "November 18, 2025",
+   "effective": "2026-01-01",
+   "disclose_ai": true,
+   "quote": [
+    "Effective January 1, 2026, any pleading, motion, or paper (whether moving, opposing, or in reply) that the filer prepared in any aspect by using a generative artificial intelligence (“AI”) program must be accompanied by an attestation or certification signed by the filer:\n• Identifying the AI program used; and\n• Certifying that the filer checked the document for factual and legal accuracy using print reporters, traditional legal databases, or other reliable means.\nThis General Order applies to all filers – whether attorneys or self-represented litigants."
+   ],
+   "wording": [
+    {
+     "label": "The certification on the court's form (CSD 5013)",
+     "text": "The filer(s) of the attached paper certify that they checked the document for factual and legal accuracy using print reporters, traditional legal databases, or other reliable means outside of AI."
+    }
+   ],
+   "form": {
+    "name": "Form CSD 5013",
+    "url": "https://www.casb.uscourts.gov/sites/casb/files/documents/forms/CSD5013_2026-01-01_R1.pdf"
+   },
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "cddb4fe476317437fd14ae4fa0c368fd1de8996a870240f120b4255cff3739c2",
+    "by_eye": true
+   }
+  },
+  {
+   "id": "okwb",
+   "court": "okwb",
+   "judge": null,
+   "requires": "certify_if_ai",
+   "title": "General Order 23-01: attach an attestation",
+   "cite": "Bankr. W.D. Okla. Gen. Order 23-01",
+   "summary": "If AI helped draft a document, attach an attestation that names the program and the passages, certifies that the document was checked, and certifies that nothing confidential was disclosed.",
+   "url": "https://www.okwb.uscourts.gov/sites/okwb/files/GenOrder23-01.pdf",
+   "dated": "July 25, 2023",
+   "effective": "2023-09-01",
+   "disclose_ai": true,
+   "quote": [
+    "Effective September 1, 2023, any document filed with the Court that has been drafted utilizing a generative artificial intelligence program, including but not limited to ChatGPT, Harvey.AI, or Google Bard, must be accompanied by an attestation:\n(1) identifying the program used and the specific portions of text for which a generative artificial intelligence program was utilized;\n(2) certifying the document was checked for accuracy using print reporters, traditional legal databases, or other reliable means; and\n(3) certifying the use of such program has not resulted in the disclosure of any confidential information to any unauthorized party."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "2ecd9df1cfce292c4fa5e599a746ce44b2d7a8c89b76104557a8d3c7be12f27c"
+   }
+  },
+  {
+   "id": "ncwd",
+   "court": "ncwd",
+   "judge": null,
+   "requires": "unknown",
+   "title": "Standing order on AI, reported replaced in July 2026",
+   "cite": "In re Use of Artificial Intelligence, No. 3:24-mc-104 (W.D.N.C.)",
+   "summary": "From June 2024 this court asked for a certificate with every brief. Search results say that an order of July 29, 2026 replaced it and ended the separate certificate. Redline could not open the new order on the court's site, so read it on the docket before you file.",
+   "url": "https://www.courtlistener.com/docket/68890869/in-re-use-of-artificial-intelligence/",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [],
+   "wording": [],
+   "source": {
+    "read": false
+   }
+  },
+  {
+   "id": "flmd-berger",
+   "court": "flmd",
+   "judge": "Wendy W. Berger",
+   "requires": "certify",
+   "title": "AI certification at the end of every filing",
+   "cite": "Standing Order (M.D. Fla. Apr. 2, 2026) (Berger, J.)",
+   "summary": "Every filing must end with one of two certifications: that no generative AI was used, or that a person reviewed what it drafted and the citations are real and accurately described.",
+   "url": "https://www.flmd.uscourts.gov/sites/flmd/files/documents/flmd-berger-standing-order-on-ai.pdf",
+   "dated": "April 2, 2026",
+   "effective": "2026-04-02",
+   "disclose_ai": false,
+   "quote": [
+    "the undersigned requires all parties appearing before her, through counsel or pro se, to certify at the end of any filing:\n(1) That no generative AI was used in the drafting and preparation of the filing; or\n(2) To the extent that generative AI was used in any drafting of the filing, that any language drafted by AI—even if later edited by a human—was personally reviewed by the filer or another human for accuracy and that all legal citations reference actual, non-fictitious cases or cited authority and accurately reflect the contents of such authority.",
+    "Filings that do not comply with this Order may be stricken without substantive consideration and without leave to amend."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "7fb311140cc838feccf1135e8430822e94e7aaca3f03857f5069dafa4918edef"
+   }
+  },
+  {
+   "id": "flmd-moe",
+   "court": "flmd",
+   "judge": "Anne-Leigh Gaylord Moe",
+   "requires": "certify",
+   "title": "Certification under penalty of perjury, word for word",
+   "cite": "Standing Order, No. 6:24-cv-1987 (M.D. Fla. May 27, 2026)",
+   "summary": "Every filing must carry one of two certifications, word for word. No other form is accepted. The copy on the court's site was entered in one case, so confirm that it is entered in yours.",
+   "url": "https://www.flmd.uscourts.gov/sites/flmd/files/documents/flmd-moe-standing-order-6-24-cv-1987.pdf",
+   "dated": "May 27, 2026",
+   "effective": "2026-05-27",
+   "disclose_ai": true,
+   "quote": [
+    "Any filing that does not contain one of the two permissible certifications below, verbatim, may be stricken. If the filing is a motion, complaint, or petition, then the relief requested may be denied without prejudice.",
+    "The acceptable certification language is below. No other form of certification is permitted. Although the law recognizes substantial compliance in some contexts, here only strict compliance will be recognized"
+   ],
+   "wording": [
+    {
+     "label": "If AI was not used",
+     "text": "Certification Under Penalty of Perjury That Artificial Intelligence Was Not Used in the Preparation of This Filing\nI have reviewed the Standing Order Requiring Disclosure of the use of artificial intelligence. After diligent inquiry and under penalty of perjury, I certify that artificial intelligence was not utilized in the preparation of this filing in any way. I understand that, whether I represent myself or I am an attorney representing a client, I have an affirmative obligation to read each case cited in this filing. If I fail to do so and a case upon which I rely does not exist or does not reasonably stand for the cited proposition, I understand that the Court may treat this as a violation of Rule 11 of the Federal Rules of Civil Procedure. I have reviewed Rule 11 of the Federal Rules of Civil Procedure and I understand that this rule applies equally to counsel and unrepresented parties, and I am familiar with the sanctions available for violations of Rule 11. If this certification is made by counsel, I further understand that citation to a case that either does not exist or does not reasonably stand for the cited proposition may be treated as a violation of my oath of candor toward the tribunal and a basis on which my admission to practice in the Middle District of Florida could be revoked or suspended. Further, whether I represent myself or I am an attorney representing a client, I understand that by making this certification under penalty of perjury I could be referred for criminal prosecution if the statements I make here are false."
+    },
+    {
+     "label": "If AI was used",
+     "text": "Certification Under Penalty of Perjury That Artificial Intelligence Was Used in the Preparation of This Filing\nI have reviewed the Standing Order Requiring Disclosure of the use of artificial intelligence. Artificial intelligence was used in the preparation of this filing in the following way: [insert description]. However, under penalty of perjury, I certify that before filing, I personally reviewed Rule 11 of the Federal Rules of Civil Procedure and I personally read every case. I understand that if a case upon which I rely does not exist or does not reasonably stand for the cited proposition, the Court may treat this as a violation of Rule 11 of the Federal Rules of Civil Procedure. I have reviewed Rule 11 of the Federal Rules of Civil Procedure and I understand that this rule applies equally to counsel and unrepresented parties, that as the person signing this filing I am the person who will be held responsible for its contents even if it was prepared by someone else, and I am familiar with the sanctions available for violations of Rule 11. If this certification is made by counsel, I further understand that citation to a case that either does not exist or does not reasonably stand for the cited proposition may be treated as a violation of my oath of candor toward the tribunal and a basis on which my admission to practice in the Middle District of Florida could be revoked or suspended. Further, whether I represent myself or I am an attorney representing a client, I understand that by making this certification under penalty of perjury I could be referred for criminal prosecution if the statements I make here are false."
+    }
+   ],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "9548f180654dfba63bd762914f4ad3ad2670644168885b4339d7843ff7c97ddc"
+   }
+  },
+  {
+   "id": "gand-brown",
+   "court": "gand",
+   "judge": "Michael L. Brown",
+   "requires": "certify",
+   "title": "AI certification at the end of every filing",
+   "cite": "Standing Order § (b) (N.D. Ga. Oct. 8, 2026) (Brown, J.)",
+   "summary": "Every filing must end with one of two certifications: that no generative AI was used, including for research, or that you personally reviewed what it influenced and the citations are real and accurately described.",
+   "url": "https://www.gand.uscourts.gov/sites/gand/files/Judge_Brown_Standing_Order.pdf",
+   "dated": "October 8, 2026",
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "Judge Brown requires all parties appearing before him—through counsel or pro se—to certify at the end of any filing that:\n(1) No generative AI was used in the drafting or preparation of the filing (including in any research for the filing); or\n(2) If generative AI was used in the drafting or preparation of the filing, that any portion of the filing influenced by AI was personally reviewed by the filer (either the pro se party who filed the document or counsel for the filing party) for accuracy and that all legal citations reference actual, non-fictitious cases or cited authority and accurately reflect the contents of such authority.",
+    "Filings without the AI Certification do not comply with this order and may be stricken without substantive consideration and without leave to amend."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "d07e1b98b8766290d62f5216dd42126a66626feec43ab204e85074a1545c1e44"
+   }
+  },
+  {
+   "id": "gand-johnson",
+   "court": "gand",
+   "judge": "Tiffany R. Johnson",
+   "requires": "certify_if_ai",
+   "title": "Disclosure of Use of Artificial Intelligence",
+   "cite": "Standing Order § 3(A) (N.D. Ga., modified Sept. 1, 2026) (Johnson, J.)",
+   "summary": "If AI was used in any way, sign and file a disclosure in the words below, under penalty of perjury.",
+   "url": "https://www.gand.uscourts.gov/sites/gand/files/TRJ_CVStandingOrder.pdf",
+   "dated": "Modified September 1, 2026",
+   "effective": null,
+   "disclose_ai": true,
+   "quote": [
+    "If AI was used in any way to prepare a filing or submission to the Court or chambers, counsel and pro se parties are REQUIRED to sign and file a Disclosure of Use of Artificial Intelligence stating, as follows:"
+   ],
+   "wording": [
+    {
+     "label": "The wording the order prescribes",
+     "text": "This document was generated with the assistance of [identify AI tool name]. I hereby certify under penalty of perjury that, despite reliance on an AI tool, I have independently reviewed this document to confirm accuracy, legitimacy, and use of good and applicable law, pursuant to Rule 11 of the Federal Rules of Civil Procedure."
+    }
+   ],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "d2e22223f3b91aa310397aef2d3f2e1e7945364fb7a04df4a81d3cf0eae35436"
+   }
+  },
+  {
+   "id": "alnd-axon",
+   "court": "alnd",
+   "judge": "Annemarie Carney Axon",
+   "requires": "certify_if_ai",
+   "title": "Disclosure of the use of artificial intelligence",
+   "cite": "Initial Order § I(F) (N.D. Ala. May 23, 2025) (Axon, J.)",
+   "summary": "If AI was used in any way, sign and file a disclosure in the words below, under penalty of perjury.",
+   "url": "https://www.alnd.uscourts.gov/sites/alnd/files/ACA%20Initial%20Order%2011-05-2025.pdf",
+   "dated": "May 23, 2025",
+   "effective": null,
+   "disclose_ai": true,
+   "quote": [
+    "If any attorney or pro se party uses AI in any way to prepare a filing or submission to the court, the attorney or pro se party MUST sign and file a disclosure of the use of artificial intelligence stating, as follows:"
+   ],
+   "wording": [
+    {
+     "label": "The wording the order prescribes",
+     "text": "This document was generated with the assistance of [identify AI tool name]. I hereby certify under penalty of perjury that, despite use of an AI tool, I have independently reviewed this document to confirm the accuracy, legitimacy, and use of good and applicable law, pursuant to Federal Rule of Civil Procedure 11."
+    }
+   ],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "186bcfb314a08de5784428cc58b6e68b6c79e98c02e138ce26772f703501424f"
+   }
+  },
+  {
+   "id": "vaed-lauck",
+   "court": "vaed",
+   "judge": "M. Hannah Lauck",
+   "requires": "certify_if_ai",
+   "title": "Identify AI use and certify your review",
+   "cite": "Standing Order (E.D. Va. Sept. 1, 2026) (Lauck, C.J.)",
+   "summary": "In civil cases, if AI helped prepare a filing, say so in the filing and certify that you reviewed all citations for accuracy.",
+   "url": "https://www.vaed.uscourts.gov/sites/vaed/files/9.1.26_Local%20Civil%20Civil%20Rule%207(E)%20and%20Artificial%20Intelligence%20Standing%20Order_MHL.pdf",
+   "dated": "September 1, 2026",
+   "effective": "2026-09-01",
+   "disclose_ai": true,
+   "quote": [
+    "Should any party utilize generative artificial intelligence for the preparation of any filing submitted to the Court, they must identify the use of the generative artificial intelligence in the filing and provide a certification that they have reviewed all citations for accuracy."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "a43453f51cefac8b78089e73c5f74e140ace4098fbbf84f5b234c53954e83184"
+   }
+  },
+  {
+   "id": "paed-baylson",
+   "court": "paed",
+   "judge": "Michael M. Baylson",
+   "requires": "certify_if_ai",
+   "title": "Disclose AI use and certify every citation",
+   "cite": "Standing Order (E.D. Pa. June 6, 2023) (Baylson, J.)",
+   "summary": "If AI was used in any way, say so in a clear and plain factual statement, and certify that every citation to the law or the record was verified.",
+   "url": "https://www.paed.uscourts.gov/sites/paed/files/documents/locrules/standord/Standing%20Order%20Re%20Artificial%20Intelligence%206.6.pdf",
+   "dated": "June 6, 2023",
+   "effective": "2023-06-06",
+   "disclose_ai": true,
+   "quote": [
+    "If any attorney for a party, or a pro se party, has used Artificial Intelligence (“AI”) in the preparation of any complaint, answer, motion, brief, or other paper filed with the Court and assigned to Judge Michael M. Baylson, they MUST, in a clear and plain factual statement, disclose that AI has been used in any way in the preparation of the filing and CERTIFY that each and every citation to the law, or the record in the paper, has been verified as accurate."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "5583726f34fd36c84a092e19f29fa0c31a3c046005659b7292b62eab54da2be4"
+   }
+  },
+  {
+   "id": "paed-scott",
+   "court": "paed",
+   "judge": "Kai N. Scott",
+   "requires": "certify_if_ai",
+   "title": "Disclose AI use and certify every citation",
+   "cite": "Judge Scott's Policies and Procedures (E.D. Pa. Aug. 2026)",
+   "summary": "If AI was used in any way, say so in a clear and plain factual statement, and certify that every citation to the law or the record was verified.",
+   "url": "https://www.paed.uscourts.gov/sites/paed/files/documents/procedures/scopol.pdf",
+   "dated": "August 2026",
+   "effective": null,
+   "disclose_ai": true,
+   "quote": [
+    "If any attorney for a party, or a pro se party, has used Artificial Intelligence (“AI”) in the preparation of any complaint, answer, motion, brief, or other paper, filed with the Court, and assigned to Judge Kai N. Scott, MUST, in a clear and plain factual statement, disclose that AI has been used in any way in the preparation of the filing, and CERTIFY, that each and every citation to the law or the record in the paper, has been verified as accurate."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "7e68fa2c797c6b93236bde2ff0273ee11d70f386af524218f75d9b83543f829c"
+   }
+  },
+  {
+   "id": "paed-marston",
+   "court": "paed",
+   "judge": "Karen Spencer Marston",
+   "requires": "certify_if_ai",
+   "title": "GenAI certification with a wet signature",
+   "cite": "Standing Order re: GenAI (E.D. Pa.) (Marston, J.)",
+   "summary": "If a GenAI tool was used, attach a certification that names it, explains how it was used, verifies every citation, and carries your wet signature.",
+   "url": "https://www.paed.uscourts.gov/sites/paed/files/documents/procedures/marpold.pdf",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": true,
+   "quote": [
+    "This disclosure must take the form of a certification that\n(1) identifies the GenAI tool(s) used;\n(2) explains, in a short, clear, and plain factual statement, how the GenAI tool(s) were used;\n(3) verifies that the filer diligently reviewed each citation to the law or record in the filing and that all are authentic and accurate; and\n(4) includes the filer’s wet signature."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "28391de4163d18c88c1136e82e1413691f9cd043495ab260e05377a40017000c"
+   }
+  },
+  {
+   "id": "paed-pappert",
+   "court": "paed",
+   "judge": "Gerald J. Pappert",
+   "requires": "certify_if_ai",
+   "title": "Disclose the tool, the passages and your check",
+   "cite": "Judge Pappert's Policies and Procedures § I(A) (E.D. Pa. Sept. 2026)",
+   "summary": "If generative AI was used, disclose it, point to the passages, name the tool and how it was used, and certify that every citation was verified.",
+   "url": "https://www.paed.uscourts.gov/sites/paed/files/documents/procedures/pappol.pdf",
+   "dated": "September 2026",
+   "effective": null,
+   "disclose_ai": true,
+   "quote": [
+    "Any attorney or pro se party who uses generative artificial intelligence (“A.I.”) to prepare any complaint, answer, motion, brief or other paper filed with the Court shall:\n(1) disclose that generative artificial intelligence was used to prepare the filing;\n(2) identify precisely what portion or portions of the document contain the generated content;\n(3) identify the specific tool used and how it was used; and\n(4) certify that each any every citation to the law or the record in the filing was verified as accurate in accordance with the obligations set forth in Rule 11 of the Federal Rules of Civil Procedure."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "b5f7d31c1ce51a2404e2a0246e5d9e8957a9e927f6c5e7aa6ff06a9ca9c53786"
+   }
+  },
+  {
+   "id": "pamd-latella",
+   "court": "pamd",
+   "judge": "Leo A. Latella (Magistrate Judge)",
+   "requires": "certify_if_ai",
+   "title": "Certificate of Use of Generative AI",
+   "cite": "Judge Latella's procedures (M.D. Pa.)",
+   "summary": "If a generative AI tool was used, include this certificate. It must name the tool, say which portions it prepared, and certify that a person checked them.",
+   "url": "https://www.pamd.uscourts.gov/content/magistrate-judge-leo-latella",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": true,
+   "quote": [
+    "any party, whether appearing pro se or through counsel, who utilizes any generative AI tool in the preparation of any document to be filed in any matter pending before Judge Latella, must include with the document a Certificate of Use of Generative AI in which the party must disclose and certify: The specific AI tool that was used; The portions of the filing prepared by the AI program; and That a person has checked the accuracy of any portion of the document generated by AI, including all citations and legal authority."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "page"
+   }
+  },
+  {
+   "id": "pamd-camoni",
+   "court": "pamd",
+   "judge": "Sean A. Camoni (Magistrate Judge)",
+   "requires": "certify_if_ai",
+   "title": "Certificate of Use of Generative AI",
+   "cite": "Judge Camoni's procedures (M.D. Pa.)",
+   "summary": "If a generative AI tool was used, include this certificate. It must name the tool, say which portions it prepared, and certify that a person checked them.",
+   "url": "https://www.pamd.uscourts.gov/content/magistrate-judge-sean-camoni",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": true,
+   "quote": [
+    "any party, whether appearing pro se or through counsel, who utilizes any generative AI tool in the preparation of any document to be filed in any matter pending before Judge Camoni, must include with the document a Certificate of Use of Generative AI in which the party must disclose and certify: The specific AI tool that was used; The portions of the filing prepared by the AI program; and That a person has checked the accuracy of any portion of the document generated by AI, including all citations and legal authority."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "page"
+   }
+  },
+  {
+   "id": "ohnd-boyko",
+   "court": "ohnd",
+   "judge": "Christopher A. Boyko",
+   "requires": "ban",
+   "title": "AI may not be used to prepare a filing",
+   "cite": "Standing Order on the Use of Generative AI (N.D. Ohio) (Boyko, J.)",
+   "summary": "No one may use AI to prepare a filing in this judge's cases. Legal search engines and internet search engines are allowed. You must tell the court if you find AI was used.",
+   "url": "https://www.ohnd.uscourts.gov/sites/ohnd/files/Boyko.StandingOrder.GenerativeAI.pdf",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "no attorney for a party, or a pro se party, may use Artificial Intelligence (“AI”) in the preparation of any filing submitted to the Court. Parties and their counsel who violate this AI ban may face sanctions including, inter alia, striking the pleading from the record, the imposition of economic sanctions or contempt, and dismissal of the lawsuit. The Court does not intend this AI ban to apply to information gathered from legal search engines, such as Westlaw or LexisNexis, or Internet search engines, such as Google or Bing. All parties and their counsel have a duty to immediately inform the Court if they discover the use of AI in any document filed in their case."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "6064678339af6f2ffa06d01e5eb6ff8b19bf8fe690cdb9ad1758b0dc71573465"
+   }
+  },
+  {
+   "id": "ohnd-greenberg",
+   "court": "ohnd",
+   "judge": "Jonathan D. Greenberg (Magistrate Judge)",
+   "requires": "ban",
+   "title": "Generative AI may not be used to prepare a filing",
+   "cite": "Order on the Use of Generative AI and Shadow Counsel (N.D. Ohio) (Greenberg, Mag. J.)",
+   "summary": "No one may use generative AI to prepare a filing. Westlaw and LexisNexis searches are allowed, but AI overviews in Google or Bing are not. The site posts it as a form, so check that it is entered in your case.",
+   "url": "https://www.ohnd.uscourts.gov/sites/ohnd/files/AI%20Ban%20and%20Shadow%20Counsel%20Order.pdf",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "no attorney for a party, or a pro se party, may use generative Artificial Intelligence (“AI”) in the preparation of any filing submitted to the Court. Parties and their counsel who violate this AI ban may face sanctions, including, inter alia, striking the pleading from the record, the imposition of economic sanctions or contempt, and dismissal of the lawsuit. The Court does not intend this AI ban to apply to information gathered from legal search engines, such as Westlaw or LexisNexis. However, this AI ban does apply to AI Overviews generated by Internet search engines, such as Google or Bing, as these AI Overviews are a form of generative AI. All parties and their counsel have a duty to immediately inform the Court if they discover the use of generative AI in any document filed in this case."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "7b76eeb634b3f878fecd3f2de7f1de0c096ff4ce25625ed2e53b07aea680a642"
+   }
+  },
+  {
+   "id": "ohsd-graham",
+   "court": "ohsd",
+   "judge": "James L. Graham",
+   "requires": "certify_if_ai",
+   "title": "Declaration: Disclosure of the Use of Generative AI",
+   "cite": "Standing Order (S.D. Ohio Oct. 21, 2025) (Graham, J.)",
+   "summary": "If generative AI helped with any part, file a separate declaration with this caption. It must identify the passages and the platform, and certify that everything was verified.",
+   "url": "https://www.ohsd.uscourts.gov/sites/ohsd/files/10-21-25%20JLG%20Standing%20Order%20on%20the%20Use%20of%20Generative%20AI.pdf",
+   "dated": "October 21, 2025",
+   "effective": "2025-10-21",
+   "disclose_ai": true,
+   "quote": [
+    "any party, including a pro se litigant, who uses generative AI to help generate the content of any portion of a pleading, motion, brief, or other document must submit a declaration disclosing the use of generative AI. The declaration shall be captioned “Disclosure of the Use of Generative AI.” The declaration must identify the content (by page, section, or paragraph number) which was prepared with the assistance of generative AI and state the platform used (ChatGPT, Gemini, etc.). In the declaration, the attorney or pro se litigant must CERTIFY that they have reviewed the relevant source material and have verified that all submissions to the Court are accurate, and that they have complied with their obligations under Rule 11(b)."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "84c882465dd7ae94f7baf7a61b348916ed6ef0983450f5921bfd19042d8c16c6"
+   }
+  },
+  {
+   "id": "ohsd-newman",
+   "court": "ohsd",
+   "judge": "Michael J. Newman",
+   "requires": "ban",
+   "title": "AI may not be used to prepare a filing",
+   "cite": "Standing Order Governing Civil Cases (S.D. Ohio Aug. 27, 2025) (Newman, J.)",
+   "summary": "No one may use AI to prepare a filing in this judge's cases. Legal and internet search engines are allowed, and so are Microsoft Office products. The judge's criminal standing order says the same.",
+   "url": "https://www.ohsd.uscourts.gov/sites/ohsd/files//MJN%20Standing%20Civil%20Order%208.27.25.pdf",
+   "dated": "August 27, 2025",
+   "effective": "2025-08-27",
+   "disclose_ai": false,
+   "quote": [
+    "No attorney for a party, or a pro se party, may use Artificial Intelligence (“AI”) in the preparation of any filing submitted to the Court. Parties and their counsel who violate this AI ban may face sanctions including, inter alia, striking the pleading from the record, the imposition of economic sanctions or contempt, and dismissal of the lawsuit. The Court does not intend this AI ban to apply to information gathered from legal search engines, such as Westlaw or LexisNexis, Internet search engines, such as Google or Bing, or Microsoft Suite products or the equivalent, such as Word. All parties and their counsel have a duty to immediately inform the Court if they discover the use of AI in any document filed in their case or an opponent’s case. The purpose of this provision is not to prevent parties from using AI tools, such as legal search engines or Microsoft Suite products but, rather, to prevent counsel and pro se parties from citing false, misleading and/or hallucinated cases and law."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "f0d9b7162a216164a8d11095c35d63de414c5af314585fd0ae56f619311468be"
+   }
+  },
+  {
+   "id": "ilnd-johnston",
+   "court": "ilnd",
+   "judge": "Iain D. Johnston",
+   "requires": "verify",
+   "title": "Follow Rules 11(b) and 26(g)",
+   "cite": "Judge Johnston's standing order on AI (N.D. Ill.)",
+   "summary": "The judge asks for no disclosure or certificate. Anyone using AI must comply with the rules that already apply.",
+   "url": "https://www.ilnd.uscourts.gov/judge_display.php?LastName=Johnston",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "Anyone—counsel and unrepresented parties alike—using AI in connection with the filing of a pleading, motion, or paper in this Court or the serving/delivering of a request, response, or objection to discovery must comply with Rule 11(b) and Rule 26(g) of the Federal Rules of Civil Procedure, and any other relevant rule, including any applicable ethical rule."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "page"
+   }
+  },
+  {
+   "id": "ilnd-kocoras",
+   "court": "ilnd",
+   "judge": "Charles P. Kocoras",
+   "requires": "verify",
+   "title": "Follow Rules 11(b) and 26(g)",
+   "cite": "Judge Kocoras's procedures on AI (N.D. Ill.)",
+   "summary": "The judge asks for no disclosure or certificate. Anyone using AI must comply with the rules that already apply.",
+   "url": "https://www.ilnd.uscourts.gov/judge_display.php?LastName=Kocoras",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "Anyone—counsel and unrepresented parties alike—using AI in connection with the filing of a pleading, motion, or paper in this Court or the serving/delivering of a request, response, or objection to discovery must comply with Rule 11(b) and Rule 26(g) of the Federal Rules of Civil Procedure, and any other relevant rule, including any applicable ethical rule."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "page"
+   }
+  },
+  {
+   "id": "ilnd-coleman",
+   "court": "ilnd",
+   "judge": "Sharon Johnson Coleman",
+   "requires": "verify",
+   "title": "No false or non-existent authority from AI",
+   "cite": "Judge Coleman's procedures (N.D. Ill.)",
+   "summary": "Anyone using AI must comply with Rules 11(b) and 26(g). AI research with false propositions or non-existent cases is prohibited. There is nothing separate to file.",
+   "url": "https://www.ilnd.uscourts.gov/judge_display.php?LastName=Coleman",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "Any party—counsel and unrepresented parties alike— using Artificial Intelligence (“AI”) in connection with the filing of a pleading, motion, or memorandum of law in this Court must comply with Rule 11(b) and Rule 26(g) of the Federal Rules of Civil Procedure. The court prohibits the use AI-generated legal research containing false or inaccurate propositions or citing non-existent cases."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "page"
+   }
+  },
+  {
+   "id": "ilnd-valdez",
+   "court": "ilnd",
+   "judge": "Maria Valdez (Magistrate Judge)",
+   "requires": "verify",
+   "title": "Misuse of AI may be sanctioned",
+   "cite": "Judge Valdez's procedures (N.D. Ill.)",
+   "summary": "Filings must meet Rules 8, 11 and 26(g), and misusing AI in breach of them may be sanctioned. There is nothing separate to file.",
+   "url": "https://www.ilnd.uscourts.gov/judge_display.php?LastName=Valdez",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "All pleadings and other papers filed with the Court must conform with Federal Rules of Civil Procedure 8, 11, and/or 26(g). Any violations of those rules including, but not limited to, the misuse of artificial intelligence, may result in sanctions."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "page"
+   }
+  },
+  {
+   "id": "moed-ross",
+   "court": "moed",
+   "judge": "John A. Ross",
+   "requires": "verify",
+   "title": "Review and independently verify",
+   "cite": "Judge Ross's Chambers Requirements (E.D. Mo.)",
+   "summary": "Anything prepared with generative AI must be meticulously reviewed and independently verified, including quotations, citations and analysis. There is nothing separate to file.",
+   "url": "https://www.moed.uscourts.gov/sites/moed/files/judges/requirements/jar.pdf",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "All attorneys and pro se parties must meticulously review and independently verify the contents of any document prepared with the assistance of GenAI—including all quotations, citations to legal authority, and legal analysis included therein—to ensure accuracy and compliance with all relevant rules and ethical obligations before filing it with the Court."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "7522cfd43d7f0abd523ef893987832d61d0612d546f17f120663c18afba04640"
+   }
+  },
+  {
+   "id": "okwd-palk",
+   "court": "okwd",
+   "judge": "Scott L. Palk",
+   "requires": "certify_if_ai",
+   "title": "Disclose the tool and certify your check",
+   "cite": "Disclosure and Certification Requirements (W.D. Okla.) (Palk, C.J.)",
+   "summary": "If a generative AI tool was used, say in the document that it was and which one, and certify there that you checked everything it drafted.",
+   "url": "https://www.okwd.uscourts.gov/sites/okwd/files/AI_Guidelines_JudgePalk.pdf",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": true,
+   "quote": [
+    "any party, whether appearing pro se or through counsel, who utilizes any generative artificial intelligence (AI) tool in the preparation of any documents to be filed with the Court, must disclose in the document that AI was used and the specific AI tool that was used. The unrepresented party or attorney must further certify in the document that the person has checked the accuracy of any portion of the document drafted by generative AI, including all citations and legal authority."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "f88bc238894cd06a40f9e0b4964bf10f530f4b3c268d5a6f63b12d6dbc491800"
+   }
+  },
+  {
+   "id": "hid-kobayashi",
+   "court": "hid",
+   "judge": "Leslie E. Kobayashi",
+   "requires": "certify_if_ai",
+   "title": "Disclose the tool and certify your check",
+   "cite": "Disclosure and Certification Requirements (D. Haw.) (Kobayashi, J.)",
+   "summary": "If a generative AI tool was used, say in the document that it was and which one, and certify there that you checked everything it drafted.",
+   "url": "https://www.hid.uscourts.gov/cms/assets/95f11dcf-7411-42d2-9ac2-92b2424519f6/AI%20Guidelines%20LEK.pdf",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": true,
+   "quote": [
+    "any party, whether appearing pro se or through counsel, who utilizes any generative artificial intelligence (AI) tool in the preparation of any documents to be filed with the Court, must disclose in the document that AI was used and the specific AI tool that was used. The unrepresented party or attorney must further certify in the document that the person has checked the accuracy of any portion of the document drafted by generative AI, including all citations and legal authority."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "dd1b7a46ea8025126c458cae97c9b009ed75e9df9dcbe556ef4d2a5cd1eaeb3a"
+   }
+  },
+  {
+   "id": "nmd-strickland",
+   "court": "nmd",
+   "judge": "Margaret I. Strickland",
+   "requires": "certify_if_ai",
+   "title": "Disclose the tool and certify your check",
+   "cite": "Standing Order on Generative AI (D.N.M.) (Strickland, J.)",
+   "summary": "If a generative AI tool was used, say in the document that it was and which one, and certify there that you checked everything it drafted.",
+   "url": "https://www.nmd.uscourts.gov/sites/nmd/files/Standing%20Order%20Regarding%20Use%20of%20Generative%20AI.pdf",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": true,
+   "quote": [
+    "any party, whether appearing pro se or through counsel, who utilizes any generative artificial intelligence (AI) tool in the preparation of any documents to be filed with the Court, must disclose in the document that AI was used and the specific AI tool that was used. The unrepresented party or attorney must further certify in the document that the person has checked the accuracy of any portion of the document drafted by generative AI, including all citations and legal authority."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "07a7ee0c5b08bfdb8332671aa7b528ab8089aa9b6cb1b425a0da6b0c5600f9cd"
+   }
+  },
+  {
+   "id": "cod-wang",
+   "court": "cod",
+   "judge": "Nina Y. Wang",
+   "requires": "certify",
+   "title": "AI Certification in every filing",
+   "cite": "Standing Order on Generative AI (D. Colo., rev. Dec. 1, 2026) (Wang, J.)",
+   "summary": "Every filing must contain an AI Certification signed by everyone who helped draft it, whether or not AI was used. The judge gives two examples, for illustration only.",
+   "url": "https://www.cod.uscourts.gov/Portals/0/Documents/Judges/NYW/NYW_Standing_Order_Regarding_AI_Certification.pdf",
+   "dated": "Revised December 1, 2026",
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "1. Every filing shall contain an AI Certification regarding the use, or non-use, of generative AI in preparing the filing, signed by all individuals who contributed to the drafting of the filing. To the extent that generative AI was used in any drafting of the filing, each individual must certify that any language drafted by AI (even if later edited by a human) was personally reviewed by the filer or another human for accuracy and that all legal citations reference actual non-fictitious cases or authority. The AI Certification does not count against any page limitations."
+   ],
+   "wording": [
+    {
+     "label": "The judge's example, if AI was not used",
+     "text": "The undersigned counsel certifies/certify that generative artificial intelligence was not used to draft this filing."
+    },
+    {
+     "label": "The judge's example, if AI was used",
+     "text": "The undersigned counsel certifies/certify that generative artificial intelligence—specifically, ChatGPT—was used to draft this filing. I/we further certify that [Party] was/were advised of and consented to such use. All cited authority was manually reviewed by counsel of record."
+    }
+   ],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "394e8ff50f21405f45f9d8a57573076e4848b45d2fbb1bb6822b5b493ecdfd11"
+   }
+  },
+  {
+   "id": "cod-crews",
+   "court": "cod",
+   "judge": "S. Kato Crews",
+   "requires": "certify",
+   "title": "AI Certification in substantive motions",
+   "cite": "Standing Order for Civil Cases § C(2) (D. Colo., rev. Jan. 1, 2026) (Crews, J.)",
+   "summary": "Every substantive motion, response and reply must contain an AI Certification: either that no portion was drafted by AI, or that a person reviewed what was and the citations are real.",
+   "url": "https://www.cod.uscourts.gov/Portals/0/Documents/Judges/SKC/SKC_Standing_Order_Civil_Cases.pdf",
+   "dated": "Revised January 1, 2026",
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "every substantive motion—including, but not necessarily limited to, motions under Fed. R. Civ. P. 12, 56, and 65—and the corresponding response and reply, shall contain an AI Certification regarding the use, or non-use, of generative AI in preparing the filing. The preparer of the filing must certify either that\n(1) no portion of the filing was drafted by AI, or that\n(2) any language drafted by AI (even if later edited by a human) was personally reviewed by the filer or another human for accuracy and all legal citations are to actual, non-fictitious cases or cited authority. The Court will strike any filing (without prejudice) from a party who fails to include the AI Certification in the above-mentioned motions. The AI Certification does not count against any page limitations."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "15f2338b30a21c008de189c402809bdb5952240ba589f18f4a32f12301e3f7cf"
+   }
+  },
+  {
+   "id": "cod-neureiter",
+   "court": "cod",
+   "judge": "N. Reid Neureiter (Magistrate Judge)",
+   "requires": "certify",
+   "title": "AI Certification in every filing",
+   "cite": "Standing Order on Generative AI (D. Colo. Sept. 22, 2026) (Neureiter, Mag. J.)",
+   "summary": "In cases where the parties consented to the magistrate judge, every filing must contain an AI Certification signed by everyone who helped draft it. In referred cases it applies to opposed motions.",
+   "url": "https://www.cod.uscourts.gov/Portals/0/Documents/Judges/NRN/NRN_Standing_Order_on_AI_Certification.pdf",
+   "dated": "September 22, 2026",
+   "effective": "2026-09-22",
+   "disclose_ai": false,
+   "quote": [
+    "In cases before this court in which the parties have consented to magistrate judge jurisdiction, every filing shall contain an AI Certification regarding the use, or non-use, of generative AI (such as ChatGPT, Harvey.AI, or Google Gemini) in preparing the filing, signed by all individuals who contributed to the drafting of the filing. To the extent that generative AI was used in any drafting of the filing, each individual must certify that any language drafted by AI (even if later edited by a human) was personally reviewed by the filer or another human for accuracy and that all legal citations reference actual non-fictitious cases or cited authority. The AI Certification does not count against any page limitations.",
+    "In cases in which this court is in the referral role, this order applies only to opposed motions that are referred to this court."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "698644313c619f35a1acb4a2affd411c2da516502b8241cccec82010aff25fc7"
+   }
+  },
+  {
+   "id": "cod-prose",
+   "court": "cod",
+   "judge": "Susan Prose (Magistrate Judge)",
+   "requires": "certify",
+   "title": "AI certification in motions",
+   "cite": "Standing Order on AI Certification (D. Colo. Oct. 21, 2024) (Prose, Mag. J.)",
+   "summary": "Rule 12 and Rule 56 motions, motions to amend, and any opposed motion must contain a certification: either that no portion was drafted by AI, or that a person checked what was against print reporters or traditional legal databases.",
+   "url": "https://www.cod.uscourts.gov/Portals/0/Documents/Judges/SP/SP_Standing_Order_AI_Filings.pdf",
+   "dated": "October 21, 2024",
+   "effective": "2024-10-21",
+   "disclose_ai": false,
+   "quote": [
+    "in cases before this court in which the parties have consented to magistrate judge jurisdiction, every motion filed pursuant to Fed. R. Civ. P. 12, Fed. R. Civ. P. 56, or to amend a pleading, and any opposed motion (to include the corresponding response and reply), shall contain a Certification regarding the use, or non-use, of generative artificial intelligence (AI) (such as ChatGPT, Harvey.AI, Google Bard, etc.) in preparing the filing, including any proposed amended pleadings. The preparer of the filing must certify either that (a) no portion of the filing was drafted by AI, or that (b) any language drafted by AI (even if later edited by a human being) was personally reviewed by the filer or another human being for accuracy using print reporters or traditional legal databases and attesting that the legal citations are to actual existing cases or cited authority. The court will strike any filing from a party who fails to include this certification in the above-mentioned motions.",
+    "In cases in which this court is in the referral role, this order applies only to nondispositive, opposed motions that are referred to this court."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "bf7efcd81a46f1a33640fc21ce1cda20456e6e5df995f707c33adc4d11052ee3"
+   }
+  },
+  {
+   "id": "cod-braswell",
+   "court": "cod",
+   "judge": "Maritza Dominguez Braswell (Magistrate Judge)",
+   "requires": "none",
+   "title": "Guidance only: no certificate",
+   "cite": "Guidance on Responsible AI Use (D. Colo., rev. Oct. 14, 2026) (Dominguez Braswell, Mag. J.)",
+   "summary": "The judge has chosen not to require an AI certificate, and points to Rule 11 and the practice guidance in this document.",
+   "url": "https://www.cod.uscourts.gov/Portals/0/Documents/Judges/MDB/MDB_Guidance_on_Responsible_AI_Use.pdf",
+   "dated": "Revised October 14, 2026",
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "Additionally, this document is offered only as guidance. It is not a standing order that limits AI use or requires the parties to certify that they did or did not use AI in their written submissions."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "647b788a63d4e3773b31b1cf797e143deb21d2b188d31906a9ef70834bfb9469"
+   }
+  },
+  {
+   "id": "azd-lanham",
+   "court": "azd",
+   "judge": "Krissa M. Lanham",
+   "requires": "certify_if_ai",
+   "title": "Separate declaration if AI was used",
+   "cite": "Preliminary Order (D. Ariz.) (Lanham, J.)",
+   "summary": "If generative AI was used, attach a separate declaration that discloses it, identifies the passages, and certifies that you personally verified the filing.",
+   "url": "https://www.azd.uscourts.gov/sites/azd/files/judge-orders/KML%20Preliminary%20Order.pdf",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": true,
+   "quote": [
+    "Any party that uses generative artificial intelligence (“generative AI”) in connection with filings in this matter must attach to the subject filing a separate declaration disclosing the use of generative AI and certifying that the filer, in the exercise of the filer’s independent judgment, has personally reviewed and verified the content of the filing as accurate and in compliance with Federal Rule of Civil Procedure 11. The declaration must identify which, if any, portion of the filing incorporates Generative AI outputs. Any party who presents to the court a pleading, written motion, or other paper incorporating inaccurate or undeclared generative AI outputs, including but not limited to inaccurate or non-existent case citations, may be subject to sanctions without further warning."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "a250096ec095df21ba358c5ea83e3c56205848c7f7be79e47ee601c102e13a26"
+   }
+  },
+  {
+   "id": "cacd-court",
+   "court": "cacd",
+   "judge": "Michelle Williams Court",
+   "requires": "certify",
+   "title": "Declaration on AI use or non-use with every filing",
+   "cite": "Standing Order § 1(a) (C.D. Cal.) (Court, J.)",
+   "summary": "Every paper must attach a separate declaration under penalty of perjury, whether or not AI was used. It must certify either that no portion was drafted by AI, or that the filer verified what was, and identify those portions.",
+   "url": "https://apps.cacd.uscourts.gov/JpsApi/file/7e7a0336-d4d0-4af7-317f-08df0388792c",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": true,
+   "quote": [
+    "Every motion, pleading, or other paper must attach to the filing a separate declaration, signed under penalty of perjury, disclosing the use or non-use of generative Artificial Intelligence (“AI”) (e.g., Claude, ChatGPT, Harvey, CoCounsel, or Google Board). The preparer of the filing must certify that either (a) no portion of the filing was drafted by AI, or that (b) AI was used in drafting a portion of the filing, and that the filer has reviewed the source material and verified that the artificially generated content is accurate and complies with the filer’s Rule 11 obligations. The declaration must identify which, if any, portion of the filing incorporates Generative AI outputs."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "3053f3379bc1034149ce88ecf76724ad61ff70d0ccdbe96fc31df4d06ef42241"
+   }
+  },
+  {
+   "id": "cacd-sagar",
+   "court": "cacd",
+   "judge": "Alka Sagar (Magistrate Judge)",
+   "requires": "certify_if_ai",
+   "title": "Separate declaration if AI was used",
+   "cite": "Judge Sagar's procedures (C.D. Cal.)",
+   "summary": "If generative AI produced any portion of a filing, attach a separate declaration that discloses it and certifies that you verified the content.",
+   "url": "https://apps.cacd.uscourts.gov/Jps/honorable-alka-sagar",
+   "dated": null,
+   "effective": null,
+   "disclose_ai": true,
+   "quote": [
+    "Any party who uses generative artificial intelligence (such as ChatGPT, Harvey, CoCounsel, or Google Bard) to generate any portion of a brief, pleading, or other filing must attach to the filing a separate declaration disclosing the use of artificial intelligence and certifying that the filer has reviewed the source material and verified that the artificially generated content is accurate and complies with the filer's Rule 11 obligations."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "script"
+   }
+  },
+  {
+   "id": "cand-lee",
+   "court": "cand",
+   "judge": "Eumi K. Lee",
+   "requires": "certify_if_ai",
+   "title": "Certification by lead trial counsel",
+   "cite": "Civil Standing Order (N.D. Cal. Aug. 28, 2025) (Lee, J.)",
+   "summary": "A submission with AI-generated content must include a certification that lead trial counsel personally verified it. Keep your prompts.",
+   "url": "https://cand.uscourts.gov/sites/default/files/standing-orders/EKL-Civil-Standing-Order-updated-8.28.2025.pdf",
+   "dated": "August 28, 2025",
+   "effective": "2025-08-28",
+   "disclose_ai": false,
+   "quote": [
+    "Any submission containing AI-generated content must include a certification that lead trial counsel has personally verified the content’s accuracy. Failure to include this certification or comply with this verification requirement will be grounds for sanctions. Counsel is responsible for maintaining records of all prompts or inquiries submitted to any generative AI tools in the event those records become relevant at any point."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "a0576ab316382fb890788bd144b95283218087dca29ad7bfe6a2d4830515e8df"
+   }
+  },
+  {
+   "id": "cand-martinez-olguin",
+   "court": "cand",
+   "judge": "Araceli Martínez-Olguín",
+   "requires": "certify_if_ai",
+   "title": "Certification by lead trial counsel",
+   "cite": "Civil Standing Order (N.D. Cal. Nov. 22, 2023) (Martínez-Olguín, J.)",
+   "summary": "A submission with AI-generated content must include a certification that lead trial counsel personally verified it. Keep your prompts.",
+   "url": "https://cand.uscourts.gov/sites/default/files/standing-orders/AMO-Civil-Standing-Order-11.22.2023-FINAL.pdf",
+   "dated": "November 22, 2023",
+   "effective": "2023-11-22",
+   "disclose_ai": false,
+   "quote": [
+    "Any submission containing AI-generated content must include a certification that lead trial counsel has personally verified the content’s accuracy. Failure to include this certification or comply with this verification requirement will be grounds for sanctions. Counsel is responsible for maintaining records of all prompts or inquiries submitted to any generative AI tools in the event those records become relevant at any point."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "bf5152a9ab53fd4eda17909f0daf8c88cc8b03ad067b51cb5b816c1b5c8bb374"
+   }
+  },
+  {
+   "id": "cand-lin",
+   "court": "cand",
+   "judge": "Rita F. Lin",
+   "requires": "verify",
+   "title": "Personally confirm AI research",
+   "cite": "Civil Standing Order (N.D. Cal. Sept. 2, 2026) (Lin, J.)",
+   "summary": "AI may be used, but you must personally confirm the accuracy of any research it did. There is nothing separate to file.",
+   "url": "https://cand.uscourts.gov/sites/default/files/standing-orders/RFL-CivilStandingOrder-9-2-2026.pdf",
+   "dated": "September 2, 2026",
+   "effective": null,
+   "disclose_ai": false,
+   "quote": [
+    "Use of generative artificial intelligence tools is not prohibited, but counsel must personally confirm for themselves the accuracy of any research conducted by these means, and counsel alone bears ethical responsibility for all statements made in filings. These obligations also apply to self-represented litigants."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "c44c3eaafcfbdc4a8583a4f1fe379f9edbd3fed5efbc73197258f79e19112c0c"
+   }
+  },
+  {
+   "id": "cand-kang",
+   "court": "cand",
+   "judge": "Peter H. Kang (Magistrate Judge)",
+   "requires": "disclose",
+   "title": "Identify any AI-drafted document",
+   "cite": "Civil Standing Order § VII(C) (N.D. Cal. July 16, 2025) (Kang, Mag. J.)",
+   "summary": "Any document whose text was created or drafted with an AI tool must say so in its title or caption, in a table before the text, or in a separate notice. Keep records of which parts.",
+   "url": "https://cand.uscourts.gov/sites/default/files/standing-orders/PHK-Civil-Standing-Order_2025.7.16.pdf",
+   "dated": "July 16, 2025",
+   "effective": "2025-07-16",
+   "disclose_ai": true,
+   "quote": [
+    "Any brief, pleading, or other document submitted to the Court the text of which was created or drafted with any use of an AI tool shall be identified as such in its title or pleading caption, in a table preceding the body text of such brief or pleading, or by a separate Notice filed contemporaneously with the brief, pleading, or document. Counsel shall maintain records sufficient to identify, if requested by the Court, those portions of the text of a pleading, brief, or document submitted to the Court which was created or drafted by an AI tool."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "f01aa245a7cc233d624772e8c715681815c2cf344b25c0d9be9403e3065171b7"
+   }
+  },
+  {
+   "id": "cand-vankeulen",
+   "court": "cand",
+   "judge": "Susan van Keulen (Magistrate Judge)",
+   "requires": "signature",
+   "title": "Your signature certifies that you verified AI content",
+   "cite": "Civil Standing Order § 10 (N.D. Cal. Feb. 2, 2026) (van Keulen, Mag. J.)",
+   "summary": "Signing a submission with AI-generated content certifies that you personally verified it. Keep your prompts. There is nothing separate to file.",
+   "url": "https://cand.uscourts.gov/sites/default/files/standing-orders/SvK-Civil_and_DiscoveryReferralMatters_StandingOrder-2-2026.pdf",
+   "dated": "February 2, 2026",
+   "effective": "2026-02-02",
+   "disclose_ai": false,
+   "quote": [
+    "The signature of counsel or a self-represented party on any submission containing AI- generated content, including citations generated by AI, constitutes a certification that the signing attorney (or self-represented party) has personally verified the content’s accuracy. The Court will impute any errors by such AI tools to the attorney or party whose signature appears on the document containing those errors."
+   ],
+   "wording": [],
+   "source": {
+    "read": true,
+    "read_on": "2026-12-27",
+    "kind": "pdf",
+    "sha256": "64a3de23c78ee3047345fdb1e795857fa7e1fa387bcd4ec672d4825d607e8647"
+   }
+  }
+ ]
+}

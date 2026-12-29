@@ -1,0 +1,35 @@
+D.N.J. Standing Order 2026-05
+https://www.njd.uscourts.gov/sites/njd/files/StandingOrder2026-05.pdf
+Read 2026-12-27
+
+IN THE UNITED STATES DISTRICT COURT
+FOR THE DISTRICT OF NEW JERSEY
+IN RE INCREASED USE OF GENERATIVE : STANDING ORDER
+ARTIFICAL INTELLIGENCE (“AI”) : 2026-05
+:
+WHEREAS, the increased use of Generative Artificial Intelligence (“AI”) in the practice
+of law raises a number of practical concerns for the Court and litigants, including the risk that AI
+might produce legally or factually incorrect information, or create unsupported or nonexistent legal
+citations or citations to the record; and
+WHEREAS, Rule 11 of the Federal Rules of Civil Procedure requires that an attorney or
+self-represented litigant certify that the claims, defenses, and other legal contentions in a filing are
+warranted by existing law and that the factual contentions have evidentiary support; and
+WHEREAS, certain technologies may produce factually or legally inaccurate content and
+should never replace a lawyer’s independent legal judgment; accordingly
+IT IS ORDERED, effective immediately, that counsel and pro se litigants are reminded
+of their obligations under Rule 11 and are cautioned against submitting to the Court any
+pleading, written motion, or other paper drafted using generative AI without first checking
+the submission to ensure its accuracy; and it is further
+ORDERED that any attorney or self-represented litigant who signs a pleading, written
+motion, or other paper submitted to the Court will be held responsible for the contents of
+that filing under Rule 11, regardless of whether generative AI drafted any portion of that
+filing. See Fed. R. Civ. P. 11(c) (providing for imposition of an “appropriate sanction,”
+including nonmonetary directives, a penalty payable to the court, or payment to the
+opposing party of attorney’s fees and expenses directly resulting from the violation, if, after
+notice and a reasonable opportunity to respond, the Court determines that Rule 11(b) has
+been violated); and it is further
+ORDERED that the Clerk of Court shall post this Standing Order on the Court’s website
+at: https://www.njd.uscourts.gov.
+Date: December 21, 2026 __________________________________
+Hon. Renée Marie Bumb
+Chief United States District Judge

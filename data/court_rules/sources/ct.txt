@@ -1,0 +1,35 @@
+Conn. Practice Book §§ 4-2(b), 4-9
+https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf
+Read 2026-12-27
+
+[Excerpt: the part of the document that contains the rule.]
+produced by such technology.
+(NEW) Sec. 4-9. Generative Artificial Intelligence (“Generative AI”)
+Compliance
+(a) “Generative AI” means: any machine-learning model/application
+that can create original content—such as text, images, video, audio or
+software code—in response to a prompt or request, including but not
+limited to, ChatGPT, Co-Counsel, Google Bard, Neeva, Harvey, Ironclad,
+Bing, DeepSeek, Grok, and similar technology.
+(b) Due to the risk that generative AI can create inaccurate factual and
+legal information, including, without limitation, faulty citations to legal
+authority, fabricated quotations from such authority, and inaccurate or
+fabricated evidence, any person who uses generative AI in the creation
+or editing of any document filed with the court shall independently verify
+all citations, legal authorities or evidence produced by generative AI.
+The failure to do so may result in court-imposed sanctions, including,
+without limitation, the entry of a nonsuit or default judgment.
+(c) Any person who files documents with the court represents that
+they have reviewed this rule and, by filing the document, represents that
+they have made good faith, diligent efforts to ensure compliance with
+their obligations under this rule, all other rules of practice, the Rules of
+Professional Conduct, and any applicable provision of Connecticut law
+regarding the use of or reliance on generative AI.
+Page 16PB CONNECTICUT LAW JOURNAL June 23, 2026
+(d) The responsibility for complying with this rule rests solely with the
+person filing the document. The court or the clerk of the court is not
+required to review any filed document for compliance with this rule.
+COMMENTARY: Although generative AI, if used properly, may offer certain efficien-
+cies in drafting legal documents, this new rule cautions persons who file documents
+with the court about the inherent risks of this technology and requires them to verify
+independently all citations, legal authorities and evidence produced by generative AI.

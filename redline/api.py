@@ -11,6 +11,8 @@
     POST /api/what-if        {"case_id": "...", "text": "..."}  -> overrule a case hypothetically
     GET  /api/case/{id}      one case, its status and neighbours
     GET  /api/search?q=      cases by name
+    GET  /api/courts         every court that can be picked, and the judges with AI orders on file
+    GET  /api/court-rules?court=&judge=  the AI rules that apply there, with the exact wording to sign
     GET  /api/coverage       what Redline holds (also the health check)
     /mcp                     the same operations as MCP tools
 """
@@ -26,7 +28,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import certificate_pdf, markup, record_pdf, service
+from . import certificate_pdf, markup, record_pdf, rules, service
 from .mcp_server import mcp
 from .stamp import StampError
 
@@ -287,6 +289,21 @@ def api_search(q: str, limit: int = 10):
     return service.search(q, limit)
 
 
+@app.get("/api/courts")
+def api_courts():
+    """Every court that can be picked, with the judges whose own AI orders are on file."""
+    return rules.list_courts()
+
+
+@app.get("/api/court-rules")
+def api_court_rules(court: str, judge: str | None = None, on: str | None = None):
+    """The AI rules on file for a court and judge: what they require, the exact wording, and the source."""
+    try:
+        return rules.lookup(court, judge, on)
+    except ValueError as e:
+        _bad(e)
+
+
 @app.get("/api/coverage")
 def api_coverage():
     return service.get_coverage()
@@ -316,6 +333,10 @@ if WEB.is_dir():
     @app.get("/certificate", include_in_schema=False)
     def certificate():
         return FileResponse(WEB / "certificate.html")
+
+    @app.get("/rules", include_in_schema=False)
+    def court_rules():
+        return FileResponse(WEB / "rules.html")
 
     @app.get("/replay", include_in_schema=False)
     def replay():
