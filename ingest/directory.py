@@ -384,9 +384,11 @@ def lawsuits(release=RELEASE):
     print(f"  {n + len(batch):,} docket numbers; {dict(stats)} ({time.time() - t0:.0f}s)", flush=True)
     db.commit()
     learn_courts(db)
+    n = db.execute("SELECT count(*) FROM suits").fetchone()[0]
+    db.execute("INSERT INTO meta VALUES ('lawsuits', ?)", (str(n),))
+    db.commit()
     print(f"  courts learned ({time.time() - t0:.0f}s)", flush=True)
     db.execute("VACUUM")
-    n = db.execute("SELECT count(*) FROM suits").fetchone()[0]
     db.close()
     work.rename(out)
     print(f"  {n:,} lawsuits, {out.stat().st_size / 1e6:,.0f} MB ({time.time() - t0:.0f}s)")

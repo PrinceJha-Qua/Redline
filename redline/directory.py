@@ -201,6 +201,16 @@ class Directory:
             setattr(self._local, name, db)
         return [dict(r) for r in db.execute(query, params)]
 
+    def about(self):
+        """How many citations, cases and lawsuits the directory holds, or None."""
+        if not self.series:
+            return None
+        meta = {r["key"]: r["value"] for r in self._rows("citations", "SELECT key, value FROM meta")}
+        found = {"citations": int(meta["entries"]), "cases": int(meta["cases"]), "release": meta["release"]}
+        if self.has_lawsuits:
+            found["lawsuits"] = next((int(r["value"]) for r in self._rows("lawsuits", "SELECT value FROM meta WHERE key = 'lawsuits'")), None)
+        return found
+
     def at(self, reporter, vol, page):
         """The cases at a citation."""
         if reporter not in self.series or vol is None or not page:
