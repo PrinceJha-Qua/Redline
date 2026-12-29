@@ -12,7 +12,7 @@ import os
 import re
 from functools import lru_cache
 
-from .citations import COVERED, PARALLEL, comparable, extract, is_caption, names_agree as _agree, name_tokens, NEWER_SERIES, _same_word
+from .citations import COVERED, PARALLEL, comparable, extract, is_caption, names_agree as _agree, name_tokens, NEWER_SERIES, shares_agency, _same_word
 from .reporters import year_outside_series
 from .status import STANDS_ON, status_of
 
@@ -583,6 +583,14 @@ def verify(store, cite, as_of=None):
         h = elsewhere[0]
         return _unverifiable(cite, f"{h['name']} is {h['cite']} (pages {h['first_page']}–{h['last_page']}), so page "
                                    f"{page} is outside it. The case exists; check the pin cite.", reason_code="pin_outside")
+
+    # The right first page and the right agency, with another party: the name may be garbled, or that of another
+    # petitioner in a joined case ("Idees v. FAA" for "Ickes v. FAA"). Not proof of a fake, and not a match.
+    for case in starts:
+        if any(shares_agency(r, _names(case)) for r in _readings(cite)):
+            return _unverifiable(cite, f"{case['cite']} is {_short(case)}. The brief calls it \"{raw_name}\": the agency "
+                                       f"is the same and the other party is not. Check that this is the case you mean.",
+                                 reason_code="agency_only")
 
     # Everything below would call the citation fabricated. Only a page map that agrees with how courts
     # cite this volume can prove that.
