@@ -169,6 +169,21 @@ def _strip_leading_junk(name):
     return (head + rest).strip(" ,.")
 
 
+# Agencies whose short name is not the initials of what the data calls them.
+_AGENCIES = {"va": ("veterans", "affairs"), "usda": ("agriculture",)}
+
+
+def _agency_acronym(word, plain):
+    """"DOJ" for "Department of Justice": initials that count "of", which most acronyms leave out. `plain` is the
+    real name, folded. One agency is a party to hundreds of cases, so this never identifies a case on its own."""
+    if word in _AGENCIES:
+        return all(_fold(w) in plain for w in _AGENCIES[word])
+    if len(word) < 3 or not word.isalpha():
+        return False
+    return any(word in "".join(w[0] for w in re.findall(r"[a-z]+", side) if w not in {"the", "and", "for", "in", "on"})
+               for side in re.split(r"\bv\b", plain))
+
+
 def names_agree(cited, actual, common=frozenset()):
     """True unless the cited name and the real name share nothing that identifies a case.
 
@@ -193,6 +208,7 @@ def names_agree(cited, actual, common=frozenset()):
     joined_hits = [j for j in cited_joined if j in actual_set]
     if any(c not in common for c in matched + joined_hits):
         return True  # a distinctive word in common: "Varghese", "Chevron", "NRDC"
+    matched += [c for c in cited_t if c not in matched and _agency_acronym(c, plain)]
     # Only common words match. Then each party named in the citation must match something: "Daly v. City of
     # New York" is not every New York case whose caption says "City of New York", and "United States v.
     # Smith" is not "United States v. Jones".
