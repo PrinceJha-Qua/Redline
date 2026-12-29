@@ -19,6 +19,7 @@ logging.getLogger("pypdf").setLevel(logging.CRITICAL)
 
 FONTS = Path(__file__).parent / "fonts"
 ATTACHMENT = "redline-record.json"
+CERTIFICATE = "redline-certificate.json"  # what a certificate PDF carries instead; the record is inside it
 MAX_ATTACHMENT = 40 * 1024 * 1024
 
 INK, MUTED, RULE = (20, 18, 16), (96, 88, 78), (190, 182, 170)
@@ -51,22 +52,22 @@ def _t(value):
 
 
 class _Page(FPDF):
-    def __init__(self, record):
+    def __init__(self, title, label):
         super().__init__(unit="pt", format="Letter")
-        self.record = record
+        self.label = label
         self.set_margins(64, 60, 64)
         self.set_auto_page_break(True, 66)
         for style, name in (("", "Serif-Regular"), ("B", "Serif-Bold"), ("I", "Serif-Italic")):
             self.add_font("Serif", style, FONTS / f"IBMPlex{name}.ttf")
         self.add_font("Mono", "", FONTS / "IBMPlexMono-Regular.ttf")
-        self.set_title("Citation proof record")
+        self.set_title(title)
         self.set_creator("Redline")
         self.set_lang("en-US")
 
     def footer(self):
         self.set_y(-44)
         self.face("Mono", 7.5, MUTED)
-        self.cell(0, 10, f"Redline proof record {self.record['id'][:16]}")
+        self.cell(0, 10, self.label)
         self.set_x(self.l_margin)
         self.cell(0, 10, f"Page {self.page_no()} of {{nb}}", align="R")
 
@@ -212,7 +213,19 @@ def _table(pdf, heads, widths, rows):
 
 def render(record):
     """The record as PDF bytes, with the JSON record attached."""
-    pdf = _Page(record)
+    pdf = _Page("Citation proof record", f"Redline proof record {record['id'][:16]}")
+    draw(pdf, record)
+    attach(pdf, record, ATTACHMENT, "The Redline proof record, for redline rerun")
+    return bytes(pdf.output())
+
+
+def attach(pdf, value, name, about):
+    pdf.embed_file(bytes=json.dumps(value, ensure_ascii=False, indent=1).encode("utf-8", "replace"), basename=name,
+                   mime_type="application/json", desc=about)
+
+
+def draw(pdf, record, attachment=ATTACHMENT, file="this-record.pdf"):
+    """The record's pages, starting on a new one."""
     pdf.add_page()
     s, doc, data = record["summary"], record["document"], record["data"]
     cs = record["citations"]
@@ -281,9 +294,9 @@ def render(record):
 
     pdf.heading("Run this record again", keep=190)
     pdf.para("The complete record, with every query and its result, is attached to this PDF as "
-             f"{ATTACHMENT}. Anyone can repeat the check with Redline, which is free and open source "
+             f"{attachment}. Anyone can repeat the check with Redline, which is free and open source "
              "(github.com/PrinceJha-Qua/Redline). Put the file on the Rerun page of a Redline server, or run:", after=5)
-    pdf.para("redline rerun this-record.pdf --brief the-brief.docx", 9.5, family="Mono", after=5, indent=12)
+    pdf.para(f"redline rerun {file} --brief the-brief.docx", 9.5, family="Mono", after=5, indent=12)
     pdf.para("Redline reads each citation afresh, asks the same questions, and reports any answer that differs. With the "
              "brief, it also confirms that the list above is complete.", after=8)
     for k, v in (("Record ID", record["id"]), ("Data fingerprint", data["fingerprint"]), ("Rules", record["engine"]["rules"]),
@@ -301,10 +314,6 @@ def render(record):
         pdf.multi_cell(pdf.epw - 12, 14, _t(line), align="L", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         pdf.ln(3)
 
-    pdf.embed_file(bytes=json.dumps(record, ensure_ascii=False, indent=1).encode(), basename=ATTACHMENT,
-                   mime_type="application/json", desc="The Redline proof record, for redline rerun")
-    return bytes(pdf.output())
-
 
 def _short_reason(c):
     if c.get("reason_code") == "after_coverage":
@@ -315,12 +324,13 @@ def _short_reason(c):
 
 
 def attached_record(data):
-    """The JSON record inside a proof-record PDF."""
+    """The JSON inside a proof-record or certificate PDF."""
     from pypdf import PdfReader
 
     from .record import RecordError
     try:
-        found = PdfReader(io.BytesIO(data)).attachments.get(ATTACHMENT)
+        files = PdfReader(io.BytesIO(data)).attachments
+        found = files.get(CERTIFICATE) or files.get(ATTACHMENT)
     except Exception:  # pypdf raises many kinds of error on a broken file
         raise RecordError("This PDF could not be read.") from None
     if not found:

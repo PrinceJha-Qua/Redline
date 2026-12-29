@@ -555,3 +555,19 @@ button.ex:hover .ex-run { color: var(--ink); }
 .rr-notes h2 { font-size: 26px; }
 .rr-key { margin: 0; display: grid; gap: 12px; } .rr-key div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; align-items: baseline; } .rr-key dd { margin: 0; }
 @media (max-width: 480px) { .rr-key div { grid-template-columns: 1fr; gap: 4px; } }
+
+/* ---- the verification certificate ------------------------------------------------------------------ */
+.ct-one { grid-template-columns: 1fr; }
+#ct-found { display: grid; gap: 16px; } #ct-found[hidden], #ct-details[hidden], #ct-ai[hidden] { display: none; }
+#ct-details { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 16px; }
+#ct-details legend { padding: 0; font: 700 22px/1.2 var(--sans); letter-spacing: -0.02em; }
+.ct-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ct-grid label, .ct-where { display: grid; gap: 5px; align-content: start; font-size: 14px; font-weight: 600; min-width: 0; }
+.ct-grid input, .ct-grid select, .ct-grid textarea, .ct-where input { box-sizing: border-box; width: 100%; border: var(--bw) solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); padding: 9px 11px; font: 400 15px/1.5 var(--sans); }
+.ct-grid textarea { resize: vertical; }
+.ct-grid :focus-visible, .ct-where input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ct-wide { grid-column: 1 / -1; }
+.ct-where { margin-top: 6px; }
+.ct-check { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; line-height: 1.55; }
+.ct-check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--ink); }
+@media (max-width: 620px) { .ct-grid { grid-template-columns: minmax(0, 1fr); } }

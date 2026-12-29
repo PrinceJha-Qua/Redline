@@ -2,7 +2,7 @@
 import os
 import re
 
-from . import agent, record
+from . import agent, certificate, record
 from .opinions import Shelf
 from .quotes import check_quotes
 from .status import status_of
@@ -71,9 +71,23 @@ def make_record(text, as_of=None, name=None, file_bytes=None):
     return record.build(store(), text, as_of_year(as_of), name, file_bytes)
 
 
-def rerun_record(data, text=None):
-    """Run a saved proof record (the bytes of its .json or .pdf) against this store and compare."""
-    return record.rerun(store(), record.load(data), text)
+def certificate_preview(text, as_of=None):
+    """What a certificate for this document would leave to the signer, and the standard statement."""
+    r = make_record(text, as_of, file_bytes=b"")
+    return {"summary": r["summary"], "left": certificate.left_to_signer(r), "statement": certificate.default_statement(r)}
+
+
+def make_certificate(text, as_of, name, file_bytes, details=None, timestamp=False):
+    """The verification certificate for a file (see redline/certificate.py)."""
+    return certificate.build(make_record(text, as_of, name, file_bytes), details, timestamp)
+
+
+def rerun_record(data, text=None, file_bytes=None):
+    """Run a saved proof record or certificate (the bytes of its .json or .pdf) against this store and compare."""
+    found = record.read_json(data)
+    if certificate.is_certificate(found):
+        return certificate.check(store(), certificate.validate(found), text, file_bytes)
+    return record.rerun(store(), record.validate(found), text, file_bytes)
 
 
 def pages_around(volume, page):

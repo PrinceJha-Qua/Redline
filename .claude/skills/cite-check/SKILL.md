@@ -29,5 +29,7 @@ description: Check every case citation in a brief, memo or draft with Redline be
 4. Run `check_citations` again on the revised text, and report the summary line to the user.
 5. If the user wants something to keep or show, run `redline record <brief>` in a shell. It writes a PDF that
    names the real case on each cited page and can be checked with `redline rerun`. It is not a certification.
+5. If they need something to sign and attach to a filing, run `redline certify <brief>`. It leaves the statement, the
+   signature and every unsettled citation to them. Never sign it, or fill in where a citation was found, for them.
 
 Never describe a citation as verified unless Redline returned VERIFIED for it.

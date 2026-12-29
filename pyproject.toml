@@ -13,6 +13,7 @@ dependencies = [
   "mcp>=1.9,<2",
   "fpdf2>=2.8.3",  # proof records as PDF
   "pypdf>=6",  # reads the record back out of the PDF
+  "rfc3161-client>=1.0.6",  # verifies the optional timestamp on a certificate
 ]
 
 [project.scripts]
@@ -26,7 +27,7 @@ audit = ["pyarrow>=15"]
 packages = ["redline", "ingest"]
 
 [tool.setuptools.package-data]
-redline = ["fonts/*"]
+redline = ["fonts/*", "tsa-roots.pem"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

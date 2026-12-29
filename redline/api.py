@@ -2,7 +2,8 @@
 
     POST /api/check          {"text": "...", "as_of": 2023}  -> verdict for every citation and quotation
     POST /api/record         {"text": "...", "format": "pdf"}  -> a proof record that can be rerun
-    POST /api/rerun          a proof record (.json or .pdf)  -> does every answer still come out the same?
+    POST /api/certificate    a brief and who signs it  -> a verification certificate to sign and attach
+    POST /api/rerun          a proof record or certificate  -> does every answer still come out the same?
     GET  /api/page           the real case on a page of a volume, and its neighbours
     GET  /api/suggest?name=  the real cases with a name (the repair for a fabricated citation)
     GET  /api/authority?q=   real cases courts have cited for a proposition (&circuit=3d&as_of=2019)
@@ -25,8 +26,9 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import markup, record_pdf, service
+from . import certificate_pdf, markup, record_pdf, service
 from .mcp_server import mcp
+from .stamp import StampError
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
@@ -186,14 +188,49 @@ def api_record_file(file: UploadFile = File(...), as_of: str | None = Form(None)
         _bad(e)
 
 
+@app.post("/api/certificate/preview")
+def api_certificate_preview(file: UploadFile = File(...), as_of: str | None = Form(None)):
+    """What a certificate for this brief would leave to the signer, before making one."""
+    text = _brief_text(_read_upload(file), Path(file.filename or "brief.docx").name)
+    try:
+        return service.certificate_preview(text, as_of)
+    except ValueError as e:
+        _bad(e)
+
+
+@app.post("/api/certificate")
+def api_certificate(file: UploadFile = File(...), as_of: str | None = Form(None),
+                    details: str = Form("{}", max_length=500_000, description="JSON: title, case_name, case_number, court, "
+                                        "judge, signer, bar_number, firm, ai, ai_detail, statement {text, rule, url}, found_in"),
+                    timestamp: bool = Form(False, description="Also ask a public timestamp service to sign the "
+                                           "certificate's hash. Nothing but the hash is sent."),
+                    format: Literal["json", "pdf"] = Form("pdf")):
+    """A verification certificate for an uploaded brief, ready to sign. Check it later with /api/rerun."""
+    name = Path(file.filename or "brief.docx").name
+    data = _read_upload(file)
+    text = _brief_text(data, name)
+    try:
+        made = service.make_certificate(text, as_of, name, data, json.loads(details), timestamp)
+    except StampError as e:
+        raise HTTPException(502, str(e))
+    except (ValueError, RecursionError) as e:
+        if isinstance(e, (json.JSONDecodeError, RecursionError)):
+            raise HTTPException(422, "details must be JSON.")
+        _bad(e)
+    body = certificate_pdf.render(made) if format == "pdf" else json.dumps(made, indent=1, ensure_ascii=False).encode("utf-8", "replace")
+    return Response(body, media_type="application/pdf" if format == "pdf" else "application/json", headers={
+        "Content-Disposition": f'attachment; filename="{_safe(name.rsplit(".", 1)[0])}.certificate.{format}"'})
+
+
 @app.post("/api/rerun")
 def api_rerun(record: UploadFile = File(...), brief: UploadFile | None = File(None)):
-    """Run a proof record (.json, or the PDF that carries it) again and compare every answer. With the brief,
-    also check that the record lists exactly the citations the brief contains."""
+    """Run a proof record or certificate (.json, or the PDF that carries it) again and compare every answer. With
+    the brief, also check that it is the same document and that no citation was left out."""
     data = _read_upload(record)
-    text = _brief_text(_read_upload(brief), Path(brief.filename or "brief.docx").name) if brief else None
+    file = _read_upload(brief) if brief else None
+    text = _brief_text(file, Path(brief.filename or "brief.docx").name) if brief else None
     try:
-        return service.rerun_record(data, text)
+        return service.rerun_record(data, text, file)
     except ValueError as e:
         _bad(e)
 
@@ -275,6 +312,10 @@ if WEB.is_dir():
     @app.get("/rerun", include_in_schema=False)
     def rerun():
         return FileResponse(WEB / "rerun.html")
+
+    @app.get("/certificate", include_in_schema=False)
+    def certificate():
+        return FileResponse(WEB / "certificate.html")
 
     @app.get("/replay", include_in_schema=False)
     def replay():
