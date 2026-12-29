@@ -150,3 +150,7 @@ A missed mark is published as missed.
 - **2026-12-29, real filings.** Repeated citations in one filing count once. A flag whose cause is a line number, a footnote number, a
   scanning fault, a properly marked change or a quotation of another source is counted as Redline's mistake; so is one that could not be settled.
   Every judgement is in `bench/million/filings_read_by_hand.json`.
+- **2026-12-29, halfway through Track 1b:** the raw records stop in 2020, so the judge also looks at 9,953,686 citations read in other
+  opinions since 2020 (the tested opinions are not among them). If more of those courts cite the named case at the accused place than
+  anywhere else, Redline is counted wrong, even where the courts may be copying one mistake. If at least two cite it at a place that
+  differs in one thing only, the text is wrong.

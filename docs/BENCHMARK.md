@@ -31,6 +31,8 @@ The newest and largest test, with [the rules](BENCHMARK_PROTOCOL.md) and three p
 | Invented case | 77.80% | 20.96% | 1.24% |
 | Phantom series | 99.80% | 0.20% | 0.00% |
 
+**Opinions since 2020** that nothing in Redline was built from: 66,304 opinions, 1,514,460 citations. Wrongly called fake: 168 of 747,524 (1 in 4,450).
+
 **Overruled cases**, as courts themselves describe them. Reported by Redline: 11 of 25 Supreme Court cases and 0 of 109 from every other court. No warning is not a promise that a case is good law.
 
 **Real filings.** 158 briefs and motions from 81 federal cases, drawn at random, 10,532 citations. Every flag was read: 222 of 305 were right (9 of 11 on citations, 41 of 44 on page numbers, 172 of 250 on quotations).

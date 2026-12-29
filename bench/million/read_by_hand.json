@@ -745,7 +745,7 @@
  },
  "ad~277~0991-04~276 App. Div. 1": {
   "verdict": "text",
-  "evidence": "wrong as printed; the scan broke the page number: \"276 App. Div. 1\u00d340\""
+  "evidence": "wrong as printed; the scan broke the page number: \"276 App. Div. 1Ó40\""
  },
  "conn~285~0135-01~328 U.S. 640": {
   "verdict": "redline",
@@ -1089,7 +1089,7 @@
  },
  "sw3d~17~0334-01~753 S.W.2d 7": {
   "verdict": "text",
-  "evidence": "wrong as printed; the scan broke the page number: \"7\u00cd6\" is 716"
+  "evidence": "wrong as printed; the scan broke the page number: \"7Í6\" is 716"
  },
  "sw3d~17~0797-01~801 S.W.2d 528": {
   "verdict": "redline",
@@ -1150,5 +1150,489 @@
  "us~365~0167-01~335 U. S. 106": {
   "verdict": "redline",
   "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or its last page, or Redline misread the text"
+ },
+ "modern~107~10652731~462 F.3d 1050": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~114~10204938~585 U.S. 908": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~114~10211386~119 F.3d 392": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~115~10223795~917 F.3d 130": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~124~9378333~733 F.3d 1148": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~127~10728653~268 Ga. App. 772": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~134~9997901~71 AD2d 460": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~139~9615497~24 F.3d 1071": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~14~9714324~490 F.3d 86": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~14~9978656~466 U.S. 344": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~140~9639592~11 F.3d 1483": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~140~9710520~32 F. Supp. 3d 1254": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~19~9726867~893 F.3d 787": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~24~9387659~118 A.D.2d 348": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~28~10772230~624 F.3d 705": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~3~9487699~32 AD3d 276": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~31~10784319~939 F.3d 147": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~34~9987340~129 AD3d 145": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~38~9869971~398 F3d 114": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~56~4721676~306 Ga. App. 448": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~137~9616564~4 F. Supp. 2d 1048": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~74~9754897~940 F.3d 439": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~75~9905954~699 F.3d 496": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~78~10377084~102 AD2d 471": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~87~9538211~654 F.3d 594": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~93~9717068~237 F. Supp. 2d 744": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~97~9824582~896 F.3d 403": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~99~9896300~938 F.3d 2": {
+  "verdict": "text",
+  "evidence": "The year given is years away from the year of the volume cited, so the citation contradicts itself."
+ },
+ "modern~12~10708363~297 F. Supp. 2d 435": {
+  "verdict": "text",
+  "evidence": "The court itself says it could not find this case."
+ },
+ "modern~22~10669050~30 Cal. App. 5th 151": {
+  "verdict": "text",
+  "evidence": "The court itself says it could not find this case."
+ },
+ "modern~4~10354968~518 F. Supp 3d 708": {
+  "verdict": "text",
+  "evidence": "The court itself says it could not find this case."
+ },
+ "modern~4~10354968~382 F. Supp 3d 1209": {
+  "verdict": "text",
+  "evidence": "The court itself says it could not find this case."
+ },
+ "modern~4~10354968~541 F. Supp 3d 1154": {
+  "verdict": "text",
+  "evidence": "The court itself says it could not find this case."
+ },
+ "modern~4~10354968~130 F. Supp. 3d 1052": {
+  "verdict": "text",
+  "evidence": "The court itself says it could not find this case."
+ },
+ "modern~4~10354968~298 F. Supp. 3d 1366": {
+  "verdict": "text",
+  "evidence": "The court itself says it could not find this case."
+ },
+ "modern~47~10941832~841 F. Supp. 2d 913": {
+  "verdict": "text",
+  "evidence": "The court itself says it could not find this case."
+ },
+ "modern~77~9900160~336 F.3d 333": {
+  "verdict": "text",
+  "evidence": "The court itself says it could not find this case."
+ },
+ "modern~110~9953376~296 F.3d 43": {
+  "verdict": "text",
+  "evidence": "The page, pin cite, court and year all fit the case Redline names. The text gives that case another name."
+ },
+ "modern~143~9977080~523 S.W.2d 426": {
+  "verdict": "text",
+  "evidence": "The page, pin cite, court and year all fit the case Redline names. The text gives that case another name."
+ },
+ "modern~15~9769646~364 F.3d 912": {
+  "verdict": "text",
+  "evidence": "The page, pin cite, court and year all fit the case Redline names. The text gives that case another name."
+ },
+ "modern~43~10032492~563 U.S. 125": {
+  "verdict": "text",
+  "evidence": "The page, pin cite, court and year all fit the case Redline names. The text gives that case another name."
+ },
+ "modern~45~10890584~738 F.3d 1172": {
+  "verdict": "text",
+  "evidence": "The page, pin cite, court and year all fit the case Redline names. The text gives that case another name."
+ },
+ "modern~85~9741331~190 F.3d 609": {
+  "verdict": "text",
+  "evidence": "The page, pin cite, court and year all fit the case Redline names. The text gives that case another name."
+ },
+ "modern~33~9479819~137 AD3d 1": {
+  "verdict": "text",
+  "evidence": "A digit of the page is split off or misread in the scan."
+ },
+ "modern~34~9493312~86 AD3d 53": {
+  "verdict": "text",
+  "evidence": "A digit of the page is split off or misread in the scan."
+ },
+ "modern~34~9493634~78 AD3d 53": {
+  "verdict": "text",
+  "evidence": "A digit of the page is split off or misread in the scan."
+ },
+ "modern~44~10072957~93 AD3d 38": {
+  "verdict": "text",
+  "evidence": "A digit of the page is split off or misread in the scan."
+ },
+ "modern~54~10987240~128 AD2d 52": {
+  "verdict": "text",
+  "evidence": "A digit of the page is split off or misread in the scan."
+ },
+ "modern~60~10145806~220 AD2d 74": {
+  "verdict": "text",
+  "evidence": "A digit of the page is split off or misread in the scan."
+ },
+ "modern~84~9740396~220 F.Supp.2d 12": {
+  "verdict": "text",
+  "evidence": "A digit of the page is split off or misread in the scan."
+ },
+ "modern~87~9458669~293 AD2d 17": {
+  "verdict": "text",
+  "evidence": "A digit of the page is split off or misread in the scan."
+ },
+ "modern~101~9902753~494 F. Supp. 2d 494": {
+  "verdict": "text",
+  "evidence": "The citation is printed twice, one copy cut short."
+ },
+ "modern~10~10675709~404 U.S. 471": {
+  "verdict": "text",
+  "evidence": "The case is at Morrissey v. Brewer, 408 U.S. 471 (1972)"
+ },
+ "modern~111~10590105~113 AD3d 512": {
+  "verdict": "text",
+  "evidence": "The case is at Salatino v. Salatino, 13 A.D.3d 512 (2004)"
+ },
+ "modern~114~10202112~239 F.3d 206": {
+  "verdict": "text",
+  "evidence": "The case is at Morrison v. Garraghty, 239 F.3d 648 (4th Cir. 2001); the year is wrong too"
+ },
+ "modern~114~10209047~815 F.3d 858": {
+  "verdict": "text",
+  "evidence": "The case is at Fairchild v. All American Check Cashing, Inc., 815 F.3d 959 (5th Cir. 2016)"
+ },
+ "modern~115~10235265~570 F.3d 443": {
+  "verdict": "text",
+  "evidence": "The case is at Ensco International v. Certain Underwriters at Lloyd's, 579 F.3d 442 (5th Cir. 2009)"
+ },
+ "modern~115~10239500~784 F.3d 796": {
+  "verdict": "text",
+  "evidence": "The case is at Luna v. Kernan, 784 F.3d 640 (9th Cir. 2015)"
+ },
+ "modern~116~10244649~555 F. Supp. 3d 173": {
+  "verdict": "text",
+  "evidence": "The case is at Morrell v. WW International, Inc., 551 F. Supp. 3d 173 (S.D.N.Y. 2021)"
+ },
+ "modern~138~9583501~34 Cal. App. 5th 400": {
+  "verdict": "text",
+  "evidence": "The case is at Cox v. Griffin, 34 Cal. App. 5th 440 (2019); its own pin cite is 446"
+ },
+ "modern~138~9682906~646 F.3d 994": {
+  "verdict": "text",
+  "evidence": "The case is at Walton v. Bayer Corp., 643 F.3d 994 (7th Cir. 2011)"
+ },
+ "modern~19~10249853~528 F.3d 514": {
+  "verdict": "text",
+  "evidence": "The case is at Michalowicz v. Village of Bedford Park, 528 F.3d 530 (7th Cir. 2008)"
+ },
+ "modern~60~4874646~491 U.S. 312": {
+  "verdict": "text",
+  "evidence": "The case is at Penry v. Lynaugh, 492 U.S. 302 (1989)"
+ },
+ "modern~68~10211456~186 S.W.3d 286": {
+  "verdict": "text",
+  "evidence": "The case is at Hermann v. Lindsey, 136 S.W.3d 286 (Tex. App. 2004)"
+ },
+ "modern~70~9656021~370 F.3d 1235": {
+  "verdict": "text",
+  "evidence": "The case is at United States v. $125,938.62, 370 F.3d 1325 (11th Cir. 2004)"
+ },
+ "modern~75~9915271~524 F.Supp.3d 604": {
+  "verdict": "text",
+  "evidence": "The case is at Milman v. Fieger & Fieger, P.C., 542 F. Supp. 3d 604 (E.D. Mich. 2021)"
+ },
+ "modern~85~9765851~845 F.3d 1160": {
+  "verdict": "text",
+  "evidence": "The case is at McLeod v. General Mills, Inc., 856 F.3d 1160 (8th Cir. 2017)"
+ },
+ "modern~103~9911823~505 F.3d 846": {
+  "verdict": "name",
+  "evidence": "The right page. The name is garbled in the text."
+ },
+ "modern~103~9911823~347 U.S. 483": {
+  "verdict": "name",
+  "evidence": "The right page. The name is garbled in the text."
+ },
+ "modern~110~9789235~353 U.S. 53": {
+  "verdict": "name",
+  "evidence": "The right page. The name is garbled in the text."
+ },
+ "modern~34~10789031~115 A.D.3d 739": {
+  "verdict": "name",
+  "evidence": "The right page. The name is garbled in the text."
+ },
+ "modern~46~10895096~243 F.3d 210": {
+  "verdict": "name",
+  "evidence": "The right page. The name is garbled in the text."
+ },
+ "modern~95~9846061~343 F.3d 172": {
+  "verdict": "name",
+  "evidence": "The right page. The name is garbled in the text."
+ },
+ "modern~95~9720679~706 F.3d 600": {
+  "verdict": "name",
+  "evidence": "The right page. The name is garbled in the text."
+ },
+ "modern~96~9845034~510 F.3d 175": {
+  "verdict": "name",
+  "evidence": "The right page. The name is garbled in the text."
+ },
+ "modern~0~10797888~568 U.S. 106": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~0~5287256~407 F.3d 1211": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~10~10675749~93 F.3d 155": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~123~9332547~79 F.3d 1477": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~124~10714427~711 F.3d 49": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~129~10300461~186 F.3d 186": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~16~9482890~681 F.3d 853": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~2~4892751~516 F.3d 382": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~2~4894133~410 F.3d 1142": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~2~4898538~614 S.W.2d 116": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~21~10458284~898 F.3d 1161": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~22~10664842~340 U.S. 135": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~34~9491996~821 F.3d 1293": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~4~10106690~70 AD3d 15": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~51~10922205~464 F. Supp. 2d. 206": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~51~10931301~35 U.S. 347": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~6~10200595~435 F.3d 444": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~60~4738307~927 F. 3d 427": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~62~10615335~11 F.3d 1202": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~67~6447357~376 F.3d 1015": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~7~4850854~505 F.3d 1054": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~71~9449534~834 F.3d 1369": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~77~9833724~548 F.3d 738": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~95~9770988~299 U.S. 248": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~95~9770988~295 F.3d 820": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~99~10172676~1 F.3d 752": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~99~9871287~816 F.3d 214": {
+  "verdict": "redline",
+  "evidence": "A page header, a footnote or a neighbouring line was read as part of the case name."
+ },
+ "modern~47~10584376~315 F. Supp. 2d   31": {
+  "verdict": "redline",
+  "evidence": "The page number of the opinion itself was read as the cited page."
+ },
+ "modern~59~4859967~4 F. Supp. 3d                                                39": {
+  "verdict": "redline",
+  "evidence": "The page number of the opinion itself was read as the cited page."
+ },
+ "modern~65~6457397~814 S.W.2d                                           39": {
+  "verdict": "redline",
+  "evidence": "The page number of the opinion itself was read as the cited page."
+ },
+ "modern~100~10174105~776 F. Supp. 2d 1007": {
+  "verdict": "redline",
+  "evidence": "An acronym in the name was not matched (PG&E)."
+ },
+ "modern~52~10926578~9 Cal. 5th 57": {
+  "verdict": "redline",
+  "evidence": "Not settled, so it counts as a Redline mistake."
+ },
+ "modern~53~10952890~704 F. Supp. 2d 671": {
+  "verdict": "redline",
+  "evidence": "Not settled, so it counts as a Redline mistake."
+ },
+ "modern~99~9862411~219 F. Supp. 2d 567": {
+  "verdict": "redline",
+  "evidence": "Not settled, so it counts as a Redline mistake."
+ },
+ "modern~102~10181360~866 F. Supp. 2d 735": {
+  "verdict": "redline",
+  "evidence": "Not settled, so it counts as a Redline mistake."
+ },
+ "modern~113~10698266~370 S.W.3d 87": {
+  "verdict": "redline",
+  "evidence": "Not settled, so it counts as a Redline mistake."
+ },
+ "modern~127~10725706~151 Ga. App. 835": {
+  "verdict": "redline",
+  "evidence": "Not settled, so it counts as a Redline mistake."
+ },
+ "modern~27~10758218~371 S.W.3d 862": {
+  "verdict": "redline",
+  "evidence": "Not settled, so it counts as a Redline mistake."
+ },
+ "modern~28~10768478~76 F.4th 792": {
+  "verdict": "redline",
+  "evidence": "Not settled, so it counts as a Redline mistake."
+ },
+ "modern~4~10273589~163 F.3d 1172": {
+  "verdict": "redline",
+  "evidence": "Not settled, so it counts as a Redline mistake."
+ },
+ "modern~53~10934363~21 F. Supp. 3d 8": {
+  "verdict": "redline",
+  "evidence": "Not settled, so it counts as a Redline mistake."
+ },
+ "modern~66~10691102~244 S.W.3d 593": {
+  "verdict": "redline",
+  "evidence": "Not settled, so it counts as a Redline mistake."
+ },
+ "modern~66~10691102~137 S.W.3d 720": {
+  "verdict": "redline",
+  "evidence": "Not settled, so it counts as a Redline mistake."
+ },
+ "modern~74~9741771~297 F. Supp. 3d 1230": {
+  "verdict": "redline",
+  "evidence": "Not settled, so it counts as a Redline mistake."
+ },
+ "modern~79~9838671~140 A.D.3d 704": {
+  "verdict": "redline",
+  "evidence": "Not settled, so it counts as a Redline mistake."
+ },
+ "modern~92~9714497~866 F.Supp.2d 735": {
+  "verdict": "redline",
+  "evidence": "Not settled, so it counts as a Redline mistake."
  }
 }

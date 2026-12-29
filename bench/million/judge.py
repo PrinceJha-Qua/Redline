@@ -7,6 +7,7 @@ This reads the raw court records, not Redline's store, and shares no name-matchi
 import argparse
 import collections
 import difflib
+import gzip
 import json
 import pickle
 import re
@@ -172,9 +173,37 @@ def judge(f, records):
     return "read", "", ""
 
 
+def other_courts(path, flags):
+    """What other opinions since 2020 print, for accusations in volumes the raw records do not reach. The file has one
+    citation a line: reporter, volume, page, name, court, year, pins, opinion. {index of the flag: [(difference, evidence)]}"""
+    where = collections.defaultdict(set)
+    for i, f in enumerate(flags):
+        r, v, p = squash(f["reporter"]), str(f["volume"]), str(f["page"])
+        for k in ((r, v, ""), (r, "", p), ("", v, p)):
+            where[k].add(i)
+    seen = collections.defaultdict(set)
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        for line in fh:
+            c = line.rstrip("\n").split("\t")
+            r, v, p = squash(c[0]), c[1], c[2]
+            for i in where.get((r, v, ""), set()) | where.get((r, "", p), set()) | where.get(("", v, p), set()):
+                f = flags[i]
+                name = f["name"] or f["short_name"]
+                if len(sides(name)) and surely_same(name, c[3]) and not (f["year"] and c[5].isdigit() and abs(int(c[5]) - f["year"]) > 1):
+                    seen[i, c[0], v, p].add((c[7], c[3]))
+    out = collections.defaultdict(list)
+    for (i, rep, v, p), who in seen.items():
+        f = flags[i]
+        diff = [what for what, a, b in (("series", squash(rep), squash(f["reporter"])), ("volume", v, str(f["volume"])), ("page", p, str(f["page"]))) if a != b]
+        n = len({w for w, _ in who})
+        out[i].append((n, diff, f"{min(x for _, x in who)}, {v} {rep} {p}: cited there by {n} other opinion{'s' * (n > 1)}"))
+    return {i: sorted(v, key=lambda x: -x[0]) for i, v in out.items()}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", default="first-run")
+    ap.add_argument("--attested", type=Path, help="citations read in other opinions since 2020 (Track 1b)")
     a = ap.parse_args()
     saved = pool.SCRATCH / "records.pickle"
     if saved.exists():
@@ -183,6 +212,12 @@ def main():
         records = Records()
         saved.write_bytes(pickle.dumps(records))
     hand = json.loads(HAND.read_text()) if HAND.exists() else {}
+    left, courts = [], {}
+    if a.attested:
+        for job, res in pool.results(a.name):
+            for o in res.get("opinions") or []:
+                left += [{**f, "at": (job, o["id"], i)} for i, f in enumerate(o["flags"]) if judge(f, records)[0] == "read"]
+        courts = {left[i]["at"]: v for i, v in other_courts(a.attested, left).items()}
     out, counts = pool.SCRATCH / f"{a.name}-judged.jsonl", collections.Counter()
     with open(out, "w") as w:
         for job, res in pool.results(a.name):
@@ -190,6 +225,13 @@ def main():
                 for i, f in enumerate(o["flags"]):
                     key = f"{job}~{o['id']}~{f['citation']}"
                     verdict, rule, evidence = judge(f, records)
+                    said = courts.get((job, o["id"], i), [])
+                    if verdict == "read" and (here := [x for x in said if not x[1]]) and here[0][0] >= max([x[0] for x in said if x[1]], default=0):
+                        verdict, rule, evidence = "redline", "other courts cite this case at this page", here[0][2]
+                    elif verdict == "read" and said and said[0][0] >= 2 and said[0][1]:
+                        verdict, rule, evidence = "text", f"other courts cite it with another {said[0][1][0]}", said[0][2]
+                    if re.search(r"\s{2,}\d+$", f["citation"]) and rule != "one slip: volume":
+                        verdict, rule, evidence = "redline", "the opinion's own page number was read as the cited page", f["reason"][:160]
                     if verdict == "read" and key in hand:
                         verdict, rule, evidence = hand[key]["verdict"], "read by hand", hand[key]["evidence"]
                     counts[verdict, rule] += 1
