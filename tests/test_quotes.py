@@ -244,3 +244,81 @@ def test_proof_records_do_not_hold_quotations():
     """A record promises not to contain the brief, and a misquotation is the brief's own words."""
     record = service.make_record(f"“{THREADBARE.replace('do not', 'do')}” {IQBAL}, 678 (2009).")
     assert "hreadbare" not in json.dumps(record)
+
+
+# ---- flags that filed briefs showed to be false ----------------------------------------------------------------
+
+def found(quote, opinion):
+    parts = quotes.texts({"parts": [{"type": "majority", "author": "", "first_page": 1, "text": opinion, "notes": []}]})
+    return quotes.locate(quote, parts, Shelf())
+
+
+@pytest.mark.parametrize("quote, opinion", [
+    ("to shut off discourse solely to protect others from hearing it", "to shut off discourse solely to protect others from hearing if"),
+    ("the court is not aware of a case in which", "the court is not aware of a ease in which"),
+    ("makes clear that supplemental jurisdiction may only be invoked", "makes c]ear that supplemental jurisdiction may only be invoked"),
+    ("A function of free speech . . . is to invite dispute", "a function of free speech'under our system of government is to invite dispute"),
+    ("instead of making such inquiry he willfully republishes", "instead of making such inquiry he wilfully republishes"),
+    ("lies outside this limited jurisdiction, and the burden rests", "lies outside this limited jurisdiction, Turner v. Bank of North-America, "
+                                                                     "4 Dali. 8, 11 (1799), and the burden rests"),
+    ("and whether or not discovery will be permitted here", "and “[wjhether or not discovery will be permitted here"),
+    ("statement from the government that dismissal is appropriate", "statement from the gov-eminent that dismissal is appropriate"),
+    ("it [i]s unrealistic to expect police to distinguish", "it was unrealistic to expect police to distinguish"),
+    ("he may tak[es], cop[ies], or use[s] the information in the database", "he may taking, copying, or using the information in the database"),
+    ("[A]llow[ing] putative class members to seek a remedy", "allow putative class members to seek a remedy"),
+    ("the subject matter described in 17 U.S.C. §§ 102-103", "the subject matter described in 17 U.S.C. §§ 102 and 103"),
+    ("must allege their own reliance on the statements", "must allege their oto reliance on the statements"),
+    ("wrongdoing and can[]not discover the claims with diligence", "wrongdoing and can not discover the claims with diligence"),
+    ("information such as what LinkedIn profile pages are viewed", "information such as what Linkedln profile pages are viewed"),
+    ("a case in which a[] [noncitizen] who received inadequate notice", "a case in which an alien who received inadequate notice"),
+])
+def test_scanning_errors_and_spellings_are_not_alterations(quote, opinion):
+    assert found(quote, f"Before it. {opinion}. Then more.")["differences"] == []
+
+
+@pytest.mark.parametrize("quote, opinion", [
+    ("the plaintiff's jurisdictional assertions that were at odds", "the plaintiff's factual assertions that were at odds"),
+    ("the award was for $1,100 in all and no more", "the award was for $1,700 in all and no more"),
+    ("it is unrealistic to expect police to distinguish", "it was unrealistic to expect police to distinguish"),
+    ("the rule applies [to all] and the officer reported it", "the rule never applies and the officer reported it"),
+])
+def test_real_changes_are_still_alterations(quote, opinion):
+    assert found(quote, f"Before it. {opinion}. Then more.")["differences"]
+
+
+def test_a_lookalike_word_is_shown_to_the_reader():
+    q = one(f"“{THREADBARE.replace('cause', 'canse')}” {IQBAL}, 678 (2009).")
+    assert q["verdict"] == "MATCHES" and "“cause” for “canse”" in q["notes"][0]
+
+
+def test_a_quotation_inside_a_parenthetical_is_not_from_the_case_cited_after_it():
+    text = (f"A list item 1) and 2) come first. See {IQBAL}, 678 (2009) (rejecting “threadbare recitals of the elements” of a claim "
+            f"and “mere conclusory statements” that “do not suffice at all in this court”), citing {TWOMBLY}, 555 (2007).")
+    assert [q["verdict"] for q in check(text) if q["verdict"] in ("WRONG_CASE", "NOT_FOUND")] == []
+
+
+def test_words_quoted_from_the_other_side_are_not_credited_to_a_case():
+    text = f"The reliance on {IQBAL}, 678 (2009), is inapt. Far from upholding a “blanket ban on every such recital,” Opp’n 5, the Court did not."
+    assert check(text) == []
+
+
+def test_words_quoted_after_quoting_or_before_citing_are_not_pinned_on_the_wrong_case():
+    text = (f"See Momot v. Mastro, 652 F.3d 982, 988 (9th Cir. 2011), quoting {TWOMBLY}, 555 (2007) (“delegating to the arbitrators the "
+            f"authority to determine the validity of the clause”). See also {IQBAL}, 678 (2009) (the claim “need only be thinly pleaded in "
+            f"every such case” without “any detail”) (emphasis added) (citing {TWOMBLY}, 555 (2007)).")
+    assert not [q for q in check(text) if q["verdict"] in ("WRONG_CASE", "NOT_FOUND") and q["case"]["id"] == "US:550:544"]
+
+
+def test_words_after_an_amended_opinion_may_be_from_the_first_one():
+    text = (f"{IQBAL}, 678 (2009), amended, 550 U.S. 544 (2007) (“{THREADBARE}”).")
+    assert [q["verdict"] for q in check(text)] == ["MATCHES"]
+
+
+def test_a_citation_that_begins_the_next_sentence_is_not_the_source_of_the_words():
+    text = f"The license allowed use on “one computer and no more at a time.” {TWOMBLY} (2007) shows why that matters."
+    assert [q["verdict"] for q in check(text)] == ["NOT_CHECKED"]
+
+
+def test_the_number_of_the_next_footnote_does_not_belong_to_id():
+    text = f"2 {IQBAL}, 678 (2009), is clear. Id. at 678. The Court found that “{THREADBARE}” Id.\n\n3 See also the record."
+    assert [q["verdict"] for q in check(text)] == ["MATCHES"]

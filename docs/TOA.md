@@ -71,7 +71,7 @@ Treat every flag as a place to look.
 
 - Books, articles and websites are often not read. They are listed for you to check by hand.
 - A case only named, with no citation, is not counted.
-- An *Id.* is followed to the citation before it. In a PDF the footnotes sit in the middle of the text, so a few can go
-  to the wrong case; Redline does not call the table wrong on those alone.
+- An *Id.* is followed to the citation before it. In a PDF, footnotes set in the size of the body text can sit in the
+  middle of it, so a few can go to the wrong case; Redline does not call the table wrong on those alone.
 - The Word file was opened and rendered in LibreOffice, not in Microsoft Word.
 - Local rules on what a table must list are not checked.

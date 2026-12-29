@@ -80,7 +80,7 @@ _ONLY_PUNCTUATION = re.compile(rf"[\s.,;:!?’'”\")\]*_—–-]*(?:\d{{1,3}}(?
 _ID = re.compile(r"\b(?:Id|Ibid)\s?\.(?:,?\s*at\s+(?P<pin>\d+(?:\s*[-–—]\s*\d+)?))?", re.I)
 # Something other than a case that a quotation may come from: statutes, rules, records, briefs, books.
 _OTHER_SOURCE = re.compile(r"\bU\.\s?S\.\s?C|\bC\.\s?F\.\s?R|§|¶|\bFed\.\s?R\b|\bConst\.|\bStat\.|\bCong\.|\bRestatement\b|\bL\.\s?Rev\b|\bL\.\s?J\.|\bDictionary\b"
-                           r"|\b(?:Compl|Dkt|Doc|ECF|Ex|Exh|Decl|Dep|Aff|Tr|App|Br|Mot|Mem|Opp|Reg)\.\s?(?:No\.?\s?)?(?:[A-Z]\b|\d|at\b)|\bECF\b|\bJ\.?A\.?\s\d|\bDE\s\d|\bPage\s?ID\b|\bWL\s+\d")
+                           r"|\b(?:Compl|Dkt|Doc|ECF|Ex|Exh|Decl|Dep|Aff|Tr|App|Br|Mot|Mem|Opp|Reg)\.\s?(?:No\.?\s?)?(?:[A-Z]\b|\d|at\b)|\bECF\b|\bJ\.?A\.?\s\d|\bDE\s\d|\bPage\s?ID\b|\bWL\s+\d|\bOpp['’]n\b")
 _SENTENCE_END = re.compile(r"[a-z\])”\"’]{2}[.?!][”\"’)]*\s+(?=[A-Z“\"])")
 # Words that say the quotation is someone else's: a party, a witness, a filing.
 _SOMEONE_ELSE = re.compile(r"\b(?:testif\w+|acknowledg\w+|alleg\w+|argu\w+|contend\w*|claims? that|assert\w*|plaintiffs?|defendants?|petitioners?|respondents?|"
@@ -93,7 +93,7 @@ _COURT_SAID = re.compile(r"[\s,]*(?:(?:in which|where|and)\s+)?(?:(?:the|this|ou
 _PARALLEL_GAP = re.compile(r"(?:,\s*(?:at\s+)?[\d\s,&*–—-]*(?:\s*n{1,2}\.\s?\d+)?)?[\s,]*")
 _QUOTING = re.compile(r"\b(?:quoting|citing|cited in|quoted in)\s+(?:\w+\s+)?$", re.I)
 # "aff'd, 561 U.S. 358 (2010)": what follows is still about the case before.
-_HISTORY = re.compile(r"(?:\b(?:aff|rev)['’]d|\b(?:affirmed|reversed|vacated|remanded|overruled|abrogated|superseded|modified|cert\.|certiorari|recognized))\b[^()“”\"]{0,80}$", re.I)
+_HISTORY = re.compile(r"(?:\b(?:aff|rev)['’]d|\b(?:affirmed|reversed|vacated|remanded|overruled|abrogated|superseded|modified|amended|cert\.|certiorari|recognized))\b[^()“”\"]{0,80}$", re.I)
 _IN_PARENS = re.compile(r"[\s,.]*(?:\([^()]*\)[\s,.]*)*\([^()“\"]*[“\"]?")
 _WEAK_SIGNAL = re.compile(r"\b(?:in|cf|also|accord|but|e\.g|generally|compare)\b", re.I)
 _YEAR_PAREN = re.compile(r"[^()\n]{0,40}\((?:[^()]*?)\b(?:1[6-9]|20)\d\d\)")
@@ -126,7 +126,7 @@ def _events(text, citations):
             continue
         out.append({"start": m.start(), "end": m.end(), "cite": None, "id": True, "pins": _pins(text[m.start("pin"):m.end() + 60]) if m.group("pin") else [],
                     "notes": _footnotes(text[m.start("pin"):m.end() + 60]) if m.group("pin") else [],
-                    "record": bool(re.match(r"\s*,?\s*(?:¶|§|\d)", text[m.end():m.end() + 5]))})
+                    "record": bool(re.match(r"\s*,?\s*(?:¶|§|\d)", text[m.end():m.end() + 5].split("\n\n")[0]))})
     out.sort(key=lambda e: e["start"])
     last, prior = None, None  # the last citation "Id." could mean, and the event just before
     for e in out:
@@ -137,6 +137,7 @@ def _events(text, citations):
         history = bool(prior and "\n\n" not in between and _HISTORY.search(between))
         e["nested"] = e["nested"] or history
         e["sure"] = not e["id"] and not history
+        e["quoted"] = bool(prior and "\n\n" not in between and _QUOTING.search(between))
         if e["id"] and last is not None and last["cite"] is not None and not e["record"] \
                 and not _OTHER_SOURCE.search(text[last["end"]:e["start"]]) and _within(e["pins"], citations[last["cite"]]):
             e["cite"] = last["cite"]
@@ -194,6 +195,16 @@ def _footnotes(after):
     return re.findall(r"\bn{1,2}\.\s?(\d+)", after[:stop.start()] if stop else after)
 
 
+def _closes(gap):
+    """Whether a parenthesis that was open before `gap` ends in it, even if others open after: `...") (citing `."""
+    depth = 0
+    for ch in gap:
+        depth += (ch == "(") - (ch == ")")
+        if depth < 0:
+            return True
+    return False
+
+
 def _attribute(text, a, b, events, bounds):
     """(event, certain): the citation a quotation at [a, b] is credited to, and whether the sentence leaves no doubt."""
     lo, hi = bounds
@@ -205,15 +216,19 @@ def _attribute(text, a, b, events, bounds):
     if before:
         gap = text[before[-1]["end"]:a]
         if _IN_PARENS.fullmatch(gap) and not _OTHER_SOURCE.search(gap):
-            return before[-1], before[-1]["sure"]  # Smith v. Jones, 1 U.S. 1 (1990) (holding that "...")
+            # Smith v. Jones, 1 U.S. 1 (1990) (holding that "..."). After "Smith, quoting Roe (...)" the words may be either's.
+            return before[-1], before[-1]["sure"] and not before[-1]["quoted"]
     gap = text[b:after["start"]] if after else ""
-    enclosed = text[lo:a].count("(") > text[lo:a].count(")") and gap.count(")") > gap.count("(")
+    # Smith v. Jones, 1 U.S. 1 (1990) (vacating where "..." an arbitrator "..."), citing Roe v. Doe: still Smith's words
+    since = text[before[-1]["end"]:a] if before else ""
+    enclosed = _closes(gap) and any(s.count("(") > s.count(")") for s in (text[lo:a], since))
     if after and after["start"] <= hi + 2 and not enclosed:
         if _ONLY_PUNCTUATION.fullmatch(gap):
             # "..." A; B: the words may be from either
             k = events.index(after) + 1
             string = k < len(events) and re.fullmatch(r"\s*;\s*", text[after["end"]:events[k]["start"]])
-            return after, after["sure"] and not string and not _WEAK_SIGNAL.search(gap) and not _SOMEONE_ELSE.search(_sentence(text[lo:a]))  # "..." Smith v. Jones, 1 U.S. 1 (1990)
+            subject = re.match(r"\s+(?!and\b|or\b)[a-z]", text[after["end"]:after["end"] + 12])  # "..." Smith, 1 U.S. 1 (1990) shows why
+            return after, after["sure"] and not string and not subject and not _WEAK_SIGNAL.search(gap) and not _SOMEONE_ELSE.search(_sentence(text[lo:a]))  # "..." Smith v. Jones, 1 U.S. 1 (1990)
         body = gap.lstrip(" .,;:!?”\"’')\n")
         if not _SENTENCE_END.search(" xx" + gap.rstrip() + " ") and not _SENTENCE_END.search(gap) and not _OTHER_SOURCE.search(gap) and len(body) < 400 \
                 and not re.match(r"[”\"’)]*[.?!][”\"’)]*\s+[A-Z“\"]", text[b - 1:b + 6] if text[b - 1] in ".?!" else gap):
@@ -231,7 +246,9 @@ def _attribute(text, a, b, events, bounds):
 _WORD = re.compile(r"[^\W_]+(?:[.,](?=\d)\d+)*|[§&$%]")
 _SAME = {"&": "and", "§": "section"}
 _BRACKET = re.compile(r"(?:(?<=\w)(?=\[)|(?=\[\w*\]\w))\[(\w*)\]")
-_APOSTROPHE = re.compile(r"(?<=\w)['’‘](?=\w)")
+# "court's", "gov't", "O'Connor". Longer on both sides ("speech'under") is two words and a stray mark from the scan.
+_APOSTROPHE = re.compile(r"(?<=\w)['’‘](?=\w{1,2}\b)|(?<=\b\w)['’‘](?=\w)|(?<=\b\w\w)['’‘](?=\w)")
+_STRAY_BRACKET = re.compile(r"(?<=[a-z])\](?=[a-z]{2})")  # "c]ear": the scan read an l as a bracket
 
 
 def _plain(word):
@@ -265,6 +282,8 @@ def pattern(quote):
             inside = re.findall(r"\[([^\[\]]*)\]", raw)
             if not "".join(outside):  # "[the defendant]" stands for words of the brief's own
                 gap(SKIP if _GAP.search(inside[0]) else 15, raw)
+            elif not "".join(inside).strip() and outside[0] and outside[-1]:  # "can[]not": the space was taken out
+                out.append(("word", _plain("".join(outside)), "".join(outside)))
             elif re.search(r"\w\s+\w", inside[0]) and outside[0]:  # "abridg[e a defendant's] right"
                 out.append(("part", _plain(outside[0]), "", outside[0]))
                 gap(15, raw)
@@ -299,6 +318,7 @@ class _Text:
         n = 0
         # same length, so places still match: an apostrophe or an editor's bracket inside a word does not end it
         searched = _BRACKET.sub(lambda m: "\x00" + m.group(1) + "\x00", _APOSTROPHE.sub("\x00", self.flat))
+        searched = _STRAY_BRACKET.sub(lambda m: "]" if "[" in searched[max(0, m.start() - 80):m.start()] else "l", searched)
         for m in re.finditer(r"[^\W_]+(?:\x00+[^\W_]+)*(?:[.,](?=\d)\d+)*|[§&$%]", searched):
             while n < len(marks) and marks[n][0] <= m.start():
                 _, kind, number = marks[n]
@@ -312,6 +332,10 @@ class _Text:
         self.where = {}
         for i, w in enumerate(self.words):
             self.where.setdefault(w, []).append(i)
+
+    def hyphenated(self, i):
+        """Whether only a hyphen stands between word i and the next: a line end of the printed page ("gov-ernment")."""
+        return i + 1 < len(self.at) and self.flat[self.at[i][1]:self.at[i + 1][0]] == "-"
 
     def passage(self, a, b):
         return " ".join(self.flat[self.at[a][0]:self.at[b][1]].split())
@@ -330,12 +354,22 @@ def texts(opinion):
 
 # ---- finding and aligning -------------------------------------------------------------------------------------
 
+# "[i]s" for "was", "a[]" for "an": the bracket says the word was changed, and these have few letters in common.
+_FORMS = [{"is", "was", "are", "were", "be", "been"}, {"has", "had", "have"}, {"do", "does", "did"}, {"a", "an"}]
+
+
 def _fits(token, word):
     if token[0] == "word":
         return token[1] == word
     _, start, end, raw = token
     whole = _plain(raw.replace("[", "").replace("]", ""))
-    return whole == word or (len(start + end) >= 2 and word.startswith(start) and word.endswith(end) and len(word) >= len(start + end)) \
+    kept = _plain(re.sub(r"\[\w*\]", "", raw))  # "tak[es]" for "taking", "[A]llow[ing]" for "allow"
+    if len(kept) >= 3 and raw.endswith("]") and word[:len(kept) + 1].find(kept[:-1] if kept[-1] == "e" and len(kept) > 3 else kept) in (0, 1) \
+            and len(word) <= len(kept) + 4 or kept == "use" and word == "using":
+        return True
+    if any(whole in forms and word in forms for forms in _FORMS):
+        return True
+    return word in (whole, start + end) or (len(start + end) >= 2 and word.startswith(start) and word.endswith(end) and len(word) >= len(start + end)) \
         or (not start and len(word) > len(end) >= 1 and word.endswith(end) and len(word) - len(end) <= 1)
 
 
@@ -470,25 +504,32 @@ def _shape(word):
 def _misread(brief, scan, shelf):
     """The opinion's word looks like a scanning error for the brief's: it has the same outline and is far rarer, or it is
     no word any core case uses. Never when one word contains the other: "applicable" is not a misread "inapplicable"."""
-    if _shape(brief) == _shape(scan) and brief.isdigit() != scan.isdigit():
+    if _shape(brief) == _shape(scan) or _shape(brief) == _shape(scan.replace("in", "m")):  # "it" and "if": both are words, so the note shows the reader the two of them
+        return not (brief.isdigit() and scan.isdigit())
+    if scan[1:2] == "j" and scan[:1] + scan[2:] == brief:  # "[wjhether": the scan read "[w]hether"
         return True
     ours, theirs = shelf.word_cases(brief), shelf.word_cases(scan)
-    if _shape(brief) == _shape(scan) and ours > 20 * max(1, theirs):
+    if len(brief) == len(scan) <= 4 and brief[0] == scan[0] and ours > 0 and theirs == 0:  # "oto" for "own"
         return True
     return ours > 0 and theirs == 0 and brief not in scan and scan not in brief and SequenceMatcher(None, brief, scan).ratio() >= 0.7
 
 
 _IN_A_CITATION = {"v", "of", "the", "in", "re", "ex", "rel", "and", "see", "also", "eg", "e", "g", "cf", "quoting", "citing", "accord", "id", "ibid",
                   "at", "supra", "infra", "ante", "post", "n", "nn", "internal", "quotation", "marks", "omitted", "citations", "citation", "emphasis", "added", "section",
-                  "et", "al", "seq", "per", "curiam", "plurality", "opinion", "j", "c", "jj", "dissenting", "concurring", "slip", "op", "cir", "ed", "but", "to", "for", "pp", "p"}
+                  "et", "al", "seq", "per", "curiam", "plurality", "opinion", "j", "c", "jj", "dissenting", "concurring", "slip", "op", "cir", "ed", "but", "to", "for", "pp", "p", "en", "banc", "order", "amended", "by"}
 
 
+# Two spellings of one word: the brief modernized it, or the court did not.
+_SPELLINGS = {"wilful": "willful", "wilfully": "willfully", "wilfulness": "willfulness", "judgement": "judgment", "judgements": "judgments",
+              "acknowledgement": "acknowledgment", "defence": "defense", "offence": "offense", "offences": "offenses", "subpena": "subpoena",
+              "employe": "employee", "employes": "employees"}
 _SIGNALS = {"see", "cf", "accord", "quoting", "citing", "id", "eg"}
 
 
 def _is_citation(text, run):
     """The words left out are a citation the brief dropped, which quotations usually do without saying so."""
-    if not (any(text.cited[i] for i in run) or any(text.words[i] in ("id", "ibid", "supra", "ante", "post") for i in run)):
+    unmarked = any(text.words[i] == "v" for i in run) and any(text.words[i].isdigit() for i in run)  # its reporter was misread: "4 Dali. 8"
+    if not (unmarked or any(text.cited[i] for i in run) or any(text.words[i] in ("id", "ibid", "supra", "ante", "post") for i in run)):
         return False
     return all(text.cited[i] or text.words[i] in _IN_A_CITATION or text.raw[i][:1].isupper() or text.words[i][:1].isdigit() for i in run)
 
@@ -507,10 +548,14 @@ def _compare(pat, text, steps, shelf, omitted):
         a, b = "".join(_plain(x) for x in mine), "".join(text.words[k] for k in theirs)
         if a == b:
             matched += len(ours)  # "decision making" / "decision-making"
+        elif len(theirs) == 1 and _SPELLINGS.get(a, a) == _SPELLINGS.get(b, b):
+            notes.append("spelling")
+        elif not mine and [text.words[k] for k in theirs] == ["and"] and all(text.words[k].isdigit() for k in (theirs[0] - 1, theirs[0] + 1) if 0 <= k < len(text.words)):
+            pass  # "§§ 102-103" for "§§ 102 and 103"
         elif not mine and (_is_citation(text, theirs) or omitted and text.words[theirs[0]] in _SIGNALS):
             notes.append("citation")
-        elif len(mine) == len(theirs) == 1 and _misread(a, b, shelf):
-            notes.append("scan")
+        elif len(mine) == 1 and (len(theirs) == 1 or len(theirs) == 2 and text.hyphenated(theirs[0])) and _misread(a, b, shelf):
+            notes.append(f"scan:{mine[0]}:{text.passage(theirs[0], theirs[-1])}")
         else:
             k = theirs[0] if theirs else None
             differences.append({"brief": " ".join(mine), "opinion": text.passage(theirs[0], theirs[-1]) if theirs else "",
@@ -623,8 +668,10 @@ def _notes(found, after):
                    + ", and the brief does not say so.")
     if "citation" in found["notes"]:
         out.append("The brief leaves out a citation that the opinion has inside the quoted words.")
-    if "scan" in found["notes"]:
-        out.append("One word differs only in letters that scanned books confuse; Redline treats it as a scanning error in its copy.")
+    if "spelling" in found["notes"]:
+        out.append("The opinion spells a word another way (“wilful” for “willful”).")
+    for _, brief, scan in (n.split(":") for n in found["notes"] if n.startswith("scan:")):
+        out.append(f"Redline's copy of the opinion has “{scan}” for “{brief}”. It treats that as a scanning error; read the opinion to be sure.")
     return out
 
 

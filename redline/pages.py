@@ -159,6 +159,41 @@ def _drop_running_lines(pages):
 
 class _Line(str):
     """A line with its own identity, so that two equal lines on a page stay two lines."""
+    note = None  # "first" where a footnote starts, True on the lines after it
+
+
+def _footnote_lines(pages):
+    """For each page, the lines at its foot that are footnotes: {line number: starts a footnote}. `pages` holds the text
+    pieces of each page with the height of their letters, as a PDF draws them.
+
+    A footnote starts with the next footnote number, at the start of a line and smaller than the body text. "8 U.S.C.
+    § 1357" at the start of a line has the size of the rest of the line."""
+    sizes = Counter()
+    for pieces in pages:
+        for piece, size in pieces:
+            sizes[size] += len(piece.strip())
+    body = sizes.most_common(1)[0][0] if sizes else 0
+    texts = ["".join(piece for piece, _ in pieces) for pieces in pages]
+    # "5 ATTORNEY GENERAL OF WASHINGTON" on every page is a page number and a footer
+    often = Counter(re.sub(r"\d+", "#", line.strip()) for text in texts for line in set(text.split("\n")))
+    out, last = [], 0
+    for text, pieces in zip(texts, pages):
+        size_at = [size for piece, size in pieces for _ in piece]
+        starts, at = {}, 0  # a number may also start a line as a reference in the body, so its last place counts
+        lines = text.split("\n")
+        for n, line in enumerate(lines):
+            m = re.match(r"\s*(\d{1,3})(?=\s*[A-Za-z“\"‘§\[(])", line)
+            if m and last < int(m.group(1)) <= last + 60 and size_at[at + m.start(1)] <= body * 0.85 \
+                    and often[re.sub(r"\d+", "#", line.strip())] < 3:
+                starts[int(m.group(1))] = n
+            at += len(line) + 1
+        found, want = [], last + 1
+        while want in starts and (not found or starts[want] > found[-1]):
+            found.append(starts[want])
+            want += 1
+        last = want - 1
+        out.append({n: n in found for n in range(found[0], len(lines))} if found else {})
+    return out
 
 
 def _edges(lines):
@@ -166,19 +201,31 @@ def _edges(lines):
     return full[:5] + full[-5:]
 
 
-def _from_pages(texts, labels=None, printed=True):
-    pages = [_drop_line_numbers([_Line(ln.rstrip()) for ln in t.split("\n")]) for t in texts]
+def _from_pages(texts, labels=None, printed=True, feet=()):
+    """`feet`: for each page, its footnote lines. They go after the body, as in a Word file, so that a sentence that runs
+    over a page break stays whole."""
+    pages = [[_Line(ln.rstrip()) for ln in t.split("\n")] for t in texts]
+    for lines, foot in zip(pages, feet):
+        for n, first in foot.items():
+            lines[n].note = "first" if first else True
+    pages = [_drop_line_numbers(lines) for lines in pages]
     stamped = [[ln for ln in lines if not _STAMP.search(ln)] for lines in pages]
     numbers, source = (_numbering(stamped) if printed else None), "printed"
     if not numbers and labels:
         numbers, source = labels, "labels"
     if not numbers:
         numbers, source = [str(i + 1) for i in range(len(pages))], "counted"
-    text, marks = "", []
+    text, marks, feet = "", [], []
     for lines, label in zip(_drop_running_lines(pages), numbers):
         marks.append((len(text), label))
-        text += "\n".join(ln.strip() for ln in lines if ln.strip()) + "\n"
-    return Brief(text, marks, source, page_count=len(pages))
+        text += "\n".join(ln.strip() for ln in lines if ln.strip() and not ln.note) + "\n"
+        if any(ln.note for ln in lines):
+            feet.append((label, "".join(("\n\n" if ln.note == "first" else "\n") + ln.strip() for ln in lines if ln.note and ln.strip())))
+    notes = len(text) if feet else None
+    for label, foot in feet:
+        marks.append((len(text), label))
+        text += foot + "\n"
+    return Brief(text, marks, source, notes, page_count=len(pages))
 
 
 def _read_pdf(data):
@@ -187,7 +234,13 @@ def _read_pdf(data):
         reader = PdfReader(io.BytesIO(data))
         if len(reader.pages) > MAX_PDF_PAGES:
             raise ValueError(f"The PDF has {len(reader.pages):,} pages; the limit is {MAX_PDF_PAGES:,}.")
-        texts = [p.extract_text() or "" for p in reader.pages]
+        texts, drawn = [], []
+        for page in reader.pages:
+            pieces = []
+            text = page.extract_text(visitor_text=lambda t, cm, tm, font, size: pieces.append(
+                (t, round(abs(size * (tm[3] or tm[1]) * (cm[3] or 1)), 1)))) or ""
+            texts.append(text)
+            drawn.append(pieces if "".join(t for t, _ in pieces) == text else [])
         labels = [str(x).lower() for x in reader.page_labels] if "/PageLabels" in reader.trailer["/Root"] else None
     except ValueError:
         raise
@@ -197,7 +250,21 @@ def _read_pdf(data):
         raise ValueError("This PDF holds little or no text; it looks like a scan. Use the PDF saved from Word, or run OCR first.")
     if labels and not all(re.fullmatch(rf"\d+|{ROMAN}", x) for x in labels):
         labels = None
-    return _from_pages(texts, labels)
+    return _from_pages(texts, labels, feet=_footnote_lines(drawn))
+
+
+def paragraphs(text):
+    """The text of a PDF with a blank line between paragraphs, which a PDF does not record: a line that stops well short
+    of the margin at the end of a sentence is the last of its paragraph. A quotation mark that never closes then spoils
+    one paragraph, not the rest of the brief."""
+    lines = text.split("\n")
+    full = sorted(map(len, lines))[int(len(lines) * 0.9)]
+    out = []
+    for line, then in zip(lines, lines[1:] + [""]):
+        out.append(line)
+        if len(line) < full * 0.75 and re.search(r"[a-z\d)\]][.?!][”\"’)]*\d{0,2}$", line) and re.match(r"[A-Z“\"•]", then):
+            out.append("")
+    return "\n".join(out)
 
 
 # ---- Word --------------------------------------------------------------------------------------------
