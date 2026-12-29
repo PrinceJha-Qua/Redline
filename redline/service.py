@@ -5,7 +5,7 @@ import re
 from . import agent, certificate, record
 from .opinions import Shelf
 from .quotes import check_quotes
-from .status import status_of
+from .status import listed, status_of
 from .store import Store, research_store_path
 from .verify import check, coverage, listed_volumes, page_map, store_shape, volume_shape
 
@@ -200,9 +200,9 @@ def get_case(case_id):
         return None
     st = status_of(s, case)
     # cites and cited_by use the research store (full CITES edges)
-    cites = rs.query("MATCH (c:Case {id: $id})-[r:CITES]->(t:Case) RETURN t.id AS id, t.name AS name, t.cite AS cite, "
+    cites = listed(rs.query("MATCH (c:Case {id: $id})-[r:CITES]->(t:Case) RETURN t.id AS id, t.name AS name, t.cite AS cite, "
                      "t.year AS year, t.status AS status, r.weight AS weight, r.parenthetical AS parenthetical "
-                     "ORDER BY r.weight DESC LIMIT 25", {"id": case_id})
+                     "ORDER BY r.weight DESC LIMIT 25", {"id": case_id}))
     cited_by = rs.query("MATCH (c:Case {id: $id})<-[r:CITES]-(f:Case) RETURN f.id AS id, f.name AS name, f.cite AS cite, "
                         "f.year AS year, f.court AS court, r.weight AS weight, r.parenthetical AS parenthetical "
                         "ORDER BY r.weight DESC, f.year DESC LIMIT 25", {"id": case_id})
@@ -230,7 +230,7 @@ def search(q, limit=10):
             rows += [r for r in s.query(_HYBRID_SEARCH, {"q": joiner.join(words), "words": lowered, "all": every, "limit": limit})
                      if r["id"] not in have]
             rows.sort(key=lambda r: -(r["cited_by"] or 0))  # stable: each query's own order breaks ties
-        return rows[:limit]
+        return listed(rows[:limit])
     return find(" AND ", True) or find(" OR ", False)
 
 
