@@ -13,6 +13,7 @@ import re
 from functools import lru_cache
 
 from .citations import COVERED, PARALLEL, comparable, extract, is_caption, names_agree as _agree, name_tokens, NEWER_SERIES, shares_agency, _same_word
+from .directory import LAWSUITS, LOOKUP, directory, page_key
 from .reporters import year_outside_series
 from .status import STANDS_ON, status_of
 
@@ -258,8 +259,9 @@ def _pages(case):
 
 def _known_from(case):
     """How Redline knows a case that CourtListener does not hold."""
-    return (f"Redline knows this case from {case['attested']} later opinions that cite it by this name and page; it "
-            f"does not hold the opinion itself.") if case.get("attested") else ""
+    n = case.get("attested")
+    return (f"Redline knows this case from {n} later opinion{'s' * (n > 1)} that cite{'s' * (n == 1)} it by this name and "
+            f"{'number' if str(case['id']).startswith('cited:') else 'page'}; it does not hold the opinion itself.") if n else ""
 
 
 def _evidence_case(case, role):
@@ -443,6 +445,86 @@ def _beyond(case, page):
 
 
 def verify(store, cite, as_of=None):
+    result = _from_graph(store, cite, as_of)
+    if result["verdict"] == "VERIFIED" or cite.get("phantom"):
+        return result
+    return _from_directory(store, cite, result, as_of) or result
+
+
+# Why the graph could not answer. The directory may add to these, but never takes back a reason to be careful.
+_NO_ANSWER = (None, "outside_coverage", "after_coverage", "page_not_mapped", "unproven_series", "name_differs")
+
+
+# What is left where Redline could not read a name: another citation or a court and year ("Conn. 913", "Wis. 2009").
+_NOT_A_NAME = re.compile(r"\W*(?:[A-Z][\w.'’]*\s*)+(?:\d(?:d|th)\s*)?\d+\W*")
+
+
+def _from_directory(store, cite, result, as_of):
+    """What the citation directory knows of a citation the graph did not verify, or None."""
+    book = directory()
+    if cite.get("short"):
+        return None
+    rows = book.at(cite["reporter"], cite["volume"], cite["page_text"])
+    common = common_words(store)
+    readings = [x for x in map(_clean_name, _readings(cite)) if comparable(x) and (" v" in x or not _NOT_A_NAME.fullmatch(x))]
+    if not rows:
+        return _from_lawsuits(book, cite, common) if cite.get("docket") and readings else None
+    same = [r for r in rows if any(_agree(x, r["name"], common) for x in readings)]
+    if same or not readings and len(rows) == 1 and result["verdict"] != "FABRICATED":
+        return _verified_by_directory(store, cite, (same or rows)[0], as_of)
+    if result["verdict"] == "FABRICATED" or result.get("reason_code") not in _NO_ANSWER or not readings:
+        return None
+    named = _listed(cite, rows[0])
+    more = f" and {len(rows) - 1} other case{'s' if len(rows) > 2 else ''}" if len(rows) > 1 else ""
+    out = _unverifiable(cite, f"{cite['text']} is listed as {_short(named)}{more}, not as the case named in the brief "
+                              f"(\"{cite['name'] or cite.get('short_name') or cite.get('parties')}\"). Check this citation by hand.",
+                        reason_code="name_differs")
+    out["evidence"] = {"nodes": [_evidence_case(named, "actual")], "edges": [],
+                       "query": _query(LOOKUP, series=cite["reporter"], vol=cite["volume"], page=page_key(cite["page_text"]))}
+    return out
+
+
+def _from_lawsuits(book, cite, common):
+    """A Westlaw or Lexis number nobody has listed, cited with a docket number: is that lawsuit the one named?"""
+    rows = book.lawsuits(cite["court"], cite["docket"])
+    if not rows:
+        return None
+    same = [r for r in rows if any(_agree(x, r["name"], common) for x in _readings(cite))]
+    r = (same or rows)[0]
+    where = f"No. {cite['docket']} ({r['court']})"
+    if same:
+        out = _unverifiable(cite, f"The lawsuit is real: {r['name']}, {where}. Redline has no record of {cite['text']} itself, so check that "
+                                  f"this decision exists and says what the brief says.", reason_code="lawsuit_found")
+    else:
+        out = _unverifiable(cite, f"{where} is {r['name']}, not the case named in the brief (\"{cite['name']}\"). Check this citation "
+                                  f"by hand.", reason_code="docket_differs")
+    lawsuit = {"id": f"docket:{r['court_id']}:{r['number']}", "name": r["name"], "cite": where, "year": r["filed"]}
+    out["evidence"] = {"nodes": [_evidence_case(lawsuit, "lawsuit" if same else "actual")], "edges": [],
+                       "query": _query(LAWSUITS, **book.lawsuit_params(cite["court"], cite["docket"]))}
+    return out
+
+
+def _listed(cite, row):
+    """A directory row as a case. Its id is CourtListener's, or for a case known only from other opinions, the citation."""
+    listed = row["id"] > 0
+    return {"id": f"CL:{row['id']}" if listed else f"cited:{cite['text']}", "name": row["name"], "cite": cite["text"], "court": row["court"] or "",
+            "year": int(str(row["decided"])[:4]) if row["decided"] else None, "first_page": cite["page"], "last_page": None, "stub": None,
+            **({"cluster": row["id"]} if listed else {"attested": row["seen"]})}
+
+
+def _verified_by_directory(store, cite, row, as_of):
+    case, note = _listed(cite, row), ""
+    graph = by_id(store, row["graph"]) if row["graph"] else []
+    if graph:
+        case = {**graph[0], "cluster": row["id"]}
+        note = f"{cite['text']} is another citation of the same case."
+    elif row["id"] > 0:
+        note = "Listed by CourtListener."
+    out = _verified(store, {**cite, "pin": None}, case, _warnings({**cite, "pin": None}, case), note=note, as_of=as_of)
+    return {**out, "pin": cite["pin"]}
+
+
+def _from_graph(store, cite, as_of=None):
     reporter, vol, page = cite["reporter"], cite["volume"], cite["page"]
     cov = coverage(store)
     common = common_words(store)

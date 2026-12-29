@@ -13,6 +13,7 @@ from difflib import SequenceMatcher
 from eyecite import get_citations
 from eyecite.models import FullCaseCitation, ShortCaseCitation
 
+from .directory import after_number, before_number
 from .reporters import phantom_series
 
 logging.getLogger("eyecite").setLevel(logging.ERROR)  # "Unknown overlap case" notices on string cites
@@ -342,6 +343,8 @@ def _short_name(text, start):
     return name
 
 
+# Services that give each decision a number, not a page: courts write the docket number between it and the name.
+_DATABASE = re.compile(r"^WL$|LEXIS$")
 _AFTER_LINE_NUMBER = re.compile(r"\s+(\d{2,5})(?=\s*[,(\[;])(?!\s*,?\s*\d+\s+[A-Z])(?:\s*,\s*(\d{1,5})\b)?")
 
 
@@ -374,6 +377,12 @@ def extract(text):
             end += moved.end()
             pin = moved.group(2) or ""
             pin_page = int(pin) if pin else None
+        name, docket = "" if short else _cited_name(flat, c, start), ""
+        if not short and _DATABASE.search(reporter):  # "Doe v. Roe, No. 19-cv-1234 (ABC), 2020 WL 1234567, at *3 (S.D.N.Y. Jan. 3, 2020)"
+            before, docket = before_number(flat[max(0, start - 300):start])
+            name = _cited_name(before, None, len(before)) or name
+            place, decided, _ = after_number(after + flat[end + 80:end + 170])
+            court, year = place or court, decided or year
         found.append({
             "text": matched,
             "span": [start, end],
@@ -384,7 +393,8 @@ def extract(text):
             "pin": pin_page,
             "year": year,
             "court": court,
-            "name": "" if short else _cited_name(flat, c, start),
+            "name": name,
+            "docket": docket,
             "short_name": _short_name(flat, start),
             "short": short,
             # eyecite's reading of the parties; used only to be more lenient when matching names
@@ -396,7 +406,7 @@ def extract(text):
         m = _YEAR.match(flat[p["span"][1]:p["span"][1] + 80])
         p.update({"page_text": str(p["page"]), "pin": None, "year": int(m.group(2)) if m else None,
                   "court": m.group(1).strip(" ,") if m else "", "name": _cited_name(flat, None, p["span"][0]), "parties": "",
-                  "short_name": "", "short": False})
+                  "short_name": "", "short": False, "docket": ""})
         found.append(p)
     found.sort(key=lambda c: c["span"][0])
     return found

@@ -43,6 +43,13 @@ def recording():
         _LOG.reset(token)
 
 
+def log_query(query, params, rows):
+    """Note a parameterised lookup for `recording`, whichever file answered it."""
+    log = _LOG.get()
+    if log is not None and params:
+        log.append((query, params, rows))
+
+
 def store_path():
     return Path(os.getenv("REDLINE_STORE") or DEFAULT_STORE)
 
@@ -109,9 +116,7 @@ class Store:
 
     def query(self, query, params=None):
         rows = self._submit(lambda: self._run(query, params))
-        log = _LOG.get()
-        if log is not None and params:
-            log.append((query, params, rows))
+        log_query(query, params, rows)
         return rows
 
     def fingerprint(self):
