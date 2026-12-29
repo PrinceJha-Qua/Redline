@@ -86,7 +86,7 @@
 
     const gone = s.findings.filter((f) => f.dismissed && LABEL[f.kind]);
     const caution = s.findings.filter((f) => f.kind === "caution"), unknown = s.findings.filter((f) => f.kind === "unknown");
-    group("caution", caution, `${many(caution.length, "case relies", "cases rely")} on overruled law`);
+    group("caution", caution, `${many(caution.length, "case", "cases")} to read with caution`);
     group("unknown", unknown, `${many(unknown.length, "citation", "citations")} to look up by hand`);
     group("dismissed", gone, `${gone.length} dismissed`, (f) => [button("link", "Bring back", () => live.restore(f))]);
 

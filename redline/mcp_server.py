@@ -22,7 +22,7 @@ mcp = FastMCP("redline", stateless_http=True, json_response=True,
                            "proposition: it returns real cases in the words of the courts that cited them. Call "
                            "check_citations on any text before relying on its citations; for a FABRICATED "
                            "citation, use its suggestions or drop it. UNVERIFIABLE means outside coverage, not "
-                           "fake. Never cite a case marked overruled; for caution, read what it stands on. "
+                           "fake. Never cite a case marked overruled; for overruled in part, the quoted sentence says whether it touches your point; for caution, read what it stands on. "
                            "check_citations also compares quotations with the opinions (`quotes`): correct any that "
                            "is ALTERED, WRONG_CASE or NOT_FOUND before you keep it.")
 mcp.settings.streamable_http_path = "/"

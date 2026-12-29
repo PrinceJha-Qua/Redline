@@ -11,7 +11,7 @@ Word underlines a citation while you write, the way it underlines a typo.
 Click an underline to see the reason in the Redline pane. When exactly one real case has the name you cited,
 Word's popup offers its citation. When several do, the pane lists them with their courts and years, and you choose.
 
-Three things are listed in the pane without an underline: cases that rely on overruled law, citations Redline
+Three things are listed in the pane without an underline: cases that rely on overruled law or that a later court disapproved, citations Redline
 cannot check, and citations you dismissed. A citation without an underline is not proof that it is right, so look
 at "to look up by hand" before you file.
 

@@ -15,7 +15,7 @@ import math
 import re
 
 from .citations import _ABBREVIATIONS as ABBREVIATIONS, extract
-from .status import relies_on, status_of
+from .status import listed, relies_on, status_of
 from .verify import check, listed_volumes, store_shape
 
 _STOP = set("""a about above after again against all also although an and any are as at be because been before
@@ -245,6 +245,7 @@ def related(store, case_ids, limit=5):
     for r in rows:
         r["cosine"] = round(r["together"] / math.sqrt(base * max(r["cited_by"] or 1, 1)), 4)
     rows = [r for r in rows if r["status"] is None]  # never suggest an overruled case
+    rows = [r for r in listed(rows) if r["status"] != "overruled"]
     return sorted(rows, key=lambda r: -r["cosine"])[:limit]
 
 

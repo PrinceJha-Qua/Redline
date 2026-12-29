@@ -26,6 +26,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from .agent import did_you_mean
 from .citations import extract, name_tokens
 from .store import recording
+from .status import treatments_digest
 from .verify import common_words, companions, coverage, page_map, reporter_prefixes, store_shape, verify
 
 SCHEMA = "redline-record/1"
@@ -93,7 +94,7 @@ def _version(package):
 @lru_cache(maxsize=1)
 def engine():
     here = Path(__file__).parent
-    rules = "".join((here / f).read_text(encoding="utf-8") for f in _RULES) + _json(companions())
+    rules = "".join((here / f).read_text(encoding="utf-8") for f in _RULES) + _json(companions()) + treatments_digest()
     return {"redline": _version("redline"), "rules": _sha(rules), "eyecite": _version("eyecite")}
 
 
