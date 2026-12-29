@@ -3,6 +3,8 @@ import os
 import re
 
 from . import agent, record
+from .opinions import Shelf
+from .quotes import check_quotes
 from .status import status_of
 from .store import Store, research_store_path
 from .verify import check, coverage, listed_volumes, page_map, store_shape, volume_shape
@@ -39,6 +41,11 @@ def research_store():
     return _research_store
 
 
+def shelf():
+    """The opinions whose text is on this machine, for quote checking."""
+    return Shelf()
+
+
 def as_of_year(value):
     """2023, "2023" or "2023-05-01" -> 2023. Overrulings are recorded by year."""
     if value in (None, ""):
@@ -53,6 +60,7 @@ def check_text(text, as_of=None, suggest=True):
     if len(text) > MAX_TEXT:
         raise ValueError(f"The text is {len(text):,} characters; the limit is {MAX_TEXT:,}.")
     result = check(store(), text, as_of_year(as_of))
+    result["quotes"], result["quote_summary"] = check_quotes(text, result["citations"], shelf())
     return agent.suggest_for(store(), result) if suggest else result
 
 
@@ -194,6 +202,7 @@ def get_coverage():
     return {"engine": "Relate", "store": str(s.path), "hosted": os.getenv("REDLINE_HOSTED") == "1", "pack": meta["pack"], "built": meta["built"],
             "cases": meta["cases"], "citations": meta["citations"], "overrulings": meta["overrulings"],
             "volumes": meta.get("volumes"),
+            "opinion_texts": shelf().count(),
             "reporters": list(coverage(s).values()), "sources": meta["sources"],
             "verdicts": {"VERIFIED": "The case exists. Status: good law, caution or overruled.",
                          "FABRICATED": "Points into a volume Redline holds in full, and cannot be right.",

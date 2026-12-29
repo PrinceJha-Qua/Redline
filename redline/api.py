@@ -1,6 +1,6 @@
 """HTTP API.
 
-    POST /api/check          {"text": "...", "as_of": 2023}  -> verdict for every citation
+    POST /api/check          {"text": "...", "as_of": 2023}  -> verdict for every citation and quotation
     POST /api/record         {"text": "...", "format": "pdf"}  -> a proof record that can be rerun
     POST /api/rerun          a proof record (.json or .pdf)  -> does every answer still come out the same?
     GET  /api/page           the real case on a page of a volume, and its neighbours
@@ -54,8 +54,9 @@ async def lifespan(app):
 # ChatGPT custom GPT Actions and other OpenAPI clients need to call a hosted copy.
 _PUBLIC = os.getenv("REDLINE_PUBLIC_URL", "").rstrip("/")
 app = FastAPI(title="Redline", version="1.0.0", lifespan=lifespan,
-              description="Checks US case citations against a Relate graph of US case law. Every verdict comes "
-                          "from a graph query; nothing is written to the store.",
+              description="Checks US case citations against a Relate graph of US case law, and quotations against the "
+                          "text of the opinions. Every citation verdict comes from a graph query and every quotation "
+                          "verdict from a word-for-word comparison; nothing is written to the store.",
               servers=[{"url": _PUBLIC}] if _PUBLIC else None,
               # short operation ids ("check", "authority") that a GPT's instructions can name
               generate_unique_id_function=lambda route: route.name.removeprefix("api_"))
