@@ -49,6 +49,7 @@ def docket_keys(text):
     text = re.sub(r"^\W*(?:Nos?\b\.?|Docket|Case)\s*:?\s*", "", text or "", flags=re.I)
     text = re.sub(r"\b([A-Z]{2,4})(CV|CR)\b", r"\2", text)  # "SACV 19-1234", "EDCV"
     text = re.sub(r"(?<![-\d])(\d{1,3}),(\d{3})(?![\d-])", r"\1\2", text)  # Kansas: "106,877"
+    text = re.sub(r"-\s+\d{1,2}\s+(?=\d{4,5}\b)", "-", text)  # a line number of the page: "23-CV- 21 00118"
     if texas := _TEXAS.findall(text):
         return list(dict.fromkeys(("", f"{int(a)}-{yy}-{int(n)}-{kind.lower()}") for a, yy, n, kind in texas))
     text = re.sub(r"^\W*[A-Z]{1,4}\s*-\s*(?=\d\d\s*-\s*\d)", "", text)  # a judge's or division's letters: "ADC-17-3343", "H-18-1412"

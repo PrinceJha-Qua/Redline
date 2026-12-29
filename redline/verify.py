@@ -499,6 +499,10 @@ _NOT_A_NAME = re.compile(r"\W*(?:[A-Z][\w.'’]*\s*)+(?:\d(?:d|th)\s*)?\d+\W*")
 _HIDDEN_NAME = re.compile(r"\b[A-Z]\.(?:\s?[A-Z]\.)*,?\s+v\.|\bv\.\s+[A-Z]\.(?:\s?[A-Z]\.)+$|\b(?:Doe|Roe|Sealed)\b")
 
 
+# The heads of the Social Security Administration, who are sued by name.
+_BENEFITS = re.compile(r"\bv\. (?:.* )?(?:Barnhart|Astrue|Colvin|Berryhill|Saul|Kijakazi|O[’']Malley|Dudek|Bisignano|Comm[’']r)\b")
+
+
 def _from_directory(store, cite, result, as_of):
     """What the citation directory knows of a citation the graph did not verify, or None."""
     book = directory()
@@ -532,7 +536,11 @@ def _from_lawsuits(book, cite, common):
     if not rows:
         return None
     same = [r for r in rows if any(_agree(x, r["name"], common) for x in _readings(cite))]
-    if not same and (" v. " not in cite["name"] or not comparable(cite["name"]) or _HIDDEN_NAME.search(cite["name"])):
+    if not same and _BENEFITS.search(cite["name"]):  # "Justice v. Colvin" is filed as "Justice v. SSA"
+        first = name_tokens(cite["name"].split(" v. ")[0])
+        same = [r for r in rows if re.search(r"\bSSA\b|Social Security|Commissioner", r["name"], re.I) and set(first) & set(name_tokens(r["name"]))]
+    if not same and (" v. " not in cite["name"] or not comparable(cite["name"]) or _HIDDEN_NAME.search(cite["name"])
+                     or cite["name"].startswith("United States v.")):  # one of several defendants, perhaps
         return None
     r = (same or rows)[0]
     where = f"No. {cite['docket']} ({r['court']})"
