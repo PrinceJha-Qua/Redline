@@ -172,6 +172,18 @@ def _strip_leading_junk(name):
 # Agencies whose short name is not the initials of what the data calls them.
 _AGENCIES = {"va": ("veterans", "affairs"), "usda": ("agriculture",)}
 
+# Agencies in court so often that sharing one says little: "Smith v. EPA" is not every case against the EPA.
+_LITIGANTS = {"atf", "bia", "blm", "bop", "cftc", "cia", "cms", "cpsc", "dea", "dhs", "dod", "doe", "doi", "doj", "dol",
+              "dot", "eeoc", "epa", "faa", "fbi", "fcc", "fda", "fdic", "fec", "fema", "ferc", "fhwa", "flra", "fmc",
+              "fpc", "ftc", "gsa", "hhs", "hud", "icc", "ins", "irs", "itc", "mspb", "msha", "nhtsa", "nlrb",
+              "nmfs", "nrc", "ntsb", "opm", "osha", "pto", "sba", "sec", "ssa", "stb", "tsa", "tva", "usda", "usps", "va"}
+
+
+def _agencies(cited):
+    """The agencies a cited name gives as capitals: "Smith v. EPA", "Smith v. E.P.A."."""
+    capitals = re.findall(r"\b[A-Z]{2,5}\b", re.sub(r"\b([A-Z])\.(?=[A-Z]\b)", r"\1", cited or ""))
+    return {w.lower() for w in capitals} & _LITIGANTS
+
 
 def _agency_acronym(word, plain):
     """"DOJ" for "Department of Justice": initials that count "of", which most acronyms leave out. `plain` is the
@@ -184,6 +196,22 @@ def _agency_acronym(word, plain):
                for side in re.split(r"\bv\b", plain))
 
 
+# Bluebook abbreviations too short, or too unlike the word, to be matched letter by letter.
+_SHORT_FORMS = [(re.compile(r"\bR\. ?Rs?\."), "Railroad"), (re.compile(r"\bRys?\."), "Railway"), (re.compile(r"\bAm\."), "American")]
+
+
+def _spelled_out(name):
+    """"Am. R.R." -> "Am. American R.R. Railroad": the short form stays, as it may be how the data has it."""
+    for short, word in _SHORT_FORMS:
+        name = short.sub(lambda m: f"{m.group(0)} {word}", name)
+    return name
+
+
+def _initials(plain):
+    return "".join(w[0] for w in re.findall(r"[a-z]+", plain)
+                   if w not in {"of", "the", "and", "v", "for", "in", "on", "ex", "rel", "a", "an"})
+
+
 def names_agree(cited, actual, common=frozenset()):
     """True unless the cited name and the real name share nothing that identifies a case.
 
@@ -192,7 +220,7 @@ def names_agree(cited, actual, common=frozenset()):
     "Smith") is weak evidence on its own: two of them must match, so "Parker v. Blauvelt Volunteer
     Fire Co." does not match "Mount Vernon Fire Insurance".
     """
-    cited_clean = _strip_leading_junk(_strip_court_tail(cited))
+    cited_clean = _spelled_out(_strip_leading_junk(_strip_court_tail(cited)))
     cited_t, actual_t = name_tokens(cited_clean), name_tokens(actual)
     if not cited_t or not actual_t:
         return True  # nothing to compare
@@ -200,17 +228,17 @@ def names_agree(cited, actual, common=frozenset()):
     actual_joined = {actual_t[i] + actual_t[i + 1] for i in range(len(actual_t) - 1)}
     actual_set = set(actual_t)
     plain = re.sub(r"['’]", "", _fold(actual))  # "Ass'n" -> "assn"
-    initials = "".join(w[0] for w in re.findall(r"[a-z]+", plain)
-                       if w not in {"of", "the", "and", "v", "for", "in", "on", "ex", "rel", "a", "an"})
+    initials = _initials(plain)
     matched = [c for c in cited_t if any(_same_word(c, a) for a in actual_t)
                or c in actual_joined
                or (len(c) >= 3 and c.isalpha() and c in initials)]
     joined_hits = [j for j in cited_joined if j in actual_set]
-    if any(c not in common for c in matched + joined_hits):
+    weak = common | _agencies(cited_clean)
+    if any(c not in weak for c in matched + joined_hits):
         return True  # a distinctive word in common: "Varghese", "Chevron", "NRDC"
     matched += [c for c in cited_t if c not in matched and _agency_acronym(c, plain)]
-    # Only common words match. Then each party named in the citation must match something: "Daly v. City of
-    # New York" is not every New York case whose caption says "City of New York", and "United States v.
+    # Only common words, or an agency, match. Then each party named in the citation must match something:
+    # "Smith v. EPA" is not "Ohio v. EPA", "Daly v. City of New York" is not every New York case whose caption says "City of New York", and "United States v.
     # Smith" is not "United States v. Jones".
     hits = set(matched) | set(joined_hits)
     # (a parallel cite read into the name is no party: "Hartford Fire Ins. Co. v. United States, 31 CIT -, -")
@@ -223,6 +251,15 @@ def names_agree(cited, actual, common=frozenset()):
     # one alone does not ("Parker v. Blauvelt Volunteer Fire Co." vs "Mount Vernon Fire Insurance").
     effective_cited = max(1, len(set(cited_t)) - len(joined_hits))
     return len(set(matched) | set(joined_hits)) >= min(2, effective_cited)
+
+
+def shares_agency(cited, actual):
+    """The cited name and the real one have an agency in common ("Smith v. EPA", "Ohio v. Environmental Protection
+    Agency"), whatever the other party is."""
+    plain = re.sub(r"['’]", "", _fold(actual))
+    initials = [_initials(side) for side in re.split(r"\bv\b", plain)]
+    return any(re.search(rf"\b{w}\b", plain) or any(w in i for i in initials) or _agency_acronym(w, plain)
+               for w in _agencies(cited))
 
 
 _CAPTION = re.compile(r"\b(?:In re|Ex parte|In the Matter of|Matter of|ex rel\.)", re.I)

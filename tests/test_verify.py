@@ -265,9 +265,30 @@ def test_an_agency_acronym_that_counts_of_is_the_agency(name):
     assert r["verdict"] == "VERIFIED" and r["case"]["cite"] == "610 F.3d 750"
 
 
-def test_an_agency_acronym_alone_does_not_make_a_case_real():
-    r = service.check_text("See Smith v. DOJ, 610 F.3d 750 (D.C. Cir. 2010).")["citations"][0]
+@pytest.mark.parametrize("name,where", [
+    ("Smith v. DOJ", "610 F.3d 750 (D.C. Cir. 2010)"),
+    ("Smith v. EPA", "12 F.3d 1330 (4th Cir. 1993)"),          # James City County v. EPA
+    ("Smith v. E.P.A.", "12 F.3d 1330 (4th Cir. 1993)"),
+    ("Idees v. FAA", "299 F.3d 260 (3d Cir. 2002)"),           # real: Ickes v. FAA, misread by the scan
+])
+def test_the_right_agency_with_another_party_is_neither_verified_nor_fabricated(name, where):
+    """The same agency alone does not make a citation right. On the exact first page it does not prove a fake either:
+    courts' own citations look like this when a name is abbreviated or misread."""
+    r = service.check_text(f"See {name}, {where}.")["citations"][0]
+    assert (r["verdict"], r["reason_code"]) == ("UNVERIFIABLE", "agency_only")
+    assert "Check that this is the case you mean" in r["reason"]
+
+
+def test_the_right_agency_on_a_page_inside_another_case_is_fabricated():
+    r = service.check_text("See Smith v. EPA, 12 F.3d 1332 (4th Cir. 1993).")["citations"][0]
     assert r["verdict"] == "FABRICATED"
+
+
+@pytest.mark.parametrize("name", ["James City County v. EPA", "James City Cnty. v. E.P.A.",
+                                  "James City County v. Environmental Protection Agency"])
+def test_the_right_party_against_an_agency_is_verified(name):
+    r = service.check_text(f"See {name}, 12 F.3d 1330 (4th Cir. 1993).")["citations"][0]
+    assert r["verdict"] == "VERIFIED"
 
 
 @pytest.mark.parametrize("cited,actual,same", [
@@ -283,3 +304,13 @@ def test_an_agency_acronym_alone_does_not_make_a_case_real():
 def test_agency_acronyms_in_names(cited, actual, same):
     common = frozenset("hill smith bell department labor justice federal bureau prisons veterans affairs interior agnculture".split())
     assert names_agree(cited, actual, common) is same
+
+
+@pytest.mark.parametrize("text", [
+    "Ass’n of Am. R.Rs. v. U.S. Dep’t of Transp., 721 F.3d 666, 670 (D.C. Cir. 2013)",
+    "Ass'n of Am. R.R. v. DOT, 721 F.3d 666 (D.C. Cir. 2013)",
+    "N. Am. Co. v. SEC, 327 U.S. 686 (1946)",
+])
+def test_bluebook_short_forms_of_american_and_railroad(text):
+    """Real citations that were called fabricated: "Am." and "R.R." matched nothing in the full name."""
+    assert service.check_text(f"See {text}.")["citations"][0]["verdict"] == "VERIFIED"
