@@ -18,6 +18,7 @@ import pool  # noqa: E402
 
 BASE = "https://static.case.law"
 SEED, PER_PROVING, OTHERS = 20261229, 25, 225
+RUNS = [20261229, 20261230, 20261231]  # the seeds of our runs, in order
 FRAME = pool.SCRATCH / "volumes.json"
 TUNED = pool.SCRATCH / "tuned.json"
 
@@ -43,8 +44,10 @@ def proving():
 
 
 def draw(seed=SEED):
-    """The volumes to read, "slug~folder". Another seed gives a fresh sample: no volume of the first one."""
-    old = set() if seed == SEED else set(draw())
+    """The volumes to read, "slug~folder". A later seed of ours leaves out every volume of our earlier runs, and any
+    other seed leaves out those of the first."""
+    earlier = RUNS[:RUNS.index(seed)] if seed in RUNS else RUNS[:1]
+    old = {v for s in earlier for v in draw(s)}
     if not FRAME.exists():
         FRAME.parent.mkdir(parents=True, exist_ok=True)
         FRAME.write_bytes(get(f"{BASE}/VolumesMetadata.json"))

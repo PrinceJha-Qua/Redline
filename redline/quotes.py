@@ -539,14 +539,50 @@ _SIGNALS = {"see", "cf", "accord", "quoting", "citing", "id", "eg"}
 def _is_citation(text, run):
     """The words left out are a citation the brief dropped, which quotations usually do without saying so."""
     unmarked = any(text.words[i] == "v" for i in run) and any(text.words[i].isdigit() for i in run)  # its reporter was misread: "4 Dali. 8"
+    # "See 18 U.S.C. 2701(c)(1)", "see Fed. Rule Civ. Proc. 12(b)(1)"
+    unmarked = unmarked or text.words[run[0]] in _SIGNALS and any(text.words[i].isdigit() for i in run)
     if not (unmarked or any(text.cited[i] for i in run) or any(text.words[i] in ("id", "ibid", "supra", "ante", "post") for i in run)):
         return False
-    return all(text.cited[i] or text.words[i] in _IN_A_CITATION or text.raw[i][:1].isupper() or text.words[i][:1].isdigit() for i in run)
+    return all(text.cited[i] or text.words[i] in _IN_A_CITATION or re.match("[a-z]?[A-Z]", text.raw[i]) or text.words[i][:1].isdigit() for i in run)
+
+
+_NUMBERS = {w: str(n) for n, w in enumerate("one two three four five six seven eight nine ten eleven twelve".split(), 1)}
+_SMALL = {"a", "an", "the", "of", "to", "that", "in", "for", "on"}
+# "Pl.'s Opp'n [50] at 3", "ECF No. 12", "[Citation.]": what courts put between two sentences to say where a fact is from
+_RECORD = {"citation", "citations", "pl", "pls", "def", "defs", "oppn", "mot", "mem", "br", "ecf", "dkt", "doc", "no", "ex", "compl", "decl", "tr", "at", "p", "pp", "s"}
+
+
+def _harmless(mine, real, a, b, theirs, text, by_gap):
+    """Why a difference is none of the brief's making, or None. `by_gap`: next to an ellipsis or words in brackets."""
+    words = [text.words[k] for k in theirs]
+    if len(mine) == 1 and mine[0].isdigit() and int(mine[0]) <= 28 and (not theirs or by_gap and not any(w.isdigit() for w in words)):
+        return "line"  # the number of a line on pleading paper, or of a footnote
+    if len(mine) == len(theirs) == 1:
+        if len(a) == len(b) and re.search(r"[a-z]\d[a-z]", a) and SequenceMatcher(None, a, b).ratio() >= 0.8:
+            return "ocr"  # "histo1y": the brief itself was scanned
+        if len(b) >= 3 and b.isalpha() and re.fullmatch(re.escape(b) + r"\.?\d{1,2}", a):
+            return "line"  # "declarations1", "trial.15"
+        if _NUMBERS.get(a, a) == _NUMBERS.get(b, b) or (a, b) == ("s", "section"):
+            return "spelling"
+        if by_gap and (a.rstrip("s") == b.rstrip("s") or a in _SMALL and b in _SMALL):
+            return "bracket"  # "Rules [4(f)(1-2)]" where the opinion has "Rule 4(f)(2)"
+        if (m := re.fullmatch(r"([A-Za-z])\[\w+\]", mine[0])) and b.startswith(m[1].lower()):
+            return "bracket"  # "c[ould]" for "can"
+    if by_gap and len(mine) + len(theirs) == 1 and {a or b} <= _SMALL:
+        return "bracket"  # "the incentive of [the plaintiff] to produce"
+    if not mine and (words in (["s"], ["sic"]) or all(w in _RECORD or w.isdigit() for w in words) and any(w in _RECORD and len(w) > 2 for w in words)):
+        return "citation" if words not in (["s"], ["sic"]) else "bracket"
+    return None
 
 
 def _compare(pat, text, steps, shelf, omitted):
     """What the alignment shows: words matched, unmarked differences, and notes about harmless ones."""
-    differences, notes, matched, run, streak = [], [], 0, [], 0
+    differences, notes, matched, run, streak, last = [], [], 0, [], 0, -1
+
+    def near_gap(ours):
+        # a word only the opinion has stands after the last word of the brief that was matched
+        around = [ours[0] - 1, ours[-1] + 1] if ours else [last + 1]
+        return any(0 <= i < len(pat) and pat[i][0] == "gap" for i in around)
 
     def settle():
         nonlocal matched
@@ -566,6 +602,8 @@ def _compare(pat, text, steps, shelf, omitted):
             notes.append("citation")
         elif len(mine) == 1 and (len(theirs) == 1 or len(theirs) == 2 and text.hyphenated(theirs[0])) and _misread(a, b, shelf):
             notes.append(f"scan:{mine[0]}:{text.passage(theirs[0], theirs[-1])}")
+        elif why := _harmless(mine, real, a, b, theirs, text, near_gap(ours)):
+            notes.append(why)
         else:
             k = theirs[0] if theirs else None
             differences.append({"brief": " ".join(mine), "opinion": text.passage(theirs[0], theirs[-1]) if theirs else "",
@@ -575,6 +613,7 @@ def _compare(pat, text, steps, shelf, omitted):
     for i, k in steps + [(None, None)]:
         if i is not None and k is not None and _fits(pat[i], text.words[k]):
             settle()
+            last = i
             streak += 1
             continue
         matched += streak if streak > 1 else 0  # a lone word in common is no evidence
@@ -679,7 +718,13 @@ def _notes(found, after):
     if "citation" in found["notes"]:
         out.append("The brief leaves out a citation that the opinion has inside the quoted words.")
     if "spelling" in found["notes"]:
-        out.append("The opinion spells a word another way (“wilful” for “willful”).")
+        out.append("The opinion spells a word another way (“wilful” for “willful”, “2” for “two”).")
+    if "ocr" in found["notes"]:
+        out.append("The brief has a digit inside a word, as a scan leaves it (“histo1y” for “history”).")
+    if "bracket" in found["notes"]:
+        out.append("Next to words in brackets or an ellipsis, a small word differs from the opinion.")
+    if "line" in found["notes"]:
+        out.append("A number that the opinion does not have stands inside the quotation. Redline takes it for a line or footnote number of the brief.")
     for _, brief, scan in (n.split(":") for n in found["notes"] if n.startswith("scan:")):
         out.append(f"Redline's copy of the opinion has “{scan}” for “{brief}”. It treats that as a scanning error; read the opinion to be sure.")
     return out
