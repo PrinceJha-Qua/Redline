@@ -15,7 +15,7 @@ from real import registry, why  # noqa: E402
 SEED, PER_KIND, CONTROLS, PARTS = 20261229, 15000, 5000, 12
 FAKES = ("wrong_page", "wrong_volume", "digit_typo", "swapped_name", "invented_name", "invented_case", "phantom_series")
 CONTROL = ("real", "wrong_year")
-_cache = {}
+_cache, _seed = {}, SEED
 
 
 def made_up(rng):
@@ -62,7 +62,7 @@ def job(store, name):
         _cache[slug] = vols, [(v, c) for v, cs in sorted(vols.items()) for c in cs if c[3] and syn.words(c[2])]
     vols, allc = _cache[slug]
     rep = {r["slug"]: r["eyecite"] for r in registry()}[slug]
-    rng, want = random.Random(f"{SEED} {name}"), (PER_KIND if kind in FAKES else CONTROLS) // PARTS
+    rng, want = random.Random(f"{_seed} {name}"), (PER_KIND if kind in FAKES else CONTROLS) // PARTS
     texts, tries = [], 0
     while len(texts) < want and tries < want * 40:
         tries += 1

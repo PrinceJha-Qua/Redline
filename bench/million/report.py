@@ -165,8 +165,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", default="first-run")
     ap.add_argument("--engine", default="b4e5412")
+    ap.add_argument("--seed", type=int, default=real.SEED)
     a = ap.parse_args()
-    out = {"benchmark": "docs/BENCHMARK_PROTOCOL.md", "run": a.name, "engine": a.engine, "seed": real.SEED, "track1": track1(a.name), "track2": track2(a.name)}
+    out = {"benchmark": "docs/BENCHMARK_PROTOCOL.md", "run": a.name, "engine": a.engine, "seed": a.seed, "track1": track1(a.name), "track2": track2(a.name)}
     (RESULTS / f"million-{a.name}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     # every accusation, with its judgement and the words around it
     with gzip.open(RESULTS / f"million-{a.name}-accusations.jsonl.gz", "wt", encoding="utf-8") as w, open(pool.SCRATCH / f"{a.name}-judged.jsonl") as r:

@@ -11,6 +11,9 @@ import concurrent.futures
 import random
 import re
 import sys
+import threading
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -33,12 +36,36 @@ def url(court, case, doc):
     return f"https://storage.courtlistener.com/recap/{stem}/{stem}.{doc}.0.pdf"
 
 
+ASKED = OUT / "asked.tsv"  # what the archive has answered, so a stopped draw goes on where it was
+_known, _lock = {}, threading.Lock()
+
+
+def has(where):
+    if not _known and ASKED.exists():
+        _known.update(line.rstrip("\n").split("\t") for line in open(ASKED))
+    if where not in _known:
+        answer = "yes" if get(where, "HEAD") else "no"
+        with _lock, open(ASKED, "a") as f:
+            f.write(f"{where}\t{answer}\n")
+            _known[where] = answer
+    return _known[where] == "yes"
+
+
 def get(where, method="GET"):
-    try:
-        with urllib.request.urlopen(urllib.request.Request(where, method=method, headers={"User-Agent": "redline-bench/1"}), timeout=60) as r:
-            return r.read() if method == "GET" else True
-    except Exception:
-        return None
+    """The file, or None when the archive says it has none (it answers 403). Any other failure is tried again, then stops the run:
+    a sample with silent holes would not be a random one."""
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(where, method=method, headers={"User-Agent": "redline-bench/1"}), timeout=60) as r:
+                return r.read() if method == "GET" else True
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404):
+                return None
+            why = e
+        except Exception as e:
+            why = e
+        time.sleep(2 ** attempt)
+    raise RuntimeError(f"the archive did not answer for {where}: {why!r}")
 
 
 def is_brief(text):
@@ -54,18 +81,18 @@ def main():
         court = rng.choice(sorted(COURTS))
         tries.append((court, rng.randint(*COURTS[court])))
     docs = {t: rng.sample(range(5, 61), DOCS) for t in dict.fromkeys(tries)}
-    with concurrent.futures.ThreadPoolExecutor(6) as p:
-        found = [t for t, ok in zip(docs, p.map(lambda t: get(url(*t, 1), "HEAD"), docs)) if ok][:CASES]
+    with concurrent.futures.ThreadPoolExecutor(3) as p:
+        found = [t for t, ok in zip(docs, p.map(lambda t: has(url(*t, 1)), docs)) if ok][:CASES]
         print(f"{len(docs)} case numbers drawn, {len(found)} in the archive", flush=True)
         want = [(*t, d) for t in found for d in docs[t]]
-        rich = {w[:2] for w, ok in zip(want, p.map(lambda w: get(url(*w), "HEAD"), want)) if ok}
+        rich = {w[:2] for w, ok in zip(want, p.map(lambda w: has(url(*w)), want)) if ok}
         print(f"{len(rich)} of them have more than a complaint", flush=True)
         want = [(*t, d) for t in found if t in rich for d in range(5, 61)]
-        there = [w for w, ok in zip(want, p.map(lambda w: get(url(*w), "HEAD"), want)) if ok]
+        there = [w for w, ok in zip(want, p.map(lambda w: has(url(*w)), want)) if ok]
         print(f"{len(there)} documents in those", flush=True)
-        for w, body in zip(there, p.map(lambda w: get(url(*w)), there)):
+        for w, body in zip(there, p.map(lambda w: (OUT / "{}.{}.{}.pdf".format(*w)).exists() or get(url(*w)), there)):
             path = OUT / "{}.{}.{}.pdf".format(*w)
-            if body and not path.exists():
+            if body and body is not True:
                 path.write_bytes(body)
     chosen = pick()
     print(len(chosen), "briefs chosen")

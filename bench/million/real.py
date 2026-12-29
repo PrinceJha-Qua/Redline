@@ -42,8 +42,9 @@ def proving():
     return {r["slug"]: r["eyecite"] for r in registry() if r.get("proves")}
 
 
-def draw():
-    """The volumes to read, "slug~folder"."""
+def draw(seed=SEED):
+    """The volumes to read, "slug~folder". Another seed gives a fresh sample: no volume of the first one."""
+    old = set() if seed == SEED else set(draw())
     if not FRAME.exists():
         FRAME.parent.mkdir(parents=True, exist_ok=True)
         FRAME.write_bytes(get(f"{BASE}/VolumesMetadata.json"))
@@ -51,11 +52,11 @@ def draw():
     for v in json.loads(FRAME.read_text()):
         if v.get("reporter_slug") and v.get("volume_folder"):
             by[v["reporter_slug"]].add(v["volume_folder"])
-    rng, jobs = random.Random(SEED), []
+    rng, jobs = random.Random(seed), []
     for slug in sorted(proving()):
-        folders = sorted(by[slug])
+        folders = sorted(f for f in by[slug] if f"{slug}~{f}" not in old)
         jobs += [f"{slug}~{f}" for f in rng.sample(folders, min(PER_PROVING, len(folders)))]
-    rest = sorted(f"{s}~{f}" for s, fs in by.items() if s not in proving() for f in fs)
+    rest = sorted(f"{s}~{f}" for s, fs in by.items() if s not in proving() for f in fs if f"{s}~{f}" not in old)
     jobs += rng.sample(rest, OTHERS)
     rng.shuffle(jobs)  # so a part of the run is itself a random sample
     return jobs

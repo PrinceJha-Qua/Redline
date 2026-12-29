@@ -15,6 +15,7 @@ import functools
 import gzip
 import json
 import multiprocessing as mp
+import os
 import random
 import sys
 import time
@@ -22,7 +23,9 @@ from multiprocessing.connection import wait
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+ENGINE = Path(os.getenv("REDLINE_ENGINE") or ROOT)  # a checkout of the Redline under test, when it is not this one
+sys.path.insert(0, str(ENGINE))
+import redline  # noqa: E402,F401  (now, so that no later import can find another copy)
 STORE = ROOT / "data" / "packs" / "redline-us-all-hybrid"
 SCRATCH = ROOT / "data" / "scratch" / "million"
 
@@ -121,6 +124,7 @@ def run(name, jobs, fn, workers=4, store=STORE, minutes=9):
     out = SCRATCH / name
     out.mkdir(parents=True, exist_ok=True)
     todo = [j for j in jobs if not (out / f"{j}.json.gz").exists()]
+    print(f"engine: {Path(redline.__file__).parent}")
     print(f"{name}: {len(jobs)} jobs, {len(todo)} to do", flush=True)
     if not todo:
         return True

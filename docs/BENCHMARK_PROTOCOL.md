@@ -122,3 +122,10 @@ A missed mark is published as missed.
   before the first page ("904 S.W.2d 388, 347-48").
 - **2026-12-29:** to save time, workers read a volume's lists once instead of once per question. One answer in 50 is
   asked again in Redline's own query, and any difference stops the run. The number compared is in the results.
+- **2026-12-29, while the first run was going:** the first 56 accusations were sent to the people fixing Redline, and their
+  fixes were merged as `c780698`. So the first run and the second run answer different questions:
+  - **First run** (`b4e5412`, seed `20261229`): how good was Redline before it had seen this test?
+  - **Second run** (`c780698`, seed `20261230`): how good is it now, on volumes and fakes nobody has looked at? The volumes
+    of the first run are left out of the draw. Accusations of the second run are judged by the same rules.
+- **2026-12-29:** the draw of real filings asks for 900 cases instead of 300, because the first draw gave too few briefs.
+  It was changed before Redline had been run on any of them.
