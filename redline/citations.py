@@ -218,7 +218,7 @@ def _syllables(word, party):
 _SHORT_FORMS = [(re.compile(r"\bR\. ?Rs?\."), "Railroad"), (re.compile(r"\bRys?\."), "Railway"), (re.compile(r"\bAm(?:\.|$)"), "American"),
                 (re.compile(r"\bAmtrak\b", re.I), "National Railroad Passenger"), (re.compile(r"\bFannie Mae\b", re.I), "Federal National Mortgage"),
                 (re.compile(r"\bFreddie Mac\b", re.I), "Federal Home Loan Mortgage"),
-                (re.compile(r"\bTr\."), "Trust"), (re.compile(r"\bMfg\b\.?"), "Manufacturing"), (re.compile(r"\bS\.?[Ww]\."), "Southwest"), (re.compile(r"\bN\.?[Ww]\."), "Northwest"), (re.compile(r"\bGE\b"), "General Electric"),
+                (re.compile(r"\bTr\."), "Trust"), (re.compile(r"\bCt\b\.?"), "Court"), (re.compile(r"\bMfg\b\.?"), "Manufacturing"), (re.compile(r"\bS\.?[Ww]\."), "Southwest"), (re.compile(r"\bN\.?[Ww]\."), "Northwest"), (re.compile(r"\bGE\b"), "General Electric"),
                 (re.compile(r"\bCHAMPUS\b"), "Civilian Health Medical Program Uniformed Services")]
 
 
@@ -266,7 +266,7 @@ def _agree_as(cited, actual, common):
     cited_t, actual_t = name_tokens(cited_clean), name_tokens(actual)
     if not cited_t or not actual_t:
         return True  # nothing to compare
-    if _letters(cited) == _letters(actual.split("\t")[0]):
+    if "$" not in cited and _letters(cited) == _letters(actual.split("\t")[0]):
         return True  # "D Amato" and "D'Amato", "J olivet" and "Jolivet", "AF.F" and "A.F.F."
     cited_joined = [cited_t[i] + cited_t[i + 1] for i in range(len(cited_t) - 1)]
     actual_joined = {actual_t[i] + actual_t[i + 1] for i in range(len(actual_t) - 1)}
@@ -338,10 +338,13 @@ def _party_fits(party, real, common):
     """Whether one party of a cited name can be this party of the real one. When it has a word of its own ("Fairbanks"), a
     word found in many names ("City", "Transit") is not enough."""
     words = name_tokens(party)
+    if "$" in party:  # "United States v. $125,938.62 in U.S. Currency"
+        own = re.findall(r"\d+", party)
+        return own == re.findall(r"\d+", real)[:len(own)] or not re.search(r"\d", real) and "dollar" in real.lower()
     if not words:
         if _NATION.search(party):
             return bool(_NATION.search(real))
-        own = re.findall(r"\d+", party)  # "United States v. $125,938.62"
+        own = re.findall(r"\d+", party)
         return not own or own == re.findall(r"\d+", real)[:len(own)]
     plain = re.sub(r"['’]", "", _fold(real))
     there = name_tokens(real)
@@ -351,6 +354,11 @@ def _party_fits(party, real, common):
     if any(a + b in there for a, b in zip(words, words[1:])):
         return True
     if re.fullmatch(r"\W*(?:[A-Z]\W*){3,5}", party) and _letters(party) in initials:  # "W. P. A"
+        return True
+    acronym = _letters(real)  # "EPA" for "U.S. Env't Prot. Agency", "Usfws" for "U.S. Fish & Wildlife Serv."
+    if len(there) == 1 and 3 <= len(acronym) <= 6 and acronym in _initials(re.sub(r"['’]", "", _fold(party))):
+        return True
+    if there and all(any(_same_word(w, a) for w in words) for a in there):  # "Aleman Gonzalez" where the data has "Gonzalez"
         return True
     return any(w not in common for w in fits) or bool(fits) and (len(fits) >= 2 or all(w in common for w in words))
 
@@ -364,9 +372,9 @@ def both_parties(cited, names, common=frozenset()):
     ours = re.split(r"\s+v\.?\s+", clean)
     if len(ours) != 2 or not all(x.strip() for x in ours):
         return True
-    if _letters(cited) in map(_letters, filter(None, names)):
+    if "$" not in cited and _letters(cited) in map(_letters, filter(None, names)):  # sums of money differ only in their digits
         return True
-    known = [sides for n in names if n and not is_caption(n) and len(sides := re.split(r"\s+v\.?\s+", n)) == 2]
+    known = [sides for n in names if n and len(sides := re.split(r"\s+v\.?\s+", n)) == 2]
     return not known or any(_party_fits(ours[0], a, common) and _party_fits(ours[1], b, common)
                             for left, right in known for a, b in ((left, right), (right, left)))
 
@@ -376,7 +384,7 @@ def nearly(cited, names):
     error, more likely than an invention."""
     ours = [_letters(x) for x in re.split(r"\s+v\.?\s+", _strip_court_tail(cited))]
     known = [[_letters(x) for x in re.split(r"\s+v\.?\s+", n)] for n in names if n]
-    return len(ours) == 2 and any(len(k) == 2 and all(min(len(a), len(b)) >= 4 and a[0] == b[0] and SequenceMatcher(None, a, b).ratio() >= 0.75
+    return len(ours) == 2 and any(len(k) == 2 and all(min(len(a), len(b)) >= 4 and a[0] == b[0] and (sorted(a) == sorted(b) or SequenceMatcher(None, a, b).ratio() >= 0.75)
                                                       for a, b in zip(ours, k)) for k in known)
 
 
@@ -440,6 +448,8 @@ def _cited_name(text, cite, start, paragraph=0):
     left, kept = window[:at].split(" "), []
     for word in reversed(left):
         bare = word.strip(",.;:()\"'“”‘’[]")
+        if kept and re.search(r"[.?!]\]?[”\"’]$|[.?!]\]$", word):
+            break  # "...barred by [Egan].” Palmieri v. United States": the quotation ended
         if word.rstrip(",").endswith(".") and not _abbreviation(word.rstrip(",")) and kept:
             break  # "...the Clean Water Act. Southwestern Elec. Power Co. v. EPA": the sentence ended
         if bare and (bare[0].isupper() or bare[0].isdigit() or bare.lower() in _JOINERS) and len(kept) < 8:

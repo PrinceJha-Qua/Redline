@@ -10,7 +10,7 @@ from docx.oxml import parse_xml
 from docx.oxml.ns import nsdecls, qn
 
 from redline import cli, markup, pages, service
-from redline.citations import extract, name_tokens, names_agree, party_missing
+from redline.citations import both_parties, extract, name_tokens, names_agree, party_missing
 from redline.quotes import pattern
 from redline.verify import companions
 
@@ -251,3 +251,43 @@ def test_the_extension_to_download_is_the_one_in_the_repository():
     with zipfile.ZipFile(root / "web/redline-lens.zip") as z:
         for name in z.namelist():
             assert z.read(name) == (root / "extension" / name).read_bytes(), f"{name}: run scripts/pack_extension.sh and copy the zip to web/"
+
+
+# ---- both parties of a name ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("name,cite", [
+    ("W. Virginia v. Env’t Prot. Agency", "597 U.S. 697 (2022)"), ("Garland v. Aleman Gonzalez", "596 U.S. 543 (2022)"),
+    ("United States v. State of La.", "339 U.S. 699 (1950)"), ("Southern Railroad Co. v. United States", "222 U.S. 20 (1911)"),
+    ("Texas v. Mitchell", "400 U.S. 112 (1970)"), ("Miranda v. Arizone", "384 U.S. 436 (1966)"),
+    ("Blanchette v. Connecticut General Insurance Corps.", "419 U.S. 102 (1974)")])
+def test_a_real_name_written_another_way_is_verified(name, cite):
+    assert [v for _, v in checked(f"See {name}, {cite}.")] == ["VERIFIED"]
+
+
+@pytest.mark.parametrize("name,cite", [("Fabricated v. Wade", "410 U.S. 113 (1973)"), ("Perfect 10, Inc. v. Google", "508 F.3d 1146 (9th Cir. 2007)")])
+def test_one_party_of_two_is_not_a_verified_name(name, cite):
+    found = service.check_text(f"See {name}, {cite}.", suggest=False)["citations"][0]
+    assert (found["verdict"], found["reason_code"]) == ("UNVERIFIABLE", "name_differs")
+
+
+def test_a_wrong_name_is_still_called_fabricated():
+    assert checked("See Bell v. City of Milwaukee, 384 U.S. 436 (1966).") == [("384 U.S. 436", "FABRICATED")]
+
+
+def test_a_decision_the_brief_calls_unpublished_is_not_called_fabricated():
+    found = service.check_text("Smith v. Jones, 410 U.S. 113 (table) (1973).", suggest=False)["citations"][0]
+    assert (found["verdict"], found["reason_code"]) == ("UNVERIFIABLE", "unpublished")
+
+
+@pytest.mark.parametrize("cited,names,fits", [
+    ("Bell v. City of Milwaukee", ("Smith v. City of Chicago",), False), ("Smith v. EPA", ("Ohio v. EPA",), False),
+    ("Jones v. Smith", ("Smith v. Jones",), True), ("In re Bell", ("Smith v. Jones",), True),
+    ("United States v. $125,938.62", ("United States v. $12,126.00",), False),
+    ("Kwikset Corp. v. Superior Ct.", ("Kwikset Corp. v. Superior Court",), True)])
+def test_each_party_must_fit_a_party_of_its_own(cited, names, fits):
+    assert both_parties(cited, names, frozenset({"smith", "city"})) is fits
+
+
+def test_a_short_name_may_hold_a_number_and_a_quotation_ends_the_sentence():
+    assert checked("Perfect 10, 508 F.3d at 1175.")[0][1] == "VERIFIED"
+    assert extract("It is “barred by [Egan].” Palmieri v. United States, 896 F.3d 579 (D.C. Cir. 2018).")[0]["name"] == "Palmieri v. United States"

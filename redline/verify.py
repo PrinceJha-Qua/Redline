@@ -373,7 +373,7 @@ def _readings(cite):
     """The ways the brief names the case: the name Redline read, and eyecite's guess at the parties.
     Each is compared on its own, so noise in one cannot hide agreement in the other."""
     short = cite.get("short_name", "")
-    if re.search(r"\d|\bCourt\b|^(?:Wall|Pet|How|Cranch|Wheat|Dall)\b", short):  # "14 Wall. 511, 81 U.S. 511", "affirmed by the Supreme Court in 1915"
+    if re.search(r"^\d|\d\s+[A-Z][\w.' ]*\s\d|\bCourt\b|^(?:Wall|Pet|How|Cranch|Wheat|Dall)\b", short):  # "14 Wall. 511, 81 U.S. 511", "affirmed by the Supreme Court in 1915"
         short = ""
     out = [y for x in (cite["name"] or short, cite.get("parties", "")) if x and comparable(y := without_history(x))]
     # "...to pass FACE, United States v. Wilson": the word before the comma may belong to the sentence
@@ -455,6 +455,8 @@ def _other_party(readings, case, common):
     if readings and is_caption(readings[0]):
         return False
     readings = [r for r in readings if not is_caption(r) and re.search(r"\S\s+v\.?\s+\S", r)] or readings
+    # "Co. v. Gross", cut from "Newburger, Loeb & Co. v. Gross", names one party
+    readings = [r for r in readings if all(_sides(r))] or readings
     return bool(readings) and not any(both_parties(r, (case["name"], case.get("title")), common) for r in readings)
 
 
@@ -580,7 +582,14 @@ def verify(store, cite, as_of=None):
     at_page = store.query(page_cypher, {"key": key, "page": page})
     starts = [] if cite.get("short") else [c for c in at_page if c["first_page"] == page]
     def differs(case):
-        return cite["name"] and not cite.get("short") and _other_party(readings, case, common)
+        return cite["name"] and not cite.get("short") and _other_party(readings, case, common) and not misspelled(case)
+
+    def misspelled(case):  # "Grayned v. City of Rockville" for "Grayned v. City of Rockford"
+        return (cite["name"] and not cite.get("short") and nearly(cite["name"], (case["name"], case.get("title")))
+                and _other_party(readings, case, common))
+
+    def notes(case):
+        return _warnings(cite, case) + ([f"The brief spells the name \"{cite['name']}\"; the case is {case['name']}."] if misspelled(case) else [])
 
     def one_party_only(case, where=""):
         return _unverifiable(cite, f"{case['cite']} is {_short(case)}.{where} The brief calls it \"{cite['name']}\": only part of that name "
@@ -589,7 +598,7 @@ def verify(store, cite, as_of=None):
     fits = [c for c in starts if names_agree(cite, _names(c))]
     for case in fits:
         if not differs(case):
-            return _verified(store, cite, case, _warnings(cite, case), as_of=as_of)
+            return _verified(store, cite, case, notes(case), as_of=as_of)
     for case in starts:
         same = next((n for n in companions().get(case["id"], ()) if readings and names_agree(cite, n)), None)
         if same:  # "Alberts v. California" on the first page of Roth v. United States
@@ -601,7 +610,7 @@ def verify(store, cite, as_of=None):
         # "United States v. Atlantic Dredging Co., 253 U.S. 12": the last page of 253 U.S. 1, where the next case starts
         for case in at_page:
             if case not in starts and not _beyond(case, page) and names_agree(cite, _names(case)) and not differs(case):
-                return _verified(store, cite, case, _warnings(cite, case) + [
+                return _verified(store, cite, case, notes(case) + [
                     f"Cited at page {page}, inside the case, which starts at page {case['first_page']}."], as_of=as_of)
     if cite.get("unprinted") and cite["name"]:
         return _unverifiable(cite, "The brief says this decision was unpublished or is only listed in a table. Redline's data does not hold "
@@ -660,7 +669,7 @@ def verify(store, cite, as_of=None):
             return one_party_only(case, f" It covers page {page}.")
         # a pin cite: "Havens Realty Corp., 455 U.S. 366" or "Fowler, 344 F.3d at 1211"
         note = [] if cite.get("short") else [f"Cited at page {page}, inside the case, which starts at page {case['first_page']}."]
-        return _verified(store, cite, case, _warnings(cite, case) + note, as_of=as_of)
+        return _verified(store, cite, case, notes(case) + note, as_of=as_of)
     if starts and not named:
         return _verified(store, cite, starts[0], _warnings(cite, starts[0]), as_of=as_of)
 
