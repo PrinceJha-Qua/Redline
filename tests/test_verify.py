@@ -255,3 +255,31 @@ def test_names_that_share_only_a_first_name_or_a_city_do_not_agree():
     # a parallel cite read into the name is not a party
     assert names_agree("Hartford Fire Ins. Co. v. United States, 31 CIT -, -", "Hartford Fire Insurance v. United States",
                        common | {"hartford", "fire"})
+
+
+@pytest.mark.parametrize("name", ["Davis v. United States DOJ", "Davis v. U.S. DOJ", "Davis v. DOJ"])
+def test_an_agency_acronym_that_counts_of_is_the_agency(name):
+    """610 F.3d 750 is Davis v. United States Department of Justice. "DOJ" was read as another party, so a real
+    case was called fabricated."""
+    r = service.check_text(f"See {name}, 610 F.3d 750 (D.C. Cir. 2010).")["citations"][0]
+    assert r["verdict"] == "VERIFIED" and r["case"]["cite"] == "610 F.3d 750"
+
+
+def test_an_agency_acronym_alone_does_not_make_a_case_real():
+    r = service.check_text("See Smith v. DOJ, 610 F.3d 750 (D.C. Cir. 2010).")["citations"][0]
+    assert r["verdict"] == "FABRICATED"
+
+
+@pytest.mark.parametrize("cited,actual,same", [
+    ("Hill v. DOL", "Hill v. United States Department of Labor", True),
+    ("Smith v. BOP", "Smith v. Federal Bureau of Prisons", True),
+    ("Smith v. VA", "Smith v. Department of Veterans Affairs", True),
+    ("Bell v. USDA", "Bell v. Department of Agriculture", True),
+    ("Hill v. DOI", "Hill v. Department of the Interior", True),
+    ("Smith v. DOL", "Hill v. United States Department of Labor", False),
+    ("Hill v. DOJ", "Hill v. United States Department of Labor", False),
+    ("Hill v. VA", "Hill v. Department of Agriculture", False),
+])
+def test_agency_acronyms_in_names(cited, actual, same):
+    common = frozenset("hill smith bell department labor justice federal bureau prisons veterans affairs interior agnculture".split())
+    assert names_agree(cited, actual, common) is same
