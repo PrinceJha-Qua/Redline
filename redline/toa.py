@@ -717,6 +717,8 @@ def _pages(brief, refs, sure=None):
 def analyse(store, brief, as_of=None):
     """The table of authorities of `brief`, and what is wrong with the table already in it (if there is one)."""
     text = brief.text
+    if not text.strip():
+        raise ValueError("There is no text in this file, so there is no table to build.")
     toa, toc = _zone(brief, _TOA_HEAD, _TOC_HEAD), _zone(brief, _TOC_HEAD, _TOA_HEAD)
     if toa and toc and toc[0] < toa[0] < toc[1]:
         toc = (toc[0], toa[0])

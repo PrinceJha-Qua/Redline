@@ -7,6 +7,7 @@
   const chip = (cls, label) => `<span class="chip ${cls}">${esc(label)}</span>`;
   const VERDICT_CHIP = { FABRICATED: "v-fab", VERIFIED: "v-ok", UNVERIFIABLE: "v-unk" };
   const STATUS_CHIP = { overruled: "s-ovr", "overruled in part": "s-ovr", caution: "s-cau", "good law": "s-good" };
+  const said = (s) => (s === "good law" ? "no overruling found" : s);
   // The real case to offer: one from the court the brief names, when there is one (as the Word redlining does).
   const best = (g, c) => g.find((s) => c.court && s.court === c.court) || g[0];
   const kind = (c) => c.verdict === "FABRICATED" ? "fab" : c.verdict === "UNVERIFIABLE" ? "unk"
@@ -38,7 +39,7 @@
       const rows = d.citations.map((c, i) => `
         <li class="tr ${kind(c)}" data-i="${i}">
           <div class="item-top">${chip(VERDICT_CHIP[c.verdict], c.verdict.toLowerCase())}
-            ${c.status ? chip(STATUS_CHIP[c.status] || "v-ok", c.status) : ""}
+            ${c.status ? chip(STATUS_CHIP[c.status] || "v-ok", said(c.status)) : ""}
             <span class="item-cite">${esc(c.text)}</span></div>
           ${c.name ? `<span class="item-name">${esc(c.name)}</span>` : ""}
           ${c.page_case ? `<div class="tr-strip"></div>` : ""}

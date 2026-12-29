@@ -33,7 +33,7 @@
 
 <header class="hero">
   <span class="sticker s1" aria-hidden="true">Fabricated</span>
-  <span class="sticker s2" aria-hidden="true">Good law</span>
+  <span class="sticker s2" aria-hidden="true">Verified</span>
   <span class="sticker s3" aria-hidden="true">Caution</span>
 
   <p class="eyebrow" id="eyebrow">Built on Relate by Neo4j · runs on your machine</p>
@@ -218,7 +218,7 @@ The record lists exactly the 7 citations in the brief.
           <p>On deference, courts have applied the framework in <span class="lm lm-amber">Southwestern Elec. Power Co. v. EPA, 920 F.3d 999 (5th Cir. 2019)</span>. For retaliation, timing alone is not enough: <span class="lm lm-green">Clark County School Dist. v. Breeden, 532 U.S. 268 (2001)</span>.</p>
         </div>
       </div>
-      <figcaption class="lens-key"><span><i class="lk lm-red"></i>fabricated</span><span><i class="lk lm-amber"></i>caution</span><span><i class="lk lm-green"></i>good law</span></figcaption>
+      <figcaption class="lens-key"><span><i class="lk lm-red"></i>fabricated</span><span><i class="lk lm-amber"></i>caution</span><span><i class="lk lm-green"></i>no overruling found</span></figcaption>
     </figure>
   </div>
   </div>
@@ -454,9 +454,9 @@ The record lists exactly the 7 citations in the brief.
       <p>Set a year and only overrulings decided by then count. A case decided after that year is flagged: the brief could not have cited it.</p>
       <button type="button" class="ex" data-asof="2023" data-try="Chevron U.S.A. Inc. v. Natural Resources Defense Council, Inc., 467 U.S. 837, 842-43 (1984).">
         <span class="ex-in">Chevron v. NRDC, 467 U.S. 837 · <i>filed in 2023</i></span>
-        <span class="ex-out"><span class="chip s-good">good law</span> then. Overruled later, by Loper Bright (2024).</span>
+        <span class="ex-out"><span class="chip s-good">no overruling</span> then. Overruled later, by Loper Bright (2024).</span>
       <span class="ex-run">Run it ↑</span></button>
-      <footer>Good law on the day you filed, not just today</footer>
+      <footer>Checked as of the day you filed, not just today</footer>
     </article>
 
     <article class="feat f-ink">
@@ -474,7 +474,7 @@ The record lists exactly the 7 citations in the brief.
       <p>Drafting tools invent citations because they cite from memory. <code>find_authority</code> takes a proposition and returns real cases, in the words of the courts that cited them.</p>
       <div class="ex">
         <span class="ex-in">“temporal proximity alone is insufficient…” · 3d Cir.</span>
-        <span class="ex-out"><b>Clark County Sch. Dist. v. Breeden</b>, 532 U.S. 268 <span class="chip s-good">good law</span></span>
+        <span class="ex-out"><b>Clark County Sch. Dist. v. Breeden</b>, 532 U.S. 268 <span class="chip s-good">no overruling found</span></span>
       </div>
       <footer><b>0 of 72</b> AI-drafted briefs with a wrong citation, using it</footer>
     </article>
@@ -484,10 +484,10 @@ The record lists exactly the 7 citations in the brief.
     <h3>Three verdicts. Each one is a query you can rerun.</h3>
     <div class="verdicts">
       <div class="vcard"><span class="chip v-fab">Fabricated</span><p>The citation cannot be right: the page belongs to another case, another case starts there, or the reporter series was never printed.</p></div>
-      <div class="vcard"><span class="chip v-ok">Verified</span><p>The case exists. Then <span class="chip s-good">good law</span> <span class="chip s-ovr">overruled</span> or <span class="chip s-cau">caution</span>: it relies on a case later overruled, and Redline shows the chain.</p></div>
+      <div class="vcard"><span class="chip v-ok">Verified</span><p>The case exists. Then <span class="chip s-good">no overruling found</span> <span class="chip s-ovr">overruled</span> or <span class="chip s-cau">caution</span>: it relies on a case later overruled, and Redline shows the chain.</p></div>
       <div class="vcard"><span class="chip v-unk">Unverifiable</span><p>Outside Redline's data, or not provable from it. Never called fake.</p></div>
     </div>
-    <p class="hint">What good law covers today: the 142 Supreme Court decisions that were expressly overruled, and every case that relies on one. Reversals, circuit overrulings and other negative treatment are not yet tracked, so "good law" means "no overruling in Redline's data".</p>
+    <p class="hint">What “no overruling found” covers today: the 142 Supreme Court decisions that were expressly overruled, and every case that relies on one. Reversals, circuit overrulings and other negative treatment are not yet tracked, so check those in a citator before you file.</p>
     <p class="hint">A wrong “fabricated” is worse than a missed one, so every doubt goes to unverifiable.</p>
   </div>
 </section>
@@ -561,10 +561,10 @@ The record lists exactly the 7 citations in the brief.
       <li>Redline Lens</li>
       <li>MCP (stdio + HTTP), the OpenAPI / ChatGPT schema and the HTTP API</li>
       <li>the CLI and <code>find_authority</code></li>
-      <li>what-if overruling, and good law as of a filing date</li>
+      <li>what-if overruling, and overrulings as of a filing date</li>
       <li>repairs, and the sanctions replay</li>
       <li>the hosted demo and Docker</li>
-      <li><span id="box-tests">527</span> tests and mutation testing</li>
+      <li><span id="box-tests">595</span> tests and mutation testing</li>
       <li>the raw cross-check and the equivalence harness</li>
       <li>the Relate issue, <a href="https://github.com/relatedb/relate/issues/1163">#1163</a></li>
     </ul>

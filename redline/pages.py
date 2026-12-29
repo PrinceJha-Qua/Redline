@@ -12,11 +12,10 @@ import re
 from bisect import bisect_right
 from collections import Counter
 
-import docx
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml.ns import qn
 
-from .markup import _part_element, _run_pieces
+from .markup import _open_docx, _part_element, _run_pieces, decode, paragraphs_of, runs_of
 
 logging.getLogger("pypdf").setLevel(logging.CRITICAL)
 
@@ -269,18 +268,6 @@ def paragraphs(text):
 
 # ---- Word --------------------------------------------------------------------------------------------
 
-def runs_of(p):
-    """The runs of a paragraph that are in the document's current text: tracked insertions count and
-    tracked deletions do not. Runs of a text box inside the paragraph belong to the box's paragraphs."""
-    skip = {qn("w:del"), qn("w:moveFrom")}
-    for r in p.iter(qn("w:r")):
-        up = r.getparent()
-        while up is not p and up.tag not in skip and up.tag != qn("w:p"):
-            up = up.getparent()
-        if up is p:
-            yield r
-
-
 def run_text(r):
     return "".join(value for _, value in _run_pieces(r))
 
@@ -305,11 +292,8 @@ def _sections(body):
 
 
 def _read_docx(data):
-    try:
-        document = docx.Document(io.BytesIO(data))
-        body = document.element.body
-    except Exception:  # python-docx raises zip, key and XML errors on a file that is not Word
-        raise ValueError("This .docx file could not be read as a Word document.") from None
+    document = _open_docx(data)
+    body = document.element.body
     parts, texts, marks, paragraphs, note_page = {}, [], [], [], {}
     paged = body.find(".//" + qn("w:lastRenderedPageBreak")) is not None
     sections, at = _sections(body), 0
@@ -323,7 +307,7 @@ def _read_docx(data):
         if paged and (not marks or marks[-1][1] != label()):
             marks.append((length, label()))
 
-    for p in body.iter(qn("w:p")):
+    for p in paragraphs_of(body):
         start, records = length, []
         mark()
         for r in runs_of(p):
@@ -388,7 +372,7 @@ def read(data, filename):
     if ext == "docx":
         return _read_docx(data)
     if ext in ("txt", "md"):
-        return from_text(data.decode("utf-8-sig"))
+        return from_text(decode(data))
     raise ValueError(f"Unsupported file type '.{ext}'. Use a .pdf, .docx, .txt or .md file.")
 
 

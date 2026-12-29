@@ -28,7 +28,7 @@ RED_SOFT, PAPER = (252, 228, 224), (247, 243, 235)
 
 NOT_SHOWN = (
     "It does not show that a case supports the point it is cited for, or that a quotation is accurate.",
-    "“Good law” means no overruling found in Redline's data. That data tracks Supreme Court decisions that were "
+    "“No overruling found” means none in Redline's data. That data tracks Supreme Court decisions that were "
     "expressly overruled and the cases that rely on them. It does not track reversals or other negative treatment.",
     "Citations listed as not checked are not verified and not accused. A person has to look them up.",
     "The record ID is a hash of the contents, not a signature. The date comes from the computer that made the "

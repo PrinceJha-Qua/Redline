@@ -8,11 +8,13 @@ UNVERIFIABLE  outside Redline's coverage; never called fake
 
 Every verdict comes from a graph query. No language model writes or changes one.
 """
+import json
 import os
 import re
 from functools import lru_cache
+from pathlib import Path
 
-from .citations import COVERED, PARALLEL, comparable, extract, is_caption, names_agree as _agree, name_tokens, NEWER_SERIES, shares_agency, _same_word
+from .citations import COVERED, PARALLEL, comparable, extract, is_caption, names_agree as _agree, name_tokens, NEWER_SERIES, party_missing, shares_agency, without_history, _same_word
 from .reporters import year_outside_series
 from .status import STANDS_ON, status_of
 
@@ -108,6 +110,15 @@ RETURN v.names[i] AS name,
        toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite
 ORDER BY v.starts[i], v.names[i] LIMIT 3
 """
+
+
+COMPANIONS = Path(__file__).resolve().parents[1] / "data" / "companions.json"
+
+
+@lru_cache(maxsize=1)
+def companions():
+    """Supreme Court cases decided in one opinion under another case's name (ingest/companions.py)."""
+    return json.loads(COMPANIONS.read_text(encoding="utf-8")) if COMPANIONS.exists() else {}
 
 
 @lru_cache(maxsize=4)
@@ -347,6 +358,10 @@ def _warnings(cite, case):
             f"which starts at page {case['first_page']}" + (f", and the next case starts at page {limit}." if limit else ".")))
     if cite["year"] and case.get("year") and abs(cite["year"] - case["year"]) > 1:
         out.append(f"Cited as {cite['year']}; decided {case['year']}.")
+    gone = [party_missing(x, _names(case)) for x in _readings(cite) if " v. " in x] if cite.get("name") and not cite.get("short") else []
+    if gone and all(gone):
+        gone = gone[0]
+        out.append(f"The brief names {gone}; the case is {case['name']}. Check that this is the case you mean.")
     return out
 
 
@@ -357,7 +372,13 @@ def _cited(cite):
 def _readings(cite):
     """The ways the brief names the case: the name Redline read, and eyecite's guess at the parties.
     Each is compared on its own, so noise in one cannot hide agreement in the other."""
-    return [x for x in (cite["name"] or cite.get("short_name", ""), cite.get("parties", "")) if x and comparable(x)]
+    out = [y for x in (cite["name"] or cite.get("short_name", ""), cite.get("parties", "")) if x and comparable(y := without_history(x))]
+    # "...to pass FACE, United States v. Wilson": the word before the comma may belong to the sentence
+    for x in list(out):
+        left, v, right = x.partition(" v. ")
+        if v and ", " in left and comparable(tail := left.rsplit(", ", 1)[1] + v + right):
+            out.append(tail)
+    return out
 
 
 def _try_proves_prefixes():
@@ -390,6 +411,9 @@ _GARBLED = re.compile(r"\b(?:denied|allowed|granted|refused|dismissed|aff.d|rev.
                       r"|[Dd]iscussed|[Cc]ited|¶|^\W*\d{4} [A-Z]|\d{4} OK\b|[.!?][”\"’']?\s+(?:See|Id)\b|[a-z]{2}\. [A-Z0-9][^.]*\b\d+\s+[A-Z]")
 
 
+_HISTORY = re.compile(r"\b(?:denied|granted|dismissed|aff.d|rev.d|affirmed|reversed|vacated|remanded|sub nom)\b")
+
+
 def _clean_name(name):
     """The case name alone: no footnote number ("19Rhomer v. State"), word split across lines ("Per- ryman") or parallel
     citation. State cases are cited to two reporters: "State v. Keel, 302 Kan. 560, 357 P.3d 251"."""
@@ -408,6 +432,18 @@ def _same_side(readings, case):
     real = [_sides(x) for x in (case["name"], case.get("title") or "") if x]
     return any(len(a) == len(b) == 2 and (a[0] and a[0] == b[0] or a[1] and a[1] == b[1])
                for a in map(_sides, readings) for b in real)
+
+
+def _one_party(readings, case):
+    """One party is the same, word for word, and says who it is: "Daniels v. Allen" for "Brown v. Allen", "Smith v. Cari,
+    LLC" for "Smith v. Carl, LLC". "United States" and "State" are parties to every other case."""
+    real = [set(name_tokens(side)) for x in (case["name"], case.get("title") or "") for side in re.split(r"\s+v\.?\s+", x)]
+    for x in readings:
+        for side in re.split(r"\s+v\.?\s+", x):
+            words = [w for w in name_tokens(side) if w not in _ANYONE]
+            if words and any(all(any(_same_word(w, r) for r in side_) for w in words) for side_ in real):
+                return True
+    return False
 
 
 def _same_time_and_place(cite, case):
@@ -534,6 +570,11 @@ def verify(store, cite, as_of=None):
     for case in starts:
         if names_agree(cite, _names(case)):
             return _verified(store, cite, case, _warnings(cite, case), as_of=as_of)
+    for case in starts:
+        same = next((n for n in companions().get(case["id"], ()) if readings and names_agree(cite, n)), None)
+        if same:  # "Alberts v. California" on the first page of Roth v. United States
+            return _verified(store, cite, case, _warnings({**cite, "name": "", "parties": ""}, case), as_of=as_of,
+                             note=f"{same} was decided in the same opinion.")
     raw_name = cite["name"] or cite.get("short_name")
     # A name read from the brief itself, not guessed. "In re" captions don't count: the data names those
     # cases by their parties.
@@ -600,6 +641,12 @@ def verify(store, cite, as_of=None):
                                        f"is the same and the other party is not. Check that this is the case you mean.",
                                  reason_code="agency_only")
 
+    for case in starts:
+        if _one_party(_readings(cite), case):
+            return _unverifiable(cite, f"{case['cite']} is {_short(case)}. The brief calls it \"{raw_name}\": one party is the same and "
+                                       f"the other is not. The name may be mistyped, or that of a case decided with it. Check that this "
+                                       f"is the case you mean.", reason_code="name_differs")
+
     # Everything below would call the citation fabricated. Only a page map that agrees with how courts
     # cite this volume can prove that.
     if page in set(volume["cited_starts"] or []):
@@ -633,6 +680,10 @@ def verify(store, cite, as_of=None):
             return _unverifiable(cite, f"Page {page} of {vol} {reporter} is in {_short(near)}. That name and the one in the brief "
                                        f"(\"{raw_name}\") have a party in common but do not match, so Redline cannot tell whether "
                                        f"they are the same case. Check this citation by hand.", reason_code="name_differs")
+    if starts and _HISTORY.search(cite["name"] or ""):
+        return _unverifiable(cite, f"{vol} {reporter} {page} is {_short(starts[0])}. The brief gives it as the later history of another "
+                                   f"citation (\"{raw_name}\"), and a case can change its name on appeal. Check this citation by hand.",
+                             reason_code="name_unclear")
     if _maybe_line_number(cite):
         return _unverifiable(cite, f"The number after \"{vol} {reporter}\" may be a line number of the page the text was copied "
                                    f"from, not a page of the reporter. Check this citation by hand.", reason_code="line_number")

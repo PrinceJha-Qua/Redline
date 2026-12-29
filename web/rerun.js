@@ -6,7 +6,7 @@
   const CHIP = { reproduced: "v-ok", holds: "v-ok", answered: "s-cau", changed: "v-fab", altered: "v-fab" };
   const RAIL = { reproduced: "ok", holds: "ok", answered: "cau", changed: "fab", altered: "fab" };
   const n = (k, one, many) => `${Number(k).toLocaleString("en-US")} ${k === 1 ? one : many}`;
-  const said = (r) => `${esc((r.verdict || "").toLowerCase())}${r.status ? `, ${esc(r.status)}` : ""}`;
+  const said = (r) => `${esc((r.verdict || "").toLowerCase())}${r.status ? `, ${esc(r.status === "good law" ? "no overruling found" : r.status)}` : ""}`;
 
   fetch("api/coverage").then((r) => r.json()).then((c) => {
     if (c.hosted) hint.textContent = "Hosted demo: the files are sent to this demo server, read in memory and not kept. For client documents, run Redline on your own machine.";
