@@ -286,8 +286,9 @@ def _verified(store, cite, case, warnings, note="", as_of=None):
     nodes = [_evidence_case(case, "cited")]
     edges = []
     for o in st["overruled_by"]:
-        nodes.append(_evidence_case({**o, "court": "U.S."}, "overruling"))
-        edges.append({"source": o["id"], "target": case["id"], "type": "OVERRULES"})
+        by = o["id"] or o["cite"]   # an overruling opinion outside the store has only its citation
+        nodes.append(_evidence_case({**o, "id": by}, "overruling"))
+        edges.append({"source": by, "target": case["id"], "type": "OVERRULES"})
     for ch in st["stands_on"]:
         nodes.append(_evidence_case(ch["case"], "overruled"))
         nodes.append(_evidence_case({**ch["overruled_by"], "court": "U.S."}, "overruling"))

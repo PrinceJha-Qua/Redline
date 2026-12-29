@@ -15,7 +15,7 @@
 ![Relate](https://img.shields.io/badge/graph-Relate%20by%20Neo4j-0f7c6b)
 ![cases](https://img.shields.io/badge/cases-6%2C585%2C543-c0392b)
 ![false alarms](https://img.shields.io/badge/false%20alarms-0%20in%2091%2C870-2e7d32)
-![tests](https://img.shields.io/badge/tests-679-555)
+![tests](https://img.shields.io/badge/tests-692-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
 **[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales on Relate](docs/SCALING_RELATE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Proof records](docs/RECORD.md)** · **[Certificates](docs/CERTIFICATE.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)** · **[Relate issue #1163](https://github.com/relatedb/relate/issues/1163)**
@@ -78,6 +78,7 @@ On top of the verdicts:
 - **Verification certificates:** a proof record with a statement to sign and attach, tied to the exact file and data version, with an optional independent timestamp ([how](docs/CERTIFICATE.md)).
 - **Table of authorities:** built from the brief, or checked against it: cases left out, wrong pages, entries never cited, and cases that do not exist. A Word brief comes back with its citations marked and the table in it ([how](docs/TOA.md)).
 - **Repairs:** the real case with the cited name, chosen by the court the brief names when several share it.
+- **Overruled cases from every court:** 14,706 cases, each with the sentence in which a court says so.
 - **Good law as of a filing date:** a 2023 brief citing *Chevron* cited good law.
 - **What if:** overrule a case hypothetically, see who relied on it, then roll it back.
 - **`find_authority`:** real cases for a proposition, in the words of the courts that cited them.
@@ -355,7 +356,7 @@ web/              index.html (landing) · app.html (checker) · rules.html (cour
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · false_alarms_modern.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
                   crosscheck_raw.py · equivalence.py · mutations.py · brief_sweep.py · scale_compare.py · relate_repro/ · results/
-tests/            679 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
+tests/            692 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
 docs/             RECORD · WORD · TOA · SCALING_RELATE · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST · COURT_RULES
 data/             redline-us/ (committed store) · modern/ (page maps since 2020) · reporters_all.json · pagemap_audit.json · overrulings.json · companions.json · court_rules/ (AI rules and the source texts)
 scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh · check_court_rules.py (have the orders changed?)
@@ -367,8 +368,8 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 
 | Suite | What it proves | Command | Result |
 |---|---|---|---|
-| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 679 passed |
-| Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 679 passed |
+| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 692 passed |
+| Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 5 passed |
 | Mutation testing | each of 16 safeguards removed in turn must fail the tests | `python bench/mutations.py` | 16 of 16 caught |
 | False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870 |
 | False alarms, 2020 to now | the same, on the volumes added from CourtListener, with opinions kept out of the data | `python bench/false_alarms_modern.py` | 0 in 35,370 |
@@ -386,7 +387,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 - **Some newer cases are known only from the courts that cite them:** at least 3 separate lawsuits in 2 courts citing the same name at the same page. Those answers say so, and Redline does not hold the opinion.
 - **Not every reporter proves fakes.** In the volumes from 2020 on, 8 do: U.S., F.3d, F.4th, F. Supp. 3d, So. 3d, S.W.3d, Cal. 5th and Cal. App. 5th ([the test](docs/BENCHMARK.md)). In the older volumes of the all-cases store, F. Supp. 2d, A.D., A.D.2d, A.D.3d, S.W.2d and Ga. App. do too. The rest verify and status-check only.
 - **An all-cases store built before December 2026 needs one step to gain the newer volumes:** `make extend EXTEND=data/packs/redline-us-all-hybrid`.
-- **Good law covers the 142 Supreme Court decisions expressly overruled,** and every case that relies on one. Reversals and circuit overrulings are not yet tracked.
+- **Good law is what courts have written down.** Redline knows 14,706 cases, from every court, that a later opinion calls overruled, abrogated or disapproved (2,460 outright, 10,872 in part or on other grounds, 1,374 disapproved), and shows the court's sentence. It read the opinions published up to about 2019, so a newer overruling is missing unless it is the Supreme Court's, and so is one no later opinion mentions. Reversals on appeal are not tracked. "Caution" still follows only the 142 overruled Supreme Court decisions. ([How it is read](docs/DATA.md#overrulings-from-every-court))
 - **The court rule finder is not a complete list.** It holds 61 rules, 59 read at the source on December 27, 2026. Nothing on file does not mean no rule ([what is missing](docs/COURT_RULES.md)).
 - **Redline checks that a citation exists and what it stands on,** not whether the case says what the brief claims.
 

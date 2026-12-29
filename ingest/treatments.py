@@ -1,0 +1,556 @@
+"""Which cases did a later court overrule, abrogate or disapprove? Read from what opinions themselves say.
+
+Judges record it when they cite: "Conley v. Gibson, 355 U.S. 41 (1957), abrogated by Bell Atl. Corp. v. Twombly, 550 U.S.
+544 (2007)". And the overruling court says it outright: "We overrule Griffin v. State, 533 So.2d 444 (Miss. 1988)". This
+script reads every volume of the Caselaw Access Project for both, and keeps a sentence only when
+
+- the case overruled is one Redline verifies, by name, volume and page;
+- the overruling case is named, is not older, and its court could overrule the other (its own court, a higher court
+  of the same State, a circuit over its district courts, the Supreme Court over anyone);
+- at least two opinions say it, when the case is the Supreme Court's, unless the Supreme Court says it itself;
+- it is a statement, not a wish: "should be overruled" and "until we overrule" are left out, and so are dissents that
+  announce an overruling.
+
+"In part" and "on other grounds" are kept apart from an outright overruling, always with the court's words.
+
+    python -m ingest.treatments scan WORK     read every volume (about 90 minutes, resumes where it stopped)
+    python -m ingest.treatments find WORK     take the sentences apart (about 40 minutes on two cores)
+    python -m ingest.treatments tie WORK      check both cases against the store, write data/treatments.json.gz
+
+`tie` needs the store with every reporter: REDLINE_STORE=data/packs/redline-us-all-hybrid. `tie WORK volumes.txt out.json.gz`
+leaves the listed volumes unread, for a test on opinions the data was not built from.
+"""
+import concurrent.futures as cf
+import gzip
+import io
+import json
+import re
+import sys
+import time
+import urllib.request
+import zipfile
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from redline.citations import extract
+
+OUT = Path(__file__).resolve().parents[1] / "data" / "treatments.json.gz"
+CAP = "https://static.case.law"
+LONGEST = 430   # characters of a court's sentence kept
+PER_CASE = 4    # overrulings kept for one case
+
+# Said by a court, checked by hand, and wrong or disputed: (case, the case said to have overruled it).
+MISTAKEN = {
+    ("US:383:301", "US:570:529"),   # South Carolina v. Katzenbach: Shelby County struck a later coverage formula
+    ("US:395:752", "US:564:229"),   # Chimel v. California: Davis v. United States is about the exclusionary rule
+    ("US:395:752", "US:556:332"),   # and Arizona v. Gant applied Chimel; it was Belton that it limited
+    ("US:463:277", "US:501:957"),   # Solem v. Helm: only two justices in Harmelin would have overruled it
+    ("US:443:307", "US:513:298"),   # Jackson v. Virginia: Schlup v. Delo set a different test for a different claim
+    ("US:453:454", "US:564:229"),   # New York v. Belton: limited by Arizona v. Gant, as Davis v. United States recounts
+    ("US:422:332", "US:432:173"),   # Hicks v. Miranda: Mandel v. Bradley explained its rule on summary affirmances
+    ("US:409:205", "US:562:170"),   # Trafficante: Thompson v. North American Stainless declined to extend its dictum
+    ("US:555:122", "US:576:591"),   # Chambers v. United States: Johnson overruled James and Sykes
+}
+
+# ---- scan: the passages that speak of overruling -------------------------------------------------------------------
+_SAYS = re.compile(r"[Oo]verrul|OVERRUL|[Aa]brogat|ABROGAT|[Dd]isapprov|[Ss]uperseded by|no longer good law")
+_WORDS = (b"verrul", b"VERRUL", b"brogat", b"BROGAT", b"isapprov", b"uperseded by", b"o longer good law")
+_CITE = re.compile(r"\b\d{1,4} [A-Z][A-Za-z0-9.' ]{0,24}?\.?,? ?\d{1,5}\b")
+
+
+def _get(url):
+    for wait in (1, 2, 4, 8, None):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "redline"}), timeout=120) as r:
+                return r.read()
+        except OSError:
+            if wait is None:
+                raise
+            time.sleep(wait)
+
+
+def passages(text):
+    """The stretches of an opinion around each word of overruling that also hold a citation."""
+    spans = []
+    for m in _SAYS.finditer(text):
+        a, b = max(0, m.start() - 450), min(len(text), m.end() + 350)
+        if spans and a <= spans[-1][1]:
+            spans[-1][1] = b
+        else:
+            spans.append([a, b])
+    return [text[a:b] for a, b in spans if _CITE.search(text[a:b])]
+
+
+def _scan_one(job):
+    slug, folder, out = job
+    book, keep = zipfile.ZipFile(io.BytesIO(_get(f"{CAP}/{slug}/{folder}.zip"))), []
+    for name in book.namelist():
+        if not re.search(r"(?:^|/)json/[^/]+\.json$", name):
+            continue
+        raw = book.read(name)
+        if not any(w in raw for w in _WORDS):
+            continue
+        case = json.loads(raw)
+        said = [[o.get("type"), p] for o in (case.get("casebody") or {}).get("opinions") or []
+                for p in passages(" ".join((o.get("text") or "").split()))]
+        if said:
+            keep.append({"id": case.get("id"), "name": case.get("name_abbreviation"), "date": case.get("decision_date"),
+                         "cites": [c["cite"] for c in case.get("citations", [])],
+                         "court": (case.get("court") or {}).get("name_abbreviation"),
+                         "at": f"{slug}~{folder}~{Path(name).stem}", "p": said})
+    tmp = out.with_suffix(".tmp")
+    tmp.write_bytes(gzip.compress(json.dumps(keep, ensure_ascii=False).encode(), 5))
+    tmp.rename(out)
+
+
+def _all(jobs, work, workers):
+    failed = []
+    with cf.ProcessPoolExecutor(workers) as pool:
+        for n, (job, run) in enumerate([(j, pool.submit(work, j)) for j in jobs], 1):
+            try:
+                run.result()
+            except Exception as e:  # noqa: BLE001 - one bad volume must not stop the other 40,000
+                failed.append(f"{job[:2]}: {e}")
+            if n % 1000 == 0:
+                print(n, "of", len(jobs), flush=True)
+    print(f"{len(jobs) - len(failed)} done, {len(failed)} failed", *failed[:5], sep="\n  ")
+
+
+def scan(work):
+    raw = work / "raw"
+    raw.mkdir(parents=True, exist_ok=True)
+    volumes = {(v["reporter_slug"], v["volume_folder"]) for v in json.loads(_get(f"{CAP}/VolumesMetadata.json"))
+               if v.get("reporter_slug") and v.get("volume_folder")}
+    jobs = [(s, f, raw / f"{s}~{f}.gz") for s, f in sorted(volumes)]
+    _all([j for j in jobs if not j[2].exists()], _scan_one, 4)
+
+
+# ---- find: who overruled whom, sentence by sentence ----------------------------------------------------------------
+_VERB = r"overruled|abrogated|disapproved(?: of)?"
+_GROUND = (r"(?:on|as to) (?:an)?(?:other|different|unrelated|separate|alternative|alternate) (?:grounds?|points?|issues?|matters?)"
+           r"|on (?:grounds?|points?|issues?) not (?:relevant|pertinent|at issue|material)(?: here| to this case)?")
+# After a citation: "overruled in part on other grounds by". "In 'part" and "in pari" are how a scan can read "in part".
+_HISTORY = re.compile(
+    rf"\b(?P<neg>not |never )?(?P<verb>{_VERB})"
+    rf"(?P<q>(?:,? (?:in [’'‘]?(?:part|pari|fart)|in (?:relevant|pertinent) part|{_GROUND}|sub silentio|sub nom\.|implicitly|effectively|expressly))*)"
+    r",? ?(?P<how>(?:as )?(?:stated|recognized|noted|explained|discussed) (?:in|by)|by|in)\b"
+    r"(?P<q2> [’'‘]?(?:part|pari|fart)\b[^A-Z(]{0,60}?(?:by|in)?)?", re.I)
+# What may stand between a citation and "overruled by": parallel pages, parentheses, "cert. denied", earlier history.
+_FILL = re.compile(
+    r"\([^()]*(?:\([^()]*\)[^()]*)*\)|\[[^\]]*\]|\b(?:n|nn|at|and|cert|denied|per curiam|en banc|supra|expressly|implicitly|"
+    r"partially|impliedly|effectively|p|pp|fn|footnote|dictum|overruled|abrogated|in part|on other grounds|hereinafter|rev|ed|"
+    r"Ct|App|partly|dism|ref)\b\.?|[\d\s.,*¶§–—\-:&'’]")
+_NOW = r"now|hereby|therefore|thus|expressly|specifically|accordingly|also|explicitly|today|likewise"
+_WE = re.compile(rf"\b[Ww]e(?:,? (?:{_NOW}|must|do|further|similarly|consequently|and do|here)\b,?)* "
+                 r"(?P<verb>overrule|abrogate|disapprove(?: of)?)\b")
+_IS = re.compile(rf"^(?P<gap>[^;“\"]{{0,90}}?)\b(?P<be>is|are|was|were|must be)(?: (?:{_NOW}))* "
+                 r"(?P<verb>overruled|abrogated|disapproved)\b(?P<rest>[^.;]{0,160})")
+_TOLD = re.compile(r"\b(?:is|are|was|were|be)\b[^.;]{0,40}(?:overruled|abrogated|disapproved)")
+# Between "we overrule" and the case, only words like these: "our prior decision in".
+_GAP = re.compile(
+    r"^[\s,(\[]*(?:(?:the|our|this|that|both|its|own|parts?|portion|of|in|those|these|courts?|court[’']s|Courts?|Court[’']s|"
+    r"Appeals?|Appellate|District|Circuit|Division|Department|prior|earlier|previous|previously|decisions?|holdings?|opinions?|"
+    r"cases?|precedent|language|dicta|dictum|statement|reasoning|rule|standard|test|syllabus|point|paragraph|announced|"
+    r"established|articulated|expressed|adopted|set forth|stated|made|as|to|the extent|panel|contrary|such|First|Second|Third|"
+    r"Fourth|Fifth|Sixth|decided|made in|from|v|\d+|expressly|explicitly|on|and)\b[\s,.’'()\[\]“\"-]*)*$")
+# "Until we overrule", "the State asks that we overrule": nothing has been overruled yet.
+_NOT_YET = re.compile(
+    r"\b(?:unless|until|if|whether|ask(?:s|ed|ing)?|urg(?:e|es|ed|ing)|suggest(?:s|ed)?|request(?:s|ed)?|that|before|when|should|"
+    r"requires?|would|not|never|nor|argues?|contends?|invit\w+|propos\w+|cannot|could|might|may|lest|were)\b[^.;]{0,25}$", re.I)
+_DOUBT = re.compile(r"\b(?:whether|if|that|unless|until|think|believe)\b[^.;]{0,30}$", re.I)
+_PART = re.compile(r"to the extent|insofar|in so far|so far as|in ?part|only as|inconsistent with|in conflict|contrary to|"
+                   r"on (?:this|that) (?:point|issue)", re.I)
+_EARLIER = re.compile(r",\s*\d+\s+[A-Z][\w.' ]*\s\d+")   # a "name" that is still an earlier citation
+_KEEP = ("also", "text", "volume", "reporter", "page", "page_text", "pin", "year", "court", "name", "short_name", "short",
+         "parties", "span")
+
+
+def _slim(cite):
+    return {k: cite.get(k) for k in _KEEP}
+
+
+def _only_filler(text):
+    return not _FILL.sub("", text).strip()
+
+
+def _start(text, name, at):
+    """Where a citation's name begins, given where its volume number does."""
+    i = text.rfind(name[:15], 0, at)
+    return i if i >= 0 and at - i < 200 else at
+
+
+class _Passage:
+    def __init__(self, text):
+        self.text = text
+        self.cites = [c for c in extract(text) if c["volume"] and c["page"]]
+        self.full = [c for c in self.cites if not c.get("short")]
+
+    def group(self, j):
+        """The citation that ends at `j` with its parallels before it: "270 Kan. 804, 19 P.3d 80" is one case."""
+        k = j
+        while k > 0 and (not self.full[k]["name"] or _EARLIER.search(self.full[k]["name"])) and _only_filler(
+                self.text[self.full[k - 1]["span"][1]:self.full[k]["span"][0]]):
+            k -= 1
+        return self.full[k:j + 1] if self.full[k]["name"] else []
+
+    def next_case(self, at):
+        """The case named right after `at`, with its parallels; None when a sentence ends in between."""
+        after = [c for c in self.cites if c["span"][0] >= at]
+        if not after:
+            return None
+        first = after[0]
+        gap = self.text[at:first["span"][0]]
+        named = gap.find((first["name"] or "#")[:12])
+        if len(gap) > 200 or re.search(r"[a-z]{3}[.;] ", gap[:named] if named >= 0 else gap):
+            return None
+        if first.get("short"):
+            return first
+        run = [first]
+        for c in after[1:4]:
+            another = c["name"] and c["name"] != first["name"] and not _EARLIER.search(c["name"])
+            if c.get("short") or another or not _only_filler(self.text[run[-1]["span"][1]:c["span"][0]]):
+                break
+            run.append(c)
+        return {**first, "also": [_slim(c) for c in run[1:]]}
+
+    def histories(self):
+        """X, 1 F.3d 2 (5th Cir. 1993), overruled on other grounds by Y, 3 F.3d 4 (5th Cir. 1994)"""
+        t = self.text
+        for m in _HISTORY.finditer(t):
+            before = [c for c in self.full if c["span"][1] <= m.start()]
+            if m["neg"] or not before or not _only_filler(t[before[-1]["span"][1]:m.start()]):
+                continue
+            of = self.group(len(before) - 1)
+            if not of:
+                continue
+            by = self.next_case(m.end())
+            end = by["span"][1] if by else m.end() + 90
+            close = t.find(")", end) + 1
+            yield {"form": "history", "verb": m["verb"].lower(), "how": m["how"].lower(), "of": of, "by": by,
+                   "q": ((m["q"] or "") + (m["q2"] or "")).strip(" ,").lower(), "bytext": t[m.end():end],
+                   "said": t[_start(t, of[0]["name"], of[0]["span"][0]):close if by and 0 < close - end < 61 else end]}
+
+    def announced(self):
+        """We overrule our decision in X, 1 F.3d 2 (5th Cir. 1993), to the extent it holds otherwise."""
+        t = self.text
+        for m in _WE.finditer(t):
+            c = next((c for c in self.full if c["span"][0] >= m.end()), None)
+            if not c or not c["name"]:
+                continue
+            i = t.rfind(c["name"][:12], m.end(), c["span"][0])
+            if not 0 <= i - m.end() <= 110 or not _GAP.match(t[m.end():i]) \
+                    or _NOT_YET.search(t[max(0, m.start() - 60):m.start()]):
+                continue
+            stop = re.search(r"(?:[a-z]{2}|[\])])\.(?= [A-Z]|$)", t[c["span"][1]:])
+            end = c["span"][1] + (stop.end() if stop else 80)
+            part = _PART.search(t[m.start():end]) or re.search(r"(?:to the extent|insofar)[^.;]*$", t[max(0, m.start() - 160):m.start()],
+                                                                re.I)
+            if "must" in m.group(0) and re.search(r"\bif\b|\bin order\b|\bbefore\b", t[m.end():end]):
+                continue   # "we must overrule Bailies v. Des Moines if they are to prevail"
+            yield {"form": "we", "verb": m["verb"].lower(), "q": "in part" if part else "", "how": "here", "of": [c], "by": None,
+                   "said": t[self._sentence(m.start()):end]}
+
+    def _sentence(self, at):
+        """Where the sentence around `at` begins, when it begins close by."""
+        start = [m.end() for m in re.finditer(r"[a-z)\]”]\.[”\"]? (?=[A-Z])", self.text[max(0, at - 160):at])]
+        return max(0, at - 160) + start[-1] if start else at
+
+    def declared(self):
+        """X, 1 F.3d 2 (5th Cir. 1993), is overruled. / was overruled by Y, 3 F.3d 4."""
+        t = self.text
+        for j, c in enumerate(self.full):
+            end = c["span"][1]
+            m = _IS.match(t[end:self.full[j + 1]["span"][0] if j + 1 < len(self.full) else len(t)])
+            if not m or not _only_filler(m["gap"]):
+                continue
+            of = self.group(j)
+            if not of:
+                continue
+            start = _start(t, of[0]["name"], of[0]["span"][0])
+            if _DOUBT.search(t[max(0, start - 60):start]):
+                continue
+            ground = re.search(_GROUND + r"|on (?:precisely )?th(?:ese|is) grounds?", m["rest"], re.I)
+            q = " ".join(x for x in ("in part" if _PART.search(m["rest"]) else "", ground.group(0) if ground else "") if x)
+            another = re.search(r"\b(?:by|in)\b", m["rest"])
+            by, stop = None, end + m.end() + 1
+            if another:
+                by = self.next_case(end + m.start("rest") + another.end())
+                if by and not by["name"]:
+                    by = None
+                if by:
+                    stop = max(stop, by["span"][1] + 25)
+            elsewhere = m["be"] in ("was", "were") or another and not _PART.search(m["rest"][:another.start()])
+            yield {"form": "is", "verb": m["verb"].lower(), "q": q, "how": "by" if by else "then" if elsewhere else "here",
+                   "of": of, "by": by, "said": t[start:stop]}
+
+
+def finds(opinion):
+    """Every statement in one opinion's passages that a case was overruled, abrogated or disapproved."""
+    for kind, text in opinion["p"]:
+        if not (_HISTORY.search(text) or _WE.search(text) or _TOLD.search(text)):
+            continue   # reading the citations is the slow part
+        p = _Passage(text)
+        told = list(p.histories())
+        if not re.search(r"dissent|concur|counsel", kind or "", re.I):
+            told += list(p.announced()) + list(p.declared())
+        for f in told:
+            yield {**f, "of": [_slim(c) for c in f["of"]], "by": f["by"] and _slim(f["by"]), "type": kind,
+                   "src": [opinion["at"], opinion["name"], opinion["cites"], opinion["court"], opinion["date"]]}
+
+
+def _find_one(job):
+    raw, _, out = job
+    tmp = out.with_suffix(".tmp")
+    tmp.write_text(json.dumps([f for o in json.loads(gzip.decompress(raw.read_bytes())) for f in finds(o)],
+                              ensure_ascii=False), encoding="utf-8")
+    tmp.rename(out)
+
+
+def find(work):
+    (work / "found").mkdir(exist_ok=True)
+    jobs = [(f, "", work / "found" / (f.name[:-3] + ".json")) for f in sorted((work / "raw").glob("*.gz"))]
+    _all([j for j in jobs if not j[2].exists()], _find_one, 2)
+
+
+# ---- tie: both cases checked, one row per overruling ---------------------------------------------------------------
+_STATE = re.compile(
+    r"^(?:Tex|Cal|N\.Y|Fla|Ill|Ohio|Pa|Mich|N\.J|Ga|Va|N\.C|Mass|Wash|Ind|Mo|Tenn|Wis|Md|Minn|Colo|Ala|S\.C|La|Ky|Or|Okla|Conn|"
+    r"Iowa|Miss|Ark|Kan|Utah|Nev|N\.M|W\. ?Va|Neb|Idaho|Haw|Me|N\.H|R\.I|Mont|Del|S\.D|N\.D|Alaska|Vt|Wyo|Ariz|D\.C|P\.R|Guam)\b")
+_TRIAL = re.compile(r"[NSEWMC]\.D\. ?[A-Z]|^D\. ?[A-Z]|Bankr|B\.A\.P|Fed\. Cl|Cl\. Ct|Int'l|C\.I\.T|T\.C|Tax|D\.C")
+_FEDERAL = re.compile(r"Cir\.|[NSEWMC]\.D\. ?[A-Z]|^D\. ?(?!C\.$)[A-Z]|Bankr|Fed\. Cl|T\.C")
+_UNDER_FED_CIR = re.compile(r"Ct\. Cl|C\.C\.P\.A|CCPA|Vet\.|Fed\. Cl|Cl\. Ct|C\.I\.T|[NSEWMC]\.D|^D\. ")
+_MONTH = re.compile(r"(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)\w*\.? *\d*.*$")
+_BY_LAW = re.compile(r"statute|recogni[sz]ed|stated in|noted in|superseded|\bact\b|amend|legislat|constitutional")
+
+
+def _court(name):
+    name = _MONTH.sub("", name or "").strip().replace("2nd", "2d").replace("3rd", "3d")
+    return re.sub(r"(?<=\w)\.(?=[A-Z][a-z])", ". ", name).strip(" ,")
+
+
+def _state(court):
+    m = not _FEDERAL.search(court) and _STATE.match(court)   # "N.D. Cal." is not North Dakota
+    return re.sub(r"\W", "", m.group(0)) if m else None
+
+
+def _rank(court, year):
+    """2 for a State's highest court, 1 for the court of appeals below it, 0 for a trial court."""
+    if not re.search(r"[A-Za-z]", _STATE.sub("", court)):
+        return 2
+    if re.search(r"Err", court) or re.match(r"(?:Tex|Okla)\. Crim", court) or (court == "Ky. Ct. App." and year < 1976):
+        return 2
+    return 1 if re.search(r"App|Super|Commw|Gen\. Term", court) and not re.search(r"^Del\.", court) else 0
+
+
+def could_overrule(by, of):
+    """Could the court of `by` overrule the court of `of`? None when a court is not known."""
+    b, o = _court(by["court"]), _court(of["court"])
+    if b == "U.S." or (by["id"] or "").startswith("US:"):
+        return True
+    if o == "U.S." or of["id"].startswith("US:"):
+        return False
+    if not b or not o:
+        return None
+    if b == o:
+        return True
+    if _FEDERAL.search(b):
+        if b == "11th Cir." and o == "5th Cir.":   # Bonner v. City of Prichard: the old Fifth Circuit's cases bind it
+            return of["year"] <= 1981
+        if b == "Fed. Cir.":
+            return bool(_UNDER_FED_CIR.search(o))
+        return "Cir." in b and (o.startswith("B.A.P") or "Cir." not in o and bool(_TRIAL.search(o)))
+    if not _state(b) or not _state(o):
+        # A State's highest court on its own law, read earlier by a federal court.
+        if not _state(b):
+            return None
+        return "Cty." in o or _rank(b, by["year"]) == 2 and bool("Cir." in o or _TRIAL.search(o))
+    return _state(b) == _state(o) and _rank(b, by["year"]) >= _rank(o, of["year"])
+
+
+def _between(f):
+    """The words from "overruled by" to the overruling case's name."""
+    if not f["by"] or not f.get("bytext"):
+        return ""
+    return f["bytext"][:max(0, f["bytext"].find((f["by"]["name"] or "#")[:12]))].lower()
+
+
+def kind_of(f):
+    """(verb, "" for outright | "part" | "other" for on other grounds)"""
+    verb = next(v for v in ("disapproved", "abrogated", "overruled") if f["verb"][:6] == v[:6])
+    q, more = f["q"], _between(f)
+    if re.search(r"(?:other|different|unrelated).*ground", more):
+        q += " on other grounds"
+    elif re.search(r"\bpar[ti]\b|to the extent", more):
+        q += " part"
+    if re.search(r"ground|point|issue|matter", q):
+        return verb, "other"
+    return verb, "part" if re.search(r"part|pari|fart", q) else ""
+
+
+def only_recognised(f):
+    """ "Abrogated by statute, as recognized in Z": Z reports it, Z did not do it."""
+    return bool(re.match(r"as |stated|recog|noted|expl|disc", f["how"]) or _BY_LAW.search(_between(f)))
+
+
+def _key(c):
+    return json.dumps([c["text"], c["name"], c["year"], c["court"]])
+
+
+def _itself(f):
+    """The opinion a statement stands in, as citations to look up."""
+    _, name, cites, _, date = f["src"]
+    return [{**found[0], "court": ""} for c in cites[:3] if (found := [
+        x for x in extract(f"{name}, {c} ({date[:4]})") if x["page"]])]
+
+
+class _Lookup:
+    """Citations checked against the store, once each."""
+
+    def __init__(self, path):
+        from redline.store import Store
+        self.path, self.store = path, Store()
+        self.seen = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+    def __call__(self, cite):
+        from redline.verify import verify
+        if cite["reporter"] in ("WL", "LEXIS"):
+            return None
+        if cite.get("short"):
+            return self.short(cite)
+        key = _key(cite)
+        if key not in self.seen:
+            v = verify(self.store, dict(cite))
+            self.seen[key] = [v["verdict"], v.get("case") and {k: v["case"][k] for k in ("id", "name", "cite", "court", "year")}]
+        verdict, case = self.seen[key]
+        return case if verdict == "VERIFIED" else None
+
+    def short(self, cite):
+        """ "Killinger, 542 F.3d at 784": the case of that name in the volume, when page 784 is in it and no other fits."""
+        from redline.verify import _named_in_volume_pages, page_map, reporter_prefixes
+        word, prefix = (cite["short_name"] or "").lower().strip(), reporter_prefixes(self.store).get(cite["reporter"])
+        if not cite["pin"] or len(word) < 4 or not prefix or not isinstance(cite["volume"], int):
+            return None
+        key = f"{prefix}:{cite['volume']}"
+        at = f"{key} at {cite['pin']} {word}"
+        if at not in self.seen:
+            fits = {c["cite"] for c in _named_in_volume_pages(self.store, key, word)
+                    if c["first_page"] <= cite["pin"] <= (c["last_page"] or 0)}
+            case = next((c for c in page_map(self.store, key, cite["pin"])["on"] if c["cite"] in fits), None) if len(fits) == 1 else None
+            self.seen[at] = ["VERIFIED", {k: case[k] for k in ("id", "name", "cite", "court", "year")}] if case else ["", None]
+        return self.seen[at][1]
+
+    def first(self, cites):
+        return next((case for c in cites if (case := self(c))), None)
+
+    def save(self):
+        self.path.write_text(json.dumps(self.seen, ensure_ascii=False), encoding="utf-8")
+
+
+def _overruler(f, look):
+    """The case that did the overruling; without an id when it is newer than the store or outside it."""
+    if f["how"] == "here":
+        return look.first(_itself(f)) or {"id": None, "name": f["src"][1], "cite": (f["src"][2] or [""])[0], "court": "",
+                                          "year": int(f["src"][4][:4])}
+    b = f["by"]
+    if not b:
+        return None
+    also = b.get("also") or []
+    case = look.first([b] + [{**c, "name": c["name"] or b["name"]} for c in also] + also)
+    if case:
+        return case
+    year = b["year"] or next((c["year"] for c in also if c["year"]), None)
+    if not year and re.fullmatch(r"(?:19|20)\d\d", str(b["volume"])):   # 2014 CO 67
+        year = int(b["volume"])
+    if b.get("short") or not b["name"] or not year or len(b["name"]) > 90 or look.seen.get(_key(b), [""])[0] == "FABRICATED" \
+            or _EARLIER.search(b["name"]) or re.search(r",? \d+ \d*$", b["name"]) \
+            or not re.search(r" v\. |In re|Ex parte|Matter of|State|Estate", b["name"]):
+        return None
+    name = re.sub(r",?\s*[—–-]+\s*U\. ?S\.?.*$", "", b["name"])   # "Jones v. Bock, — U.S. —" before a page was printed
+    court = "U.S." if b["reporter"] in ("U.S.", "S. Ct.", "S.Ct.", "L. Ed.", "L.Ed.", "L. Ed. 2d", "L.Ed.2d") else b["court"]
+    return {"id": None, "name": name, "cite": b["text"], "court": court, "year": year}
+
+
+def shorten(said):
+    said = re.sub(r"\s+([,.;)])", r"\1", " ".join(said.split()))
+    if len(said) <= LONGEST:
+        return said
+    words = list(_SAYS.finditer(said))
+    at = next((m.start() for m in reversed(words) if m.start() < len(said) - 20), 0)
+    return said[:90].rsplit(" ", 1)[0] + " … " + said[max(90, at - 60):at + 240].split(" ", 1)[-1]
+
+
+def row(statements):
+    """One overruling from all the opinions that state it: how most of them put it, and one of their sentences.
+    The overruling court's own announcement, when it was read, decides."""
+    own = [s for s in statements if s["here"]]
+    opinions = {s["src"][0]: s for s in statements}
+    kinds = Counter(s["kind"] for s in opinions.values())
+    verbs = Counter(s["verb"] for s in opinions.values())
+    if own:
+        verb, kind = own[0]["verb"], own[0]["kind"]
+    else:
+        verb = max((v for v in verbs if v != "disapproved" or len(verbs) == 1), key=verbs.get)
+        kind = "" if kinds[""] * 2 >= len(opinions) else "part" if kinds["part"] >= kinds["other"] else "other"
+    fit = [s for s in own or statements if (s["verb"], s["kind"]) == (verb, kind)] \
+        or [s for s in statements if s["kind"] == kind] or statements
+    best = min(fit, key=lambda s: (abs(len(s["said"]) - 160) > 150, -int(s["src"][4][:3]), abs(len(s["said"]) - 160), s["src"][0]))
+    by, (_, name, cites, _, date) = best["by"], best["src"]
+    return [by["id"], by["name"], by["cite"], by["year"], by["court"], verb, kind, len(opinions), shorten(best["said"]),
+            name, (cites or [""])[0], int(date[:4])]
+
+
+def gather(statements, look):
+    """{overruled case id: rows}, and why the other statements were left out."""
+    cases, why = defaultdict(lambda: defaultdict(list)), Counter()
+    for f in statements:
+        of = look.first(f["of"])
+        if not of:
+            why["the overruled case is not verified"] += 1
+            continue
+        if only_recognised(f):
+            why["only reports a change made elsewhere"] += 1
+            continue
+        by = _overruler(f, look)
+        if not by:
+            why["the overruling case is not clear"] += 1
+        elif by["id"] == of["id"]:
+            why["both are the same case"] += 1
+        elif not of["year"] <= by["year"] <= int(f["src"][4][:4]) + 1:
+            why["the years do not fit"] += 1
+        elif could_overrule(by, of) is False:
+            why["that court could not overrule it"] += 1
+        elif (of["id"], by["id"]) in MISTAKEN:
+            why["checked by hand and wrong"] += 1
+        else:
+            verb, kind = kind_of(f)
+            cases[of["id"]][by["id"] or by["cite"]].append(
+                {"by": by, "verb": verb, "kind": kind, "here": f["how"] == "here", "said": f["said"], "src": f["src"]})
+            why["kept"] += 1
+    out = {}
+    for case_id, overrulings in sorted(cases.items()):
+        if case_id.startswith("US:"):   # one court's slip about a Supreme Court case would reach thousands of briefs
+            overrulings = {k: s for k, s in overrulings.items()
+                           if len({x["src"][0] for x in s}) > 1 or s[0]["src"][3] == "U.S."}
+            if not overrulings:
+                why["one opinion alone on a Supreme Court case"] += 1
+                continue
+        rows = [row(s) for s in overrulings.values()]
+        out[case_id] = sorted(rows, key=lambda r: (r[5] == "disapproved", bool(r[6]), -r[7], r[2]))[:PER_CASE]
+    return out, why
+
+
+def tie(work, without=None, out_file=OUT):
+    """`without`: a file of volumes ("f3d~543", one a line) to leave unread, to test on opinions the data was not built from."""
+    held_out = set(Path(without).read_text().split()) if without else set()
+    look = _Lookup(work / "seen.json")
+    files = [p for p in sorted((work / "found").glob("*.json")) if p.stem not in held_out]
+    out, why = gather((f for p in files for f in json.loads(p.read_text(encoding="utf-8"))), look)
+    look.save()
+    Path(out_file).write_bytes(gzip.compress(json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0))
+    print(f"{len(out):,} cases from {len(files):,} volumes, {Path(out_file).stat().st_size >> 10:,} KB")
+    print(Counter((rows[0][5], rows[0][6]) for rows in out.values()).most_common())
+    print(why.most_common())
+
+
+if __name__ == "__main__":
+    {"scan": scan, "find": find, "tie": tie}[sys.argv[1]](Path(sys.argv[2]), *sys.argv[3:])

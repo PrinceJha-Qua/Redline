@@ -17,6 +17,7 @@ from docx.oxml.ns import qn
 from lxml import etree
 
 from . import quotes, service
+from .status import in_words
 
 _XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 _AUTHOR = "Redline"
@@ -65,10 +66,7 @@ def _comment_text(c: dict) -> str | None:
     warnings = list(c.get("warnings") or [])
     if status in ("overruled", "overruled in part"):
         ov = (c.get("overruled_by") or [None])[0]
-        body = (
-            f"Overruled by {ov['name']}, {ov['cite']} ({ov['year']})."
-            if ov else c["reason"]
-        )
+        body = in_words(ov) if ov else c["reason"]
         if warnings:
             body += " " + " ".join(warnings)
         return f"Redline: VERIFIED ({status}). {body}"
