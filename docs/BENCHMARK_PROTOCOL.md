@@ -145,3 +145,5 @@ A missed mark is published as missed.
 - **2026-12-29, after the second run:** Track 1b was written down, before Redline had been run on any of it. Tracks 1b, 3, 4 and
   5 use the newest engine, `77e3851`. In Track 4, "cert. denied, 453 U.S. 922, overruled by" speaks of the case before the
   page of orders, so ten such pages were left out.
+- **2026-12-29, one volume into Track 3, before any result was read:** a volume takes minutes, not seconds, so the run is
+  cut to the first 40 volumes of the draw (which is in random order) instead of 240.
