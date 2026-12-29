@@ -5,6 +5,11 @@ import sys
 
 COLOURS = {"VERIFIED": "\033[32m", "FABRICATED": "\033[31m", "UNVERIFIABLE": "\033[33m"}
 STATUS = {"overruled": "\033[31m", "overruled in part": "\033[31m", "caution": "\033[33m", "good law": "\033[32m"}
+
+
+def _said(status):
+    """How a status reads to a person. The data cannot promise more than "no overruling found"."""
+    return "no overruling found" if status == "good law" else status or ""
 RESET = "\033[0m"
 QUOTES = {"MATCHES": "\033[32m", "ALTERED": "\033[31m", "WRONG_CASE": "\033[31m", "NOT_FOUND": "\033[31m", "NOT_CHECKED": "\033[33m"}
 
@@ -82,7 +87,7 @@ def cmd_check(args):
     on = sys.stdout.isatty() and not args.no_colour
     for c in result["citations"]:
         verdict = _paint(f"{c['verdict']:<12}", COLOURS.get(c["verdict"]), on)
-        status = _paint(f"{(c['status'] or ''):<17}", STATUS.get(c["status"]), on)
+        status = _paint(f"{_said(c['status']):<19}", STATUS.get(c["status"]), on)
         print(f"{verdict} {status} {c['text']}")
         print(f"             {c['reason']}")
         for w in c["warnings"]:
@@ -341,7 +346,7 @@ def cmd_rerun(args):
     on = sys.stdout.isatty() and not args.no_colour
     for c in r["citations"]:
         name = f"{c['name']}, " if c["name"] else ""
-        verdict = " ".join(x for x in (c["verdict"], f"({c['status']})" if c["status"] else "") if x)
+        verdict = " ".join(x for x in (c["verdict"], f"({_said(c['status'])})" if c["status"] else "") if x)
         print(f"{_paint(format(c['result'], '<11'), RERUN[c['result']], on)} {name}{c['text']}  {verdict}")
         if c["also_read_as"]:
             print(f"            the parties were also read as: {c['also_read_as']}")

@@ -1,6 +1,8 @@
 """Input as people really send it. Each case here once made Redline skip a citation without a word, crash, or call a
 real case fabricated."""
 import io
+import zipfile
+from pathlib import Path
 
 import docx
 import pytest
@@ -72,6 +74,11 @@ def test_a_page_break_after_at_does_not_lend_the_next_line_s_number():
 def test_names_in_a_table_of_authorities_leave_out_the_page_numbers_above_them():
     text = "Cases\n\nBauer v. Becerra,\n858 F.3d 1216 (9th Cir. 2017) ......... 5, 6\nFyock v. Sunnyvale,\n779 F.3d 991 (9th Cir. 2015) ..... 7"
     assert [c["name"] for c in extract(text)] == ["Bauer v. Becerra", "Fyock v. Sunnyvale"]
+
+
+def test_a_citation_that_runs_into_the_next_name():
+    text = "J.D. v. Azar, 925 F.3d 1291 Ashcroft v. Iqbal, 556 U.S. 662 (2009)."
+    assert [c["name"] for c in extract(text)] == ["J.D. v. Azar", "Ashcroft v. Iqbal"]
 
 
 def test_invisible_characters_do_not_split_the_words_of_a_quotation():
@@ -221,3 +228,26 @@ def test_what_if_reads_a_word_brief(tmp_path, capsys):
     with pytest.raises(SystemExit) as stop:
         cli.main(["what-if", "US:467:837", "--brief", str(tmp_path / "b.docx")])
     assert stop.value.code == 0 and "brief:" in capsys.readouterr().out
+
+
+# ---- what the pages say -------------------------------------------------------------------------------
+
+def test_no_page_promises_that_a_case_is_good_law():
+    """The data knows expressly overruled Supreme Court decisions, not every reversal: "good law" would say too much."""
+    root = Path(__file__).parents[1]
+    for page in ("web/app.html", "web/extension.html", "extension/README.md"):
+        assert "good law" not in (root / page).read_text(encoding="utf-8").lower(), page
+
+
+def test_the_command_line_says_no_overruling_found(tmp_path, capsys):
+    (tmp_path / "a.txt").write_text(REAL.replace("1291 (D.C. Cir. 2019)", "1291") + " Ashcroft v. Iqbal, 556 U.S. 662 (2009).")
+    with pytest.raises(SystemExit):
+        cli.main(["check", str(tmp_path / "a.txt")])
+    assert "no overruling found" in capsys.readouterr().out
+
+
+def test_the_extension_to_download_is_the_one_in_the_repository():
+    root = Path(__file__).parents[1]
+    with zipfile.ZipFile(root / "web/redline-lens.zip") as z:
+        for name in z.namelist():
+            assert z.read(name) == (root / "extension" / name).read_bytes(), f"{name}: run scripts/pack_extension.sh and copy the zip to web/"

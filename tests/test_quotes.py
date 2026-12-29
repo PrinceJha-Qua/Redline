@@ -29,6 +29,8 @@ def one(text):
     "[t]hreadbare recitals of the elements of a cause of action . . . do not suffice",
     "Threadbare recitals of [each element], supported by mere conclusory statements, do not suffice",
     "threadbare recital[s] of the elements of a cause of action, supported by mere conclusory\nstatements, do not suffice",
+    "\u0e60readbare recitals of the elements of a cause of action, supported by mere conclusory statements, do not suffice",  # a PDF that lost its joined "Th"
+    "Threadbare recital[ ] elements of a cause of action, supported by mere conclusory statements, do not suffice",
 ])
 def test_words_in_the_opinion_match(quote):
     q = one(f"The rule is settled. “{quote}” {IQBAL}, 678 (2009).")
@@ -46,6 +48,11 @@ def test_an_unmarked_change_is_altered(quote, brief, opinion):
     assert q["verdict"] == "ALTERED"
     assert [(d["brief"], d["opinion"]) for d in q["differences"]] == [(brief, opinion)]
     assert "do not suffice" in q["passage"]
+
+
+def test_a_short_phrase_after_a_citation_is_not_called_altered():
+    q = one(f"See {IQBAL}, 678 (2009). But here the filing differs from \u201cclaims of a cause of action.\u201d")
+    assert q["verdict"] == "NOT_CHECKED"
 
 
 def test_words_from_another_cited_case():

@@ -261,9 +261,14 @@ _GAP = re.compile(r"(?:\.\s*){3,}|…|(?:\*\s*){3,}")
 _NOTE = re.compile(r"[(\[](?:internal |some |second |first )?(?:citations?|quotation marks?|quotations?|footnotes?|emphasis|sic|cleaned up)\b[^)\]]*[)\]]", re.I)
 
 
+_LOST = re.compile(r"(?<=[A-Za-z])[^\x00-\u02ff]{1,2}(?=[A-Za-z])|(?<![^\W_])[^\x00-\u02ff](?=[a-z])")
+
+
 def pattern(quote):
     """A quotation as the words to look for: ("word", w, raw), ("part", start, end, raw) for a word the brief altered
     in brackets ("[T]he", "claim[s]"), and ("gap", most, raw) for an ellipsis or bracketed words."""
+    # A PDF can hold a joined "Th" or "ft" as a character that means nothing: "\u0e60e right" is "[?]e right".
+    quote = _LOST.sub(lambda m: "[?]" if unicodedata.category(m.group()[0]) in ("Cn", "Co") else m.group(), quote)
     quote = _APOSTROPHE.sub("", re.sub(r"(?<=\])['’]s\b", "", _NOTE.sub(" ", _NOISE.sub("", quote))))
     out, at = [], 0
 
@@ -290,6 +295,8 @@ def pattern(quote):
                 gap(15, raw)
             else:
                 out.append(("part", _plain(outside[0]) if outside[0] else "", _plain(outside[-1]) if outside[-1] else "", raw))
+                if not outside[-1] and not "".join(inside).strip():  # "specific[ ] facts" for "specifically plead facts"
+                    gap(4, raw)
         else:
             out.append(("word", _plain(m.group()), m.group()))
     while out and out[0][0] == "gap":
@@ -363,6 +370,8 @@ def _fits(token, word):
     if token[0] == "word":
         return token[1] == word
     _, start, end, raw = token
+    if "[?]" in raw:  # letters the PDF lost: "[?]e" for "The"
+        return word.startswith(start) and word.endswith(end) and 1 <= len(word) - len(start + end) <= 3
     whole = _plain(raw.replace("[", "").replace("]", ""))
     kept = _plain(re.sub(r"\[\w*\]", "", raw))  # "tak[es]" for "taking", "[A]llow[ing]" for "allow"
     if len(kept) >= 3 and raw.endswith("]") and word[:len(kept) + 1].find(kept[:-1] if kept[-1] == "e" and len(kept) > 3 else kept) in (0, 1) \
@@ -765,7 +774,8 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
     if found and not found["differences"]:
         return answer("MATCHES", f"These words are in {_label(case)}, {where}.", case, found, opinion, pin=pin,
                       notes=_notes(found, after))
-    close = found and found["share"] >= (MIN_SHARE if certain else UNSURE_SHARE) and size >= MIN_WORDS
+    # "rights under the Copyright Act": a few common words after a citation, with one of them different, are not shown to be a quotation of it
+    close = found and found["share"] >= (MIN_SHARE if certain else UNSURE_SHARE) and size >= (MIN_WORDS if certain else MIN_WORDS + 2)
     # Exactly these words in another case the brief cites: the quotation is real, its citation is not.
     if size >= MIN_WORDS and not close:
         for other in {c["case"]["id"]: c["case"] for c in citations if c.get("case") and c["case"]["id"] != case["id"]}.values():

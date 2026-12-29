@@ -4,7 +4,7 @@ Briefs filed by the government or by large firms rarely cite cases that do not e
 false accusation by Redline or a typing error in the brief. Someone has to look at each one: this script only collects them.
 
     python bench/brief_sweep.py BRIEFS OUT              reads every PDF, Word and text file under BRIEFS
-    python bench/brief_sweep.py BRIEFS OUT --workers 2  about 5 GB of memory for each worker with the all-cases store
+    python bench/brief_sweep.py BRIEFS OUT --workers 2  about 7 GB of memory for each worker with the all-cases store
 
 It can be stopped and started again: a brief already in OUT is not checked twice. Writes OUT/<file hash>.json for each brief,
 OUT/flags.csv (one line per objection) and OUT/summary.json. Exit code 1 means some files could not be read.
