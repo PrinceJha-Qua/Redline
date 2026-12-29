@@ -120,7 +120,7 @@
   }
 
   function verdictLabel(c) {
-    if (c.verdict === "VERIFIED" && c.status) return `VERIFIED · ${c.status.toUpperCase()}`;
+    if (c.verdict === "VERIFIED" && c.status) return `VERIFIED · ${(c.status === "good law" ? "no overruling found" : c.status).toUpperCase()}`;
     return c.verdict;
   }
 
