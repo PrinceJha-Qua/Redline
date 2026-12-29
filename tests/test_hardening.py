@@ -311,3 +311,23 @@ def test_an_old_reporter_after_the_new_one_is_not_the_page():
                                   "He quotes Indus. Chems., 315 U.S. 373, 375-76.", "United States v. I. C. C., 337 U.S. 426 (1949)."])
 def test_nothing_is_called_fabricated_on_half_a_name(text):
     assert "FABRICATED" not in [v for _, v in checked(text)]
+
+
+# ---- the page the text was copied from ----------------------------------------------------------------
+
+@pytest.mark.parametrize("text", [
+    "Green v. Throckmorton, -4- Case No. 23-3620, Marriott v. Persing 681 F.3d 853, 859 (6th Cir. 2012)",
+    "THE OHIO HOUSE, LLC V. CITY OF COSTA MESA 27 F.3d 1125, 1137 (9th Cir. 2015)",
+    "Reed v. Muskogee, 119 F.3d 98 Nos. 18-1498, et al. 837 (10th Cir. 1997)",
+    "Evitt v. Durland, 243 F.3d 388 *2 (10th Cir. 2000)", "Hope v. Pelzer, 536 U.S.     40 No. 24-2104 730, 741 (2002)"])
+def test_a_page_header_or_page_number_is_no_proof_of_a_fake(text):
+    assert "FABRICATED" not in [v for _, v in checked(text)]
+
+
+def test_the_page_after_a_page_number_is_the_one_cited():
+    found = extract("ACLU v. Mukasey, 534 F.3d 39 181, 197 (3d Cir. 2008)")[0]
+    assert (found["page"], found["pin"]) == (181, 197)
+
+
+def test_initials_with_an_ampersand():
+    assert names_agree("United States v. PG&E", "United States v. Pacific Gas & Electric", frozenset({"electric", "gas"}))

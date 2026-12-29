@@ -224,7 +224,7 @@ _SHORT_FORMS = [(re.compile(r"\bR\. ?Rs?\."), "Railroad"), (re.compile(r"\bRys?\
 
 
 _SHORT_FORMS += [(re.compile(rf"\b{short}"), word) for short, word in (
-    (r"N\. ?Y\.?(?![\w.])", "New York"), (r"W\. ?V\.(?=\s+v\.)", "West Virginia"), (r"N\. ?J\.?(?![\w.])", "New Jersey"), (r"N\. ?H\.?(?![\w.])", "New Hampshire"), (r"N\. ?M(?:ex)?\.?(?![\w.])", "New Mexico"),
+    (r"N\. ?Y\.?(?![\w.])", "New York"), (r"W\. ?V\.(?=\s+v\.)", "West Virginia"), (r"P\. ?R\.?(?![\w.])", "Puerto Rico"), (r"N\. ?J\.?(?![\w.])", "New Jersey"), (r"N\. ?H\.?(?![\w.])", "New Hampshire"), (r"N\. ?M(?:ex)?\.?(?![\w.])", "New Mexico"),
     (r"N\. ?C\.?(?![\w.])", "North Carolina"), (r"N\. ?D\.?(?![\w.])", "North Dakota"), (r"S\. ?C\.?(?![\w.])", "South Carolina"), (r"S\. ?D\.?(?![\w.])", "South Dakota"),
     (r"R\. ?I\.?(?![\w.])", "Rhode Island"), (r"D\. ?C\.?(?![\w.])", "District of Columbia"), (r"L\. ?A\.?(?![\w.])", "Los Angeles"), (r"W\. ?Va\.?(?!\w)", "West Virginia"),
     (r"Ga\.?(?!\w)", "Georgia"), (r"Ky\.?(?!\w)", "Kentucky"), (r"La(?:\.(?!\w)|$)", "Louisiana"), (r"Md\.?(?!\w)", "Maryland"), (r"Me(?:\.(?!\w)|$)", "Maine"), (r"Mo(?:\.(?!\w)|$)", "Missouri"),
