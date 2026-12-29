@@ -84,7 +84,7 @@ def _fold(text):
 
 
 def name_tokens(text):
-    text = re.sub(r"\b(?!v\b)([A-Za-z])\.(?:(?=[A-Za-z]\b)|\s(?=(?!v\b)[A-Za-z]\.))", r"\1", text)  # "J.J." and "J. J." -> "JJ."
+    text = re.sub(r"\b(?!v\b)([A-Za-z])\.(?:(?=[A-Za-z]\b)|\s(?=(?!v\b)[A-Za-z](?:\.|$)))", r"\1", text)  # "J.J." and "J. J." -> "JJ."
     words = re.findall(r"[a-z0-9]+", _fold(text).replace("'", "").replace("’", ""))
     return [w for w in words if w not in _STOP and not w.isdigit() and len(w) > 1]
 
@@ -156,7 +156,7 @@ def _strip_leading_junk(name):
     head, rest = name[:m_v.start()], name[m_v.start():]
     # 0. A colon or an opening quote ends what came before: "Plaintiff's Sur-Reply: 'Parker" -> "Parker"
     # (a quote only at the start of a word: never the apostrophe in "O'Brien" or "McDonald's")
-    marks = [m.end() for m in re.finditer(r":\s|(?<=[a-z])—(?=[A-Z])|(?:^|\s)['‘“\"]", head)]
+    marks = [m.end() for m in re.finditer(r":[’'”\"]?\s|(?<=[a-z])—(?=[A-Z])|(?:^|\s)['‘“\"]", head)]
     if marks and head[marks[-1]:].strip(" '‘“\"")[:1].isupper():
         head = head[marks[-1]:].strip(" '‘“\"")
     # 1. Sentence break before "v.": "... opinion. United States" or "... 1990. United States" or ". ."
@@ -223,7 +223,7 @@ _SHORT_FORMS = [(re.compile(r"\bR\. ?Rs?\."), "Railroad"), (re.compile(r"\bRys?\
 
 
 _SHORT_FORMS += [(re.compile(rf"\b{short}"), word) for short, word in (
-    (r"N\. ?Y\.?(?![\w.])", "New York"), (r"N\. ?J\.?(?![\w.])", "New Jersey"), (r"N\. ?H\.?(?![\w.])", "New Hampshire"), (r"N\. ?M(?:ex)?\.?(?![\w.])", "New Mexico"),
+    (r"N\. ?Y\.?(?![\w.])", "New York"), (r"W\. ?V\.(?=\s+v\.)", "West Virginia"), (r"N\. ?J\.?(?![\w.])", "New Jersey"), (r"N\. ?H\.?(?![\w.])", "New Hampshire"), (r"N\. ?M(?:ex)?\.?(?![\w.])", "New Mexico"),
     (r"N\. ?C\.?(?![\w.])", "North Carolina"), (r"N\. ?D\.?(?![\w.])", "North Dakota"), (r"S\. ?C\.?(?![\w.])", "South Carolina"), (r"S\. ?D\.?(?![\w.])", "South Dakota"),
     (r"R\. ?I\.?(?![\w.])", "Rhode Island"), (r"D\. ?C\.?(?![\w.])", "District of Columbia"), (r"L\. ?A\.?(?![\w.])", "Los Angeles"), (r"W\. ?Va\.?(?!\w)", "West Virginia"),
     (r"Ga\.?(?!\w)", "Georgia"), (r"Ky\.?(?!\w)", "Kentucky"), (r"La(?:\.(?!\w)|$)", "Louisiana"), (r"Md\.?(?!\w)", "Maryland"), (r"Me(?:\.(?!\w)|$)", "Maine"), (r"Mo(?:\.(?!\w)|$)", "Missouri"),
@@ -414,7 +414,8 @@ def without_history(name):
 
 
 # "J.D. v. Azar, 925 F.3d 1291 Ashcroft v. Iqbal": nothing stands between one citation and the next name.
-_RUN_ON = re.compile(r",\s\d+\s[A-Z][\w.' ]{0,20}?\s\d+(?:,\s[\d\-–]+)*\s(?=[A-Z][^,;]*\sv\.?\s)")
+# "Griffin v. Illinois, 351 U.S. 12, Edwards v. California": or only a comma does.
+_RUN_ON = re.compile(r"(?:^|,\s)\d+\s[A-Z][\w.' ]{0,20}?,?\s\d+(?:,\s[\d\-–]+)*,?\s(?=[A-Z][^,;]*\sv\.?\s)")
 
 
 def _cited_name(text, cite, start, paragraph=0):
@@ -442,7 +443,7 @@ def _cited_name(text, cite, start, paragraph=0):
     if at < 0:
         m = re.search(r"\b(?:In re|Ex parte|Matter of|In the Matter of)\s.*$", window)
         return m.group(0)[-140:] if m else ""  # prose, not a case name
-    if re.search(r"\.\s+\.|\d+\.\s+[A-Z][a-z]{2,}", window[at:]):
+    if re.search(r"\.\s+\.|\d+\.\s+[A-Z][a-z]{2,}|[a-z]{2}[.?!][”\"]\s", window[at:]):
         return ""  # sentence break after "v.": that "v." belonged to an earlier citation
     # Walk back from "v." over the plaintiff's name: capitalised words and the small words inside names.
     left, kept = window[:at].split(" "), []
@@ -458,6 +459,8 @@ def _cited_name(text, cite, start, paragraph=0):
             break
     while kept and kept[-1].strip(",.").lower() in _JOINERS | _SIGNALS:
         kept.pop()  # a name does not start with "of" or "See"
+    if not kept:
+        return ""  # "Better Forest ry v. U.S. Dep't of Ag.": half a name proves nothing
     raw = (" ".join(reversed(kept)) + _DOCKET.sub("", window[at:]))[-140:].strip(" ,.")
     return _strip_leading_junk(_strip_court_tail(raw)).lstrip("“‘[")
 
@@ -509,7 +512,7 @@ _BLANK = re.compile(rf"(?:\s|[{INVISIBLE}]|{_TAG})+", re.I)
 _FULL_WIDTH = {c: chr(c - 0xFEE0) for c in range(0xFF01, 0xFF5F)}
 # Reporters typed in ways eyecite does not know: "410 U.S 113", "410 U.S.113", "925 f.3d 1339", "925 F.3rd 1339".
 _MISTYPED = [(re.compile(pattern), right) for pattern, right in (
-    (r"(?<=\d )(?:U\. ?S\.?|u\. ?s\.?) ?(?=(?:at )?\d)", "U.S. "),
+    (r"(?<=\d )(?:U\. ?S\.?|u\. ?s\.?) ?(?=(?:at )?\d)(?!\d{1,2} (?:Pet|How|Wall|Cranch|Wheat|Dall|Black)\. \d)", "U.S. "),
     (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?(?:2d|2nd)\.?,? ?(?=(?:at )?\d)", "F.2d "),
     (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?(?:3d|3rd)\.?,? ?(?=(?:at )?\d)", "F.3d "),
     (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?4th\.?,? ?(?=(?:at )?\d)", "F.4th "),
@@ -518,7 +521,7 @@ _MISTYPED = [(re.compile(pattern), right) for pattern, right in (
     (r"(?<=\d )(?:S\.? ?Ct|s\. ?ct)\.? ?(?=(?:at )?\d)", "S. Ct. "),
     # "493 S.W.2d 1. c. 35" is "l. c." (at the place cited), with an l read as a 1: never page 1
     (r"(?<=\d S\.W\.[23]d),? [1lI]\.? ?c\.(?= ?\d)", " at"),
-    (r"(?<=\d U\.S\.) \d{1,2} (?:Pet|How|Wall|Cranch|Wheat|Dall|Black)\.(?= \d)", ""),  # "32 U.S. 7 Pet. 404"
+    (r"(?<=\d )U\. ?S\.,? \d{1,2} (?:Pet|How|Wall|Cranch|Wheat|Dall|Black)\. (?=\d)", "U.S. "),  # "32 U.S. 7 Pet. 404"
     (r"(?<=\d U\.S\.)(?=, \d+ (?:S\. ?Ct|L\. ?Ed))", " ___"))]  # "539 U.S., 123 S.Ct. 2472": the page was not known yet
 
 

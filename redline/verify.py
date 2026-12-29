@@ -381,7 +381,8 @@ def _readings(cite):
         left, v, right = x.partition(" v. ")
         if v and ", " in left and (comparable(own := left.rsplit(", ", 1)[1]) or own == "United States") and comparable(tail := own + v + right):
             out.append(tail)
-    return out
+    # "InReid v. State", "SeeBowe v. State": the space was lost
+    return out + [m[1] for x in out if (m := re.match(r"(?:In|See|Cf)([A-Z][a-z]+ v\. .+)", x))]
 
 
 def _try_proves_prefixes():
@@ -632,6 +633,8 @@ def verify(store, cite, as_of=None):
         if words:
             elsewhere = [h for h in _named_in_volume_pages(store, key, words[0].lower())
                          if names_agree(cite, _names(h)) and not (h["first_page"] <= page <= h["last_page"])]
+        if not cite.get("short"):  # a guess: "then an Associate Justice, 272 App. Div. 210" is not "Associated Press"
+            elsewhere = [h for h in elsewhere if re.search(rf"\b{re.escape(words[0].lower())}\b", _names(h).lower())]
         # A short name that matches no other case may be a nickname or a relator ("Newell" for
         # "United States ex rel. Newell v. City of St. Paul"): not proof of anything.
         named = bool(elsewhere)

@@ -291,3 +291,23 @@ def test_each_party_must_fit_a_party_of_its_own(cited, names, fits):
 def test_a_short_name_may_hold_a_number_and_a_quotation_ends_the_sentence():
     assert checked("Perfect 10, 508 F.3d at 1175.")[0][1] == "VERIFIED"
     assert extract("It is “barred by [Egan].” Palmieri v. United States, 896 F.3d 579 (D.C. Cir. 2018).")[0]["name"] == "Palmieri v. United States"
+
+
+# ---- errors left in the benchmark's second run --------------------------------------------------------
+
+def test_an_earlier_citation_is_no_part_of_the_name():
+    text = "(Griffin v. Illinois, 351 U. S. 12, Edwards v. California, 314 U. S. 160; Shapiro v. Thompson, 394 U. S. 618)"
+    assert [c["name"] for c in extract(text)] == ["Griffin v. Illinois", "Edwards v. California", "Shapiro v. Thompson"]
+    text = "United States v. Shipp, 203 U. S., 563, United States v. United Mine Workers of America, 330 U. S., 258"
+    assert [c["name"] for c in extract(text)][1] == "United States v. United Mine Workers of America"
+
+
+def test_an_old_reporter_after_the_new_one_is_not_the_page():
+    assert [(c["volume"], c["page"]) for c in extract("Thompson v. Whitman, 85 U. S. 18 Wall. 457")] == [(85, 457)]
+
+
+@pytest.mark.parametrize("text", ["Presiding Justice Foster, then an Associate Justice, 272 App. Div. 210.",
+                                  "Citizens for Better Forest ry v. U.S. Dep’t of Ag., 341 F.3d 961 (9th Cir. 2003).",
+                                  "He quotes Indus. Chems., 315 U.S. 373, 375-76.", "United States v. I. C. C., 337 U.S. 426 (1949)."])
+def test_nothing_is_called_fabricated_on_half_a_name(text):
+    assert "FABRICATED" not in [v for _, v in checked(text)]
