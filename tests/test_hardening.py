@@ -1,0 +1,223 @@
+"""Input as people really send it. Each case here once made Redline skip a citation without a word, crash, or call a
+real case fabricated."""
+import io
+
+import docx
+import pytest
+from docx.oxml import parse_xml
+from docx.oxml.ns import nsdecls, qn
+
+from redline import cli, markup, pages, service
+from redline.citations import extract, name_tokens, names_agree, party_missing
+from redline.quotes import pattern
+from redline.verify import companions
+
+FAKE = "Varghese v. China S. Airlines Co., 925 F.3d 1339 (11th Cir. 2019)"
+REAL = "J.D. v. Azar, 925 F.3d 1291 (D.C. Cir. 2019)"
+
+
+def checked(text):
+    return [(c["text"], c["verdict"]) for c in service.check_text(text, suggest=False)["citations"]]
+
+
+# ---- typed and pasted text ----------------------------------------------------------------------------
+
+TYPED = {
+    "two spaces": lambda s: s.replace(" ", "  "),
+    "Windows line end": lambda s: s.replace(" F.3d", "\r\nF.3d"),
+    "indented wrap": lambda s: s.replace(" F.3d", "\n      F.3d"),
+    "page break": lambda s: s.replace("F.3d ", "F.3d\n\n"),
+    "zero-width space": lambda s: s.replace(" F.3d", "\u200b F.3d"),
+    "soft hyphen": lambda s: s.replace("F.3d", "F.\u00ad3d"),
+    "direction mark": lambda s: s.replace("925", "\u200e925"),
+    "non-breaking spaces": lambda s: s.replace(" ", "\u00a0"),
+    "HTML italics": lambda s: "<em>" + s.replace(", 925", "</em>, 925"),
+    "full-width digits": lambda s: s.replace("925", "９２５"),
+    "lower case": lambda s: s.replace("F.3d", "f.3d"),
+    "3rd": lambda s: s.replace("F.3d", "F.3rd"),
+    "Fed. 3d": lambda s: s.replace("F.3d", "Fed. 3d"),
+    "no space before the page": lambda s: s.replace("F.3d ", "F.3d"),
+    "capitals": lambda s: s.split(",")[0].upper() + s[len(s.split(",")[0]):],
+    "vs.": lambda s: s.replace(" v. ", " vs. "),
+}
+
+
+@pytest.mark.parametrize("how", TYPED)
+def test_a_citation_is_read_however_it_was_typed(how):
+    for cite, verdict in ((REAL, "VERIFIED"), (FAKE, "FABRICATED")):
+        text = f"The court agreed. See {TYPED[how](cite)}. That is settled."
+        found = extract(text)
+        assert [(c["volume"], c["reporter"], c["page"]) for c in found] == [(925, "F.3d", int(cite.split("F.3d ")[1][:4]))]
+        a, b = found[0]["span"]
+        assert text[a:b].strip()[0] in "9９" and text[a:b].rstrip()[-1] in "0123456789"
+        assert checked(text)[0][1] == verdict
+
+
+def test_a_citation_reads_the_same_when_read_again():
+    """A proof record holds the citation's text and reads it again on a rerun."""
+    for how in TYPED.values():
+        for c in extract(how(FAKE)):
+            (again,) = extract(c["text"])
+            assert [again[k] for k in ("text", "volume", "reporter", "page")] == [c[k] for k in ("text", "volume", "reporter", "page")]
+
+
+def test_a_statute_is_not_read_as_a_case():
+    assert extract("Under 28 U.S.C. 1331 and 18 U.S.C. § 3, the 410 us 113 of them agreed.") == []
+
+
+def test_a_page_break_after_at_does_not_lend_the_next_line_s_number():
+    assert extract("protected from recurrence. 745 F.3d at\n\n\n7 In the immigration context") == []
+
+
+def test_names_in_a_table_of_authorities_leave_out_the_page_numbers_above_them():
+    text = "Cases\n\nBauer v. Becerra,\n858 F.3d 1216 (9th Cir. 2017) ......... 5, 6\nFyock v. Sunnyvale,\n779 F.3d 991 (9th Cir. 2015) ..... 7"
+    assert [c["name"] for c in extract(text)] == ["Bauer v. Becerra", "Fyock v. Sunnyvale"]
+
+
+def test_invisible_characters_do_not_split_the_words_of_a_quotation():
+    assert pattern("con\u00adtract\u200b law") == pattern("contract law")
+
+
+# ---- names --------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("cite", [
+    "United States v. Lee, No. 13-1976, 760 F.3d 692 (7th Cir. 2014)",
+    "United States v. Johnson, 7 Cir., 1941, 123 F.2d 111, 119, rev'd on other grounds, 319 U.S. 503 (1943)",
+    "the evidence was sufficient under FACE, United States v. Wilson, 73 F.3d 675 (7th Cir. 1995)",
+    "United States v. DiRe, 332 U.S. 581 (1948)",
+    "Jones v. SEPTA, 796 F.3d 323 (3d Cir. 2015)",
+    "United States v. Al–Moayad, 545 F.3d 139 (2d Cir. 2008)",
+    "Amtrak v. Morgan, 536 U.S. 101 (2002)",
+    "State of N.Y. v. United States, 505 U.S. 144 (1992)",
+    "L.A. v. Lyons, 461 U.S. 95 (1983)",
+    "Alberts v. California, 354 U.S. 476 (1957)",
+])
+def test_a_real_case_named_another_way_is_verified(cite):
+    last = service.check_text(f"It was shown. See {cite}.", suggest=False)["citations"][-1]
+    assert (last["verdict"], last["warnings"]) == ("VERIFIED", []), last["reason"]
+
+
+def test_initials_and_states():
+    assert names_agree("K. E. S. v. State of Ga", "K. E. S. v. State", frozenset({"state"}))
+    assert not names_agree("R. T. L. v. State of Ga", "K. E. S. v. State", frozenset({"state"}))
+    assert name_tokens("S.E.C. v. Murphy") == name_tokens("S. E. C. v. Murphy") == ["sec", "murphy"]
+
+
+def test_one_party_right_is_a_question_and_no_party_right_is_an_accusation():
+    one, none = service.check_text("See Daniels v. Allen, 344 U.S. 443 (1953). See United States v. Garrett, 760 F.3d 692 (7th Cir. 2014).",
+                                   suggest=False)["citations"]
+    assert (one["verdict"], one["reason_code"]) == ("UNVERIFIABLE", "name_differs") and "Brown v. Allen" in one["reason"]
+    assert (none["verdict"], none["problem"]) == ("FABRICATED", "wrong_name")
+
+
+def test_a_verified_case_with_another_party_carries_a_warning():
+    assert party_missing("Page v. State", "Andrews v. State") == "Page"
+    assert party_missing("Roe v. Wade", "Roe v. Wade") is None
+    assert party_missing("I.C. v. StockX, LLC", "I. C. v. StockX, LLC") is None
+
+
+def test_the_list_of_companion_cases():
+    listed = companions()
+    assert listed["US:384:436"] == ["Vignera v. New York", "Westover v. United States", "California v. Stewart"]
+    assert all(" v. " in n and not n.startswith("No.") for names in listed.values() for n in names)
+
+
+# ---- Word files ---------------------------------------------------------------------------------------
+
+def run(text):
+    return f'<w:r><w:t xml:space="preserve">{text}</w:t></w:r>'
+
+
+HALF = FAKE.split("F.3d")
+WORD = {
+    "tracked insertion": f'<w:ins w:id="5" w:author="A">{run(FAKE)}</w:ins>',
+    "half inserted": run(HALF[0]) + f'<w:ins w:id="5" w:author="A">{run("F.3d 1339")}</w:ins>' + run(HALF[1][5:]),
+    "moved here": f'<w:moveTo w:id="5" w:author="A">{run(FAKE)}</w:moveTo>',
+    "content control": f"<w:sdt><w:sdtContent>{run(FAKE)}</w:sdtContent></w:sdt>",
+    "smart tag": f'<w:smartTag w:element="x">{run(FAKE)}</w:smartTag>',
+    "field": f'<w:fldSimple w:instr="REF x">{run(FAKE)}</w:fldSimple>',
+    "linked citation": run("Varghese v. China S. Airlines Co., ") + f'<w:hyperlink w:anchor="x">{run("925 F.3d 1339")}</w:hyperlink>',
+}
+
+
+def word_file(inner):
+    d = docx.Document()
+    d.element.body.insert(0, parse_xml(f"<w:p {nsdecls('w')}>{run('See ')}{inner}{run(' End.')}</w:p>"))
+    out = io.BytesIO()
+    d.save(out)
+    return out.getvalue()
+
+
+def words(data, take):
+    """The text once Redline's own changes are all accepted, or all rejected."""
+    out = ""
+    for e in docx.Document(io.BytesIO(data)).element.body.iter(qn("w:t"), qn("w:delText")):
+        ours = next((a.tag for a in e.iterancestors(qn("w:ins"), qn("w:del")) if a.get(qn("w:author")) == "Redline"), None)
+        if ours != qn("w:del" if take == "accepted" else "w:ins"):
+            out += e.text
+    return out
+
+
+@pytest.mark.parametrize("where", WORD)
+def test_a_citation_is_found_and_marked_wherever_word_keeps_it(where):
+    data = word_file(WORD[where])
+    assert "925 F.3d 1339" in markup.read_brief(data, "a.docx") and "925 F.3d 1339" in pages.read(data, "a.docx").text
+    marked, summary = markup.markup_docx(data)
+    assert (summary["fabricated"], summary["comments"], summary["deletions"]) == (1, 1, 1)
+    assert words(marked, "rejected") == words(data, "rejected") and "1339" not in words(marked, "accepted")
+
+
+def test_deleted_text_is_not_checked():
+    data = word_file(f'<w:del w:id="5" w:author="A"><w:r><w:delText>{FAKE}</w:delText></w:r></w:del>')
+    assert markup.markup_docx(data)[1]["citations"] == 0
+
+
+def test_a_text_box_is_checked_once():
+    box = f"<w:txbxContent><w:p>{run(FAKE)}</w:p></w:txbxContent>"
+    data = word_file('<w:r><mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">'
+                     f'<mc:Choice Requires="wps">{box}</mc:Choice><mc:Fallback>{box}</mc:Fallback></mc:AlternateContent></w:r>')
+    assert markup.markup_docx(data)[1]["citations"] == 1
+
+
+# ---- files --------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("encoding", ["utf-8-sig", "utf-16", "cp1252"])
+def test_text_files_from_windows_programs(encoding, client, tmp_path, capsys):
+    data = f"“Quoted” § 5. {FAKE}.\r\n".encode(encoding)
+    assert markup.read_brief(data, "a.txt").startswith("“Quoted” § 5.")
+    for url in ("/api/markup", "/api/record/file", "/api/toa"):
+        assert client.post(url, files={"file": ("a.txt", data)}).status_code == 200, url
+    (tmp_path / "a.txt").write_bytes(data)
+    with pytest.raises(SystemExit) as stop:
+        cli.main(["check", str(tmp_path / "a.txt")])
+    assert stop.value.code == 1 and "FABRICATED" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("name,data", [("a.docx", b""), ("a.docx", b"PK\x03\x04 cut short"), ("a.docx", b"%PDF-1.4"), ("a.pdf", b"PK"),
+                                       ("a.txt", b"\0" * 50), ("a.doc", b"\xd0\xcf\x11\xe0")])
+def test_a_damaged_file_is_refused_not_a_crash(name, data, client):
+    for url in ("/api/markup", "/api/record/file", "/api/certificate/preview", "/api/toa", "/api/toa/file"):
+        assert client.post(url, files={"file": (name, data)}).status_code == 422, url
+
+
+def test_numbers_too_large_for_the_store_are_refused(client):
+    assert client.get("/api/page", params={"volume": "US:410", "page": 10**20}).status_code == 422
+    assert client.get("/api/page", params={"volume": "US:410", "page": -1}).status_code == 422
+
+
+@pytest.mark.parametrize("args", [["query", "NOT CYPHER"], ["query", "CREATE (:X)"], ["authority", "notice", "--as-of", "soon"],
+                                  ["what-if", "US:410:113", "--brief", "missing.txt"], ["markup", "bad.docx"], ["toa", "empty.txt"]])
+def test_the_command_line_explains_a_mistake_in_one_line(args, tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "bad.docx").write_bytes(b"PK")
+    (tmp_path / "empty.txt").write_text("")
+    with pytest.raises(SystemExit) as stop:
+        cli.main(args)
+    assert stop.value.code == 2 and capsys.readouterr().err.startswith("redline: ")
+
+
+def test_what_if_reads_a_word_brief(tmp_path, capsys):
+    (tmp_path / "b.docx").write_bytes(word_file(run("Roe v. Wade, 410 U.S. 113 (1973).")))
+    with pytest.raises(SystemExit) as stop:
+        cli.main(["what-if", "US:467:837", "--brief", str(tmp_path / "b.docx")])
+    assert stop.value.code == 0 and "brief:" in capsys.readouterr().out

@@ -20,6 +20,7 @@ import unicodedata
 from bisect import bisect_right
 from difflib import SequenceMatcher
 
+from .citations import _NOISE
 from .opinions import CITE, CITED, END, PAGE
 
 MIN_WORDS = 5          # a shorter phrase that is missing proves little: it may not be a quotation of the case at all
@@ -263,7 +264,7 @@ _NOTE = re.compile(r"[(\[](?:internal |some |second |first )?(?:citations?|quota
 def pattern(quote):
     """A quotation as the words to look for: ("word", w, raw), ("part", start, end, raw) for a word the brief altered
     in brackets ("[T]he", "claim[s]"), and ("gap", most, raw) for an ellipsis or bracketed words."""
-    quote = _APOSTROPHE.sub("", re.sub(r"(?<=\])['’]s\b", "", _NOTE.sub(" ", quote)))
+    quote = _APOSTROPHE.sub("", re.sub(r"(?<=\])['’]s\b", "", _NOTE.sub(" ", _NOISE.sub("", quote))))
     out, at = [], 0
 
     def gap(most, raw):

@@ -60,15 +60,21 @@ def _paint(text, colour, on):
     return f"{colour}{text}{RESET}" if on and colour else text
 
 
-def cmd_check(args):
+def _brief(path):
+    """The text of a brief on disk, whatever its type. A file with another ending is read as text."""
     from pathlib import Path
-    from . import markup, service
+    from . import markup
+    data = Path(path).read_bytes()
+    known = path.lower().endswith((".pdf", ".docx", ".doc"))
+    return markup.read_brief(data, path) if known else markup.decode(data)
+
+
+def cmd_check(args):
+    from . import service
     if args.file == "-":
         text = sys.stdin.read()
-    elif args.file.lower().endswith((".pdf", ".docx")):
-        text = markup.read_brief(Path(args.file).read_bytes(), args.file)
     else:
-        text = Path(args.file).read_text(encoding="utf-8")
+        text = _brief(args.file)
     result = service.check_text(text, args.as_of)
     if args.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
@@ -119,7 +125,7 @@ def cmd_authority(args):
 
 def cmd_what_if(args):
     from . import service
-    text = open(args.brief, encoding="utf-8").read() if args.brief else None
+    text = _brief(args.brief) if args.brief else None
     r = service.what_if(args.case_id, text)
     if not r:
         print(f"No case with id {args.case_id}.", file=sys.stderr)
@@ -137,7 +143,11 @@ def cmd_what_if(args):
 
 def cmd_query(args):
     from .store import Store
-    rows = Store().query(args.cypher)
+    from relate import exceptions
+    try:
+        rows = Store().query(args.cypher)
+    except exceptions.Error as e:
+        raise ValueError(str(e)) from None
     print(json.dumps(rows[:args.limit], indent=2, ensure_ascii=False, default=str))
     if len(rows) > args.limit:
         print(f"... {len(rows) - args.limit} more rows (raise --limit to see them)", file=sys.stderr)
@@ -471,13 +481,11 @@ def main(argv=None):
     ta.add_argument("--no-colour", action="store_true")
     ta.set_defaults(fn=cmd_toa)
     args = p.parse_args(argv)
-    if args.fn in (cmd_check, cmd_opinions, cmd_markup, cmd_record, cmd_certify, cmd_rerun, cmd_rules, cmd_word, cmd_toa):
-        try:
-            sys.exit(args.fn(args))
-        except (OSError, ValueError) as e:
-            print(f"redline: {e}", file=sys.stderr)
-            sys.exit(2)
-    sys.exit(args.fn(args) or 0)
+    try:
+        sys.exit(args.fn(args) or 0)
+    except (OSError, ValueError) as e:
+        print(f"redline: {e}", file=sys.stderr)
+        sys.exit(2)
 
 
 if __name__ == "__main__":

@@ -25,7 +25,7 @@ import re
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -274,7 +274,7 @@ def api_toa_file(file: UploadFile = File(...), as_of: str | None = Form(None), p
 
 
 @app.get("/api/page")
-def api_page(volume: str, page: int):
+def api_page(volume: str, page: int = Query(ge=0, le=10**12)):
     """The real case on a page of a volume (key such as F3d:925), with the cases before and after it."""
     found = service.pages_around(volume, page)
     if not found:

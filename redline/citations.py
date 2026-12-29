@@ -8,6 +8,7 @@ another.
 import logging
 import re
 import unicodedata
+from bisect import bisect_left
 from difflib import SequenceMatcher
 
 from eyecite import get_citations
@@ -76,12 +77,13 @@ def _abbreviation(word):
 
 def _fold(text):
     """Drop accents and undo the commonest OCR swaps: "Muñiz" -> "muniz", "Cornejo" ~ "Camejo"."""
+    text = re.sub("[‐-―−]", "-", text)  # "Al–Moayad" typed with a dash is "Al-Moayad"
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return text.lower().replace("rn", "m").replace("ri", "n")  # "Cornejo"/"Camejo", "Marin"/"Mann"
 
 
 def name_tokens(text):
-    text = re.sub(r"\b([A-Za-z])\.(?=[A-Za-z]\b)", r"\1", text)  # "J.J." -> "JJ."
+    text = re.sub(r"\b(?!v\b)([A-Za-z])\.(?:(?=[A-Za-z]\b)|\s(?=(?!v\b)[A-Za-z]\.))", r"\1", text)  # "J.J." and "J. J." -> "JJ."
     words = re.findall(r"[a-z0-9]+", _fold(text).replace("'", "").replace("’", ""))
     return [w for w in words if w not in _STOP and not w.isdigit() and len(w) > 1]
 
@@ -192,12 +194,33 @@ def _agency_acronym(word, plain):
         return all(_fold(w) in plain for w in _AGENCIES[word])
     if len(word) < 3 or not word.isalpha():
         return False
-    return any(word in "".join(w[0] for w in re.findall(r"[a-z]+", side) if w not in {"the", "and", "for", "in", "on"})
-               for side in re.split(r"\bv\b", plain))
+    sides = [[w for w in re.findall(r"[a-z]+", side) if w not in {"the", "and", "for", "in", "on"}] for side in re.split(r"\bv\b", plain)]
+    return any(word in "".join(w[0] for w in side) or _syllables(word, [w for w in side if w != "of"]) for side in sides)
+
+
+def _syllables(word, party):
+    """"SEPTA" for "SouthEastern Pennsylvania Transportation Authority": the first letter of every word of the party, in
+    order, with a letter or two from inside them."""
+    if len(word) < 4:
+        return False
+    spans = (party[i:i + n] for n in range(3, len(word)) for i in range(len(party) - n + 1))
+    return any(re.fullmatch("".join(w[0] + "".join(f"{ch}?" for ch in w[1:]) for w in span), word) for span in spans)
 
 
 # Bluebook abbreviations too short, or too unlike the word, to be matched letter by letter.
-_SHORT_FORMS = [(re.compile(r"\bR\. ?Rs?\."), "Railroad"), (re.compile(r"\bRys?\."), "Railway"), (re.compile(r"\bAm\."), "American")]
+_SHORT_FORMS = [(re.compile(r"\bR\. ?Rs?\."), "Railroad"), (re.compile(r"\bRys?\."), "Railway"), (re.compile(r"\bAm\."), "American"),
+                (re.compile(r"\bAmtrak\b", re.I), "National Railroad Passenger"), (re.compile(r"\bFannie Mae\b", re.I), "Federal National Mortgage"),
+                (re.compile(r"\bFreddie Mac\b", re.I), "Federal Home Loan Mortgage")]
+
+
+_SHORT_FORMS += [(re.compile(rf"\b{short}"), word) for short, word in (
+    (r"N\. ?Y\.?(?![\w.])", "New York"), (r"N\. ?J\.?(?![\w.])", "New Jersey"), (r"N\. ?H\.?(?![\w.])", "New Hampshire"), (r"N\. ?M(?:ex)?\.?(?![\w.])", "New Mexico"),
+    (r"N\. ?C\.?(?![\w.])", "North Carolina"), (r"N\. ?D\.?(?![\w.])", "North Dakota"), (r"S\. ?C\.?(?![\w.])", "South Carolina"), (r"S\. ?D\.?(?![\w.])", "South Dakota"),
+    (r"R\. ?I\.?(?![\w.])", "Rhode Island"), (r"D\. ?C\.?(?![\w.])", "District of Columbia"), (r"L\. ?A\.?(?![\w.])", "Los Angeles"), (r"W\. ?Va\.?(?!\w)", "West Virginia"),
+    (r"Ga\.?(?!\w)", "Georgia"), (r"Ky\.?(?!\w)", "Kentucky"), (r"La\.(?!\w)", "Louisiana"), (r"Md\.?(?!\w)", "Maryland"), (r"Me\.(?!\w)", "Maine"), (r"Mo\.(?!\w)", "Missouri"),
+    (r"Pa\.(?!\w)", "Pennsylvania"), (r"(?<!W\. )(?<!W\.)Va\.?(?!\w)", "Virginia"), (r"Vt\.?(?!\w)", "Vermont"))]
+# "State of Ga." and "Commonwealth of Pennsylvania" are "State" and "Commonwealth" in many captions.
+_STATE_OF = re.compile(r"\b(State|Commonwealth|People) of (?:the State of )?[A-Z][\w.]*(?: (?:York|Jersey|Hampshire|Mexico|Carolina|Dakota|Island|Virginia|Y\.|J\.|H\.|M\.|C\.|D\.|I\.|Va\.?))?")
 
 
 def _spelled_out(name):
@@ -220,12 +243,14 @@ def names_agree(cited, actual, common=frozenset()):
     "Smith") is weak evidence on its own: two of them must match, so "Parker v. Blauvelt Volunteer
     Fire Co." does not match "Mount Vernon Fire Insurance".
     """
-    cited_clean = _spelled_out(_strip_leading_junk(_strip_court_tail(cited)))
+    cited_clean = _spelled_out(_STATE_OF.sub(r"\1", _strip_leading_junk(_strip_court_tail(cited))))
     cited_t, actual_t = name_tokens(cited_clean), name_tokens(actual)
     if not cited_t or not actual_t:
         return True  # nothing to compare
     cited_joined = [cited_t[i] + cited_t[i + 1] for i in range(len(cited_t) - 1)]
     actual_joined = {actual_t[i] + actual_t[i + 1] for i in range(len(actual_t) - 1)}
+    raw = [w for w in re.findall(r"[a-z]+", _fold(actual)) if w != "v"]  # "DiRe" for "Di Re": "re" alone is no word of a name
+    actual_joined |= {a + b for a, b in zip(raw, raw[1:]) if len(a + b) >= 4 and (len(a) < 4 or len(b) < 4)}
     actual_set = set(actual_t)
     plain = re.sub(r"['’]", "", _fold(actual))  # "Ass'n" -> "assn"
     initials = _initials(plain)
@@ -262,6 +287,28 @@ def shares_agency(cited, actual):
                for w in _agencies(cited))
 
 
+def party_missing(cited, actual):
+    """The party of "A v. B" that is nowhere in the real name, when the other one is there: "Page v. State" for "Andrews v.
+    State". None when both are there, or when Redline cannot tell. Initials prove nothing."""
+    if is_caption(cited) or is_caption(actual):
+        return None
+    clean = _spelled_out(re.split(r",\s*\d+\s+[A-Z]", _strip_leading_junk(_strip_court_tail(cited)))[0])
+    shown = [x.strip() for x in re.split(r"\s+v\.?\s+", cited)]
+    parties = re.split(r"\s+v\.?\s+", clean)
+    if len(parties) != 2 or len(shown) != 2:
+        return None
+    plain, there = re.sub(r"['’]", "", _fold(actual)), name_tokens(actual)
+    raw = [w for w in re.findall(r"[a-z]+", plain) if w != "v"]
+    joined, initials = {a + b for a, b in zip(raw, raw[1:])}, _initials(plain)
+
+    def present(party):
+        words = name_tokens(party)
+        return not words or any(any(_same_word(w, a) for a in there) or w in joined or len(w) >= 3 and w in initials
+                                or _agency_acronym(w, plain) for w in words) or any(a + b in there for a, b in zip(words, words[1:]))
+    gone = [s for s, p in zip(shown, parties) if not present(p)]
+    return gone[0] if len(gone) == 1 and len(re.sub(r"[^A-Za-z]", "", gone[0])) > 3 and not re.fullmatch(r"(?:[A-Z]\.?\s?)+", gone[0]) else None
+
+
 _CAPTION = re.compile(r"\b(?:In re|Ex parte|In the Matter of|Matter of|ex rel\.)", re.I)
 
 
@@ -271,15 +318,35 @@ def is_caption(name):
     return bool(_CAPTION.search(name or ""))
 
 
-def _cited_name(text, cite, start):
-    """The words before the citation, back to the previous citation boundary."""
+# "Smith vs. Jones" and "SMITH V. JONES", but not the initial in "John V. Smith"
+_VERSUS = re.compile(r"\s+(?:[Vv][Ss]\.?|(?<=[A-Z]{2}\s)V\.?(?=\s+[A-Z][A-Z.'’&])|(?<=[A-Z]\.\s)V\.(?=\s+[A-Z]{2}))\s+")
+# "Smith v. Jones 410 U.S. 113", with the comma forgotten: only names up to the volume, and no sentence end
+_NO_COMMA = re.compile(r"\sv\.?\s+(?:[A-Z][\w'’&.\-]*,?\s+|(?:of|the|and|for|&|de|la)\s+)*[A-Z][\w'’&\-]*\w\s+$")
+
+
+# "United States v. Lee, No. 13-1976, 760 F.3d 692": the docket number is not part of the name.
+_DOCKET = re.compile(r",?\s*(?:\(?(?:Civ(?:il)?\.?|Crim(?:inal)?\.?|Case|Docket|Cause|C\.A\.)\s+(?:Action\s+|A\.\s*)?)?\bNos?\.\s*[\w:.\-–]*\d.*$")
+_EARLIER_CITE = re.compile(r",\s*\d+\s+[A-Z].*$|,\s*\d{1,2}\s+Cir\..*$")
+
+
+def without_history(name):
+    """"United States v. Johnson, 7 Cir., 1941, 123 F.2d 111, rev'd on other grounds" -> the parties alone."""
+    return _EARLIER_CITE.sub("", name)
+
+
+def _cited_name(text, cite, start, paragraph=0):
+    """The words before the citation, back to the previous citation boundary. `paragraph` is where the paragraph (or the
+    page of a PDF) begins: a name may run over that, but nothing before a whole name is part of it."""
+    if start - 160 < paragraph and re.search(r"\s[Vv][Ss]?\.?\s|\b(?:In re|Ex parte|Matter of)\b", text[paragraph:start]):
+        text = " " * paragraph + text[paragraph:]
     window = text[max(0, start - 160):start].replace("*", "").replace("_", " ")
     # A short parenthetical inside a party's name is not a boundary: "Standard Oil Co. (Indiana) v. ...",
     # "United States v. Jick (USA) Industries Corp." (no digits, so never a court-and-year parenthetical).
     window = re.sub(r"\s\([A-Z][A-Za-z.]{1,20}\)(?=\s+(?:v\.|[A-Z]))", "", window)
     cut = max(window.rfind(";"), window.rfind(")"), window.rfind("("), window.rfind("\n"))
     window = window[cut + 1:] if cut >= 0 else window
-    if not re.search(r",[\s*_]*$", window):
+    window = _VERSUS.sub(" v. ", window)
+    if not re.search(r",[\s*_]*$", window) and not _NO_COMMA.search(window):
         return ""  # "...established in BMW v. Gore. 312 F.3d 998": the name belongs to another sentence
     window = re.sub(r"\s+", " ", window).strip(" ,.")
     joined = list(re.finditer(r"\d[\d\-–]*\)?,?\s+(?:and|or)\s+", window))
@@ -303,7 +370,7 @@ def _cited_name(text, cite, start):
             break
     while kept and kept[-1].strip(",.").lower() in _JOINERS | _SIGNALS:
         kept.pop()  # a name does not start with "of" or "See"
-    raw = (" ".join(reversed(kept)) + window[at:])[-140:].strip(" ,.")
+    raw = (" ".join(reversed(kept)) + _DOCKET.sub("", window[at:]))[-140:].strip(" ,.")
     return _strip_leading_junk(_strip_court_tail(raw))
 
 
@@ -345,13 +412,112 @@ def _short_name(text, start):
 _AFTER_LINE_NUMBER = re.compile(r"\s+(\d{2,5})(?=\s*[,(\[;])(?!\s*,?\s*\d+\s+[A-Z])(?:\s*,\s*(\d{1,5})\b)?")
 
 
+# Characters nobody sees: soft hyphens, zero-width spaces and joiners, direction marks, stray control characters. Text
+# pasted from a web page, a PDF or a chat window is full of them, and one inside a citation used to hide it.
+INVISIBLE = "\u00ad\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\x00-\x08\x0e-\x1b\x7f"
+_TAG = r"</?(?:a|b|br|cite|em|font|i|mark|p|s|small|span|strong|sub|sup|u)(?:\s[^<>]{0,300})?/?>"
+_NOISE = re.compile(rf"[{INVISIBLE}]|{_TAG}", re.I)
+_BLANK = re.compile(rf"(?:\s|[{INVISIBLE}]|{_TAG})+", re.I)
+_FULL_WIDTH = {c: chr(c - 0xFEE0) for c in range(0xFF01, 0xFF5F)}
+# Reporters typed in ways eyecite does not know: "410 U.S 113", "410 U.S.113", "925 f.3d 1339", "925 F.3rd 1339".
+_MISTYPED = [(re.compile(pattern), right) for pattern, right in (
+    (r"(?<=\d )(?:U\. ?S\.?|u\. ?s\.?) ?(?=(?:at )?\d)", "U.S. "),
+    (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?(?:2d|2nd)\.?,? ?(?=(?:at )?\d)", "F.2d "),
+    (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?(?:3d|3rd)\.?,? ?(?=(?:at )?\d)", "F.3d "),
+    (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?4th\.?,? ?(?=(?:at )?\d)", "F.4th "),
+    (r"(?<=\d )(?:F|f)\.? ?(?:S|s)upp\.? ?(?:2d|2nd)\.? ?(?=(?:at )?\d)", "F. Supp. 2d "),
+    (r"(?<=\d )(?:F|f)\.? ?(?:S|s)upp\.? ?(?:3d|3rd)\.? ?(?=(?:at )?\d)", "F. Supp. 3d "),
+    (r"(?<=\d )(?:S\.? ?Ct|s\. ?ct)\.? ?(?=(?:at )?\d)", "S. Ct. "))]
+
+
+def _readable(text):
+    """(`text` as a reader sees it, where each of its characters stands in `text`, the gaps wider than one space).
+    Runs of blanks and line ends become one space, a blank line becomes BREAK, and invisible characters and inline HTML
+    tags go."""
+    out, at, wide, last, size = [], [], {}, 0, 0
+
+    def keep(piece, places):
+        nonlocal size
+        out.append(piece)
+        at.extend(places)
+        size += len(piece)
+    for m in _BLANK.finditer(text):
+        a, b = m.span()
+        keep(text[last:a], range(last, a))
+        blanks = [i for i in range(a, b) if text[i].isspace() and text[i] != "\r"] if b - a > 1 else [a] if text[a].isspace() else []
+        inside = _TAG_ATTRIBUTES.sub("", m.group()) if "<" in m.group() else m.group()
+        if any(ch.isspace() for ch in inside) or re.search(r"<(?:br|/?p)\b", m.group(), re.I):
+            if len(blanks) > 1:
+                wide[size] = len(blanks)
+            keep(BREAK if sum(text[i] == "\n" for i in blanks) > 1 else " ", (a,))
+        last = b
+    keep(text[last:], range(last, len(text)))
+    return "".join(out).translate(_FULL_WIDTH), at, wide
+
+
+BREAK = "\u2029"  # Unicode's paragraph separator, which \s matches: a new paragraph, or a new page of a PDF
+_TAG_ATTRIBUTES = re.compile(r"<[^<>]*>")
+
+
+def _respell(flat, at, wide):
+    """The reporters eyecite would miss, written the way it knows, and where that was done. Places still point into the
+    original text."""
+    edits = sorted((m.start(), m.end(), right) for pattern, right in _MISTYPED for m in pattern.finditer(flat) if m.group() != right)
+    if not edits:
+        return flat, at, wide, []
+    out, places, gaps, last, size, respelled = [], [], {}, 0, 0, []
+    for a, b, right in edits + [(len(flat), len(flat), "")]:
+        if a < last:
+            continue
+        out.append(flat[last:a])
+        places.extend(at[last:a])
+        gaps.update({i + size - last: n for i, n in wide.items() if last <= i < a})
+        size += a - last
+        if right:
+            respelled.append(size)
+            out.append(right)
+            places.extend(at[min(a + i, b - 1)] for i in range(len(right)))
+            if b - 1 in wide:
+                gaps[size + len(right) - 1] = wide[b - 1]
+            size += len(right)
+        last = b
+    return "".join(out), places, gaps, respelled
+
+
+def _typed(text, a, b):
+    """text[a:b] as the brief shows it, on one line."""
+    return " ".join(_NOISE.sub("", text[a:b]).split())
+
+
+_PAGES_BEFORE = re.compile(r"(\d{1,3})((?:, ?\d{1,3})*) (?=[A-Z])")
+_TABLE_HEAD = re.compile(r"^.*\b(?:AUTHORITIES|CASES|Cases|Pages?|PAGES?|Page\(s\)) (?=[A-Z][^ ]* .*v\. )")
+
+
 def extract(text):
     """Every case citation in `text`, in order: full citations and short forms that name a volume
     ("Fowler, 344 F.3d at 1211"). "Id." and "supra" are skipped: they carry no volume or page."""
     found = []
     if not text or not text.strip():
         return found  # eyecite raises on empty input
-    flat = re.sub(r"\s", " ", text)  # same length, so spans still point into the original text
+    readable, at, wide = _readable(text)
+    # "745 F.3d at", a page break, "7 In the immigration context": the page never came, so eyecite must not take the 7
+    spaced = re.sub(rf"(?<=\bat){BREAK}", ";", readable).replace(BREAK, " ")
+    breaks = sorted(at[i] for i, ch in enumerate(readable) if ch == BREAK)
+    flat, at, wide, respelled = _respell(spaced, at, wide)
+    if not flat.strip():
+        return found
+
+    def named(start):
+        name = _cited_name(flat, c, start, broken(start))
+        name = _TABLE_HEAD.sub("", name)
+        page = _PAGES_BEFORE.match(name)  # in a table of authorities, the page numbers of the entry above
+        if page and (page.group(2) or (i := flat.rfind(page.group(), 0, start)) >= 0 and text[at[i + page.end() - 1]] in "\r\n"):
+            name = name[page.end():]
+        return name
+
+    def broken(start):  # where the paragraph that holds flat[start] begins, in flat
+        i = bisect_left(breaks, at[start])
+        return bisect_left(at, breaks[i - 1]) + 1 if i else 0
     for c in get_citations(flat):
         short = isinstance(c, ShortCaseCitation)
         if not isinstance(c, FullCaseCitation) and not short:
@@ -368,6 +534,12 @@ def extract(text):
         pin = c.metadata.pin_cite or ""
         pin_page = int(re.match(r"\D*(\d+)", pin).group(1)) if re.match(r"\D*(\d+)", pin) else None
         page, matched = c.groups.get("page") or "", c.matched_text()
+        if any(start <= i < end for i in respelled):
+            typed = _typed(text, at[start], at[end - 1] + 1)
+            # the span of a short form may stop at "at" or run on over a range of pages
+            matched = re.split(r"\bat\b", typed)[0] + matched[matched.rfind("at "):] if short and "at " in matched else typed
+        if not short and page.isdigit() and len(page) < 3 and (gap := wide.get(end - len(page) - 1)):
+            matched = matched[:-len(page)].rstrip() + " " * gap + page  # verify() asks whether 23 in "S. Ct.   23" is a line number
         moved = _AFTER_LINE_NUMBER.match(after) if not short and page.isdigit() and int(page) <= 28 else None
         if moved:  # "140 S. Ct.  23 1721, 1723": 23 is a line number of pleading paper, 1721 the page
             matched, page = matched[:matched.rfind(page)].rstrip() + " " + moved.group(1), moved.group(1)
@@ -384,19 +556,22 @@ def extract(text):
             "pin": pin_page,
             "year": year,
             "court": court,
-            "name": "" if short else _cited_name(flat, c, start),
+            "name": "" if short else named(start),
             "short_name": _short_name(flat, start),
             "short": short,
             # eyecite's reading of the parties; used only to be more lenient when matching names
             # (joined with "v." so names_agree can ask that each party match, as for the name Redline read)
-            "parties": "" if short else " v. ".join(x for x in (c.metadata.plaintiff, c.metadata.defendant) if x),
+            "parties": "" if short else " v. ".join(_DOCKET.sub("", x) for x in (c.metadata.plaintiff, c.metadata.defendant) if x),
         })
     taken = [tuple(f["span"]) for f in found]
     for p in phantom_series(flat, taken):
         m = _YEAR.match(flat[p["span"][1]:p["span"][1] + 80])
         p.update({"page_text": str(p["page"]), "pin": None, "year": int(m.group(2)) if m else None,
-                  "court": m.group(1).strip(" ,") if m else "", "name": _cited_name(flat, None, p["span"][0]), "parties": "",
+                  "court": m.group(1).strip(" ,") if m else "", "name": _cited_name(flat, None, p["span"][0], broken(p["span"][0])), "parties": "",
                   "short_name": "", "short": False})
         found.append(p)
+    for f in found:
+        a, b = f["span"]
+        f["span"] = [at[a], at[b - 1] + 1]
     found.sort(key=lambda c: c["span"][0])
     return found
