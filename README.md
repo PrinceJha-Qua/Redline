@@ -354,7 +354,7 @@ ingest/           fetch_cap.py (CAP download) · build_store.py (core, lean, hyb
 web/              index.html (landing) · app.html (checker) · rules.html (court rules) · rerun.html · certificate.html · toa.html · replay.html · extension.html · word.html, word-live.js (the pane in Word) · data/replay.json
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · false_alarms_modern.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
-                  crosscheck_raw.py · equivalence.py · mutations.py · scale_compare.py · relate_repro/ · results/
+                  crosscheck_raw.py · equivalence.py · mutations.py · brief_sweep.py · scale_compare.py · relate_repro/ · results/
 tests/            588 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
 docs/             RECORD · WORD · TOA · SCALING_RELATE · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST · COURT_RULES
 data/             redline-us/ (committed store) · modern/ (page maps since 2020) · reporters_all.json · pagemap_audit.json · overrulings.json · companions.json · court_rules/ (AI rules and the source texts)
