@@ -48,6 +48,8 @@ def test_checking_opens_no_network_connection(client, no_network):
     assert r.status_code == 200
     r = client.post("/api/markup", files={"file": ("brief.txt", BRIEF.encode(), "text/plain")})
     assert r.status_code == 200
+    for path in ("/api/toa", "/api/toa/file"):
+        assert client.post(path, files={"file": ("brief.txt", BRIEF.encode(), "text/plain")}).status_code == 200
     assert no_network == []
 
 
@@ -57,6 +59,7 @@ def test_no_brief_text_in_logs(client, caplog):
     client.post("/api/markup", files={"file": ("brief.md", BRIEF.encode(), "text/markdown")})
     docx_bytes = (SAMPLES / "ai_brief.docx").read_bytes()
     client.post("/api/markup", files={"file": ("ai_brief.docx", docx_bytes, DOCX)})
+    client.post("/api/toa/file", files={"file": ("ai_brief.docx", docx_bytes, DOCX)})
     assert MARKER not in caplog.text
     assert "Varghese" not in caplog.text
 
@@ -96,6 +99,8 @@ def test_uploads_never_touch_the_disk(client, monkeypatch, tmp_path):
     docx_bytes = (SAMPLES / "ai_brief.docx").read_bytes()
     r = client.post("/api/markup", files={"file": ("ai_brief.docx", docx_bytes, DOCX)})
     assert r.status_code == 200
+    r = client.post("/api/toa/file", files={"file": ("ai_brief.docx", docx_bytes, DOCX)})
+    assert r.status_code == 200
     assert writes == []
 
 
@@ -106,7 +111,7 @@ def test_graph_is_opened_read_only(client):
         s.query("CREATE (:Probe {x: 1})")
 
 
-@pytest.mark.parametrize("path", ["/", "/app", "/replay", "/rerun", "/certificate", "/extension", "/api/coverage"])
+@pytest.mark.parametrize("path", ["/", "/app", "/replay", "/rerun", "/certificate", "/toa", "/extension", "/api/coverage"])
 def test_pages_can_only_talk_to_this_server(client, path):
     r = client.get(path)
     assert r.status_code == 200

@@ -4,6 +4,8 @@
     POST /api/record         {"text": "...", "format": "pdf"}  -> a proof record that can be rerun
     POST /api/certificate    a brief and who signs it  -> a verification certificate to sign and attach
     POST /api/rerun          a proof record or certificate  -> does every answer still come out the same?
+    POST /api/toa            a brief (.pdf, .docx, .txt)  -> its table of authorities, and what is wrong with the one in it
+    POST /api/toa/file       the same brief  -> a Word file with the table in it
     GET  /api/page           the real case on a page of a volume, and its neighbours
     GET  /api/suggest?name=  the real cases with a name (the repair for a fabricated citation)
     GET  /api/authority?q=   real cases courts have cited for a proposition (&circuit=3d&as_of=2019)
@@ -244,6 +246,33 @@ def api_rerun(record: UploadFile = File(...), brief: UploadFile | None = File(No
         _bad(e)
 
 
+def _toa(work, file, *args):
+    name = Path(file.filename or "brief.docx").name
+    try:
+        return work(_read_upload(file), name, *args)
+    except UnicodeDecodeError:
+        raise HTTPException(422, "Could not read the brief as UTF-8 text.")
+    except ValueError as e:
+        _bad(e)
+
+
+@app.post("/api/toa")
+def api_toa(file: UploadFile = File(...), as_of: str | None = Form(None)):
+    """Build the table of authorities of a .pdf, .docx, .txt or .md brief, and check the table already in it:
+    missing and uncited authorities, wrong page numbers, citations that differ, and cases that do not exist."""
+    return _toa(service.table_of_authorities, file, as_of)
+
+
+@app.post("/api/toa/file")
+def api_toa_file(file: UploadFile = File(...), as_of: str | None = Form(None), passim: bool = Form(False)):
+    """The table as a Word file. A .docx brief comes back whole, with every citation marked and the table in it."""
+    out, result, done = _toa(service.table_of_authorities_file, file, as_of, passim)
+    stem = Path(file.filename or "brief").name.rsplit(".", 1)[0]
+    summary = {"authorities": len(result["authorities"]), "problems": len(result["problems"]), "done": done}
+    return Response(out, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document", headers={
+        "Content-Disposition": f'attachment; filename="{_safe(stem)}.toa.docx"', "X-Redline-Summary": json.dumps(summary)})
+
+
 @app.get("/api/page")
 def api_page(volume: str, page: int):
     """The real case on a page of a volume (key such as F3d:925), with the cases before and after it."""
@@ -348,6 +377,10 @@ if WEB.is_dir():
     @app.get("/rules", include_in_schema=False)
     def court_rules():
         return FileResponse(WEB / "rules.html")
+
+    @app.get("/toa", include_in_schema=False)
+    def toa_page():
+        return FileResponse(WEB / "toa.html")
 
     @app.get("/replay", include_in_schema=False)
     def replay():

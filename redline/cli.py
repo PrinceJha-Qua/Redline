@@ -256,6 +256,58 @@ def cmd_rules(args):
     return 0 if any(x["status"] == "in force" for x in r["rules"]) else 1
 
 
+PLACED = {"replaced": "The old table was replaced.", "added": "The table was added before the brief's first heading.",
+          "end": "No heading was found to put the table before, so it is at the end.", "new": "The file holds only the table."}
+
+
+def cmd_toa(args):
+    """Print the table and what is wrong with the one in the brief; with -o, write it to a Word file. Exits 1 when
+    something is wrong, 2 when the file cannot be read."""
+    from pathlib import Path
+    from . import service
+
+    src, done = Path(args.file), None
+    data = src.read_bytes()
+    if args.out:
+        out = Path(args.out)
+        if out.suffix.lower() != ".docx":
+            raise ValueError("Name the output .docx.")
+        if out.resolve() == src.resolve():
+            raise ValueError("The output would overwrite the brief. Choose another name.")
+        made, r, done = service.table_of_authorities_file(data, src.name, args.as_of, args.passim)
+        out.write_bytes(made)
+    else:
+        r = service.table_of_authorities(data, src.name, args.as_of)
+    if args.json:
+        print(json.dumps(r, indent=2, ensure_ascii=False))
+        return 0 if r["ok"] else 1
+    on, category = sys.stdout.isatty() and not args.no_colour, None
+    for a in r["authorities"]:
+        if a["category"] != category:
+            category = a["category"]
+            print(f"\n{category.upper()}")
+        listed = "passim" if args.passim and len(a["pages"]) >= 5 else ", ".join(a["pages"])
+        print(f"  {a['text']}" + (f" {'.' * max(3, 90 - len(a['text']))} {listed}" if listed else ""))
+    if not r["pages"]["known"]:
+        print("\nThis file does not record its page breaks, so the pages are not listed. Use the PDF, or a .docx saved by Word.")
+    elif r["pages"]["source"] == "counted":
+        print("\nNo page numbers are printed in this file, so pages are counted from its first page.")
+    t = r["table"]
+    print(f"\nThe table in the brief: {t['count']} entries, {t['matched']} matched to a citation."
+          + (f" {t['pages_right']} of {t['pages_checked']} page numbers are right." if t["pages_checked"] else "") if t
+          else "\nThe brief has no table of authorities yet.")
+    for p in r["problems"]:
+        print(f"{_paint('WRONG' if p['level'] == 'error' else 'LOOK ', COLOURS['FABRICATED' if p['level'] == 'error' else 'UNVERIFIABLE'], on)} {p['entry']}")
+        print(f"      {p['message']}")
+    for u in r["unplaced"]:
+        print(f"LOOK  {u['text']}" + (f", page {u['page']}" if u["page"] else "") + "\n      Redline found no full citation for this short form.")
+    if t and t["unread"]:
+        print(f"Not checked, because Redline cannot read them as citations: {len(t['unread'])} entries, such as {t['unread'][0]}")
+    if done:
+        print(f"\n{args.out}: {PLACED[done]}" + (" Open it in Word and answer Yes when it asks to update the fields: Word fills in the page numbers." if done != "new" else ""))
+    return 0 if r["ok"] else 1
+
+
 RERUN = {"reproduced": "\033[32m", "holds": "\033[32m", "answered": "\033[33m", "changed": "\033[31m", "altered": "\033[31m"}
 
 
@@ -404,8 +456,16 @@ def main(argv=None):
     ru.add_argument("--on", help="the rules on this date (YYYY-MM-DD), such as the filing date")
     ru.add_argument("--json", action="store_true")
     ru.set_defaults(fn=cmd_rules)
+    ta = sub.add_parser("toa", help="build a brief's table of authorities and check the one in it; exits 1 if something is wrong")
+    ta.add_argument("file", help="the brief: .pdf, .docx, .txt or .md")
+    ta.add_argument("-o", "--out", help="write a .docx: a Word brief with the table in it, or only the table for other files")
+    ta.add_argument("--passim", action="store_true", help="write \"passim\" for authorities on five or more pages")
+    ta.add_argument("--as-of", help="check as of a year or date, such as the filing date")
+    ta.add_argument("--json", action="store_true")
+    ta.add_argument("--no-colour", action="store_true")
+    ta.set_defaults(fn=cmd_toa)
     args = p.parse_args(argv)
-    if args.fn in (cmd_record, cmd_certify, cmd_rerun, cmd_rules, cmd_word):
+    if args.fn in (cmd_record, cmd_certify, cmd_rerun, cmd_rules, cmd_word, cmd_toa):
         try:
             sys.exit(args.fn(args))
         except (OSError, ValueError) as e:

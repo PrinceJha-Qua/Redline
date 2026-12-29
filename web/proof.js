@@ -1,5 +1,5 @@
 "use strict";
-// What the checker, the landing page and the rerun page share: the drawing of the pages around a
+// What the checker, the landing page, the rerun page and the table of authorities page share: the drawing of the pages around a
 // citation, and saving a proof record.
 window.REDLINE_PROOF = (function () {
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
@@ -35,16 +35,17 @@ window.REDLINE_PROOF = (function () {
     return r.json();
   }
 
-  // Ask the server for a record and save it. `body` is an object (sent as JSON) or a FormData.
-  async function save(url, body) {
+  // Ask the server for a file (a record, unless `what` says otherwise) and save it. `body` is an object
+  // (sent as JSON) or a FormData.
+  async function save(url, body, what = "record") {
     const form = body instanceof FormData;
     let r;
     try {
       r = await fetch(url, { method: "POST", headers: form ? {} : { "Content-Type": "application/json" }, body: form ? body : JSON.stringify(body) });
-    } catch (e) { throw new Error("The record could not be made. Is the server running?"); }
+    } catch (e) { throw new Error(`The ${what} could not be made. Is the server running?`); }
     if (!r.ok) {
       const d = await r.json().catch(() => ({}));
-      throw new Error(typeof d.detail === "string" ? d.detail : `The record could not be made (${r.status}).`);
+      throw new Error(typeof d.detail === "string" ? d.detail : `The ${what} could not be made (${r.status}).`);
     }
     const m = /filename="([^"]+)"/.exec(r.headers.get("Content-Disposition") || "");
     const name = m ? m[1] : "brief.proof-record.pdf", href = URL.createObjectURL(await r.blob());
@@ -54,9 +55,9 @@ window.REDLINE_PROOF = (function () {
     return { name };
   }
 
-  async function busy(button, work) {
+  async function busy(button, work, saying = "Writing the record…") {
     const label = button.textContent;
-    button.disabled = true; button.textContent = "Writing the record…";
+    button.disabled = true; button.textContent = saying;
     try { return await work(); } finally { button.disabled = false; button.textContent = label; }
   }
 

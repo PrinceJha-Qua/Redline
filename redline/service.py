@@ -90,6 +90,30 @@ def rerun_record(data, text=None, file_bytes=None):
     return record.rerun(store(), record.validate(found), text, file_bytes)
 
 
+def table_of_authorities(data, name, as_of=None):
+    """The table of authorities of a .pdf, .docx, .txt or .md brief, and what is wrong with the one in it."""
+    from . import pages, toa  # pages reads Word files through markup, which imports this module
+
+    result, _ = toa.analyse(store(), pages.read(data, name), as_of_year(as_of))
+    return {"document": name, **result}
+
+
+def table_of_authorities_file(data, name, as_of=None, passim=False):
+    """(Word file, result, what was done). A Word brief comes back with its citations marked and the table in it;
+    anything else gives a new Word file that holds the table."""
+    from . import pages, toa, toa_docx
+
+    brief = pages.read(data, name)
+    result, work = toa.analyse(store(), brief, as_of_year(as_of))
+    if not result["authorities"]:
+        raise ValueError("No authorities were found in this brief, so there is no table to build.")
+    if isinstance(brief, pages.WordBrief):
+        out, done = toa_docx.into_brief(brief, result, work, passim)
+    else:
+        out, done = toa_docx.new_file(result, passim), "new"
+    return out, {"document": name, **result}, done
+
+
 def pages_around(volume, page):
     """The case on a page of a volume (key such as "F3d:925"), and the cases printed before and after it."""
     found = page_map(store(), volume, page)

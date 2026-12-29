@@ -15,7 +15,7 @@
 ![Relate](https://img.shields.io/badge/graph-Relate%20by%20Neo4j-0f7c6b)
 ![cases](https://img.shields.io/badge/cases-6%2C585%2C543-c0392b)
 ![false alarms](https://img.shields.io/badge/false%20alarms-0%20in%2091%2C870-2e7d32)
-![tests](https://img.shields.io/badge/tests-344-555)
+![tests](https://img.shields.io/badge/tests-344310-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
 **[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales on Relate](docs/SCALING_RELATE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Proof records](docs/RECORD.md)** · **[Certificates](docs/CERTIFICATE.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)** · **[Relate issue #1163](https://github.com/relatedb/relate/issues/1163)**
@@ -76,6 +76,7 @@ On top of the verdicts:
 - **Quote checking:** is the quotation in the case, word for word? Redline shows the court's words next to the brief's, and says when they come from another case or a dissent ([how](docs/QUOTES.md)).
 - **Pin-cite checking:** is it on the page the brief cites? "On page 678, not page 670 as the brief says, and the word 'not' was dropped" ([how](docs/QUOTES.md#the-page)).
 - **Verification certificates:** a proof record with a statement to sign and attach, tied to the exact file and data version, with an optional independent timestamp ([how](docs/CERTIFICATE.md)).
+- **Table of authorities:** built from the brief, or checked against it: cases left out, wrong pages, entries never cited, and cases that do not exist. A Word brief comes back with its citations marked and the table in it ([how](docs/TOA.md)).
 - **Repairs:** the real case with the cited name, chosen by the court the brief names when several share it.
 - **Good law as of a filing date:** a 2023 brief citing *Chevron* cited good law.
 - **What if:** overrule a case hypothetically, see who relied on it, then roll it back.
@@ -116,7 +117,7 @@ On top of the verdicts:
 | **Court rule finder** (`/rules`) | Pick your court and judge: which AI rules apply, the certification wording where the court supplies one, and a link to the official document. [docs/COURT_RULES.md](docs/COURT_RULES.md) |
 | **Redline Lens** (browser extension) | Marks every citation on any page, including ChatGPT and Claude answers as they stream. It talks to Redline on your machine by default. [`extension/`](extension/README.md) |
 | **Your AI tools** | MCP (stdio and HTTP) for Claude Code, Claude Desktop and Cursor; an OpenAPI schema for ChatGPT custom GPTs; plain HTTP. [docs/CONNECT_AI.md](docs/CONNECT_AI.md) |
-| **Command line** | `redline check`, `redline opinions add`, `redline word`, `redline record`, `redline certify`, `redline rerun`, `redline markup`, `redline authority`, `redline what-if`, `redline query`, `redline rules` |
+| **Command line** | `redline check`, `redline opinions add`, `redline word`, `redline record`, `redline certify`, `redline rerun`, `redline markup`, `redline toa`, `redline authority`, `redline what-if`, `redline query`, `redline rules` |
 
 <p align="center"><img src="web/img/lens.png" alt="Redline Lens on a chat answer: fabricated citations in red, the evidence card open" width="80%" /></p>
 
@@ -259,6 +260,7 @@ REDLINE_STORE=data/packs/redline-us-all-hybrid REDLINE_RESEARCH_STORE=data/redli
 .venv/bin/redline rerun brief.proof-record.pdf --brief brief.docx   # exits 1 if any answer differs
 .venv/bin/redline word                                # underline wrong citations in Word as you type
 .venv/bin/redline markup brief.docx                   # -> brief.redline.docx with tracked changes
+.venv/bin/redline toa brief.docx -o brief.toa.docx    # its table of authorities, built and checked
 .venv/bin/redline authority "temporal proximity alone is insufficient" --circuit Third
 .venv/bin/redline what-if US:545:967 --brief brief.txt
 ```
@@ -325,6 +327,7 @@ With the Relate CLI: `relate --database data/redline-us --read-only`.
 | `POST /api/record`, `POST /api/record/file` | the proof record for text or a file, as JSON or PDF |
 | `POST /api/certificate` | a certificate for an uploaded brief, ready to sign (`/api/certificate/preview` lists what is left to the signer) |
 | `POST /api/rerun` | multipart `record` and optional `brief`: does every answer still come out the same? |
+| `POST /api/toa`, `POST /api/toa/file` | multipart `file` (.docx, .pdf, .txt, .md) and optional `as_of`: the table of authorities and what is wrong with the one in the brief, or the Word file (`passim=true` to shorten long page lists) |
 | `GET /api/page?volume=&page=` | the real case on a page, and the cases before and after it |
 | `GET /api/authority?q=&circuit=&as_of=` | real cases for a proposition |
 | `GET /api/suggest?name=` | real cases with a given name (repairs) |
@@ -334,7 +337,7 @@ With the Relate CLI: `relate --database data/redline-us --read-only`.
 | `GET /api/courts`, `GET /api/court-rules?court=&judge=&on=` | every court and the judges on file; the AI rules for one of them on a date |
 | `GET /openapi.json` | the schema (ChatGPT Actions), with short operation ids: `check`, `authority`, … |
 
-**MCP tools:** `check_citations`, `find_authority`, `related_authority`, `what_if_overruled`,
+**MCP tools:** `check_citations`, `table_of_authorities`, `find_authority`, `related_authority`, `what_if_overruled`,
 `get_case`, `search_cases`, `coverage`, `court_ai_rules`. These are available over stdio (`redline mcp`) and over
 HTTP (`/mcp/`).
 
@@ -344,15 +347,15 @@ HTTP (`/mcp/`).
 
 ```
 redline/          the product: verify.py (verdicts, guards) · status.py (good law, caution) · record.py, record_pdf.py (proof records, rerun) · certificate.py, certificate_pdf.py, stamp.py (certificates) · agent.py (repairs,
-                  find_authority, what-if) · markup.py (Word/MD/TXT) · word_addin.py (live checking in Word) · api.py · mcp_server.py · cli.py · store.py · rules.py (court AI rules)
+                  find_authority, what-if) · markup.py (Word/MD/TXT) · word_addin.py (live checking in Word) · pages.py, toa.py, toa_docx.py (table of authorities) · api.py · mcp_server.py · cli.py · store.py · rules.py (court AI rules)
 ingest/           fetch_cap.py (CAP download) · build_store.py (core, lean, hybrid packs) · reporters_all.py · overrulings.py
                   courtlistener.py · attest.py · modern_maps.py · extend_store.py (2020 to now, from CourtListener)
-web/              index.html (landing) · app.html (checker) · rules.html (court rules) · rerun.html · certificate.html · replay.html · extension.html · word.html, word-live.js (the pane in Word) · data/replay.json
+web/              index.html (landing) · app.html (checker) · rules.html (court rules) · rerun.html · certificate.html · toa.html · replay.html · extension.html · word.html, word-live.js (the pane in Word) · data/replay.json
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · false_alarms_modern.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
                   crosscheck_raw.py · equivalence.py · mutations.py · scale_compare.py · relate_repro/ · results/
-tests/            344 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
-docs/             RECORD · WORD · SCALING_RELATE · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST · COURT_RULES
+tests/            344310 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
+docs/             RECORD · WORD · TOA · SCALING_RELATE · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST · COURT_RULES
 data/             redline-us/ (committed store) · modern/ (page maps since 2020) · reporters_all.json · pagemap_audit.json · overrulings.json · court_rules/ (AI rules and the source texts)
 scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh · check_court_rules.py (have the orders changed?)
 ```
@@ -363,7 +366,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 
 | Suite | What it proves | Command | Result |
 |---|---|---|---|
-| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 305275 passed |
+| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 305275310 passed |
 | Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 5 passed |
 | Mutation testing | each of 16 safeguards removed in turn must fail the tests | `python bench/mutations.py` | 16 of 16 caught |
 | False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870 |

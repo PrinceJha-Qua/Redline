@@ -59,7 +59,7 @@ def test_mcp_lists_and_calls_tools(client):
             "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "test", "version": "0"}}}
     assert client.post("/mcp/", json=init, headers=headers).status_code == 200
     tools = client.post("/mcp/", json={"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, headers=headers).json()
-    assert {t["name"] for t in tools["result"]["tools"]} == {"check_citations", "get_case", "search_cases", "coverage",
+    assert {t["name"] for t in tools["result"]["tools"]} == {"check_citations", "table_of_authorities", "get_case", "search_cases", "coverage",
                                                                   "find_authority", "related_authority", "what_if_overruled",
                                                                   "court_ai_rules"}
     call = {"jsonrpc": "2.0", "id": 3, "method": "tools/call",

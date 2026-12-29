@@ -571,3 +571,16 @@ button.ex:hover .ex-run { color: var(--ink); }
 .ct-check { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; line-height: 1.55; }
 .ct-check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--ink); }
 @media (max-width: 620px) { .ct-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* The table of authorities page. */
+.ta-files { grid-template-columns: 2fr 1fr; } @media (max-width: 620px) { .ta-files { grid-template-columns: 1fr; } }
+.ta-year { display: grid; gap: 4px; align-content: center; } .ta-year i { font-style: normal; font-weight: 500; color: var(--muted); }
+.ta-year input { width: 100%; font: 500 14px/1.4 var(--mono); color: var(--ink); background: var(--paper); border: var(--bw) solid var(--line); border-radius: 8px; padding: 9px 12px; }
+#ta-out { display: grid; gap: 18px; scroll-margin-top: 84px; max-width: 900px; width: 100%; margin: 0 auto; }
+.ta-save { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 8px; font-size: 14px; }
+.ta-table { padding: 22px clamp(16px, 4vw, 38px) 28px; font-family: var(--serif); font-size: 16px; }
+.ta-table h3 { text-align: center; font-size: 22px; } .ta-table h4 { margin: 18px 0 6px; font-size: 16px; }
+.ta-table ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; } .ta-table li { display: flex; align-items: baseline; gap: 6px; }
+.ta-text { max-width: 78%; overflow-wrap: anywhere; } .ta-text a { color: inherit; } .ta-table .chip { font-size: 11px; }
+.ta-dots { flex: 1; min-width: 14px; border-bottom: 2px dotted var(--muted); } .ta-pages { max-width: 30%; text-align: right; }
+.ta-unread { font-size: 14.5px; } .ta-unread summary { cursor: pointer; font-weight: 700; } .ta-unread li { overflow-wrap: anywhere; }
