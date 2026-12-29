@@ -1,0 +1,141 @@
+"""What later opinions say of a case: read by ingest/treatments.py, shown by redline/status.py."""
+import json
+
+import pytest
+
+from ingest import treatments as t
+from redline import service, status
+from redline.status import in_words
+
+
+def finds(text, kind="majority"):
+    return list(t.finds({"at": "x~1~2", "name": "State v. Later", "cites": ["9 F.3d 1"], "court": "5th Cir.",
+                         "date": "2015-01-01", "p": [[kind, text]]}))
+
+
+def tied(text):
+    (f,) = finds(text)
+    return f["of"][0]["text"], f["by"] and f["by"]["text"], t.kind_of(f)
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("See Conley v. Gibson, 355 U.S. 41, 45-46, 78 S.Ct. 99, 2 L.Ed.2d 80 (1957), abrogated by Bell Atl. Corp. v. Twombly, "
+     "550 U.S. 544 (2007).", ("355 U.S. 41", "550 U.S. 544", ("abrogated", ""))),
+    ("City of Auburn v. Qwest, 260 F.3d 1160, 1172-73 (9th Cir.2001), overruled on other grounds by Sprint Telephony PCS, "
+     "L.P. v. Cnty. of San Diego, 543 F.3d 571 (9th Cir.2008).", ("260 F.3d 1160", "543 F.3d 571", ("overruled", "other"))),
+    ("Maden v. Emmons, 83 Ind. 331 (1882), overruled in part by Gillespie v. Rump, 163 Ind. 457, 72 N.E. 138 (1904).",
+     ("83 Ind. 331", "163 Ind. 457", ("overruled", "part"))),
+    # scanned "in part"
+    ("Stone v. Ariz. Highway Comm’n, 93 Ariz. 384, 392, 381 P.2d 107, 112 (1963), overruled in pari by Grimm v. Ariz. Bd. "
+     "of Pardons, 115 Ariz. 260 (1977).", ("93 Ariz. 384", "115 Ariz. 260", ("overruled", "part"))),
+    # "Corp." and "Dept." do not end the sentence before the overruling case is named
+    ("Smith v. Jones, 594 P.2d 38 (Alaska 1979), overruled by Dura Corp. v. Harned, 703 P.2d 396 (Alaska 1985).",
+     ("594 P.2d 38", "703 P.2d 396", ("overruled", ""))),
+    ("Roary v. State, 385 Md. 217, 867 A.2d 1095 (2005), is overruled.", ("385 Md. 217", None, ("overruled", ""))),
+    ("In doing so, we overrule our decision in Jackson v. State, 276 Ga. 408 (577 SE2d 570) (2003).",
+     ("276 Ga. 408", None, ("overruled", ""))),
+    ("We disapprove In re Precious D., supra, 189 Cal.App.4th 1251, to the extent it is inconsistent with this opinion.",
+     ("189 Cal.App.4th 1251", None, ("disapproved", "part"))),
+])
+def test_a_statement_is_tied_to_both_cases(text, expected):
+    assert tied(text) == expected
+
+
+@pytest.mark.parametrize("text", [
+    "The State asks that we overrule Jackson v. State, 276 Ga. 408 (2003).",
+    "We are bound by prior decisions unless or until we overrule them. United States v. Jordan, 635 F.3d 1181 (11th Cir. 2011).",
+    "We overrule Martin’s fifth proposition of law on the authority of State v. Belton, 149 Ohio St.3d 165 (2016).",
+    "We overrule appellant’s sole issue. See Jackson v. Denno, 378 U.S. 368 (1964).",
+    "Auer v. Robbins, 519 U.S. 452, 117 S.Ct. 905 (1997), should be overruled.",
+    "Jackson v. State, 276 Ga. 408 (2003), was not overruled by Smith v. State, 280 Ga. 1 (2005).",
+])
+def test_a_wish_or_another_thing_overruled_is_left_out(text):
+    assert finds(text) == []
+
+
+def test_a_dissent_cannot_announce_an_overruling_but_may_report_one():
+    assert finds("We overrule Jackson v. State, 276 Ga. 408 (2003).", "dissent") == []
+    assert len(finds("Smith v. Jones, 594 P.2d 38 (Alaska 1979), overruled by Doe v. Roe, 703 P.2d 396 (Alaska 1985).", "dissent")) == 1
+
+
+def test_a_case_that_only_reports_the_change_is_not_the_overruler():
+    (f,) = finds("Library of Cong. v. Shaw, 478 U.S. 310 (1986), abrogated by statute on other grounds as recognized in "
+                 "Landgraf v. USI Film Prods., 511 U.S. 244 (1994).")
+    assert t.only_recognised(f)
+
+
+def case(court, id=None, year=1990):
+    return {"id": id or "X:1:1", "court": court, "year": year}
+
+
+@pytest.mark.parametrize("by, of, expected", [
+    ("U.S.", "9th Cir.", True), ("9th Cir.", "U.S.", False), ("Wyo.", "U.S.", False), ("9th Cir.", "4th Cir.", False),
+    ("9th Cir.", "9th Cir.", True), ("Fed.Cir.", "Fed. Cir.", True), ("9th Cir.", "D. Haw.", True), ("D. Haw.", "9th Cir.", False),
+    ("Tex. Crim. App.", "Tenn. Crim. App.", False), ("Cal.", "Cal. Ct. App.", True), ("Cal.", "9th Cir.", True),
+    ("9th Cir.", "Cal. Ct. App.", False), ("9th Cir.", "B.A.P. 9th Cir.", True), ("Fed. Cir.", "Ct. Cl.", True), ("", "Cal.", None),
+])
+def test_only_a_court_with_the_power_can_overrule(by, of, expected):
+    assert t.could_overrule(case(by), case(of)) is expected
+
+
+def test_the_old_fifth_circuit_binds_the_eleventh():
+    assert t.could_overrule(case("11th Cir."), case("5th Cir.", year=1979)) is True
+    assert t.could_overrule(case("11th Cir."), case("5th Cir.", year=1995)) is False
+
+
+def test_most_opinions_decide_how_an_overruling_is_described_and_the_overruling_court_has_the_last_word():
+    def said(kind, at, here=False):
+        return {"by": {**case("Kan.", "Kan:2:2"), "name": "B", "cite": "2 Kan. 2"}, "verb": "overruled", "kind": kind, "here": here,
+                "said": f"A, 1 Kan. 1, overruled {kind} by B, 2 Kan. 2", "src": [at, "C", ["3 Kan. 3"], "Kan.", "2001-01-01"]}
+    assert t.row([said("other", "a"), said("other", "b"), said("", "c")])[5:8] == ["overruled", "other", 3]
+    assert t.row([said("other", "a"), said("other", "b"), said("part", "c", here=True)])[6] == "part"
+
+
+def test_the_data_file_is_well_formed():
+    data = status.treatments()
+    assert len(data) > 9000
+    for case_id, rows in data.items():
+        for by_id, name, cite, year, court, verb, kind, opinions, said, s_name, s_cite, s_year in rows:
+            assert by_id != case_id and name and cite and opinions >= 1
+            assert verb in ("overruled", "abrogated", "disapproved") and kind in ("", "part", "other")
+            assert len(said) <= t.LONGEST + 5 and year <= s_year + 1
+
+
+def only(text, **kw):
+    (c,) = service.check_text(text, suggest=False, **kw)["citations"]
+    return c
+
+
+def test_a_circuit_case_overruled_by_its_own_circuit_is_shown_with_the_courts_sentence():
+    c = only("City of Auburn v. Qwest Corp., 260 F.3d 1160 (9th Cir. 2001).")
+    assert (c["verdict"], c["status"]) == ("VERIFIED", "overruled in part")
+    assert "on other grounds by Sprint Telephony" in c["reason"] and "“" in c["reason"]
+    by = c["overruled_by"][0]
+    assert by["id"] == "F3d:543:571" and by["opinions"] > 1 and by["said_by"]["cite"]
+    assert {"source": "F3d:543:571", "target": "F3d:260:1160", "type": "OVERRULES"} in c["evidence"]["edges"]
+    json.dumps(c)
+
+
+def test_a_filing_from_before_the_overruling_cited_good_law():
+    c = only("City of Auburn v. Qwest Corp., 260 F.3d 1160 (9th Cir. 2001).", as_of=2005)
+    assert c["status"] == "good law" and c["later"][0]["year"] == 2008 and "later" in c["reason"]
+
+
+def test_the_supreme_court_list_and_the_courts_agree_on_one_overruling():
+    c = only("Bowers v. Hardwick, 478 U.S. 186 (1986).")
+    assert c["status"] == "overruled" and [o["id"] for o in c["overruled_by"]].count("US:539:558") == 1
+    assert c["overruled_by"][0]["said"]
+
+
+def test_the_words_shown_for_each_kind():
+    o = {"name": "B", "cite": "2 F.3d 2", "year": 1999, "partial": True, "verb": "abrogated", "grounds": "other"}
+    assert in_words(o) == "Abrogated on other grounds by B, 2 F.3d 2 (1999)."
+    assert in_words({**o, "grounds": "", "verb": None, "partial": False}) == "Overruled by B, 2 F.3d 2 (1999)."
+
+
+def test_a_disapproved_case_is_a_caution_not_an_overruling(monkeypatch):
+    row = [None, "Holy Cross v. Wolf", "44 S.W.3d 562", 2001, "Tex.", "disapproved", "", 1, "X, disapproved by Holy Cross",
+           "Y", "1 S.W.3d 1", 2002]
+    monkeypatch.setattr(status, "treatments", lambda: {"F3d:925:1291": [row]})
+    c = status.status_of(service.store(), {"id": "F3d:925:1291"})
+    assert c["status"] == "caution" and c["reason"].startswith("Disapproved by Holy Cross v. Wolf")

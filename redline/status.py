@@ -70,7 +70,8 @@ def in_words(o):
     if o.get("said"):
         s = o["said_by"]
         who = "In its words" if s["cite"] == o["cite"] else f"{s['name']}, {s['cite']} ({s['year']})"
-        line += f" {who}: \u201c{o['said']}\u201d"
+        many = f" {o['opinions']:,} opinions say so." if o["opinions"] > 1 else ""
+        line += f"{many} {who}: \u201c{o['said']}\u201d"
     return line
 
 _OVERRULED_BY = """
