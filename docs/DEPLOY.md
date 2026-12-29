@@ -16,7 +16,7 @@ docker run --rm -p 7860:7860 redline        # http://localhost:7860
 1. Create a Space at <https://huggingface.co/new-space>: SDK **Docker**, template **Blank**, hardware
    **CPU basic** (free). Name it `redline`.
 2. Build the all-cases store once (`python -m ingest.fetch_cap --all`, then `python -m ingest.build_store --pack us-all-hybrid`),
-   log in, and upload. The script packs the `main` branch plus the federal store, and writes the Space's
+   turn it into one file that needs far less memory (`make lookup`), log in, and upload. The script packs the `main` branch plus that file (or the store, if there is no file), and writes the Space's
    own README front matter:
 
 ```bash

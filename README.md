@@ -15,7 +15,7 @@
 ![Relate](https://img.shields.io/badge/graph-Relate%20by%20Neo4j-0f7c6b)
 ![cases](https://img.shields.io/badge/cases-6%2C585%2C543-c0392b)
 ![false alarms](https://img.shields.io/badge/false%20alarms-0%20in%2091%2C870-2e7d32)
-![tests](https://img.shields.io/badge/tests-738-555)
+![tests](https://img.shields.io/badge/tests-772-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
 **[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales on Relate](docs/SCALING_RELATE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Proof records](docs/RECORD.md)** · **[Certificates](docs/CERTIFICATE.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)** · **[Relate issue #1163](https://github.com/relatedb/relate/issues/1163)**
@@ -129,6 +129,7 @@ On top of the verdicts:
 - **Mode: directory.** Two directory stores, both opened **read-only** and in process:
   - `data/redline-us/`: the **core store**, committed to this repo. U.S. Reports, F.3d, F.4th and F. Supp. 3d from volume 1 to 2026, and 18 more reporters from about 2018 on: 362,934 cases, about 70 MB. It runs from a fresh clone with no download.
   - `data/packs/redline-us-all-hybrid/`: the **all-cases store**. 6,707,717 cases, 640 MB, built from public data with `make all-cases`: every case the Caselaw Access Project publishes, plus the volumes since 2020.
+- **For a small server, the same answers from one file.** `make lookup` writes what a brief check reads from the all-cases store into one SQLite file (575 MB). Checking then takes about 240 MB of memory instead of 6 GB, with every verdict identical ([the comparison](docs/SCALING_RELATE.md#7-the-same-answers-from-a-file)). Relate still builds that data and answers the graph questions: find-authority, related cases, what-if.
 - **Why this mode:**
   - *Inspectable.* Parquet files a judge can open, commit and diff. The same graph as a single `.rl` file measured about eight times larger.
   - *Local and private.* A firm's draft brief never leaves the machine (see [Privacy](#privacy)).
@@ -250,6 +251,8 @@ each with its proof.
 make all-cases                 # download CAP metadata (3.4 GB gzipped), build (≈27 min), cross-check against the raw data, add the volumes since 2020
 # or: make store               # download the prebuilt store from the GitHub release
 REDLINE_STORE=data/packs/redline-us-all-hybrid REDLINE_RESEARCH_STORE=data/redline-us make run
+# with little memory, after either of the two above:
+make lookup && REDLINE_STORE=data/lookup/redline-us-all.sqlite make run
 ```
 
 **Command line:**
@@ -285,6 +288,7 @@ own copy (Docker + Caddy + HTTPS, any Ubuntu VM): [docs/DEPLOY.md](docs/DEPLOY.m
 |---|---|---|
 | **`data/redline-us/`** | **The persistent Relate store, committed to this repo:** U.S. Reports, F.3d, F.4th, F. Supp. 3d and recent state volumes, 362,934 cases | ≈70 MB |
 | `data/packs/redline-us-all-hybrid/` | The all-cases Relate store (built or downloaded; not in git) | 630 MB |
+| `data/lookup/redline-us-all.sqlite` | What a brief check reads from the all-cases store, as one SQLite file (`make lookup`; not in git) | 575 MB |
 | `data/opinions/core.sqlite` | The text of the 1,000 most-cited Supreme Court cases, for quote checking | 20 MB |
 | `data/reporters_all.json` | All 401 CAP reporters: how citations name them, and which prove fakes | |
 | `data/pagemap_audit.json` | Pages courts cite as a case start where the data has none (protected from "fabricated") | |
@@ -350,13 +354,13 @@ HTTP (`/mcp/`).
 ```
 redline/          the product: verify.py (verdicts, guards) · status.py (good law, caution) · record.py, record_pdf.py (proof records, rerun) · certificate.py, certificate_pdf.py, stamp.py (certificates) · agent.py (repairs,
                   find_authority, what-if) · markup.py (Word/MD/TXT) · word_addin.py (live checking in Word) · pages.py, toa.py, toa_docx.py (table of authorities) · api.py · mcp_server.py · cli.py · store.py · rules.py (court AI rules)
-ingest/           fetch_cap.py (CAP download) · build_store.py (core, lean, hybrid packs) · reporters_all.py · overrulings.py · companions.py
+ingest/           fetch_cap.py (CAP download) · build_store.py (core, lean, hybrid packs) · lookup.py (the SQLite file for small servers) · reporters_all.py · overrulings.py · companions.py
                   courtlistener.py · attest.py · modern_maps.py · extend_store.py (2020 to now, from CourtListener)
 web/              index.html (landing) · app.html (checker) · rules.html (court rules) · rerun.html · certificate.html · toa.html · replay.html · extension.html · word.html, word-live.js (the pane in Word) · data/replay.json
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · false_alarms_modern.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
                   crosscheck_raw.py · equivalence.py · mutations.py · brief_sweep.py · scale_compare.py · relate_repro/ · results/
-tests/            738 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
+tests/            772 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
 docs/             RECORD · WORD · TOA · SCALING_RELATE · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST · COURT_RULES
 data/             redline-us/ (committed store) · modern/ (page maps since 2020) · reporters_all.json · pagemap_audit.json · overrulings.json · companions.json · court_rules/ (AI rules and the source texts)
 scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh · check_court_rules.py (have the orders changed?)
@@ -368,7 +372,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 
 | Suite | What it proves | Command | Result |
 |---|---|---|---|
-| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 738 passed |
+| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 772 passed |
 | Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 5 passed |
 | Mutation testing | each of 16 safeguards removed in turn must fail the tests | `python bench/mutations.py` | 16 of 16 caught |
 | False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870 |
@@ -403,7 +407,7 @@ already pay for legal research seats, commonly **$80–$400 per lawyer per month
 | **For firms, per seat** | Word redlining, Lens, and AI-tool integration |
 | **For legal-AI vendors** | a verification API that checks every citation their models write |
 
-One 16 GB server answers for all 6.7 M cases at ≈1 ms per citation.
+One small server answers for all 6.7 M cases: checking briefs takes about 240 MB of memory, and the research tools 1.6 GB.
 
 ## Declarations and licence
 

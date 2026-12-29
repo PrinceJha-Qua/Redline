@@ -12,12 +12,13 @@ COPY ingest ingest
 RUN pip install --no-cache-dir -e .
 COPY web web
 # data/redline-us is committed; the all-cases store (data/packs/redline-us-all-hybrid) is built locally
-# with `python -m ingest.build_store --pack us-all-hybrid` and included when present (.dockerignore).
+# with `make all-cases` and included when present (.dockerignore). `make lookup` turns it into one SQLite file,
+# data/lookup/redline-us-all.sqlite, which gives the same verdicts and needs far less memory.
 COPY data data
 RUN chown -R redline /app
 USER redline
 
 ENV PORT=7860 REDLINE_HOSTED=1
 EXPOSE 7860
-# Verdicts from the federal store when it is in the image, research tools from the committed core store.
-CMD ["sh", "-c", "if [ -d /app/data/packs/redline-us-all-hybrid ]; then export REDLINE_STORE=/app/data/packs/redline-us-all-hybrid REDLINE_RESEARCH_STORE=/app/data/redline-us; fi; exec redline serve --host 0.0.0.0 --port ${PORT}"]
+# Verdicts from the all-cases file or store when it is in the image, research tools from the committed core store.
+CMD ["sh", "-c", "if [ -f /app/data/lookup/redline-us-all.sqlite ]; then export REDLINE_STORE=/app/data/lookup/redline-us-all.sqlite REDLINE_RESEARCH_STORE=/app/data/redline-us; elif [ -d /app/data/packs/redline-us-all-hybrid ]; then export REDLINE_STORE=/app/data/packs/redline-us-all-hybrid REDLINE_RESEARCH_STORE=/app/data/redline-us; fi; exec redline serve --host 0.0.0.0 --port ${PORT}"]

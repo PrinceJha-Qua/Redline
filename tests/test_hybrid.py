@@ -2,15 +2,16 @@
 from pathlib import Path
 import pytest
 
-from redline import service
+from ingest.lookup import build
+from redline import agent, service, status, verify
 from redline.agent import did_you_mean
 from redline.status import status_of
-from redline.store import Store
+from redline.store import DEFAULT_STORE, Store, open_store, research_store_path, store_path
 from redline.verify import at_page_query, by_id, check, common_words, coverage, store_shape
 
 
 @pytest.fixture(scope="module")
-def hybrid_store(tmp_path_factory):
+def graph(tmp_path_factory):
     import relate
 
     db_path = tmp_path_factory.mktemp("hybrid") / "store.rl"
@@ -140,11 +141,60 @@ def hybrid_store(tmp_path_factory):
     return Store(Path(db_path))
 
 
+@pytest.fixture(scope="module")
+def lookup(graph, tmp_path_factory):
+    out = tmp_path_factory.mktemp("lookup") / "store.sqlite"
+    build(graph.path, out)
+    return open_store(out)
+
+
+@pytest.fixture(params=["graph", "lookup"])
+def hybrid_store(request):
+    """Every test below runs on the graph and on the SQLite file made from it."""
+    return request.getfixturevalue(request.param)
+
+
+def test_the_file_gives_the_graphs_rows_for_every_question(graph, lookup):
+    ids = ["US:100:1", "US:100:30", "US:600:100", "F2d:200:10", "F2d:200:20", "F2d:200:20.2", "nothing"]
+    keys = ["US:100", "F2d:200", "F2d:201", "FSupp:300", "F2d:999"]
+    pages = [{"key": k, "page": p} for k in keys for p in (1, 5, 10, 20, 29, 30, 35, 60, 99)]
+    in_volume = [{"vkey": k, "id": i} for k in keys for i in ids]
+    named = [{"key": k, "word": w} for k in keys for w in ("v.", "kestrel", "zz")]
+    asked = {verify._VOLUME: [{"key": k} for k in keys], verify._AT_PAGE_HYBRID: pages, verify._BY_ID: [{"id": i} for i in ids],
+             verify._BY_ID_HYBRID: in_volume, service._CASE_HYBRID: in_volume, verify._PARALLEL: [{"text": "93 S.Ct. 705"}],
+             verify._NAMED_IN_VOLUME_PAGES_HYBRID: named, verify._NAMED_IN_VOLUME_HYBRID: named,
+             status._OVERRULED_BY: [{"id": i} for i in ids], status.STANDS_ON: [{"id": i} for i in ids],
+             service._CASE_NODE: [{"id": i} for i in ids], service._OVERRULES: [{"id": i} for i in ids],
+             agent._VOLUME_BY_NAME: [{"q": "kest* AND harb*", "prefixes": ["kest", "harb"]}, {"q": "none*", "prefixes": ["none"]}]}
+    asked = {" ".join(q.split()): params for q, params in asked.items()}
+    search = " ".join(service._HYBRID_SEARCH.split())  # compared below, through the service
+    beside = set(lookup._answers) - set(asked) - {search}  # the case before a page and the case after it
+    assert len(beside) == 2 and set(asked) < set(lookup._answers)
+    asked.update(dict.fromkeys(beside, pages))
+    for query, params in asked.items():
+        for p in params:
+            assert lookup.query(query, p) == graph.query(query, p), (query, p)
+
+
+def test_the_file_refuses_what_it_cannot_answer(lookup):
+    for query in ("MATCH (c:Case) RETURN count(c)", "MATCH (c:Case) DETACH DELETE c"):
+        with pytest.raises(ValueError, match="lookup file"):
+            lookup.query(query)
+    with pytest.raises(ValueError, match="What-if"):
+        lookup.hypothetical([], lambda: None)
+
+
+def test_research_uses_the_core_graph_when_verdicts_come_from_a_file(monkeypatch, lookup):
+    monkeypatch.setenv("REDLINE_STORE", str(lookup.path))
+    monkeypatch.delenv("REDLINE_RESEARCH_STORE", raising=False)
+    assert store_path() == lookup.path and research_store_path() == DEFAULT_STORE
+
+
 def test_hybrid_meta_and_page_lookup(hybrid_store):
     assert store_shape(hybrid_store) == "hybrid"
     assert common_words(hybrid_store) == frozenset()
     assert set(coverage(hybrid_store)) == {"U.S.", "F.2d", "F. Supp."}
-    meta = hybrid_store.query("MATCH (m:Meta) RETURN m AS m")[0]["m"]
+    meta = hybrid_store.query("MATCH (m:Meta) RETURN m AS meta")[0]["meta"]
     assert meta["case_count"] == 6
     assert meta["node_cases"] == 4
 
@@ -206,14 +256,14 @@ def test_hybrid_verify_and_status(hybrid_store):
     assert r_fsupp_unprov.get("reason_code") == "unproven_series"
 
 
-def test_hybrid_did_you_mean_and_service(hybrid_store):
+def test_hybrid_did_you_mean_and_service(hybrid_store, graph):
     hits = did_you_mean(hybrid_store, "Kestrel Aviation v. Harbor Transit")
     assert hits and hits[0]["id"] == "F2d:200:20"
 
     prev_s, prev_rs = service._store, service._research_store
     try:
         service._store = hybrid_store
-        service._research_store = hybrid_store
+        service._research_store = graph
         s_hits = service.search("Kestrel Harbor")
         assert s_hits and s_hits[0]["id"] == "F2d:200:20"
 
