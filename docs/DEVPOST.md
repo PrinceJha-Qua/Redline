@@ -129,7 +129,6 @@ A citation is a pointer, and pointers belong in a graph. But "a graph" does not 
 One 16 GB server answers for all 6.7 million cases at about 1 ms per citation, so serving costs stay small.
 
 **Next in the product:**
-- Read negative treatment from courts' own parentheticals ("overruled on other grounds by…"). They name about 1,000 more overruled cases, which would extend good law beyond 142 Supreme Court overrulings.
 - Prove fabrications in more reporters as each passes its false-alarm test.
 - Check that a cited case says what the brief claims.
 

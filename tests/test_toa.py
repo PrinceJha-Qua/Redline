@@ -216,7 +216,7 @@ def test_a_passage_running_on_may_list_both_pages():
 
 
 def test_a_case_cited_only_inside_another_is_only_for_a_look():
-    body = (PAGE_1, PAGE_2 + " Johnson v. City of Shelby, 574 U.S. 10 (2014) (quoting Swierkiewicz v. Sorema N. A., 534 U.S. 506 (2002)).")
+    body = (PAGE_1, PAGE_2 + " Johnson v. City of Shelby, 574 U.S. 10 (2014) (quoting Erickson v. Pardus, 551 U.S. 89 (2007)).")
     r = toa(brief(TABLE.replace("Statutes\n28", "Johnson v. City of Shelby, 574 U.S. 10 (2014) .......... 2\nStatutes\n28"), *body))
     assert [(p["kind"], p["level"]) for p in r["problems"]] == [("missing", "look")]
 
