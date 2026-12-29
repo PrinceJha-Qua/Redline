@@ -44,6 +44,13 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
        "font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; "
        "object-src 'none'")
 
+# The pane inside Word needs Microsoft's Office.js, which may only be loaded from Microsoft, and Word on the web
+# shows it in a frame. It still may send data only to this server.
+_OFFICE_JS = "https://officeapis.public.onecdn.static.microsoft"
+_WORD_WEB = "https://*.officeapps.live.com https://*.office.com https://*.cloud.microsoft https://*.sharepoint.com"
+WORD_CSP = (CSP.replace("script-src 'self'", f"script-src 'self' {_OFFICE_JS}")
+            .replace("frame-ancestors 'none'", f"frame-ancestors {_WORD_WEB}"))
+
 WEB = Path(__file__).resolve().parents[1] / "web"
 
 
@@ -315,6 +322,10 @@ if WEB.is_dir():
     @app.get("/extension", include_in_schema=False)
     def extension():
         return FileResponse(WEB / "extension.html")
+
+    @app.get("/word", include_in_schema=False)
+    def word():
+        return FileResponse(WEB / "word.html", headers={"Content-Security-Policy": WORD_CSP})
 
     app.mount("/static", StaticFiles(directory=WEB), name="static")
 
