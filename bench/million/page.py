@@ -91,7 +91,12 @@ def main():
     over = read("overruled")
     if over:
         over.pop("rows")
-    out = {"first": run("first-run"), "second": run("second-run"), "quotes": read("quotes"), "overruled": over, "filings": filings(), "modern": modern(), "slips": slips(),
+    quotes = read("quotes")
+    if quotes:
+        m = quotes["page_moved"]
+        quotes["note"] = (f"The quotations that did not match were not read one by one here. Some are real misquotes, some are changes the court marked, and some are scanning faults. "
+                          f"Of the moved page numbers, {m['ON_PAGE'] / sum(m.values()):.1%} were wrongly accepted, and the rest of the misses were left unchecked, with the reason given.")
+    out = {"first": run("first-run"), "second": run("second-run"), "quotes": quotes, "overruled": over, "filings": filings(), "modern": modern(), "slips": slips(),
            "examples": [[NAMES[k], r["rows"]] for k, r in pool.results("examples")]}
     path = pool.ROOT / "web" / "data" / "benchmark.json"
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")

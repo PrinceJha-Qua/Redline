@@ -109,7 +109,7 @@
       const bad = (M.judged.redline || 0) + (M.judged.read || 0);
       $("mod-h").textContent = `${num(M.judged.text)} wrong citations found in court opinions since 2020.`;
       $("mod-p").textContent = `The runs above use printed volumes that end around 2018. These opinions are newer, from courts all over the country, and nothing in Redline was built from them. In ${num(M.opinions)} of them it wrongly called a real citation fake ${oneIn(M.errors.k, M.errors.n)} times, about the same as before.`;
-      $("mod-b").innerHTML = bar("What it said", [["g", M.verified, "verified"], ["u", M.checking, "sent for checking"], ["f", M.accused, "called fake"]], M.citations, [pct(M.verified, M.citations, 0), pct(M.checking, M.citations, 0)], `${num(M.citations)} citations`);
+      $("mod-b").innerHTML = head("verified", "to check") + bar("What it said", [["g", M.verified, "verified"], ["u", M.checking, "sent for checking"], ["f", M.accused, "called fake"]], M.citations, [pct(M.verified, M.citations, 0), pct(M.checking, M.citations, 0)], `${num(M.citations)} citations`);
       $("mod-n").textContent = `Of the ${num(M.accused)} it called fake, ${num(M.judged.text || 0)} are wrong as they stand, some by the court and some by the scanner, ${num(M.judged.name || 0)} have a garbled name, and ${num(bad)} are Redline’s mistakes or could not be settled. About 50 of those come from page headers and page numbers in the opinion being read as part of a citation.`;
     } else $("modern").hidden = true;
 

@@ -94,6 +94,7 @@ On top of the verdicts:
 | Real sanctioned filings caught before filing | **83 of 285** US filings (101 citations proved fake) | `bench/results/replay_all.json`, `/replay` |
 | Fake citations planted by rule, right answer certain | Of **1,155,000**: **78.1%** proved fake, 20.5% sent for checking, **1.4% passed as real** | `bench/results/million-second-run.json`, `/benchmark` |
 | Real citations wrongly called fake, in 94,820 opinions from volumes nobody had tuned on | **136 of 645,938** (1 in 4,750). The mark set beforehand was 1 in 10,000, so this one is missed | same file |
+| The same on 66,304 opinions since 2020 | **168 of 747,524** (1 in 4,450), while finding 1,364 citations that are wrong in the opinions themselves | `bench/results/million-modern.json` |
 | Citations to never-printed reporter series (LePhantomCite, Princeton 2026) | **129 of 129** caught | `docs/BENCHMARK.md` |
 | Claude Haiku asked to check the same 390 LePhantomCite excerpts | Haiku accused **8** real citations (confirmed real in the court records); Redline **0** | `bench/results/phantom_llm-haiku-eval.json` |
 | AI drafter with Redline's `check` + `find_authority` | Federal: **0 of 72** briefs with a provably wrong citation for Claude Sonnet (4 with no help) and Claude Haiku (6). State courts, Haiku: **2 of 72** (9 with no help). Small samples (p = 0.125 to 0.5) | `bench/results/agent/` |
@@ -101,7 +102,7 @@ On top of the verdicts:
 | Shrunken store vs brute-force graph | **1,506,331 answers: 0 differences** (negative control: 365,458) | `bench/results/equivalence_*.json` |
 | Speed | **≈1 ms per citation** (p95 1.1 ms) across all 6.7 M cases, about 6 GB of RAM | `bench/results/scale_redline-us-all-hybrid.json` |
 | 1,363 quotations from real opinions compared with the case they credit | **92% match**; 1 called altered in 13, mostly true slips or scanning errors; **6** called wrong outright, 4 of them rightly | `bench/results/quotes-held-out.json`, [docs/QUOTES.md](docs/QUOTES.md) |
-| The same quotations with one word changed | **98.5%** of 2,780 changes caught | same file |
+| Quotations with one word changed, on 40 fresh volumes | **98.5%** of 97,187 changes caught; 80.5% of 9,636 moved page numbers | `bench/results/million-quotes.json` |
 | Pages courts cited for 1,008 quotations | **10** called wrong, 9 of them rightly | `bench/results/quotes-pins-held-out.json` |
 | Safeguards removed one at a time | **16 of 16** caught by the tests | `bench/results/mutations.json` |
 
