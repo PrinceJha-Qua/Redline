@@ -95,9 +95,18 @@ _PARALLEL_GAP = re.compile(r"(?:,\s*(?:at\s+)?[\d\s,&*–—-]*(?:\s*n{1,2}\.\s?
 _QUOTING = re.compile(r"\b(?:quoting|citing|cited in|quoted in)\s+(?:\w+\s+)?$", re.I)
 # "aff'd, 561 U.S. 358 (2010)": what follows is still about the case before.
 _HISTORY = re.compile(r"(?:\b(?:aff|rev)['’]d|\b(?:affirmed|reversed|vacated|remanded|overruled|abrogated|superseded|modified|amended|cert\.|certiorari|recognized))\b[^()“”\"]{0,80}$", re.I)
-_IN_PARENS = re.compile(r"[\s,.]*(?:\([^()]*\)[\s,.]*)*\([^()“\"]*[“\"]?")
+_IN_PARENS = re.compile(r"[\s,.;]*(?:\([^()]*\)[\s,.]*)*\([^()“\"]*[“\"]?")
 _WEAK_SIGNAL = re.compile(r"\b(?:in|cf|also|accord|but|e\.g|generally|compare)\b", re.I)
 _YEAR_PAREN = re.compile(r"[^()\n]{0,40}\((?:[^()]*?)\b(?:1[6-9]|20)\d\d\)")
+
+
+# "..." In re Smith, 2021 WL 3116331 (citing Roe): the case named right after the words is the one they are from.
+_NAMED_NEXT = re.compile(r"[\s.,;:!?’'”\")\]*_]*(?:\((?:citations?|internal|emphasis|footnotes?|cleaned)[^)]*\)[\s.,;]*)?(?:See,?\s+(?:e\.g\.,\s+)?)?"
+                         r"(?:In\s+re\s+[A-Z]|[A-Z][^\s;()“”\"]*\s+(?:[^\s;()“”\"]+\s+){0,9}?v\.\s+[A-Z])")
+# "Article I of the Constitution states that '...'", "Under that regulation, '...'": the words are those of the law.
+_LAW_SAYS = re.compile(r"(?:\b(?:Constitution|Amendment|Clause|Rule|Section|statute|regulation|Act|Code|Article)\b[^.;“”]{0,60}(?:[“(][^“”()]*[”)]+[^.;“”]{0,20})?"
+                       r"\b(?:states?|provides?|says?|reads?|declares?)(?:\s+(?:in\s+\w+\s+part|that))*"
+                       r"|\b(?:under|in)\s+(?:that|this)\s+(?:regulation|statute|section|rule|act))[\s,:]*[“\"]?\s*$", re.I)
 
 
 def _events(text, citations):
@@ -207,7 +216,18 @@ def _closes(gap):
 
 
 def _attribute(text, a, b, events, bounds):
-    """(event, certain): the citation a quotation at [a, b] is credited to, and whether the sentence leaves no doubt."""
+    """(event, certain): the citation a quotation at [a, b] is credited to, and whether the sentence leaves no doubt.
+    `certain` is None when the sentence says that the words are from somewhere else: nothing is held against the brief then."""
+    event, certain = _nearest(text, a, b, events, bounds)
+    if event and not certain:
+        told = _LAW_SAYS.search(" ".join(text[max(bounds[0], a - 200):a].split()))
+        named = _NAMED_NEXT.match(text, b, min(len(text), b + 200))
+        if told or named and not any(named.start() <= e["start"] < named.end() + 5 for e in events):
+            certain = None
+    return event, certain
+
+
+def _nearest(text, a, b, events, bounds):
     lo, hi = bounds
     before = [e for e in events if lo <= e["start"] and e["end"] <= a]
     after = next((e for e in events if e["start"] >= b), None)
@@ -217,6 +237,9 @@ def _attribute(text, a, b, events, bounds):
     if before:
         gap = text[before[-1]["end"]:a]
         if _IN_PARENS.fullmatch(gap) and not _OTHER_SOURCE.search(gap):
+            # Smith v. Jones, 1 U.S. 1 (1990) (unlike Roe, which held that "..." Roe, 2 U.S. at 5)
+            if after and "(" in gap and not after["id"] and after["cite"] != before[-1]["cite"] and re.fullmatch(r"[\s.,!?’'”\"*_]*", text[b:after["start"]]):
+                return after, after["sure"]
             # Smith v. Jones, 1 U.S. 1 (1990) (holding that "..."). After "Smith, quoting Roe (...)" the words may be either's.
             return before[-1], before[-1]["sure"] and not before[-1]["quoted"]
     gap = text[b:after["start"]] if after else ""
@@ -261,15 +284,17 @@ _GAP = re.compile(r"(?:\.\s*){3,}|…|(?:\*\s*){3,}")
 _NOTE = re.compile(r"[(\[](?:internal |some |second |first )?(?:citations?|quotation marks?|quotations?|footnotes?|emphasis|sic|cleaned up)\b[^)\]]*[)\]]", re.I)
 
 
-_LOST = re.compile(r"(?<=[A-Za-z])[^\x00-\u02ff]{1,2}(?=[A-Za-z])|(?<![^\W_])[^\x00-\u02ff](?=[a-z])")
+_LOST = re.compile(r"(?<=[a-z])\?(?=[a-z])|(?<=[A-Za-z])[^\x00-\u02ff]{1,2}(?=[A-Za-z])|(?<![^\W_])[^\x00-\u02ff](?=[a-z])")
 
 
-def pattern(quote):
+def _tokens(quote):
     """A quotation as the words to look for: ("word", w, raw), ("part", start, end, raw) for a word the brief altered
     in brackets ("[T]he", "claim[s]"), and ("gap", most, raw) for an ellipsis or bracketed words."""
     # A PDF can hold a joined "Th" or "ft" as a character that means nothing: "\u0e60e right" is "[?]e right".
-    quote = _LOST.sub(lambda m: "[?]" if unicodedata.category(m.group()[0]) in ("Cn", "Co") else m.group(), quote)
+    quote = _LOST.sub(lambda m: "[?]" if m.group() == "?" or unicodedata.category(m.group()[0]) in ("Cn", "Co") else m.group(), quote)
     quote = _APOSTROPHE.sub("", re.sub(r"(?<=\])['’]s\b", "", _NOTE.sub(" ", _NOISE.sub("", quote))))
+    quote = re.sub(r"(?<=\])\d{1,2}\b", "", quote)  # "composition[]6": the number of a footnote
+    quote = re.sub(r"\[([^\s\[\]]+)(?=[^\[\]]*(?:\[|$))", r"[\1]", quote)  # "[plaintiff's integrity": the bracket is never closed
     out, at = [], 0
 
     def gap(most, raw):
@@ -299,11 +324,31 @@ def pattern(quote):
                     gap(4, raw)
         else:
             out.append(("word", _plain(m.group()), m.group()))
+    return out
+
+
+def pattern(quote):
+    """The tokens of a quotation, without an ellipsis or bracketed words before the first word or after the last."""
+    out = _tokens(quote)
     while out and out[0][0] == "gap":
         out.pop(0)
     while out and out[-1][0] == "gap":
         out.pop()
     return out
+
+
+_OPENS = re.compile(r"(?:(?<=[\s(\[—–-])|^)[‘“'\"](?=[\w\[(.…])")
+_SHUTS = re.compile(r"(?<=\S)[’”'\"](?=[\s.,;:)\]—–-]|$)")
+
+
+def _inner(quote):
+    """The words inside quotation marks within the quotation, where there are words outside them too."""
+    out, at = [], 0
+    while m := _OPENS.search(quote, at):
+        end = _SHUTS.search(quote, m.end())
+        at = end.end() if end else len(quote)
+        out.append(quote[m.end():end.start() if end else at])
+    return out if sum(len(x) for x in out) < len(quote) - 8 else []
 
 
 class _Text:
@@ -519,14 +564,14 @@ def _misread(brief, scan, shelf):
     if scan[1:2] == "j" and scan[:1] + scan[2:] == brief:  # "[wjhether": the scan read "[w]hether"
         return True
     ours, theirs = shelf.word_cases(brief), shelf.word_cases(scan)
-    if len(brief) == len(scan) <= 4 and brief[0] == scan[0] and ours > 0 and theirs == 0:  # "oto" for "own"
+    if (len(brief) == len(scan) <= 4 and brief[0] == scan[0] or len(brief) == len(scan) == 2 and brief[1] == scan[1]) and ours > 0 and theirs == 0:  # "oto" for "own"
         return True
     return ours > 0 and theirs == 0 and brief not in scan and scan not in brief and SequenceMatcher(None, brief, scan).ratio() >= 0.7
 
 
 _IN_A_CITATION = {"v", "of", "the", "in", "re", "ex", "rel", "and", "see", "also", "eg", "e", "g", "cf", "quoting", "citing", "accord", "id", "ibid",
                   "at", "supra", "infra", "ante", "post", "n", "nn", "internal", "quotation", "marks", "omitted", "citations", "citation", "emphasis", "added", "section",
-                  "et", "al", "seq", "per", "curiam", "plurality", "opinion", "j", "c", "jj", "dissenting", "concurring", "slip", "op", "cir", "ed", "but", "to", "for", "pp", "p", "en", "banc", "order", "amended", "by"}
+                  "et", "al", "seq", "per", "curiam", "plurality", "opinion", "j", "c", "jj", "dissenting", "concurring", "slip", "op", "cir", "ed", "but", "to", "for", "pp", "p", "en", "banc", "order", "amended", "by", "hereinafter", *"abdefghiklm"}
 
 
 # Two spellings of one word: the brief modernized it, or the court did not.
@@ -575,14 +620,26 @@ def _harmless(mine, real, a, b, theirs, text, by_gap):
     return None
 
 
-def _compare(pat, text, steps, shelf, omitted):
+def _numbered(brief, k, text):
+    """"(1) ... (2) ... (8) ... (4)": the scan read the 3 as an 8."""
+    def marks(lo, hi):
+        return [text.words[i] for i in range(max(0, lo), min(hi, len(text.words))) if text.flat[text.at[i][0] - 1:text.at[i][1] + 1] == f"({text.raw[i]})"]
+    if not (brief.isdigit() and text.words[k].isdigit() and marks(k, k + 1)):
+        return False
+    return marks(k - 80, k)[-1:] == [str(int(brief) - 1)] and marks(k + 1, k + 80)[:1] == [str(int(brief) + 1)]
+
+
+def _compare(pat, text, steps, shelf, omitted, ends=(False, False)):
     """What the alignment shows: words matched, unmarked differences, and notes about harmless ones."""
     differences, notes, matched, run, streak, last = [], [], 0, [], 0, -1
 
     def near_gap(ours):
         # a word only the opinion has stands after the last word of the brief that was matched
         around = [ours[0] - 1, ours[-1] + 1] if ours else [last + 1]
-        return any(0 <= i < len(pat) and pat[i][0] == "gap" for i in around)
+        if ends[0] and around[0] < 0 or ends[1] and around[-1] >= len(pat):
+            return True
+        # "violat[ed] their rights" for "violation of their rights": the bracket changed more than a capital
+        return any(0 <= i < len(pat) and (pat[i][0] == "gap" or pat[i][0] == "part" and pat[i][1]) for i in around)
 
     def settle():
         nonlocal matched
@@ -602,6 +659,9 @@ def _compare(pat, text, steps, shelf, omitted):
             notes.append("citation")
         elif len(mine) == 1 and (len(theirs) == 1 or len(theirs) == 2 and text.hyphenated(theirs[0])) and _misread(a, b, shelf):
             notes.append(f"scan:{mine[0]}:{text.passage(theirs[0], theirs[-1])}")
+        elif len(ours) == len(theirs) == 1 and _numbered(a, theirs[0], text) or len(ours) != len(theirs) and len(a) == len(b) >= 8 and _shape(a) == _shape(b) \
+                or len(theirs) == 1 and len(ours) == 1 and theirs[0] and text.words[theirs[0] - 1] == b:  # "actual and and" for "actual and imminent"
+            notes.append(f"scan:{' '.join(mine)}:{text.passage(theirs[0], theirs[-1])}")
         elif why := _harmless(mine, real, a, b, theirs, text, near_gap(ours)):
             notes.append(why)
         else:
@@ -646,7 +706,8 @@ def locate(quote, parts, shelf, omitted=False, exact=False, pins=(), only_pins=F
     """The best place for `quote` in an opinion read by `texts`, or None: {"share", "differences", "notes", ...}.
     `omitted`: the brief says citations were left out. `exact`: look only for the words without a difference.
     `pins`: the pages the brief names. When the words are in several places, one of those pages is preferred."""
-    pat = pattern(quote)
+    pat, whole = pattern(quote), _tokens(quote)
+    ends = (whole[0][0] == "gap", whole[-1][0] == "gap") if whole else (False, False)
     size = sum(t[0] != "gap" for t in pat)
     if not size or size > MAX_QUOTE_WORDS:
         return None
@@ -654,7 +715,8 @@ def locate(quote, parts, shelf, omitted=False, exact=False, pins=(), only_pins=F
     def result(text, at, matched, differences, notes):
         return {"share": min(1.0, matched / size), "differences": differences, "notes": notes, "first_page": text.page[at[0]],
                 "last_page": text.page[at[-1]], "span": _span(text, at[0], at[-1]), "passage": text.passage(at[0], at[-1]), "part": text.part["type"],
-                "author": text.part["author"].strip(" ,.:"), "footnote": text.note}
+                "author": text.part["author"].strip(" ,.:"), "footnote": text.note,
+                "marked": text.flat[:text.at[at[0]][0]].rstrip("[( ")[-1:] in "“‘\"'"}
 
     first = None
     for text in parts if not only_pins else ():
@@ -676,7 +738,7 @@ def locate(quote, parts, shelf, omitted=False, exact=False, pins=(), only_pins=F
         at = [k for i, k in steps if i is not None and k is not None]
         if not at:
             continue
-        places_found.append(result(text, at, *_compare(pat, text, steps, shelf, omitted)))
+        places_found.append(result(text, at, *_compare(pat, text, steps, shelf, omitted, ends)))
     if only_pins:
         places_found = [f for f in places_found if _on(pins, f)]
     if not places_found:
@@ -736,7 +798,7 @@ def _listed(pins):
     return ("page " if len(pins) == 1 and pins[0][0] == pins[0][1] else "pages ") + " and ".join(filter(None, [", ".join(each[:-1]), each[-1]]))
 
 
-def _pin(found, event, certain, cite, case, size, near):
+def _pin(found, event, certain, cite, case, size, near, syllabus=False):
     """Whether the words are on the page the brief names. WRONG_PAGE is an accusation, so it needs a sentence that ties
     the quotation to this citation, pages numbered as in the reporter the brief cites, and enough words to be sure
     that this is the passage meant. `near`: the closest words on the page the brief names, if any."""
@@ -754,6 +816,8 @@ def _pin(found, event, certain, cite, case, size, near):
         return said("NOT_CHECKED", "The brief's page is from another reporter than the one Redline has the page numbers of.")
     if _on(pins, found) or found["footnote"] in event["notes"]:
         return said("ON_PAGE")
+    if syllabus:
+        return said("NOT_CHECKED", f"The brief points to {_listed(pins)}, the reporter's syllabus before the opinion begins. In the opinion the words are on {_pages(found)}.")
     if not certain:
         return said("NOT_CHECKED", f"The words are on {_pages(found)}, but the brief does not clearly tie them to the citation to {_listed(pins)}.")
     if size < MIN_WORDS:
@@ -809,16 +873,28 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
                 "passage": found["passage"] if found else None, "differences": found["differences"] if found else [], "pin": None,
                 "source": {"url": source["source"], "sha256": source["sha256"]}, **more}
 
+    # The brief names a page before the opinion begins: the reporter's syllabus, which Redline does not hold.
+    opens = min((p["first_page"] for p in opinion["parts"] if p["type"] != "head" and p["first_page"]), default=0) if opinion else 0
+    syllabus = bool(event["pins"]) and all(case.get("first_page", 0) <= x and y < opens for x, y in event["pins"])
     near = None
     if found and event["pins"] and not _on(event["pins"], found):
         near = locate(quote, opinion["words"], shelf, omitted, pins=event["pins"], only_pins=True)
         if near and not near["differences"]:  # there too, but for a word the scan broke in two
             found = near
-    pin = _pin(found, event, certain, cite, case, size, near) if found else None
+    pin = _pin(found, event, certain, cite, case, size, near, syllabus) if found else None
     where = f"{_where(found)}" + (f", not {_listed(event['pins'])} as the brief says" if pin["verdict"] == "WRONG_PAGE" else "") if found else ""
     if found and not found["differences"]:
         return answer("MATCHES", f"These words are in {_label(case)}, {where}.", case, found, opinion, pin=pin,
                       notes=_notes(found, after))
+    if syllabus and size >= MIN_WORDS and not (found and found["share"] >= 0.9 and len(found["differences"]) == 1):
+        return unchecked("syllabus", f"The brief cites {_listed(event['pins'])} of {_label(case)}. That is the reporter's syllabus, before the opinion begins "
+                                     "on page " + str(opens) + ", and Redline does not hold it.", case)
+    if opinion and (inner := _inner(quote)) and sum(len(pattern(x)) for x in inner) >= MIN_WORDS:
+        # 'A plaintiff must show "..."' (quoting Smith): the words around the inner quotation are those of a later case
+        there = [locate(x, opinion["words"], shelf, omitted) for x in inner if len(pattern(x)) >= 3]
+        if there and all(f and not f["differences"] and not f["marked"] for f in there):
+            return unchecked("unclear_source", f"The words inside the inner quotation marks are in {_label(case)}, {_where(there[0])}. The words around them are not, "
+                                               "so the brief may be quoting a later case that quotes it.", case)
     # "rights under the Copyright Act": a few common words after a citation, with one of them different, are not shown to be a quotation of it
     close = found and found["share"] >= (MIN_SHARE if certain else UNSURE_SHARE) and size >= (MIN_WORDS if certain else MIN_WORDS + 2)
     # Exactly these words in another case the brief cites: the quotation is real, its citation is not.
@@ -836,6 +912,8 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
         if shelf.has_volume(key):
             return unchecked("no_text", f"Redline's source has no text for {_label(case)}.", case)
         return {**unchecked("no_text", f"The text of {_label(case)} is not on this machine.", case), "volume": key}
+    if certain is None and (close or size >= MIN_WORDS):
+        return unchecked("unclear_source", f"The brief credits these words to another source, so Redline did not hold them against {_label(case)}.", case)
     if close:
         d = found["differences"]
         more = f"; {len(d) - 3} more differences" if len(d) > 3 else ""
