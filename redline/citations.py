@@ -14,7 +14,7 @@ from difflib import SequenceMatcher
 from eyecite import get_citations
 from eyecite.models import FullCaseCitation, ShortCaseCitation
 
-from .directory import after_number, before_number
+from .directory import after_number, before_number, not_a_case, past_line_number, plain_name
 from .reporters import phantom_series
 
 logging.getLogger("eyecite").setLevel(logging.ERROR)  # "Unknown overlap case" notices on string cites
@@ -543,18 +543,24 @@ def extract(text):
             matched = re.split(r"\bat\b", typed)[0] + matched[matched.rfind("at "):] if short and "at " in matched else typed
         if not short and page.isdigit() and len(page) < 3 and (gap := wide.get(end - len(page) - 1)):
             matched = matched[:-len(page)].rstrip() + " " * gap + page  # verify() asks whether 23 in "S. Ct.   23" is a line number
-        moved = _AFTER_LINE_NUMBER.match(after) if not short and page.isdigit() and int(page) <= 28 else None
+        moved = _AFTER_LINE_NUMBER.match(after) if not short and not _DATABASE.search(reporter) and page.isdigit() and int(page) <= 28 else None
         if moved:  # "140 S. Ct.  23 1721, 1723": 23 is a line number of pleading paper, 1721 the page
             matched, page = matched[:matched.rfind(page)].rstrip() + " " + moved.group(1), moved.group(1)
             end += moved.end()
             pin = moved.group(2) or ""
             pin_page = int(pin) if pin else None
+        if not short and _DATABASE.search(reporter) and page.isdigit() and int(page) <= 28:
+            real, taken = past_line_number(page, flat[end:end + 40])
+            if real:  # "2025 WL  24 1234567"
+                matched, page = matched[:matched.rfind(page)].rstrip() + f" {real}", str(real)
+                end += taken
+                after = flat[end:end + 80]
         name, docket = "" if short else named(start), ""
         if not short and _DATABASE.search(reporter):  # "Doe v. Roe, No. 19-cv-1234 (ABC), 2020 WL 1234567, at *3 (S.D.N.Y. Jan. 3, 2020)"
             before, docket = before_number(flat[max(0, start - 300):start])
-            name = _cited_name(before, None, len(before)) or name
+            name = "" if not_a_case(flat[max(0, start - 120):start]) else plain_name(_cited_name(before, None, len(before)) or name)
             place, decided, _ = after_number(after + flat[end + 80:end + 170])
-            court, year = place or court, decided or year
+            court, year = (place, decided) if decided else (court, year)
         found.append({
             "text": matched,
             "span": [start, end],
@@ -573,6 +579,11 @@ def extract(text):
             # (joined with "v." so names_agree can ask that each party match, as for the name Redline read)
             "parties": "" if short else " v. ".join(_DOCKET.sub("", x) for x in (c.metadata.plaintiff, c.metadata.defendant) if x),
         })
+    full = {(f["volume"], f["reporter"], f["page"]): f for f in reversed(found) if f["docket"] and f["name"]}
+    for f in found:  # "Sandoz, 2025 WL 3470502, at *6": its docket number and court stand where the brief first cites it
+        first = full.get((f["volume"], f["reporter"], f["page"]))
+        if first and not f["short"] and not f["docket"] and (not f["name"] or f["name"] == first["name"]):
+            f.update({k: first[k] for k in ("name", "docket")}, court=f["court"] or first["court"], year=f["year"] or first["year"])
     taken = [tuple(f["span"]) for f in found]
     for p in phantom_series(flat, taken):
         m = _YEAR.match(flat[p["span"][1]:p["span"][1] + 80])

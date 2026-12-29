@@ -49,7 +49,7 @@ def one(store, text):
     ("Doe v. Roe, 19 Civ. 1234 (JPO) (SN), ", "Doe v. Roe, ", [("", "19-cv-1234")]),
     ("Doe v. Roe, No. CV 19-1234-PHX-DLR, ", "Doe v. Roe, ", [("", "19-cv-1234")]),
     ("Doe v. Roe, Nos. 19-1234, 19-1235, ", "Doe v. Roe, ", [("", "19-1234"), ("", "19-1235")]),
-    ("Doe v. Roe, No. 05-19-00123-CV, ", "Doe v. Roe, ", [("", "051900123CV")]),
+    ("Doe v. Roe, No. 05-19-00123-CV, ", "Doe v. Roe, ", [("", "5-19-123-cv")]),
     ("Doe v. Roe, ", "Doe v. Roe, ", []),
 ])
 def test_reads_the_docket_number_between_name_and_number(before, name, docket):
@@ -116,3 +116,50 @@ def test_no_directory_changes_nothing(core_store, tmp_path, monkeypatch):
     d.directory.cache_clear()
     assert one(core_store, "Hartwell v. Quimby Shipping Co., 2020 WL 1234567 (S.D.N.Y. 2020)")["reason_code"] == "outside_coverage"
     d.directory.cache_clear()
+
+
+@pytest.mark.parametrize("written, key", [
+    ("2:12cv231-KS-MTP", ("2", "12-cv-231")), ("C16-0331 RSL", ("", "16-cv-331")), ("3:03CV1685 (JBA)", ("3", "03-cv-1685")),
+    ("2-06-383-CV", ("", "2-6-383-cv")), ("ADC- 17-3343", ("", "17-3343")), ("CV H-18-1412", ("", "18-cv-1412")),
+    ("318CV00442GPCRBB", ("3", "18-cv-442")), ("18- 0660V", ("", "18-660")), ("106,877", ("", "106877")),
+])
+def test_docket_numbers_as_courts_really_write_them(written, key):
+    if key[1] == "2-6-383-cv":  # the same as the clerk's own form
+        assert d.docket_keys(written) == d.docket_keys("02-06-00383-CV")
+    else:
+        assert d.docket_keys(written) == [key]
+
+
+@pytest.mark.parametrize("after, court, date", [
+    (" (S.D.N.Y. July 13, 20 2020)", "S.D.N.Y.", "2020-07-13"), (" at *3 (E.D. 17 Cal. 2020)", "E.D. Cal.", ""),
+    (" (C.D. Cal. Novem- ber 12, 2020)", "C.D. Cal.", "2020-11-12"), (" (2d Cir. Jan. 2, 2020)", "2d Cir.", "2020-01-02"),
+    (" (Ohio App. 9th Dist. 2020)", "Ohio App. 9th Dist.", ""),
+])
+def test_line_numbers_and_dates_are_not_part_of_the_court(after, court, date):
+    assert d.after_number(after) == (court, 2020, date)
+
+
+def test_a_line_number_is_not_a_westlaw_number():
+    from redline.citations import extract
+    [c] = extract("Smith v. Findlay, No. 2:24-cv-01226, 2025 WL  24\n 1234567, at *3 (D. Nev. Jan. 2, 2025)")
+    assert (c["text"], c["page"], c["name"], c["court"]) == ("2025 WL 1234567", 1234567, "Smith v. Findlay", "D. Nev.")
+
+
+def test_a_social_security_ruling_is_not_the_case_before_it():
+    from redline.citations import extract
+    assert extract("Cooper v. Astrue applied SSR 12-2p, 2012 WL 3104869 (July 25, 2012).")[0]["name"] == ""
+
+
+def test_a_docket_number_belongs_to_its_own_citation():
+    from redline.citations import extract
+    a, b = extract("United States v. Barbour, No. 10 Cr. 69, 2021 WL 4991589 (W.D. Va. Oct. 27, 2021); United States v. Faison, No. 19 Cr. 27, "
+                   "2020 WL 815699, at *8 (D. Md. Feb. 18, 2020).")
+    assert (a["docket"], b["docket"]) == ("10 Cr. 69", "19 Cr. 27")
+    a, b = extract("Doe v. Raimondo, No. 18-cv-12, 2022 WL 17039193, at *3 (D.D.C. Nov. 17, 2022), vacated, 2024 WL 324103 (D.C. Cir. 2024)")
+    assert b["docket"] == ""
+
+
+def test_a_short_mention_takes_the_docket_number_of_the_full_citation():
+    from redline.citations import extract
+    a, b = extract("Smith v. Sandoz, Inc., No. 19 Civ. 4080, 2025 WL 3470502, at *4 (S.D.N.Y. Aug. 13, 2025). As in Sandoz, Inc., 2025 WL 3470502, at *6.")
+    assert (b["docket"], b["court"], b["name"]) == (a["docket"], a["court"], a["name"])

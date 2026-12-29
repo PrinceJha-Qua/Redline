@@ -27,15 +27,18 @@ _NO = r"(?:Nos?\.?:?|Docket|Dkt\.|Index|Cause|Case)"
 _DOCKET = re.compile(r",?\s*(?:\(?(?:slip op\.|unpublished)\)?,?\s*)?((?:\b(?:Civil|Criminal|Civ\.?|Crim\.?|Cr\.?|C\.?\s?A\.?|CV|Action|Adv\.?|Proc\.?|Bankr\.?|"
                      r"Bk\.?|Case|Docket|Dkt\.?|Cause|Index|App\.?|Appeal|Court of Appeals|MDL|Record|SCWC|CAAP)\s*)*\bNos?\.?:?\s*\S[^;]{1,110}"
                      r"|\b\d{1,2}[ -](?:Civ|Cr|Crim|CV|C|MC|MD)\.?[ -]\d{1,5}[^;]{0,40}|\b\d:\d\d-?(?:cv|cr|mc|md)-?\d{1,5}[^;]{0,40})$", re.I)
-_CITE_TAIL = re.compile(r",?\s*\(?\b(?:(?:19|20)\d\d\s+(?:WL|(?:[A-Z][\w.']*\s*){1,5}LEXIS)\s+\d+|\d{1,4}\s+[A-Z][\w.' ]{0,18}\s\d{1,5})(?:,?\s*at\s*\*?\d+)?\s*$")
+_CITE_TAIL = re.compile(r",?\s*\(?\b(?:(?:19|20)\d\d\s+(?:WL|(?:[A-Z][\w.']*\s*){1,5}LEXIS)\s+\d+|\d{1,4}\s+(?!(?:Civ|Crim|Cr|CV|C|MC|MD)\b)[A-Z][\w.' ]{0,18}\s\d{1,5})(?:,?\s*at\s*\*?\d+)?\s*$")
 _AFTER = re.compile(r"^[^();]{0,90}\(\s*([^()]*?(?:\([^()]*\)[^()]*?)?)\s*((?:19|20)\d\d)\b")
-_DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),?\s*$", re.I)
+_DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),?(?:\s+\d{1,2})?\s*$", re.I)
 
 # "19-cv-1234", "19 Civ. 1234", "CV 19-1234", "1:19-cv-01234-ABC", "C 19-01234 WHA", "SACV 19-1234"
 _KIND = {"civ": "cv", "cv": "cv", "c": "cv", "ca": "cv", "crim": "cr", "cr": "cr", "mc": "mc", "misc": "mc", "md": "md", "mdl": "md", "mj": "mj",
-         "ap": "ap", "bk": "bk"}
-_FEDERAL = re.compile(r"(?:\b(?P<office>\d):)?\b(?P<yy>\d{2}|(?:19|20)\d\d)\s*[-–—. ]?\s*(?P<kind>civ|cv|crim|cr|c|ca|mc|misc|mdl|md|mj|ap|bk)\b\.?\s*(?:A\.\s*)?(?:Nos?\.?)?\s*[-–—. ]?\s*(?P<serial>\d{1,6})(?!\d)", re.I)
-_FEDERAL_FIRST = re.compile(r"\b(?P<kind>civ|cv|crim|cr|c|ca|mc|misc)\b[.\s]*(?:A\.|Action)?\s*(?:Nos?\.?)?\s*[-–—: ]?\s*(?:(?P<office>\d):)?(?P<yy>\d{2})\s*[-–—]\s*(?P<serial>\d{1,6})(?!\d)", re.I)
+         "ap": "ap", "bk": "bk", "cy": "cv"}
+_FEDERAL = re.compile(r"(?:\b(?P<office>\d):)?\b(?P<yy>\d{2}|(?:19|20)\d\d)\s*[-–—. ]?\s*(?P<kind>civ|cv|cy|crim|cr|c|ca|mc|misc|mdl|md|mj|ap|bk)(?![a-z])\.?\s*(?:A\.\s*)?(?:Nos?\.?)?\s*[-–—. ]?\s*(?P<serial>\d{1,6})(?!\d)", re.I)
+_FEDERAL_FIRST = re.compile(r"\b(?P<kind>civ|cv|crim|cr|c|ca|mc|misc)(?![a-z])[.\s]*(?:A\.|Action)?\s*(?:Nos?\.?)?\s*[-–—: ]?\s*(?:[A-Z]{1,2}\s*-\s*)?(?:(?P<office>\d):)?(?P<yy>\d{2})\s*[-–—]\s*(?P<serial>\d{1,6})(?!\d)", re.I)
+# "318CV00442GPCRBB" (S.D. Cal.), and the Texas courts of appeals: "2-06-383-CV" is "02-06-00383-CV"
+_RUN_ON = re.compile(r"\b(?P<office>\d)(?P<yy>\d\d)-?(?P<kind>CV|CR)-?(?P<serial>\d{5})", re.I)
+_TEXAS = re.compile(r"\b(\d{1,2})\s*-\s*(\d\d)\s*-\s*(\d{1,5})\s*-\s*(CV|CR)\b", re.I)
 _PLAIN = re.compile(r"(?:\b(?P<office>\d):)?\b(?P<yy>\d{2})\s*[-–—]\s*(?P<serial>\d{1,6})(?!\d)")
 
 
@@ -45,8 +48,15 @@ def docket_keys(text):
     out = []
     text = re.sub(r"^\W*(?:Nos?\b\.?|Docket|Case)\s*:?\s*", "", text or "", flags=re.I)
     text = re.sub(r"\b([A-Z]{2,4})(CV|CR)\b", r"\2", text)  # "SACV 19-1234", "EDCV"
+    text = re.sub(r"(?<![-\d])(\d{1,3}),(\d{3})(?![\d-])", r"\1\2", text)  # Kansas: "106,877"
+    if texas := _TEXAS.findall(text):
+        return list(dict.fromkeys(("", f"{int(a)}-{yy}-{int(n)}-{kind.lower()}") for a, yy, n, kind in texas))
+    text = re.sub(r"^\W*[A-Z]{1,4}\s*-\s*(?=\d\d\s*-\s*\d)", "", text)  # a judge's or division's letters: "ADC-17-3343", "H-18-1412"
+    text = re.sub(r"\b(?:19|20)(\d\d-\d{1,6})\b(?!-)", r"\1", text)  # "2020-0107"
+    text = re.sub(r"(\b\d\d\s*-\s*\d{1,5})V\b", r"\1", text)  # vaccine cases: "18-0660V"
+    text = re.sub(r"^\W*(?:C\.?\s?A\.?|CV)?\s*(?:Nos?\.?\s*)?(\d{3,5})-[A-Z]{2,4}\W*$", r"\1", text)  # Delaware: "C.A. No. 7628-VCL"
     rest = text
-    for pattern in (_FEDERAL, _FEDERAL_FIRST):
+    for pattern in (_RUN_ON, _FEDERAL, _FEDERAL_FIRST):
         for m in pattern.finditer(rest):
             out.append((m["office"] or "", f"{m['yy'][-2:]}-{_KIND[m['kind'].lower()]}-{int(m['serial'])}"))
         if out:
@@ -80,7 +90,8 @@ def before_number(before):
     start = 0
     best = None
     for m in re.finditer(r"(?:^|[,\s(])(?=(?:(?:Civil|Criminal|Civ|Crim|Case|Docket|Dkt|Cause|Index|C\.A|CA|App|Bankr|Adv|Appeal|Consolidated)\b[.\s]*(?:Action|A\.|Proc\.|Case)?\s*)*Nos?\b\.?)", text):
-        if best is None or text.find(" v. ", best.end()) >= 0 or ";" in text[best.end():m.start()]:
+        between = text[best.end():m.start()] if best else ""
+        if best is None or text.find(" v. ", best.end()) >= 0 or ";" in between or re.search(r"\([^()]*\b(?:19|20)\d\d\)", between):
             best = m
     m = best
     if not m:
@@ -89,18 +100,59 @@ def before_number(before):
     if not m or len(text) - m.end() > 130 or " v. " in text[m.end():]:
         return text[start:] + ", ", ""
     number = re.sub(r"^.*?\bNos?\b\.?:?\s*", "", text[m.end():]).strip(" ,()")
+    if re.search(r"\bWL\s+\d|LEXIS\s+\d", number):  # it belongs to another decision, cited in between
+        return text + ", ", ""
     return text[start:m.start()].rstrip(" ,(") + ", ", number[:110]
+
+
+# Rulings, manuals and reports have Westlaw numbers too. The case named before one is another authority.
+_NOT_A_CASE = re.compile(r"\b(?:SSRs?|S\.S\.R\.|Soc(?:ial|\.) Sec(?:urity|\.) Rul(?:ing|\.)?|POMS|HALLEX|Exec(?:utive|\.) Order|Op\. Att[’']y Gen|S\. Rep\.|H\.?R\.? Rep\.|"
+                         r"Fed\. Reg\.|Rev\. Rul\.|Treas\. Reg\.|Acquiescence Ruling)[^;()]{0,60}$")
+
+
+def not_a_case(before):
+    """The number that follows is a Social Security ruling's, a report's or a manual's, not a court decision's."""
+    return bool(_NOT_A_CASE.search(before[-120:]))
+
+
+def past_line_number(number, after):
+    """(number, how much of `after` it took). Courts that number their lines leave "2025 WL  24 1234567": 24 is the line.
+    No number at all when the real one is not there."""
+    if int(number) > 28:
+        return int(number), 0
+    m = re.match(r"\s*(\d{2,8})(?=\s*(?:[,(\[;.)]|at\b|$))", after)
+    return (int(m.group(1)), m.end()) if m and int(m.group(1)) > 28 else (None, 0)
+
+
+def plain_name(name):
+    """The name without what stood around it: "46 Baca v. King, 92 F.3d 1031", "State v. Clark, 2nd Dist. Clark", and line
+    numbers of the page ("Ramirez v. Baxter Credit 26 Union")."""
+    name = re.sub(r"^(?:\d{1,3}\s+(?=[A-Z])|E\.g\.,?\s+)+", "", name)
+    name = re.sub(r",\s*\d+\s+[A-Z][^,]*\s\d+.*$", "", name)
+    name = re.sub(r",?\s*(?:\b\d{1,2}(?:st|nd|d|rd|th) (?:Dist|App)\b.*|[-–—] ?\d+ ?[-–—])$", "", name)
+    return re.sub(r"(?<!No\.)(?<!Nos\.)(?<!Local)(?<!Dist\.)(?<!District)(?<!Union)(?<=[A-Za-z.,&]) (?:[1-9]|1\d|2[0-8]) (?=v\. |& |[A-Z][a-z])", " ", name)
 
 
 def after_number(after):
     """(court, year, date) from the parenthesis after a database number: "(S.D.N.Y. Jan. 3, 2020)"."""
-    m = _AFTER.match(re.sub(r"\s+", " ", after))
+    m = _AFTER.match(re.sub(r"(?<=[a-z])- (?=[a-z])", "", re.sub(r"\s+", " ", after)))  # "Novem- ber"
     if not m:
         return "", None, ""
     court, year = m.group(1).strip(" ,"), int(m.group(2))
     d = _DATE.search(court)
     date = f"{year}-{_MONTHS[d.group(1)[:3].lower()]:02d}-{int(d.group(2)):02d}" if d else ""
-    return (court[:d.start()] if d else court).strip(" ,"), year, date
+    return clean_court(court[:d.start()] if d else court), year, date
+
+
+_TAIL = re.compile(r"[\s,]*\b(?:(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\b\.?[\s\d,]*|(?:filed|decided|delivered|entered|issued|dated|slip op)\b.*|\d[\d\s,/-]*)$", re.I)
+
+
+def clean_court(text):
+    """The court alone: no line number of the page ("E.D. 17 Cal."), no rest of a date ("S.D.N.Y. July 13, 20")."""
+    text = re.sub(r"(?<=[A-Za-z.]) \d{1,2} (?=[A-Z])", " ", text.strip(" ,"))
+    while text != (shorter := _TAIL.sub("", text).strip(" ,")):
+        text = shorter
+    return text
 
 
 def court_key(text):

@@ -30,7 +30,8 @@ from ingest.attest import _pattern, about_fakes, held_out
 from ingest.courtlistener import DATABASE, RAW, RELEASE, around, table
 from ingest.modern_maps import _court, _key, _name
 from redline.citations import _cited_name, name_tokens, names_agree
-from redline.directory import DEFAULT, after_number, before_number, court_key, docket_keys, number_forms, page_key
+from redline.directory import DEFAULT, after_number, before_number, court_key, docket_keys, not_a_case, number_forms, page_key, past_line_number, plain_name
+from redline.verify import common_words_of
 
 ROOT = Path(__file__).resolve().parents[1]
 STORE = ROOT / "data" / "packs" / "redline-us-all-hybrid"
@@ -42,15 +43,13 @@ def _squash(name):
     return re.sub(r"[^a-z0-9]", "", name.lower())
 
 
-def plain_name(name):
-    """The name without a footnote number before it or a page citation after it: "46 Baca v. King, 92 F.3d 1031"."""
-    name = re.sub(r"^(?:\d{1,3}\s+(?=[A-Z])|E\.g\.,?\s+)+", "", name)
-    return re.sub(r",\s*\d+\s+[A-Z][^,]*\s\d+.*$", "", name)
-
-
 def named(cites):
     """(year, database, number, name, docket, court, date) for each number that comes with a case name."""
     for year, database, number, before, after in cites:
+        number, taken = past_line_number(number, after)
+        if number is None or not_a_case(before):
+            continue
+        after = after[taken:]
         text, docket = before_number(before)
         name = plain_name(_cited_name(text, None, len(text)))
         court, decided, date = after_number(after)
@@ -383,8 +382,9 @@ def lawsuits(release=RELEASE):
     db.executemany(insert, batch)
     db.executemany("INSERT INTO courts VALUES (?, ?, ?, ?)", ((i, k, c, kind == "FD") for k, (i, c, kind) in courts.items()))
     print(f"  {n + len(batch):,} docket numbers; {dict(stats)} ({time.time() - t0:.0f}s)", flush=True)
-    learn_courts(db)
     db.commit()
+    learn_courts(db)
+    print(f"  courts learned ({time.time() - t0:.0f}s)", flush=True)
     db.execute("VACUUM")
     n = db.execute("SELECT count(*) FROM suits").fetchone()[0]
     db.close()
@@ -396,29 +396,34 @@ def learn_courts(db, sample=1_500_000):
     """Which court "Tex. App.—Dallas" or "D. Md." means, learned from the lawsuits themselves: the court that has a
     lawsuit of that number and name, for most of the citations written that way."""
     seen, total = defaultdict(Counter), Counter()
+    # "State v. Smith" must not match every "State v."
+    common = common_words_of([name for (name,) in db.execute("SELECT name FROM suits WHERE number > '2' LIMIT 3000000")][::10])
+    db.execute("DELETE FROM written")
     db.execute("CREATE INDEX by_number ON suits (number, court, name)")
     with gzip.open(RAW / "database_attested.tsv.gz", "rt") as f:
         for n, line in enumerate(f):
             _, _, _, name, docket, court, _, _ = line.rstrip("\n").split("\t")
             text = court_key(court)
-            if not (name and docket and text) or total[text] >= 400:
+            if not (name and docket and text) or total[text] >= 100:
                 continue
             keys = docket_keys(docket)[:2]
             if not keys:
                 continue
             total[text] += 1
             numbers = [x for _, k in keys for x in number_forms(k)]
+            words = [w for w in name_tokens(name) if len(w) > 3 and w not in common]  # a quick test first: a number can be in use in 90 courts
             for c in {c for c, real in db.execute(f"SELECT court, name FROM suits WHERE number IN ({','.join('?' * len(numbers))})", numbers)
-                      if names_agree(name, real)}:
+                      if any(w in low for low in [real.lower()] for w in words) and names_agree(name, real, common)}:
                 seen[text][c] += 1
             if n > sample:
                 break
     for text, votes in seen.items():
         top, count = votes.most_common(1)[0]
         for c, k in votes.items():
-            if k >= 3 and k >= 0.3 * total[text] and k >= 0.5 * count:
+            if k >= 3 and k >= 0.25 * total[text] and k >= 0.6 * count:
                 db.execute("INSERT OR IGNORE INTO written VALUES (?, ?)", (text, c))
     db.execute("DROP INDEX by_number")
+    db.commit()
 
 
 if __name__ == "__main__":

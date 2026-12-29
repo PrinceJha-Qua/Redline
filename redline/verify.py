@@ -14,7 +14,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-from .citations import COVERED, PARALLEL, comparable, extract, is_caption, names_agree as _agree, name_tokens, NEWER_SERIES, party_missing, shares_agency, without_history, _same_word
+from .citations import COVERED, PARALLEL, comparable, extract, is_caption, names_agree as _agree, name_tokens, NEWER_SERIES, party_missing, shares_agency, without_history, _DATABASE, _same_word
 from .directory import LAWSUITS, LOOKUP, directory, page_key
 from .reporters import year_outside_series
 from .status import STANDS_ON, status_of
@@ -495,11 +495,15 @@ _NO_ANSWER = (None, "outside_coverage", "after_coverage", "page_not_mapped", "un
 _NOT_A_NAME = re.compile(r"\W*(?:[A-Z][\w.'’]*\s*)+(?:\d(?:d|th)\s*)?\d+\W*")
 
 
+# Courts hide the names of minors and of people who claim benefits: "Betty J. v. Comm'r", "J.L. v. Smith", "Doe v. Roe".
+_HIDDEN_NAME = re.compile(r"\b[A-Z]\.(?:\s?[A-Z]\.)*,?\s+v\.|\bv\.\s+[A-Z]\.(?:\s?[A-Z]\.)+$|\b(?:Doe|Roe|Sealed)\b")
+
+
 def _from_directory(store, cite, result, as_of):
     """What the citation directory knows of a citation the graph did not verify, or None."""
     book = directory()
-    if cite.get("short"):
-        return None
+    if cite.get("short") or _DATABASE.search(cite["reporter"]) and (cite["page"] or 0) <= 28:
+        return None  # (such a small number is a line number of the page, not Westlaw's)
     rows = book.at(cite["reporter"], cite["volume"], cite["page_text"])
     common = common_words(store)
     readings = [x for x in map(_clean_name, _readings(cite)) if comparable(x) and (" v" in x or not _NOT_A_NAME.fullmatch(x))]
@@ -510,6 +514,8 @@ def _from_directory(store, cite, result, as_of):
         return _verified_by_directory(store, cite, (same or rows)[0], as_of)
     if result["verdict"] == "FABRICATED" or result.get("reason_code") not in _NO_ANSWER or not readings:
         return None
+    if _DATABASE.search(cite["reporter"]) and not re.search(r"\sv\.?\s|\bIn re\b|\bEx parte\b|\bMatter of\b", cite["name"]):
+        return None  # "SSR 12-2p, 2012 WL 3104869", or words Redline took for a name
     named = _listed(cite, rows[0])
     more = f" and {len(rows) - 1} other case{'s' if len(rows) > 2 else ''}" if len(rows) > 1 else ""
     out = _unverifiable(cite, f"{cite['text']} is listed as {_short(named)}{more}, not as the case named in the brief "
@@ -526,14 +532,16 @@ def _from_lawsuits(book, cite, common):
     if not rows:
         return None
     same = [r for r in rows if any(_agree(x, r["name"], common) for x in _readings(cite))]
+    if not same and (" v. " not in cite["name"] or not comparable(cite["name"]) or _HIDDEN_NAME.search(cite["name"])):
+        return None
     r = (same or rows)[0]
     where = f"No. {cite['docket']} ({r['court']})"
     if same:
         out = _unverifiable(cite, f"The lawsuit is real: {r['name']}, {where}. Redline has no record of {cite['text']} itself, so check that "
                                   f"this decision exists and says what the brief says.", reason_code="lawsuit_found")
     else:
-        out = _unverifiable(cite, f"{where} is {r['name']}, not the case named in the brief (\"{cite['name']}\"). Check this citation "
-                                  f"by hand.", reason_code="docket_differs")
+        out = _unverifiable(cite, f"The lawsuit Redline has under {where} is {r['name']}, not the case named in the brief (\"{cite['name']}\"). "
+                                  f"Check this citation by hand.", reason_code="docket_differs")
     lawsuit = {"id": f"docket:{r['court_id']}:{r['number']}", "name": r["name"], "cite": where, "year": r["filed"]}
     out["evidence"] = {"nodes": [_evidence_case(lawsuit, "lawsuit" if same else "actual")], "edges": [],
                        "query": _query(LAWSUITS, **book.lawsuit_params(cite["court"], cite["docket"]))}
