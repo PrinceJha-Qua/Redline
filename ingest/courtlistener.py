@@ -188,7 +188,8 @@ def table(name, columns, release=RELEASE):
 
 
 def clusters(release=RELEASE):
-    """Join opinion clusters to their courts, which CourtListener keeps on the docket."""
+    """Join opinion clusters to their courts, which CourtListener keeps on the docket -> clusters.tsv.gz, and list
+    every lawsuit with its number -> dockets.tsv.gz."""
     t0 = time.time()
     columns = ("id", "date_filed", "case_name", "case_name_full", "case_name_short", "docket_id")
     kept, dockets = [], {}
@@ -196,9 +197,16 @@ def clusters(release=RELEASE):
         kept.append("\t".join([row[0], row[1], *(re.sub(r"\s+", " ", x).strip()[:300] for x in row[2:5]), row[5]]))
         dockets[row[5]] = ""
     print(f"  {len(kept):,} clusters ({time.time() - t0:.0f}s)", flush=True)
-    for docket, court in table("dockets", ("id", "court_id"), release):
-        if docket in dockets:
-            dockets[docket] = court
+    lawsuits = RAW / "dockets.tsv.gz"  # every lawsuit: whether it has an opinion, court, number, name, filed, ended
+    with gzip.open(str(lawsuits) + ".part", "wt", compresslevel=1) as f:
+        columns = ("id", "court_id", "docket_number", "case_name", "case_name_full", "date_filed", "date_terminated")
+        for docket, court, number, name, full, filed, ended in table("dockets", columns, release):
+            if docket in dockets:
+                dockets[docket] = court
+            if number.strip():
+                text = [re.sub(r"\s+", " ", x).strip() for x in (number[:200], (name or full)[:160])]
+                f.write(f"{docket}\t{int(docket in dockets)}\t{court}\t{text[0]}\t{text[1]}\t{filed}\t{ended}\n")
+    Path(str(lawsuits) + ".part").rename(lawsuits)
     out = RAW / "clusters.tsv.gz"
     with gzip.open(str(out) + ".part", "wt", compresslevel=1) as f:
         for line in kept:
@@ -240,8 +248,19 @@ def to_text(markup):
 _STAR_SPAN = re.compile(r'<span[^>]*class="star-pagination"[^>]*>[^<]*</span>|<page-number[^>]*>[^<]*</page-number>')
 
 
+# A Westlaw or Lexis number: "2019 WL 1234567", "2020 U.S. Dist. LEXIS 98765".
+DATABASE = re.compile(r"\b((?:19|20)\d\d)\s+(WL|(?:[A-Z][\w.']*\.?\s*){1,5}?LEXIS)\s+(\d{1,8})\b")
+
+
+def around(text, m, before=300, after=170):
+    """A database citation with the words that name its case: [year, database, number, before, after]."""
+    flat = [re.sub(r"\s+", " ", x) for x in (text[max(0, m.start() - before):m.start()], text[m.end():m.end() + after])]
+    return [int(m.group(1)), re.sub(r"\s+", " ", m.group(2)), int(m.group(3)), *flat]
+
+
 def opinions(release=RELEASE, source=None):
-    """One pass over the opinions file -> opinions.tsv.gz (every opinion) and texts.jsonl.gz (since 2020)."""
+    """One pass over the opinions file -> opinions.tsv.gz (every opinion), texts.jsonl.gz (since 2020) and
+    database_cites.jsonl.gz (the Westlaw and Lexis numbers older opinions cite, with the words around them)."""
     t0 = time.time()
     mapped = {r[1] for r in table("citations", ("reporter", "cluster_id"), release) if r[0] in REPORTERS}
     recent = {cid for cid, filed in table("opinion-clusters", ("id", "date_filed"), release)
@@ -249,12 +268,19 @@ def opinions(release=RELEASE, source=None):
     print(f"  {len(mapped):,} clusters in mapped reporters, {len(recent):,} from any court since {TEXT_SINCE} ({time.time() - t0:.0f}s)", flush=True)
     columns = ("id", "cluster_id", "type", "page_count", "plain_text", "html_with_citations")
     index, texts = RAW / "opinions.tsv.gz", RAW / "texts.jsonl.gz"
+    numbers = RAW / "database_cites.jsonl.gz"
     n = 0
-    with gzip.open(str(index) + ".part", "wt", compresslevel=1) as fi, gzip.open(str(texts) + ".part", "wt", compresslevel=1) as ft:
+    with gzip.open(str(index) + ".part", "wt", compresslevel=1) as fi, gzip.open(str(texts) + ".part", "wt", compresslevel=1) as ft, \
+            gzip.open(str(numbers) + ".part", "wt", compresslevel=1) as fn:
         for oid, cluster, kind, pages, plain, marked in rows(source or stream(url("opinions", release)), columns):
             n += 1
             if n % 500_000 == 0:
                 print(f"  {n:,} opinions ({time.time() - t0:.0f}s)", flush=True)
+            if cluster not in recent and (" WL " in plain or " WL " in marked or "LEXIS" in plain or "LEXIS" in marked):
+                body = plain if plain.strip() else to_text(marked)
+                found = [around(body, m) for m in DATABASE.finditer(body)]
+                if found:
+                    fn.write(json.dumps({"cluster": cluster, "cites": found}) + "\n")
             if cluster not in mapped and cluster not in recent:
                 fi.write(f"{oid}\t{cluster}\n")
                 continue
@@ -264,6 +290,7 @@ def opinions(release=RELEASE, source=None):
                 ft.write(json.dumps({"id": oid, "cluster": cluster, "type": kind, "text": text}) + "\n")
     Path(str(index) + ".part").rename(index)
     Path(str(texts) + ".part").rename(texts)
+    Path(str(numbers) + ".part").rename(numbers)
     print(f"  {n:,} opinions in {time.time() - t0:.0f}s")
 
 

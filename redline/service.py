@@ -7,6 +7,7 @@ from .opinions import Shelf
 from .quotes import check_quotes
 from .status import listed, status_of, treatments
 from .store import Store, research_store_path
+from .directory import directory
 from .verify import check, coverage, listed_volumes, page_map, store_shape, volume_shape
 
 _store = None
@@ -242,6 +243,7 @@ def get_coverage():
             "treated": len(treatments()),   # cases that later opinions call overruled, abrogated or disapproved
             "volumes": meta.get("volumes"),
             "opinion_texts": shelf().count(),
+            "directory": directory().about(),
             "reporters": list(coverage(s).values()), "sources": meta["sources"],
             "verdicts": {"VERIFIED": "The case exists. Status: good law, caution or overruled.",
                          "FABRICATED": "Points into a volume Redline holds in full, and cannot be right.",

@@ -378,6 +378,10 @@ if WEB.is_dir():
     def court_rules():
         return FileResponse(WEB / "rules.html")
 
+    @app.get("/coverage", include_in_schema=False)
+    def coverage_page():
+        return FileResponse(WEB / "coverage.html")
+
     @app.get("/toa", include_in_schema=False)
     def toa_page():
         return FileResponse(WEB / "toa.html")

@@ -1,6 +1,6 @@
 PY ?= .venv/bin/python
 
-.PHONY: setup fetch data pack fetch-all all-cases store modern-fetch modern extend test run bench verify scale clean
+.PHONY: directory coverage setup fetch data pack fetch-all all-cases store modern-fetch modern extend test run bench verify scale clean
 
 setup:            ## create the virtualenv and install Redline
 	uv venv --python 3.12 .venv
@@ -43,6 +43,15 @@ modern-fetch:     ## download CourtListener's bulk data (9 GB of tables, then a 
 modern: modern-fetch  ## rebuild data/modern/: page maps from 2020 to now (about 3 hours; the results are in git)
 	$(PY) -m ingest.attest
 	$(PY) -m ingest.modern_maps
+
+directory:        ## the citation directory: data/directory/ (parallel reporters, Westlaw and Lexis numbers, docket numbers)
+	$(PY) -m ingest.directory cites
+	$(PY) -m ingest.directory build
+	$(PY) -m ingest.directory lawsuits
+
+coverage:         ## how much of what courts cite Redline can verify, and the page that says so
+	$(PY) bench/coverage.py
+	$(PY) scripts/site_coverage.py
 
 EXTEND ?= data/redline-us
 
