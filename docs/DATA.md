@@ -134,16 +134,16 @@ The directory can only turn an answer into `VERIFIED` or explain an `UNVERIFIABL
 
 | Citations to | Checked | Before the directory | Now |
 |---|---|---|---|
-| State reporters | 35,363 | 65.0% | 89.8% |
-| Federal appeals courts | 32,077 | 97.1% | 97.6% |
-| Supreme Court | 15,077 | 94.3% | 95.2% |
-| Westlaw numbers | 12,816 | 0.0% | 69.3% |
-| Official state numbers | 5,568 | 0.0% | 89.2% |
-| Federal trial courts | 5,038 | 93.0% | 96.5% |
-| Lexis numbers | 1,001 | 0.0% | 38.5% |
-| **All** | **106,940** | **68.3%** | **90.3%** |
+| State reporters | 35,363 | 64.8% | 89.5% |
+| Federal appeals courts | 32,077 | 96.6% | 97.2% |
+| Supreme Court | 15,077 | 94.0% | 94.9% |
+| Westlaw numbers | 12,816 | 0.0% | 68.9% |
+| Official state numbers | 5,568 | 0.0% | 88.6% |
+| Federal trial courts | 5,038 | 92.7% | 96.2% |
+| Lexis numbers | 1,001 | 0.0% | 38.3% |
+| **All** | **106,940** | **68.0%** | **89.9%** |
 
-For another 1.9% the lawsuit is confirmed by its docket number. 109 were called fabricated, against 142 without the directory, and no
+For another 1.8% the lawsuit is confirmed by its docket number. 104 were called fabricated, against 132 without the directory, and no
 new one. Nearly all are typing mistakes in the opinions; every one is listed in `bench/results/coverage.json`. `bench/results/coverage_before.json` is the run without the directory.
 
 ## The two stores

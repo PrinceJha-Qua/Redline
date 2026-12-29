@@ -329,3 +329,20 @@ def test_a_citation_that_begins_the_next_sentence_is_not_the_source_of_the_words
 def test_the_number_of_the_next_footnote_does_not_belong_to_id():
     text = f"2 {IQBAL}, 678 (2009), is clear. Id. at 678. The Court found that “{THREADBARE}” Id.\n\n3 See also the record."
     assert [q["verdict"] for q in check(text)] == ["MATCHES"]
+
+
+@pytest.mark.parametrize("quote, note", [
+    ("Threadbare recitals of the 14\nelements of a cause of action, supported by mere 15\nconclusory statements, do not suffice", "line or footnote number"),
+    ("Threadbare recitals of the elements of a cause of action7, supported by mere conclusory statements, do not suffice", "line or footnote number"),
+    ("Threadbare recitals of the elements of a cause of action, suppor7ed by mere conclusory statements, do not suffice", "digit inside a word"),
+    ("Threadbare recitals of the elements to [such a claim], supported by mere conclusory statements, do not suffice", "in brackets"),
+])
+def test_what_the_page_or_the_brackets_explain_is_not_called_altered(quote, note):
+    q = one(f"“{quote}” {IQBAL}, 678 (2009).")
+    assert q["verdict"] == "MATCHES" and any(note in n for n in q["notes"]), q
+
+
+@pytest.mark.parametrize("quote", [THREADBARE.replace("elements", "40 elements"), THREADBARE.replace("elements", "2009 elements"),
+                                   THREADBARE.replace("of a cause", "to a cause")])
+def test_a_real_change_is_still_altered(quote):
+    assert one(f"“{quote}” {IQBAL}, 678 (2009).")["verdict"] == "ALTERED"

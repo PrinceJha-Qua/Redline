@@ -181,3 +181,21 @@ def test_names_split_across_lines_and_s_f():
     from redline.citations import extract, names_agree
     assert extract("United States v. See- ger, 380 U.S. 163, 184 (1965)")[0]["name"] == "United States v. Seeger"
     assert names_agree("City & Cty. of S.F. v. United States", "City & County of San Francisco v. United States")
+
+
+def test_one_party_of_the_name_is_not_enough(core_store, book):
+    r = one(core_store, "Hartwell v. Castellano, 2020 WL 1234567 (S.D.N.Y. 2020)")
+    assert (r["verdict"], r["reason_code"]) == ("UNVERIFIABLE", "name_differs")
+
+
+def test_a_lawsuit_that_shares_one_party_is_not_the_one_named(core_store, book):
+    r = one(core_store, "Okonkwo v. Castellano, No. 1:19-cv-01234, 2021 WL 5555555 (S.D.N.Y. 2021)")
+    assert (r["verdict"], r["reason_code"]) == ("UNVERIFIABLE", "outside_coverage")
+
+
+@pytest.mark.parametrize("cited, listed, same", [
+    ("Oregon v. Schoen", "State v. Schoen", True), ("Com. v. Finley", "Commonwealth v. Finley", True), ("People v. Allen", "v. Allen", True),
+    ("Oregon v. Schoen", "State v. Miller", False), ("Smith v. Schoen", "State v. Schoen", False), ("Oregon v. Kansas", "State v. Schoen", False),
+])
+def test_a_state_goes_by_many_names(cited, listed, same):
+    assert v._is_listed([cited], {"name": listed}, frozenset()) is same

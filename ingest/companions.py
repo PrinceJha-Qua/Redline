@@ -22,6 +22,15 @@ _CASE = re.compile(r"(?:Nos?\.\s*[\dA-Z][^,;]{0,40}(?:,\s*(?:Misc\.|Original|Ori
                    r"((?:[A-Z][^;]{0,160}?)\sv\.\s[A-Z][^;]{0,160}?)(?=,\s*(?:also\s+)?(?:on\s+)?(?:appeal|certiorari|writ|petition|cert\.|error|argued|the same|same)|\s*;|\.\s*$|\.\s+[A-Z]|,\s+and\s+No)")
 
 
+# Named in the opinion's heading or known by another name, not in a "Together with" footnote.
+ALSO = {
+    "US:88:503": ["Kieley v. McGlynn"],                             # Case of Broderick's Will
+    "US:244:12": ["North German Lloyd v. Guaranty Trust Co."],      # The Kronprinzessin Cecilie
+    "US:400:112": ["Texas v. Mitchell", "United States v. Arizona", "United States v. Idaho"],  # Oregon v. Mitchell
+    "US:419:102": ["Blanchette v. Connecticut General Insurance Corps."],  # Regional Rail Reorganization Act Cases
+}
+
+
 def names(text):
     """The case names in a "Together with" footnote."""
     out = []
@@ -59,6 +68,8 @@ def main(first=1, last=572):
             if problem:
                 missing.append(number)
             out.update(found or {})
+    for case_id, there in ALSO.items():
+        out[case_id] = list(dict.fromkeys([*out.get(case_id, []), *there]))
     print(f"{len(out)} opinions name {sum(map(len, out.values()))} cases decided with them; no text for volumes {missing or 'none'}")
     OUT.write_text(json.dumps(out, indent=0, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
 
