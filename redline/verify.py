@@ -381,6 +381,8 @@ def _readings(cite):
         left, v, right = x.partition(" v. ")
         if v and ", " in left and (comparable(own := left.rsplit(", ", 1)[1]) or own == "United States") and comparable(tail := own + v + right):
             out.append(tail)
+    # a line number inside the name: "Castillo v. 24 Marshall", "20 City of Pomona v. SQM", "24Dunn v. U. S."
+    out += [y for x in out if (y := re.sub(r"^\d{1,3}(?=[A-Z][a-z])|(?:(?<=^)|(?<=\s))\d{1,2}\s(?=[A-Zv])|(?<=[a-z])\s\d{1,2}(?=\sv\.)", "", x)) != x]
     # "InReid v. State", "SeeBowe v. State": the space was lost
     return out + [m[1] for x in out if (m := re.match(r"(?:In|See|Cf)([A-Z][a-z]+ v\. .+)", x))]
 
@@ -406,7 +408,7 @@ def _shares_a_party(readings, case):
 
 _PARALLEL_TAIL = re.compile(r",\s*\d+\s+[A-Z][^,]*\s.*$")
 # "579 U.S.   3": in a brief copied from numbered pleading paper, a line number can stand where the page was
-_LINE_NUMBER = re.compile(r"\s{2,}(\d{1,2})$")
+_LINE_NUMBER = re.compile(r"\s{2,}\d{1,2}$")
 
 
 # A name that ran into something else: an earlier citation or its history ("Crump v. Commissioner, 290 A.3d 441, cert.
@@ -416,6 +418,10 @@ _GARBLED = re.compile(r"\b(?:denied|allowed|granted|refused|dismissed|aff.d|rev.
 
 
 _HISTORY = re.compile(r"\b(?:denied|granted|dismissed|aff.d|rev.d|affirmed|reversed|vacated|remanded|sub nom)\b|\b(?:cert|reh.?g|review|lv)\.? den\b")
+
+
+# The top or foot of a page, read into the name: "Green v. Throckmorton, -4- Case No. 23-3620, Marriott v. Persing 681 F.3d 853"
+_PAGE_FURNITURE = re.compile(r"\bCase No\.|\bCase:|\bNos?\. ?\d\d-|\bPage:? ?\d|\bFiled:|\bDocument:|\bId\. |\bStatement of\b|\bJUSTICE\b| J\. ")
 
 
 def _clean_name(name):
@@ -485,8 +491,7 @@ def _printed_there(store, cite, key, common):
 
 
 def _maybe_line_number(cite):
-    m = _LINE_NUMBER.search(cite.get("text") or "")
-    return bool(m) and int(m.group(1)) <= 28
+    return bool(_LINE_NUMBER.search(cite.get("text") or ""))
 
 
 def _beyond(case, page):
@@ -734,8 +739,11 @@ def verify(store, cite, as_of=None):
         return _unverifiable(cite, f"{vol} {reporter} {page} is {'' if starts else 'inside '}{_short((starts or at_page)[0])}. The brief gives it as the later history of another "
                                    f"citation (\"{raw_name}\"), and a case can change its name on appeal. Check this citation by hand.",
                              reason_code="name_unclear")
+    if cite.get("header") or _PAGE_FURNITURE.search(cite["name"] or ""):
+        return _unverifiable(cite, f"The words before {cite['text']} look like the header of a page, so Redline cannot tell which case is "
+                                   f"named. Check this citation by hand.", reason_code="name_unclear")
     if _maybe_line_number(cite):
-        return _unverifiable(cite, f"The number after \"{vol} {reporter}\" may be a line number of the page the text was copied "
+        return _unverifiable(cite, f"The number after \"{vol} {reporter}\" may be a line or page number of the page the text was copied "
                                    f"from, not a page of the reporter. Check this citation by hand.", reason_code="line_number")
     if starts and page in set(volume["order_pages"] or []):
         holds = "may hold" if volume["open_ended"] else "holds"

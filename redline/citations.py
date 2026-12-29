@@ -84,6 +84,7 @@ def _fold(text):
 
 
 def name_tokens(text):
+    text = re.sub(r"(?<=[A-Z])&(?=[A-Z]\b)", "", text or "")  # "PG&E" is "PGE", the initials of "Pacific Gas & Electric"
     text = re.sub(r"\b(?!v\b)([A-Za-z])\.(?:(?=[A-Za-z]\b)|\s(?=(?!v\b)[A-Za-z](?:\.|$)))", r"\1", text)  # "J.J." and "J. J." -> "JJ."
     words = re.findall(r"[a-z0-9]+", _fold(text).replace("'", "").replace("’", ""))
     return [w for w in words if w not in _STOP and not w.isdigit() and len(w) > 1]
@@ -218,7 +219,7 @@ def _syllables(word, party):
 _SHORT_FORMS = [(re.compile(r"\bR\. ?Rs?\."), "Railroad"), (re.compile(r"\bRys?\."), "Railway"), (re.compile(r"\bAm(?:\.|$)"), "American"),
                 (re.compile(r"\bAmtrak\b", re.I), "National Railroad Passenger"), (re.compile(r"\bFannie Mae\b", re.I), "Federal National Mortgage"),
                 (re.compile(r"\bFreddie Mac\b", re.I), "Federal Home Loan Mortgage"),
-                (re.compile(r"\bTr\."), "Trust"), (re.compile(r"\bCt\b\.?"), "Court"), (re.compile(r"\bMfg\b\.?"), "Manufacturing"), (re.compile(r"\bS\.?[Ww]\."), "Southwest"), (re.compile(r"\bN\.?[Ww]\."), "Northwest"), (re.compile(r"\bGE\b"), "General Electric"),
+                (re.compile(r"\bTr\."), "Trust"), (re.compile(r"^Ct\."), "Connecticut"), (re.compile(r"\bCt\b\.?"), "Court"), (re.compile(r"\bMfg\b\.?"), "Manufacturing"), (re.compile(r"\bS\.?[Ww]\."), "Southwest"), (re.compile(r"\bN\.?[Ww]\."), "Northwest"), (re.compile(r"\bGE\b"), "General Electric"),
                 (re.compile(r"\bCHAMPUS\b"), "Civilian Health Medical Program Uniformed Services")]
 
 
@@ -415,7 +416,7 @@ def without_history(name):
 
 # "J.D. v. Azar, 925 F.3d 1291 Ashcroft v. Iqbal": nothing stands between one citation and the next name.
 # "Griffin v. Illinois, 351 U.S. 12, Edwards v. California": or only a comma does.
-_RUN_ON = re.compile(r"(?:^|,\s)\d+\s[A-Z][\w.' ]{0,20}?,?\s\d+(?:,\s[\d\-–]+)*,?\s(?=[A-Z][^,;]*\sv\.?\s)")
+_RUN_ON = re.compile(r"(?:^|,\s)\d+\s[A-Z][\w.' ]{0,20}?,?\s\d+(?:,\s[\d\-–]+)*,?\s(?=[A-Z](?:[^,;]|, (?:Inc|LLC|Ltd|L\.L\.C|N\.A|L\.P)\b)*\sv\.?\s)")
 
 
 def _cited_name(text, cite, start, paragraph=0):
@@ -443,7 +444,7 @@ def _cited_name(text, cite, start, paragraph=0):
     if at < 0:
         m = re.search(r"\b(?:In re|Ex parte|Matter of|In the Matter of)\s.*$", window)
         return m.group(0)[-140:] if m else ""  # prose, not a case name
-    if re.search(r"\.\s+\.|\d+\.\s+[A-Z][a-z]{2,}|[a-z]{2}[.?!][”\"]\s", window[at:]):
+    if re.search(r"\.\s+\.|\d+\.\s+[A-Z][a-z]{2,}|[a-z]{2}[.?!][”\"](?:\s|$)", window[at:]):
         return ""  # sentence break after "v.": that "v." belonged to an earlier citation
     # Walk back from "v." over the plaintiff's name: capitalised words and the small words inside names.
     left, kept = window[:at].split(" "), []
@@ -585,7 +586,7 @@ def _typed(text, a, b):
 
 
 # "(unpublished table opinion)", "(table decision)", "[decided herewith]": the page maps do not hold these
-_UNPRINTED = re.compile(r"[^;“\"]{0,110}?[\[(](?:[^()\[\]]*\b)?(?:unpublished|unpub\.|table|decided herewith)\b", re.I)
+_UNPRINTED = re.compile(r"[,\s]*(?:at\s)?\*\d|[^;“\"]{0,110}?[\[(](?:[^()\[\]]*\b)?(?:unpublished|unpub\.|table|decided herewith)\b", re.I)
 _PAGES_BEFORE = re.compile(r"(\d{1,3})((?:, ?\d{1,3})*) (?=[A-Z])")
 _TABLE_HEAD = re.compile(r"^.*\b(?:AUTHORITIES|CASES|Cases|Pages?|PAGES?|Page\(s\)) (?=[A-Z][^ ]* .*v\. )")
 
@@ -628,6 +629,11 @@ def extract(text):
             m = None  # "(citing Graham, 490 U.S. at 395, 109 S.Ct. 1865)": 1865 is a page, not a year
         year = int(m.group(2)) if m else None
         unprinted = bool(_UNPRINTED.match(flat[end:end + 160]))
+        # "THE OHIO HOUSE, LLC V. CITY OF COSTA MESA 27 F.3d 1125": the running header of a page, not the case cited
+        header = not short and bool(re.search(r"\b[A-Z][A-Z.,'’&\- ]{4,} [Vv]\. [A-Z][A-Z.,'’&\- ]*[A-Z.]\s*$", flat[max(0, start - 160):start]))
+        # "534 F.3d 98 Nos. 18-1498, et al. 837 (10th Cir. 1997)": 98 is the number of the page that ends there
+        header = header or not short and len(c.groups.get("page") or "") < 3 and bool(re.match(
+            r"\s(?:Nos?\. ?\d|Id\. at|Appellate Case|Case:? \d|USCA|[A-Z][A-Z.,'’&\- ]{3,} V\. )", after))
         court = m.group(1).strip(" ,") if m else ""
         pin = c.metadata.pin_cite or ""
         pin_page = int(re.match(r"\D*(\d+)", pin).group(1)) if re.match(r"\D*(\d+)", pin) else None
@@ -638,7 +644,7 @@ def extract(text):
             matched = re.split(r"\bat\b", typed)[0] + matched[matched.rfind("at "):] if short and "at " in matched else typed
         if not short and page.isdigit() and len(page) < 3 and (gap := wide.get(end - len(page) - 1)):
             matched = matched[:-len(page)].rstrip() + " " * gap + page  # verify() asks whether 23 in "S. Ct.   23" is a line number
-        moved = _AFTER_LINE_NUMBER.match(after) if not short and page.isdigit() and int(page) <= 28 else None
+        moved = _AFTER_LINE_NUMBER.match(after) if not short and page.isdigit() and int(page) < 100 else None
         if moved:  # "140 S. Ct.  23 1721, 1723": 23 is a line number of pleading paper, 1721 the page
             matched, page = matched[:matched.rfind(page)].rstrip() + " " + moved.group(1), moved.group(1)
             end += moved.end()
@@ -651,7 +657,7 @@ def extract(text):
             "reporter": reporter,
             "page": int(page) if page.isdigit() else None,
             "page_text": page,
-            "pin": pin_page, **({"unprinted": True} if unprinted else {}),
+            "pin": pin_page, **({"unprinted": True} if unprinted else {}), **({"header": True} if header else {}),
             "year": year,
             "court": court,
             "name": "" if short else named(start),
