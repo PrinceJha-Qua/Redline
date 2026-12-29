@@ -1,0 +1,40 @@
+Bankr. S.D. Cal. Gen. Order 210
+https://www.casb.uscourts.gov/sites/casb/files/documents/general-orders/General%20Order%20210_2025-11-18.pdf
+Read 2026-12-27
+
+Effective January 1, 2026, any pleading, motion, or paper (whether moving, opposing, or in reply) that the filer prepared in any aspect by using a generative artificial intelligence (“AI”) program must be accompanied by an attestation or certification signed by the filer:
+• Identifying the AI program used; and
+• Certifying that the filer checked the document for factual and legal accuracy using print reporters, traditional legal databases, or other reliable means.
+This General Order applies to all filers – whether attorneys or self-represented litigants.
+=== Form CSD 5013 ===
+CSD 5013 [01/01/2026]
+Name, Address, Telephone No. & I.D. No.
+UNITED STATES BANKRUPTCY COURT
+SOUTHERN DISTRICT OF CALIFORNIA
+325 West F Street, San Diego, California 92101-6988
+In Re
+BANKRUPTCY NO.
+Debtor(s)
+ADVERSARY NO.
+Plaintiff(s)
+v.
+Defendant(s)
+DISCLOSURE AND CERTIFICATION ON GENERATIVE ARTIFICIAL INTELLIGENCE USE
+Pursuant to General Order No. 210,
+Party: and
+Filing Counsel:
+make the following disclosure and certification concerning the use of any generative artificial intelligence ("AI") program
+in preparing the attached paper, styled
+For purposes of its General Order, the Court considers generative AI to be that which can create original content such as
+text or images in response to a user's prompt or request. This includes in particular the creation of a filed paper's initial
+content through such a prompt or request. Later augmentations to initial content are likewise subject to the General Order
+if that is created through a prompt or request using generative Al.
+In contrast, spell checkers, predictive text prompts, grammar checkers, paraphrasing tools, text polishers and the like
+are typically not covered by the General Order.
+Disclosure
+The following generative AI program(s) was/were used in preparing the attached paper:
+Certification
+The filer(s) of the attached paper certify that they checked the document for factual and legal accuracy using print
+reporters, traditional legal databases, or other reliable means outside of AI.
+Dated:
+Filing Party or Counsel

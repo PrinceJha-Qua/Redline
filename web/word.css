@@ -1,0 +1,39 @@
+/* The Redline pane inside Word: about 320px wide, next to the document. Uses style.css's colours and buttons. */
+body.word { font-size: 14px; min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); }
+.word header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: var(--bw) solid var(--line); }
+.word header h1 { margin: 0; font: 700 20px/1 var(--sans); letter-spacing: -.03em; }
+.word header button { margin-left: auto; }
+.word main { flex: 1; padding: 12px 14px; display: grid; gap: 12px; align-content: start; }
+.word main p { margin: 0; }
+
+#status { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+#status i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line); background: var(--grey); flex: none; }
+#status.live i { background: var(--green); }
+#status.checking i { background: var(--amber); }
+#status.error i { background: var(--red); }
+.notice { background: var(--amber-soft); border: 2px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+.clear { color: var(--muted); }
+
+.word ol, .word ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.finding { border: 2px solid var(--line); border-radius: 8px; padding: 10px; display: grid; gap: 8px; min-width: 0; }
+.finding.focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.finding .what { font: 600 14px/1.35 var(--serif); overflow-wrap: anywhere; }
+.finding .why { font-size: 13px; overflow-wrap: anywhere; }
+.finding .chip { justify-self: start; }
+.finding .chip.k-fake { background: var(--red); }
+.finding .chip.k-overruled { background: #c9b6ff; }
+.finding .chip.k-detail { background: var(--blue); }
+.finding .acts { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.word .link { background: none; border: 0; padding: 4px 0; font-weight: 600; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.fixes { border-top: 2px dashed var(--grey); padding-top: 8px; display: grid; gap: 8px; font-size: 13px; }
+.fixes .btn { justify-self: start; margin-top: 4px; }
+.word details { border-top: 2px solid var(--grey); padding-top: 10px; }
+.word summary { cursor: pointer; font-weight: 600; }
+.word details ul { margin-top: 10px; }
+
+.word footer { padding: 10px 14px 14px; border-top: 2px solid var(--grey); color: var(--muted); font-size: 12px; display: grid; gap: 6px; }
+.word footer p { margin: 0; }
+.keys { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.keys span { display: inline-flex; align-items: center; gap: 6px; }
+.line { width: 18px; height: 0; border-bottom: 3px solid; }
+.line.k-fake { color: #d13438; } .line.k-overruled { color: #8f6ff0; } .line.k-detail { color: #2f6fed; }

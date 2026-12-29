@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redline · Table of authorities</title>
+<meta name="description" content="Build the table of authorities of a brief, or check the one already in it: missing cases, wrong pages, and cases that do not exist.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23fffcf5' stroke='%23141210' stroke-width='3'/%3E%3Cpath d='M7 18l18-3' stroke='%23ff5446' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="static/theme.js"></script>
+<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/landing.css">
+</head>
+<body class="landing">
+<nav class="top">
+  <div class="top-in">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><b>Redline</b></a>
+    <div class="links"><a href="./#proof">Proof</a><a href="rerun">Rerun a record</a><a href="app#upload">Upload</a><a href="extension">Extension</a><a href="replay">Sanctions replay</a><a href="https://github.com/PrinceJha-Qua/Redline">GitHub</a><button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false">☾</button><a class="btn small" href="app">Open the checker</a></div>
+  </div>
+</nav>
+
+<header class="hero rr-hero">
+  <h1>The table of authorities, built and checked.</h1>
+  <p class="lede">Give Redline a brief. It lists every case, statute and rule with the pages that cite it. If the brief already has a table, it checks that table entry by entry against the brief.</p>
+</header>
+
+<section class="rr">
+  <form class="try" id="ta-form">
+    <div class="rr-files ta-files">
+      <label class="rr-file"><b>The brief</b><span id="ta-name">Choose a .docx, .pdf or .txt file</span>
+        <input type="file" id="ta-file" accept=".docx,.pdf,.txt,.md" required></label>
+      <label class="ta-year"><b>Filed in <i>(optional)</i></b><input type="text" id="ta-year" inputmode="numeric" maxlength="4" placeholder="Year, e.g. 2023"></label>
+    </div>
+    <div class="rr-go"><button class="btn" type="submit" id="ta-go" disabled>Read the brief</button>
+      <span class="hint" id="ta-hint">The file is read in memory and not kept.</span></div>
+    <div class="try-samples"><span class="hint">No brief to hand?</span>
+      <div class="samples"><button type="button" id="ta-sample">Check a sample with a faulty table</button></div></div>
+  </form>
+  <div id="ta-out" aria-live="polite" hidden></div>
+</section>
+
+<section class="rr-notes">
+  <h2>What you get back</h2>
+  <dl class="rr-key">
+    <div><dt>Word brief</dt><dd>The same document, with every citation marked and a Word table of authorities in it. Word fills in the page numbers: open it, press Ctrl+A, then F9. After later edits, press F9 again.</dd></div>
+    <div><dt>PDF or text</dt><dd>A new Word file that holds the table, with the page numbers read from the brief.</dd></div>
+    <div><dt><span class="chip v-fab">fix</span></dt><dd>The table and the brief disagree, or a case in it does not exist.</dd></div>
+    <div><dt><span class="chip s-cau">look</span></dt><dd>Redline is not sure, or offices differ on it. A person should decide.</dd></div>
+  </dl>
+  <p class="hint">Redline reads cases, constitutions, statutes, rules, regulations and common secondary sources. It can miss books, articles and websites, so read those entries yourself. The same check runs offline: <code>redline toa brief.docx -o brief.toa.docx</code></p>
+</section>
+
+<footer class="foot"><span>Verdicts come from graph queries on a Relate store, never from a language model.</span></footer>
+
+<script src="static/proof.js"></script>
+<script src="static/toa.js"></script>
+<script src="static/cursor.js"></script>
+</body>
+</html>

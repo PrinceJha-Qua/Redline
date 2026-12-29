@@ -77,6 +77,9 @@ and are accurately cited" (Rule 2.515, amended in
 [No. SC2026-0673](https://flcourts-media.flcourts.gov/content/download/2489374/opinion/Opinion_SC2026-0673.pdf)).
 A proof record is supporting work a signer can keep or hand over. It is not the representation itself, no court
 has endorsed it, and it covers only what the list above says it covers. This is not legal advice.
+Other courts: [COURT_RULES.md](COURT_RULES.md).
+
+To put a record behind a statement you sign, make a [verification certificate](CERTIFICATE.md).
 
 ## API
 

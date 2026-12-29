@@ -22,11 +22,13 @@ The tools:
 
 | tool | what it does |
 |---|---|
-| `check_citations` | every citation in a text: verdict, evidence, good-law status, repair suggestions; optional `as_of` filing date |
+| `check_citations` | every citation in a text: verdict, evidence, good-law status, repair suggestions; optional `as_of` filing date. Also compares each quotation with the opinion it is credited to, and its page with the page cited ([how](QUOTES.md)) |
+| `table_of_authorities` | the authorities a brief cites, with pages when the text has page breaks, and what is wrong with a table already in it |
 | `find_authority` | real cases for a proposition, described in the words of the courts that cited them |
 | `related_authority` | good-law cases courts cite together with yours |
 | `what_if_overruled` | overrule a Supreme Court case hypothetically (rolled back) and see what relies on it |
 | `get_case`, `search_cases`, `coverage` | look up cases and what the store holds |
+| `court_ai_rules` | the AI disclosure and certification rules on file for a court and judge, with the wording and the official link |
 
 Run Redline locally (`make setup && make run`) and your text never leaves your machine. Point the tools
 at a hosted copy instead, and the text goes to that server.

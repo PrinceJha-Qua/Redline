@@ -123,6 +123,18 @@ alone), because a `.rl` file keeps the space its write log and earlier snapshots
 `relate clone data/redline-us data/redline-us.rl` produces a compact single file when one is
 wanted.
 
+## Opinion texts (for quote checking)
+
+The graph holds where a case is printed, not what it says. The words are in SQLite files under `data/opinions/`:
+
+| File | What | In git |
+|---|---|---|
+| `core.sqlite` | the 1,000 Supreme Court cases that courts cite most (vols. 1–572), and how many of them use each word | yes, 20 MB |
+| `local.sqlite` | whole volumes you add with `redline opinions add F3d:925` | no |
+
+Both come from the Caselaw Access Project's page for each case, with its page numbers, footnotes and who wrote each
+opinion. `python -m ingest.opinions core` rebuilds the committed file in about 3 minutes.
+
 ## Graph
 
 ```

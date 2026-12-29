@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redline for Word</title>
+<script src="https://officeapis.public.onecdn.static.microsoft/1/office.js"></script>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/word.css">
+</head>
+<body class="word">
+<header>
+  <span class="mark" aria-hidden="true"></span><h1>Redline</h1>
+  <button type="button" class="ghost small" id="again" hidden>Check again</button>
+</header>
+<main>
+  <p id="status" role="status"><i aria-hidden="true"></i><span>Starting</span></p>
+  <p id="notice" class="notice" hidden></p>
+  <ol id="wrong" aria-label="Citations to look at"></ol>
+  <p id="clear" class="clear" hidden></p>
+  <details id="caution" hidden><summary></summary><ul></ul></details>
+  <details id="unknown" hidden><summary></summary><ul></ul></details>
+  <details id="dismissed" hidden><summary></summary><ul></ul></details>
+</main>
+<footer>
+  <p class="keys"><span><i class="line k-fake"></i>wrong citation</span><span><i class="line k-overruled"></i>overruled</span><span><i class="line k-detail"></i>detail to check</span></p>
+  <p id="where"></p>
+</footer>
+<script src="/static/word-live.js"></script>
+<script src="/static/word.js"></script>
+</body>
+</html>

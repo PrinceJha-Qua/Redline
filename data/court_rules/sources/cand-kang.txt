@@ -1,0 +1,27 @@
+Civil Standing Order § VII(C) (N.D. Cal. July 16, 2025) (Kang, Mag. J.)
+https://cand.uscourts.gov/sites/default/files/standing-orders/PHK-Civil-Standing-Order_2025.7.16.pdf
+Read 2026-12-27
+
+[Excerpt: the part of the document that contains the rule.]
+AI in the legal profession, and counsel should conduct themselves in a manner consistent with ABA
+Resolution 604’s (Feb. 6, 2023) admonishment regarding accountability of individuals and
+organizations for any use of AI products, systems, and capabilities (and the Resolution’s provisions
+regarding operators of AI systems and capabilities). See https://perma.cc/A6WC-6X6P. As with
+any prudent approach in an evolving area of law, counsel and pro se parties are expected to be
+competent and knowledgeable about evolving judicial and legal standards in the use of generative
+AI tools, including case law and opinions addressing such issues (not limited to case law imposing
+sanctions for failure to use generative AI in an ethical manner).
+Any brief, pleading, or other document submitted to the Court the text of which was created
+or drafted with any use of an AI tool shall be identified as such in its title or pleading caption, in a
+table preceding the body text of such brief or pleading, or by a separate Notice filed
+contemporaneously with the brief, pleading, or document. Counsel shall maintain records sufficient
+to identify, if requested by the Court, those portions of the text of a pleading, brief, or document
+submitted to the Court which was created or drafted by an AI tool. Parties and counsel shall not file
+or otherwise present to the Court any briefs, pleadings, materials, other documents, or argument
+which contain AI-hallucinated citations to law, case or legal citations which are fictitious or non-
+existent, or any uncorroboratable assertions of law or fact. A pro se party or a counsel’s failure to
+confirm or double-check the accuracy, veracity, or even existence of a case or legal citation (or
+assertion of fact) created by an AI tool is grounds for potential sanctions.
+AI and Evidence: The Court recognizes that, as AI tools proliferate generally in society,
+there may arise situations in which AI-generated documents or materials (for example, created by a
+Party prior to the commencement of litigation) are or may become exhibits, evidence, or the subject

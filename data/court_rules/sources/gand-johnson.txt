@@ -1,0 +1,29 @@
+Standing Order § 3(A) (N.D. Ga., modified Sept. 1, 2026) (Johnson, J.)
+https://www.gand.uscourts.gov/sites/gand/files/TRJ_CVStandingOrder.pdf
+Read 2026-12-27
+
+[Excerpt: the part of the document that contains the rule.]
+with an email address for purposes of communicating regarding the case and serving
+copies of pleadings filed and served via regular mail. If a pro se party provides an
+email address, the opposing party or counsel for the opposing party shall serve copies
+of all pleadings via email and regular mail. Pro se parties are ADVISED, however,
+that the Court serves documents via paper only and not via email.
+3. PRETRIAL CASE MANAGEMENT
+A. Disclosure of Use of Artificial Intelligence
+Counsel and pro se parties must disclose the use of artificial intelligence (“AI”)
+to prepare documents filed and submitted to the Court. If AI was used in any way to
+prepare a filing or submission to the Court or chambers, counsel and pro se parties
+are REQUIRED to sign and file a Disclosure of Use of Artificial Intelligence stating,
+as follows:
+“This document was generated with the assistance of [identify AI tool name]. I
+hereby certify under penalty of perjury that, despite reliance on an AI tool, I have
+independently reviewed this document to confirm accuracy, legitimacy, and use of
+good and applicable law, pursuant to Rule 11 of the Federal Rules of Civil Procedure.”
+Counsel and pro se parties are cautioned that mistake, lack of technical
+expertise, and time constraints are typically not recognized by the Court as a good
+faith excuse for submission of documents that either violate Rule 11 or this disclosure
+rule. In particular, arguments in briefs to the Court that are supported by AI-
+generated caselaw (i.e., cases that do not actually exist) are not acceptable. Failure
+to comply with this disclosure rule may result in appropriate sanctions, up to and
+including dismissal and/or default judgment.
+B. Temporary Restraining Orders or Preliminary Injunctive Relief

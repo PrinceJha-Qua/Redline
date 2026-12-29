@@ -2,7 +2,9 @@
 import os
 import re
 
-from . import agent, record
+from . import agent, certificate, record
+from .opinions import Shelf
+from .quotes import check_quotes
 from .status import status_of
 from .store import Store, research_store_path
 from .verify import check, coverage, listed_volumes, page_map, store_shape, volume_shape
@@ -39,6 +41,11 @@ def research_store():
     return _research_store
 
 
+def shelf():
+    """The opinions whose text is on this machine, for quote checking."""
+    return Shelf()
+
+
 def as_of_year(value):
     """2023, "2023" or "2023-05-01" -> 2023. Overrulings are recorded by year."""
     if value in (None, ""):
@@ -53,6 +60,7 @@ def check_text(text, as_of=None, suggest=True):
     if len(text) > MAX_TEXT:
         raise ValueError(f"The text is {len(text):,} characters; the limit is {MAX_TEXT:,}.")
     result = check(store(), text, as_of_year(as_of))
+    result["quotes"], result["quote_summary"] = check_quotes(text, result["citations"], shelf())
     return agent.suggest_for(store(), result) if suggest else result
 
 
@@ -63,9 +71,47 @@ def make_record(text, as_of=None, name=None, file_bytes=None):
     return record.build(store(), text, as_of_year(as_of), name, file_bytes)
 
 
-def rerun_record(data, text=None):
-    """Run a saved proof record (the bytes of its .json or .pdf) against this store and compare."""
-    return record.rerun(store(), record.load(data), text)
+def certificate_preview(text, as_of=None):
+    """What a certificate for this document would leave to the signer, and the standard statement."""
+    r = make_record(text, as_of, file_bytes=b"")
+    return {"summary": r["summary"], "left": certificate.left_to_signer(r), "statement": certificate.default_statement(r)}
+
+
+def make_certificate(text, as_of, name, file_bytes, details=None, timestamp=False):
+    """The verification certificate for a file (see redline/certificate.py)."""
+    return certificate.build(make_record(text, as_of, name, file_bytes), details, timestamp)
+
+
+def rerun_record(data, text=None, file_bytes=None):
+    """Run a saved proof record or certificate (the bytes of its .json or .pdf) against this store and compare."""
+    found = record.read_json(data)
+    if certificate.is_certificate(found):
+        return certificate.check(store(), certificate.validate(found), text, file_bytes)
+    return record.rerun(store(), record.validate(found), text, file_bytes)
+
+
+def table_of_authorities(data, name, as_of=None):
+    """The table of authorities of a .pdf, .docx, .txt or .md brief, and what is wrong with the one in it."""
+    from . import pages, toa  # pages reads Word files through markup, which imports this module
+
+    result, _ = toa.analyse(store(), pages.read(data, name), as_of_year(as_of))
+    return {"document": name, **result}
+
+
+def table_of_authorities_file(data, name, as_of=None, passim=False):
+    """(Word file, result, what was done). A Word brief comes back with its citations marked and the table in it;
+    anything else gives a new Word file that holds the table."""
+    from . import pages, toa, toa_docx
+
+    brief = pages.read(data, name)
+    result, work = toa.analyse(store(), brief, as_of_year(as_of))
+    if not result["authorities"]:
+        raise ValueError("No authorities were found in this brief, so there is no table to build.")
+    if isinstance(brief, pages.WordBrief):
+        out, done = toa_docx.into_brief(brief, result, work, passim)
+    else:
+        out, done = toa_docx.new_file(result, passim), "new"
+    return out, {"document": name, **result}, done
 
 
 def pages_around(volume, page):
@@ -194,6 +240,7 @@ def get_coverage():
     return {"engine": "Relate", "store": str(s.path), "hosted": os.getenv("REDLINE_HOSTED") == "1", "pack": meta["pack"], "built": meta["built"],
             "cases": meta["cases"], "citations": meta["citations"], "overrulings": meta["overrulings"],
             "volumes": meta.get("volumes"),
+            "opinion_texts": shelf().count(),
             "reporters": list(coverage(s).values()), "sources": meta["sources"],
             "verdicts": {"VERIFIED": "The case exists. Status: good law, caution or overruled.",
                          "FABRICATED": "Points into a volume Redline holds in full, and cannot be right.",

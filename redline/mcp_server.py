@@ -8,7 +8,7 @@ import os
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 
-from . import service
+from . import rules, service
 
 # MCP over HTTP only answers requests addressed to these hosts (protection against DNS rebinding).
 # A deployment adds its own name: REDLINE_ALLOWED_HOSTS="redline.example.org,redline.example.org:*"
@@ -22,7 +22,9 @@ mcp = FastMCP("redline", stateless_http=True, json_response=True,
                            "proposition: it returns real cases in the words of the courts that cited them. Call "
                            "check_citations on any text before relying on its citations; for a FABRICATED "
                            "citation, use its suggestions or drop it. UNVERIFIABLE means outside coverage, not "
-                           "fake. Never cite a case marked overruled; for caution, read what it stands on.")
+                           "fake. Never cite a case marked overruled; for caution, read what it stands on. "
+                           "check_citations also compares quotations with the opinions (`quotes`): correct any that "
+                           "is ALTERED, WRONG_CASE or NOT_FOUND before you keep it.")
 mcp.settings.streamable_http_path = "/"
 
 
@@ -31,11 +33,25 @@ def check_citations(text: str, as_of: str | None = None) -> dict:
     """Check every case citation in `text`. Returns a verdict per citation (VERIFIED, FABRICATED,
     UNVERIFIABLE), its status (good law, caution, overruled), the reason, what it stands on, and for a
     fabricated citation the real cases with that name (`suggestions`). `as_of` (a year or date, such as
-    the filing date) asks whether each case was good law then."""
+    the filing date) asks whether each case was good law then.
+
+    `quotes` compares each quotation credited to a case with the opinion's own words: MATCHES, ALTERED (the
+    passage is there but the words differ; `passage` is what the court wrote), WRONG_CASE (the words are in
+    another case the text cites), NOT_FOUND, or NOT_CHECKED (with the reason; never evidence of a fake). Its
+    `pin` says whether the words are on the page the text cites: for WRONG_PAGE, cite `pin.found` instead. It does
+    not say whether the case supports the point."""
     result = service.check_text(text, as_of)
     for c in result["citations"]:
         c.pop("evidence", None)
     return result
+
+
+@mcp.tool()
+def table_of_authorities(text: str) -> dict:
+    """The table of authorities for a brief's `text`: every case, statute, rule, regulation and secondary source
+    it cites, sorted and grouped, each case with its verdict. Pages are given only when the text has a form feed
+    between pages (as `pdftotext` writes). If the text already has a table, `problems` lists what is wrong with it."""
+    return service.table_of_authorities(text.encode(), "brief.txt")
 
 
 @mcp.tool()
@@ -73,6 +89,18 @@ def get_case(case_id: str) -> dict:
 def search_cases(query: str, limit: int = 10) -> list:
     """Find cases by name, such as "Chevron" or "Loper Bright"."""
     return service.search(query, limit)
+
+
+@mcp.tool()
+def court_ai_rules(court: str, judge: str | None = None) -> dict:
+    """The AI rules on file for a US court (such as "N.D. Tex." or "Florida state courts") and `judge`: what must be
+    certified or disclosed, the exact wording where the court prescribes one, and the official source. Quote
+    `wording` word for word and never write certification wording yourself. A rule whose source has
+    `read: false` has no wording here: send the user to its link. Nothing on file does not mean no rule."""
+    try:
+        return rules.lookup(court, judge)
+    except ValueError as e:
+        return {"error": str(e)}
 
 
 @mcp.tool()
