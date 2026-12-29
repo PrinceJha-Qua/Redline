@@ -63,7 +63,7 @@
 
   async function preview() {
     const f = file.files[0], turn = ++asked;
-    $("ct-name").textContent = f ? f.name : "Choose a .docx, .md or .txt file";
+    $("ct-name").textContent = f ? f.name : "Choose a .pdf, .docx, .md or .txt file";
     found.hidden = details.hidden = true;
     if (!f) return;
     hint.textContent = "Checking the citations…";

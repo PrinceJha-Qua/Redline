@@ -244,3 +244,48 @@ def test_proof_records_do_not_hold_quotations():
     """A record promises not to contain the brief, and a misquotation is the brief's own words."""
     record = service.make_record(f"“{THREADBARE.replace('do not', 'do')}” {IQBAL}, 678 (2009).")
     assert "hreadbare" not in json.dumps(record)
+
+
+# ---- flags that filed briefs showed to be false ----------------------------------------------------------------
+
+def found(quote, opinion):
+    parts = quotes.texts({"parts": [{"type": "majority", "author": "", "first_page": 1, "text": opinion, "notes": []}]})
+    return quotes.locate(quote, parts, Shelf())
+
+
+@pytest.mark.parametrize("quote, opinion", [
+    ("to shut off discourse solely to protect others from hearing it", "to shut off discourse solely to protect others from hearing if"),
+    ("the court is not aware of a case in which", "the court is not aware of a ease in which"),
+    ("makes clear that supplemental jurisdiction may only be invoked", "makes c]ear that supplemental jurisdiction may only be invoked"),
+    ("A function of free speech . . . is to invite dispute", "a function of free speech'under our system of government is to invite dispute"),
+    ("instead of making such inquiry he willfully republishes", "instead of making such inquiry he wilfully republishes"),
+    ("lies outside this limited jurisdiction, and the burden rests", "lies outside this limited jurisdiction, Turner v. Bank of North-America, "
+                                                                     "4 Dali. 8, 11 (1799), and the burden rests"),
+])
+def test_scanning_errors_and_spellings_are_not_alterations(quote, opinion):
+    assert found(quote, f"Before it. {opinion}. Then more.")["differences"] == []
+
+
+@pytest.mark.parametrize("quote, opinion", [
+    ("the plaintiff's jurisdictional assertions that were at odds", "the plaintiff's factual assertions that were at odds"),
+    ("the award was for $1,100 in all and no more", "the award was for $1,700 in all and no more"),
+    ("the rule applies [to all] and the officer reported it", "the rule never applies and the officer reported it"),
+])
+def test_real_changes_are_still_alterations(quote, opinion):
+    assert found(quote, f"Before it. {opinion}. Then more.")["differences"]
+
+
+def test_a_lookalike_word_is_shown_to_the_reader():
+    q = one(f"“{THREADBARE.replace('cause', 'canse')}” {IQBAL}, 678 (2009).")
+    assert q["verdict"] == "MATCHES" and "“cause” for “canse”" in q["notes"][0]
+
+
+def test_a_quotation_inside_a_parenthetical_is_not_from_the_case_cited_after_it():
+    text = (f"A list item 1) and 2) come first. See {IQBAL}, 678 (2009) (rejecting “threadbare recitals of the elements” of a claim "
+            f"and “mere conclusory statements” that “do not suffice at all in this court”), citing {TWOMBLY}, 555 (2007).")
+    assert [q["verdict"] for q in check(text) if q["verdict"] in ("WRONG_CASE", "NOT_FOUND")] == []
+
+
+def test_words_quoted_from_the_other_side_are_not_credited_to_a_case():
+    text = f"The reliance on {IQBAL}, 678 (2009), is inapt. Far from upholding a “blanket ban on every such recital,” Opp’n 5, the Court did not."
+    assert check(text) == []

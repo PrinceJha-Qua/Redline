@@ -189,7 +189,7 @@ def api_record(req: RecordRequest):
 @app.post("/api/record/file")
 def api_record_file(file: UploadFile = File(...), as_of: str | None = Form(None),
                     format: Literal["json", "pdf"] = Form("pdf")):
-    """The proof record for an uploaded .docx, .md or .txt brief."""
+    """The proof record for an uploaded .pdf, .docx, .md or .txt brief."""
     name = Path(file.filename or "brief.docx").name
     data = _read_upload(file)
     text = _brief_text(data, name)

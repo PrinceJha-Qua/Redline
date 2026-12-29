@@ -297,12 +297,15 @@ def _ensure_note_comment_rels(doc) -> None:
 
 
 def read_brief(data: bytes, filename: str) -> str:
-    """The text Redline checks in a .docx, .md or .txt file: for Word, the body, footnotes and endnotes."""
+    """The text Redline checks in a .pdf, .docx, .md or .txt file: for Word, the body, footnotes and endnotes."""
     ext = (filename.rsplit(".", 1)[-1] if "." in filename else "").lower()
     if ext in ("md", "txt"):
         return data.decode("utf-8")
+    if ext == "pdf":
+        from . import pages  # pages reads Word files with this module
+        return pages.paragraphs(pages.read(data, filename).text)
     if ext != "docx":
-        raise ValueError(f"Unsupported file type '.{ext}'. Use a .docx, .md, or .txt file.")
+        raise ValueError(f"Unsupported file type '.{ext}'. Use a .pdf, .docx, .md, or .txt file.")
     try:
         doc = docx.Document(io.BytesIO(data))
     except Exception:  # python-docx raises zip, key and XML errors on a file that is not Word
@@ -589,6 +592,8 @@ def markup_txt(text: str, as_of=None) -> tuple[str, dict]:
 def markup_file(data: bytes, filename: str, as_of=None) -> tuple[bytes, dict, str]:
     """Dispatch by extension (.docx, .md, .txt) and return (out_bytes, summary, media_type)."""
     ext = (filename.rsplit(".", 1)[-1] if "." in filename else "").lower()
+    if ext == "pdf":
+        raise ValueError("Redline cannot mark up a PDF. Use check, record or certify, which read one, or mark up the Word file.")
     if ext == "docx":
         out_bytes, summary = markup_docx(data, as_of=as_of)
         return out_bytes, summary, "application/vnd.openxmlformats-officedocument.wordprocessingml.document"

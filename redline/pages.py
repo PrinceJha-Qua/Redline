@@ -200,6 +200,20 @@ def _read_pdf(data):
     return _from_pages(texts, labels)
 
 
+def paragraphs(text):
+    """The text of a PDF with a blank line between paragraphs, which a PDF does not record: a line that stops well short
+    of the margin at the end of a sentence is the last of its paragraph. A quotation mark that never closes then spoils
+    one paragraph, not the rest of the brief."""
+    lines = text.split("\n")
+    full = sorted(map(len, lines))[int(len(lines) * 0.9)]
+    out = []
+    for line, then in zip(lines, lines[1:] + [""]):
+        out.append(line)
+        if len(line) < full * 0.75 and re.search(r"[a-z\d)\]][.?!][”\"’)]*\d{0,2}$", line) and re.match(r"[A-Z“\"•]", then):
+            out.append("")
+    return "\n".join(out)
+
+
 # ---- Word --------------------------------------------------------------------------------------------
 
 def runs_of(p):

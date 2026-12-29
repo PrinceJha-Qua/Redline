@@ -86,7 +86,7 @@ To put a record behind a statement you sign, make a [verification certificate](C
 | Endpoint | Body | Returns |
 |---|---|---|
 | `POST /api/record` | JSON `{"text": "...", "as_of": 2026, "format": "pdf"}` (`json` by default) | The record |
-| `POST /api/record/file` | multipart `file` (.docx, .md, .txt, ≤10 MB), `as_of`, `format` (`pdf` by default) | The record |
+| `POST /api/record/file` | multipart `file` (.pdf, .docx, .md, .txt, ≤10 MB), `as_of`, `format` (`pdf` by default) | The record |
 | `POST /api/rerun` | multipart `record` (.pdf or .json), optional `brief` | `ok`, `checks`, `counts`, `brief`, and a result per citation |
 | `GET /api/page?volume=F3d:925&page=1339` | | The real case on a page, and its neighbours |
 

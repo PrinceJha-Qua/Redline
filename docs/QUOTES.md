@@ -47,6 +47,10 @@ When the brief names a page, Redline also says whether the words are on it (`pin
    string of citations, or when a witness is speaking, the answer is NOT_CHECKED. So is a missing phrase under five words.
 
 A word in the source that looks like a scanning error ("tbe" for "the") is not held against the brief, and the match says so.
+When both are real words that a scan confuses ("it" and "if", "case" and "ease"), the match shows the two of them, because
+Redline cannot tell a bad scan from a brief that changed the word. A spelling the court used ("wilful") is noted, not called altered.
+
+A brief can be a PDF with text in it. A scanned PDF needs OCR first.
 
 ## Which opinions Redline can compare
 
@@ -113,3 +117,15 @@ quotation. The word-for-word table above is from the round after them.
 - **Proof records do not include quotations.** A record promises not to contain the brief, and a misquotation is the brief's own words.
 - **The browser extension** shows citations only.
 - Harvard's text is scanned. A line missing from the scan can make a true quotation look altered, so every answer links to the page.
+
+### Filed briefs
+
+The numbers above were measured before Redline read a brief's quotations in a PDF and before the rules below. They have not been run again.
+
+Thirteen briefs and motions filed in five federal cases were checked, and every flag was read against the opinion. The first
+run had 8 false flags: 7 scanning errors, spellings, or words quoted from the other side's brief called altered, and one quotation in a
+parenthetical credited to the case cited after it. Those are fixed, and the rules were written from these same briefs, so this is
+not a held-out test. Every flag that was right is still there: 7 quotations not found, 3 altered, 5 on another page.
+
+On two volumes of court opinions (`python bench/quotes.py F3d:900 F3d:905`), before and after: ALTERED went from 27 to 25 of 1,125
+compared, with no new flags, and the changes made on purpose were caught as often (97.5%).

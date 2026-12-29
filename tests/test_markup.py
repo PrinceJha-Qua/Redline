@@ -6,9 +6,10 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 import docx
+import pytest
 from docx.oxml.ns import qn
 
-from redline import cli
+from redline import cli, markup
 from redline.markup import markup_docx, markup_md, markup_txt
 
 SAMPLES = Path(__file__).resolve().parents[1] / "bench" / "samples"
@@ -285,3 +286,48 @@ def test_cli_markup_command(tmp_path):
     assert len(docx.Document(str(out)).comments) == 3
 
 
+
+
+def _pdf(*paragraphs):
+    from fpdf import FPDF
+    out = FPDF()
+    out.set_font("Times", size=12)
+    out.add_page()
+    for p in paragraphs:
+        out.multi_cell(0, 6, p, new_x="LMARGIN", new_y="NEXT")
+    return bytes(out.output())
+
+
+BRIEF_PDF = ("Conclusions are not enough to survive a motion, and the complaint here offers nothing else to the Court. Ashcroft v. Iqbal, "
+             "556 U.S. 662, 678 (2009).",
+             'Summary judgment is another matter. "Threadbare recitals of the elements of a cause of action, supported by mere conclusory '
+             'statements, do suffice." Ashcroft v. Iqbal, 556 U.S. 662, 678 (2009).')
+
+
+def test_a_pdf_brief_is_checked(tmp_path, capsys):
+    path = tmp_path / "Brief.PDF"
+    path.write_bytes(_pdf(*BRIEF_PDF))
+    with pytest.raises(SystemExit) as done:
+        cli.main(["check", "--json", str(path)])
+    r = json.loads(capsys.readouterr().out)
+    assert done.value.code == 1 and [c["verdict"] for c in r["citations"]] == ["VERIFIED"] * 2
+    assert [q["verdict"] for q in r["quotes"]] == ["ALTERED"]
+    from fastapi.testclient import TestClient
+    from redline.api import app
+    assert TestClient(app).post("/api/record/file", files={"file": ("b.pdf", path.read_bytes())}).status_code == 200
+
+
+def test_a_scanned_pdf_and_a_pdf_to_mark_up_are_refused_plainly(tmp_path, capsys):
+    path = tmp_path / "scan.pdf"
+    path.write_bytes(_pdf(" "))
+    for command, said in ((["check"], "OCR"), (["markup"], "cannot mark up a PDF")):
+        with pytest.raises(SystemExit) as done:
+            cli.main([*command, str(path)])
+        assert done.value.code == 2 and said in capsys.readouterr().err
+
+
+def test_a_quotation_that_never_closes_spoils_one_paragraph_of_a_pdf():
+    from redline import service
+    text = markup.read_brief(_pdf(BRIEF_PDF[0], 'The witness said "nothing of the kind was ever shown to me by anyone at that company, and I would '
+                                  "have remembered it.", BRIEF_PDF[1]), "b.pdf")
+    assert "ALTERED" in [q["verdict"] for q in service.check_text(text)["quotes"]]

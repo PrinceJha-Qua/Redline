@@ -61,8 +61,14 @@ def _paint(text, colour, on):
 
 
 def cmd_check(args):
-    from . import service
-    text = sys.stdin.read() if args.file == "-" else open(args.file, encoding="utf-8").read()
+    from pathlib import Path
+    from . import markup, service
+    if args.file == "-":
+        text = sys.stdin.read()
+    elif args.file.lower().endswith((".pdf", ".docx")):
+        text = markup.read_brief(Path(args.file).read_bytes(), args.file)
+    else:
+        text = Path(args.file).read_text(encoding="utf-8")
     result = service.check_text(text, args.as_of)
     if args.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
@@ -379,7 +385,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="redline", description="Catch fabricated and overruled case citations.")
     sub = p.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check", help="check the citations and quotations in a file (or - for stdin); exits 1 if any is wrong")
-    c.add_argument("file")
+    c.add_argument("file", help="the brief: .pdf, .docx, .txt or .md")
     c.add_argument("--json", action="store_true")
     c.add_argument("--no-colour", action="store_true")
     c.add_argument("--as-of", help="check as of a year or date, such as the filing date")
@@ -465,7 +471,7 @@ def main(argv=None):
     ta.add_argument("--no-colour", action="store_true")
     ta.set_defaults(fn=cmd_toa)
     args = p.parse_args(argv)
-    if args.fn in (cmd_record, cmd_certify, cmd_rerun, cmd_rules, cmd_word, cmd_toa):
+    if args.fn in (cmd_check, cmd_opinions, cmd_markup, cmd_record, cmd_certify, cmd_rerun, cmd_rules, cmd_word, cmd_toa):
         try:
             sys.exit(args.fn(args))
         except (OSError, ValueError) as e:
