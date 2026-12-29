@@ -44,15 +44,15 @@
   },
   "accusations": {
    "name": 156,
-   "text": 660,
-   "redline": 233
+   "text": 658,
+   "redline": 235
   },
   "accusation_rules": {
    "text: one slip: volume": 230,
    "text: series never printed": 191,
-   "text: one slip: page": 159,
+   "text: one slip: page": 157,
    "name: right page, name misspelled in the text": 141,
-   "redline: read by hand": 119,
+   "redline: read by hand": 118,
    "redline: the records have this case at this page": 95,
    "text: read by hand": 40,
    "text: series did not exist in the year cited": 20,
@@ -61,31 +61,32 @@
    "redline: an earlier citation of the case was read as part of its name": 13,
    "redline: \"l. c.\" (loc. cit.) was read as page 1": 6,
    "text: one slip: series": 4,
+   "redline: an old reporter's volume (\"60 U.S. 19 How. 393\") was read as the page": 3,
    "text: one slip: cited right elsewhere in the opinion": 1
   },
   "redline_errors": {
-   "k": 233,
+   "k": 235,
    "n": 655111,
-   "rate": 0.00035566491785361565,
+   "rate": 0.0003587178356034321,
    "ci95": [
-    0.0003114661773158131,
-    0.0004043755325721654
+    0.0003143235366622223,
+    0.0004076235720709698
    ],
    "ci95_by_opinion": [
-    0.00030529177498164436,
-    0.0004075645196004952
+    0.0003083446927314608,
+    0.0004151968139750363
    ]
   },
   "redline_errors_with_misspelled_names": {
-   "k": 389,
+   "k": 391,
    "n": 655111,
-   "rate": 0.0005937925023392982,
+   "rate": 0.0005968454200891147,
    "ci95": [
-    0.000536258743650401,
-    0.0006558142554266566
+    0.0005391602548550174,
+    0.0006590183612973921
    ],
    "ci95_by_opinion": [
-    0.0005296812295931529,
+    0.0005357870650927858,
     0.00066095669283526
    ]
   },
@@ -122,8 +123,8 @@
     "V": 151430,
     "F": 212,
     "judged:name": 22,
-    "judged:text": 121,
-    "judged:redline": 69
+    "judged:text": 119,
+    "judged:redline": 71
    },
    "S. Ct.": {
     "n": 164339,

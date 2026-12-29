@@ -152,6 +152,8 @@ def judge(f, records):
         return "redline", "an earlier citation of the case was read as part of its name", f["reason"][:160]
     if re.search(re.escape(f["citation"]) + r"\. ?c\.", f["context"]):
         return "redline", "\"l. c.\" (loc. cit.) was read as page 1", f["reason"][:160]
+    if re.search(re.escape(f["citation"]) + r" (?:How|Wall|Pet|Cranch|Wheat|Dall|Black)\. \d", f["context"]):
+        return "redline", "an old reporter's volume (\"60 U.S. 19 How. 393\") was read as the page", f["reason"][:160]
     if not f["year"] and (y := re.search(re.escape(f["citation"]) + r"[^()\[\];]{0,40}[(\[][^()\[\]]{0,30}?\b(1[789]\d\d|20\d\d)[)\]]", f["context"])):
         f = {**f, "year": int(y[1])}  # New York writes the year in brackets
     for slip, what, evidence, where in records.one_slip(f):

@@ -132,3 +132,7 @@ A missed mark is published as missed.
 - **2026-12-29, after judging the first run:** a check of the judge itself found two accusations it had wrongly excused,
   because "Wood" counted as the beginning of "Woodall" and "Johnson" of "John". A beginning now counts only where the text
   cuts the word short. Both were read and count against Redline (231 errors became 233).
+  Two more were wrongly excused where an old reporter's volume was read as the page ("60 U.S. 19 How. 393"): 235.
+- **2026-12-29, 30 jobs into the second run:** one function of the new engine (`_syllables`) took half the running time, so
+  the workers use a faster form that skips cases which cannot match. One call in 50 is also answered by the engine's own
+  function, and any difference stops the job.

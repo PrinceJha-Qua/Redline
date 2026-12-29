@@ -98,8 +98,38 @@ class SharedStore:
         return [{k: r[k] for k in ("name", "title", "cite", "first_page", "last_page")} for r in self._with(key, word)[:10]]
 
 
+def _quick_syllables():
+    """The engine's `citations._syllables` builds a regular expression for every run of words in a party, half the running
+    time. The expression can only match when the first letters of the run are all in the word and it starts with the first,
+    so other runs are skipped. One call in 50 is also answered by the engine's own function; a difference stops the job."""
+    import re
+
+    from redline import citations
+    own = getattr(citations, "_syllables", None)
+    if own is None:
+        return
+    rng = random.Random(2)
+
+    @functools.lru_cache(maxsize=200_000)
+    def quick(word, party):
+        if len(word) < 4:
+            return False
+        letters = set(word)
+        starts = [w[0] in letters for w in party]
+        spans = (party[i:i + n] for i in range(len(party)) if party[i][0] == word[0] for n in range(3, len(word)) if i + n <= len(party) and all(starts[i:i + n]))
+        return any(re.fullmatch("".join(w[0] + "".join(f"{ch}?" for ch in w[1:]) for w in span), word) for span in spans)
+
+    def both(word, party):
+        answer = quick(word, tuple(party))
+        if rng.randrange(AUDIT) == 0 and own(word, party) != answer:
+            raise AssertionError(f"quick _syllables differs from the engine: {word} {party}")
+        return answer
+    citations._syllables = both
+
+
 def _worker(conn, jobs, done, fn, out):
     import eyecite.helpers
+    _quick_syllables()
     eyecite.helpers.get_court_by_paren = functools.lru_cache(maxsize=None)(eyecite.helpers.get_court_by_paren)
     store = SharedStore(conn)
     while (job := jobs.get()) is not None:
