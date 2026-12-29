@@ -13,7 +13,7 @@ sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).parents[1])]
 import pool  # noqa: E402
 from report import RESULTS  # noqa: E402
 
-RUN, EACH = os.getenv("BENCH_RUN", "second-run"), 14
+RUN, EACH = os.getenv("BENCH_RUN", "third-run"), 14
 NAMES = {"wrong_page": "Real case, page of another case", "wrong_volume": "Real case, wrong volume", "digit_typo": "One digit of the page changed",
          "swapped_name": "Real citation, another real case's name", "invented_name": "Real citation, made-up name",
          "invented_case": "Made-up name on a random page", "phantom_series": "A reporter series never printed"}
@@ -70,7 +70,7 @@ def filings():
     n = {k: (c.get("right", 0), c.get("right", 0) + c.get("wrong", 0)) for k, c in f.items()}
     return {"headline": f"On real filings, {right['k']} of {right['n']} flags were right.",
             "text": f"We drew {r['filings']} briefs and motions at random from {r['cases']} federal cases, ran Redline on them, and read every flag against the filing and the opinion. "
-                    f"They hold {r['citations']:,} citations. When we could not be sure, we counted the flag as Redline's mistake.",
+                    f"They hold {r['citations']:,} citations. When we could not be sure, we counted the flag as Redline's mistake. This was measured before the latest fixes, which were tried on these filings.",
             "rows": [[f"{n['citation'][0]} of {n['citation'][1]}", "flags on a citation were right. Lawyers had filed the wrong volume, page or series, and the case is somewhere else."],
                      [f"{n['page'][0]} of {n['page'][1]}", "flags on a page number were right. The quoted words are on another page of the opinion."],
                      [f"{n['quotation'][0]} of {n['quotation'][1]}", "flags on a quotation were right: a word dropped, added or changed. The rest are Redline's weak spot. It reads line numbers and footnote numbers as words, and trips over citations left out of a quotation."],
@@ -96,7 +96,7 @@ def main():
         m = quotes["page_moved"]
         quotes["note"] = (f"The quotations that did not match were not read one by one here. Some are real misquotes, some are changes the court marked, and some are scanning faults. "
                           f"Of the moved page numbers, {m['ON_PAGE'] / sum(m.values()):.1%} were wrongly accepted, and the rest of the misses were left unchecked, with the reason given.")
-    out = {"first": run("first-run"), "second": run("second-run"), "quotes": quotes, "overruled": over, "filings": filings(), "modern": modern(), "slips": slips(),
+    out = {"runs": [r for r in map(run, ("first-run", "second-run", "third-run")) if r], "quotes": quotes, "overruled": over, "filings": filings(), "modern": modern(), "slips": slips(),
            "examples": [[NAMES[k], r["rows"]] for k, r in pool.results("examples")]}
     path = pool.ROOT / "web" / "data" / "benchmark.json"
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")

@@ -47,6 +47,7 @@ if __name__ == "__main__":
     ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--name", default="quotes-first-run")
     ap.add_argument("--first", type=int, default=40, help="how many volumes of the draw, from its start")
+    ap.add_argument("--skip", type=int, default=0, help="leave out this many from the start: the volumes of an earlier run")
     a = ap.parse_args()
-    ok = pool.run(a.name, [v.replace(":", "~") for v in draw()][:a.first], job, workers=a.workers, minutes=a.minutes)
+    ok = pool.run(a.name, [v.replace(":", "~") for v in draw()][a.skip:a.skip + a.first], job, workers=a.workers, minutes=a.minutes)
     sys.exit(0 if ok else 1)

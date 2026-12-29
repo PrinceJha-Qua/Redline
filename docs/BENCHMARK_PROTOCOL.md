@@ -159,3 +159,10 @@ A missed mark is published as missed.
   volumes (`bench/million/tuned_volumes.txt`) whose opinions the fixes were tried on. Its fakes are made with the new seed. The
   rules and the marks do not change. A name where only one party fits is now "check this" instead of "fake", so expect fewer
   proved fakes and more sent for checking; both are reported.
+- **2026-12-29, during the third run, before any quotation was checked again:** Track 3 is repeated on `f7bf493` with the next volumes of
+  its draw (planned: 40; cut to the first 20 of them for time, before any result was read), which no test and no fix has used. Tracks 1b, 4 and 5 keep the numbers of `77e3851`, because the fixes were tried on their
+  samples and a second look at the same sample would flatter Redline.
+- **2026-12-29, after judging the third run:** 96 accusations were read by hand, by the rules used before: 45 are wrong as printed, 7 have a
+  garbled name, and 44 count against Redline, 32 of them only because the records could not settle them. The mark of 1 in 10,000 is met by
+  the measured rate (61 of 638,743) but its 95% range, 1 in 8,200 to 1 in 13,900, reaches across the mark. Three more readings against Redline
+  would miss it.

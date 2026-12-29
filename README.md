@@ -14,7 +14,7 @@
 [![tests](https://github.com/PrinceJha-Qua/Redline/actions/workflows/ci.yml/badge.svg)](https://github.com/PrinceJha-Qua/Redline/actions/workflows/ci.yml)
 ![Relate](https://img.shields.io/badge/graph-Relate%20by%20Neo4j-0f7c6b)
 ![cases](https://img.shields.io/badge/cases-6%2C585%2C543-c0392b)
-![benchmark](https://img.shields.io/badge/planted%20fakes%20stopped-98.6%25%20of%201%2C155%2C000-2e7d32)
+![benchmark](https://img.shields.io/badge/planted%20fakes%20stopped-99.6%25%20of%201%2C155%2C000-2e7d32)
 ![tests](https://img.shields.io/badge/tests-633-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
@@ -92,8 +92,8 @@ On top of the verdicts:
 | Measure | Result | Source |
 |---|---|---|
 | Real sanctioned filings caught before filing | **83 of 285** US filings (101 citations proved fake) | `bench/results/replay_all.json`, `/replay` |
-| Fake citations planted by rule, right answer certain | Of **1,155,000**: **78.1%** proved fake, 20.5% sent for checking, **1.4% passed as real** | `bench/results/million-second-run.json`, `/benchmark` |
-| Real citations wrongly called fake, in 94,820 opinions from volumes nobody had tuned on | **136 of 645,938** (1 in 4,750). The mark set beforehand was 1 in 10,000, so this one is missed | same file |
+| Fake citations planted by rule, right answer certain | Of **1,155,000**: **77.8%** proved fake, 21.8% sent for checking, **0.4% passed as real** | `bench/results/million-third-run.json`, `/benchmark` |
+| Real citations wrongly called fake, in 93,320 opinions from volumes nobody had tuned on | **61 of 638,743** (1 in 10,471; range at 95% confidence 1 in 8,200 to 1 in 13,900). The mark set beforehand was 1 in 10,000, so it is met, narrowly | same file |
 | The same on 66,304 opinions since 2020 | **168 of 747,524** (1 in 4,450), while finding 1,364 citations that are wrong in the opinions themselves | `bench/results/million-modern.json` |
 | Citations to never-printed reporter series (LePhantomCite, Princeton 2026) | **129 of 129** caught | `docs/BENCHMARK.md` |
 | Claude Haiku asked to check the same 390 LePhantomCite excerpts | Haiku accused **8** real citations (confirmed real in the court records); Redline **0** | `bench/results/phantom_llm-haiku-eval.json` |
@@ -372,7 +372,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 | Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 5 passed |
 | Mutation testing | each of 16 safeguards removed in turn must fail the tests | `python bench/mutations.py` | 16 of 16 caught |
 | False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870, after fixing every error it found; fresh volumes are the million benchmark below |
-| Million benchmark | rules published first, fresh volumes, every accusation judged against the raw records | `python bench/million/run.py --seed N` | 1 error in 4,750 real citations; 98.6% of 1,155,000 fakes stopped |
+| Million benchmark | rules published first, fresh volumes, every accusation judged against the raw records | `python bench/million/run.py --seed N` | 1 error in 10,471 real citations; 99.6% of 1,155,000 fakes stopped |
 | False alarms, 2020 to now | the same, on the volumes added from CourtListener, with opinions kept out of the data | `python bench/false_alarms_modern.py` | 0 in 35,370 |
 | Sanctions replay | citations courts found fabricated, checked as if before filing | `python bench/wild.py replay` | 83 of 285 filings |
 | Raw cross-check | independent code rebuilds every case and caution edge from raw CAP data | `python bench/crosscheck_raw.py` | 0 differences |

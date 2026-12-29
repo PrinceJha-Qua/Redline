@@ -8,28 +8,28 @@ Redline's promise is narrow: when it says **fabricated**, the citation cannot be
 
 The newest and largest test, with [the rules](BENCHMARK_PROTOCOL.md) and three pass marks published before it ran. The sections below it are older and smaller, and most of them were tuned on: their zeros say that every error found was fixed, not that none is left. This is the test of what is left.
 
-| | First run | Second run, fresh citations | Mark |
-|---|---:|---:|---:|
-| Engine | `b4e5412` | `c780698` |  |
-| Real citations judges wrote | 1,724,655 | 1,645,619 |  |
-| ...to reporters where Redline proves fakes | 655,111 | 645,938 |  |
-| **...of those, wrongly called fake** | 235 of 655,111 (1 in 2,788) | 136 of 645,938 (1 in 4,750) | 1 in 10,000: missed |
-| ...counting garbled names as errors too | 391 of 655,111 (1 in 1,675) | 244 of 645,938 (1 in 2,647) |  |
-| ...sent for checking | 4.8% | 4.3% |  |
-| Fakes planted | 1,155,000 | 1,155,000 |  |
-| **Proved fake** | 78.29% | 78.07% | 80%: missed |
-| Sent for checking | 20.33% | 20.51% |  |
-| **Passed as real** | 1.38% | 1.42% | below 2%: met |
+| | First run | Second run, fresh citations | Third run, fresh again | Mark |
+|---|---:|---:|---:|---:|
+| Engine | `b4e5412` | `c780698` | `f7bf493` |  |
+| Real citations judges wrote | 1,724,655 | 1,645,619 | 1,699,473 |  |
+| ...to reporters where Redline proves fakes | 655,111 | 645,938 | 638,743 |  |
+| **...of those, wrongly called fake** | 235 of 655,111 (1 in 2,788) | 136 of 645,938 (1 in 4,750) | 61 of 638,743 (1 in 10,471) | 1 in 10,000: met |
+| ...counting garbled names as errors too | 391 of 655,111 (1 in 1,675) | 244 of 645,938 (1 in 2,647) | 116 of 638,743 (1 in 5,506) |  |
+| ...sent for checking | 4.8% | 4.3% | 4.9% |  |
+| Fakes planted | 1,155,000 | 1,155,000 | 1,155,000 |  |
+| **Proved fake** | 78.29% | 78.07% | 77.81% | 80%: missed |
+| Sent for checking | 20.33% | 20.51% | 21.80% |  |
+| **Passed as real** | 1.38% | 1.42% | 0.39% | below 2%: met |
 
 | Fakes of the last run | Proved | Sent for checking | Passed as real |
 |---|---:|---:|---:|
-| Wrong page | 74.09% | 23.99% | 1.93% |
-| Wrong volume | 70.68% | 27.90% | 1.42% |
-| Digit typo | 65.85% | 32.74% | 1.42% |
-| Swapped name | 75.88% | 21.87% | 2.25% |
-| Invented name | 82.41% | 15.89% | 1.70% |
-| Invented case | 77.80% | 20.96% | 1.24% |
-| Phantom series | 99.80% | 0.20% | 0.00% |
+| Wrong page | 74.00% | 25.38% | 0.62% |
+| Wrong volume | 70.50% | 29.13% | 0.38% |
+| Digit typo | 65.40% | 34.25% | 0.35% |
+| Swapped name | 75.40% | 23.67% | 0.93% |
+| Invented name | 81.87% | 17.82% | 0.31% |
+| Invented case | 77.68% | 22.16% | 0.15% |
+| Phantom series | 99.81% | 0.19% | 0.00% |
 
 **Opinions since 2020** that nothing in Redline was built from: 66,304 opinions, 1,514,460 citations. Wrongly called fake: 168 of 747,524 (1 in 4,450).
 

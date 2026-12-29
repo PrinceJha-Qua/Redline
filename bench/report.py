@@ -226,12 +226,13 @@ def haiku_section(w):
 
 def million_section(w):
     """bench/million/: the rules are in docs/BENCHMARK_PROTOCOL.md, and were published before the first run."""
-    runs = [(label, load(f"million-{name}")) for name, label in (("first-run", "First run"), ("second-run", "Second run, fresh citations")) if (RES / f"million-{name}.json").exists()]
+    runs = [(label, load(f"million-{name}")) for name, label in (("first-run", "First run"), ("second-run", "Second run, fresh citations"), ("third-run", "Third run, fresh again")) if (RES / f"million-{name}.json").exists()]
     if not runs:
         return
     last = runs[-1][1]
     one = lambda r: f"{r['k']:,} of {r['n']:,} (1 in {round(r['n'] / r['k']):,})" if r["k"] else f"0 of {r['n']:,}"
     share = lambda r: f"{100 * r['rate']:.2f}%"
+    met = lambda ok: "met" if ok else "missed"
     w("## The million benchmark\n")
     w("The newest and largest test, with [the rules](BENCHMARK_PROTOCOL.md) and three pass marks published before it ran. The sections below it are older and smaller, "
       "and most of them were tuned on: their zeros say that every error found was fixed, not that none is left. This is the test of what is left.\n")
@@ -241,13 +242,13 @@ def million_section(w):
             ("Engine", [f"`{r['engine']}`" for _, r in runs], ""),
             ("Real citations judges wrote", [f"{t['citations']:,}" for t in t1], ""),
             ("...to reporters where Redline proves fakes", [f"{t['to_proving_reporters']['n']:,}" for t in t1], ""),
-            ("**...of those, wrongly called fake**", [one(t["redline_errors"]) for t in t1], "1 in 10,000: missed"),
+            ("**...of those, wrongly called fake**", [one(t["redline_errors"]) for t in t1], "1 in 10,000: " + met(t1[-1]["redline_errors"]["rate"] < 1e-4)),
             ("...counting garbled names as errors too", [one(t["redline_errors_with_misspelled_names"]) for t in t1], ""),
             ("...sent for checking", [f"{100 * t['to_proving_reporters']['sent_for_checking'] / t['to_proving_reporters']['n']:.1f}%" for t in t1], ""),
             ("Fakes planted", [f"{t['n']:,}" for t in t2], ""),
-            ("**Proved fake**", [share(t["proved"]) for t in t2], "80%: missed"),
+            ("**Proved fake**", [share(t["proved"]) for t in t2], "80%: " + met(t2[-1]["proved"]["rate"] > .8)),
             ("Sent for checking", [share(t["sent_for_checking"]) for t in t2], ""),
-            ("**Passed as real**", [share(t["passed_as_real"]) for t in t2], "below 2%: met")):
+            ("**Passed as real**", [share(t["passed_as_real"]) for t in t2], "below 2%: " + met(t2[-1]["passed_as_real"]["rate"] < .02))):
         w(f"| {label} | " + " | ".join(cells) + f" | {mark} |")
     w("\n| Fakes of the last run | Proved | Sent for checking | Passed as real |\n|---|---:|---:|---:|")
     for k, r in last["track2"]["by_kind"].items():

@@ -58,7 +58,7 @@
   }
 
   function page(d) {
-    const run = d.second || d.first, [n, f, u, v] = run.fakes, P = run.proving, E = run.errors;
+    const run = d.runs[d.runs.length - 1], [n, f, u, v] = run.fakes, P = run.proving, E = run.errors;
     const fill = { fakes: num(n), stopped: pct(f + u, n), proved: pct(f, n), checking: pct(u, n), "real-checking": pct(P.sent_for_checking, P.n), passed: pct(v, n, 2) };
     document.querySelectorAll("[data-n]").forEach((e) => { e.textContent = fill[e.dataset.n]; });
     field(run);
@@ -66,11 +66,12 @@
     const marks = [
       [v / n < .02, "Fakes passed as real", "below 2%", pct(v, n, 2)],
       [f / n > .8, "Fakes proved fake", "above 80%", pct(f, n)],
-      [E.rate < 1e-4, "Real citations wrongly called fake", "below 1 in 10,000", oneIn(E.k, E.n)]];
+      [E.rate < 1e-4, "Real citations wrongly called fake", "below 1 in 10,000", oneIn(E.k, E.n),
+        E.rate < 1e-4 && E.ci95_by_opinion[1] >= 1e-4 ? `A narrow pass: at 95% confidence, 1 in ${num(1 / E.ci95_by_opinion[1])} to 1 in ${num(1 / E.ci95_by_opinion[0])}.` : ""]];
     const met = marks.filter((m) => m[0]).length;
     $("marks-h").textContent = met === 3 ? "All three marks met." : `${["No marks", "One mark", "Two marks"][met]} met, ${["three", "two", "one"][met]} missed.`;
-    $("marks-rows").innerHTML = marks.map(([ok, what, mark, got]) =>
-      `<div class="mk ${ok ? "met" : "missed"}"><span class="chip">${ok ? "✓ Met" : "✕ Missed"}</span><b>${what}</b><span class="m">Mark: ${mark}</span><span class="r">${got}</span></div>`).join("");
+    $("marks-rows").innerHTML = marks.map(([ok, what, mark, got, note]) =>
+      `<div class="mk ${ok ? "met" : "missed"}"><span class="chip">${ok ? "✓ Met" : "✕ Missed"}</span><b>${what}</b><span class="m">Mark: ${mark}${note ? `. ${note}` : ""}</span><span class="r">${got}</span></div>`).join("");
 
     $("kinds").innerHTML = head("proved", "passed") + run.kinds.slice().sort((a, b) => b[2] - a[2]).map((k) => fakeRow(k)).join("");
     $("reps").innerHTML = head("proved", "passed") + run.reporters.slice().sort((a, b) => b[2] - a[2]).map((k) => fakeRow(k)).join("");
@@ -108,17 +109,18 @@
     if (M) {
       const bad = (M.judged.redline || 0) + (M.judged.read || 0);
       $("mod-h").textContent = `${num(M.judged.text)} wrong citations found in court opinions since 2020.`;
-      $("mod-p").textContent = `The runs above use printed volumes that end around 2018. These opinions are newer, from courts all over the country, and nothing in Redline was built from them. In ${num(M.opinions)} of them it wrongly called a real citation fake ${oneIn(M.errors.k, M.errors.n)} times, about the same as before.`;
+      $("mod-p").textContent = `The runs above use printed volumes that end around 2018. These opinions are newer, from courts all over the country, and nothing in Redline was built from them. In ${num(M.opinions)} of them it wrongly called a real citation fake ${oneIn(M.errors.k, M.errors.n)}, about the same as the second run above. This was measured before the latest fixes, which were tried on these opinions, so we do not run them again.`;
       $("mod-b").innerHTML = head("verified", "to check") + bar("What it said", [["g", M.verified, "verified"], ["u", M.checking, "sent for checking"], ["f", M.accused, "called fake"]], M.citations, [pct(M.verified, M.citations, 0), pct(M.checking, M.citations, 0)], `${num(M.citations)} citations`);
       $("mod-n").textContent = `Of the ${num(M.accused)} it called fake, ${num(M.judged.text || 0)} are wrong as they stand, some by the court and some by the scanner, ${num(M.judged.name || 0)} have a garbled name, and ${num(bad)} are Redline’s mistakes or could not be settled. About 50 of those come from page headers and page numbers in the opinion being read as part of a citation.`;
     } else $("modern").hidden = true;
 
-    if (d.first && d.second) {
+    if (d.runs.length > 1) {
       const rows = [["Real citations judges wrote", (r) => num(r.citations)], ["Fakes planted", (r) => num(r.fakes[0])],
+        ["Real citations sent for checking", (r) => pct(r.proving.sent_for_checking, r.proving.n)],
         ["Fakes proved", (r) => pct(r.fakes[1], r.fakes[0])], ["Fakes sent for checking", (r) => pct(r.fakes[2], r.fakes[0])], ["Fakes passed as real", (r) => pct(r.fakes[3], r.fakes[0], 2)],
         ["Real citations wrongly called fake", (r) => `${oneIn(r.errors.k, r.errors.n)}<small>${num(r.errors.k)} of ${num(r.errors.n)}</small>`]];
-      $("runs-t").innerHTML = `<thead><tr><th></th><th>First run<small>before any fix</small></th><th>Second run<small>fresh citations</small></th></tr></thead><tbody>` +
-        rows.map(([l, g]) => `<tr><th scope="row">${l}</th><td>${g(d.first)}</td><td>${g(d.second)}</td></tr>`).join("") + "</tbody>";
+      $("runs-t").innerHTML = `<thead><tr><th></th>${d.runs.map((_, i) => `<th>${["First", "Second", "Third"][i]} run<small>${["before any fix", "after the first fixes", "after the second fixes"][i]}</small></th>`).join("")}</tr></thead><tbody>` +
+        rows.map(([l, g]) => `<tr><th scope="row">${l}</th>${d.runs.map((r) => `<td>${g(r)}</td>`).join("")}</tr>`).join("") + "</tbody>";
     } else $("runs").hidden = true;
 
     const q = d.quotes;
@@ -134,8 +136,8 @@
     const o = d.overruled;
     if (o) {
       const a = o["U.S. Reports"].outright, b = o["everything else"].outright;
-      $("over-h").textContent = `Overruled cases are Redline’s weakest answer.`;
-      $("over-p").textContent = `We searched the same opinions for cases that courts themselves describe as overruled or abrogated, then asked Redline about each. Its list comes from one official table, which covers Supreme Court decisions only and leaves some of those out. No warning does not mean the case is still good law.`;
+      $("over-h").textContent = `Overruled cases were Redline’s weakest answer.`;
+      $("over-p").textContent = `We searched the same opinions for cases that courts themselves describe as overruled or abrogated, then asked Redline about each. At the time its list came from one official table, which covers Supreme Court decisions only and leaves some of those out. It has since learned to read overrulings from the courts’ own opinions, and that has not been tested here on a fresh sample yet. No warning does not mean the case is still good law.`;
       $("over-b").innerHTML = head("knows", "misses") + [["Supreme Court cases", a], ["Cases of every other court", b]].map(([l, r]) =>
         bar(l, [["g", r.says_overruled.k, "reported as overruled"], ["v", r.cases - r.says_overruled.k, "not reported"]], r.cases, [pct(r.says_overruled.k, r.cases, 0), pct(r.cases - r.says_overruled.k, r.cases, 0)], `${num(r.cases)} cases`)).join("");
       $("over-n").textContent = o.note || "";
