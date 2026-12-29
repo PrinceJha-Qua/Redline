@@ -57,7 +57,7 @@ def job(store, name):
     from redline.verify import check
     slug, kind, part = name.split("~")
     if slug not in _cache:
-        _cache.clear()
+        _cache.clear()  # one reporter at a time in memory
         vols = syn.load(slug)
         _cache[slug] = vols, [(v, c) for v, cs in sorted(vols.items()) for c in cs if c[3] and syn.words(c[2])]
     vols, allc = _cache[slug]

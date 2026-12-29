@@ -2,8 +2,12 @@
 
 The all-cases store takes about 6 GB of memory, so a machine that could hold two copies can only run two checks at
 once. Here one process opens the store and answers queries; the workers run Redline's real `check()` and send it their
-queries. Nothing about a verdict changes: the workers call the same code with the same Cypher, and only remember
-answers they have already been given (the store is read-only, so an answer never goes stale).
+queries. The workers call the same code with the same Cypher, and remember answers they have already been given (the
+store is read-only, so an answer never goes stale).
+
+Four of Redline's queries read one volume's lists and keep the rows for a page or a word. Asked a million times, that is
+most of the running time, so a worker fetches a volume's lists once and keeps the rows itself. One such answer in 50 is
+also asked of the store in Redline's own Cypher, and any difference stops the job. The count is in the results.
 
 Each job writes one file. A run that is stopped starts again where it left off.
 """
@@ -11,6 +15,7 @@ import functools
 import gzip
 import json
 import multiprocessing as mp
+import random
 import sys
 import time
 from multiprocessing.connection import wait
@@ -22,23 +27,72 @@ STORE = ROOT / "data" / "packs" / "redline-us-all-hybrid"
 SCRATCH = ROOT / "data" / "scratch" / "million"
 
 
+LISTS = "ids names titles courts years starts ends clusters attested sure vol reporter".split()
+_WHOLE = "MATCH (v:Volume {key: $key}) RETURN " + ", ".join(f"v.{c} AS {c}" for c in LISTS)
+AUDIT = 50
+
+
 class SharedStore:
     """What redline.verify needs of a store: `query`, answered by the process that holds it."""
 
     def __init__(self, conn, limit=250_000):
-        self.conn, self.limit, self.seen = conn, limit, {}
+        from redline import verify as v
+        self.conn, self.limit, self.seen, self.volumes, self.audited = conn, limit, {}, {}, 0
+        self.short = {v._AT_PAGE_HYBRID: self._at_page, v._NAMED_IN_VOLUME_HYBRID: self._named,
+                      v._NAMED_IN_VOLUME_PAGES_HYBRID: self._named_pages}
+        self.rng = random.Random(1)
+
+    def ask(self, cypher, params=None):
+        self.conn.send((cypher, params))
+        answer = self.conn.recv()
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
 
     def query(self, cypher, params=None):
         key = (cypher, tuple(sorted(params.items())) if params else None)
         if key not in self.seen:
-            self.conn.send((cypher, params))
-            answer = self.conn.recv()
-            if isinstance(answer, Exception):
-                raise answer
+            quick = self.short.get(cypher)
+            answer = quick(**params) if quick else self.ask(cypher, params)
+            if quick and self.rng.randrange(AUDIT) == 0:
+                self.audited += 1
+                if self.ask(cypher, params) != answer:
+                    raise AssertionError(f"shortcut differs from the store: {params}")
             if len(self.seen) >= self.limit:
                 self.seen.clear()
             self.seen[key] = answer
-        return self.seen[key]
+        return [dict(r) for r in self.seen[key]]
+
+    def _volume(self, key):
+        if key not in self.volumes:
+            if len(self.volumes) >= 400:
+                self.volumes.pop(next(iter(self.volumes)))
+            got = self.ask(_WHOLE, {"key": key})
+            rows = []
+            if got:
+                g = got[0]
+                for i in range(len(g["starts"] or [])):
+                    rows.append({"id": g["ids"][i], "name": g["names"][i], "title": g["titles"][i] or None,
+                                 "cite": f"{g['vol']} {g['reporter']} {g['starts'][i]}", "court": g["courts"][i], "year": g["years"][i],
+                                 "first_page": g["starts"][i], "last_page": g["ends"][i], "stub": None,
+                                 "cluster": g["clusters"][i] if g["clusters"] and g["clusters"][i] > 0 else None,
+                                 "attested": g["attested"][i] if g["clusters"] and g["clusters"][i] == 0 else None,
+                                 "sure_last": g["sure"][i] if g["sure"] else None})
+            self.volumes[key] = rows
+        return self.volumes[key]
+
+    def _at_page(self, key, page):
+        rows = [r for r in self._volume(key) if r["first_page"] <= page <= r["last_page"]]
+        return sorted(sorted(rows, key=lambda r: r["id"]), key=lambda r: -r["first_page"])
+
+    def _with(self, key, word):
+        return sorted((r for r in self._volume(key) if word in r["name"].lower()), key=lambda r: (r["first_page"], r["name"]))
+
+    def _named(self, key, word):
+        return [{"name": r["name"], "cite": r["cite"]} for r in self._with(key, word)[:3]]
+
+    def _named_pages(self, key, word):
+        return [{k: r[k] for k in ("name", "title", "cite", "first_page", "last_page")} for r in self._with(key, word)[:10]]
 
 
 def _worker(conn, jobs, done, fn, out):
@@ -52,6 +106,7 @@ def _worker(conn, jobs, done, fn, out):
         except Exception as e:  # reported and retried on the next run, never counted
             done.put((job, None, repr(e)))
             continue
+        result["audited"], store.audited = store.audited, 0
         tmp = out / f"{job}.part"
         with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=4) as f:
             json.dump(result, f, ensure_ascii=False)
@@ -101,8 +156,13 @@ def run(name, jobs, fn, workers=4, store=STORE, minutes=9):
             else:
                 counted[0] += 1
                 counted[1] += m[1]
-    from redline.store import Store
-    real = Store(store)
+    import relate
+    from redline.store import _plain
+    cur = relate.connect(str(store), read_only=True).cursor()  # in this thread: redline.store.Store hands each query to another
+
+    def answer(cypher, params):
+        cur.execute(cypher, params or {})
+        return [{k: _plain(v) for k, v in dict(r).items()} for r in cur.fetchall()]
     threads = [threading.Thread(target=t, daemon=True) for t in (feed, report)]
     for t in threads:
         t.start()
@@ -114,7 +174,7 @@ def run(name, jobs, fn, workers=4, store=STORE, minutes=9):
                 conns.remove(c)
                 continue
             try:
-                c.send(real.query(cypher, params))
+                c.send(answer(cypher, params))
             except Exception as e:
                 c.send(e)
     threads[1].join(timeout=30)
