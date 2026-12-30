@@ -48,7 +48,7 @@ def main(path):
         for page, names in said[key].items():
             for words in {tuple(name_tokens(n)): n for n in names}.items():
                 tokens, name = words
-                if len(tokens) < 2 or not there[page] or any(sum(t in real and t not in common for t in tokens) for _, real in there[page]) \
+                if not tokens or not there[page] or any(sum(t in real and t not in common for t in tokens) for _, real in there[page]) \
                         or any(names_agree(name, full, common) for full, _ in there[page]):
                     continue
                 if len(set().union(*(by for other, by in names.items() if other == name or names_agree(name, other, common)))) < 2:

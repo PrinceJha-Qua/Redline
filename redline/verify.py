@@ -394,6 +394,35 @@ def _readings(cite):
     return out + [m[1] for x in out if (m := re.match(r"(?:In|See|Cf)([A-Z][a-z]+ v\. .+)", x))]
 
 
+MISPLACED = 20  # starts that courts cite inside another case: with more than this, the names or pages of the volume are mixed up
+NEAR = 5
+# 107 F.3d reached the Caselaw Access Project with its names on the wrong cases (it calls page 1000 "Candies v. Texaco"; the case is
+# Burgio & Campofelice v. New York State Department of Labor). Real citations to it disagree with the map four times as often as elsewhere.
+_SCRAMBLED = {"F3d:107"}
+_SPANS = {"hybrid": "MATCH (v:Volume {key: $key}) UNWIND range(0, size(v.starts) - 1) AS i RETURN v.starts[i] AS a, v.ends[i] AS b",
+          "novolume": "MATCH (c:Case {vkey: $key}) RETURN c.first_page AS a, c.last_page AS b"}
+
+
+@lru_cache(maxsize=4096)
+def _misplaced(store, key, stray):
+    """How many of these pages, where courts say a case starts, fall inside another case."""
+    spans = store.query(_SPANS.get(volume_shape(store, key), "MATCH (:Volume {key: $key})-[:CONTAINS]->(c:Case) RETURN c.first_page AS a, "
+                                                             "c.last_page AS b"), {"key": key})
+    return sum(any(s["a"] < p < s["b"] for s in spans) for p in stray)
+
+
+def _sound_here(store, key, volume, at_page, page):
+    """Is the map right around this page, in a volume where courts cite starts that it does not have?
+
+    Such a page casts doubt on the case around it, not on the volume. In 1.7 million real citations to these volumes, away from the
+    stray pages, the name disagreed with the map no more often than in volumes with none, however many cases were missing. The
+    exceptions are the few volumes where the courts' starts fall inside other cases again and again, such as 258 A.D.2d."""
+    stray = tuple(volume["cited_starts"] or ())
+    return (bool(stray) and bool(at_page) and key not in _SCRAMBLED and all(abs(p - page) > NEAR for p in stray)
+            and not any(c["first_page"] <= p <= c["last_page"] for c in at_page for p in stray)
+            and _misplaced(store, key, stray) <= MISPLACED)
+
+
 def _try_proves_prefixes():
     """Benchmark-only override: prefixes in REDLINE_TRY_PROVES are treated as proving using Volume.audit_ok."""
     raw = os.environ.get("REDLINE_TRY_PROVES", "")
@@ -599,6 +628,10 @@ def _garbled(cited, name):
     if len(ours) != 2 or len(real) != 2:
         return False
     nation = [bool(re.fullmatch(r"unitedstates(ofamenca)?|us|usa", x)) for x in (*ours, *real)]
+    # "Boss v Boss" for "Ross v. Ross": the same slip on both sides
+    if all(min(len(a), len(b)) >= 4 and abs(len(a) - len(b)) <= 1 and a[-2:] == b[-2:] and SequenceMatcher(None, a, b).ratio() >= 0.7
+           for a, b in zip(ours, real)):
+        return True
     for i in (0, 1):
         a, b = ours[1 - i], real[1 - i]
         same = ours[i] == real[i] or nation[i] and nation[2 + i] or i == 1 and ours[i].startswith("state") and real[i].startswith("state")
@@ -613,12 +646,18 @@ def _doubt(store, cite, result):
     if result.get("problem") not in ("wrong_name", "inside_other_case") or not case or not readings:
         return None
     where = _contested().get(f"{case['id'].rsplit(':', 1)[0]} {cite['page']}", ())
-    if any((name_evidence(x, y) or 0) >= 10 and len(set(name_tokens(x)) - _ROLES) >= 2 for x in readings for y in where):
+    # "United States v. Wilson" leaves one word to compare, so that word must be the whole of what the other courts wrote.
+    if any((name_evidence(x, y) or 0) >= 10 and len(set(name_tokens(x)) - _ROLES) >= 2 or set(name_tokens(x)) == set(y.split())
+           for x in readings for y in where):
         return (f"Redline has {_short(case)} at that page, but other courts have cited a case by this name there too. The page may hold more than one "
                 "case, or the opinion may have been withdrawn or replaced. Check this citation by hand.", "cited_by_courts")
     if _HALF_A_NAME.search(cite["name"] or ""):
         return (f"{cite['text']} is in {_short(case)}. The words before the citation do not read like a whole case name (\"{cite['name']}\"), so Redline "
                 "cannot tell which case is meant. Check this citation by hand.", "name_unclear")
+    if (cite.get("pin") or 0) >= 100 and cite["pin"] < cite["page"] and len(str(cite["pin"])) == len(str(cite["page"])):
+        # "Boyd v. State, 205 S.W.3d 384, 338": no case is quoted at a page before its first, so a number was mistyped
+        return (f"{cite['text']} is in {_short(case)}. But the brief cites page {cite['pin']} of a case it says starts on page {cite['page']}, which "
+                "cannot be: one of the two numbers looks mistyped. Check this citation by hand.", "page_mistyped")
     if result["problem"] != "wrong_name":
         return None
     sums = [set(re.findall(r"\d{2,}", x)) for x in (cite["name"], case["name"])]
@@ -981,7 +1020,10 @@ def _from_graph(store, cite, as_of=None):
     if page in set(volume["cited_starts"] or []):
         return _unverifiable(cite, f"Courts cite a case starting on page {page} of {vol} {reporter}, but Redline's "
                                    f"data has no case starting there, so this citation cannot be checked.")
-    if not try_proving:
+    distrusted = not volume["audit_ok"] if try_proving else not volume["complete"] and volume.get("proves") is not False
+    if distrusted and not volume["open_ended"] and _sound_here(store, key, volume, at_page, page):
+        pass
+    elif not try_proving:
         if not volume["complete"]:
             if volume.get("proves") is False:
                 return _unverifiable(cite, f"Redline verifies {reporter} citations and their good-law status, but does not "

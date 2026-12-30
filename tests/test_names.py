@@ -27,6 +27,7 @@ def test_name_evidence(cited, name, title, enough):
 @pytest.mark.parametrize("cited, name, same", [
     ("United States v. Hides", "United States v. Hicks", True),
     ("Kurds v. State", "Kunis v. State", True),
+    ("Boss v Boss", "Ross v. Ross", True),
     ("Labette v. State", "LaBelle v. State", True),
     ("United States v. Rivera", "United States v. Hicks", False),
     ("Kurds v. Texas", "Kunis v. Florida", False),
@@ -69,3 +70,37 @@ def test_the_name_alone_is_read(text, name):
 def test_initials_joined_by_an_ampersand():
     assert name_tokens("A. T. & S. F. Ry. Co.")[0] == "atsf"
     assert names_agree("A. T. & S. F. Ry. Co. v. United States", "Atchison, Topeka & Santa Fe Railway Co. v. United States")
+
+
+@pytest.mark.parametrize("text, verdict", [
+    ("Halvorsen v. Brannigan, 386 U.S. 171 (1967)", "FABRICATED"),  # two stray pages in the volume, neither near Vaca v. Sipes
+    ("Vaca v. Sipes, 386 U.S. 171 (1967)", "VERIFIED"),
+    ("Halvorsen v. Brannigan, 377 U.S. 533 (1964)", "UNVERIFIABLE"),  # courts' starts fall inside other cases all over this one
+])
+def test_a_stray_page_casts_doubt_on_its_case_and_not_on_the_volume(text, verdict):
+    assert one(text)["verdict"] == verdict
+
+
+def test_no_fake_is_proved_beside_a_stray_page(monkeypatch):
+    volume = {"cited_starts": [40, 300]}
+    case = [{"first_page": 100, "last_page": 120}]
+    monkeypatch.setattr(verify, "_misplaced", lambda store, key, stray: 2)
+    assert verify._sound_here(None, "US:1", volume, case, 110)
+    assert not verify._sound_here(None, "US:1", volume, [], 110)  # no case there: the volume may lack one
+    assert not verify._sound_here(None, "US:1", volume, [{"first_page": 290, "last_page": 310}], 290)
+    assert not verify._sound_here(None, "US:1", volume, [{"first_page": 301, "last_page": 310}], 303)
+    assert not verify._sound_here(None, "F3d:107", volume, case, 110)
+    monkeypatch.setattr(verify, "_misplaced", lambda store, key, stray: verify.MISPLACED + 1)
+    assert not verify._sound_here(None, "US:1", volume, case, 110)
+
+
+def test_a_page_cited_before_the_case_starts_is_a_typing_slip():
+    r = one("Halvorsen v. Brannigan, 413 U.S. 300, 204 (1973)")
+    assert (r["verdict"], r["reason_code"]) == ("UNVERIFIABLE", "page_mistyped")
+    assert one("Halvorsen v. Brannigan, 413 U.S. 300, 04 (1973)")["verdict"] == "FABRICATED"
+
+
+def test_one_name_beside_the_united_states_is_compared_whole(monkeypatch):
+    monkeypatch.setattr(verify, "_contested", lambda: {"US:413 300": ["halvorsen"]})
+    assert one("United States v. Halvorsen, 413 U.S. 300 (1973)")["reason_code"] == "cited_by_courts"
+    assert one("Halvorsen v. Brannigan, 413 U.S. 300 (1973)")["verdict"] == "FABRICATED"
