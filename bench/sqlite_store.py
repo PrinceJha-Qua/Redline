@@ -73,6 +73,7 @@ class SqliteStore:
         self.answers = {
             v._VOLUME: self.volume, v._AT_PAGE_HYBRID: self.at_page, v._BY_ID: self.case, v._BY_ID_HYBRID: self.case_in_volume,
             v._PARALLEL: self.parallel, v._NAMED_IN_VOLUME_PAGES_HYBRID: self.named_pages, v._NAMED_IN_VOLUME_HYBRID: self.named,
+            v._SPANS["hybrid"]: self.spans,
             status._OVERRULED_BY: self.overruled_by, status.STANDS_ON: self.stands_on,
             "MATCH (v:Volume) WHERE v.sure IS NOT NULL RETURN v.key AS key":
                 lambda: [{"key": k} for k, a in self.db.execute("SELECT key, about FROM volumes") if json.loads(a)["open_ended"]]}
@@ -105,6 +106,10 @@ class SqliteStore:
         r = self.db.execute("SELECT about FROM volumes WHERE key = ?", (key,)).fetchone()
         a = json.loads(r[0]) if r else None
         return [{k: a.get(k) for k in ("last_page", "cases", "order_pages", "cited_starts", "complete", "proves", "audit_ok", "open_ended")}] if a else []
+
+    def spans(self, key):
+        x = self._lists(key)[1]
+        return [{"a": a, "b": b} for a, b in zip(x.get("starts") or [], x.get("ends") or [])]
 
     def at_page(self, key, page):
         a, x = self._lists(key)
