@@ -219,10 +219,10 @@ def _attribute(text, a, b, events, bounds):
     """(event, certain): the citation a quotation at [a, b] is credited to, and whether the sentence leaves no doubt.
     `certain` is None when the sentence says that the words are from somewhere else: nothing is held against the brief then."""
     event, certain = _nearest(text, a, b, events, bounds)
-    if event and not certain:
+    if event:
         told = _LAW_SAYS.search(" ".join(text[max(bounds[0], a - 200):a].split()))
         named = _NAMED_NEXT.match(text, b, min(len(text), b + 200))
-        if told or named and not any(named.start() <= e["start"] < named.end() + 5 for e in events):
+        if told or not certain and named and not any(named.start() <= e["start"] < named.end() + 5 for e in events):
             certain = None
     return event, certain
 
@@ -615,6 +615,10 @@ def _harmless(mine, real, a, b, theirs, text, by_gap):
             return "bracket"  # "c[ould]" for "can"
     if by_gap and len(mine) + len(theirs) == 1 and {a or b} <= _SMALL:
         return "bracket"  # "the incentive of [the plaintiff] to produce"
+    if not mine and len(theirs) == 1 and len(b) == 1 and text.flat[text.at[theirs[0]][0] - 1:text.at[theirs[0]][1] + 1] == f"({b})":
+        return "bracket"  # "may consider (a) documents attached": the mark of a list
+    if by_gap and not mine and words[0] in _SIGNALS and any(text.cited[k] for k in theirs):
+        return "citation"  # "are forfeited [and] that": a string of citations, with what they say in parentheses, stood there
     if not mine and (words in (["s"], ["sic"]) or all(w in _RECORD or w.isdigit() for w in words) and any(w in _RECORD and len(w) > 2 for w in words)):
         return "citation" if words not in (["s"], ["sic"]) else "bracket"
     return None
@@ -635,7 +639,7 @@ def _compare(pat, text, steps, shelf, omitted, ends=(False, False)):
 
     def near_gap(ours):
         # a word only the opinion has stands after the last word of the brief that was matched
-        around = [ours[0] - 1, ours[-1] + 1] if ours else [last + 1]
+        around = [ours[0] - 1, ours[-1] + 1] if ours else [last, last + 1]
         if ends[0] and around[0] < 0 or ends[1] and around[-1] >= len(pat):
             return True
         # "violat[ed] their rights" for "violation of their rights": the bracket changed more than a capital
@@ -875,7 +879,7 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
 
     # The brief names a page before the opinion begins: the reporter's syllabus, which Redline does not hold.
     opens = min((p["first_page"] for p in opinion["parts"] if p["type"] != "head" and p["first_page"]), default=0) if opinion else 0
-    syllabus = bool(event["pins"]) and all(case.get("first_page", 0) <= x and y < opens for x, y in event["pins"])
+    syllabus = " U.S. " in case["cite"] and bool(event["pins"]) and all(case.get("first_page", 0) <= x and y < opens for x, y in event["pins"])
     near = None
     if found and event["pins"] and not _on(event["pins"], found):
         near = locate(quote, opinion["words"], shelf, omitted, pins=event["pins"], only_pins=True)
@@ -891,8 +895,11 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
                                      "on page " + str(opens) + ", and Redline does not hold it.", case)
     if opinion and (inner := _inner(quote)) and sum(len(pattern(x)) for x in inner) >= MIN_WORDS:
         # 'A plaintiff must show "..."' (quoting Smith): the words around the inner quotation are those of a later case
-        there = [locate(x, opinion["words"], shelf, omitted) for x in inner if len(pattern(x)) >= 3]
-        if there and all(f and not f["differences"] and not f["marked"] for f in there):
+        there = [locate(x, opinion["words"], shelf, omitted) for x in inner if len(pattern(x)) >= 2]
+        # the opinion has the same inner marks: the brief quotes it directly, and the words around them are the opinion's too
+        both = found and any(re.search(r"[“‘\"'][\W_]*" + r"[\W_]+".join(re.escape(t[2]) for t in pattern(x)[:2]), found["passage"], re.I)
+                             for x in inner if len(pattern(x)) >= 2 and all(t[0] == "word" for t in pattern(x)[:2]))
+        if there and not both and all(f and not f["differences"] and not f["marked"] for f in there):
             return unchecked("unclear_source", f"The words inside the inner quotation marks are in {_label(case)}, {_where(there[0])}. The words around them are not, "
                                                "so the brief may be quoting a later case that quotes it.", case)
     # "rights under the Copyright Act": a few common words after a citation, with one of them different, are not shown to be a quotation of it

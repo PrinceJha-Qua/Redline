@@ -346,3 +346,49 @@ def test_what_the_page_or_the_brackets_explain_is_not_called_altered(quote, note
                                    THREADBARE.replace("of a cause", "to a cause")])
 def test_a_real_change_is_still_altered(quote):
     assert one(f"“{quote}” {IQBAL}, 678 (2009).")["verdict"] == "ALTERED"
+
+
+INNER = "supported by mere conclusory statements, do not suffice"
+
+
+@pytest.mark.parametrize("text", [
+    # the words around the inner quotation belong to a later case that quotes Iqbal
+    f"“A pleading that rests on slogans, ‘{INNER}.’” {IQBAL}, 678 (2009).",
+    # the case named right after the words is one Redline cannot look up
+    f"See {IQBAL}, 678 (2009). “Threadbare recitals of each element of a cause of action, {INNER}.” In re Biogen Litig., 2021 WL 3116331, at *3.",
+    f"Under that regulation, “threadbare recitals of any element of a cause of action, {INNER}.” See {IQBAL}, 678 (2009).",
+])
+def test_words_said_to_be_from_somewhere_else_are_not_held_against_the_brief(text):
+    assert [q["verdict"] for q in check(text)] == ["NOT_CHECKED"]
+
+
+def test_an_altered_inner_quotation_is_still_altered():
+    q = one(f"“Threadbare recitals of the elements of a cause of action, ‘{INNER.replace('mere', 'merely')}.’” {IQBAL}, 678 (2009).")
+    assert q["verdict"] == "ALTERED"
+
+
+def test_a_page_of_the_syllabus_is_no_wrong_page():
+    q = one(f"“{THREADBARE}” {IQBAL}, 663 (2009).")
+    assert q["verdict"] == "MATCHES" and q["pin"]["verdict"] == "NOT_CHECKED" and "syllabus" in q["pin"]["reason"]
+
+
+@pytest.mark.parametrize("quote, opinion", [
+    ("could be compiled only at considerable expense to them", "could be compiled only qt considerable expense to them"),
+    ("including (2) the savings effected; (3) the value held; and (4) the time", "including (2) the savings effected; (8) the value held; and (4) the time"),
+    ("violat[ed] their rights of freedom of association", "violation of their rights of freedom of association"),
+    ("may consider documents attached to the complaint", "may consider (a) documents attached to the complaint"),
+    ("held not for all pur?oses under the statute", "held not for all purposes under the statute"),
+    ("is as favored as service available under Rules [4(f)(1-2)]", "is as favored as service available under Rule 4(f)(1)"),
+    ("that a court lacks jurisdiction may be raised by a party at any stage", "that a court lacks jurisdiction, see Fed. Rule Civ. Proc. 12(b)(1), may be raised by a party at any stage"),
+])
+def test_marked_changes_and_misprints_on_real_filings_are_not_alterations(quote, opinion):
+    assert found(quote, opinion)["differences"] == []
+
+
+@pytest.mark.parametrize("quote, opinion", [
+    ("including (2) the savings effected; (3) the value held; and (5) the time", "including (2) the savings effected; (8) the value held; and (9) the time"),
+    ("may consider documents attached to the complaint", "may consider a documents attached to the complaint"),
+    ("he violated their rights of freedom of association", "he violated of their rights of freedom of association"),
+])
+def test_the_same_changes_without_a_mark_still_are(quote, opinion):
+    assert found(quote, opinion)["differences"]
