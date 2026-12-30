@@ -15,6 +15,7 @@ from difflib import SequenceMatcher
 from eyecite import get_citations
 from eyecite.models import FullCaseCitation, ShortCaseCitation
 
+from .directory import after_number, before_number, not_a_case, past_line_number, plain_name
 from .reporters import phantom_series
 
 logging.getLogger("eyecite").setLevel(logging.ERROR)  # "Unknown overlap case" notices on string cites
@@ -226,7 +227,7 @@ _SHORT_FORMS = [(re.compile(r"\bR\. ?Rs?\."), "Railroad"), (re.compile(r"\bRys?\
 _SHORT_FORMS += [(re.compile(rf"\b{short}"), word) for short, word in (
     (r"N\. ?Y\.?(?![\w.])", "New York"), (r"W\. ?V\.(?=\s+v\.)", "West Virginia"), (r"P\. ?R\.?(?![\w.])", "Puerto Rico"), (r"N\. ?J\.?(?![\w.])", "New Jersey"), (r"N\. ?H\.?(?![\w.])", "New Hampshire"), (r"N\. ?M(?:ex)?\.?(?![\w.])", "New Mexico"),
     (r"N\. ?C\.?(?![\w.])", "North Carolina"), (r"N\. ?D\.?(?![\w.])", "North Dakota"), (r"S\. ?C\.?(?![\w.])", "South Carolina"), (r"S\. ?D\.?(?![\w.])", "South Dakota"),
-    (r"R\. ?I\.?(?![\w.])", "Rhode Island"), (r"D\. ?C\.?(?![\w.])", "District of Columbia"), (r"L\. ?A\.?(?![\w.])", "Los Angeles"), (r"W\. ?Va\.?(?!\w)", "West Virginia"),
+    (r"R\. ?I\.?(?![\w.])", "Rhode Island"), (r"D\. ?C\.?(?![\w.])", "District of Columbia"), (r"L\. ?A\.?(?![\w.])", "Los Angeles"), (r"S\. ?F\.?(?![\w.])", "San Francisco"), (r"W\. ?Va\.?(?!\w)", "West Virginia"),
     (r"Ga\.?(?!\w)", "Georgia"), (r"Ky\.?(?!\w)", "Kentucky"), (r"La(?:\.(?!\w)|$)", "Louisiana"), (r"Md\.?(?!\w)", "Maryland"), (r"Me(?:\.(?!\w)|$)", "Maine"), (r"Mo(?:\.(?!\w)|$)", "Missouri"),
     (r"Pa(?:\.(?!\w)|$)", "Pennsylvania"), (r"(?<!W\. )(?<!W\.)Va\.?(?!\w)", "Virginia"), (r"Vt\.?(?!\w)", "Vermont"))]
 # "State of Ga." and "Commonwealth of Pennsylvania" are "State" and "Commonwealth" in many captions.
@@ -501,6 +502,8 @@ def _short_name(text, start):
     return name
 
 
+# Services that give each decision a number, not a page: courts write the docket number between it and the name.
+_DATABASE = re.compile(r"^WL$|LEXIS$")
 _AFTER_LINE_NUMBER = re.compile(r"\s+(\d{2,5})(?=\s*[,(\[;])(?!\s*,?\s*\d+\s+[A-Z])(?:\s*,\s*(\d{1,5})\b)?")
 
 
@@ -514,6 +517,7 @@ _FULL_WIDTH = {c: chr(c - 0xFEE0) for c in range(0xFF01, 0xFF5F)}
 # Reporters typed in ways eyecite does not know: "410 U.S 113", "410 U.S.113", "925 f.3d 1339", "925 F.3rd 1339".
 _MISTYPED = [(re.compile(pattern), right) for pattern, right in (
     (r"(?<=\d )(?:U\. ?S\.?|u\. ?s\.?) ?(?=(?:at )?\d)(?!\d{1,2} (?:Pet|How|Wall|Cranch|Wheat|Dall|Black)\. \d)", "U.S. "),
+    (r"(?<=\d )U\. ?S\. ?, ?(?=\d+ S\. ?Ct)", "U.S. ___, "),  # the page left blank: "593 U.S. , 141 S. Ct. 2104"
     (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?(?:2d|2nd)\.?,? ?(?=(?:at )?\d)", "F.2d "),
     (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?(?:3d|3rd)\.?,? ?(?=(?:at )?\d)", "F.3d "),
     (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?4th\.?,? ?(?=(?:at )?\d)", "F.4th "),
@@ -591,6 +595,11 @@ _PAGES_BEFORE = re.compile(r"(\d{1,3})((?:, ?\d{1,3})*) (?=[A-Z])")
 _TABLE_HEAD = re.compile(r"^.*\b(?:AUTHORITIES|CASES|Cases|Pages?|PAGES?|Page\(s\)) (?=[A-Z][^ ]* .*v\. )")
 
 
+# The line printed at the top of a page, run into the text: "Page: 16 Filed: 10/04/2021 16 HYUNDAI ELECTRIC v. US".
+_PAGE_HEADER = re.compile(r"\bPage:? \d|\bFiled:|\b\d\d/\d\d/\d{4}\b|\bStatement of [A-Z]|\bOpinions? of the Court\b|\bLAW JOURNAL\b|"
+                          r"\b(?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER),? \d{4}\b")
+
+
 def extract(text):
     """Every case citation in `text`, in order: full citations and short forms that name a volume
     ("Fowler, 344 F.3d at 1211"). "Id." and "supra" are skipped: they carry no volume or page."""
@@ -644,12 +653,26 @@ def extract(text):
             matched = re.split(r"\bat\b", typed)[0] + matched[matched.rfind("at "):] if short and "at " in matched else typed
         if not short and page.isdigit() and len(page) < 3 and (gap := wide.get(end - len(page) - 1)):
             matched = matched[:-len(page)].rstrip() + " " * gap + page  # verify() asks whether 23 in "S. Ct.   23" is a line number
-        moved = _AFTER_LINE_NUMBER.match(after) if not short and page.isdigit() and int(page) < 100 else None
+        moved = _AFTER_LINE_NUMBER.match(after) if not short and not _DATABASE.search(reporter) and page.isdigit() and int(page) < 100 else None
         if moved:  # "140 S. Ct.  23 1721, 1723": 23 is a line number of pleading paper, 1721 the page
             matched, page = matched[:matched.rfind(page)].rstrip() + " " + moved.group(1), moved.group(1)
             end += moved.end()
             pin = moved.group(2) or ""
             pin_page = int(pin) if pin else None
+        if not short and _DATABASE.search(reporter) and page.isdigit() and int(page) <= 28:
+            real, taken = past_line_number(page, flat[end:end + 40])
+            if real:  # "2025 WL  24 1234567"
+                matched, page = matched[:matched.rfind(page)].rstrip() + f" {real}", str(real)
+                end += taken
+                after = flat[end:end + 80]
+        name, docket = "" if short else named(start), ""
+        if not short and _DATABASE.search(reporter):  # "Doe v. Roe, No. 19-cv-1234 (ABC), 2020 WL 1234567, at *3 (S.D.N.Y. Jan. 3, 2020)"
+            before, docket = before_number(flat[max(0, start - 300):start])
+            name = "" if not_a_case(flat[max(0, start - 120):start]) else plain_name(_cited_name(before, None, len(before)) or name)
+            place, decided, _ = after_number(after + flat[end + 80:end + 170])
+            court, year = (place, decided) if decided else (court, year)
+        name = "" if _PAGE_HEADER.search(name) else re.sub(r"(?<=[a-z])- (?=[a-z])", "", name)  # "See- ger", split across lines
+        parties = "" if short else " v. ".join(_DOCKET.sub("", x) for x in (c.metadata.plaintiff, c.metadata.defendant) if x)
         found.append({
             "text": matched,
             "span": [start, end],
@@ -660,19 +683,25 @@ def extract(text):
             "pin": pin_page, **({"unprinted": True} if unprinted else {}), **({"header": True} if header else {}),
             "year": year,
             "court": court,
-            "name": "" if short else named(start),
+            "name": name,
+            "docket": docket,
             "short_name": _short_name(flat, start),
             "short": short,
             # eyecite's reading of the parties; used only to be more lenient when matching names
             # (joined with "v." so names_agree can ask that each party match, as for the name Redline read)
-            "parties": "" if short else " v. ".join(_DOCKET.sub("", x) for x in (c.metadata.plaintiff, c.metadata.defendant) if x),
+            "parties": "" if _PAGE_HEADER.search(parties) else parties,
         })
+    full = {(f["volume"], f["reporter"], f["page"]): f for f in reversed(found) if f["docket"] and f["name"]}
+    for f in found:  # "Sandoz, 2025 WL 3470502, at *6": its docket number and court stand where the brief first cites it
+        first = full.get((f["volume"], f["reporter"], f["page"]))
+        if first and not f["short"] and not f["docket"] and (not f["name"] or f["name"] == first["name"]):
+            f.update({k: first[k] for k in ("name", "docket")}, court=f["court"] or first["court"], year=f["year"] or first["year"])
     taken = [tuple(f["span"]) for f in found]
     for p in phantom_series(flat, taken):
         m = _YEAR.match(flat[p["span"][1]:p["span"][1] + 80])
         p.update({"page_text": str(p["page"]), "pin": None, "year": int(m.group(2)) if m else None,
                   "court": m.group(1).strip(" ,") if m else "", "name": _cited_name(flat, None, p["span"][0], broken(p["span"][0])), "parties": "",
-                  "short_name": "", "short": False})
+                  "short_name": "", "short": False, "docket": ""})
         found.append(p)
     for f in found:
         a, b = f["span"]

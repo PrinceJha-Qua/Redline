@@ -1,0 +1,204 @@
+{
+ "opinions": 5936,
+ "citations": 106940,
+ "verified": 0.8986,
+ "lawsuit": 0.0178,
+ "flagged": 104,
+ "flagged_note": "We read them. Nearly all are typing mistakes in the opinion itself, such as \u201c47 U.S. 242\u201d for 477 U.S. 242. The rest are Redline misreading a badly scanned page.",
+ "kinds": [
+  {
+   "name": "State reporters",
+   "citations": 35363,
+   "verified": 0.8946,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "Federal appeals courts",
+   "citations": 32077,
+   "verified": 0.9715,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "Supreme Court",
+   "citations": 15077,
+   "verified": 0.9486,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "Westlaw numbers",
+   "citations": 12816,
+   "verified": 0.6892,
+   "lawsuit": 0.1252
+  },
+  {
+   "name": "Official state numbers",
+   "citations": 5568,
+   "verified": 0.8863,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "Federal trial courts",
+   "citations": 5038,
+   "verified": 0.9623,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "Lexis numbers",
+   "citations": 1001,
+   "verified": 0.3826,
+   "lawsuit": 0.2967
+  }
+ ],
+ "reporters": [
+  {
+   "name": "F.3d",
+   "citations": 22594,
+   "verified": 0.9834,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "U.S.",
+   "citations": 12941,
+   "verified": 0.9587,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "WL",
+   "citations": 12816,
+   "verified": 0.6892,
+   "lawsuit": 0.1252
+  },
+  {
+   "name": "F.2d",
+   "citations": 5541,
+   "verified": 0.9664,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "S.W.3d",
+   "citations": 2497,
+   "verified": 0.96,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "F. App'x",
+   "citations": 2219,
+   "verified": 0.9162,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "P.3d",
+   "citations": 2212,
+   "verified": 0.953,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "Ohio",
+   "citations": 1775,
+   "verified": 0.9532,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "F. Supp. 2d",
+   "citations": 1773,
+   "verified": 0.9831,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "A.2d",
+   "citations": 1719,
+   "verified": 0.9465,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "F. Supp. 3d",
+   "citations": 1690,
+   "verified": 0.9438,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "F.4th",
+   "citations": 1667,
+   "verified": 0.9286,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "N.W.2d",
+   "citations": 1658,
+   "verified": 0.9367,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "S. Ct.",
+   "citations": 1533,
+   "verified": 0.8845,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "A.D.3d",
+   "citations": 1512,
+   "verified": 0.6944,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "A.3d",
+   "citations": 1309,
+   "verified": 0.9213,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "S.E.2d",
+   "citations": 1169,
+   "verified": 0.9076,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "P.2d",
+   "citations": 1038,
+   "verified": 0.9393,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "S.W.2d",
+   "citations": 1004,
+   "verified": 0.995,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "N.E.2d",
+   "citations": 998,
+   "verified": 0.8737,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "So. 2d",
+   "citations": 981,
+   "verified": 0.9939,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "P.R. Dec.",
+   "citations": 963,
+   "verified": 0.6231,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "Cal. App. 4th",
+   "citations": 900,
+   "verified": 0.9822,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "So. 3d",
+   "citations": 878,
+   "verified": 0.8018,
+   "lawsuit": 0.0
+  },
+  {
+   "name": "Cal. 4th",
+   "citations": 803,
+   "verified": 0.9888,
+   "lawsuit": 0.0
+  }
+ ]
+}

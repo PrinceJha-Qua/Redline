@@ -9,3 +9,5 @@ data/scratch/
 .DS_Store
 *.egg-info/
 data/opinions/local.sqlite*
+data/directory/
+data/sqlite-store.sqlite
