@@ -79,13 +79,14 @@ def _abbreviation(word):
 
 def _fold(text):
     """Drop accents and undo the commonest OCR swaps: "Muñiz" -> "muniz", "Cornejo" ~ "Camejo"."""
-    text = re.sub("[‐-―−]", "-", text)  # "Al–Moayad" typed with a dash is "Al-Moayad"
+    text = re.sub("[‐-―−]", "-", text).replace("fñ", "ffi")  # "Al–Moayad" typed with a dash is "Al-Moayad"
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return text.lower().replace("rn", "m").replace("ri", "n")  # "Cornejo"/"Camejo", "Marin"/"Mann"
 
 
 def name_tokens(text):
     text = re.sub(r"(?<=[A-Z])&(?=[A-Z]\b)", "", text or "")  # "PG&E" is "PGE", the initials of "Pacific Gas & Electric"
+    text = re.sub(r"(?<=\b[A-Z]\.) ?& ?(?=[A-Z]\.)", " ", text)  # "A. T. & S. F. Ry." is "ATSF Ry."
     text = re.sub(r"\b(?!v\b)([A-Za-z])\.(?:(?=[A-Za-z]\b)|\s(?=(?!v\b)[A-Za-z](?:\.|$)))", r"\1", text)  # "J.J." and "J. J." -> "JJ."
     words = re.findall(r"[a-z0-9]+", _fold(text).replace("'", "").replace("’", ""))
     return [w for w in words if w not in _STOP and not w.isdigit() and len(w) > 1]
@@ -217,7 +218,7 @@ def _syllables(word, party):
 
 
 # Bluebook abbreviations too short, or too unlike the word, to be matched letter by letter.
-_SHORT_FORMS = [(re.compile(r"\bR\. ?Rs?\."), "Railroad"), (re.compile(r"\bRys?\."), "Railway"), (re.compile(r"\bAm(?:\.|$)"), "American"),
+_SHORT_FORMS = [(re.compile(r"\bR\. ?Rs?\.|\bRR\b"), "Railroad"), (re.compile(r"\bEd\.?$"), "Education"), (re.compile(r"\bRys?\."), "Railway"), (re.compile(r"\bAm(?:\.|$)"), "American"),
                 (re.compile(r"\bAmtrak\b", re.I), "National Railroad Passenger"), (re.compile(r"\bFannie Mae\b", re.I), "Federal National Mortgage"),
                 (re.compile(r"\bFreddie Mac\b", re.I), "Federal Home Loan Mortgage"),
                 (re.compile(r"\bTr\."), "Trust"), (re.compile(r"^Ct\."), "Connecticut"), (re.compile(r"\bCt\b\.?"), "Court"), (re.compile(r"\bMfg\b\.?"), "Manufacturing"), (re.compile(r"\bS\.?[Ww]\."), "Southwest"), (re.compile(r"\bN\.?[Ww]\."), "Northwest"), (re.compile(r"\bGE\b"), "General Electric"),
@@ -407,7 +408,7 @@ _NO_COMMA = re.compile(r"\sv\.?\s+(?:[A-Z][\w'’&.\-]*,?\s+|(?:of|the|and|for|&
 
 # "United States v. Lee, No. 13-1976, 760 F.3d 692": the docket number is not part of the name.
 _DOCKET = re.compile(r",?\s*(?:\(?(?:Civ(?:il)?\.?|Crim(?:inal)?\.?|Case|Docket|Cause|C\.A\.)\s+(?:Action\s+|A\.\s*)?)?\bNos?\.\s*[\w:.\-–]*\d.*$")
-_EARLIER_CITE = re.compile(r",\s*\d+\s+[A-Z].*$|,\s*\d{1,2}\s+Cir\..*$")
+_EARLIER_CITE = re.compile(r",\s*\d+\s+[A-Z].*$|,\s*\d{1,2}(?:st|nd|rd|th|d)?\s+Cir\b.*$")
 
 
 def without_history(name):
@@ -418,6 +419,10 @@ def without_history(name):
 # "J.D. v. Azar, 925 F.3d 1291 Ashcroft v. Iqbal": nothing stands between one citation and the next name.
 # "Griffin v. Illinois, 351 U.S. 12, Edwards v. California": or only a comma does.
 _RUN_ON = re.compile(r"(?:^|,\s)\d+\s[A-Z][\w.' ]{0,20}?,?\s\d+(?:,\s[\d\-–]+)*,?\s(?=[A-Z](?:[^,;]|, (?:Inc|LLC|Ltd|L\.L\.C|N\.A|L\.P)\b)*\sv\.?\s)")
+
+
+# "State v. King, 213 Ariz. 632, 146 F.3d 1274", "Lemaster v. State, 2015 Ark. 167, 459 S.W.3d 1": the same case in the state's own reports
+OTHER_CITE = re.compile(r"(?<=[\w.)]),\s*\d{1,4}\s+[A-Z][A-Za-z.]{1,8}(?:\s?(?:[A-Z][a-z]{0,4}\.|\d[a-z]+))*\s*\d{1,5}(?:,\s*(?:at\s+)?\d+(?:[-–]\d+)?)*$")
 
 
 def _cited_name(text, cite, start, paragraph=0):
@@ -463,6 +468,8 @@ def _cited_name(text, cite, start, paragraph=0):
         kept.pop()  # a name does not start with "of" or "See"
     if not kept:
         return ""  # "Better Forest ry v. U.S. Dep't of Ag.": half a name proves nothing
+    if len(kept) > 1 and re.fullmatch(r"(?:Us|Follow|Cit|Apply|Quot|Discuss|Distinguish|Overrul|Interpret|Construe?)ing", kept[-1]):
+        kept.pop()  # "Using Harrison v. United States"
     raw = (" ".join(reversed(kept)) + _DOCKET.sub("", window[at:]))[-140:].strip(" ,.")
     return _strip_leading_junk(_strip_court_tail(raw)).lstrip("“‘[")
 
