@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 from ingest.courtlistener import REPORTERS
-from redline.citations import name_tokens, names_agree
+from redline.citations import is_caption, name_tokens, names_agree
 from redline.service import store as graph
 from redline.verify import common_words, coverage
 
@@ -31,7 +31,7 @@ def main(path):
     with gzip.open(path, "rt") as f:
         for line in f:
             rep, vol, page, name, *_, citing = line.rstrip("\n").split("\t")
-            if REPORTERS.get(rep) in proves and " v. " in name:
+            if REPORTERS.get(rep) in proves and (" v. " in name or is_caption(name)):
                 said[f"{REPORTERS[rep]}:{vol}"][int(page)][name].add(citing)
     kept = []
     for key in sorted(said):

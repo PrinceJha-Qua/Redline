@@ -571,9 +571,22 @@ def name_evidence(cited, name, title=""):
         if not best:
             silent.add(word)
     sides = [set(name_tokens(_spelled_out(x))) - _ROLES for x in re.split(r"\s+v\.?\s+", cited)]
-    if len(sides) == 2 and not re.search(r"\sv\.?\s", name) and any(side and side <= silent for side in sides):
+    if bits and len(sides) == 2 and not re.search(r"\sv\.?\s", name) and any(side and side <= silent for side in sides):
         bits -= 4  # one of the two parties is nowhere in the case
     return bits
+
+
+def _another_caption(cite, cases):
+    """Is this "In re" or "ex rel." name nowhere in the cases at the page, nor in their full titles? The data often names such a case
+    by its parties, but then its title still says whom it is about."""
+    name = cite["name"]
+    words = set(name_tokens(name or "")) - _ROLES - _ANYONE
+    if cite.get("short") or not name or not is_caption(name) or not any(len(w) >= 4 for w in words):
+        return False
+    # "In re Memorandum of Decision" is "In re Judicial Conduct & Disability": a matter with no parties can go by two names
+    if any(c["first_page"] == cite["page"] and is_caption(c["name"]) and not re.search(r"\sv\.?\s", c["name"]) for c in cases):
+        return False
+    return all(name_evidence(x, c["name"], c.get("title")) == 0 for x in {name, *_readings(cite)} if comparable(x) for c in cases)
 
 
 def _guessed(parties):
@@ -643,6 +656,11 @@ def _garbled(cited, name):
 def _doubt(store, cite, result):
     """What speaks for a citation whose page Redline has under another name, as (reason, code), or None."""
     case, readings = result.get("page_case"), [r for r in _readings(cite) if comparable(r)]
+    if cite["reporter"] == "A.D." and (cite.get("year") or 0) >= 1960:
+        # "In re Sol Salins, Inc., 37 A.D. 1699 (1978)" is in Agriculture Decisions
+        return (f"The first series of New York's Appellate Division Reports (A.D.) ended in 1955, and the brief gives {cite['year']}. \"A.D.\" can also "
+                "mean Agriculture Decisions, which Redline does not hold, or be a slip for A.D.2d or A.D.3d. Check this citation by hand.",
+                "other_reporter")
     if result.get("problem") not in ("wrong_name", "inside_other_case") or not case or not readings:
         return None
     where = _contested().get(f"{case['id'].rsplit(':', 1)[0]} {cite['page']}", ())
@@ -958,6 +976,8 @@ def _from_graph(store, cite, as_of=None):
         named = bool(elsewhere)
     # A page can belong to two cases: the last page of one opinion and the first of the next.
     agreeing = [c for c in at_page if names_agree(cite, _names(c))] if _readings(cite) else []
+    if not named and at_page and not agreeing and not volume["open_ended"] and _another_caption(cite, at_page):
+        named = True
     if raw_name and not named and at_page and not agreeing:
         case = (starts or at_page)[0]
         return _unverifiable(cite, f"Page {page} of {vol} {reporter} is in {_short(case)}. Redline cannot match "

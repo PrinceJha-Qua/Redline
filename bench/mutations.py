@@ -22,6 +22,8 @@ WORKERS = 1  # copies tested at once; one full test run needs up to 7 GB of memo
 MUTATIONS = [
     ("a volume whose page map disagrees with the courts is still used as proof", "redline/verify.py",
      'if not volume["complete"]:', "if False:"),
+    ("a volume whose cases are mixed up is trusted away from its stray pages", "redline/verify.py",
+     "and _misplaced(store, key, stray) <= MISPLACED)", ")"),
     ("a page courts cite as a case start, missing from the data, is called fabricated", "redline/verify.py",
      'if page in set(volume["cited_starts"] or []):', "if False:"),
     ("a page of short orders is called fabricated", "redline/verify.py",

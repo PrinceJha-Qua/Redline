@@ -104,3 +104,27 @@ def test_one_name_beside_the_united_states_is_compared_whole(monkeypatch):
     monkeypatch.setattr(verify, "_contested", lambda: {"US:413 300": ["halvorsen"]})
     assert one("United States v. Halvorsen, 413 U.S. 300 (1973)")["reason_code"] == "cited_by_courts"
     assert one("Halvorsen v. Brannigan, 413 U.S. 300 (1973)")["verdict"] == "FABRICATED"
+
+
+@pytest.mark.parametrize("cited, case, title, another", [
+    ("In re Zimkot Realty", "Vaca v. Sipes", "", True),
+    ("State ex rel. Wells v. Brannigan", "Vaca v. Sipes", "", True),
+    ("In re Zimkot Realty", "Vaca v. Sipes", "In the Matter of Zimkot Realty Corp., Debtor. Vaca v. Sipes", False),
+    ("In re Sipes", "Vaca v. Sipes", "", False),
+    ("In re J.R.S.", "Vaca v. Sipes", "", False),  # initials say too little
+    ("In re Memorandum of Decision", "In re Judicial Conduct & Disability", "", False),  # one matter, two names
+    ("Zimkot v. Brannigan", "Vaca v. Sipes", "", False),  # not a caption: compared the usual way
+])
+def test_a_caption_that_shares_nothing_with_the_case(cited, case, title, another):
+    cite = extract(f"{cited}, 386 U.S. 171 (1967)")[-1]
+    assert verify._another_caption(cite, [{"name": case, "title": title, "first_page": 171}]) is another
+
+
+def test_an_invented_caption_is_a_fake():
+    assert one("In re Zimkot Realty Corp., 386 U.S. 171 (1967)")["verdict"] == "FABRICATED"
+    assert one("In re Gault, 387 U.S. 1 (1967)")["verdict"] == "VERIFIED"
+
+
+def test_agriculture_decisions_are_not_new_york_cases():
+    cite = extract("In re Sol Salins, Inc., 37 A.D. 1699 (1978)")[-1]
+    assert verify._doubt(None, cite, {"problem": "series_not_in_print"})[1] == "other_reporter"
