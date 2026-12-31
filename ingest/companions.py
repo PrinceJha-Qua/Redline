@@ -24,6 +24,7 @@ _CASE = re.compile(r"(?:Nos?\.\s*[\dA-Z][^,;]{0,40}(?:,\s*(?:Misc\.|Original|Ori
 
 # Named in the opinion's heading or known by another name, not in a "Together with" footnote.
 ALSO = {
+    "US:46:504": ["Peirce v. New Hampshire", "Fletcher v. Rhode Island"],  # Thurlow v. Massachusetts, the License Cases
     "US:88:503": ["Kieley v. McGlynn"],                             # Case of Broderick's Will
     "US:244:12": ["North German Lloyd v. Guaranty Trust Co."],      # The Kronprinzessin Cecilie
     "US:400:112": ["Texas v. Mitchell", "United States v. Arizona", "United States v. Idaho"],  # Oregon v. Mitchell
