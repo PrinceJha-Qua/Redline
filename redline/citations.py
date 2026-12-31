@@ -422,7 +422,7 @@ _RUN_ON = re.compile(r"(?:^|,\s)\d+\s[A-Z][\w.' ]{0,20}?,?\s\d+(?:,\s[\d\-–]+)
 
 
 # "State v. King, 213 Ariz. 632, 146 F.3d 1274", "Lemaster v. State, 2015 Ark. 167, 459 S.W.3d 1": the same case in the state's own reports
-OTHER_CITE = re.compile(r"(?<=[\w.)]),\s*\d{1,4}\s+[A-Z][A-Za-z.]{1,8}(?:\s?(?:[A-Z][a-z]{0,4}\.|\d[a-z]+))*\s*\d{1,5}(?:,\s*(?:at\s+)?\d+(?:[-–]\d+)?)*$")
+OTHER_CITE = re.compile(r"(?<=[\w.)]),\s*\d{1,4}\s+[A-Z][A-Za-z.]{1,8}(?:\s?(?:[A-Z][a-z]{0,6}\.?|\d[a-z]+|\(\d[a-z]+\)))*,?\s*[DS]?\d{1,5}(?:,\s*(?:at\s+)?\d+(?:[-–]\d+)?)*$")
 
 
 def _cited_name(text, cite, start, paragraph=0):
@@ -607,6 +607,9 @@ _PAGE_HEADER = re.compile(r"\bPage:? \d|\bFiled:|\b\d\d/\d\d/\d{4}\b|\bStatement
                           r"\b(?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER),? \d{4}\b")
 
 
+_ONLY_PINS = re.compile(r"(?:\s*,\s*(?:at\s+)?\*?\d+(?:\s?[-–]\s?\d+)?(?:\s*(?:&\s*)?nn?\.\s?\d+(?:[-–]\d+)?)?){0,3}\s*,\s*")
+
+
 def extract(text):
     """Every case citation in `text`, in order: full citations and short forms that name a volume
     ("Fowler, 344 F.3d at 1211"). "Id." and "supra" are skipped: they carry no volume or page."""
@@ -688,6 +691,7 @@ def extract(text):
             "page": int(page) if page.isdigit() else None,
             "page_text": page,
             "pin": pin_page, **({"unprinted": True} if unprinted else {}), **({"header": True} if header else {}),
+            **({"cut": True} if not short and re.match(r"\.\d", after) else {}),  # "281 App. Div. 6.10": a scan broke the page number
             "year": year,
             "court": court,
             "name": name,
@@ -714,4 +718,13 @@ def extract(text):
         a, b = f["span"]
         f["span"] = [at[a], at[b - 1] + 1]
     found.sort(key=lambda c: c["span"][0])
+    chain = []
+    for f in [*found, None]:  # "388 U.S. 18, 87 S.Ct. 824, 17 L.Ed.2d 705 (1967)": one case, three citations
+        if chain and (f is None or f["short"] or not _ONLY_PINS.fullmatch(text[chain[-1]["span"][1]:f["span"][0]])):
+            for one in chain if len(chain) > 1 else ():
+                one["beside"] = [{k: x[k] for k in ("text", "volume", "reporter", "page", "page_text")} for x in chain if x is not one]
+                one["beside_year"] = chain[-1]["year"]
+            chain = []
+        if f and not f["short"]:
+            chain.append(f)
     return found

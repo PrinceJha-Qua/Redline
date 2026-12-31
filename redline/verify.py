@@ -626,12 +626,22 @@ def _contested():
 
 
 # "Co. v. Board of Ed.", cut from "Norton Realty &c. Co. v. Board of Ed.", or a sentence about another case
-_HALF_A_NAME = re.compile(r"^(?:Co|Inc|Corp|Ltd|LLC|L\.L\.C|Am)\b[.,]* |\bsupra\b|\bId\.?$|\d, (?:is|was|are|the)\b|[“”]|\b(?:In this case|held that)\b")
+_HALF_A_NAME = re.compile(r"^(?:Co|Inc|Corp|Ltd|LLC|L\.L\.C|Am)\b[.,]* |\bsupra\b|\bId\.?$|\d, (?:is|was|are|the)\b|[“”]|\b(?:In this case|held that)\b"
+                          # another citation, a page number or a footnote number inside the name: "Wever v. Lincoln Cty., 388 F.3d 601, 606 Crandell"
+                          r"|, ?\d+ [A-Z][\w.]*\.|, \d+(?: \w+)?$|\bNo\. ?\d|^\d{4} \d|^[^v]*[.,] \d{1,2} [A-Z][a-z]+ (?:.* )?v\. ")
 
 
 def name_lists_digest():
     """A fingerprint of the two lists of names, for the proof record: a verdict can depend on them."""
     return "".join(hashlib.sha256(p.read_bytes()).hexdigest() for p in (NAME_WORDS, CONTESTED) if p.exists())
+
+
+# How letters break up in a scan: "King" and "Klug", "Scally" and "Scatty", "Gracie" and "Grade" leave the same strokes
+_STROKES = str.maketrans({**dict.fromkeys("aceo", "o"), **dict.fromkeys("iltfjr1", "l"), **dict.fromkeys("nuh", "ll"), "m": "lll", "d": "ol", "b": "lo", "w": "vv"})
+
+
+def _same_strokes(a, b):
+    return len(a) >= 4 and len(b) >= 4 and a.translate(_STROKES) == b.translate(_STROKES)
 
 
 def _garbled(cited, name):
@@ -641,6 +651,11 @@ def _garbled(cited, name):
     if len(ours) != 2 or len(real) != 2:
         return False
     nation = [bool(re.fullmatch(r"unitedstates(ofamenca)?|us|usa", x)) for x in (*ours, *real)]
+    if all(a == b or _same_strokes(a, b) or nation[i] and nation[2 + i] for i, (a, b) in enumerate(zip(ours, real))) \
+            or any(a != b and len(a) >= 5 and _same_strokes(a, b) for a, b in zip(ours, real)):
+        return True
+    if ours[1] == real[1] and max(len(ours[0]), len(real[0])) <= 3:  # "D. R. v. State" for "D. P. v. State"
+        return True
     # "Boss v Boss" for "Ross v. Ross": the same slip on both sides
     if all(min(len(a), len(b)) >= 4 and abs(len(a) - len(b)) <= 1 and a[-2:] == b[-2:] and SequenceMatcher(None, a, b).ratio() >= 0.7
            for a, b in zip(ours, real)):
@@ -661,6 +676,12 @@ def _doubt(store, cite, result):
         return (f"The first series of New York's Appellate Division Reports (A.D.) ended in 1955, and the brief gives {cite['year']}. \"A.D.\" can also "
                 "mean Agriculture Decisions, which Redline does not hold, or be a slip for A.D.2d or A.D.3d. Check this citation by hand.",
                 "other_reporter")
+    if cite.get("cut") or str(cite.get("page_text") or "").startswith("0"):
+        return (f"The page number of {cite['text']} is cut off or misread where the brief's text was made, so Redline cannot tell which page is meant. "
+                "Check this citation by hand.", "page_unclear")
+    if result.get("problem") in ("wrong_name", "inside_other_case") and not cite["name"]:
+        return (f"Redline could not read a case name before {cite['text']}, so it cannot tell whether {_short(case) if case else 'the case there'} is "
+                "the one meant. Check this citation by hand.", "name_unclear")
     if result.get("problem") not in ("wrong_name", "inside_other_case") or not case or not readings:
         return None
     where = _contested().get(f"{case['id'].rsplit(':', 1)[0]} {cite['page']}", ())
@@ -679,11 +700,16 @@ def _doubt(store, cite, result):
     if result["problem"] != "wrong_name":
         return None
     sums = [set(re.findall(r"\d{2,}", x)) for x in (cite["name"], case["name"])]
-    if any(_garbled(x, case["name"]) for x in readings) or sums[0] and sums[0] & sums[1]:
+    key = case["id"].rsplit(":", 1)[0]
+    here = [c for c in store.query(at_page_query(store, key), {"key": key, "page": cite["page"]}) if c["first_page"] == cite["page"]] if store else []
+    if (read := next((c for c in [case, *here] if any(_garbled(x, c["name"]) for x in readings)), None)):
+        return (f"{cite['text']} is {_short(read)}. The brief calls it \"{cite['name']}\", which looks like a misprint of that name. Check that this "
+                "is the case you mean.", "name_differs")
+    if sums[0] and sums[0] & sums[1]:
         return (f"{cite['text']} is {_short(case)}. The brief calls it \"{cite['name']}\", which looks like a misprint of that name. Check that this "
                 "is the case you mean.", "name_differs")
     # The back of a volume of the U.S. Reports lists orders, many to a page: "Booker v. Mississippi, 469 U.S. 873"
-    if cite["reporter"] == "U.S." and case["first_page"] == case["last_page"] and cite["page"] > 800:
+    if cite["reporter"] == "U.S." and case["last_page"] - case["first_page"] <= 5 and cite["page"] > 800:
         return (f"Page {cite['page']} of {cite['volume']} U.S. lists short orders in many cases; Redline knows only {_short(case)} there. Check this "
                 "citation by hand.", "name_differs")
     return None
@@ -710,6 +736,7 @@ def _mistyped(store, cite):
     """The real case the brief most likely means, when the citation is one slip away from it: "Celotex Corp. v. Catrett, 417 U.S. 317"
     is at 477 U.S. 317. None when no case fits, or more than one does."""
     name = cite["name"]
+    year = cite.get("year") or cite.get("beside_year")
     if cite.get("short") or not name or not (" v. " in f" {name} " or " v " in name or is_caption(name)) or not cite["page"]:
         return None
     from .agent import same_parties
@@ -728,10 +755,21 @@ def _mistyped(store, cite):
             bits = max((name_evidence(x, c["name"], c.get("title"), same=None) or 0) for x in {name, *_readings(cite)})
             if _letters(name) == _letters(c["name"]) and set(name_tokens(name)) - _ROLES - set(_name_words()):
                 bits += 5  # letter for letter, with a word too rare for the list: "Blockburger v. United States"
-            gap = abs(cite["year"] - c["year"]) if cite.get("year") and c.get("year") else None
+            gap = abs(year - c["year"]) if year and c.get("year") else None
             if bits + (0 if gap is None else 5 if gap <= 1 else -6) >= SLIP:
                 found[c["id"]] = c
     return next(iter(found.values())) if len(found) == 1 else None
+
+
+def _proved_beside(store, cite):
+    """The case, when a parallel citation proves it: "Illinois v. Allen, 397 U.S. 387, 90 S. Ct. 1057" has the wrong page of the U.S. Reports
+    and the right one of the Supreme Court Reporter."""
+    for other in cite.get("beside", ()) if cite["name"] else ():
+        one = {**cite, **other, "pin": None}
+        found = _from_graph(store, one, None)
+        if found["verdict"] == "VERIFIED" and found["case"] and (name_evidence(cite["name"], found["case"]["name"]) or 0) >= ENOUGH:
+            return found["case"], other["text"]
+    return None
 
 
 def _strip(name):
@@ -757,11 +795,16 @@ def verify(store, cite, as_of=None):
         return result
     result = _from_directory(store, cite, result, as_of) or result
     if result["verdict"] == "FABRICATED" or result["verdict"] == "UNVERIFIABLE" and result.get("reason_code") in _MAYBE_A_SLIP:
+        there, beside = result.get("page_case"), None
         meant = _mistyped(store, cite)
         if meant:
-            there = result.get("page_case")
+            why = f"but {_short(meant)}, is one digit or series away. Correct the citation."
+        elif beside := _proved_beside(store, cite):
+            meant, other = beside
+            why = f"but the citation beside it, {other}, is {_short(meant)}. The case is real. Correct the citation."
+        if meant:
             result = _unverifiable(cite, f"This looks like a typing slip. {cite['text']} is {'in ' + _short(there) if there else 'not where Redline has this case'}, "
-                                         f"but {_short(meant)}, is one digit or series away. Correct the citation.", reason_code="mistyped")
+                                         + why, reason_code="mistyped")
             result["correction"] = {k: meant[k] for k in ("id", "name", "cite", "court", "year")}
             result["evidence"]["nodes"] = [_evidence_case(meant, "actual")]
     return result
