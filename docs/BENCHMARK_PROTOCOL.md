@@ -196,3 +196,9 @@ A missed mark is published as missed.
 - **2026-12-31, during the fifth run:** the benchmark (not Redline) got two more shortcuts, because the new search for a slip took most of the time.
   It asks the quicker of that search's two questions first, and it keeps the answers of functions that depend on their words alone. On 740 fakes
   the whole answers were identical with and without them, and one search in 50 is still done the engine's own way; a difference stops the job.
+- **2026-12-31, 15% into the fifth run:** main got the fixes for the fourth run's mistakes (`b807f30`, pull request 35), so the fifth run was started
+  again on it, with the same seed, to measure the version people use. Nothing seen in the first 15% (12 accusations and one correction left
+  to read) had been passed to the people who made the fixes.
+- **2026-12-31:** Track 4 on opinions since 2020 was asked again on `66f8026` (pull request 36), which adds overrulings read from about a third of the
+  opinions since 2019 and from Congress's table. The opinions of this test are one in twenty, kept back from that reading. Same questions, same
+  opinions: from the Supreme Court 21 of 24 (was 20), from other courts 125 of 216 (was 94). None that was reported before is missing now.

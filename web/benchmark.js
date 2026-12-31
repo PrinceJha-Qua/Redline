@@ -142,7 +142,7 @@
     if (o) {
       const a = o["U.S. Reports"].outright, b = o["everything else"].outright;
       $("over-h").textContent = `Overruled cases: it knows ${num(a.says_overruled.k)} of ${num(a.cases)} from the Supreme Court, and ${pct(b.says_overruled.k, b.cases, 0)} from everyone else.`;
-      $("over-p").textContent = `We searched court opinions since 2020 for cases they describe as overruled or abrogated, then asked Redline about each. It reads overrulings from the courts’ own words in opinions up to 2018, so it misses many that were overruled since.`;
+      $("over-p").textContent = `We searched court opinions since 2020 for cases they describe as overruled or abrogated, then asked Redline about each. It reads overrulings from the courts’ own words in opinions up to 2018 and in about a third of those since, never in the ones used for this test. So it still misses many.`;
       $("over-b").innerHTML = head("knows", "misses") + [["Supreme Court cases", a], ["Cases of every other court", b]].map(([l, r]) =>
         bar(l, [["g", r.says_overruled.k, "reported as overruled"], ["v", r.cases - r.says_overruled.k, "not reported"]], r.cases, [pct(r.says_overruled.k, r.cases, 0), pct(r.cases - r.says_overruled.k, r.cases, 0)], `${num(r.cases)} cases`)).join("");
       $("over-n").textContent = o.note || "";
