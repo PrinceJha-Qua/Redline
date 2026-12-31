@@ -6,8 +6,8 @@
 .bm-key > div { display: grid; grid-template-columns: 178px 92px minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding: 11px 0; border-bottom: 2px solid var(--line); }
 .bm-key dt { font-weight: 700; } .bm-key dd { margin: 0; font: 700 24px/1 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .bm-key dd.w { font: 400 14px/1.4 var(--sans); letter-spacing: 0; color: var(--muted); }
-i.f, i.u, i.v { display: inline-block; width: 13px; height: 13px; margin-right: 8px; border: 2px solid var(--line); border-radius: 3px; vertical-align: -1px; }
-i.f { background: var(--red); } i.u { background: var(--amber); } i.v { background: var(--ink); }
+i.f, i.u, i.v, i.c { display: inline-block; width: 13px; height: 13px; margin-right: 8px; border: 2px solid var(--line); border-radius: 3px; vertical-align: -1px; }
+i.f { background: var(--red); } i.u { background: var(--amber); } i.v { background: var(--ink); } i.c { background: var(--blue); }
 .bm-field { margin: 0; padding: 14px 14px 10px; box-shadow: var(--sh-lg); }
 .bm-field canvas { display: block; width: 100%; aspect-ratio: 1; }
 .bm-field figcaption { padding-top: 10px; font-size: 13.5px; color: var(--muted); min-height: 52px; }
@@ -73,3 +73,4 @@ i.f { background: var(--red); } i.u { background: var(--amber); } i.v { backgrou
 #fil-b { display: grid; gap: 14px; }
 .judged.wide .jrow { grid-template-columns: 124px minmax(0, 1fr); } .judged.wide .jrow b { white-space: nowrap; }
 @media (max-width: 700px) { .judged.wide .jrow { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+.fixed-only[hidden] { display: none; }

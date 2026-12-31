@@ -13,7 +13,7 @@ sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).parents[1])]
 import pool  # noqa: E402
 from report import RESULTS  # noqa: E402
 
-RUN, EACH = os.getenv("BENCH_RUN", "fourth-run"), 14
+RUN, EACH = os.getenv("BENCH_RUN", "fifth-run"), 14
 NAMES = {"wrong_page": "Real case, page of another case", "wrong_volume": "Real case, wrong volume", "digit_typo": "One digit of the page changed",
          "swapped_name": "Real citation, another real case's name", "invented_name": "Real citation, made-up name",
          "invented_case": "Made-up name on a random page", "phantom_series": "A reporter series never printed"}
@@ -52,7 +52,7 @@ def run(name):
     if not r:
         return None
     a, b = r["track1"], r["track2"]
-    short = lambda x: [x["n"], x["proved"]["k"], x["sent_for_checking"]["k"], x["passed_as_real"]["k"]]
+    short = lambda x: [x["n"], x["proved"]["k"], x["sent_for_checking"]["k"], x["passed_as_real"]["k"], *([x["corrected"]["k"], x["wrongly_corrected"]["k"]] if "corrected" in x else [])]
     return {"engine": r["engine"], "seed": r["seed"], "volumes": a["volumes"], "opinions": a["opinions"], "citations": a["citations"],
             "different": a["different_citations"], "verified": a["verified"]["k"], "checking": a["sent_for_checking"]["k"], "accused": a["called_fabricated"]["k"],
             "proving": a["to_proving_reporters"], "judged": a["accusations"], "errors": a["redline_errors"], "errors_harsh": a["redline_errors_with_misspelled_names"],
@@ -100,7 +100,7 @@ def main():
         m = quotes["page_moved"]
         quotes["note"] = (f"The quotations that did not match were not read one by one here. Some are real misquotes, some are changes the court marked, and some are scanning faults. "
                           f"Of the moved page numbers, {m['ON_PAGE'] / sum(m.values()):.1%} were wrongly accepted, and the rest of the misses were left unchecked, with the reason given.")
-    out = {"runs": [r for r in map(run, ("first-run", "second-run", "third-run", "fourth-run")) if r], "quotes": quotes, "overruled": over, "filings": filings(), "modern": modern(), "slips": slips(),
+    out = {"runs": [r for r in map(run, ("first-run", "second-run", "third-run", "fourth-run", "fifth-run")) if r], "quotes": quotes, "overruled": over, "filings": filings(), "modern": modern(), "slips": slips(),
            "examples": [[NAMES[k], r["rows"]] for k, r in pool.results("examples")]}
     path = pool.ROOT / "web" / "data" / "benchmark.json"
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")

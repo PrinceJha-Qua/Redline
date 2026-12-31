@@ -226,7 +226,7 @@ def haiku_section(w):
 
 def million_section(w):
     """bench/million/: the rules are in docs/BENCHMARK_PROTOCOL.md, and were published before the first run."""
-    runs = [(label, load(f"million-{name}")) for name, label in (("first-run", "First run"), ("second-run", "Second run, fresh citations"), ("third-run", "Third run, fresh again"), ("fourth-run", "Fourth run, fresh again")) if (RES / f"million-{name}.json").exists()]
+    runs = [(label, load(f"million-{name}")) for name, label in (("first-run", "First run"), ("second-run", "Second run, fresh citations"), ("third-run", "Third run, fresh again"), ("fourth-run", "Fourth run, fresh again"), ("fifth-run", "Fifth run, fresh again")) if (RES / f"million-{name}.json").exists()]
     if not runs:
         return
     last = runs[-1][1]
@@ -247,12 +247,14 @@ def million_section(w):
             ("...sent for checking", [f"{100 * t['to_proving_reporters']['sent_for_checking'] / t['to_proving_reporters']['n']:.1f}%" for t in t1], ""),
             ("Fakes planted", [f"{t['n']:,}" for t in t2], ""),
             ("**Proved fake**", [share(t["proved"]) for t in t2], "80%: " + met(t2[-1]["proved"]["rate"] > .8)),
+            ("Slip repaired: Redline gives the right citation", [share(t["corrected"]) if "corrected" in t else "" for t in t2], ""),
+            ("...a suggestion of another case", [share(t["wrongly_corrected"]) if "corrected" in t else "" for t in t2], ""),
             ("Sent for checking", [share(t["sent_for_checking"]) for t in t2], ""),
             ("**Passed as real**", [share(t["passed_as_real"]) for t in t2], "below 2%: " + met(t2[-1]["passed_as_real"]["rate"] < .02))):
         w(f"| {label} | " + " | ".join(cells) + f" | {mark} |")
-    w("\n| Fakes of the last run | Proved | Sent for checking | Passed as real |\n|---|---:|---:|---:|")
+    w("\n| Fakes of the last run | Proved | Repaired | Sent for checking | Passed as real |\n|---|---:|---:|---:|---:|")
     for k, r in last["track2"]["by_kind"].items():
-        w(f"| {k.replace('_', ' ').capitalize()} | {share(r['proved'])} | {share(r['sent_for_checking'])} | {share(r['passed_as_real'])} |")
+        w(f"| {k.replace('_', ' ').capitalize()} | {share(r['proved'])} | {share(r['corrected']) if 'corrected' in r else ''} | {share(r['sent_for_checking'])} | {share(r['passed_as_real'])} |")
     w("")
     if (RES / "million-modern.json").exists():
         t = load("million-modern")["track1"]

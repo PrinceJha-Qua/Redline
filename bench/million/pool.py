@@ -12,6 +12,7 @@ import multiprocessing as mp
 import os
 import queue
 import random
+import re
 import sys
 import threading
 import time
@@ -49,8 +50,6 @@ def _quick_syllables():
     """The engine's `citations._syllables` builds a regular expression for every run of words in a party, half the running
     time. The expression can only match when the first letters of the run are all in the word and it starts with the first,
     so other runs are skipped. One call in 50 is also answered by the engine's own function; a difference stops the job."""
-    import re
-
     from redline import citations
     own = getattr(citations, "_syllables", None)
     if own is None:
@@ -118,6 +117,7 @@ def _worker(path, jobs, done, fn, out):
     _quick_syllables()
     _quick_slips()
     _remember_words()
+    re._MAXCACHE = re._MAXCACHE2 = 100_000  # Python keeps 512 compiled patterns; eyecite builds more than that and compiles them again
     eyecite.helpers.get_court_by_paren = functools.lru_cache(maxsize=None)(eyecite.helpers.get_court_by_paren)
     store = Remembering(path)
     while (job := jobs.get()) is not None:

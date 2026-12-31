@@ -28,26 +28,27 @@
       figures.map((f, i) => `<span class="n${i ? " p" : ""}">${f}</span>`).join("") + "</div>";
   }
   const head = (a, b) => `<div class="br h" aria-hidden="true"><span class="l"></span><span class="trk"></span><span class="n">${a}</span><span class="n">${b}</span></div>`;
-  const fakeRow = ([label, n, f, u, v], note) => bar(label, [["f", f, "proved fake"], ["u", u, "sent for checking"], ["v", v, "passed as real"]], n, [pct(f, n), pct(v, n)], note);
+  // n, proved, sent for checking, passed, and since the fifth run: corrected ("the case is at..."), and corrected to a wrong place
+  const fakeRow = ([label, n, f, u, v, c = 0, w = 0], note) => bar(label, [["f", f, "proved fake"], ["c", c, "slips repaired with the right citation"], ["u", u + w, "sent for checking"], ["v", v, "passed as real"]].filter((p) => p[0] !== "c" || c), n, [pct(f + c, n), pct(v, n)], note);
 
   function field(run) {
-    const c = $("field"), [n, f, u, v] = run.fakes, side = 100, all = side * side;
-    const cells = new Uint8Array(all), nv = Math.round(all * v / n), nu = Math.round(all * u / n);
+    const c = $("field"), [n, f, u0, v, fixed = 0, w = 0] = run.fakes, u = u0 + w, side = 100, all = side * side;
+    const cells = new Uint8Array(all), nv = Math.round(all * v / n), nu = Math.round(all * u / n), nc = Math.round(all * fixed / n);
     // the misses and the doubtful ones fall anywhere: a fixed shuffle, the same for every visitor
     const order = Array.from({ length: all }, (_, i) => i);
     let s = 7;
     for (let i = all - 1; i > 0; i--) { s = (s * 1103515245 + 12345) % 2147483648; const j = s % (i + 1); [order[i], order[j]] = [order[j], order[i]]; }
-    for (let i = 0; i < nv + nu; i++) cells[order[i]] = i < nv ? 2 : 1;
+    for (let i = 0; i < nv + nu + nc; i++) cells[order[i]] = i < nv ? 2 : i < nv + nu ? 1 : 3;
     const each = num(n / all);
-    $("field-cap").textContent = `10,000 squares, each one ${each} fakes: ${num(all - nv - nu)} proved fake, ${num(nu)} sent for checking, ${num(nv)} passed as real.`;
+    $("field-cap").textContent = `10,000 squares, each one ${each} fakes: ${num(all - nv - nu - nc)} proved fake, ${nc ? `${num(nc)} repaired, ` : ""}${num(nu)} sent for checking, ${num(nv)} passed as real.`;
     c.setAttribute("aria-label", $("field-cap").textContent);
     function draw() {
       const w = c.clientWidth, r = Math.min(2, devicePixelRatio || 1), css = getComputedStyle(document.documentElement);
       if (!w) return;
       c.width = c.height = Math.round(w * r);
       const g = c.getContext("2d"), step = c.width / side, gap = Math.max(1, step * .2);
-      const ink = ["--red", "--amber", "--ink"].map((k) => css.getPropertyValue(k).trim());
-      for (let k = 0; k < 3; k++) {
+      const ink = ["--red", "--amber", "--ink", "--blue"].map((k) => css.getPropertyValue(k).trim());
+      for (let k = 0; k < 4; k++) {
         g.fillStyle = ink[k];
         const grow = k === 2 ? gap * .5 : 0;
         for (let i = 0; i < all; i++) if (cells[i] === k) g.fillRect((i % side) * step - grow / 2, Math.floor(i / side) * step - grow / 2, step - gap + grow, step - gap + grow);
@@ -58,14 +59,15 @@
   }
 
   function page(d) {
-    const run = d.runs[d.runs.length - 1], [n, f, u, v] = run.fakes, P = run.proving, E = run.errors;
-    const fill = { fakes: num(n), stopped: pct(f + u, n), proved: pct(f, n), checking: pct(u, n), "real-checking": pct(P.sent_for_checking, P.n), passed: pct(v, n, 2) };
+    const run = d.runs[d.runs.length - 1], [n, f, u0, v, fixed = 0, w = 0] = run.fakes, u = u0 + w, P = run.proving, E = run.errors;
+    const fill = { fakes: num(n), stopped: pct(f + u + fixed, n), fixed: pct(fixed, n), proved: pct(f, n), checking: pct(u, n), "real-checking": pct(P.sent_for_checking, P.n), passed: pct(v, n, 2) };
     document.querySelectorAll("[data-n]").forEach((e) => { e.textContent = fill[e.dataset.n]; });
+    document.querySelectorAll(".fixed-only").forEach((e) => { e.hidden = !fixed; });
     field(run);
 
     const marks = [
       [v / n < .02, "Fakes passed as real", "below 2%", pct(v, n, 2)],
-      [f / n > .8, "Fakes proved fake", "above 80%", pct(f, n)],
+      [f / n > .8, "Fakes proved fake", "above 80%", pct(f, n), fixed ? `Another ${pct(fixed, n)} were answered with the right citation instead, together ${pct(f + fixed, n)}. The mark was set before that answer existed, so it does not count here.` : ""],
       [E.rate < 1e-4, "Real citations wrongly called fake", "below 1 in 10,000", oneIn(E.k, E.n),
         E.rate < 1e-4 && E.ci95_by_opinion[1] >= 1e-4 ? `A narrow pass: at 95% confidence, 1 in ${num(1 / E.ci95_by_opinion[1])} to 1 in ${num(1 / E.ci95_by_opinion[0])}.` : ""]];
     const met = marks.filter((m) => m[0]).length;
@@ -73,12 +75,13 @@
     $("marks-rows").innerHTML = marks.map(([ok, what, mark, got, note]) =>
       `<div class="mk ${ok ? "met" : "missed"}"><span class="chip">${ok ? "✓ Met" : "✕ Missed"}</span><b>${what}</b><span class="m">Mark: ${mark}${note ? `. ${note}` : ""}</span><span class="r">${got}</span></div>`).join("");
 
-    $("kinds").innerHTML = head("proved", "passed") + run.kinds.slice().sort((a, b) => b[2] - a[2]).map((k) => fakeRow(k)).join("");
-    $("reps").innerHTML = head("proved", "passed") + run.reporters.slice().sort((a, b) => b[2] - a[2]).map((k) => fakeRow(k)).join("");
+    const caught = fixed ? "caught" : "proved";
+    $("kinds").innerHTML = head(caught, "passed") + run.kinds.slice().sort((a, b) => b[2] + (b[5] || 0) - a[2] - (a[5] || 0)).map((k) => fakeRow(k)).join("");
+    $("reps").innerHTML = head(caught, "passed") + run.reporters.slice().sort((a, b) => b[2] + (b[5] || 0) - a[2] - (a[5] || 0)).map((k) => fakeRow(k)).join("");
     const causes = { volume_not_trusted: "the volume’s page records have a gap or a clash somewhere", shared_page: "several cases share the page", name_differs: "part of the name fits by chance",
       after_last: "the page is after the last case Redline holds in the volume", short_name: "the name is one short or common word", gap_in_map: "the page is in a gap of the records" };
     const why = Object.entries(run.why).filter(([k]) => causes[k]).sort((a, b) => b[1] - a[1]).slice(0, 4);
-    $("why").innerHTML = `Why the rest were sent for checking and not proved: ${why.map(([k, n]) => `${causes[k]} (<b>${pct(n, u, 0)}</b>)`).join(", ")}. In each case Redline has a doubt, and it does not accuse on a doubt.`;
+    $("why").innerHTML = `Why the rest were sent for checking and not proved: ${why.map(([k, n]) => `${causes[k]} (<b>${pct(n, u, 0)}</b>)`).join(", ")}. In each case Redline has a doubt, and it does not accuse on a doubt.${w ? ` In ${pct(w, n, 2)} of all fakes it suggested a citation that is not the one the fake was made from.` : ""}`;
 
     let kind = 0, at = d.examples.map(() => 0);
     const said = { F: ["v-fab", "Proved fake"], U: ["s-cau", "Sent for checking"], V: ["v-ok", "Passed as real: a miss"], N: ["v-ok", "Not noticed: a miss"] };
@@ -119,9 +122,9 @@
     if (d.runs.length > 1) {
       const rows = [["Real citations judges wrote", (r) => num(r.citations)], ["Fakes planted", (r) => num(r.fakes[0])],
         ["Real citations sent for checking", (r) => pct(r.proving.sent_for_checking, r.proving.n)],
-        ["Fakes proved", (r) => pct(r.fakes[1], r.fakes[0])], ["Fakes sent for checking", (r) => pct(r.fakes[2], r.fakes[0])], ["Fakes passed as real", (r) => pct(r.fakes[3], r.fakes[0], 2)],
+        ["Fakes proved", (r) => pct(r.fakes[1], r.fakes[0])], ...(fixed ? [["Slips repaired with the right citation", (r) => r.fakes[4] ? pct(r.fakes[4], r.fakes[0]) : "–"]] : []), ["Fakes sent for checking", (r) => pct(r.fakes[2] + (r.fakes[5] || 0), r.fakes[0])], ["Fakes passed as real", (r) => pct(r.fakes[3], r.fakes[0], 2)],
         ["Real citations wrongly called fake", (r) => `${oneIn(r.errors.k, r.errors.n)}<small>${num(r.errors.k)} of ${num(r.errors.n)}</small>`]];
-      $("runs-t").innerHTML = `<thead><tr><th></th>${d.runs.map((_, i) => `<th>${["First", "Second", "Third", "Fourth"][i]} run<small>${["before any fix", "after the first fixes", "after the second fixes", "after the third fixes"][i]}</small></th>`).join("")}</tr></thead><tbody>` +
+      $("runs-t").innerHTML = `<thead><tr><th></th>${d.runs.map((_, i) => `<th>${["First", "Second", "Third", "Fourth", "Fifth"][i]} run<small>${["before any fix", "after the first fixes", "after the second fixes", "after the third fixes", "after the fourth fixes"][i]}</small></th>`).join("")}</tr></thead><tbody>` +
         rows.map(([l, g]) => `<tr><th scope="row">${l}</th>${d.runs.map((r) => `<td>${g(r)}</td>`).join("")}</tr>`).join("") + "</tbody>";
     } else $("runs").hidden = true;
 
