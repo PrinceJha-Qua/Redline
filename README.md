@@ -15,7 +15,7 @@
 ![store](https://img.shields.io/badge/store-one%20SQLite%20file-0f7c6b)
 ![cases](https://img.shields.io/badge/cases-6%2C708%2C407-c0392b)
 ![benchmark](https://img.shields.io/badge/planted%20fakes%20stopped-99.6%25%20of%201%2C155%2C000-2e7d32)
-![tests](https://img.shields.io/badge/tests-990-555)
+![tests](https://img.shields.io/badge/tests-991-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
 **[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales](docs/STORE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Proof records](docs/RECORD.md)** · **[Certificates](docs/CERTIFICATE.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)**
@@ -78,7 +78,7 @@ On top of the verdicts:
 - **Verification certificates:** a proof record with a statement to sign and attach, tied to the exact file and data version, with an optional independent timestamp ([how](docs/CERTIFICATE.md)).
 - **Table of authorities:** built from the brief, or checked against it: cases left out, wrong pages, entries never cited, and cases that do not exist. A Word brief comes back with its citations marked and the table in it ([how](docs/TOA.md)).
 - **Repairs:** the real case with the cited name, chosen by the court the brief names when several share it.
-- **Overruled cases from every court:** 16,397 cases, nearly all with the sentence in which a court says so.
+- **Overruled cases from every court:** 16,430 cases, nearly all with the sentence in which a court says so.
 - **Good law as of a filing date:** a 2023 brief citing *Chevron* cited good law.
 - **What if:** overrule a case hypothetically, see who relied on it, then roll it back.
 - **`find_authority`:** real cases for a proposition, in the words of the courts that cited them.
@@ -336,7 +336,7 @@ web/              index.html (landing) · app.html (checker) · rules.html (cour
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · false_alarms_modern.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
                   crosscheck_raw.py · mutations.py · brief_sweep.py · relate_repro/ · results/
-tests/            990 tests: verdicts, guards, status, agent tools, markup, privacy, store, API
+tests/            991 tests: verdicts, guards, status, agent tools, markup, privacy, store, API
 docs/             RECORD · WORD · TOA · STORE · SCALING_RELATE (history) · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST · COURT_RULES
 data/             redline-us.sqlite.xz (committed store) · modern/ (page maps since 2020) · reporters_all.json · pagemap_audit.json · overrulings.json · companions.json · court_rules/ (AI rules and the source texts)
 scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh · check_court_rules.py (have the orders changed?)
@@ -365,7 +365,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 - **Coverage runs into 2026 but is not even.** The Caselaw Access Project covers every case to about 2019. After that Redline uses CourtListener, which has nearly all federal appeals cases, most of F. Supp. 3d, and a thinner share of state cases. 87% to 97% of real citations to the newer federal volumes verify; a case Redline does not have is "unverifiable", never fake.
 - **Some newer cases are known only from the courts that cite them:** at least 3 separate lawsuits in 2 courts citing the same name at the same page. Those answers say so, and Redline does not hold the opinion.
 - **Not every reporter proves fakes.** In the volumes from 2020 on, 8 do: U.S., F.3d, F.4th, F. Supp. 3d, So. 3d, S.W.3d, Cal. 5th and Cal. App. 5th ([the test](docs/BENCHMARK.md)). In the older volumes of the all-cases store, F. Supp. 2d, A.D., A.D.2d, A.D.3d, S.W.2d and Ga. App. do too. The rest verify and status-check only.
-- **Good law is what courts have written down.** Redline knows 16,397 cases, from every court, that a later opinion calls overruled, abrogated or disapproved (2,813 outright, 12,081 in part or on other grounds, 1,503 disapproved), and shows the court's sentence. It read every opinion published up to about 2019 and about 81% of the later ones, so it can miss a recent overruling (in a test it knew 188 of 221), and it misses one that no opinion it read mentions. Reversals on appeal are not tracked. "Caution" still follows only the 142 overruled Supreme Court decisions. ([How it is read](docs/DATA.md#overrulings-from-every-court))
+- **Good law is what courts have written down.** Redline knows 16,430 cases, from every court, that a later opinion calls overruled, abrogated or disapproved (2,821 outright, 12,097 in part or on other grounds, 1,512 disapproved), and shows the court's sentence. It read every opinion published up to about 2019 and the later ones in CourtListener's public file, so it can miss a recent overruling (in a test it knew 194 of 230), and it misses one that no opinion it read mentions. Reversals on appeal are not tracked. "Caution" still follows only the 142 overruled Supreme Court decisions. ([How it is read](docs/DATA.md#overrulings-from-every-court))
 - **The court rule finder is not a complete list.** It holds 61 rules, 59 read at the source on December 27, 2026. Nothing on file does not mean no rule ([what is missing](docs/COURT_RULES.md)).
 - **Redline checks that a citation exists and what it stands on,** not whether the case says what the brief claims.
 
