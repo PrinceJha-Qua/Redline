@@ -515,6 +515,24 @@ def _telling_word_missing(readings, name, title):
     return seen
 
 
+def _bare(name):
+    return re.sub(r"\b(?:Matter|Interest|Estate) of\b", "", _strip(name))
+
+
+def _fits_initials(cited, names):
+    """"In re A.S." can be "In re Andrew S.", "In re A. S. (Anonymous)" or "Department of Human Services v. A. S.", but not "Gutman v. Besharov"."""
+    wanted = _letters(re.sub(r"\b(?:[Cc]hild(?:ren)?|[Mm]inors?|[Aa]nonymous|an?|and|the)\b", "", _bare(cited)))
+    if not wanted:
+        return True
+    for name in filter(None, names):
+        for party in re.split(r"[,;()]|\s(?:v\.?|and|&)\s|\s(?:in re|matter of|interest of|estate of)\s", _bare(name), flags=re.I):
+            words = [w for w in (_letters(x) for x in re.split(r"[^\w'’]+|_", party)) if w]
+            end = words[-len(wanted):]
+            if words[-1:] == [wanted] or "".join(w[0] for w in end) == wanted and (len(end[-1]) == 1 or len(wanted) > 1 and is_caption(name)):
+                return True
+    return False
+
+
 def _thin(cite, result):
     """A match that rests on "In re", "Ex parte" or one everyday word is no match."""
     case = result["case"]
@@ -536,6 +554,8 @@ def _thin(cite, result):
     known = [b for b in known if b is not None]
     if not known and case["name"] and " v. " in cited and comparable(cited) and not comparable(case["name"]):
         return True  # "Galloway v. Sorensen Ins. Co." for "In re A. S.": nothing in the name can be compared
+    if is_caption(cited) and _letters(_bare(cited)) and not comparable(_bare(cited)) and comparable(case["name"]):
+        return not _fits_initials(cited, (case["name"], result.get("title")))
     if known and ENOUGH <= max(known) < IN_TITLE and not any(_printed_in(x, result.get("title")) for x in {cited, *_readings(cite)}):
         # "In re Exide Technologies" shares one word with the full title of Medtronic Navigation, Inc. v. Brainlab
         return max((b for x in {cited, *_readings(cite)} if (b := name_evidence(x, case["name"])) is not None), default=ENOUGH) < ENOUGH
