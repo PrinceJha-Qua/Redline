@@ -37,7 +37,9 @@ The newest and largest test, with [the rules](BENCHMARK_PROTOCOL.md) and three p
 
 **Quotations.** 24,093 compared with the case they credit, 93.33% match. One word changed: 98.47% of 53,386 caught. Page number moved: 82.79% of 5,298 caught.
 
-**The same fakes in three styles.** Proved fake or answered with the right citation, and missed (passed as real, or not read as a citation): Bluebook 93.65%, 2; California 58.49%, 106; New York 77.91%, 2,877 of 18,480.
+**The same fakes in three styles.** Proved fake or answered with the right citation, and missed (passed as real, or not read as a citation): Bluebook 93.34%, 10; California 93.34%, 8; New York 92.23%, 10 of 18,480.
+
+**The same fakes in three styles.** The first time, before the fixes, with other fakes: Proved fake or answered with the right citation, and missed (passed as real, or not read as a citation): Bluebook 93.65%, 2; California 58.49%, 106; New York 77.91%, 2,877 of 18,480.
 
 **Overruled cases**, as courts themselves describe them. Reported by Redline: 21 of 24 Supreme Court cases and 125 of 216 from every other court. No warning is not a promise that a case is good law.
 
@@ -162,11 +164,11 @@ Each fix came from reading a false alarm:
 
 **An independent implementation.** `bench/crosscheck.py` reads the store's tables whole into plain Python (362,922 cases, 987,792 citations) and recomputes the two answers every verdict rests on. Which case owns a page: 551,521 lookups (every case's first and last page, and 40 random pages per volume), 0 disagreements with the SQL in `redline/verify.py`. What a case stands on: 19,493 cases citing an overruled case, 0 disagreements with `redline/status.py`.
 
-**Would the tests notice?** `bench/mutations.py` breaks one safeguard at a time in a copy of the code and runs the test suite: 31 of 31 mutations are caught.
+**Would the tests notice?** `bench/mutations.py` breaks one safeguard at a time in a copy of the code and runs the test suite: 33 of 33 mutations are caught.
 
 | Safeguard removed | Caught by |
 |---|---|
-| a volume whose page map disagrees with the courts is still used as proof | `test_try_proves_unset_keeps_product_behavior` |
+| a volume whose page map disagrees with the courts is still used as proof | `test_a_stray_page_casts_doubt_on_its_case_and_not_on_the_volume[Halvorsen` |
 | a volume whose cases are mixed up is trusted away from its stray pages | `test_no_fake_is_proved_beside_a_stray_page` |
 | a page courts cite as a case start, missing from the data, is called fabricated | `test_a_page_courts_cite_as_a_start_proves_nothing` |
 | a page of short orders is called fabricated | `test_cases_the_scans_lack_are_verified_and_prove_no_fake[Wyman` |
@@ -187,16 +189,18 @@ Each fix came from reading a false alarm:
 | one shared word in a long title verifies a wrong name | `test_a_chance_word_is_no_match[In` |
 | a case decided together is matched on one party | `test_a_case_decided_together_needs_both_parties` |
 | the case name before "(In re Garran)" is not read | `test_both_names_of_a_case_are_read[See` |
-| a ship's name that fits no case is verified | `test_a_ship_is_a_name` |
+| a ship's name that fits no case is verified | `test_the_court_of_a_california_citation_is_no_party` |
 | a page number of the brief is used as a page of the reporter | `test_a_page_header_or_page_number_is_no_proof_of_a_fake[THE` |
 | a misprint in Redline's copy of an opinion is held against the brief | `test_other_courts_show_that_the_copy_is_misprinted` |
 | a right second citation is "corrected" where Redline only lacks its page | `test_the_citation_beside_it_proves_the_case` |
 | a party of bare letters fits every name with those initials | `test_a_party_shortened_to_letters[Smith` |
 | a name whose telling word is nowhere in the case is verified | `test_a_shortened_word_is_the_telling_word` |
-| the name before "(9th Cir. 1993) 985 F.2d 360" is not read | `test_names_before_a_parenthesis_are_read[Kale` |
+| the name before "(9th Cir. 1993) 985 F.2d 360" is not read | `test_the_court_of_a_california_citation_is_no_party` |
 | words of the opinion on appeal are held against the first opinion | `test_words_may_be_from_the_opinion_on_appeal` |
 | words that other courts quote from the case are called missing | `test_words_other_courts_quote_are_not_called_missing` |
 | a footnote in the middle of a quotation is held against the brief | `test_a_footnote_in_the_middle_of_a_quotation` |
+| a name misprinted on both sides is called fabricated | `test_a_misprint_or_a_judge_is_no_fake[Hass` |
+| in the California style, the court is taken for a party | `test_the_court_of_a_california_citation_is_no_party` |
 
 ## 6. Does Redline change what a model files?
 

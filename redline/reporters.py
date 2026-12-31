@@ -53,6 +53,23 @@ def _editions():
     return out
 
 
+@lru_cache(maxsize=1)
+def unpunctuated():
+    """(a pattern for the reporters as New York courts write them, without periods: "61 Ga App 278", "57 So 3d 1246"; spelling -> reporter).
+    Only those of two words or more that eyecite does not know, and that can mean one reporter only."""
+    known, out = set(), {}
+    for entries in reporters_db.REPORTERS.values():
+        for e in entries:
+            known.update(e["editions"], e.get("variations") or ())
+    for name in {ed for slot in _index().values() for ed, _, _ in slot["editions"].values() if "." in ed}:
+        plain = " ".join(name.replace(".", " ").replace("'", "").split())
+        plain = re.sub(r"\b([A-Z]) (?=[A-Z]\b)", r"\1", plain)  # "N J Super" is "NJ Super"
+        if " " in plain and plain not in known and re.fullmatch(r"[A-Z][A-Za-z0-9 ]+", plain):
+            out.setdefault(plain, set()).add(name)
+    out = {plain: names.pop() for plain, names in out.items() if len(names) == 1}
+    return re.compile(rf"(?<=\d )(?:{'|'.join(sorted(out, key=len, reverse=True))}) (?=(?:at )?\d)"), out
+
+
 def series_dates(reporter):
     """(first year, last year or None) for a known series, else None."""
     hit = _editions().get(_norm(reporter))

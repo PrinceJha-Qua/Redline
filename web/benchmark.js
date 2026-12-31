@@ -130,11 +130,11 @@
 
     const T = d.styles;
     if (T) {
-      const [, C, Y] = T.rows, n = C[1];
-      $("sty-h").textContent = "California and New York write citations their own way. Redline reads them less well.";
-      $("sty-p").textContent = `Every run above writes its fakes the Bluebook way. Here ${num(n)} new fakes are each asked three times, once in each style, so any difference is the style’s.`;
+      const caught = T.rows.map((r) => (r[2] + r[5]) / r[1]), W = T.before, missed = Math.max(...T.rows.map((r) => r[4] / r[1]));
+      $("sty-h").textContent = `California and New York write citations their own way. Redline catches ${pct(Math.min(...caught), 1, 0)} or more in every style.`;
+      $("sty-p").textContent = `Every run above writes its fakes the Bluebook way. Here ${num(T.rows[0][1])} new fakes are each asked three times, once in each style, so any difference is the style’s.`;
       $("sty-b").innerHTML = head("caught", "missed") + T.rows.map((r) => fakeRow(r.slice(0, 7), r[7])).join("");
-      $("sty-n").textContent = `In New York style, ${pct(Y[8], n)} were not read as citations at all, because Redline did not know “Ga App” and “So 3d” without periods. They count as missed. In California style it often did not use the name, so it left ${pct(C[3], n)} for a person to check. We found this by building this test, and it is next to be fixed.`;
+      $("sty-n").textContent = `At most ${pct(missed, 1, 2)} are missed in any style.` + (W ? ` The first time we asked, with other fakes, it caught ${pct(W.california[0], 1)} in California style and ${pct(W.new_york[0], 1)} in New York style, and did not even notice ${pct(W.new_york[1], 1)} of the New York ones, because it did not know “Ga App” and “So 3d” without periods.` : "");
     } else $("styles").hidden = true;
 
     const q = d.quotes;

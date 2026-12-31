@@ -146,3 +146,22 @@ def test_a_short_form_follows_the_slip_of_the_full_citation():
     full, short, other = service.check_text("Celotex Corp. v. Catrett, 417 U.S. 317 (1986). See Celotex, 417 U.S. at 323. But see Halloway, 417 U.S. at 324.")["citations"]
     assert [x["reason_code"] for x in (full, short)] == ["mistyped"] * 2 and short["correction"]["cite"] == "477 U.S. 317"
     assert other.get("reason_code") != "mistyped"
+
+
+@pytest.mark.parametrize("ours, theirs, other", [
+    ("Tex. App.", "Mo. Ct. App.", True), ("Ga. Ct. App.", "Ga.", False), ("N.C. Ct. App.", "N.D.", True), ("N.Y. App. Div.", "N.Y.", False),
+    ("N.D. Ill.", "Ill. App. Ct.", False), ("S.D. Ohio", "N.D. Ohio", False), ("W. Va.", "Va.", True), ("9th Cir.", "Tex.", False), ("", "Tex.", False)])
+def test_a_case_of_another_state_is_a_poor_suggestion(ours, theirs, other):
+    assert verify._other_state(ours, theirs) is other
+
+
+def test_a_matter_is_not_every_suit_with_that_name(monkeypatch):
+    # "In re Hoffman" was answered with Hoffman v. Board of Zoning, one digit away
+    def store(title):
+        case = {"id": "US:387:18", "name": "Hoffenbacher v. Board of Zoning", "title": title, "first_page": 18, "last_page": 20, "year": 1967, "court": "U.S."}
+        return type("S", (), {"query": lambda self, q, p=None: [dict(case)] if p == {"key": "US:387", "page": 18} else [], "meta": {"common_words": []}})()
+    monkeypatch.setattr(verify, "reporter_prefixes", lambda s: {"U.S.": "US"})
+    from redline.citations import extract
+    cite = extract("In re Hoffenbacher, 386 U.S. 18 (1967).")[0]
+    assert verify._mistyped(store("Hoffenbacher v. Board of Zoning"), cite) is None
+    assert verify._mistyped(store("In the Matter of Hoffenbacher, Petitioner, v. Board of Zoning"), cite)["id"] == "US:387:18"
