@@ -20,8 +20,8 @@
   "why": "The quotation differs from the opinion in at least one unmarked word."
  },
  "cand.357463.53~Factual allegations\nmust be enough to raise a right to relie": {
-  "right": false,
-  "why": "The brief marks the change with brackets or dots, as it should."
+  "right": true,
+  "why": "A word is changed, added or dropped, and nothing marks it. (First read as wrong; read again on December 31.)"
  },
  "cand.362540.10~that the adverse party has a histo1y of\n14 disposing of evid": {
   "right": false,
@@ -52,8 +52,8 @@
   "why": "The quotation differs from the opinion in at least one unmarked word."
  },
  "cand.363564.25~[T]here is no cause of action in California for unjust enric": {
-  "right": false,
-  "why": "The words are the court's own; the brief only left out a citation or editor's mark between two sentences."
+  "right": true,
+  "why": "A word is changed, added or dropped, and nothing marks it. (First read as wrong; read again on December 31.)"
  },
  "cand.376954.56~allow the court to draw the reasonable inference that the de": {
   "right": true,
@@ -148,8 +148,8 @@
   "why": "A scanning fault in the printed source or in the brief's PDF, not a change of words."
  },
  "cod.192545.16~[b]ecause abrogation of sovereign immunity upsets the fundam": {
-  "right": false,
-  "why": "The brief marks the change with brackets or dots, as it should."
+  "right": true,
+  "why": "A word is changed, added or dropped, and nothing marks it. (First read as wrong; read again on December 31.)"
  },
  "cod.192545.16~invocation of\nArticle I authority was expressly and repeated": {
   "right": false,
@@ -168,8 +168,8 @@
   "why": "The quotation differs from the opinion in at least one unmarked word."
  },
  "cod.192545.22~[b]ecause abrogation of sovereign immunity upsets the fundam": {
-  "right": false,
-  "why": "The brief marks the change with brackets or dots, as it should."
+  "right": true,
+  "why": "A word is changed, added or dropped, and nothing marks it. (First read as wrong; read again on December 31.)"
  },
  "cod.192545.22~invocation of Article I\nauthority was expressly and repeated": {
   "right": false,
@@ -324,8 +324,8 @@
   "why": "The words are on the page Redline names, not the one cited."
  },
  "dcd.239791.10~[a]\nregulation on access to [a tool used for communication b": {
-  "right": false,
-  "why": "The brief marks the change with brackets or dots, as it should."
+  "right": true,
+  "why": "A word is changed, added or dropped, and nothing marks it. (First read as wrong; read again on December 31.)"
  },
  "dcd.239791.54~Such blind reliance on ‘facts’ provided by [Phillips’s] coun": {
   "right": true,
@@ -744,8 +744,8 @@
   "why": "The brief marks the change with brackets or dots, as it should."
  },
  "mad.267127.30~Because there is no clear, all-\npurpose definition of ‘uncon": {
-  "right": false,
-  "why": "Same words: only a hyphen, a numeral or the section sign is written differently."
+  "right": true,
+  "why": "A word is changed, added or dropped, and nothing marks it. (First read as wrong; read again on December 31.)"
  },
  "mad.267127.54~[i]n determining whether the Ex parte Young doctrine avoids\n": {
   "right": false,

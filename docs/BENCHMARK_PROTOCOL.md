@@ -171,3 +171,19 @@ A missed mark is published as missed.
   runs. The **fourth run** (seed `20270101`) leaves out every volume of those runs and the 373 tuned volumes, and its fakes are new.
   The rules and the marks do not change. Watched most closely: wrong accusations of real citations in volumes that used to be
   distrusted, and of "In re" names.
+- **2026-12-31, 649 of 1,688 jobs into the fourth run:** the machine ran out of memory while the new SQLite lookup file was being built beside it. The
+  run goes on from there with that file and engine `89470cc`, which has the same rules as `18ebbaf` (the difference is only where the
+  answers are kept). One job in 50 of those already finished is done again with the file; any difference stops the run.
+- **2026-12-31, overruled cases again:** Redline now reads overrulings from every opinion of the Caselaw Access Project, so Track 4 is repeated on
+  opinions it has not read: the held-out opinions since 2020 (`overruled.py find-since-2020`). The first result is kept in
+  `bench/results/million-overruled-before.json`. To see whether a warning can be trusted, 60 cases that Redline called overruled in the
+  first half of the fourth run were drawn at random. 26 were short citations to a later page and could not be looked up alone. The other 34 all
+  have a court's sentence or the official table behind them.
+- **2026-12-31:** six quotation flags on real filings, first read as Redline's mistakes, were read again after the people fixing Redline
+  questioned them. In all six the brief changes, adds or drops a word without marking it, so the flags are right: 228 of 305, not 222.
+- **2026-12-31, before the fifth run:** the first mistakes of the fourth run were fixed in pull request 29. The run measures `104b52a`, main on that day, which reads the cases from one SQLite file. A first start on `f6b67e9` stopped after 5 jobs, because the check hung on long words in capital letters (fixed in `54af7f9`); its results were thrown away unread. For the same reason the fourth run lacks 2 of its 1,688 volumes (ark 319 and so3d 140). The **fifth run** (seed `20270102`) leaves out
+  every volume of the four runs before it. That version has a new answer: when the case cited is real and one digit or series away, or the citation
+  beside it proves it, Redline now says "typing slip" and gives the right citation, instead of "fabricated". So the report gets a line of its own, "corrected":
+  a fake made from a real case, where the correction is the very citation it was made from. A correction to any other case, or of an invented or
+  swapped name, is counted as a mistake ("wrongly corrected"). The mark of 80% stays on "proved fake" alone, as it was set; the two together
+  are reported beside it. Corrections of real citations are judged like accusations.

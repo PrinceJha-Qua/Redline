@@ -8,36 +8,36 @@ Redline's promise is narrow: when it says **fabricated**, the citation cannot be
 
 The newest and largest test, with [the rules](BENCHMARK_PROTOCOL.md) and three pass marks published before it ran. The sections below it are older and smaller, and most of them were tuned on: their zeros say that every error found was fixed, not that none is left. This is the test of what is left.
 
-| | First run | Second run, fresh citations | Third run, fresh again | Mark |
-|---|---:|---:|---:|---:|
-| Engine | `b4e5412` | `c780698` | `f7bf493` |  |
-| Real citations judges wrote | 1,724,655 | 1,645,619 | 1,699,473 |  |
-| ...to reporters where Redline proves fakes | 655,111 | 645,938 | 638,743 |  |
-| **...of those, wrongly called fake** | 235 of 655,111 (1 in 2,788) | 136 of 645,938 (1 in 4,750) | 61 of 638,743 (1 in 10,471) | 1 in 10,000: met |
-| ...counting garbled names as errors too | 391 of 655,111 (1 in 1,675) | 244 of 645,938 (1 in 2,647) | 116 of 638,743 (1 in 5,506) |  |
-| ...sent for checking | 4.8% | 4.3% | 4.9% |  |
-| Fakes planted | 1,155,000 | 1,155,000 | 1,155,000 |  |
-| **Proved fake** | 78.29% | 78.07% | 77.81% | 80%: missed |
-| Sent for checking | 20.33% | 20.51% | 21.80% |  |
-| **Passed as real** | 1.38% | 1.42% | 0.39% | below 2%: met |
+| | First run | Second run, fresh citations | Third run, fresh again | Fourth run, fresh again | Mark |
+|---|---:|---:|---:|---:|---:|
+| Engine | `b4e5412` | `c780698` | `f7bf493` | `89470cc` |  |
+| Real citations judges wrote | 1,724,655 | 1,645,619 | 1,699,473 | 1,649,388 |  |
+| ...to reporters where Redline proves fakes | 655,111 | 645,938 | 638,743 | 636,650 |  |
+| **...of those, wrongly called fake** | 235 of 655,111 (1 in 2,788) | 136 of 645,938 (1 in 4,750) | 61 of 638,743 (1 in 10,471) | 60 of 636,650 (1 in 10,611) | 1 in 10,000: met |
+| ...counting garbled names as errors too | 391 of 655,111 (1 in 1,675) | 244 of 645,938 (1 in 2,647) | 116 of 638,743 (1 in 5,506) | 78 of 636,650 (1 in 8,162) |  |
+| ...sent for checking | 4.8% | 4.3% | 4.9% | 5.3% |  |
+| Fakes planted | 1,155,000 | 1,155,000 | 1,155,000 | 1,155,000 |  |
+| **Proved fake** | 78.29% | 78.07% | 77.81% | 90.74% | 80%: met |
+| Sent for checking | 20.33% | 20.51% | 21.80% | 9.13% |  |
+| **Passed as real** | 1.38% | 1.42% | 0.39% | 0.12% | below 2%: met |
 
 | Fakes of the last run | Proved | Sent for checking | Passed as real |
 |---|---:|---:|---:|
-| Wrong page | 74.00% | 25.38% | 0.62% |
-| Wrong volume | 70.50% | 29.13% | 0.38% |
-| Digit typo | 65.40% | 34.25% | 0.35% |
-| Swapped name | 75.40% | 23.67% | 0.93% |
-| Invented name | 81.87% | 17.82% | 0.31% |
-| Invented case | 77.68% | 22.16% | 0.15% |
-| Phantom series | 99.81% | 0.19% | 0.00% |
+| Wrong page | 90.86% | 8.92% | 0.21% |
+| Wrong volume | 85.94% | 13.94% | 0.12% |
+| Digit typo | 80.24% | 19.63% | 0.13% |
+| Swapped name | 92.97% | 6.65% | 0.38% |
+| Invented name | 95.90% | 4.09% | 0.00% |
+| Invented case | 89.48% | 10.52% | 0.00% |
+| Phantom series | 99.82% | 0.18% | 0.00% |
 
 **Opinions since 2020** that nothing in Redline was built from: 66,304 opinions, 1,514,460 citations. Wrongly called fake: 168 of 747,524 (1 in 4,450).
 
 **Quotations.** 46,034 compared with the case they credit, 92.37% match. One word changed: 98.46% of 97,187 caught. Page number moved: 80.54% of 9,636 caught.
 
-**Overruled cases**, as courts themselves describe them. Reported by Redline: 11 of 25 Supreme Court cases and 0 of 109 from every other court. No warning is not a promise that a case is good law.
+**Overruled cases**, as courts themselves describe them. Reported by Redline: 20 of 24 Supreme Court cases and 94 of 216 from every other court. No warning is not a promise that a case is good law.
 
-**Real filings.** 158 briefs and motions from 81 federal cases, drawn at random, 10,532 citations. Every flag was read: 222 of 305 were right (9 of 11 on citations, 41 of 44 on page numbers, 172 of 250 on quotations).
+**Real filings.** 158 briefs and motions from 81 federal cases, drawn at random, 10,532 citations. Every flag was read: 228 of 305 were right (9 of 11 on citations, 41 of 44 on page numbers, 178 of 250 on quotations).
 
 ## 1. Real citations: how often does Redline cry wolf?
 

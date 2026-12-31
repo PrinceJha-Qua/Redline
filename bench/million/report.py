@@ -118,12 +118,15 @@ def track1(name):
             pairs_all.append((wrong + j.get("name", 0), n_prove))
             tot["opinions"] += 1
     v = collections.Counter(r["verdict"] for r in rows)
+    slips = pool.SCRATCH / f"{name}-slips.jsonl"
+    slips = collections.Counter(json.loads(line)["verdict"] for line in open(slips)) if slips.exists() else {}
     wrong, harsh, n = v["redline"] + v["read"], v["redline"] + v["read"] + v["name"], tot["prove:n"]
     for r in rows:
         by_rep[r["reporter"]]["judged:" + r["verdict"]] += 1
     return {"volumes": vols, "opinions": tot["opinions"], "citations": tot["n"], "different_citations": len(distinct), "shortcut_answers_checked": audited,
             "verified": rate(tot["V"], tot["n"]), "sent_for_checking": rate(tot["U"], tot["n"]), "called_fabricated": rate(tot["F"], tot["n"]),
             "to_proving_reporters": {"n": n, "verified": tot["prove:V"], "sent_for_checking": tot["prove:U"], "called_fabricated": tot["prove:F"]},
+            **({"corrections_of_real_citations": dict(slips)} if slips else {}),  # "a typing slip; the case is at ...": right, wrong, or not settled (read)
             "accusations": dict(v), "accusation_rules": dict(collections.Counter(f"{r['verdict']}: {r['rule']}" for r in rows).most_common()),
             "redline_errors": {**rate(wrong, n), "ci95_by_opinion": by_opinion(pairs)},
             "redline_errors_with_misspelled_names": {**rate(harsh, n), "ci95_by_opinion": by_opinion(pairs_all)},
@@ -139,7 +142,9 @@ def track2(name):
             continue
         slug, kind, _ = job.split("~")
         audited += res.get("audited", 0)
-        for _t, v, why, _r, warned in res["rows"]:
+        for _t, v, why, _r, warned, *slip in res["rows"]:
+            if slip and slip[0]:  # since the fifth run: "a real case, mistyped", with the right citation (1) or a wrong one (-1)
+                v, why = ("C" if slip[0] == 1 else "W"), "mistyped"
             for c in (kinds[kind], cells[f"{slug} {kind}"]) + ((reps[slug],) if kind in planted.FAKES else ()):
                 c[v] += 1
                 c["n"] += 1
@@ -148,7 +153,8 @@ def track2(name):
                 whys[why] += 1
 
     def row(c):
-        return {"n": c["n"], "proved": rate(c["F"], c["n"]), "sent_for_checking": rate(c["U"], c["n"]), "passed_as_real": rate(c["V"] + c["N"], c["n"])}
+        return {"n": c["n"], "proved": rate(c["F"], c["n"]), "sent_for_checking": rate(c["U"], c["n"]), "passed_as_real": rate(c["V"] + c["N"], c["n"]),
+                **({"corrected": rate(c["C"], c["n"]), "wrongly_corrected": rate(c["W"], c["n"])} if c["C"] + c["W"] else {})}
     fakes = [kinds[k] for k in planted.FAKES if kinds[k]["n"]]
     total = sum(fakes, collections.Counter())
     cell = [cells[k] for k in cells if k.split()[1] in planted.FAKES]

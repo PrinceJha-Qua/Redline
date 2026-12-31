@@ -2,8 +2,8 @@
 
     python bench/million/planted.py         # run, about 9 minutes at a time; run again to go on
 """
-import json
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -16,6 +16,7 @@ SEED, PER_KIND, CONTROLS, PARTS = 20261229, 15000, 5000, 12
 FAKES = ("wrong_page", "wrong_volume", "digit_typo", "swapped_name", "invented_name", "invented_case", "phantom_series")
 CONTROL = ("real", "wrong_year")
 _cache, _seed = {}, SEED
+squash = lambda s: re.sub(r"[\s.]", "", s).lower()
 
 
 def made_up(rng):
@@ -23,7 +24,7 @@ def made_up(rng):
 
 
 def one(kind, slug, rep, vols, allc, rng):
-    """One citation of this kind, or None when the draw did not give a usable one."""
+    """One citation of this kind and the place of the real case it was made from, or None when the draw did not give a usable one."""
     v, c = rng.choice(allc)
     first, _, name, year, court = c
     vol, page = v, first
@@ -45,12 +46,12 @@ def one(kind, slug, rep, vols, allc, rng):
         name = made_up(rng)
         page = rng.randint(1, max(x[1] for x in vols[v]))
     elif kind == "phantom_series":
-        return syn.cite(name, vol, syn.NEVER_PRINTED[slug], page, court, year)
+        return syn.cite(name, vol, syn.NEVER_PRINTED[slug], page, court, year), f"{v} {rep} {first}"
     elif kind == "wrong_year":
         year += rng.choice((-1, 1)) * rng.randint(3, 8)
     if kind in FAKES and (vol not in vols or page < 1 or not syn.is_fake(vols, vol, page, name)):
         return None
-    return syn.cite(name, vol, rep, page, court, year)
+    return syn.cite(name, vol, rep, page, court, year), f"{v} {rep} {first}" if kind not in ("swapped_name", "invented_name", "invented_case") else ""
 
 
 def job(store, name):
@@ -69,11 +70,13 @@ def job(store, name):
         if t := one(kind, slug, rep, vols, allc, rng):
             texts.append(t)
     rows = []
-    for t in sorted(texts, key=lambda t: t.split(", ")[-1]):  # by volume, so its page map is asked for once
+    for t, true in sorted(texts, key=lambda x: x[0].split(", ")[-1]):  # by volume, so its page map is asked for once
         cites = check(store, t)["citations"]
         r = cites[0] if cites else {"verdict": "NOT_FOUND", "reason": "", "warnings": []}
         rows.append([t, r["verdict"][0], why(r), r["reason"][:240] if r["verdict"] != "FABRICATED" else "",
-                     int(any("Cited as" in w for w in r.get("warnings") or []))])
+                     int(any("Cited as" in w for w in r.get("warnings") or [])),
+                     # 1: Redline says it is a slip and names the case it was made from; -1: it names another case; 0: it names none
+                     0 if not r.get("correction") else 1 if true and squash(r["correction"]["cite"]) == squash(true) else -1])
     return {"n": len(rows), "job": name, "tries": tries, "rows": rows}
 
 

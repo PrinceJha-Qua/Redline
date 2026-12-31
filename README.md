@@ -93,8 +93,8 @@ On top of the verdicts:
 | Measure | Result | Source |
 |---|---|---|
 | Real sanctioned filings caught before filing | **83 of 285** US filings (101 citations proved fake) | `bench/results/replay_all.json`, `/replay` |
-| Fake citations planted by rule, right answer certain | Of **1,155,000**: **77.8%** proved fake, 21.8% sent for checking, **0.4% passed as real** | `bench/results/million-third-run.json`, `/benchmark` |
-| Real citations wrongly called fake, in 93,320 opinions from volumes nobody had tuned on | **61 of 638,743** (1 in 10,471; range at 95% confidence 1 in 8,200 to 1 in 13,900). The mark set beforehand was 1 in 10,000, so it is met, narrowly | same file |
+| Fake citations planted by rule, right answer certain | Of **1,155,000**: **90.7%** proved fake, 9.1% sent for checking, **0.1% passed as real** | `bench/results/million-fourth-run.json`, `/benchmark` |
+| Real citations wrongly called fake, in 94,432 opinions from volumes nobody had tuned on | **60 of 636,650** (1 in 10,611; range at 95% confidence 1 in 8,300 to 1 in 13,800). The mark set beforehand was 1 in 10,000, so it is met, narrowly | same file |
 | The same on 66,304 opinions since 2020 | **168 of 747,524** (1 in 4,450), while finding 1,364 citations that are wrong in the opinions themselves | `bench/results/million-modern.json` |
 | Citations to never-printed reporter series (LePhantomCite, Princeton 2026) | **129 of 129** caught | `docs/BENCHMARK.md` |
 | Claude Haiku asked to check the same 390 LePhantomCite excerpts | Haiku accused **8** real citations (confirmed real in the court records); Redline **0** | `bench/results/phantom_llm-haiku-eval.json` |
@@ -349,7 +349,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 | Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 5 passed |
 | Mutation testing | each of 26 safeguards removed in turn must fail the tests | `python bench/mutations.py` | 26 of 26 caught |
 | False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870, after fixing every error it found; fresh volumes are the million benchmark below |
-| Million benchmark | rules published first, fresh volumes, every accusation judged against the raw records | `python bench/million/run.py --seed N` | 1 error in 10,471 real citations; 99.6% of 1,155,000 fakes stopped |
+| Million benchmark | rules published first, fresh volumes, every accusation judged against the raw records | `python bench/million/run.py --seed N` | 1 error in 10,611 real citations; 99.9% of 1,155,000 fakes stopped |
 | False alarms, 2020 to now | the same, on the volumes added from CourtListener, with opinions kept out of the data | `python bench/false_alarms_modern.py` | 0 in 35,370 |
 | Sanctions replay | citations courts found fabricated, checked as if before filing | `python bench/wild.py replay` | 83 of 285 filings |
 | Raw cross-check | independent code rebuilds every case and caution edge from raw CAP data | `python bench/crosscheck_raw.py` | 0 differences |

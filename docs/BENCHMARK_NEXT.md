@@ -1,24 +1,24 @@
 # What would raise the scores, in order
 
-Every line comes from a miss or a mistake counted in [the benchmark](BENCHMARK.md#the-million-benchmark). The gain is the most the
-fix could bring, not a promise. The next run, on fresh volumes, decides.
+Every line comes from a miss or a mistake counted in [the benchmark](BENCHMARK.md#the-million-benchmark), in its fourth run. The gain is the
+most the fix could bring, not a promise. The next run, on fresh volumes, decides.
 
 | | Fix | What it costs today | Most it could bring |
 |---|---|---|---|
-| 1 | **Repair the volumes Redline does not trust.** A gap or a clash in one page record holds back the whole volume. S.W.2d, A.D. and U.S. Reports are worst. | 147,095 fakes sent for checking and not proved, more than half of all that were. | Proved fake from 78% to at most 91%. This alone can pass the 80% mark, the only one still missed. |
-| 2 | **Know overruled cases from every court.** Read them from the courts' own sentences ("overruled by..."), and keep the sentence as proof. | 0 of 109 overruled cases outside the Supreme Court are reported, and 11 of 25 from it. A lawyer is told "no overruling found" for a dead case. | Built and merged in PR 25. Not yet measured here on a fresh sample. |
-| 3 | **Prove a fake whose name has only one short or common word.** Redline does not accuse on a name such as "Smith" alone. | 40,377 fakes sent for checking. | Up to 3 points more proved, but it risks wrong accusations, so it needs its own test first. |
-| 4 | **Prove a fake where one party fits by chance.** The stricter name check now sends these to a person instead of passing them. | 16,693 fakes sent for checking, and 1,134 real citations (0.18%). | About 1 point. |
-| 5 | **Read an official cite printed before the regional one.** "State v. King, 213 Ariz. 632, 146 F.3d 1274" is read as one long name. | 11 of the 61 wrong accusations left. | 1 in 10,471 becomes about 1 in 12,800. |
-| 6 | **Tie a quotation to its real source.** A quoted rule or a later case is compared with the case cited beside it. | 16 of the 78 wrong flags on quotations in real filings. | About 7 points of right flags. |
-| 7 | **Hold the official summaries of Supreme Court cases.** Briefs quote them as if they were the opinion. | 4 wrong flags in 305. | Small, and easy. |
-
-Fixes 1 and 2 matter most: the first is the largest number, the second is the mistake that could hurt a client.
+| 1 | **Name the right case for a one-digit slip** instead of only accusing. Built, and measured first in the fifth run. | One digit changed is the fake proved least often: 80.2%. | A lawyer who mistyped gets the repair, not the word "fabricated". |
+| 2 | **Repair the volumes Redline still does not trust.** A.D., S.W.2d and U.S. Reports are the worst. | 22,904 fakes sent for checking. | 2 points more proved. |
+| 3 | **Say which of several cases on one page is meant.** Many short orders share a page. | 20,093 fakes sent for checking. | At most 1.7 points. Most of these should stay with a person. |
+| 4 | **Prove a fake where one party fits by chance.** | 19,916 fakes sent for checking. | At most 1.7 points. |
+| 5 | **Know the last page of a volume.** A page past the last case is only "not found" today. | 17,341 fakes sent for checking. | At most 1.5 points. |
+| 6 | **Know more overruled cases from outside the Supreme Court.** | 94 of 216 that courts describe as overruled outright since 2020 are reported. From the Supreme Court it is 20 of 24. | The mistake that hurts a client most. |
+| 7 | **Forgive a name that the scanner garbled** ("Hohn" printed as "Holm") at the right page. | 18 of the 78 accusations against real cases. | 1 in 8,162, the stricter count, becomes about 1 in 10,600. |
 
 ## Done, and what it brought
 
-| Fix | Before (second run) | After (third run, fresh volumes and fakes) |
+| Fix | Before | After, on fresh volumes and fakes |
 |---|---|---|
-| Check both parties of a name | 1.42% of fakes passed as real | 0.39% |
-| Read the last wrong accusations away | 1 in 4,750 real citations wrongly called fake | 1 in 10,471 |
-| The price | 4.3% of real citations sent for checking | 4.9%. The stricter name check is 0.15 points of it; the rest is mostly the luck of the volumes drawn |
+| Check both parties of a name (third run) | 1.42% of fakes passed as real | 0.39%, then 0.12% in the fourth run |
+| Read the wrong accusations away (third run) | 1 in 4,750 real citations wrongly called fake | 1 in 10,471, and 1 in 10,611 in the fourth run |
+| Repair the volumes held back by one bad page record (fourth run) | 77.8% of fakes proved | 90.7% |
+| Read overrulings from the courts' own sentences | 11 of 25 from the Supreme Court, 0 of 109 from other courts | 20 of 24, and 94 of 216, in opinions since 2020 |
+| The price | 4.3% of real citations sent for checking | 5.3% |

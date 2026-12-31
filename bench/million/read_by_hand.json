@@ -2014,5 +2014,589 @@
  "nw2d~918~0501-19~382 U.S. 382": {
   "verdict": "text",
   "evidence": "wrong as printed; the citation is printed twice, one copy cut short"
+ },
+ "ad2d~10~0982-06~194 App. Div. 195": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "ad2d~113~0952-01~89 AD2d 936": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "ad2d~114~1015-01~96 AD2d 765": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "ad2d~124~0576-01~121 AD2d 492": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "ad2d~164~0366-01~58 AD2d 945": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 58 A.D.2d 956"
+ },
+ "ad2d~2~0941-02~346 U. S. 587": {
+  "verdict": "redline",
+  "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or in a list of orders, or Redline misread the text"
+ },
+ "ad2d~240~0955-01~228 AD2d 582": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 235 A.D.2d 582"
+ },
+ "ad2d~240~1007-01~197 AD2d 156": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 234 A.D.2d 156"
+ },
+ "ad2d~254~0746-02~247 AD2d 467": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 247 A.D.2d 824"
+ },
+ "ad2d~262~0867-01~256 AD2d 692": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 256 A.D.2d 716"
+ },
+ "ad2d~281~0751-01~271 AD2d 767": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 271 A.D.2d 756"
+ },
+ "ad2d~73~0431-01~219 US 489": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 219 U.S. 498"
+ },
+ "ad2d~98~0656-01~90 AD2d 659": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "ad3d~131~0822-01~63 AD3d 493": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "ad3d~131~0939-01~63 AD3d 493": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "ad3d~131~1189-01~282 AD2d 659": {
+  "verdict": "name",
+  "evidence": "the place is right and the name is garbled: \"Motion\" is Mollon"
+ },
+ "ad3d~136~0470-02~63 AD3d 493": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "ad3d~69~0955-01~52 AD3d 541": {
+  "verdict": "name",
+  "evidence": "the place is right and the name is garbled: \"Toed\" is Tocci"
+ },
+ "ad~134~0916-01~38 App. Div. 533": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 38 A.D. 522"
+ },
+ "ad~235~0894-10~230 App. Div. 8": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "ad~285~0607-01~281 App. Div. 6": {
+  "verdict": "text",
+  "evidence": "wrong as printed; the scan broke the page number: \"6.10\""
+ },
+ "ala-app~46~0319-01~284 S.W.2d 47": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "ala~128~0335-01~37 U. S. 671": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 137 U.S. 661"
+ },
+ "ala~128~0418-01~42 U. S. 317": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 43 U.S. 284"
+ },
+ "ala~212~0621-01~83 U. S. (16 Wall.) 470": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 83 U.S. 483"
+ },
+ "ala~94~0303-01~103 U. S. 668": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 103 U.S. 66"
+ },
+ "ark-app~48~0040-01~667 S.W.2d 433": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "cl-ct~26~1045-01~31 U.S. (6 Pet.) 47": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 31 U.S. 102"
+ },
+ "del-ch~29~0406-01~299 U.S. 476": {
+  "verdict": "redline",
+  "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or in a list of orders, or Redline misread the text"
+ },
+ "f-appx~71~0272-02~587 U.S. 822": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 537 U.S. 322"
+ },
+ "f-appx~71~0880-01~198 A.D.2d 158": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 193 A.D.2d 153"
+ },
+ "f-supp-2d~227~0652-01~270 F.3d 1324": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "f-supp-2d~613~0013-01~532 U.S. 1060": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 532 U.S. 1"
+ },
+ "f-supp-2d~618~0753-01~85 F.3d 247": {
+  "verdict": "text",
+  "evidence": "wrong as printed; the year contradicts the volume"
+ },
+ "f-supp-2d~628~0112-01~613 F.Supp.2d 518": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "f-supp-2d~628~1199-01~554 F.3d 759": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "f-supp-2d~657~0564-01~128 F.3d 746": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "f-supp-2d~754~0293-01~748 F.Supp.2d 34": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "f-supp-2d~891~1058-01~787 F.Supp.2d 882": {
+  "verdict": "redline",
+  "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or in a list of orders, or Redline misread the text"
+ },
+ "f-supp-3d~14~0488-01~948 F.Supp.2d 1035": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "f-supp-3d~160~0942-01~141 F.3d 331": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 747 F.3d 331 (2014)"
+ },
+ "f-supp-3d~235~0960-01~686 F.3d 6": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 586 F.3d 6 (2009)"
+ },
+ "f-supp-3d~33~1200-01~957 F.Supp.2d 1252": {
+  "verdict": "redline",
+  "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or in a list of orders, or Redline misread the text"
+ },
+ "f-supp-3d~66~1348-01~28 F.3d 1576": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 23 F.3d 1576 (1994)"
+ },
+ "f-supp-3d~96~1076-01~458 U.S. 322": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 453 U.S. 322 (1981)"
+ },
+ "f-supp~145~0848-01~179 S.W.2d 955": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 192 Mo. App. 665 is decades before volume 179 of S.W.2d (1944)"
+ },
+ "f-supp~944~0379-01~321 U.S. 414": {
+  "verdict": "name",
+  "evidence": "the place is right and the name is garbled: \"Fates\" is Yakus"
+ },
+ "f-supp~944~1222-01~507 U.S. 1046": {
+  "verdict": "redline",
+  "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or in a list of orders, or Redline misread the text"
+ },
+ "f2d~183~0201-01~323 U.S. 242": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 301 U.S. 242 (1937)"
+ },
+ "f2d~183~0331-01~102 U.S. 548": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "f2d~386~0481-01~31 U.S. 172": {
+  "verdict": "redline",
+  "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or in a list of orders, or Redline misread the text"
+ },
+ "f2d~411~0164-01~392 U.S. 280": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 392 U.S. 273"
+ },
+ "f2d~411~0251-01~322 U.S. 581": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 332 U.S. 581 (1948)"
+ },
+ "f2d~411~0365-01~28 U.S. (3 Pet.) 266": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 28 U.S. (3 Pet.) 433, as the brackets beside it say"
+ },
+ "f2d~411~0767-01~318 U.S. 57": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 318 U.S. 578; the page number is broken: \"57.8\""
+ },
+ "f2d~594~0979-01~422 U.S. 438": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 438 U.S. 422 (1978)"
+ },
+ "f3d~130~0033-01~68 F.3d 1468": {
+  "verdict": "name",
+  "evidence": "the place is right and the name is garbled: \"Mi\" is Ali"
+ },
+ "f3d~130~1448-01~515 U.S. 389": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 519 U.S. 148 (1997)"
+ },
+ "f3d~155~0059-01~431 U.S. 624": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 457 U.S. 624 (1982)"
+ },
+ "f3d~340~0829-01~217 F.3d 1060": {
+  "verdict": "name",
+  "evidence": "the place is right and the name is garbled: \"Grade\" is Gracie"
+ },
+ "f3d~388~0618-01~228 F.3d 859": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "f3d~52~0907-01~469 U.S. 873": {
+  "verdict": "redline",
+  "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or in a list of orders, or Redline misread the text"
+ },
+ "f3d~535~0001-01~855 F.3d 678": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 355 F.3d 678"
+ },
+ "f3d~699~0544-01~868 F.Supp.2d 782": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 863 F. Supp. 2d 732"
+ },
+ "ga-app~12~0102-02~3 Ga. App. 493": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "ga-app~138~0456-01~101 Ga. App. 3": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 101 Ga. App. 368"
+ },
+ "ga-app~139~0389-01~138 Ga. App. 129": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "ga-app~139~0583-01~202 Ga. App. 136": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 42 SE2d is of 1947; volume 202 is of 1992"
+ },
+ "ga-app~140~0544-01~11 Ga. App. 6": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 77 Ga. App. 6"
+ },
+ "ga-app~140~0779-01~207 Ga. App. 406": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 62 SE2d is of 1950; volume 207 is of 1993"
+ },
+ "ga-app~3~0400-01~3 Ga. App. 138": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 3 Ga. App. 143"
+ },
+ "ga-app~52~0252-01~33 Ga. App. 111": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 22 Ga. App. 111"
+ },
+ "ga-app~52~0667-01~7 Ga. App. 231": {
+  "verdict": "redline",
+  "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or in a list of orders, or Redline misread the text"
+ },
+ "ga-app~55~0362-01~9 Ga. App. 831": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 9 Ga. App. 824"
+ },
+ "ga-app~55~0706-01~43 Ga. App. 338": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 42 Ga. App. 228"
+ },
+ "ga-app~64~0806-01~46 Ga. App. 533": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 46 Ga. App. 522"
+ },
+ "ga-app~65~0294-01~3 Ga. App. 550": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "ga-app~65~0355-01~104 U. S. 352": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "kan~217~0279-01~19 U. S. 120": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 19 U.S. 264"
+ },
+ "misc2d~37~0134-01~279 App. Div. 629": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "misc~50~0023-01~109 App. Div. 18": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 109 A.D. 781"
+ },
+ "mo~354~0145-01~177 S. W. (2d) 241": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "mo~354~0971-01~54 S. W. (2d) 1022": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "mo~354~0998-01~158 S. W. (2d) 790": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "n-mar-i-commw~3~0946-01~460 U.S. 109": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 466 U.S. 109"
+ },
+ "nc~211~0487-01~134 U. S., 641": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "ohio-cc-dec~23~0194-01~222 U. S. 369": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 222 U.S. 370"
+ },
+ "pa-d-c~2~0530-01~103 U. S. 427": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 103 U.S. 471"
+ },
+ "pa-super~123~0311-01~258 U. S. 400": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 258 U.S. 403"
+ },
+ "pr~75~0253-01~321 U. S. 124": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 341 U.S. 123"
+ },
+ "pr~75~0517-01~284 U.S. 294": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 284 U.S. 299"
+ },
+ "pr~75~0550-01~237 U. S. 308": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 237 U.S. 309"
+ },
+ "so2d~273~0279-01~391 U.S. 293": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 391 U.S. 123"
+ },
+ "so3d~100~0168-02~95 So.3d 186": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "so3d~181~1207-01~183 So.3d 10": {
+  "verdict": "text",
+  "evidence": "wrong as printed; the scan broke the page number: \"10.65\""
+ },
+ "so3d~182~0782-01~51 So.3d 1235": {
+  "verdict": "name",
+  "evidence": "the place is right and the name is garbled: \"Fatter\" is Faller"
+ },
+ "so3d~183~0923-01~134 So.3d 39": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 134 So. 3d 396; the page number is broken: \"39.6\""
+ },
+ "so3d~183~1186-01~466 U.S. 745": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 455 U.S. 745 (1982)"
+ },
+ "so3d~183~1230-01~95 So.3d 134": {
+  "verdict": "name",
+  "evidence": "the place is right and the name is garbled: \"Delimit\" is Delhall"
+ },
+ "so3d~193~0916-01~82 So.3d 160": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "so3d~193~1091-01~167 So.3d 659": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "so3d~225~0093-01~584 F.3d 1256": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 584 F.3d 995"
+ },
+ "so3d~235~0252-01~188 So.3d 6": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 188 So. 3d 682; the page number is broken: \"6.82\""
+ },
+ "sw2d~294~0029-01~272 S.W.2d 105": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "sw2d~294~0308-01~288 S.W.2d 849": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "sw2d~294~0412-01~245 S.W.2d 333": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 118 S.W.2d 333 (1938)"
+ },
+ "sw2d~294~0855-01~40 S.W.2d 11": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 40 S.W.2d 1115"
+ },
+ "sw2d~310~0877-01~300 S.W.2d 515": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 318 Mo. 350 is decades before volume 300 of S.W.2d (1957)"
+ },
+ "sw2d~49~0414-01~49 S.W.(2d) 494": {
+  "verdict": "text",
+  "evidence": "wrong as printed; Miller v. Letzerich, 49 S.W.2d 404 (1932)"
+ },
+ "sw2d~49~0726-01~262 U. S. 455": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 263 U.S. 456 (1924)"
+ },
+ "sw2d~49~0793-01~299 S.W.(2d) 422": {
+  "verdict": "text",
+  "evidence": "wrong as printed; the opinion is of 1932; volume 299 of S.W.2d is of 1957"
+ },
+ "sw2d~49~1119-01~48 S.W.(2d) 459": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "sw2d~501~0026-01~304 U.S. 444": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 304 U.S. 458; the court itself marks it \"[sic]\""
+ },
+ "sw2d~512~0311-01~235 S.W.2d 675": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "sw2d~590~0560-01~454 S.W.2d 588": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 545 S.W.2d 588 (1976)"
+ },
+ "sw2d~657~0117-01~288 S.W.2d 780": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "sw2d~659~0233-01~506 S.W.2d 67": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "sw2d~659~0601-01~97 A.D. 281": {
+  "verdict": "text",
+  "evidence": "wrong as printed; \"A.D.\" stands for American Decisions, and the case is of 1867"
+ },
+ "sw2d~659~0811-01~487 S.W.2d 260": {
+  "verdict": "text",
+  "evidence": "wrong as printed; cited as of 1968; volume 487 is of 1972"
+ },
+ "sw2d~662~0957-01~451 U.S. 204": {
+  "verdict": "text",
+  "evidence": "wrong as printed; the page is Steagald v. United States; Johnson is 457 U.S. 537 (1982)"
+ },
+ "sw2d~878~0066-01~864 S.W.2d 64": {
+  "verdict": "text",
+  "evidence": "wrong as printed; an 8th Circuit case of 1988 is not in S.W.2d (volume 864 is of 1993)"
+ },
+ "sw2d~878~0896-01~651 S.W.2d 944": {
+  "verdict": "text",
+  "evidence": "wrong as printed; cited as of 1977; volume 651 is of 1983"
+ },
+ "sw2d~938~0640-01~122 S.W.2d 337": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 722 S.W.2d 337 (1986)"
+ },
+ "sw3d~24~0743-01~445 U.S. 643": {
+  "verdict": "text",
+  "evidence": "wrong as printed; no Crews of 1961; the parallel cites are of Mapp v. Ohio"
+ },
+ "sw3d~292~0267-01~958 S.W.2d 234": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 953 S.W.2d 234 (1997)"
+ },
+ "sw3d~340~0753-01~388 U.S. 49": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 338 U.S. 49, printed beside it"
+ },
+ "sw3d~356~0276-01~215 S.W.3d 145": {
+  "verdict": "redline",
+  "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or in a list of orders, or Redline misread the text"
+ },
+ "sw3d~378~0264-01~982 S.W.2d 756": {
+  "verdict": "text",
+  "evidence": "wrong as printed; cited as of 1996; volume 982 is of 1998"
+ },
+ "sw3d~378~0708-01~281 S.W.3d 662": {
+  "verdict": "text",
+  "evidence": "wrong as printed; cited as of 2006; volume 281 is of 2009"
+ },
+ "sw3d~378~0723-01~258 S.W.3d 874": {
+  "verdict": "text",
+  "evidence": "wrong as printed; cited as of 2007; volume 258 is of 2008"
+ },
+ "sw3d~66~0143-01~82 S.W.3d 193": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 32 S.W.3d 193 (2000)"
+ },
+ "sw3d~92~0771-01~17 S.W.3d 5": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 17 S.W.3d 545; the page number is broken: \"5.45\""
+ },
+ "tenn-app~31~0674-01~161 S. W. 2d 106": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "tenn-app~9~0451-01~89 U. S. 22": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 89 U.S. 32 (22 Wall. 32)"
+ },
+ "tex~131~0333-01~84 S. W. (2d) 545": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "tex~131~0388-01~106 S. W. (2d) 654": {
+  "verdict": "redline",
+  "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or in a list of orders, or Redline misread the text"
+ },
+ "tex~131~0410-01~81 S. W. (2d) 659": {
+  "verdict": "redline",
+  "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or in a list of orders, or Redline misread the text"
+ },
+ "tex~131~0474-01~114 S. W. (2d) 853": {
+  "verdict": "redline",
+  "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or in a list of orders, or Redline misread the text"
+ },
+ "us-app-dc~391~0318-01~95 F.3d 422": {
+  "verdict": "redline",
+  "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or in a list of orders, or Redline misread the text"
+ },
+ "us~206~0496-01~167 U. S. 674": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 115 U.S. 674 (1885)"
+ },
+ "us~272~0658-01~266 U. S. 191": {
+  "verdict": "redline",
+  "evidence": "the page holds the case cited, under another caption, an abbreviation, a companion case or in a list of orders, or Redline misread the text"
+ },
+ "us~279~0737-01~179 U. S. 5": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 179 U.S. 19"
+ },
+ "vi~15~0300-01~125 S.W.2d 364": {
+  "verdict": "redline",
+  "evidence": "unsettled: the records neither prove nor clear the accusation, so it counts against Redline"
+ },
+ "vi~15~0435-01~547 S.W.2d 929": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 457 S.W.2d 929 (1970)"
+ },
+ "f-supp-3d~159~0073-01~415 U.S. 352": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 415 U.S. 336 (1974); page 352 is outside the case"
+ },
+ "sw2d~533~0344-01~127 S.W.2d 220": {
+  "verdict": "text",
+  "evidence": "wrong as printed; 127 So. 2d 220 (1961)"
  }
 }
