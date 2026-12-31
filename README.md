@@ -14,8 +14,8 @@
 [![tests](https://github.com/PrinceJha-Qua/Redline/actions/workflows/ci.yml/badge.svg)](https://github.com/PrinceJha-Qua/Redline/actions/workflows/ci.yml)
 ![Relate](https://img.shields.io/badge/graph-Relate%20by%20Neo4j-0f7c6b)
 ![cases](https://img.shields.io/badge/cases-6%2C585%2C543-c0392b)
-![false alarms](https://img.shields.io/badge/false%20alarms-0%20in%2091%2C870-2e7d32)
-![tests](https://img.shields.io/badge/tests-792-555)
+![benchmark](https://img.shields.io/badge/planted%20fakes%20stopped-99.6%25%20of%201%2C155%2C000-2e7d32)
+![tests](https://img.shields.io/badge/tests-793-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
 **[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales on Relate](docs/SCALING_RELATE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Proof records](docs/RECORD.md)** · **[Certificates](docs/CERTIFICATE.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)** · **[Relate issue #1163](https://github.com/relatedb/relate/issues/1163)**
@@ -67,7 +67,7 @@ Southern Airlines, 925 F.3d 1339*, which does not exist. Redline:
 
 | Verdict | Meaning |
 |---|---|
-| **Fabricated** | The citation cannot be right: the page belongs to another case, another case starts there, or the reporter series was never printed ("982 N.E.4th 701"). Proved only in reporters whose false-alarm tests show none: U.S. Reports, F.3d, F. Supp. 2d, A.D., A.D.2d, A.D.3d, S.W.2d, S.W.3d, So. 3d, Ga. App., F.4th, F. Supp. 3d, Cal. 5th and Cal. App. 5th. |
+| **Fabricated** | The citation cannot be right: the page belongs to another case, another case starts there, or the reporter series was never printed ("982 N.E.4th 701"). Proved only in reporters that passed a test of 1,500 real citations with no false alarm: U.S. Reports, F.3d, F. Supp. 2d, A.D., A.D.2d, A.D.3d, S.W.2d, S.W.3d, So. 3d, Ga. App., F.4th, F. Supp. 3d, Cal. 5th and Cal. App. 5th. |
 | **Verified** | The case exists. Status: **no overruling found** (`good law` in the API), **overruled**, or **caution**: it relies on a case later overruled (more than a passing mention). |
 | **Unverifiable** | Redline cannot prove it either way: outside its data, newer than its data, or in a reporter it verifies but does not yet prove fakes in. **Never called fake.** |
 
@@ -93,8 +93,9 @@ On top of the verdicts:
 | Measure | Result | Source |
 |---|---|---|
 | Real sanctioned filings caught before filing | **83 of 285** US filings (101 citations proved fake) | `bench/results/replay_all.json`, `/replay` |
-| False "fabricated" verdicts on real court citations | **0 in 81,870** (1,195 opinions + 8 × 1,500 per proving reporter) | `bench/results/false_alarms*.json` |
-| 220,000 test citations with known answers, built from the court records (no model) | **0 of 110,000** real citations called fake; **80.8%** of 110,000 one-detail fakes proved fake, 1.4% passed as real | `bench/results/synthetic.json` |
+| Fake citations planted by rule, right answer certain | Of **1,155,000**: **77.8%** proved fake, 21.8% sent for checking, **0.4% passed as real** | `bench/results/million-third-run.json`, `/benchmark` |
+| Real citations wrongly called fake, in 93,320 opinions from volumes nobody had tuned on | **61 of 638,743** (1 in 10,471; range at 95% confidence 1 in 8,200 to 1 in 13,900). The mark set beforehand was 1 in 10,000, so it is met, narrowly | same file |
+| The same on 66,304 opinions since 2020 | **168 of 747,524** (1 in 4,450), while finding 1,364 citations that are wrong in the opinions themselves | `bench/results/million-modern.json` |
 | Citations to never-printed reporter series (LePhantomCite, Princeton 2026) | **129 of 129** caught | `docs/BENCHMARK.md` |
 | Claude Haiku asked to check the same 390 LePhantomCite excerpts | Haiku accused **8** real citations (confirmed real in the court records); Redline **0** | `bench/results/phantom_llm-haiku-eval.json` |
 | AI drafter with Redline's `check` + `find_authority` | Federal: **0 of 72** briefs with a provably wrong citation for Claude Sonnet (4 with no help) and Claude Haiku (6). State courts, Haiku: **2 of 72** (9 with no help). Small samples (p = 0.125 to 0.5) | `bench/results/agent/` |
@@ -102,7 +103,7 @@ On top of the verdicts:
 | Shrunken store vs brute-force graph | **1,506,331 answers: 0 differences** (negative control: 365,458) | `bench/results/equivalence_*.json` |
 | Speed | **≈1 ms per citation** (p95 1.1 ms) across all 6.7 M cases, about 6 GB of RAM | `bench/results/scale_redline-us-all-hybrid.json` |
 | 1,363 quotations from real opinions compared with the case they credit | **92% match**; 1 called altered in 13, mostly true slips or scanning errors; **6** called wrong outright, 4 of them rightly | `bench/results/quotes-held-out.json`, [docs/QUOTES.md](docs/QUOTES.md) |
-| The same quotations with one word changed | **98.5%** of 2,780 changes caught | same file |
+| Quotations with one word changed, on 40 fresh volumes | **98.5%** of 97,187 changes caught; 80.5% of 9,636 moved page numbers | `bench/results/million-quotes.json` |
 | Pages courts cited for 1,008 quotations | **10** called wrong, 9 of them rightly | `bench/results/quotes-pins-held-out.json` |
 | Safeguards removed one at a time | **16 of 16** caught by the tests | `bench/results/mutations.json` |
 
@@ -356,7 +357,7 @@ web/              index.html (landing) · app.html (checker) · rules.html (cour
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · false_alarms_modern.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
                   crosscheck_raw.py · equivalence.py · mutations.py · brief_sweep.py · scale_compare.py · relate_repro/ · results/
-tests/            792 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
+tests/            793 tests: verdicts, guards, status, agent tools, markup, privacy, hybrid store, API
 docs/             RECORD · WORD · TOA · SCALING_RELATE · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST · COURT_RULES
 data/             redline-us/ (committed store) · modern/ (page maps since 2020) · reporters_all.json · pagemap_audit.json · overrulings.json · companions.json · court_rules/ (AI rules and the source texts)
 scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh · check_court_rules.py (have the orders changed?)
@@ -368,10 +369,11 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 
 | Suite | What it proves | Command | Result |
 |---|---|---|---|
-| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 776 passed |
+| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, hybrid store | `make test` | 793 passed |
 | Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 5 passed |
 | Mutation testing | each of 16 safeguards removed in turn must fail the tests | `python bench/mutations.py` | 16 of 16 caught |
-| False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870 |
+| False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870, after fixing every error it found; fresh volumes are the million benchmark below |
+| Million benchmark | rules published first, fresh volumes, every accusation judged against the raw records | `python bench/million/run.py --seed N` | 1 error in 10,471 real citations; 99.6% of 1,155,000 fakes stopped |
 | False alarms, 2020 to now | the same, on the volumes added from CourtListener, with opinions kept out of the data | `python bench/false_alarms_modern.py` | 0 in 35,370 |
 | Sanctions replay | citations courts found fabricated, checked as if before filing | `python bench/wild.py replay` | 83 of 285 filings |
 | Raw cross-check | independent code rebuilds every case and caution edge from raw CAP data | `python bench/crosscheck_raw.py` | 0 differences |
