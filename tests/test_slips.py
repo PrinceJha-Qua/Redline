@@ -1,0 +1,101 @@
+"""Real cases with a slip in the citation: Redline says where the case is, and never calls it fabricated."""
+import pytest
+
+from redline import service, verify
+from redline.citations import extract
+
+
+def checked(text, i=0):
+    return verify.verify(service.store(), extract(text)[i])
+
+
+@pytest.mark.parametrize("text, right", [
+    ("Celotex Corp. v. Catrett, 417 U.S. 317 (1986)", "477 U.S. 317"),            # a wrong digit in the volume
+    ("Tellabs, Inc. v. Makor Issues & Rights, Ltd., 551 U.S. 808 (2007)", "551 U.S. 308"),  # and in the page
+    ("Poller v. Columbia Broadcasting System, Inc., 386 U.S. 464 (1962)", "368 U.S. 464"),  # two digits swapped
+    ("Chapman v. California, 388 U.S. 18, 87 S. Ct. 824 (1967)", "386 U.S. 18"),
+])
+def test_one_slip_away(text, right):
+    r = checked(text)
+    assert (r["verdict"], r["reason_code"], r["correction"]["cite"]) == ("UNVERIFIABLE", "mistyped", right)
+    assert right in r["reason"]
+
+
+@pytest.mark.parametrize("text", [
+    "Halvorsen v. Brannigan, 417 U.S. 317 (1986)",
+    "Celotex Corp. v. Brannigan, 417 U.S. 317 (1986)",       # one party of a nearby case is not the case
+    "In re Zimkot Realty Corp., 417 U.S. 317 (1986)",
+])
+def test_an_invented_name_gets_no_correction(text):
+    r = checked(text)
+    assert r["verdict"] == "FABRICATED" and "correction" not in r
+
+
+def test_one_slip():
+    near = verify._one_slip(417)
+    assert {477, 147, 471, 41, 17, 4170, 1417} <= set(near) and 417 not in near and 740 not in near
+
+
+def test_parallel_citations_know_each_other():
+    a, b, c = extract("Chapman v. California, 386 U.S. 18, 24, 87 S. Ct. 824, 17 L. Ed. 2d 705 (1967)")
+    assert [x["reporter"] for x in a["beside"]] == ["S. Ct.", "L. Ed. 2d"] and a["beside_year"] == 1967
+    assert all("beside" not in x for x in extract("Roe v. Wade, 410 U.S. 113 (1973); Terry v. Ohio, 392 U.S. 1 (1968)"))
+
+
+def test_the_citation_beside_it_proves_the_case(monkeypatch):
+    monkeypatch.setattr(verify, "_mistyped", lambda store, cite: None)
+    r = checked("Chapman v. California, 388 U.S. 18, 87 S. Ct. 824 (1967)")
+    assert (r["reason_code"], r["correction"]["cite"]) == ("mistyped", "386 U.S. 18")
+    assert "beside it" in r["reason"]
+
+
+@pytest.mark.parametrize("cited, real, same", [
+    ("United States v. King", "United States v. Klug", True), ("Scatty v Scatty", "Scally v. Scally", True), ("Grade v. Grade", "Gracie v. Gracie", True),
+    ("Motion v. State", "Mallon v. State", True), ("Farm v. State", "Fann v. State", True), ("Gutter v. Conrail", "Guller v. Consolidated Rail Corp.", True),
+    ("Mori v. U.S", "Mort v. United States", True), ("D. R v. State", "D. P. v. State", True),
+    ("Wilson v. State", "Dixon v. State", False), ("Halvorsen v. Brannigan", "Vaca v. Sipes", False),
+])
+def test_a_scan_leaves_the_same_strokes(cited, real, same):
+    assert verify._garbled(cited, real) is same
+
+
+def test_no_name_is_never_a_fake():
+    r = checked("the rule is stated in 130 Texas 71, 413 U.S. 300.", 1)
+    assert not r["name"] and r["verdict"] == "UNVERIFIABLE"
+    there = {"id": "US:413:300", "name": "United States v. Ash", "cite": "413 U.S. 300", "court": "U.S.", "year": 1973}
+    for problem in ("wrong_name", "inside_other_case"):
+        assert verify._doubt(None, r, {"problem": problem, "page_case": there})[1] == "name_unclear"
+
+
+@pytest.mark.parametrize("text, code", [
+    ("Halvorsen v. Brannigan, 413 U.S. 30.10 (1973)", "page_unclear"),
+    ("Halvorsen v. Brannigan, 30 Vt. 314, 73 A. D. 309 (1858)", "other_reporter"),
+])
+def test_what_a_scan_or_another_reporter_hides(text, code):
+    cite = extract(text)[-1]
+    assert verify._doubt(None, cite, {"problem": "inside_other_case"})[1] == code
+
+
+def test_a_page_number_spaced_out_by_a_pdf():
+    assert [c["page"] for c in extract("Smith v. Jones, 736 F. Supp. 2d 3 9 1, 399 (S.D.N.Y. 2010)")] == [391]
+    assert [c["page"] for c in extract("Smith v. Jones, 5 F.3d 60 (1st Cir. 1993)")] == [60]
+
+
+@pytest.mark.parametrize("name, whole", [
+    ("Wever v. Lincoln Cty., 388 F.3d 601, 606 Crandell", False), ("11th Amendment, 8 Will v. Michigan", False), ("Knapp, No. 98067-5 v. United States", False),
+    ("3039 B St. Assocs. v. Lexington Ins. Co", True), ("Arce v. 1133 Building Corp", True), ("Local 1330 v. U.S. Steel", True),
+])
+def test_a_name_with_another_citation_in_it_is_not_whole(name, whole):
+    assert (verify._HALF_A_NAME.search(name) is None) is whole
+
+
+def test_the_correction_is_offered_as_a_repair():
+    r = service.check_text("Celotex Corp. v. Catrett, 417 U.S. 317 (1986).")["citations"][0]
+    assert [s["cite"] for s in r["suggestions"]] == ["477 U.S. 317"]
+
+
+@pytest.mark.parametrize("missing", ["volume", "page"])
+def test_a_number_that_could_not_be_read_is_no_slip(missing):
+    cite = {**extract("Celotex Corp. v. Catrett, 417 U.S. 317 (1986)")[0], missing: None}
+    assert verify._mistyped(service.store(), cite) is None
+    assert verify.verify(service.store(), cite)["verdict"] == "UNVERIFIABLE"
