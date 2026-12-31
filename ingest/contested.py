@@ -20,6 +20,9 @@ from redline.citations import is_caption, name_tokens, names_agree
 from redline.service import store as open_store
 from redline.verify import common_words, coverage
 
+# Opinions that courts withdrew and replaced, so that the bound volume prints another case at the page they were cited at
+WITHDRAWN = ["F3d:172 223 laborers local 17 health benefit fund philip morris", "F3d:186 102 gonzales national broadcasting",
+             "F3d:846 1034 syed", "F3d:211 338 harter iowa grain"]
 OUT = Path(__file__).resolve().parents[1] / "data" / "contested.txt.gz"
 
 
@@ -51,7 +54,7 @@ def main(path):
                     continue
                 kept.append(f"{key} {page} {' '.join(tokens[:12])}")
     with open(OUT, "wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0, compresslevel=9) as f:
-        f.write(("\n".join(sorted(set(kept))) + "\n").encode())
+        f.write(("\n".join(sorted({*kept, *WITHDRAWN})) + "\n").encode())
     print(f"{len(set(kept)):,} names -> {OUT} ({OUT.stat().st_size:,} bytes)")
 
 

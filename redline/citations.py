@@ -137,7 +137,7 @@ _TRAIL_COURT = re.compile(
     r")(?:\s*(?:1[7-9]\d\d|20\d\d))?\.?\s*$"
 )
 # "Skadal v. Brown, Mo., 351 S.W.2d 684": Missouri and Kentucky courts name the state before the volume
-_TRAIL_STATE = re.compile(r"(?<=\w)\.?,\s*(?:Mo|Ky|Tex|Tenn|Ark|Ala|Fla|Ga|Miss|Okl|Okla|La|supra)(?:\.\s*(?:Civ\.\s*|Cr\.\s*)?App)?\.?\s*$")
+_TRAIL_STATE = re.compile(r"(?<=\w)\.?,\s*(?:Mo|Ky|Tex|Tenn|Ark|Ala|Fla|Ga|Miss|Okl|Okla|La|supra)(?:\.\s*(?:Civ\.\s*|Cr\.\s*|Com\.\s*)?App)?\.?\s*$")
 _JUNK_SIGNAL = re.compile(r"\b(?:In|See|Also|Compare|Accord|Cf|Under|Following|Citing|Quoting|Contra|But|Neither|Nor|Unlike|Although|Whereas)\b\.?\s+(?=[A-Z])", re.I)
 
 
@@ -237,7 +237,7 @@ _SHORT_FORMS += [(re.compile(rf"\b{short}"), word) for short, word in (
     (r"Ga\.?(?!\w)", "Georgia"), (r"Ky\.?(?!\w)", "Kentucky"), (r"La(?:\.(?!\w)|$)", "Louisiana"), (r"Md\.?(?!\w)", "Maryland"), (r"Me(?:\.(?!\w)|$)", "Maine"), (r"Mo(?:\.(?!\w)|$)", "Missouri"),
     (r"Pa(?:\.(?!\w)|$)", "Pennsylvania"), (r"(?<!W\. )(?<!W\.)Va\.?(?!\w)", "Virginia"), (r"Vt\.?(?!\w)", "Vermont"))]
 # "State of Ga." and "Commonwealth of Pennsylvania" are "State" and "Commonwealth" in many captions.
-_STATE_OF = re.compile(r"\b(State|Commonwealth|People) of (?:the State of )?[A-Z][\w.]*(?: (?:York|Jersey|Hampshire|Mexico|Carolina|Dakota|Island|Virginia|Y\.|J\.|H\.|M\.|C\.|D\.|I\.|Va\.?))?")
+_STATE_OF = re.compile(r"\b(States?|Commonwealth|People) of (?:the State of )?[A-Z][\w.]*(?: (?:York|Jersey|Hampshire|Mexico|Carolina|Dakota|Island|Virginia|Y\.|J\.|H\.|M\.|C\.|D\.|I\.|Va\.?))?")
 
 
 @lru_cache(maxsize=65536)
@@ -253,6 +253,9 @@ def _initials(plain):
                    if w not in {"of", "the", "and", "v", "for", "in", "on", "ex", "rel", "a", "an"})
 
 
+_PEOPLE = frozenset(re.sub("[^a-z]", "", _fold(s)) for s in ("Illinois", "New York", "California", "Michigan", "Colorado"))  # they sue as "People"
+
+
 @lru_cache(maxsize=65536)
 def _letters(name):
     return re.sub(r"[^a-z]", "", _fold(name))
@@ -261,21 +264,26 @@ def _letters(name):
 def names_agree(cited, actual, common=frozenset()):
     """Whether the cited name can be the real one, with "State of La." read as "State" and as "Louisiana"."""
     return _agree_as(_STATE_OF.sub(r"\1", cited), actual, common) or bool(_STATE_OF.search(cited)) and _agree_as(
-        re.sub(r"\b(?:State|Commonwealth|People) of (?:the State of )?(?=[A-Z])", "", cited), actual, common)
+        re.sub(r"\b(?:States?|Commonwealth|People) of (?:the State of )?(?=[A-Z])", "", cited), actual, common)
 
 
 def _in_initials(cited, actual):
     """"United States v. Boston & M. R. Co." for "United States v. Boston & Maine Railroad": the same words in the same order,
-    some of them only as a letter. One word of four letters or more must stand in full in the party that is shortened."""
-    sides = [[re.findall(r"[a-z]+", re.sub(r"\b(?:and|the|of|co|company|corp|inc)\b", " ", _fold(p))) for p in re.split(r"\s+v\.?\s+", n)]
-             for n in (re.sub(r"\bU\. ?S\.?(?=\s|$)", "United States", cited), actual)]
+    some of them only as a letter. One word of four letters or more must stand in full in the party that is shortened, or the
+    other party must be the same: "O' Reilly v. L. I. R. R. Co." for "O'Reilly v. Long Island Railroad"."""
+    drop = r"\b(?:and|the|of|co|company|corp|inc|rr|ry|rys|railroad|railway)\b|\br\.? ?r\b|\br\b\.?(?=\s*(?:co\b|$))"
+    sides = [[re.findall(r"[a-z]+", re.sub(drop, " ", _fold(re.sub(r"(?<=\b[A-Z])[’'] ?(?=[A-Z])|\sex rel\..*", "", p)))) for p in re.split(r"\s+v\.?\s+", n)]
+             for n in (re.sub(r"\bU\. ?S\.?(?=\s|$)", "United States", cited), actual.split("\t")[0])]
     if len(sides[0]) != 2 or len(sides[1]) != 2:
         return False
     short = False
-    for ours, real in zip(*sides):
+    if sides[0][0] == ["people"] and "".join(sides[1][0]) in _PEOPLE:
+        sides[0][0] = sides[1][0]  # "People v. Illinois C. Ry. Co." for "Illinois v. Illinois Central Railroad"
+    known = [a == b and len("".join(a)) >= 6 and a not in (["united", "states"], ["state"], ["people"], ["commonwealth"]) for a, b in zip(*sides)]  # "Smith" is too common to say which railroad
+    for i, (ours, real) in enumerate(zip(*sides)):
         if ours == real:
             continue
-        if len(ours) != len(real) or not all(a == b or len(a) == 1 and b[0] == a for a, b in zip(ours, real)) or max(map(len, ours), default=0) < 4:
+        if len(ours) != len(real) or not all(a == b or len(a) == 1 and b[0] == a for a, b in zip(ours, real)) or max(map(len, ours), default=0) < 4 and not (known[1 - i] and len(ours) > 1):
             return False
         short = True
     return short
@@ -578,10 +586,11 @@ _MISTYPED = [(re.compile(pattern), right) for pattern, right in (
     (r"(?<=\d )(?:F|f)\.? ?(?:S|s)upp\.? ?(?:3d|3rd)\.? ?(?=(?:at )?\d)", "F. Supp. 3d "),
     (r"(?<=\d )(?:S\.? ?Ct|s\. ?ct)\.? ?(?=(?:at )?\d)", "S. Ct. "),
     (r"(?<=\(\d )Cr\.?(?=\) ?\d)", "Cranch"),  # "7 U.S. (3 Cr.) 267"
-    # "493 S.W.2d 1. c. 35" is "l. c." (at the place cited), with an l read as a 1: never page 1
-    (r"(?<=\d S\.W\.[23]d),? [1lI]\.? ?c\.(?= ?\d)", " at"),
+    # "493 S.W.2d 1. c. 35" and "287 U.S. 1. c. 446" are "l. c." (at the place cited), with an l read as a 1: never page 1
+    (r"(?:(?<=\d S\.W\.[23]d)|(?<=\d S\. W\.[23]d)|(?<=\d U\.S\.)|(?<=\d U\. S\.)),? [1lI]\.? ?c\.(?= ?\d)", " at"),
     (r"(?<=\d )U\. ?S\.,? \d{1,2} (?:Pet|How|Wall|Cranch|Wheat|Dall|Black)\. (?=\d)", "U.S. "),  # "32 U.S. 7 Pet. 404"
-    (r"(?<=\d U\.S\.)(?=, \d+ (?:S\. ?Ct|L\. ?Ed))", " ___"))]  # "539 U.S., 123 S.Ct. 2472": the page was not known yet
+    (r"(?<=\d U\.S\.)(?=, \d+ (?:S\. ?Ct|Sup\. ?Ct|L\. ?Ed))", " ___"),
+    (r"(?<=\d )U\. S\.(?=, \d+ (?:S\. ?Ct|Sup\. ?Ct|L\. ?Ed))", "U.S. ___"))]  # "539 U.S., 123 S.Ct. 2472": the page was not known yet
 
 
 def without_margin(text):

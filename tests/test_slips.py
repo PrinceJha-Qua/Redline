@@ -53,6 +53,8 @@ def test_the_citation_beside_it_proves_the_case(monkeypatch):
     ("United States v. King", "United States v. Klug", True), ("Scatty v Scatty", "Scally v. Scally", True), ("Grade v. Grade", "Gracie v. Gracie", True),
     ("Motion v. State", "Mallon v. State", True), ("Farm v. State", "Fann v. State", True), ("Gutter v. Conrail", "Guller v. Consolidated Rail Corp.", True),
     ("Mori v. U.S", "Mort v. United States", True), ("D. R v. State", "D. P. v. State", True),
+    ("Wright v. Central of Ga. Ry. Co", "Weight v. Central of Georgia Railway Co.", True), ("United States v. Due", "United States v. Wang Kun Lue", True),
+    ("United States v. C.B", "United States v. C.R.", True), ("Parker v. Central of Ga. Ry. Co", "Weight v. Central of Georgia Railway Co.", False),
     ("Wilson v. State", "Dixon v. State", False), ("Halvorsen v. Brannigan", "Vaca v. Sipes", False),
 ])
 def test_a_scan_leaves_the_same_strokes(cited, real, same):
@@ -165,3 +167,24 @@ def test_a_matter_is_not_every_suit_with_that_name(monkeypatch):
     cite = extract("In re Hoffenbacher, 386 U.S. 18 (1967).")[0]
     assert verify._mistyped(store("Hoffenbacher v. Board of Zoning"), cite) is None
     assert verify._mistyped(store("In the Matter of Hoffenbacher, Petitioner, v. Board of Zoning"), cite)["id"] == "US:387:18"
+
+
+@pytest.mark.parametrize("name, between", [
+    ("People v Gerace", True), ("People v. Zimmer", False), ("People v. Adams", False), ("Gerace v. Gerace", False)])
+def test_a_short_ruling_that_the_records_may_lack(name, between):
+    """55 A.D.2d 626 prints People v. Franklin and People v. Gely, and page 627 People v. Hepburn. The records lack People v. Gerace."""
+    page = [{"name": "People v. Franklin", "first_page": 626}, {"name": "People v. Gely", "first_page": 626}, {"name": "People v. Hepburn", "first_page": 627}]
+    store = type("S", (), {"query": lambda self, q, p=None: page})()
+    assert verify._between(store, "AD2d:55", 626, name) is between
+
+
+@pytest.mark.parametrize("text, verdict", [
+    ("Westover v. United States, 384 U.S. 494 (1966)", "VERIFIED"),  # decided with Miranda v. Arizona, 384 U.S. 436
+    ("People v. Smithson, 384 U.S. 494 (1966)", "FABRICATED"),
+    ("Kent v. United States, supra, 383 U.S. 1. c. 561", "VERIFIED"),  # "l. c. 561", not page 1
+    ("United States v. States of Louisiana, Texas, Mississippi, Alabama & Florida, 363 U.S. 1 (1960)", "UNVERIFIABLE"),
+    ("beyond the scope of the COA. Miranda v. Arizona, 384 U.S. 436 (1966)", "VERIFIED"),
+    ("Gilchrist v. Bale, 34 A. D., 471", "UNVERIFIABLE"),  # American Decisions
+])
+def test_ways_that_courts_cite(text, verdict):
+    assert checked(text)["verdict"] == verdict

@@ -82,6 +82,10 @@ def test_real_cases_the_benchmark_saw_accused(text, want):
     ("Smith v. B. & M. R. Co", "Smith v. Boston & Maine Railroad", False),  # letters alone fit too many names
     ("Jones v. Boston & M. R. Co", "Smith v. Boston & Maine Railroad", False),
     ("S. v. Daniels", "Smith v. Daniels", False),
+    ("United States v. Great N. Ry", "United States v. Great Northern Railway Co.", True),
+    ("O' Reilly v. L. I. R. R. Co", "O'Reilly v. Long Island Railroad", True),
+    ("People v. Illinois C. Ry. Co", "Illinois v. Illinois Central Railroad", True),
+    ("People v. Smithson", "Illinois v. Smith", False),
 ])
 def test_a_party_shortened_to_letters(cited, real, same):
     from redline.citations import _in_initials
