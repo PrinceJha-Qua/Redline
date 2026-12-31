@@ -200,6 +200,37 @@ def other_courts(path, flags):
     return {i: sorted(v, key=lambda x: -x[0]) for i, v in out.items()}
 
 
+def judge_slip(f, records):
+    """Is a "typing slip, it is really at X" right? (verdict, evidence): "right", "wrong" (the citation was right as printed), or "read"."""
+    here = at_the_page(f, records)
+    if here and here[0] == "redline":
+        return "wrong", here[2]
+    name, m = f["name"] or f["short_name"], re.match(r"(\d+)\s+(.+?)\s+(\d+)$", f["correction"])
+    rep = next((r for r in SERIES.values() if m and squash(r) == squash(m[2])), None)
+    for c in records.vol.get((rep, int(m[1])), ()) if rep else ():
+        if c[0] == int(m[3]) and (same_case(name, c[2]) or letters(name) == letters(c[2])) and not (f["year"] and c[3] and abs(c[3] - f["year"]) > 1):
+            return "right", f"{c[2]}, {f['correction']} ({c[3]})"
+    return "read", ""
+
+
+def slips(name, records, hand):
+    """Every correction of a real citation -> <name>-slips.jsonl"""
+    counts = collections.Counter()
+    with open(pool.SCRATCH / f"{name}-slips.jsonl", "w") as w:
+        for job, res in pool.results(name):
+            for o in res.get("opinions") or []:
+                for f in o.get("slips") or []:
+                    key = f"{job}~{o['id']}~{f['citation']}~slip"
+                    verdict, evidence = judge_slip(f, records)
+                    if verdict == "read" and key in hand:
+                        verdict, evidence = hand[key]["verdict"], hand[key]["evidence"]
+                    counts[verdict] += 1
+                    w.write(json.dumps({"key": key, "opinion": o["name"], "date": o["date"], "verdict": verdict, "evidence": evidence,
+                                        **{k: v for k, v in f.items() if k != "others"}}, ensure_ascii=False) + "\n")
+    if counts:
+        print("corrections of real citations:", dict(counts))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", default="first-run")
@@ -240,6 +271,7 @@ def main():
                                         "evidence": evidence, **f}, ensure_ascii=False) + "\n")
     for k, n in counts.most_common():
         print(f"{n:6} {k[0]:8} {k[1]}")
+    slips(a.name, records, hand)
 
 
 if __name__ == "__main__":

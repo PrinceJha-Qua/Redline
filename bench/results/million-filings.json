@@ -19,8 +19,8 @@
  },
  "flags": {
   "quotation": {
-   "wrong": 78,
-   "right": 172
+   "wrong": 72,
+   "right": 178
   },
   "page": {
    "right": 41,
@@ -32,16 +32,16 @@
   }
  },
  "right": {
-  "k": 222,
+  "k": 228,
   "n": 305,
-  "rate": 0.7278688524590164,
+  "rate": 0.7475409836065574,
   "ci95": [
-   0.6742235729522275,
-   0.7770261844240045
+   0.6948825207152527,
+   0.7953192923700139
   ]
  },
  "filings_with_a_flag": 109,
- "filings_with_a_wrong_flag": 52,
+ "filings_with_a_wrong_flag": 49,
  "list": [
   {
    "key": "cand.357463.39~actionable misrepresentation, no\nliability attaches if the d",
@@ -96,8 +96,8 @@
   {
    "key": "cand.357463.53~Factual allegations\nmust be enough to raise a right to relie",
    "kind": "quotation",
-   "right": false,
-   "why": "The brief marks the change with brackets or dots, as it should.",
+   "right": true,
+   "why": "A word is changed, added or dropped, and nothing marks it. (First read as wrong; read again on December 31.)",
    "text": "Factual allegations\nmust be enough to raise a right to relief above the speculative level . . . on the assumption that all of\nthe allegations in the complaint are true (even if doubtful in fact).",
    "verdict": "ALTERED",
    "reason": "The passage is in Bell Atlantic Corp. v. Twombly, 550 U.S. 544, on page 555, but the words differ: the opinion does not have “of”.",
@@ -176,8 +176,8 @@
   {
    "key": "cand.363564.25~[T]here is no cause of action in California for unjust enric",
    "kind": "quotation",
-   "right": false,
-   "why": "The words are the court's own; the brief only left out a citation or editor's mark between two sentences.",
+   "right": true,
+   "why": "A word is changed, added or dropped, and nothing marks it. (First read as wrong; read again on December 31.)",
    "text": "[T]here is no cause of action in California for unjust enrichment[.] Unjust enrichment is ‘a\ngeneral principle, underlying various doctrines and remedies,’ rather than a remedy itself. It is\nsynonymous with restitution.",
    "verdict": "ALTERED",
    "reason": "The passage is in Melchior v. New Line Productions, Inc., 106 Cal. App. 4th 779, on page 793, but the words differ: the brief leaves out “The phrase ‘Unjust Enrichment’ does not describe a theory of recovery, but an effect: the result of a failure to make restitution under circumstances where it is equitable to do so.” (Lauriedale Associates, Ltd. v. Wilson (1992) 7 Cal.App.4th 1439, 1448 [9 Cal.Rptr.2d 774” without an ellipsis; the word “legal” was dropped.",
@@ -416,8 +416,8 @@
   {
    "key": "cod.192545.16~[b]ecause abrogation of sovereign immunity upsets the fundam",
    "kind": "quotation",
-   "right": false,
-   "why": "The brief marks the change with brackets or dots, as it should.",
+   "right": true,
+   "why": "A word is changed, added or dropped, and nothing marks it. (First read as wrong; read again on December 31.)",
    "text": "[b]ecause abrogation of sovereign immunity upsets the fundamental\nconstitutional balance between the Federal Government and the States[,] … the [U.S.\nSupreme Court] has adopted a very strict standard for determining whether Congress\nhas abrogated the States’ sovereign immunity.",
    "verdict": "ALTERED",
    "reason": "The passage is in Port Authority Trans-Hudson Corp. v. Feeney, 495 U.S. 299, on page 305, but the words differ: the brief has “very” where the opinion has “particularly”; the brief has “for determining whether” where the opinion has “to evaluate claims that”.",
@@ -466,8 +466,8 @@
   {
    "key": "cod.192545.22~[b]ecause abrogation of sovereign immunity upsets the fundam",
    "kind": "quotation",
-   "right": false,
-   "why": "The brief marks the change with brackets or dots, as it should.",
+   "right": true,
+   "why": "A word is changed, added or dropped, and nothing marks it. (First read as wrong; read again on December 31.)",
    "text": "[b]ecause abrogation of sovereign immunity upsets the fundamental\nconstitutional balance between the Federal Government and the States[,] … the [U.S.\nSupreme Court] has adopted a very strict standard for determining whether Congress\nhas abrogated the States’ sovereign immunity.",
    "verdict": "ALTERED",
    "reason": "The passage is in Port Authority Trans-Hudson Corp. v. Feeney, 495 U.S. 299, on page 305, but the words differ: the brief has “very” where the opinion has “particularly”; the brief has “for determining whether” where the opinion has “to evaluate claims that”.",
@@ -856,8 +856,8 @@
   {
    "key": "dcd.239791.10~[a]\nregulation on access to [a tool used for communication b",
    "kind": "quotation",
-   "right": false,
-   "why": "The brief marks the change with brackets or dots, as it should.",
+   "right": true,
+   "why": "A word is changed, added or dropped, and nothing marks it. (First read as wrong; read again on December 31.)",
    "text": "[a]\nregulation on access to [a tool used for communication but not actual speech] can merit First\nAmendment protection, but not heightened scrutiny.",
    "verdict": "ALTERED",
    "reason": "The passage is in Fusaro v. Cogan, 930 F.3d 241, on page 260, but the words differ: the word “necessarily” was dropped.",
@@ -1906,8 +1906,8 @@
   {
    "key": "mad.267127.30~Because there is no clear, all-\npurpose definition of ‘uncon",
    "kind": "quotation",
-   "right": false,
-   "why": "Same words: only a hyphen, a numeral or the section sign is written differently.",
+   "right": true,
+   "why": "A word is changed, added or dropped, and nothing marks it. (First read as wrong; read again on December 31.)",
    "text": "Because there is no clear, all-\npurpose definition of ‘unconscionable,’ . . . unconscionability must be defined on a case by case basis, giving particular\nattention to whether . . . the [conduct] constituted an unfair surprise or was oppressive to the allegedly disadvantaged\nparty.",
    "verdict": "ALTERED",
    "reason": "The passage is in Penney v. First National Bank, 385 Mass. 715, on page 721, but the words differ: the brief has “defined” where the opinion has “determined”; the brief has “constituted an” where the opinion has “result in”; the brief has “or” where the opinion has “and”.",

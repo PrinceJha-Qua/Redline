@@ -1,0 +1,7623 @@
+{
+ "engine": "77e3851",
+ "pages_of_orders_left_out": 10,
+ "mentions_found": 621,
+ "cases": 499,
+ "U.S. Reports": {
+  "outright": {
+   "cases": 25,
+   "says_overruled": {
+    "k": 11,
+    "n": 25,
+    "rate": 0.44,
+    "ci95": [
+     0.24402366514720814,
+     0.6507183660086637
+    ]
+   },
+   "answers": {
+    "good law": 12,
+    "overruled": 9,
+    "caution": 2,
+    "overruled in part": 2
+   }
+  },
+  "in part or on other grounds": {
+   "cases": 28,
+   "says_overruled": {
+    "k": 11,
+    "n": 28,
+    "rate": 0.39285714285714285,
+    "ci95": [
+     0.2150428291609613,
+     0.5942317935124346
+    ]
+   },
+   "answers": {
+    "good law": 12,
+    "overruled": 9,
+    "caution": 5,
+    "overruled in part": 2
+   }
+  }
+ },
+ "everything else": {
+  "outright": {
+   "cases": 109,
+   "says_overruled": {
+    "k": 0,
+    "n": 109,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03327666479850783
+    ]
+   },
+   "answers": {
+    "good law": 83,
+    "UNVERIFIABLE": 22,
+    "caution": 4
+   }
+  },
+  "in part or on other grounds": {
+   "cases": 337,
+   "says_overruled": {
+    "k": 0,
+    "n": 337,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.010886537859596535
+    ]
+   },
+   "answers": {
+    "good law": 270,
+    "UNVERIFIABLE": 44,
+    "caution": 23
+   }
+  }
+ },
+ "rows": [
+  {
+   "reporter": "A.3d",
+   "cite": "67 A.3d 400",
+   "name": "Gerber v. Enter. Prods. Hldgs., LLC",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Winshall v. Viacom Int’l, Inc., 76 A.3d 808 ",
+     "a3d~113~0167-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.3d",
+   "cite": "12 A.3d 671",
+   "name": "State v. Shim , 418 Md. 37, 54",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "abrogated by",
+     "Pearson , 437 Md. at 363-64, 86 A.3d 1232 ",
+     "a3d~145-2~0105-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "798 A.2d 566",
+   "name": "State v. Thomas , 369 Md. 202, 211-12",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Pearson , 437 Md. at 363-64, 86 A.3d 1232. Indeed, this Court observed: \"Laws regulating and prohibiting the use of controlled dangerous substances harbor an un",
+     "a3d~145-2~0105-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "951 A.2d 520",
+   "name": "Johnson v. Commissioner of Correction, 288 Conn. 53, 57",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds, State v. Elson, 311 Conn. 726, 754, 91 A.3d 862 ",
+     "a3d~145-2~0416-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "771 A.2d 446",
+   "name": "Lewin Realty III, Inc. v. Brooks , 138 Md.App. 244",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Ruffin Hotel Corp. of Md., Inc. v. Gasper , 418 Md. 594, 17 A.3d 676 ",
+     "a3d~145-2~0570-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "660 P.2d 1272",
+   "name": "People v. Thomas",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "People v. Archuleta, 980 P.2d 509, 515 ",
+     "a3d~145-2~0861-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "658 A.2d 947",
+   "name": "State v. Garcia, 233 Conn. 44",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds sub silentio by Sell v. United States, 539 U.S. 166, 123 S.Ct. 2174, 156 L.Ed.2d 197 ",
+     "a3d~145-2~0906-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "395 U.S. 711",
+   "name": "North Carolina v. Pearce",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Alabama v. Smith, 490 U.S. 794, 798, 109 S.Ct. 2201, 104 L.Ed.2d 865 ",
+     "a3d~145-2~0955-01"
+    ],
+    [
+     "overruled in",
+     "part on other grounds, Alabama, 490 U.S. 794, 109 S.Ct. 2201. In Smith, the Supreme Court limited this presumption to circumstances where there was a “reasonabl",
+     "f-appx~556~0921-01"
+    ],
+    [
+     "overruled in",
+     "part on other grounds, Alabama v. Smith, 490 U.S. 794, 109 S.Ct. 2201, 104 L.Ed.2d 865 ",
+     "f-supp-2d~208~0396-01"
+    ],
+    [
+     "overruled in",
+     "part on other grounds, Alabama v. Smith, 490 U.S. 794, 795, 109 S.Ct. 2201, 104 L.Ed.2d 865 ",
+     "f3d~154~0034-01"
+    ],
+    [
+     "overruled in",
+     "part on other grounds, Alabama v. Smith, 490 U.S. 794, 109 S.Ct. 2201, 104 L.Ed.2d 865 ",
+     "f3d~40~1090-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Alabama v. Smith, 490 U.S. 794 ",
+     "va-app~15~0673-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "689 A.2d 1108",
+   "name": "State v. Santiago, 240 Conn. 97, 102",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State v. Crawford, 257 Conn. 769, 779-80, 778 A.2d 947 ",
+     "a3d~145-2~0955-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "547 A.2d 1",
+   "name": "Payton v. Albert , 209 Conn. 23",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Rivera v. Commissioner of Correction , 254 Conn. 214, 255 n.44, 756 A.2d 1264 ",
+     "a3d~170-2~0662-01"
+    ],
+    [
+     "overruled in part on other grounds by",
+     "Rivera v. Commissioner of Correction, 254 Conn. 214, 756 A.2d 1264 ",
+     "a3d~170-2~0662-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "610 A.2d 32",
+   "name": "Commonwealth v. Deans, 530 Pa. 514",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled by",
+     "Snyder, 963 A.2d 396, in which we interpreted and applied the federal due process clause. Even though Deans was a federal due process case, which was subsequent",
+     "a3d~30~0381-02"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "434 A.2d 181",
+   "name": "Commonwealth v. Bradshaw, 290 Pa.Super. 162",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds, Commonwealth v. Antoszyk, 985 A.2d 975 ",
+     "a3d~69~0180-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "372 A.2d 687",
+   "name": "Commonwealth v. Hubbard, 472 Pa. 259",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "abrogated by",
+     "Grant, supra. Such a rule would have the unfortunate effect of imposing more rigid requirements in juvenile cases than those applicable in adult proceedings, so",
+     "a3d~69~0691-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "453 U.S. 454",
+   "name": "New York v. Belton",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "abrogated by",
+     "Gant, 556 U.S. at 342-43, 349, 129 S.Ct. 1710 ",
+     "a3d~77~0357-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "507 A.2d 323",
+   "name": "Consumer Party of Pennsylvania v. Commonwealth, 510 Pa. 158",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Pennsylvanians Against Gambling Expansion Fund, Inc. v. Commonwealth, 583 Pa. 275, 316-17, 877 A.2d 383, 408 ",
+     "a3d~77~0587-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "718 A.2d 311",
+   "name": "Commonwealth v. Nixon",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Commonwealth v. Mouzon, 571 Pa. 419, 812 A.2d 617 ",
+     "a3d~77~1263-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "764 A.2d 582",
+   "name": "Commonwealth v. Petaccio",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Mouzon, supra ",
+     "a3d~77~1263-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "700 A.2d 988",
+   "name": "Commonwealth v. Palmer",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Commonwealth v. Archer, 722 A.2d 203 ",
+     "a3d~77~1263-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "506 S.W.2d 128",
+   "name": "National Old Line Ins. Co. v. People, 256 Ark. 137",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled by",
+     "Southern Farm Bureau Life Ins. Co. v. Cowger, supra, are cases in which the insured, like Richison, failed to disclose preexisting conditions in response to “go",
+     "ark-app~64~0271-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "327 S.W.2d 808",
+   "name": "Brawner v. Brawner",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Townsend v. Townsend, 708 S.W.2d 646 ",
+     "br~285~0405-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "473 A.2d 805",
+   "name": "Aronson v. Lewis",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Brehm, 746 A.2d at 253 ",
+     "br~353~0324-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Brehm, 746 A.2d 244. Until recently, to properly assert futility for a “double derivative” claim, a plaintiff was required show that the demand would have been ",
+     "f-supp-2d~763~0423-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "153 F.3d 1011",
+   "name": "United States v. Plunk",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. Hankey, 203 F.3d 1160, 1169 n. 7 ",
+     "f-appx~118~0142-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "950 F.2d 1508",
+   "name": "United States v. Saucedo",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Stinson v. United States, 508 U.S. 36, 113 S.Ct. 1913, 123 L.Ed.2d 598 ",
+     "f-appx~118~0439-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "128 F.3d 191",
+   "name": "Halperin v. Abacus Technology Corp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Baird ex rel Baird v. Rose, 192 F.3d 462 ",
+     "f-appx~118~0726-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "295 U.S. 78",
+   "name": "Berger v. United States",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Stirone v. United States, 361 U.S. 212, 80 S.Ct. 270, 4 L.Ed2d 252 ",
+     "f-appx~118~0949-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "448 U.S. 56",
+   "name": "Ohio v. Roberts",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "abrogated by",
+     "Crawford v. Washington, 541 U.S. 36, 124 S.Ct. 1354, 158 L.Ed.2d 177 ",
+     "f-appx~306~0381-01"
+    ],
+    [
+     "abrogated by",
+     "Crawford v. Washington, 541 U.S. 36,124 S.Ct. 1354, 158 L.Ed.2d 177 ",
+     "f3d~764~1109-01"
+    ],
+    [
+     "abrogated by",
+     "Crawford v. Washington, 541 U.S. 36, 124 S.Ct. 1354, 158 L.Ed.2d 177 ",
+     "f3d~805~0862-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Crawford v. Washington, 541 U.S. 36, 124 S.Ct. 1354, 158 L.Ed.2d 177 ",
+     "so3d~209~0091-02"
+    ],
+    [
+     "abrogated by",
+     "Crawford v. Washington, 541 U.S. 36, 124 S.Ct. 1354, 158 L.Ed.2d 177 ",
+     "sw3d~173~0105-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "331 F.3d 297",
+   "name": "Secaida-Rosales v. INS",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "8 U.S.C. § 1158",
+     "f-appx~306~0670-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "435 F.3d 444",
+   "name": "Jensen v. Potter",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled, in",
+     "part on other grounds by Burlington N. & Santa Fe Ry. Co. v. White, 548 U.S. 53, 126 S.Ct. 2405, 165 L.Ed.2d 345 ",
+     "f-appx~336~0172-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "243 F.3d 858",
+   "name": "Von Gunten v. Maryland",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Burlington N. & Santa Fe Ry. Co. v. White, 548 U.S. 53, 126 S.Ct. 2405, 165 L.Ed.2d 345 ",
+     "f-appx~336~0378-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Burlington N. & Santa Fe Ry. Co. v. White, 548 U.S. 53, 126 S.Ct. 2405, 165 L.Ed.2d 345 ",
+     "f-supp-2d~834~0396-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "40 F.3d 1176",
+   "name": "Hill v. Dekalb Reg’l Youth Det. Ctr",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Hope v. Pelzer, 536 U.S. 730, 739, 122 S.Ct. 2508, 2515, 153 L.Ed.2d 666 ",
+     "f-appx~336~0860-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "615 P.2d 621",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Dura Corp. v. Harned, 708 P.2d 396, 405 n. 5 ",
+     "f-appx~556~0182-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "766 F.2d 179",
+   "name": "Spears v. McCotter",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Neitzke v. Williams, 490 U.S. 319, 324 n. 3, 109 S.Ct. 1827, 104 L.Ed.2d 338 ",
+     "f-appx~556~0305-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "394 F.3d 357",
+   "name": "Positive Black Talk Inc. v. Cash Money Records, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated by",
+     "Reed Elsevier, 559 U.S. at 157, 130 S.Ct. 1237. Dice’s claim fails for a separate reason. Not all copying amounts to copyright infringement. Feist Publ’ns, Inc.",
+     "f-appx~556~0378-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "367 F.3d 594",
+   "name": "Stumpf v. Mitchell",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Bradshaw v. Stumpf 545 U.S. 175, 186-87, 125 S.Ct. 2398, 162 L.Ed.2d 143 ",
+     "f-appx~556~0396-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "445 F.3d 366",
+   "name": "United States v. Davenport",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Irizarry v. United States, 553 U.S. 708, 128 S.Ct. 2198, 171 L.Ed.2d 28 ",
+     "f-appx~556~0688-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "478 F.3d 1226",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. Lopez-Macias, 661 F.3d 485 ",
+     "f-appx~556~0688-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "529 S.W.2d 90",
+   "name": "Board of Regents of the University of Texas v. S & G Construction Company",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "951 S.W.2d 401 ",
+     "f-appx~556~0762-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "456 F.3d 1353",
+   "name": "United States v. Williams",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Kimbrough v. United States, 552 U.S. 85, 128 S.Ct. 558, 169 L.Ed.2d 481 ",
+     "f-appx~556~0793-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "132 F.3d 1359",
+   "name": "GJR Invs., Inc. v. Cnty. of Escambia",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Ashcroft v. Iqbal, 556 U.S. 662, 129 S.Ct. 1937, 173 L.Ed.2d 868 ",
+     "f-appx~556~0869-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "863 F.2d 1125",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Klehr v. A.O. Smith Corp., 521 U.S. 179, 186-91, 117 S.Ct. 1984, 138 L.Ed.2d 373 ",
+     "f-appx~556~0869-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "739 F.2d 160",
+   "name": "Whisenant v. Yuam",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Mallard v. U.S. Dist. Court for the S. Dist. of Iowa, 490 U.S. 296, 109 S.Ct. 1814, 104 L.Ed.2d 318 ",
+     "f-appx~621~0253-02"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "323 U.S. 459",
+   "name": "Ford-Motor Co. v. Dep’t of Treasury",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Lapides v. Bd. of Regents, 535 U.S. 613, 122 S.Ct. 1640, 152 L.Ed.2d 806 ",
+     "f-appx~621~0264-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "429 U.S. 274",
+   "name": "Mt. Healthy City Sch. Dist. Bd. of Educ. v. Doyle",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Burlington N. & Santa Fe. Ry. Co. v. White, 548 U.S. 53, 67, 126 S.Ct. 2405, 165 L.Ed.2d 345 ",
+     "f-appx~621~0309-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "61 F.3d 1241",
+   "name": "Talley v. Bravo Pitino Restaurant",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Gross v. FBL Fin. Servs., Inc., 557 U.S. 167, 129 S.Ct. 2343, 174 L.Ed.2d 119 ",
+     "f-appx~621~0309-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "701 A.2d 70",
+   "name": "Scattered Corp. v. Chicago Stock Exch., Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Brehm v. Eisner, 746 A.2d 244, 253 n. 13 ",
+     "f-appx~621~0449-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "673 A.2d 1207",
+   "name": "Grimes v. Donald",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Brehm, 746 A.2d at 253 n. 13. Nor has Copeland alleged particular facts raising a reasonable doubt regarding the due care with which the board investigated his ",
+     "f-appx~621~0449-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "814 F.2d 565",
+   "name": "King v. Atiyeh",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Lacey v. Maricopa Cty., 693 F.3d 896 ",
+     "f-appx~621~0496-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "468 U.S. 42",
+   "name": "Burnett v. Grattan",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Wilson v. Garcia, 471 U.S. 261, 105 S.Ct. 1938, 85 L.Ed.2d 254 ",
+     "f-appx~621~0517-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "186 F.3d 1301",
+   "name": "Bullington v. United Air Lines, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "National R.R. Passenger Corp. v. Morgan, 536 U.S. 101, 122 S.Ct. 2061, 153 L.Ed.2d 106 ",
+     "f-appx~621~0528-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Nat’l R.R. Passenger Corp. v. Morgan, 536 U.S. 101, 122 S.Ct. 2061, 153 L.Ed.2d 106 ",
+     "f-supp-3d~46~1119-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "282 F.3d 1370",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Egyptian Goddess, Inc. v. Swisa, Inc., 543 F.3d 665, 672-79 ",
+     "f-appx~621~0632-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "48 F.3d 1193",
+   "name": "Sun Hill Indus., Inc. v. Easter Unlimited, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Egyptian Goddess, 543 F.3d at 672-79. If a patentee is able to show that there is no substantial difference between the claimed design and the purported commerc",
+     "f-appx~621~0632-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "386 F.3d 66",
+   "name": "Zhou Yun Zhang v. INS",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Shi Liang Lin v. U.S. Dep’t of Justice, 494 F.3d 296 ",
+     "f-appx~621~0695-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Shi Liang Lin v. U.S. Dep’t of Justice, 494 F.3d 296 ",
+     "f-appx~644~0040-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Shi Liang Lin v. U.S. Dep’t of Justice, 494 F.3d 296, 305 ",
+     "f-appx~644~0075-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Shi Liang Lin v. U.S, Dept. of Justice, 494 F.3d 296 ",
+     "f-appx~644~0085-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "896 F.2d 848",
+   "name": "Miltier v. Beorn",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Farmer, 511 U.S. at 837, 114 S.Ct. 1970. “[A]n inadvertent failure to provide adequate medical care” does not satisfy the standard, and thus mere negligence in ",
+     "f-appx~621~0732-02"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "446 F.3d 637",
+   "name": "Reeves v. Swift Transp. Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Young v. United Parcel Serv., Inc., — U.S. -, 135 S.Ct. 1338, 191 L.Ed.2d 279 ",
+     "f-appx~621~0792-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "194 F.3d 737",
+   "name": "Jackson v. City of Colum bus",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Swierkiewicz v. Sorema N. A., 534 U.S. 506, 122 S.Ct. 992, 152 L.Ed.2d 1 ",
+     "f-appx~621~0825-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Swierkiewicz v. Sorema N.A., 534 U.S. 506, 122 S.Ct. 992, 152 L.Ed.2d 1 ",
+     "f-supp-2d~517~0999-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "97 F.3d 185",
+   "name": "Thurman v. Gramley",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Walker v. O’Brien, 216 F.3d 626, 628-29 & n. 1 ",
+     "f-appx~621~0859-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "533 U.S. 194",
+   "name": "Saucier v. Katz",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Pearson v. Callahan, 555 U.S. 223, 129 S.Ct. 808, 172 L.Ed.2d 565 ",
+     "f-appx~621~0876-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Pearson, 129 S.Ct. at 818. And second, “whether the right was clearly established.” Id. “The relevant, dispositive inquiry in determining whether a right is cle",
+     "f-supp-2d~680~0152-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Pearson, 129 S.Ct. at 821. If the plaintiffs constitutional rights were not violated then the issue of qualified immunity need not be further addressed, since “",
+     "f-supp-2d~708~0438-01"
+    ],
+    [
+     "overruled in part by",
+     "Pearson, 555 U.S. 223, 129 S.Ct. 808. A court may, within its discretion, decide which of the two prongs should, be addressed first in light .of the particular ",
+     "f-supp-3d~151~1135-01"
+    ],
+    [
+     "overruled in part by",
+     "Pearson v. Callahan , 555 U.S. 223, 235-36, 129 S.Ct. 808, 172 L.Ed.2d 565 ",
+     "f-supp-3d~360~0453-01"
+    ],
+    [
+     "abrogated by",
+     "Pearson v. Callahan, 555 U.S. 223, 236, 129 S.Ct. 808, 172 L.Ed.2d 565 ",
+     "f3d~805~0228-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "90 F.3d 1173",
+   "name": "Monette v. Elec. Data Sys. Corp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Lewis, 681 F.3d at 314-16",
+     "f-appx~644~0427-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Lewis v. Humboldt Acquisition Corp., Inc., 681 F.3d 312 ",
+     "f-supp-3d~163~0456-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "30 F.3d 1144",
+   "name": "United States v. Chischilly",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. Preston, 751 F.3d 1008 ",
+     "f-appx~644~0745-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.E.2d",
+   "cite": "157 N.E.2d 638",
+   "name": "Barrett v. Brooks Hosp., Inc., 338 Mass. 754, 758",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Colby, 356 Mass. at 528, 254 N.E.2d 407",
+     "f-supp-2d~118~0073-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.E.2d",
+   "cite": "174 N.E.2d 363",
+   "name": "Boxer v. Boston Symphony Orchestra, Inc., 342 Mass. 537, 538",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Colby, 356 Mass. at 528, 254 N.E.2d 407",
+     "f-supp-2d~118~0073-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "106 F.3d 1368",
+   "name": "Cvelbar v. CBI Illinois, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Internad Union of Operating Engineers, Local 150, AFL—CIO v. Rabine, 161 F.3d 427 ",
+     "f-supp-2d~118~0659-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "478 U.S. 310",
+   "name": "Library of Congress v. Shaw",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated by",
+     "statute on other grounds as stated in Landgraf v. USI Film Prods., 511 U.S. 244, 114 S.Ct. 1483, 128 L.Ed.2d 229 ",
+     "f-supp-2d~118~1286-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "387 U.S. 136",
+   "name": "Abbott Laboratories v. Gardner",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Califano v. Sanders, 430 U.S. 99, 105, 97 S.Ct. 980, 51 L.Ed.2d 192 ",
+     "f-supp-2d~129~0136-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Califano v. Sanders, 430 U.S. 99, 105, 97 S.Ct. 980, 51 L.Ed.2d 192 ",
+     "f-supp-2d~713~0194-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Califano v. Sanders, 430 U.S. 99, 97 S.Ct. 980, 51 L.Ed.2d 192 ",
+     "f-supp-3d~215~0776-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Califano v. Sanders, 430 U.S. 99, 97 S.Ct. 980, 51 L.Ed.2d 192 ",
+     "f-supp-3d~293~0251-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Califano v. Sanders, 430 U.S. 99, 97 S.Ct. 980, 51 L.Ed.2d 192 ",
+     "f-supp-3d~46~0550-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "393 U.S. 410",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Illinois v. Gates, 462 U.S. 213, 103 S.Ct. 2317, 76 L.Ed.2d 527 ",
+     "f-supp-2d~129~0214-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "451 U.S. 527",
+   "name": "Parratt v. Taylor",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds, Daniels v. Williams, 474 U.S. 327, 106 S.Ct. 662, 88 L.Ed.2d 662 ",
+     "f-supp-2d~129~0274-01"
+    ],
+    [
+     "overruled, in",
+     "part on other grounds by Daniels v. Williams, 474 U.S. 327, 106 S.Ct. 662, 88 L.Ed.2d 662 ",
+     "f-supp-2d~219~0635-01"
+    ],
+    [
+     "overruled in part on other grounds by",
+     "Daniels v. Williams , 474 U.S. 327, 106 S.Ct. 662, 88 L.Ed.2d 662 ",
+     "f-supp-3d~306~1028-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Daniels v. Williams, 474 U.S. 327, 106 S.Ct. 662, 88 L.Ed.2d 662 ",
+     "f-supp-3d~56~0211-01"
+    ],
+    [
+     "overruled in",
+     "part on other grounds, Daniels v. Williams, 474 U.S. 327, 106 S.Ct. 662, 88 L.Ed.2d 662 ",
+     "f2d~972~1364-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Daniels v. Williams, 474 U.S. 327, 106 S.Ct. 662, 88 L.Ed.2d 662 ",
+     "f3d~13~0388-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Daniels v. Williams, 474 U.S. 327, 106 S.Ct. 662, 88 L.Ed.2d 662 ",
+     "f3d~13~0545-01"
+    ],
+    [
+     "overruled by",
+     "Daniels v. Williams, 474 U.S. 327, 106 S.Ct. 662, 88 L.Ed.2d 662 ",
+     "f3d~13~1439-01"
+    ],
+    [
+     "overruled in part on other grounds by",
+     "Daniels v. Williams, 474 U.S. 327, 106 S.Ct. 662, 88 L.Ed.2d 662 ",
+     "f3d~195~0531-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "401 U.S. 402",
+   "name": "Preserve Overton Park, Inc. v. Volpe",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Califano v. Sanders, 430 U.S. 99, 97 S.Ct. 980, 51 L.Ed.2d 192 ",
+     "f-supp-2d~197~0586-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Califano v. Sanders, 430 U.S. 99, 97 S.Ct. 980, 51 L.Ed.2d 192 ",
+     "f-supp-2d~517~0391-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Califano v. Sanders, 430 U.S. 99, 97 S.Ct. 980, 51 L.Ed.2d 192 ",
+     "f-supp-2d~580~0184-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Califano v. Sanders, 430 U.S. 99, 105, 97 S.Ct. 980, 51 L.Ed.2d 192 ",
+     "f-supp-2d~713~0871-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Califano, 430 U.S. at 99, 97 S.Ct. 980 ",
+     "f-supp-3d~163~0602-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Califano v. Sanders, 430 U.S. 99, 97 S.Ct. 980, 51 L.Ed.2d 192 ",
+     "f-supp-3d~192~0054-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Califano v. Sanders, 430 U.S. 99, 97 S.Ct. 980, 51 L.Ed.2d 192 ",
+     "f-supp-3d~208~0186-01"
+    ],
+    [
+     "overruled in part on other grounds by",
+     "Califano v. Sanders, 430 U.S. 99, 97 S.Ct. 980, 51 L.Ed.2d 192 ",
+     "f-supp-3d~215~0966-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "772 F.2d 1225",
+   "name": "Fritiofson v. Alexander",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Sabine River Authority v. United States Dep’t of Interior, 951 F.2d 669 ",
+     "f-supp-2d~197~0586-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "604 F.2d 1327",
+   "name": "United States v. Parker",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. Pennon, 816 F.2d 527, 528 ",
+     "f-supp-2d~197~1321-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "137 F.3d 709",
+   "name": "Weng v. United States",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Dusenbery v. United States, 534 U.S. 161, 122 S.Ct. 694, 151 L.Ed.2d 597 ",
+     "f-supp-2d~208~0403-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "770 F.2d 1015",
+   "name": "282.” Cable Elec. Prods., Inc. v. Genmark, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Midwest Indus., Inc. v. Karavan Trailers, Inc., 175 F.3d 1356, 1358-61 ",
+     "f-supp-2d~219~0751-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Midwest Indus., Inc. v. Karavan Trailers, Inc., 175 F.3d 1356, 1358-61 ",
+     "f-supp-2d~219~0758-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Midwest Indus., Inc. v. Karavan Trailers, Inc., 175 F.3d 1356, 50 USPQ2d 1672 ",
+     "f3d~230~1333-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "815 F.2d 1254",
+   "name": "Fielding v. Int’l Harvester Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds in",
+     "Bruch, supra, 489 U.S. 101, 109 S.Ct. 948, 103 L.Ed.2d 80. Voight has failed to meet her burden in this regard. 3. MetLife’s Decision Was Not Based On Clearly E",
+     "f-supp-2d~28~0569-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "416 U.S. 232",
+   "name": "Scheuer v. Rhodes",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Davis v. Scherer, 468 U.S. 183, 104 S.Ct. 3012, 82 L.Ed.2d 139 ",
+     "f-supp-2d~28~0626-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Harlow v. Fitzgerald, 457 U.S. 800, 102 S.Ct. 2727, 73 L.Ed.2d 396 ",
+     "f-supp-2d~289~1259-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Harlow v. Fitzgerald, 457 U.S. 800, 102 S.Ct. 2727, 73 L.Ed.2d 396 ",
+     "f-supp-2d~533~0116-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Davis v. Scherer, 468 U.S. 183, 104 S.Ct. 3012, 82 L.Ed.2d 139 ",
+     "f-supp-2d~713~1092-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Davis v. Scherer, 468 U.S. 183, 104 S.Ct. 3012, 82 L.Ed.2d 139 ",
+     "f-supp-2d~76~1105-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Harlow v. Fitzgerald , 457 U.S. 800, 102 S.Ct. 2727, 73 L.Ed.2d 396 ",
+     "f-supp-3d~288~0099-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Harlow v. Fitzgerald , 457 U.S. 800, 102 S.Ct. 2727, 73 L.Ed.2d 396 ",
+     "f-supp-3d~319~0358-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "372 U.S. 293",
+   "name": "Townsend v. Sain",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds, Keeney v. Tamayo-Reyes, 504 U.S. 1, 5, 112 S.Ct. 1715, 118 L.Ed.2d 318 ",
+     "f-supp-2d~289~0828-01"
+    ],
+    [
+     "overruled in",
+     "other respects by Keeney v. Tamayo-Reyes, 504 U.S. 1, 112 S.Ct. 1715, 118 L.Ed.2d 318 ",
+     "f3d~73~0733-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "927 F.2d 1473",
+   "name": "Davis v. Mason County",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Davis v. City and County of San Francisco, 976 F.2d 1536, 1556 ",
+     "f-supp-2d~289~1181-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "904 F.2d 1379",
+   "name": "D’Emanuele v. Montgomery Ward & Co., Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Burlington v. Dague, 505 U.S. 557, 112 S.Ct. 2638, 120 L.Ed.2d 449 ",
+     "f-supp-2d~289~1181-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "Cal. 2d",
+   "cite": "68 Cal.2d 245",
+   "name": "Van Arsdale v. Hollinger",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds, Privette v. Superior Ct., 5 Cal.4th 689, 21 Cal.Rptr.2d 72, 80 n. 4, 854 P.2d 721, 730 n. 4 ",
+     "f-supp-2d~289~1197-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "84 F.3d 1244",
+   "name": "United States v. Miller",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. Holland, 116 F.3d 1353 ",
+     "f-supp-2d~289~1291-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "722 F.2d 468",
+   "name": "Gonzales v. City of Peoria",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Hodgers-Durgin v. de la Vina, 199 F.3d 1037 ",
+     "f-supp-2d~305~0585-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "266 F.3d 1130",
+   "name": "Regula v. Delta Family-Care Disability Survivor-ship Plan",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Black & Decker Disability Plan v. Nord, 538 U.S. 822, 123 S.Ct. 1965, 155 L.Ed.2d 1034 ",
+     "f-supp-2d~305~1181-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "945 F.2d 667",
+   "name": "Midnight Sessions, Ltd. v. City of Philadelphia",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United Artists, 316 F.3d 392",
+     "f-supp-2d~331~0311-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "United Artists Theatre Cir., Inc. v. Tws. of Warrington, PA, 316 F.3d 392 ",
+     "f-supp-3d~360~0714-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "507 F.2d 216",
+   "name": "Spinks v. Chevron Oil Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds, Gautreaux v. Scurlock Marine, Inc., 107 F.3d 331, 339 ",
+     "f-supp-2d~331~0371-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "66 F.3d 1295",
+   "name": "Tomka v. Seiler",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Burlington Indus., Inc. v. Ellerth, 524 U.S. 742, 118 S.Ct. 2257, 141 L.Ed.2d 633 ",
+     "f-supp-2d~373~0218-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Burlington Indus., Inc. v. Ellerth, 524 U.S. 742, 118 S.Ct. 2257, 141 L.Ed.2d 633 ",
+     "f-supp-2d~957~0259-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Burlington Indus., Inc. v. Ellerth, 524 U.S. 742, 118 S.Ct. 2257, 141 L.Ed.2d 633 ",
+     "f3d~768~0247-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "118 F.3d 76",
+   "name": "Matimak Trading Co. v. Khalily",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated by",
+     "Traffic Stream, 536 U.S. at 92, 122 S.Ct. 2054",
+     "f-supp-2d~373~0584-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "930 F.2d 526",
+   "name": "United States v. Thomas",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. Canoy, 38 F.3d 893 ",
+     "f-supp-2d~373~0878-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F. Supp. 2d",
+   "cite": "21 F.Supp.2d 1207",
+   "name": "Snyder v. San Diego Flowers",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated by",
+     "216 F.3d 827 ",
+     "f-supp-2d~373~1028-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "Cal. 3d",
+   "cite": "39 Cal.3d 501",
+   "name": "Spiritual Psychic Sci. Church v. City of Azusa",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part by",
+     "Kasky v. Nike, Inc., 27 Cal.4th 939, 968, 119 Cal.Rptr.2d 296, 45 P.3d 243 ",
+     "f-supp-2d~373~1094-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.E.2d",
+   "cite": "590 N.E.2d 737",
+   "name": "Digital & Analog Design Corp. v. N. Supply Co., 63 Ohio St.3d 657, 660",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Zoppo v. Homestead Ins. Co., 71 Ohio St.3d 552, 644 N.E.2d 397 ",
+     "f-supp-2d~517~0832-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "123 F.3d 429",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Lee v. Clinton, 209 F.3d 1025 ",
+     "f-supp-2d~517~1238-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "698 F.2d 259",
+   "name": "v. Dep’t of Justice",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "U.S. Dep’t of Justice v. Landano, 508 U.S. 165, 113 S.Ct. 2014, 124 L.Ed.2d 84 ",
+     "f-supp-2d~517~1245-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "637 F.2d 775",
+   "name": "Pain v. United Techs. Corp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Piper Aircraft Co. v. Reyno, 454 U.S. 235, 241, 102 S.Ct. 252, 70 L.Ed.2d 419 ",
+     "f-supp-2d~533~0144-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "239 F.3d 489",
+   "name": "Dawes v. Walker",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Swierkiewicz v. Sorema N.A., 534 U.S. 506, 122 S.Ct. 992, 152 L.Ed.2d 1 ",
+     "f-supp-2d~533~0337-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "765 F.2d 1026",
+   "name": "Brock v. Georgia S.W. Coll",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "McLaughlin v. Richland Shoe Co., 486 U.S. 128, 108 S.Ct. 1677, 100 L.Ed.2d 115 ",
+     "f-supp-2d~533~1160-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "McLaughlin v. Richland Shoe Co., 486 U.S. 128, 108 S.Ct. 1677, 100 L.Ed.2d 115 ",
+     "f-supp-2d~533~1160-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "59 F.3d 1445",
+   "name": "Bieregu v. Reno",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Lewis v. Casey, 518 U.S. 343, 116 S.Ct. 2174, 135 L.Ed.2d 606 ",
+     "f-supp-2d~580~0429-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "77 F.3d 1353",
+   "name": "Tapscott v. MS Dealer Serv. Corp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Cohen v. Office Depot, Inc., 204 F.3d 1069, 1072 ",
+     "f-supp-2d~580~1248-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Cohen v. Office Depot, 204 F.3d 1069 ",
+     "f-supp-3d~376~1312-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "510 U.S. 17",
+   "name": "Harris v. Forklift Sys",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Burlington Indus., Inc. v. Ellerth, 524 U.S. 742, 118 S.Ct. 2257, 141 L.Ed.2d 633 ",
+     "f-supp-2d~680~0430-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "412 F.3d 39",
+   "name": "Fairbrother v. Morrison",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Burlington N. & Santa Fe Ry. Co. v. White, 548 U.S. 53, 126 S.Ct. 2405, 165 L.Ed.2d 345 ",
+     "f-supp-2d~680~0430-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "755 F.2d 352",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Maguire v. Hughes Aircraft Corp., 912 F.2d 67, 69-70 ",
+     "f-supp-2d~680~0659-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "910 F.2d 167",
+   "name": "Lavespere v. Niagara Mach. & Tool Works, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Little v. Liquid Air Corp., 37 F.3d 1069, 1075 n. 14 ",
+     "f-supp-2d~695~0323-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "28 F.3d 446",
+   "name": "Garcia v. Elf Atochem North America",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated in part by",
+     "Oncale v. Sundowner Offshore Services, Inc., 523 U.S. 75, 118 S.Ct. 998, 140 L.Ed.2d 201 ",
+     "f-supp-2d~695~0431-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "172 F.3d 192",
+   "name": "Hollander v. Am. Cyanamid Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Reeves, 530 U.S at 148, 120 S.Ct. at 2109. The burden of establishing a prima facie case is “minimal.” Id. Defendants concede for the purposes of summary judgme",
+     "f-supp-2d~708~0327-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "98 F.3d 1133",
+   "name": "SEC v. American Capital Investments, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Steel Co. v. Citizens for a Better Env’t, 523 U.S. 83, 93-94, 118 S.Ct. 1003, 140 L.Ed.2d 210 ",
+     "f-supp-2d~708~0456-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "698 F.2d 1022",
+   "name": "Fleury v. Harper & Row, Publishers, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Matter of McLinn, 739 F.2d 1395, 1397 ",
+     "f-supp-2d~713~0971-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "874 F.2d 717",
+   "name": "Landmark Land Company of Oklahoma, Inc. v. Buchanan",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Federal Lands Legal Consortium v. U.S., 195 F.3d 1190, 1194 ",
+     "f-supp-2d~76~1173-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F. Supp. 2d",
+   "cite": "154 F.Supp.2d 741",
+   "name": "In re Indep. Energy Holdings PLC See. Litig",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "In re Initial Pub. Offering Sec. Litig., 241 F.Supp.2d 281, 296-97, 297 n. 187 ",
+     "f-supp-2d~763~0423-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "68 F.3d 1420",
+   "name": "Haddon v. United States",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Osborn v. Haley, 549 U.S. 225, 127 S.Ct. 881, 166 L.Ed.2d 819 ",
+     "f-supp-2d~808~0304-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "156 F.3d 416",
+   "name": "Bedford Affiliates v. Sills",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "W.R. Grace & Co.-Conn., 559 F.3d 85",
+     "f-supp-2d~808~0417-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "558 F.2d 91",
+   "name": "Wainwright Sec. Inc. v. Wall Street Transcript Corp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Salinger v. Colting, 607 F.3d 68 ",
+     "f-supp-2d~808~0634-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "810 F.2d 1437",
+   "name": "Myers v. Morris",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Burns v. Reed, 500 U.S. 478, 111 S.Ct. 1934, 114 L.Ed.2d 547 ",
+     "f-supp-2d~808~1174-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "579 F.2d 215",
+   "name": "Factors Etc. v. Pro Arts",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Pirone v. MacMillan, 894 F.2d 579 ",
+     "f-supp-2d~821~0510-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "57 F.3d 253",
+   "name": "Blanche Rd. Corp. v. Bensalem Twp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "United Artists Theatre Circuit, Inc. v. Twp. of Warrington, 316 F.3d 392, 400 ",
+     "f-supp-2d~821~0763-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "365 F.3d 590",
+   "name": "Kuha v. City of Minnetonka",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Szabla v. City of Brooklyn Park, Minn., 486 F.3d 385 ",
+     "f-supp-2d~821~1101-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "355 U.S. 41",
+   "name": "Conley v. Gibson",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Twombly, 550 U.S. 544, 127 S.Ct. 1955",
+     "f-supp-2d~834~0396-01"
+    ],
+    [
+     "abrogated by",
+     "Bell Atl. Corp. v. Twombly, 550 U.S. 544, 545, 127 S.Ct. 1955, 167 L.Ed.2d 929 ",
+     "f-supp-2d~879~1294-01"
+    ],
+    [
+     "overruled in part on other grounds by",
+     "Bell Atl. Corp. v. Twombly, 550 U.S. 544, 127 S.Ct. 1955, 167 L.Ed.2d 929 ",
+     "f-supp-3d~163~0001-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "964 A.2d 330",
+   "name": "Marrone v. Greer & Polman Constr., Inc., 405 N.J.Super. 288",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Dean v. Barrett Homes, Inc., 204 N.J. 286, 8 A.3d 766 ",
+     "f-supp-2d~834~0566-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "997 F.2d 150",
+   "name": "Gafford v. General Elec. Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Hertz Corp. v. Friend, — U.S. —, 130 S.Ct. 1181, 175 L.Ed.2d 1029 ",
+     "f-supp-2d~834~0708-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "211 F.3d 560",
+   "name": "Van Woudenberg v. Gibson",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "McGregor v. Gibson, 248 F.3d 946, 955 ",
+     "f-supp-2d~834~1228-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "McGregor v. Gibson, 248 F.3d 946, 955 ",
+     "f-supp-3d~288~1087-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "180 F.3d 380",
+   "name": "United States v. Arena",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated in part on other grounds by",
+     "United States v. Sekhar, 683 F.3d 436, 440-41 ",
+     "f-supp-2d~879~0231-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "311 F.3d 942",
+   "name": "Gonzalez v. Gutierrez",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Abbott, 130 S.Ct. 1983. The United States accepted Mexico’s accession, and the Convention entered into force between the two countries in 1991. See Hague Conf. ",
+     "f-supp-2d~879~0610-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "202 F.3d 20",
+   "name": "United States v. Gonzalez",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on different grounds by",
+     "Padilla v. Kentucky, 559 U.S. 356, 130 S.Ct. 1473, 176 L.Ed.2d 284 ",
+     "f-supp-2d~957~0160-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "793 F.2d 1261",
+   "name": "Moleculon Research Corp. v. CBS, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Egyptian Goddess, Inc. v. Swisa, Inc., 543 F.3d 665 ",
+     "f-supp-2d~957~0375-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "465 F.3d 96",
+   "name": "Skehan v. Vill. of Mamaroneck",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Appel v. Spiridon, 531 F.3d 138, 140 ",
+     "f-supp-2d~957~0442-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "118 F.3d 864",
+   "name": "Pilgrim v. Trustees of Tufts College",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated in part on other grounds by",
+     "Crowley v. L.L. Bean, Inc., 303 F.3d 387 ",
+     "f-supp-2d~957~0899-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Crowley v. L.L. Bean, Inc., 303 F.3d 387, 405 ",
+     "f-supp-3d~215~0114-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "644 F.2d 779",
+   "name": "Stokes v. Lokken",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Pinter v. Dahl, 486 U.S. 622, 108 S.Ct. 2063, 100 L.Ed.2d 658 ",
+     "f-supp-2d~957~1047-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "802 S.W.2d 152",
+   "name": "Stojkovic v. Weller",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Rodriguez v. Suzuki Motor Corp., 936 S.W.2d 104 ",
+     "f-supp-2d~957~1110-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F. Supp. 2d",
+   "cite": "949 F.Supp.2d 152",
+   "name": "Hodge v. Talkin",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Hodge v. Talkin, 799 F.3d 1145 ",
+     "f-supp-3d~151~0031-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "411 F.3d 427",
+   "name": "Gibson v. Superintendent, N.J. Dep’t of Law & Pub. Safety",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Dique v. N.J. State Police, 603 F.3d 181, 188 ",
+     "f-supp-3d~163~0138-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Dique v. N.J. State Police , 603 F.3d 181, 183 ",
+     "f-supp-3d~290~0371-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "798 F.2d 1279",
+   "name": "Mack v. S. Bay Beer Distribs., Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Astoria Fed. Sav. & Loan Ass’n v. Solimino, 501 U.S. 104, 111 S.Ct. 2166, 115 L.Ed.2d 96 ",
+     "f-supp-3d~163~0755-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Astoria Fed. Sav. & Loan Ass’n v. Solimino, 501 U.S. 104, 111 S.Ct. 2166, 115 L.Ed.2d 96 ",
+     "f-supp-3d~163~0755-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "936 F.2d 1096",
+   "name": "SCFC ILC, Inc. v. Visa USA Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "O Centro, 389 F.3d at 975. If a court instead looks at the parties’ legal rights, then a preliminary injunction will always change the status quo. 6. Here, the ",
+     "f-supp-3d~163~1007-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "874 F.2d 36",
+   "name": "Vincent v. Louis Marx & Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Knowlton v. Deseret Med., Inc., 930 F.2d 116, 123 n. 4 ",
+     "f-supp-3d~163~1050-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "445 F.3d 1261",
+   "name": "United States v. Terrell",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Rita v. United States, 551 U.S. 338, 349, 127 S.Ct. 2456, 168 L.Ed.2d 203 ",
+     "f-supp-3d~163~1078-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Rita v. United States, 551 U.S. 338, 349, 127 S.Ct. 2456, 168 L.Ed.2d 203 ",
+     "f-supp-3d~301~1037-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "800 F.2d 697",
+   "name": "Kossman v. Calumet County",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Coston v. Plitt Theatres, Inc., 860 F.2d 834 ",
+     "f-supp-3d~163~1165-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "185 F.3d 939",
+   "name": "Bendixen v. Standard Ins. Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Abatie v. Alta Health & Life Ins. Co., 458 F.3d 955, 965 ",
+     "f-supp-3d~163~1218-01"
+    ],
+    [
+     "overruled in part on other grounds by",
+     "Abatie v. Alta Health & Life Ins. Co., 458 F.3d 955, 966-69 ",
+     "f-supp-3d~215~0942-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "343 F.3d 57",
+   "name": "Hoeft v. MVL Grp., Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Hall St., 552 U.S. 576, 128 S.Ct. 1396. Rather, “they must be given force and effect by being converted to judicial orders by courts.” D.H. Blair, 462 F.3d at 1",
+     "f-supp-3d~18~0389-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "258 F.3d 62",
+   "name": "Rule 56.1. Holtz v. Rockefeller & Co., Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Gross v. FBL Fin. Servs., Inc., 557 U.S. 167, 129 S.Ct. 2343, 174 L.Ed.2d 119 ",
+     "f-supp-3d~18~0534-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "542 U.S. 1",
+   "name": "Elk Grove Unified Sch. Dist. v. Newdow",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Lexmark Int’l, Inc. v. Static Control Components, Inc., — U.S. -, 134 S.Ct. 1377, 188 L.Ed.2d 392 ",
+     "f-supp-3d~18~0810-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Lexmark Int'l, Inc. v. Static Control Components, Inc. , 572 U.S. 118, 134 S.Ct. 1377, 188 L.Ed.2d 392 ",
+     "f-supp-3d~375~1264-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "250 F.3d 668",
+   "name": "Lee v. City of L.A",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Galbraith v. Cnty. of Santa Clara, 307 F.3d 1119 ",
+     "f-supp-3d~192~1045-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Galbraith v. Cty. of Santa Clara , 307 F.3d 1119 ",
+     "f-supp-3d~375~1110-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "920 F.2d 57",
+   "name": "Oglesby v. Dep’t of Army",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds, 79 F.3d 1172 ",
+     "f-supp-3d~208~0265-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "265 F.3d 15",
+   "name": "Rivera-Rodríguez v. Frito Lay Snacks Caribbean",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Nat’l R.R. Passenger Corp. v. Morgan, 536 U.S. 101, 122 S.Ct. 2061, 153 L.Ed.2d 106 ",
+     "f-supp-3d~208~0401-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "54 F.3d 1207",
+   "name": "Mooney v. Aramco Servs. Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Desert Palace, Inc. v. Costa., 539 U.S. 90, 123 S.Ct. 2148, 156 L.Ed.2d 84 ",
+     "f-supp-3d~208~0811-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "390 F.3d 695",
+   "name": "Cooper v. S. Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Ash v. Tyson Foods, Inc., 546 U.S. 454, 126 S.Ct. 1195, 163 L.Ed.2d 1053 ",
+     "f-supp-3d~208~1074-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "488 F.2d 714",
+   "name": "Johnson v. Georgia Highway Exp., Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Blanchard v. Bergeron, 489 U.S. 87, 92-93, 109 S.Ct. 939, 103 L.Ed.2d 67 ",
+     "f-supp-3d~212~0412-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Blanchard , 489 U.S. 87, 109 S.Ct. 939 ",
+     "f-supp-3d~317~0943-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "540 U.S. 93",
+   "name": "McConnell v. FEC",
+   "verdict": "VERIFIED",
+   "status": "overruled in part",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Citizens United, 558 U.S. 310, 130 S.Ct. 876, 175 L.Ed.2d 753, the Supreme Court highlighted the differences between interest groups and political parties: “Int",
+     "f-supp-3d~212~0753-01"
+    ],
+    [
+     "overruled in part on other grounds by",
+     "Citizens United , 558 U.S. at 365-66, 130 S.Ct. 876 ",
+     "f3d~925~0858-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "84 F.3d 1162",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds in",
+     "Acri v. Varian Associates, 114 F.3d 999, 1001 ",
+     "f-supp-3d~212~0938-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "653 F.3d 863",
+   "name": "Payne v. Peninsula Sch. Dist",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Albino v. Baca, 747 F.3d 1162 ",
+     "f-supp-3d~215~0949-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "955 F.2d 641",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Systemcare, Inc. v. Wang Labs. Corp., 117 F.3d 1137 ",
+     "f-supp-3d~215~1149-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "165 F.3d 221",
+   "name": "Conte Bros. Auto., Inc. v. Quaker State-Slick 50, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Lexmark Int’l, Inc. v. Static Control Component's, Inc., - U.S. -, 134 S.Ct. 1377, 188 L.Ed.2d 392 ",
+     "f-supp-3d~26~0304-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.E.2d",
+   "cite": "444 N.E.2d 131",
+   "name": "S.J. Groves & Sons Co. v. State, 93 Ill.2d 397, 67 Ill.Dec. 92",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Rossetti Contracting Co. v. Court of Claims, 109 Ill.2d 72, 92 Ill.Dec. 521, 485 N.E.2d 332 ",
+     "f-supp-3d~26~0727-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "236 F.3d 495",
+   "name": "Tosco Corp. v. Cmtys. for a Better Env’t",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Hertz Corp. v. Friend 559 U.S. 77, 130 S.Ct. 1181, 175 L.Ed.2d 1029 ",
+     "f-supp-3d~26~0955-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "881 F.2d 1504",
+   "name": "E.E.O.C. v. Hacienda Hotel",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part by",
+     "Burlington Indus., Inc. v. Ellerth, 524 U.S. 742, 118 S.Ct. 2257, 141 L.Ed.2d 633 ",
+     "f-supp-3d~269~0935-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "120 F.3d 1028",
+   "name": "United States v. Ramos-Oseguera",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. Nordby, 225 F.3d 1053 ",
+     "f-supp-3d~269~1004-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.3d",
+   "cite": "30 P.3d 789",
+   "name": "Atmel Corp. v. Vitesse Semiconductor. Corp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Ingold v. AIM-CO/Bluffs, L.L.C. Apartments, 159 P.3d 116 ",
+     "f-supp-3d~269~1112-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "446 U.S. 156",
+   "name": "Voting Rights Act.” City of Rome v. United States",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Shelby Cty., 133 S.Ct. 2612. As a result, we agree with the Sixth Circuit that “Congress may abrogate sovereign immunity by passing legislation under the Fiftee",
+     "f-supp-3d~269~1266-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Shelby Cty., Ala. v. Holder , 570 U.S. 529, 133 S.Ct. 2612, 186 L.Ed.2d 651 ",
+     "f-supp-3d~301~1297-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "75 F.3d 668",
+   "name": "El-Fadl v. Cent. Bank of Jordan",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Samantar v. Yousuf, 560 U.S. 305, 130 S.Ct. 2278, 176 L.Ed.2d 1047 ",
+     "f-supp-3d~288~0272-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "200 F.3d 189",
+   "name": "Annulli v. Panikkar",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Rotella v. Wood, 528 U.S. 549, 120 S.Ct. 1075, 145 L.Ed.2d 1047 ",
+     "f-supp-3d~288~0597-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "36 F.3d 453",
+   "name": "Taylor v. Gregg",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Castellano v. Fragozo , 352 F.3d 939, 949 ",
+     "f-supp-3d~288~0711-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "82 F.3d 651",
+   "name": "Brown v. CSC Logic",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated in part by",
+     "Reeves v. Sanderson Plumbing Prods., Inc. , 530 U.S. 133, 151, 120 S.Ct. 2097, 147 L.Ed.2d 105 ",
+     "f-supp-3d~288~0749-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "970 F.2d 816",
+   "name": "Read Corp. v. Portec, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated in part on other grounds by",
+     "Markman v. Westview Instruments, Inc. , 517 U.S. 370, 116 S.Ct. 1384, 134 L.Ed.2d 577 ",
+     "f-supp-3d~288~0872-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "743 F.2d 1140",
+   "name": "Liaw Su Teng v. Skaarup Shipping Corp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "In re Air Crash Disaster Near New Orleans, La. on July 9, 1982, 821 F.2d 1147 ",
+     "f-supp-3d~288~1087-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "322 F.3d 942",
+   "name": "United Phosphorus, Ltd. v. Angus Chem. Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Minn-Chem, Inc. v. Agrium, Inc. , 683 F.3d 845, 848 ",
+     "f-supp-3d~290~0852-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "468 U.S. 737",
+   "name": "Allen v. Wright",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Lexmark Int'l, Inc. v. Static Control Components, Inc. , --- U.S. ----, 134 S.Ct. 1377, 1387-88, 188 L.Ed.2d 392 ",
+     "f-supp-3d~290~0852-01"
+    ],
+    [
+     "abrogated in part on other grounds by",
+     "Lexmark Int'l, Inc., supra , 572 U.S. 118, 134 S.Ct. 1377 ",
+     "f-supp-3d~360~0288-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Lexmark Int’l, Inc. v. Static Control Components, Inc., — U.S. -, 134 S.Ct. 1377, 188 L.Ed.2d 392 ",
+     "f-supp-3d~46~0550-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Lexmark Int'l, Inc. v. Static Control Components,Inc. , 572 U.S. 118, 134 S.Ct. 1377, 188 L.Ed.2d 392 ",
+     "f3d~925~1205-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "977 F.2d 1147",
+   "name": "Am. Agric. Movement, Inc. v. Bd. of Trade of Chi",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Time Warner Cable v. Doyle , 66 F.3d 867 ",
+     "f-supp-3d~290~0874-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "392 F.3d 834",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Blackburn v. Oaktree Cap. Mgmt., LLC , 511 F.3d 633 ",
+     "f-supp-3d~290~1136-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "613 So.2d 359",
+   "name": "Wilma Corp. v. Fleming Foods of Alabama, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Bruce v. Cole , 854 So.2d 47 ",
+     "f-supp-3d~290~1279-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.W.2d",
+   "cite": "383 N.W.2d 590",
+   "name": "Fed. Kemper Ins. Co. v. Health Ins. Admin., Inc. , 424 Mich. 537",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled by",
+     "Auto Club Ins. Ass'n v. Frederick & Herrud, Inc. , 443 Mich. 358, 505 N.W.2d 820 ",
+     "f-supp-3d~293~0716-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "747 F.3d 557",
+   "name": "Reese v. Malone",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Align Tech., Inc. , 856 F.3d 605. 1. Representations Relating to the Existence of the Contract. Plaintiff contends, in essence, that every challenged representa",
+     "f-supp-3d~293~0994-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "961 F.2d 1526",
+   "name": "U.S. v. Ward",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds in",
+     "U.S. v. Little , 18 F.3d 1499, 1504 ",
+     "f-supp-3d~293~1288-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.W.2d",
+   "cite": "489 N.W.2d 298",
+   "name": "Maresh v. State , 241 Neb. 496",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Davis v. State , 297 Neb. 955, 902 N.W.2d 165 ",
+     "f-supp-3d~301~0949-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.W.2d",
+   "cite": "496 N.W.2d 543",
+   "name": "Vilas v. Steavenson , 242 Neb. 801",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "DeWester v. Watkins , 275 Neb. 173, 745 N.W.2d 330 ",
+     "f-supp-3d~301~0949-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "14 F.3d 449",
+   "name": "Branch v. Tunnell",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Galbraith v. Cty. of Santa Clara , 307 F.3d 1119 ",
+     "f-supp-3d~301~0963-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Galbraith v. County of Santa Clara, 307 F.3d 1119 ",
+     "f-supp-3d~56~1121-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "466 U.S. 2",
+   "name": "Jefferson Par. Hosp. Dist. No. 2 v. Hyde",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Ill. Tool Works Inc. v. Indep. Ink, Inc. , 547 U.S. 28, 126 S.Ct. 1281, 164 L.Ed.2d 26 ",
+     "f-supp-3d~301~0963-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Illinois Tool Works Inc. v. Indep. Ink, Inc. , 547 U.S. 28, 126 S.Ct. 1281, 164 L.Ed.2d 26 ",
+     "f-supp-3d~360~0788-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "805 F.3d 1204",
+   "name": "United States v. Madrid",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part by",
+     "Beckles v. United States, --- U.S. ----, 137 S.Ct. 886, 197 L.Ed.2d 145 ",
+     "f-supp-3d~301~1037-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Beckles v. United States , --- U.S. ----, 137 S.Ct. 886, 197 L.Ed.2d 145 ",
+     "f3d~892~1053-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "212 F.3d 571",
+   "name": "Gupta v. Fla. Bd. of Regents",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Burlington N. & Santa Fe Ry. Co. v. White , 548 U.S. 53, 126 S.Ct. 2405, 165 L.Ed.2d 345 ",
+     "f-supp-3d~301~1099-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Burlington N. & Santa Fe Ry. Co. v. White, 548 U.S. 53, 126 S.Ct. 2405, 165 L.Ed.2d 345 ",
+     "f-supp-3d~56~1232-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "382 F.3d 1241",
+   "name": "Klay v. Humana, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated in part on other grounds by",
+     "Bridge v. Phoenix Bond & Indem. Co., 553 U.S. 639, 128 S.Ct. 2131, 170 L.Ed.2d 1012 ",
+     "f-supp-3d~301~1203-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "921 F.2d 1465",
+   "name": "Pelletier v. Zweifel",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Bridge v. Phoenix Bond & Indemnity Co., 553 U.S. 639, 128 S.Ct. 2131, 170 L.Ed.2d 1012 ",
+     "f-supp-3d~301~1203-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "737 F.2d 1",
+   "name": "Hobson v. Wilson",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Leatherman v. Tarrant Cnty. Narcotics Intelligence & Coordination Unit , 507 U.S. 163, 113 S.Ct. 1160, 122 L.Ed.2d 517 ",
+     "f-supp-3d~306~0070-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "820 F.2d 1245",
+   "name": "Haynesworth v. Miller",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Hartman v. Moore , 547 U.S. 250, 126 S.Ct. 1695, 164 L.Ed.2d 441 ",
+     "f-supp-3d~306~0223-01"
+    ],
+    [
+     "abrogated in part by",
+     "Hartman , 547 U.S. 250, 126 S.Ct. 1695, 164 L.Ed.2d 441 . The Circuit has also assumed that Bivens was available for a prisoner who asserted retaliatory restric",
+     "f-supp-3d~319~0348-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "494 F.3d 1027",
+   "name": "Ass'n of Irritated Residents v. EPA",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated by",
+     "Sierra Club , 648 F.3d 848. DoD counsel proffered, without contradiction, that Plaintiff Michael Schwartz stayed on-base for a total of 29 days in 2016, always ",
+     "f-supp-3d~306~0265-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "744 F.2d 935",
+   "name": "William Z. Salcer, Panfeld, Edelman v. Envicon Equities Corp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Salcer v. Envicon Equities Corp., 478 U.S. 1015, 106 S.Ct. 3324, 92 L.Ed.2d 731 ",
+     "f-supp-3d~306~0629-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "302 U.S. 319",
+   "name": "Palko v. Connecticut",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Benton v. Maryland , 395 U.S. 784, 89 S.Ct. 2056, 23 L.Ed.2d 707 ",
+     "f-supp-3d~306~0697-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "478 U.S. 186",
+   "name": "Bowers v. Hardwick",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Lawrence v. Texas , 539 U.S. 558, 123 S.Ct. 2472, 156 L.Ed.2d 508 ",
+     "f-supp-3d~306~0697-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "274 F.3d 974",
+   "name": "Title II. Reickenbacker v. Foster",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated by",
+     "Tennessee v. Lane , 541 U.S. 509, 124 S.Ct. 1978, 158 L.Ed.2d 820 ",
+     "f-supp-3d~306~0897-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "467 F.3d 943",
+   "name": "United States v. Armstead",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Descamps v. United States , 570 U.S. 254, 133 S.Ct. 2276, 186 L.Ed.2d 438 ",
+     "f-supp-3d~306~1023-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "545 F.3d 685",
+   "name": "Phelps-Roper v. Nixon",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Phelps-Roper v. City of Manchester, Mo., 697 F.3d 678, 686 ",
+     "f-supp-3d~306~1131-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Phelps-Roper v. City of Manchester, Mo., 697 F.3d 678 ",
+     "f-supp-3d~57~1146-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "500 F.2d 267",
+   "name": "United States v. Toscanino",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "In re Terrorist Bombings of U.S. Embassies in E. Africa, 552 F.3d 157, 167 ",
+     "f-supp-3d~317~0786-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "320 F.3d 748",
+   "name": "Rogers v. City of Chicago",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Hill v. Tangherlini , 724 F.3d 965 ",
+     "f-supp-3d~319~1004-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "349 F.3d 354",
+   "name": "Gauger v. Hendle",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Wallace v. City of Chicago , 440 F.3d 421, 423 ",
+     "f-supp-3d~319~1004-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "256 F.3d 747",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Manuel v. City of Joliet , --- U.S. ----, 137 S.Ct. 911, 197 L.Ed.2d 312 ",
+     "f-supp-3d~319~1004-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "274 F.3d 687",
+   "name": "Mikes v. Straus",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Universal Health Servs., Inc. v. United States ex rel. Escobar , 579 U.S. ----, 136 S.Ct. 1989, 195 L.Ed.2d 348 ",
+     "f-supp-3d~336~0119-01"
+    ],
+    [
+     "abrogated by",
+     "Universal Health Servs., Inc. v. United States , --- U.S. ----, 136 S.Ct. 1989, 195 L.Ed.2d 348 ",
+     "f-supp-3d~336~0119-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "649 F.3d 1336",
+   "name": "Spectralytics, Inc. v. Cordis Corp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Halo Elecs., Inc. v. Pulse Elecs., Inc. , --- U.S. ----, 136 S.Ct. 1923, 195 L.Ed.2d 278 ",
+     "f-supp-3d~336~0333-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "853 F.2d 1568",
+   "name": "Fromson v. W. Litho Plate & Supply Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Knorr-Bremse Systeme Fuer Nutzfahrzeuge GmbH v. Dana Corp. , 383 F.3d 1337 ",
+     "f-supp-3d~336~0333-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "366 F.3d 930",
+   "name": "Nat'l Wrestling Coaches Ass'n v. Dep't of Educ",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Perry Capital LLC v. Mnuchin , 864 F.3d 591, 620 ",
+     "f-supp-3d~336~0763-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "599 F.2d 341",
+   "name": "AMF Inc. v. Sleekcraft Boats",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Mattel, Inc. v. Walking Mountain Prods. , 353 F.3d 792 ",
+     "f-supp-3d~336~1172-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "987 F.2d 637",
+   "name": "Metro Pub., Ltd. v. San Jose Mercury News",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Roe v. Anderson , 134 F.3d 1400 ",
+     "f-supp-3d~336~1191-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "364 F.3d 535",
+   "name": "Retail Servs., Inc. v. Freebies Publ'g",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Verisign, Inc. v. XYZ.COM LLC , 891 F.3d 481 ",
+     "f-supp-3d~336~1191-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Verisign, Inc. v. XYZ.com, LLC , 891 F.3d 481, 488 ",
+     "f-supp-3d~376~1322-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F. Supp. 2d",
+   "cite": "268 F.Supp.2d 1197",
+   "name": "ESA.\" Home Builders Ass'n of N. Cal. v. U.S. Fish & Wildlife Serv",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated in part on other grounds by",
+     "Home Builders Ass'n of N. Cal. v. U.S. Fish & Wildlife Serv. , 616 F.3d 983 ",
+     "f-supp-3d~344~0355-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "476 U.S. 747",
+   "name": "Thornburgh v. American College of Obstetricians and Gynecologists",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Planned Parenthood of Se. Pennsylvania v. Casey , 505 U.S. 833, 112 S.Ct. 2791, 120 L.Ed.2d 674 ",
+     "f-supp-3d~344~0518-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "636 F.2d 1287",
+   "name": "Allen v. Cent. Intelligence Agency",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Founding Church of Scientology of Washington, D.C., Inc. v. Smith , 721 F.2d 828, 830 ",
+     "f-supp-3d~344~0560-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "490 U.S. 435",
+   "name": "United States v. Halper",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "abrogated by",
+     "Hudson, 522 U.S. at 101-02, 118 S.Ct. 488, to determine that the imposition of a civil fine pursuant to Section 5321 was punitive. Hall, 730 F.Supp. at 649, 655",
+     "f-supp-3d~344~1354-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Hudson v. United States, 522 U.S. 93, 118 S.Ct. 488, 139 L.Ed.2d 450 ",
+     "sw3d~367~0737-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F. Supp. 3d",
+   "cite": "103 F.Supp.3d 382",
+   "name": "Duka v. U.S. SEC",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "abrogated by",
+     "Tilton , 824 F.3d 276 ",
+     "f-supp-3d~360~0434-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "364 F.3d 671",
+   "name": "PR Diamonds, Inc. v. Chandler",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Doshi v. Gen. Cable Corp., 823 F.3d 1032 ",
+     "f-supp-3d~360~0714-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "989 F.2d 985",
+   "name": "Gilbert/Robinson, Inc. v. Carrie Beverage-Missouri, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Lexmark Int'l, Inc. v. Static Control Components, Inc., 572 U.S. 118, 134 S.Ct. 1377, 188 L.Ed.2d 392 ",
+     "f-supp-3d~360~1039-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "848 F.2d 1265",
+   "name": "Weisberg v. U.S. Dep't of Justice",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "King v. Palmer , 950 F.2d 771 ",
+     "f-supp-3d~375~0050-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "139 F.3d 338",
+   "name": "Gallagher v. Delaney",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Burlington Indus., Inc. v. Ellerth , 524 U.S. 742, 118 S.Ct. 2257, 141 L.Ed.2d 633 ",
+     "f-supp-3d~375~0245-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "704 F.3d 453",
+   "name": "Glazer v. Chase Home Fin",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Obduskey v. McCarthy & Holthus LLP , --- U.S. ----, 139 S.Ct. 1029, --- L.Ed.2d ---- ",
+     "f-supp-3d~375~0819-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "460 F.3d 818",
+   "name": "Everett v. Verizon Wireless, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Hertz Corp. v. Friend , 559 U.S. 77, 130 S.Ct. 1181, 175 L.Ed.2d 1029 ",
+     "f-supp-3d~375~0898-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "375 F.3d 936",
+   "name": "Squaw Valley Dev. Corp. v. Goldberg",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Action Apartment Ass'n Inc. v. Santa Monica Rent Control Bd. , 509 F.3d 1020, 1025 ",
+     "f-supp-3d~376~0476-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "223 F.3d 1082",
+   "name": "Bancroft & Masters, Inc. v. Augusta Nat'l, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Yahoo! Inc. v. La Ligue Contre Le Racisme Et L'Antisemitisme , 433 F.3d 1199, 1207 ",
+     "f-supp-3d~376~0654-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "125 F.3d 732",
+   "name": "Freeman v. Arpaio",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Shakur v. Schriro , 514 F.3d 878, 884-85 ",
+     "f-supp-3d~376~1023-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "895 P.2d 1269",
+   "name": "People for Ethical Treatment of Animals v. Bobby Berosini, Ltd. , 111 Nev. 615",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "City of Las Vegas Downtown Redev. Agency v. Hecht , 113 Nev. 632, 940 P.2d 127 ",
+     "f-supp-3d~376~1062-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "191 F.3d 208",
+   "name": "Nabisco, Inc. v. PF Brands, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Moseley v. V Secret Catalogue, Inc., 537 U.S. 418, 123 S.Ct. 1115, 155 L.Ed.2d 1 ",
+     "f-supp-3d~46~0255-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F. Supp. 2d",
+   "cite": "483 F.Supp.2d 327",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part by",
+     "Stoneridge Inv. Partners, LLC v. Scientific-Atlanta Inc., 552 U.S. 148, 161, 171, 128 S.Ct. 761, 169 L.Ed.2d 627 ",
+     "f-supp-3d~46~0387-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "478 U.S. 597",
+   "name": "United States v. James",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated by",
+     "Central Green Co. v. United States, 531 U.S. 425, 121 S.Ct. 1005, 148 L.Ed.2d 919 ",
+     "f-supp-3d~46~0844-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "202 F.3d 560",
+   "name": "Cruz v. Coach Stores, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Swierkiewicz, 534 U.S. at 510, 122 S.Ct. 992. “In assessing whether a plaintiff has established that an adverse employment action was motivated by discriminator",
+     "f-supp-3d~56~0456-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "10 F.3d 46",
+   "name": "Lambert v. Genesee Hosp",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Hasten v. Saint-Gobain Performance Plastics Corp., — U.S.-, 131 S.Ct. 1325, 1330-31, 179 L.Ed.2d 379 ",
+     "f-supp-3d~56~0456-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "498 F.3d 1373",
+   "name": "BMC Res., Inc. v. Paymentech, L.P",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "692 F.3d 1301 ",
+     "f-supp-3d~56~0626-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "772 F.2d 1358",
+   "name": "Afram Exp. Corp. v. Metallurgiki Halyps, S.A",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Salve Regina Coll. v. Russell, 499 U.S. 225, 111 S.Ct. 1217, 113 L.Ed.2d 190 ",
+     "f-supp-3d~56~0875-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "335 F.3d 843",
+   "name": "In re Read-Rite Corp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated by",
+     "Tellabs on other grounds, as recognized in South Ferry LP, No. 2 v. Killinger, 542 F.3d 776 ",
+     "f-supp-3d~56~1121-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.E.2d",
+   "cite": "665 N.E.2d 1121",
+   "name": "Cuervo v. Cincinnati Ins. Co., 76 Ohio St.3d 41",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Doe v. Shaffer, 90 Ohio St.3d 388, 738 N.E.2d 1243 ",
+     "f-supp-3d~56~1210-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "264 F.3d 622",
+   "name": "Murray Hill Publ’ns, Inc. v. ABC Commc’ns, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Reed Elsevier, Inc. v. Muchnick, 559 U.S. 154, 130 S.Ct. 1237, 176 L.Ed.2d 18 ",
+     "f-supp-3d~57~0985-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "144 F.3d 1157",
+   "name": "Woo v. Deluxe Corp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated in part by",
+     "Metro. Life Ins. Co. v. Glenn, 554 U.S. 105, 115-17, 128 S.Ct. 2343, 171 L.Ed.2d 299 ",
+     "f-supp-3d~57~1095-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "25 F.3d 616",
+   "name": "Lutheran Med. Ctr. v. Contractors, Laborers, Teamsters & Eng’rs Health & Welfare Plan",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Martin v. Ark. Blue Cross & Blue Shield, 299 F.3d 966 ",
+     "f-supp-3d~57~1281-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "208 F.3d 1073",
+   "name": "Simon v. Value Behavioral Health, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Odom v. Microsoft Corp., 486 F.3d 541, 551 ",
+     "f-supp-3d~57~1281-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "182 F.2d 180",
+   "name": "United States v. Plymouth Coupe",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in",
+     "United States v. $1,058.00 in United States Currency, 323 F.2d 211 ",
+     "f-supp~356~1205-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "416 U.S. 396",
+   "name": "Procunier v. Martinez",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part by",
+     "Thornburgh v. Abbott, 490 U.S. 401, 411-14, 109 S.Ct. 1874, 1880-82, 104 L.Ed.2d 459 ",
+     "f2d~972~0204-01"
+    ],
+    [
+     "overruled in",
+     "part on other grounds, Thornburgh v. Abbott, 490 U.S. 401, 109 S.Ct. 1874, 104 L.Ed.2d 459 ",
+     "f3d~154~0128-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "365 U.S. 167",
+   "name": "Monroe v. Pape",
+   "verdict": "VERIFIED",
+   "status": "overruled in part",
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds, Monell v. Dep’t of Social Services, 436 U.S. 658, 690-691, 98 S.Ct. 2018, 2036, 56 L.Ed.2d 611 ",
+     "f3d~13~0791-01"
+    ],
+    [
+     "overruled by",
+     "Monell, 436 U.S. at 663, 98 S.Ct. 2018, the Supreme Court held that municipalities were not “persons” under § 1983. In reaching this conclusion, the court relie",
+     "f3d~572~1162-01"
+    ],
+    [
+     "overruled in",
+     "part on other grounds, Monell, 436 U.S. at 690-701, 98 S.Ct. at 2035-41. This analysis cannot be easily extended, however, when the issue is a breach of an affi",
+     "f3d~66~1402-01"
+    ],
+    [
+     "overruled in part on other grounds by",
+     "Monell v. Dep’t of Soc. Servs., 436 U.S. 658, 98 S.Ct. 2018, 56 L.Ed.2d 611 ",
+     "f3d~768~0806-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "907 F.2d 781",
+   "name": "United States v. Streeter",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. Wise, 976 F.2d 393 ",
+     "f3d~13~1391-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "162 U.S. 625",
+   "name": "Crain v. United States",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Garland v. Washington, 232 U.S. 642, 34 S.Ct. 456, 58 L.Ed. 772 ",
+     "f3d~13~1421-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "900 F.2d 506",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Director, OWCP v. General Dynamics Corp. ",
+     "f3d~138~0134-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "448 U.S. 448",
+   "name": "Fullilove v. Klutznick",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Adarand Constructors, Inc. v. Pena, 515 U.S. 200, 115 S.Ct. 2097, 132 L.Ed.2d 158. It is equally sensible that Congress, in using federal educational funds as t",
+     "f3d~138~0653-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.E.2d",
+   "cite": "210 S.E.2d 714",
+   "name": "",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Diamond v. American Family Corp., 186 Ga.App. 681, 368 S.E.2d 350, cert. denied ",
+     "f3d~20~1137-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "462 U.S. 393",
+   "name": "NLRB v. Transp. Mgmt. Corp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Director, OWCP v. Greenwich Collieries, 512 U.S. 267, 114 S.Ct. 2251, 129 L.Ed.2d 221, ",
+     "f3d~230~0102-01"
+    ],
+    [
+     "overruled in",
+     "other respects, Director, Office of Workers’ Compensation Programs v. Greenwich Collieries, 512 U.S. 267, 278, 114 S.Ct. 2251, 129 L.Ed.2d 221 ",
+     "f3d~245~0819-01"
+    ],
+    [
+     "abrogated in part on other grounds by",
+     "Dir., Office of Workers’ Comp. Programs v. Greenwich Collieries, 512 U.S. 267, 114 S.Ct. 2251, 129 L.Ed.2d 221 ",
+     "f3d~805~1000-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "82 F.3d 1315",
+   "name": "United States v. Fike",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "United States v. Brown, 161 F.3d 256 ",
+     "f3d~230~0148-01"
+    ],
+    [
+     "overruled in part on other grounds by",
+     "United States v. Brown, 161 F.3d 256 ",
+     "f3d~230~0148-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "498 U.S. 39",
+   "name": "Cage v. Louisiana",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Estelle v. McGuire, 502 U.S. 62, 112 S.Ct. 475, 116 L.Ed.2d 385 ",
+     "f3d~230~0421-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "370 U.S. 195",
+   "name": "Sinclair Refining Co. v. Atkinson",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Boys Markets, Inc. v. Retail Clerks Union, Local 770, 398 U.S. 235, 90 S.Ct. 1583, 26 L.Ed.2d 199 ",
+     "f3d~230~0569-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Boys Mkts., Inc. v. Retail Clerks Union, Loc. 770 , 398 U.S. 235, 90 S.Ct. 1583, 26 L.Ed.2d 199 ",
+     "f3d~892~1311-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "605 So.2d 38",
+   "name": "W.J. Runyon & Son, Inc. v. Davis",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Richardson v. APAC-Mississippi, Inc., 631 So.2d 143 ",
+     "f3d~230~0822-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "75 F.3d 1470",
+   "name": "United States v. 9844 S. Titan Court, Unit 9, Littleton, Col",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "United States v. Ursery, 518 U.S. 267, 116 S.Ct. 2135, 135 L.Ed.2d 549 ",
+     "f3d~245~0625-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "63 F.3d 807",
+   "name": "Turner v. Marshall",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Tolbert v. Page, 182 F.3d 677 ",
+     "f3d~245~1042-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Tolbert v. Page, 182 F.3d 677 ",
+     "f3d~245~1042-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "306 F.3d 231",
+   "name": "United States v. Wilson",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. Gould, 364 F.3d 578, 586 ",
+     "f3d~408~0214-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "497 U.S. 639",
+   "name": "Walton v. Arizona",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds, Ring v. Arizona, 536 U.S. 584, 609, 122 S.Ct. 2428, 153 L.Ed.2d 556 ",
+     "f3d~408~0423-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Ring v. Arizona, 536 U.S. 584, 122 S.Ct. 2428, 153 L.Ed.2d 556 ",
+     "f3d~764~0594-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "874 F.2d 1145",
+   "name": "United States v. Douglas",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "United States v. Durrive, 902 F.2d 1221 ",
+     "f3d~408~0855-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "248 F.3d 585",
+   "name": "Montenegro v. United States",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Ashley v. United States, 266 F.3d 671 ",
+     "f3d~408~0945-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "359 U.S. 41",
+   "name": "Brown v. United States",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part by",
+     "Harris v. United States, 382 U.S. 162, 86 S.Ct. 352, 15 L.Ed.2d 240 ",
+     "f3d~408~1184-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "372 U.S. 391",
+   "name": "Fay v. Noia",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Coleman v. Thompson, 501 U.S. 722, 111 S.Ct. 2546, 115 L.Ed.2d 640 ",
+     "f3d~408~1262-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "785 F.2d 767",
+   "name": "United States v. Terrovona",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds in",
+     "United States v. Hardesty, 977 F.2d 1347 ",
+     "f3d~48~0228-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "49 F.3d 597",
+   "name": "Doe, Wilborn v. Department of Health & Human Services",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Doe v. Chao, 540 U.S. 614, 618, 124 S.Ct. 1204, 157 L.Ed.2d 1122 ",
+     "f3d~519~0456-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "330 F.3d 1",
+   "name": "Orekoya v. Mooney",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Chao, 540 U.S. at 618, 124 S.Ct. 1204",
+     "f3d~519~0456-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "291 F.3d 1180",
+   "name": "United States v. Williams",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. Gonzales, 506 F.3d 940 ",
+     "f3d~519~0940-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "53 F.3d 592",
+   "name": "DeBlasio v. Zoning Bd. of Adjustment for Twp. of W. Amwell",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United Artists, 316 F.3d at 401. In other words, here, plaintiffs must have been deprived of a fundamental property interest under the Constitution. See Gikas v",
+     "f3d~523~0200-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "599 F.2d 880",
+   "name": "United States v. Martin",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. DeBright, 730 F.2d 1255 ",
+     "f3d~523~0415-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "664 F.2d 971",
+   "name": "United States v. Phillips",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. Huntress, 956 F.2d 1309 ",
+     "f3d~523~0415-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "58 F.3d 933",
+   "name": "United States v. Bryan",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "United States v. O’Hagan, 521 U.S. 642, 650, 117 S.Ct. 2199, 138 L.Ed.2d 724 ",
+     "f3d~523~0702-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "858 F.2d 492",
+   "name": "United States v. Brodie",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. Morales, 108 F.3d 1031, 1033 ",
+     "f3d~523~1051-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "928 F.2d 978",
+   "name": "Allen v. Denver Pub. Sch. Bd",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Kendrick v. Penske Transp. Servs., Inc., 220 F.3d 1220, 1228 ",
+     "f3d~523~1187-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "412 F.3d 391",
+   "name": "Island v. Gonzales",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Shi Liang Lin v. U.S. Dep’t of Justice, 494 F.3d 296, 305 ",
+     "f3d~549~0111-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "582 F.2d 1128",
+   "name": "United States v. Santiago",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Bourjaily v. United States, 483 U.S. 171, 107 S.Ct. 2775, 97 L.Ed.2d 144 ",
+     "f3d~549~0565-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "709 F.2d 190",
+   "name": "Coastal Steel Corp. v. Tilghman Wheelabrator Ltd",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Lauro Lines S.R.L. v. Chasser, 490 U.S. 495, 109 S.Ct. 1976, 104 L.Ed.2d 548 ",
+     "f3d~549~0578-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "646 F.2d 347",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Japan Telecom, Inc. v. Japan Telecom Am. Inc., 287 F.3d 866 ",
+     "f3d~549~0760-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "787 P.2d 797",
+   "name": "Bennett v. State, 106 Nev. 135",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Leslie v. Warden, 118 Nev. 773, 59 P.3d 440 ",
+     "f3d~549~0789-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "73 F.3d 616",
+   "name": "United States v. Riascos-Suarez",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Muscarello v. United States, 524 U.S. 125, 138, 118 S.Ct. 1911, 141 L.Ed.2d 111 ",
+     "f3d~549~1049-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "627 P.2d 1147",
+   "name": "Unified School Dist. No. 285 v. St. Paul Fire & Marine Ins. Co., 6 Kan.App.2d 244",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in part by",
+     "Thomas v. Am. Family Mut. Ins. Co., 233 Kan. 775, 666 P.2d 676 ",
+     "f3d~572~0511-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "258 F.3d 986",
+   "name": "Hensley v. Nw. Permanente P.C. Retirement Plan & Trust",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Abatie v. Alta Health & Life Ins. Co., 458 F.3d 955 ",
+     "f3d~572~0727-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Abatie v. Alta Health & Life Ins. Co., 458 F.3d 955, 966 ",
+     "f3d~768~0102-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "665 F.2d 327",
+   "name": "Fitzpatrick v. IRS",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Doe, 540 U.S. 614, 124 S.Ct. 1204, 157 L.Ed.2d 1122. In Fitzpatrick the plaintiff retired from the IRS because of a mental disability. Id. at 328. His superviso",
+     "f3d~572~0868-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "854 F.2d 43",
+   "name": "Schlitz v. Virginia",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Berkley, 63 F.3d at 303 ",
+     "f3d~66~0062-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "527 P.2d 1202",
+   "name": "State v. Florance, 270 Or. 169, 182-183",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Caraher, 293 Or. at 748-750, 653 P.2d 942. The opinion even gives an example of a case in which Oregon has found that its state constitution provides more prote",
+     "f3d~66~0217-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "567 F.2d 341",
+   "name": "Filippis v. United States",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "United States v. Chicago, 663 F.2d 1354 ",
+     "f3d~66~0743-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "262 S.W.2d 412",
+   "name": "Ex parte Goss",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds in",
+     "Ex parte Hill, 528 S.W.2d 125, 127 ",
+     "f3d~66~0840-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "433 U.S. 1",
+   "name": "United States v. Chadwick",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in",
+     "part, California v. Acevedo, 500 U.S. 565, 111 S.Ct. 1982, 114 L.Ed.2d 619 ",
+     "f3d~66~1115-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "264 F.3d 310",
+   "name": "Nara v. Frank",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Carey v. Saffold, 536 U.S. 214, 122 S.Ct. 2134, 153 L.Ed.2d 260 ",
+     "f3d~662~0736-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "459 U.S. 460",
+   "name": "Hewitt v. Helms",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Sandin, 515 U.S. at 483, 115 S.Ct. 2293 ",
+     "f3d~662~0994-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "152 F.3d 756",
+   "name": "United States v. Hildebrand",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Whitfield v. United States, 543 U.S. 209, 125 S.Ct. 687, 160 L.Ed.2d 611 ",
+     "f3d~662~1028-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "267 F.3d 996",
+   "name": "Dillingham v. INS",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled, on other grounds by",
+     "Nunez-Reyes v. Holder, 646 F.3d 684 ",
+     "f3d~662~1083-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "933 F.2d 1561",
+   "name": "Shipbuilding Corp. v. Sowell",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Bath Iron Works Corp. v. Dir., Office of Workers’ Comp. Programs, 506 U.S. 153, 162-63, 113 S.Ct. 692, 698, 121 L.Ed.2d 619, 630-31 ",
+     "f3d~662~1197-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.E.2d",
+   "cite": "653 S.E.2d 439",
+   "name": "Walker v. State, 282 Ga. 774, 782",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Ledford v. State, 289 Ga. 70, 85, 709 S.E.2d 239, 254, cert. denied, — U.S. -, 132 S.Ct. 556, 2011 WL 4344614 ",
+     "f3d~662~1335-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "789 F.2d 318",
+   "name": "Cay v. Estelle",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated in part by",
+     "Booker v. Koonce, 2 F.3d 114 ",
+     "f3d~73~0600-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.W.2d",
+   "cite": "403 N.W.2d 625",
+   "name": "Jostens, Inc. v. CNA Ins",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Northern States Power Co. v. Fidelity & Casualty Co. of New York, 523 N.W.2d 657 ",
+     "f3d~73~0811-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "10 F.3d 753",
+   "name": "Sunkist Soft Drinks, Inc. v. Sunkist Growers, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated by",
+     "Lawson v. Life of the S. Ins. Co., 648 F.3d 1166, 1171 ",
+     "f3d~748~0001-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "408 F.3d 75",
+   "name": "Bach v. Pataki",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "McDonald v. Chicago, 561 U.S. 742, 130 S.Ct. 3020, 177 L.Ed.2d 894 ",
+     "f3d~748~0464-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "143 F.3d 865",
+   "name": "Green v. French",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Williams v. Taylor, 529 U.S. 362, 120 S.Ct. 1495, 146 L.Ed.2d 389 ",
+     "f3d~748~0609-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "413 F.3d 1253",
+   "name": "United States v. Smith",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. Hutchinson, 573 F.3d 1011, 1021 ",
+     "f3d~748~0984-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "United States v. Hutchinson, 573 F.3d 1011, 1021 ",
+     "f3d~748~0984-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "United States v. Hutchinson, 573 F.3d 1011, 1021 ",
+     "f3d~748~0984-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "United States v. Hutchinson, 573 F.3d 1011, 1021 ",
+     "f3d~748~0984-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "502 F.2d 731",
+   "name": "Kerbs v. Fall River Indus",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Cent. Bank of Denver, N.A. v. First Interstate Bank of Denver, N.A., 511 U.S. 164, 114 S.Ct. 1439, 128 L.Ed.2d 119 ",
+     "f3d~748~1024-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "538 F.3d 71",
+   "name": "In re Terrorist Attacks 'on Sept. 11, 2001",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Somantar v. Yousuf, 560 U.S. 305, 130 S.Ct. 2278, 176 L.Ed.2d 1047 ",
+     "f3d~764~0129-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "944 F.2d 1106",
+   "name": "United States v. Salmon",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "United States v. Caraballo-Rodriguez, 726 F.3d 418 ",
+     "f3d~764~0293-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "798 F.2d 1260",
+   "name": "ACORN v. City of Phoenix",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Comité de Jornaleros de Redondo Beach v. City of Redondo Beach, 657 F.3d 936 ",
+     "f3d~764~1044-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "331 F.3d 1062",
+   "name": "Clark v. Murphy",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Lockyer v. Andrade, 538 U.S. 63, 123 S.Ct. 1166, 155 L.Ed.2d 144 ",
+     "f3d~764~1109-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "775 F.2d 1403",
+   "name": "Ga. State Conference of Branches of NAACP v. State of Ga",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Lee v. Etowah Cnty. Bd. of Educ.,. 963 F.2d 1416, 1419 n. 3 ",
+     "f3d~764~1179-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "548 F.3d 774",
+   "name": "McDonald v. Sun Oil Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated by",
+     "CTS Corp. v. Waldburger, - U.S. -, 134 S.Ct. 2175, 189 L.Ed.2d 62 ",
+     "f3d~764~1199-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "924 F.2d 150",
+   "name": "Granite Falls Bank v. Henrikson",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Rotella, 528 U.S. at 553, 120 S.Ct. 1075",
+     "f3d~764~1268-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "913 F.2d 817",
+   "name": "Bath v. Bushkin, Gaims, Gaines & Jonas",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Rotella, 528 U.S. at 553, 120 S.Ct. 1075. But in Rotella, the Supreme Court explained that, to bring a civil RICO claim, the plaintiff need only have discovered",
+     "f3d~764~1268-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "341 F.3d 1240",
+   "name": "Walker v. Crosby",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Zack v. Tucker, 704 F.3d 917 ",
+     "f3d~768~0032-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "114 F.3d 1332",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Reeves v. Sanderson Plumbing Prods., Inc., 530 U.S. 133, 120 S.Ct. 2097, 147 L.Ed.2d 105 ",
+     "f3d~768~0247-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "119 U.S. 199",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "overruled by",
+     "Moragne v. States Marine Lines, Inc., 398 U.S. 375, 90 S.Ct. 1772, 26 L.Ed.2d 339 ",
+     "f3d~768~0382-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "679 F.2d 69",
+   "name": "Burks v. Am. River Transp. Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Lozman v. City of Riviera Beach, Fla., — U.S. —, 133 S.Ct. 735, 184 L.Ed.2d 604 ",
+     "f3d~768~0382-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "681 F.2d 1032",
+   "name": "Folsom Inv. Co. v. Moore",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated by",
+     "Wyatt v. Cole, 504 U.S. 158, 163-68, 112 S.Ct. 1827, 118 L.Ed.2d 504 ",
+     "f3d~768~0464-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "268 F.2d 280",
+   "name": "Hoffman v. Holden",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Cohen v. Norris, 300 F.2d 24 ",
+     "f3d~768~0806-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "158 U.S. 601",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part by",
+     "U.S. Const. amend. XVI, South Carolina v. Baker, 485 U.S. 505, 515-27, 108 S.Ct. 1355, 99 L.Ed.2d 592 ",
+     "f3d~805~0322-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "274 So.2d 124",
+   "name": "Aikerson v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Conley v. State, 790 So.2d 773 ",
+     "f3d~805~0516-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.3d",
+   "cite": "93 S.W.3d 881",
+   "name": "State v. Ballinger",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State v. Collier, 411 S.W.3d 886, 899-900 ",
+     "f3d~805~0710-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "188 F.3d 287",
+   "name": "Vega v. Nat’l Life Ins. Servs., Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Glenn, 554 U.S. 105, 128 S.Ct. 2343",
+     "f3d~820~0132-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "239 F.3d 1037",
+   "name": "Castro-Cortez v. INS",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Fernandez-Vargas, 548 U.S. 30, 126 S.Ct. 2422. We may therefore review “constitutional claims or questions of law” that are “raised in the context of reinstated",
+     "f3d~820~1076-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "842 F.2d 1257",
+   "name": "Chrysler Credit Corp. v. Rebhan",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Grogan v. Garner, 498 U.S. 279, 111 S.Ct. 654, 112 L.Ed.2d 755 ",
+     "f3d~820~1193-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Grogan v. Garner, 498 U.S. 279, 111 S.Ct. 654, 112 L.Ed.2d 755 ",
+     "f3d~820~1193-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Grogan v. Garner, 498 U.S. 279, 111 S.Ct. 654, 112 L.Ed.2d 755 ",
+     "f3d~820~1193-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "144 F.3d 719",
+   "name": "Rivera v. Allin",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated in part on other grounds by",
+     "Jones v. Bock, 549 U.S. 199, 127 S.Ct. 910, 166 L.Ed.2d 798 ",
+     "f3d~820~1278-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "209 U.S. 490",
+   "name": "In re Moore",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Ex parte Harding, 219 U.S. 363, 31 S.Ct. 324, 55 L.Ed. 252 ",
+     "f3d~89~0525-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "842 F.2d 1179",
+   "name": "Worthen v. Meachum",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Coleman v. Thompson, 501 U.S. 722, 111 S.Ct. 2546, 115 L.Ed.2d 640 ",
+     "f3d~89~0699-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "219 F.3d 612",
+   "name": "Radue v. Kimberly-Clark Corp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Ortiz v. Werner Enters., Inc., 834 F.3d 760 ",
+     "f3d~892~0053-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "66 F.3d 723",
+   "name": "United States v. Salazar",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated in part by",
+     "United States v. Sorrells , 145 F.3d 744 ",
+     "f3d~892~0692-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "442 F.3d 1212",
+   "name": "Afridi v. Gonzales",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Estrada-Espinoza v. Mukasey , 546 F.3d 1147, 1160 n.15 ",
+     "f3d~892~0985-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "236 F.3d 848",
+   "name": "United States v. Peterson",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Taylor v. United States , --- U.S. ----, 136 S.Ct. 2074, 195 L.Ed.2d 456 ",
+     "f3d~892~1053-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "476 F.3d 1099",
+   "name": "United States v. Atencio",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Irizarry v. United States , 553 U.S. 708, 713 n.1, 128 S.Ct. 2198, 171 L.Ed.2d 28 ",
+     "f3d~892~1053-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "292 F.3d 1334",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Dabit , 547 U.S. at 89, 126 S.Ct. 1503. In the former circumstance, we must assess diversity jurisdiction before considering SLUSA preclusion. In Riley , the tr",
+     "f3d~892~1142-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "544 F.3d 1323",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "FTC v. Actavis , 570 U.S. 136, 146-47, 160, 133 S.Ct. 2223, 186 L.Ed.2d 343 ",
+     "f3d~892~1194-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "831 F.2d 1135",
+   "name": "Columbia Gas Trans. Corp. v. FERC",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Transwestern , 897 F.2d at 579 ",
+     "f3d~892~1223-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "651 F.3d 529",
+   "name": "Thomas More Law Ctr. v. Obama",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "NFIB , 567 U.S. at 519, 132 S.Ct. 2566. And other circuits have consistently held as much. See, e.g. , Nuttelman v. Vossberg , 753 F.2d 712, 714 ",
+     "f3d~925~0247-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "661 F.3d 1",
+   "name": "Seven-Sky v. Holder",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "NFIB , 567 U.S. at 519, 132 S.Ct. 2566, the D.C. Circuit noted that \"[t]he harms appellants allege ... exist as a result of the [ACA coverage] mandate, not the ",
+     "f3d~925~0247-01"
+    ],
+    [
+     "abrogated on other grounds by",
+     "Nat'l Fed'n of Indep. Bus. v. Sebelius , 567 U.S. 519, 132 S.Ct. 2566, 183 L.Ed.2d 450 ",
+     "f3d~925~0247-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "746 F.2d 1205",
+   "name": "Bell v. City of Milwaukee",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Russ v. Watts , 414 F.3d 783 ",
+     "f3d~925~0281-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "884 F.2d 804",
+   "name": "Crowder v. Sinyard",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Horton v. California , 496 U.S. 128, 110 S.Ct. 2301, 110 L.Ed.2d 112 ",
+     "f3d~925~0281-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "121 F.3d 928",
+   "name": "United States v. Gonzales",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. O'Brien , 560 U.S. 218, 130 S.Ct. 2169, 176 L.Ed.2d 979 ",
+     "f3d~925~0761-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "25 F.3d 849",
+   "name": "Carpenters Health & Welfare Tr. Fund for Cal. v. Tri Capital Corp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "S. Cal. IBEW-NECA Tr. Funds v. Standard Indus. Elec. Co. , 247 F.3d 920 ",
+     "f3d~925~1053-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "99 F.3d 49",
+   "name": "Barbara v. N.Y. Stock Exch., Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Merrill Lynch, Pierce, Fenner & Smith Inc. v. Manning , --- U.S. ----, 136 S. Ct. 1562, 194 L.Ed.2d 671 ",
+     "f3d~925~1053-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "814 F.2d 1263",
+   "name": "Leichihman v. Pickwick Int'l",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated by",
+     "Watson v. Fort Worth Bank & Tr. , 487 U.S. 977, 989-91, 108 S.Ct. 2777, 101 L.Ed.2d 827 ",
+     "f3d~925~1240-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "392 U.S. 134",
+   "name": "Perma Life Mufflers, Inc. v. International Parts Corp",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Copperweld Corp. v. Independence Tube Corp., 467 U.S. 752, 765-66, 104 S.Ct. 2731, 81 L.Ed.2d 628 ",
+     "haw~91~0224-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.3d",
+   "cite": "324 P.3d 1078",
+   "name": "State v. Williams, 299 Kan. 509, 525",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State v. Dunn, 304 Kan. 773, 375 P.3d 332 ",
+     "kan-app-2d~53~0258-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "998 F.2d 1491",
+   "name": "United States v. Arias-Villanueva",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "United States v. Jiminez-Ortega, 472 F.3d 1102 ",
+     "kan-app-2d~53~0258-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "965 P.2d 848",
+   "name": "State v. Mosley, 25 Kan. App. 2d 519, 524",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State v. Jasper, 269 Kan. 649, 8 P.3d 708 ",
+     "kan-app-2d~53~0324-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.3d",
+   "cite": "26 P.3d 1267",
+   "name": "State v. Hill, 271 Kan. 929, 934",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "State v. Voyles, 284 Kan. 239, 252-53, 160 P.3d 794 ",
+     "kan-app-2d~53~0734-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "725 A.2d 579",
+   "name": "Owens-Corning v. Walatka, 125 Md.App. 313, 335-37",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "John Crane, Inc. v. Scribner, 369 Md. 369, 800 A.2d 727 ",
+     "md-app~215~0611-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "46 A.2d 607",
+   "name": "Snyder v. Cearfoss, 186 Md. 360, 366-67",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Buck v. Cam’s Broadloom Rugs, Inc., 328 Md. 51, 54-57, 612 A.2d 1294, 1296-97 ",
+     "md~446~0171-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "489 A.2d 22",
+   "name": "Court of Special Appeals.” Dean v. State, 302 Md. 493, 497",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Bienkowski v. Brooks, 386 Md. 516, 547, 873 A.2d 1122, 1140 ",
+     "md~446~0171-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "655 A.2d 1282",
+   "name": "Higginbotham v. State, 104 Md.App. 145, 157",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State v. Allen, 387 Md. 389, 400, 875 A.2d 724, 730 ",
+     "md~446~0458-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.E.2d",
+   "cite": "697 N.E.2d 802",
+   "name": "",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Ries v. City of Chicago, 242 Ill.2d 205, 351 Ill.Dec. 135, 950 N.E.2d 631 ",
+     "md~446~0543-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "378 U.S. 52",
+   "name": "Murphy v. Waterfront Cormn’n of N.Y. Harbor",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "United States v. Balsys, 524 U.S. 666, 680, 118 S.Ct. 2218, 141 L.Ed.2d 575 ",
+     "md~447~0594-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "571 P.2d 1131",
+   "name": "State v. Sawyer, 174 Mont. 512, 515",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds, State v. Long, 216 Mont. 65, 67, 71, 700 P.2d 153, 155, 157 ",
+     "mont~340~0010-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "800 P.2d 166",
+   "name": "Granite Co. v. Komberec, 245 Mont. 252",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Warnack, 266 Mont. 203, 879 P.2d 715, where we held that public uses such as mining, logging, timber management, fire protection, and snowmobiling access were s",
+     "mont~340~0294-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "889 P.2d 1180",
+   "name": "State v. Blanchard, 270 Mont. 11, 16",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State v. Herman, 2008 MT 187, ¶ 12 n.1, 343 Mont. 494, 188 P.3d 978",
+     "mont~378~0062-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "885 P.2d 457",
+   "name": "State v. Moore, 268 Mont. 20, 58",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in part by",
+     "State v. Gollehon, 274 Mont. 116, 122, 906 P.2d 697, 701 ",
+     "mont~378~0249-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "790 P.2d 449",
+   "name": "State v. Redcrow, 242 Mont. 254, 259",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in part by",
+     "Gollehon, 274 Mont. at 122, 906 P.2d at 701",
+     "mont~378~0249-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "758 P.2d 268",
+   "name": "State v. Perry, 232 Mont. 455, 462-63",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Clark I, ¶ 32, and as many in which we found the untimely motion was a procedural bar to consideration of the merits, State v. Sirles, 2010 MT 88, ¶ 37, 356 Mon",
+     "mont~378~0249-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "503 P.2d 997",
+   "name": "State v. Best, 161 Mont. 20, 26",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in part by",
+     "Gollehon, 274 Mont. at 122, 906 P.2d at 701, Because it is undisputed that Morse’s motion was filed beyond the 30-day time limitation set forth in subsection ",
+     "mont~378~0249-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "394 U.S. 618",
+   "name": "Shapiro v. Thompson",
+   "verdict": "VERIFIED",
+   "status": "overruled in part",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Edelman v. Jordan, 415 U.S. 651, 671, 94 S. Ct. 1347, 1360 ",
+     "mont~378~0305-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "580 P.2d 915",
+   "name": "Ferguson v. Town Pump, Inc., 177 Mont. 122, 127",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Bohrer v. Clark, 180 Mont. 233, 240, 590 P.2d 117, 121 ",
+     "mont~378~0401-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.E.2d",
+   "cite": "687 N.E.2d 246",
+   "name": "Clark v. Estate of Slavens",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Indiana Farmers Mut. Ins. Co. v. Richie, 707 N.E.2d 992 ",
+     "ne2d~938~0846-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.E.2d",
+   "cite": "561 S.E.2d 355",
+   "name": "Century Indem. Co. v. Golden Hills Bldrs",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Crossmann Communities v. Harleysville, 717 S.E.2d 589, 594 ",
+     "nh~167~0245-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "322 U.S. 238",
+   "name": "Hazel-Atlas Co. v. Hartford Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Standard Oil Co. of Cal. v. United States, 429 U.S. 17 ",
+     "nh~167~0644-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.W.2d",
+   "cite": "532 N.W.2d 372",
+   "name": "Matter of Adoption of J.W.M",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "In re Adoption of S.R.F., 2004 ND 150, ¶ 7, 683 N.W.2d 913 ",
+     "nw2d~689~0403-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.E.2d",
+   "cite": "612 N.E.2d 236",
+   "name": "Chestnut-Adams Ltd. P’ship v. Bricklayers & Masons Trust Funds, 415 Mass. 87",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Cent. Transp., Inc. v. Pkg. Printing, 429 Mass. 189, 706 N.E.2d 698 ",
+     "nw2d~689~0549-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "316 U.S. 455",
+   "name": "Betts v. Brady",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "overruled on other grounds in",
+     "Gideon v. Wainwright, supra",
+     "p2d~724~0450-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.E.2d",
+   "cite": "404 N.E.2d 437",
+   "name": "People v. Tedder, 83 Ill.App.3d 874, 39 Ill.Dec. 53",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "People v. Tyllas, 96 Ill.App.3d 1, 51 Ill. Dec. 211, 420 N.E.2d 625, 627 n. 1 ",
+     "p2d~983~1213-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "891 So.2d 869",
+   "name": "MasterBrand Cabinets, Inc. v. Ruggs",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Stone & Webster Constr., Inc. v. Lanier, 914 So.2d 869 ",
+     "so3d~10~0001-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "984 P.2d 980",
+   "name": "Doe v. Maret",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Munson v. Chamberlain, 173 P.3d 848, 849 ",
+     "so3d~10~0699-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.W.2d",
+   "cite": "422 N.W.2d 8",
+   "name": "People v. Walker, 167 Mich.App. 377",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "People v. Mitchell, 456 Mich. 693, 575 N.W.2d 283 ",
+     "so3d~10~1037-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "794 So.2d 181",
+   "name": "Williams v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled, on other grounds by",
+     "Brown v. State, 995 So.2d 698, 703 ",
+     "so3d~104~0839-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Brown v. State, 995 So.2d 698 ",
+     "so3d~138~0143-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.W.2d",
+   "cite": "536 N.W.2d 305",
+   "name": "SCSC Corp. v. Allied Mut. Ins. Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Bahr v. Boise Cascade Corp., 766 N.W.2d 910 ",
+     "so3d~117~0695-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.W.2d",
+   "cite": "519 N.W.2d 864",
+   "name": "Michigan Millers Mut. Ins. Co. v. Bronson Plating Co., 445 Mich. 558",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Wilkie v. Auto-Owners Ins. Co., 469 Mich. 41, 664 N.W.2d 776 ",
+     "so3d~117~0695-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "424 So.2d 226",
+   "name": "State v. Roussel",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State v. Jackson, 480 So.2d 263, 268",
+     "so3d~119~0202-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "883 So.2d 1155",
+   "name": "Judicial Performance v. Gibson",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Boone, 60 So.3d at 177",
+     "so3d~119~0294-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Boone, 60 So.3d 172. 1. The length and character of the judge’s public service ¶21. Judge Dearman has served her district as a justice-court judge for six years",
+     "so3d~66~0112-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "972 So.2d 582",
+   "name": "Judicial Performance v. Thompson",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Boone, 60 So.3d at 177. After “in essence” recusing himself, Judge Thompson ",
+     "so3d~119~0294-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "632 So.2d 1239",
+   "name": "Conner v. State",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Weatherspoon v. State, 732 So.2d 158 ",
+     "so3d~119~0350-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Weatherspoon v. State, 732 So.2d 158 ",
+     "so3d~138~0817-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Weatherspoon v. State , 732 So.2d 158 ",
+     "so3d~271~0765-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "603 So.2d 330",
+   "name": "Warwick v. Matheney",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Business Communications, Inc. v. Banks, 90 So.3d 1221 ",
+     "so3d~119~0377-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "707 So.2d 785",
+   "name": "O.A.G. Corp. v. Britanico Underwriters, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Caufield v. Cantele, 837 So.2d 371 ",
+     "so3d~137~1039-02"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "368 So.2d 516",
+   "name": "Garrett v. Raytheon Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Griffin v. Unocal Corp., 990 So.2d 291 ",
+     "so3d~138~0287-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "359 So.2d 339",
+   "name": "Vaughn v. State Farm Mut. Auto. Ins. Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State Farm Mut. Auto. Ins. Co. v. Mettetal, 534 So.2d 189 ",
+     "so3d~138~0930-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "289 So.2d 909",
+   "name": "State Farm Mut. Auto. Ins. v. Moore",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State Farm Mut. Auto. Ins. Co. v. Mettetal, 534 So.2d 189 ",
+     "so3d~138~0930-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "921 So.2d 904",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State v. Dunn, 07-878 ",
+     "so3d~139~1152-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "121 So.2d 175",
+   "name": "State Farm Mut. Auto. Ins. Co. v. Ranson",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds, Am. Fire & Cas. Co. v. Collura, 163 So.2d 784, 793-94 ",
+     "so3d~152~0595-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "882 So.2d 943",
+   "name": "Hutchinson v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Deparvine v. State, 995 So.2d 351 ",
+     "so3d~152~0825-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "206 So.2d 620",
+   "name": "Ladner v. Ladner",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Bubac v. Boston, 600 So.2d 951, 954 ",
+     "so3d~152~1130-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "751 So.2d 1238",
+   "name": "TFT, Inc. v. Warning Sys., Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Holiday Isle, LLC v. Adkins, 12 So.3d 1173, 1176 ",
+     "so3d~160~0345-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Holiday Isle, LLC v. Adkins, 12 So.3d 1173, 1176 ",
+     "so3d~86~0963-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "829 So.2d 29",
+   "name": "Kolberg v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Harrell v. State, 134 So.3d 266 ",
+     "so3d~160~1136-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "871 P.2d 953",
+   "name": "Pittman v. Lower Court Counseling, 110 Nev. 359",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Nunez v. City of North Las Vegas, 116 Nev. 535, 1 P.3d 959, 960 ",
+     "so3d~160~1154-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Nunez v. City of North Las Vegas, 116 Nev. 535, 1 P.3d 959 ",
+     "so3d~160~1154-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "648 So.2d 73",
+   "name": "Berdin v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Smith v. State, 742 So.2d 1146 ",
+     "so3d~170~0471-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "17 So.2d 795",
+   "name": "J.R. Watkins Co. v. Guess, 196 Miss. 438",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Jefferson v. Miss. State Highway Comm'n, 254 So.2d 181, 182 ",
+     "so3d~170~1211-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "821 So.2d 937",
+   "name": "Ivey v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Ex parte Seymour, 946 So.2d 536 ",
+     "so3d~18~0384-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "699 So.2d 988",
+   "name": "Escobar v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Connor v. State, 803 So.2d 598, 607-08 ",
+     "so3d~18~1016-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "674 F.2d 1300",
+   "name": "Fentron Indus., Inc. v. National Shopmen Pension Fund",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated in part by",
+     "McBride v. PLM Int’l, Inc., 179 F.3d 737 ",
+     "so3d~204~0260-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "380 So.2d 774",
+   "name": "Southern Ry. v. Roberts",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled, on other grounds by",
+     "Tidball v. Orkin Exterminating Co., 583 So.2d 239 ",
+     "so3d~204~0371-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "807 So.2d 596",
+   "name": "DUI.” Dutton v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Marshall v. State, 25 So.3d 1183 ",
+     "so3d~224~0677-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "298 So.2d 848",
+   "name": "Cox v. W.M. Heroman & Co., Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "A. Copeland Enterprises, Inc. v. Slidell Memorial Hosp., 94-2011, p. 9 ",
+     "so3d~224~1074-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "667 So.2d 15",
+   "name": "Williams v. State",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Smith v. State, 986 So.2d 290, 298 n.4 ",
+     "so3d~224~1272-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "674 So.2d 1184",
+   "name": "Blue v State",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "King v. State, 784 So.2d 884 ",
+     "so3d~226~0001-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "692 So.2d 755",
+   "name": "Lester v. State",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Weatherspoon v. State, 732 So.2d 158 ",
+     "so3d~226~0001-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "492 U.S. 302",
+   "name": "Penry v. Lynaugh",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Atkins v. Virginia, 536 U.S. 304, 122 S.Ct. 2242, 153 L.Ed. 2d 335 ",
+     "so3d~226~0001-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "322 So.2d 908",
+   "name": "Tedder v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated by",
+     "Hurst v. State, 202 So.3d 40 ",
+     "so3d~226~0211-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 3d",
+   "cite": "42 So.3d 33",
+   "name": "Mayers v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Sallie v. State, 155 So.3d 760 ",
+     "so3d~226~0574-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 3d",
+   "cite": "98 So.3d 1032",
+   "name": "Rowland v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Carson v. State, 212 So.3d 22 ",
+     "so3d~226~0574-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "994 F.2d 1476",
+   "name": "Autoskill Inc. v. National Educational Support Systems, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "TW Telecom Holdings Inc. v. Carolina Internet Ltd., 661 F.3d 495 ",
+     "so3d~257~0873-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "TW Telecom Holdings Inc. v. Carolina Internet Ltd., 661 F.3d 495 ",
+     "so3d~257~0873-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "363 So.2d 331",
+   "name": "Clark v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds, State v. DiGuilio , 491 So.2d 1129, 1137 n.14 ",
+     "so3d~257~1121-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "628 So.2d 741",
+   "name": "Jeffcoat[ v. Jeffcoat",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Crenshaw v. Crenshaw, 816 So.2d 1046 ",
+     "so3d~26~1254-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "773 So.2d 491",
+   "name": "Fowler v. Fowler",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "J.L. v. A.Y., 844 So.2d 1221, 1225 ",
+     "so3d~26~1254-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "622 So.2d 198",
+   "name": "State v. Bourque",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State v. Comeaux , 93-2729 ",
+     "so3d~271~0275-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "522 So.2d 560",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State v. Monk , 532 So.2d 1143 ",
+     "so3d~271~0422-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "473 So.2d 1060",
+   "name": "Ex parte City of Leeds",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Ex parte City of Robertsdale, 538 So.2d 31 ",
+     "so3d~37~0134-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "342 So.2d 339",
+   "name": "City of Hueytown v. Burge",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part by",
+     "Reynolds Metals",
+     "so3d~37~0134-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "284 So.2d 385",
+   "name": "Ward v. Ochoa",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated by",
+     "Dosdourian, 624 So.2d at 247-48. The court in Dosdourian also specifically prohibited “any agreement which requires the settling defendant to remain in the liti",
+     "so3d~37~0303-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "911 So.2d 507",
+   "name": "Vicksburg Partners, L.P. v. Stephens",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Covenant Health & Rehab. of Picayune, L.P. v. Estate of Moulds ex rel. Braddock, 14 So.3d 695 ",
+     "so3d~37~1155-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "724 So.2d 392",
+   "name": "Lambert v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Derouen v. State, 994 So.2d 748, 756 ",
+     "so3d~37~1178-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "539 So.2d 1366",
+   "name": "Mitchell v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Derouen, 994 So.2d at 756. We have said that allowing evidence of a defendant’s prior sexual misconduct “would not be consistent with the purposes of M.R.E. 404",
+     "so3d~37~1178-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "266 So.2d 276",
+   "name": "Eley v. Brunner-Lay Southern Corp., 289 Ala. 120, 124",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Goodyear Tire & Rubber Co. v. J.M. Tull Metals Co., 629 So.2d 633 ",
+     "so3d~38~0722-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "395 So.2d 714",
+   "name": "State v. Stott",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Horton v. California, 496 U.S. 128, 110 S.Ct. 2301, 110 L.Ed.2d 112 ",
+     "so3d~38~1102-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "694 So.2d 729",
+   "name": "State v. Hargrove",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Galindez v. State, 955 So.2d 517, 522-23 ",
+     "so3d~42~0033-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "399 So.2d 964",
+   "name": "Sireci v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Pope v. State, 441 So.2d 1073, 1077-78 ",
+     "so3d~42~0204-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "585 So.2d 660",
+   "name": "Willie v. State",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "King v. State, 784 So.2d 884 ",
+     "so3d~42~0528-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "75 F.3d 989",
+   "name": "Rhodes v. Guiberson Oil Tools",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Reeves v. Sanderson Plumbing Products, Inc., 530 U.S. 133, 120 S.Ct. 2097, 147 L.Ed.2d 105 ",
+     "so3d~42~1163-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "598 So.2d 895",
+   "name": "Ex parte Jackson",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Ex parte Ingram, 675 So.2d 863 ",
+     "so3d~55~0314-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "932 So.2d 9",
+   "name": "Judicial Performance v. Cole",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Boone, 60 So.3d 172. See also Miss. Comm’n on Judicial Performance v. Brown, 918 So.2d 1247 ",
+     "so3d~66~0112-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "466 So.2d 884",
+   "name": "In re Inquiry Concerning Garner",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Boone, 60 So.3d 172",
+     "so3d~66~0112-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "326 F.3d 491",
+   "name": "Fawcett v. McRoberts",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Abbott v. Abbott, -U.S.-, 130 S.Ct. 1983, 176 L.Ed.2d 789 ",
+     "so3d~86~0602-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "882 So.2d 329",
+   "name": "Wal-Mart Stores, Inc. v. Hepp",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Ex parte Rogers, 68 So.3d 773 ",
+     "so3d~86~1015-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "So. 2d",
+   "cite": "743 So.2d 442",
+   "name": "Wal-Mart Stores, Inc. v. Smitherman",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Ex parte Rogers, 68 So.3d 773 ",
+     "so3d~86~1015-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "354 U.S. 298",
+   "name": "Yates v. United States",
+   "verdict": "VERIFIED",
+   "status": "overruled in part",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Burks v. United States, 437 U.S. 1, 98 S.Ct. 2141, 57 L.Ed.2d 1 ",
+     "so3d~86~1218-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "558 S.W.2d 855",
+   "name": "General Motors Corp. v. Simmons",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds, in",
+     "Duncan v. Cessna, 665 S.W.2d 414, 427 ",
+     "sw2d~702~0658-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "358 U.S. 625",
+   "name": "Kermarec v. Compagnie Generale Transatlantique",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds in",
+     "Moragne v. State Marine Lines, Inc., 398 U.S. 375, 90 S.Ct. 1772, 26 L.Ed.2d 339 ",
+     "sw2d~840~0658-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "818 S.W.2d 790",
+   "name": "Caldwell v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Castillo v. State, 913 S.W.2d 529 ",
+     "sw2d~967~0476-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "926 S.W.2d 300",
+   "name": "Plata v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Malik, 953 S.W.2d 234 ",
+     "sw2d~967~0919-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "281 U.S. 276",
+   "name": "Patton v. United States",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "abrogated by",
+     "Williams v. Florida, 399 U.S. 78, 91, 90 S.Ct. 1893, 1901, 26 L.Ed.2d 446 ",
+     "sw3d~113~0128-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "957 S.W.2d 195",
+   "name": "Franklin County v. Malone, Ky",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Commonwealth v. Harris, Ky., 59 S.W.3d 896, 900 ",
+     "sw3d~113~0159-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "418 S.W.2d 407",
+   "name": "Cullinan v. Jefferson County, Ky",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Yanero, supra note 1 at 527 ",
+     "sw3d~113~0159-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "180 S.W.2d 303",
+   "name": "City of Louisville v. Pirtle, 297 Ky. 553",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Haney, 386 S.W.2d at 742",
+     "sw3d~113~0159-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.W.2d",
+   "cite": "83 N.W.2d 643",
+   "name": "Richards v. Sch. Dist. of City of Birmingham, 348 Mich. 490",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Williams v. City of Detroit, 364 Mich. 231, 111 N.W.2d 1, 9 ",
+     "sw3d~113~0159-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "962 S.W.2d 866",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Rapier v. Philpot, Ky., 130 S.W.3d 560 ",
+     "sw3d~139~0822-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "776 S.W.2d 367",
+   "name": "Cosby v. Commonwealth, Ky",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "St. Clair v. Roark, Ky., 10 S.W.3d 482, 487 ",
+     "sw3d~139~0827-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "825 S.W.2d 272",
+   "name": "Byrd v. Commonwealth, Ky",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Shadowen v. Commonwealth, Ky., 82 S.W.3d 896, 897 ",
+     "sw3d~139~0827-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "817 S.W.2d 228",
+   "name": "Hall v. Commonwealth, Ky",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Commonwealth v. Ramsey, Ky., 920 S.W.2d 526, 527 ",
+     "sw3d~139~0827-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "460 S.W.2d 537",
+   "name": "State v. Richardson",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "McTush, 827 S.W.2d at 188-89, Missouri enforces the common law rule that no person shall, for the same offense, be twice put in jeopardy: \"We find no readily di",
+     "sw3d~153~0004-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "951 S.W.2d 401",
+   "name": "Fed. Sign v. Tex. Southern Univ",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Gen. Servs. Comm’n v. Little-Tex Insulation Co., 39 S.W.3d 591, 594 ",
+     "sw3d~153~0270-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "862 S.W.2d 856",
+   "name": "Alexander v. Commonwealth",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Stringer v. Commonwealth, 956 S.W.2d 883, 891 ",
+     "sw3d~153~0794-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Stringer v. Commonwealth, 956 S.W.2d 883 ",
+     "sw3d~153~0794-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "690 S.W.2d 221",
+   "name": "Barranco v. Jackson",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Broadwell ex rel. Broadwell v. Holmes, 871 S.W.2d 471, 477 ",
+     "sw3d~154~0079-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "715 S.W.2d 629",
+   "name": "Pool v. Ford Motor Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Crown Life Ins. Co. v. Casteel, 22 S.W.3d 378 ",
+     "sw3d~154~0169-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.3d",
+   "cite": "85 S.W.3d 724",
+   "name": "Goerlich v. TPF, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Hampton v. Big Boy Steel Erection, 121 S.W.3d 220, 224 ",
+     "sw3d~154~0485-02"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "408 S.W.2d 295",
+   "name": "Delhi Pipeline Corp. v. Lewis, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Tenneco Oil Co. v. Padre Drilling Co., 453 S.W.2d 814 ",
+     "sw3d~154~0625-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "538 S.W.2d 80",
+   "name": "Black Lake Pipe Line Co. v. Union Constr. Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Sterner v. Marathon Oil Co., 767 S.W.2d 686, 690 ",
+     "sw3d~154~0625-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Sterner v. Marathon Oil Co., 767 S.W.2d 686 ",
+     "sw3d~363~0623-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "735 S.W.2d 458",
+   "name": "Arnold v. Gouvitsa",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Seessel v. Seessel, 748 S.W.2d 422 ",
+     "sw3d~173~0736-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "578 S.W.2d 401",
+   "name": "Cooper v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds, Bates v. State, 587 S.W.2d 121, 143 ",
+     "sw3d~173~0851-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "484 S.W.2d 925",
+   "name": "Helms v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in",
+     "part, Young v. State, 8 S.W.3d 656, 666 ",
+     "sw3d~173~0856-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "931 S.W.2d 446",
+   "name": "Thomas v. Commonwealth",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Morgan v. Commonwealth, — S.W.3d -, 2006 WL 140564 ",
+     "sw3d~185~0170-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "810 S.W.2d 131",
+   "name": "State v. Neal",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Blankenship v. State, 858 S.W.2d 897 ",
+     "sw3d~185~0319-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "380 U.S. 202",
+   "name": "Swain v. Alabama",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "overruled in part by",
+     "Batson, 476 U.S. at 91-92, 106 S.Ct. 1712 ",
+     "sw3d~185~0356-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "817 S.W.2d 335",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Ex parte Williams, 65 S.W.3d 656 ",
+     "sw3d~185~0524-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "408 S.W.2d 833",
+   "name": "International Bus. Mach. Corp. v. David",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Southwestern Bell Yellow Pages, Inc. v. Director of Revenue, 94 S.W.3d 388 ",
+     "sw3d~185~0676-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.3d",
+   "cite": "43 S.W.3d 460",
+   "name": "Winsor v. Terex-Telelect-Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled, on other grounds by",
+     "McElroy, 156 S.W.3d at 401 ",
+     "sw3d~185~0787-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.3d",
+   "cite": "23 S.W.3d 730",
+   "name": "Young v. Safe-Ride Servs",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "McElroy, 156 S.W.3d at 401. Thus, in Continental Basketball, 947 S.W.2d at 474, the court determined that good cause existed to set aside a default judgment whe",
+     "sw3d~185~0787-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "575 S.W.2d 518",
+   "name": "Commons v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled, on other grounds by",
+     "Johnson v. State, 606 S.W.2d 894, 896 ",
+     "sw3d~185~0908-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "903 S.W.2d 557",
+   "name": "Davis v. Research Med",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Hampton, 121 S.W.3d at 227. Mr. Liberty’s testimony was his only evidence of jurisdiction, and the Commission specifically found that his testimony was not cred",
+     "sw3d~218~0007-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "841 S.W.2d 668",
+   "name": "Hagely v. Bd. of Educ. of the Webster Groves School Dist",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Weber v. Firemen’s Retirement Sys., 872 S.W.2d 477, 480 n. 3 ",
+     "sw3d~218~0399-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "879 S.W.2d 588",
+   "name": "Knapp v. Junior College District of St. Louis County",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State ex rel Yarberv. McHenry, 915 S.W.2d 325, 330 ",
+     "sw3d~218~0399-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "250 S.W.2d 692",
+   "name": "Kansas City Stock Yards Co. v. Reich & Sons, Inc",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Gateway Chem. Co. v. Groves, 338 S.W.2d 83, 86-87 ",
+     "sw3d~218~0492-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "903 S.W.2d 315",
+   "name": "C & H Nationwide, Inc. v. Thompson",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Battaglia v. Alexander, 177 S.W.3d 893 ",
+     "sw3d~218~0887-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "711 S.W.2d 684",
+   "name": "Jones v. State",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Bell v. State, 994 S.W.2d 173, 175 ",
+     "sw3d~236~0818-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "819 S.W.2d 490",
+   "name": "Farris v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Riley v. State, 889 S.W.2d 290, 301 ",
+     "sw3d~236~0859-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "660 S.W.2d 807",
+   "name": "Jackson v. Van Winkle",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Moritz v. Preiss, 121 S.W.3d 715, 721 ",
+     "sw3d~258~0694-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.W.2d",
+   "cite": "576 N.W.2d 168",
+   "name": "",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Wilkie v. Auto-Owners Ins. Co., 469 Mich. 41, 664 N.W.2d 776 ",
+     "sw3d~267~0020-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Wilkie v. Auto-Owners Ins. Co., 469 Mich. 41, 664 N.W.2d 776 ",
+     "sw3d~267~0020-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "99 F.3d 1302",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "In re Abdur’Rahman, 392 F.3d 174 ",
+     "sw3d~267~0656-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.3d",
+   "cite": "64 S.W.3d 335",
+   "name": "King v. City of Independence",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "George Ward Builders, Inc. v. City of Lee’s Summit, 157 S.W.3d 644, 650-51 ",
+     "sw3d~326~0120-02"
+    ]
+   ]
+  },
+  {
+   "reporter": "U.S.",
+   "cite": "475 U.S. 625",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "overruled",
+   "said": [
+    [
+     "overruled by",
+     "Montejo v. Louisiana, - U.S. -, 129 S.Ct. 2079, 2091, 173 L.Ed.2d 955 ",
+     "sw3d~326~0249-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "671 S.W.2d 265",
+   "name": "Detling v. Edelbrock",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Green v. City of St. Louis, 870 S.W.2d 794 ",
+     "sw3d~326~0896-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.3d",
+   "cite": "114 S.W.3d 226",
+   "name": "Kotila v. Commonwealth",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Matheney v. Commonwealth, 191 S.W.3d 599 ",
+     "sw3d~363~0011-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "83 F.3d 847",
+   "name": "Wolin v. Smith Barney Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Klehr v. A.O. Smith Corp., 521 U.S. 179, 194-95, 117 S.Ct. 1984, 138 L.Ed.2d 373 ",
+     "sw3d~363~0436-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "940 S.W.2d 655",
+   "name": "State v. Roberts",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State v. Medrano, 67 S.W.3d 892, 894 ",
+     "sw3d~363~0819-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "956 S.W.2d 315",
+   "name": "Cahall v. Riddle Trucking, Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Hampton, 121 S.W.3d at 226. The Commission clearly applied the substantial factor test when it found that Pace’s work with the City on December 9, 2002, which r",
+     "sw3d~367~0137-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "875 S.W.2d 937",
+   "name": "Blankenship v. Columbia Sportswear",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Hampton, 121 S.W.3d at 228. To the extent that the City complains about Dr. Abram’s opinion, “[t]he weight afforded a medical expert’s opinion is exclusively wi",
+     "sw3d~367~0137-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "851 S.W.2d 275",
+   "name": "Marin v. State",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Cain v. State, 947 S.W.2d 262 ",
+     "sw3d~367~0420-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Cain v. State, 947 S.W.2d 262 ",
+     "sw3d~537~0039-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "730 S.W.2d 751",
+   "name": "Rabb v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated by",
+     "Karenev, 281 S.W.3d at 434. . Karenev, 281 S.W.3d at 436-38 ",
+     "sw3d~367~0420-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "265 S.W.2d 462",
+   "name": "Blackwell’s Adm’r v. Union Light, Heat & Power Co., Ky",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in",
+     "fart on other grounds by Union Light, Heat & Power Co. v. Blackwell’s Adm’r, Ky., 291 S.W.2d 539 ",
+     "sw3d~37~0770-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "805 S.W.2d 102",
+   "name": "Walden v. Commonwealth",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Commonwealth v. Burge, 947 S.W.2d 805 ",
+     "sw3d~409~0327-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "754 S.W.2d 534",
+   "name": "Sanborn v. Commonwealth",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Hudson v. Commonwealth, 202 S.W.3d 17 ",
+     "sw3d~409~0340-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.E.2d",
+   "cite": "469 N.E.2d 305",
+   "name": "People v. Wolfbrandt, 127 Ill.App.3d 836, 82 Ill.Dec. 771",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Daley v. Hett, 113 Ill.2d 75, 80-82, 99 Ill.Dec. 132, 495 N.E.2d 513 ",
+     "sw3d~409~0428-02"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.3d",
+   "cite": "385 S.W.3d 445",
+   "name": "Norfolk S. Ry. Co. v. Crown Power & Equip., L.L.C",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Badahman, 395 S.W.3d at 40. A judicial admission has been defined as a more or less formal act done during a judicial proceeding which waives or dispenses with ",
+     "sw3d~409~0508-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.E.2d",
+   "cite": "949 N.E.2d 892",
+   "name": "Commonwealth v. Clarke, 460 Mass. 30",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "abrogated by",
+     "Chaidez v. United States, — U.S. —, 133 S.Ct. 1103, 185 L.Ed.2d 149 ",
+     "sw3d~409~0529-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "370 S.W.2d 829",
+   "name": "Hilliard v. Park, 212 Tenn. 588",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in part by",
+     "Southall v. Billings, 213 Tenn. 280, 375 S.W.2d 844, 852 ",
+     "sw3d~414~0088-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "532 S.W.2d 302",
+   "name": "Day v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part by",
+     "Hall, 225 S.W.3d at 537. This Court in Hall approved the “functional-equivalence concept” as a valid component of the step-one lesser-ineluded-offense analysis.",
+     "sw3d~414~0159-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.3d",
+   "cite": "212 S.W.3d 72",
+   "name": "Radford v. Lovelace",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Cardine v. Commonwealth, 283 S.W.3d 641 ",
+     "sw3d~414~0412-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.3d",
+   "cite": "117 S.W.3d 804",
+   "name": "Ex parte Peterson",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in part on other grounds by",
+     "Ex parte Lewis, 219 S.W.3d 335, 371 ",
+     "sw3d~414~0872-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "820 S.W.2d 122",
+   "name": "Boyle v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Gordon v. State, 801 S.W.2d 899 ",
+     "sw3d~440~0029-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "688 S.W.2d 524",
+   "name": "Dugard v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Williams v. State, 780 S.W.2d 802 ",
+     "sw3d~440~0094-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "970 S.W.2d 549",
+   "name": "Nenno v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds by, State v. Terrazas, 4 S.W.3d 720, 727 ",
+     "sw3d~440~0218-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.E.2d",
+   "cite": "237 N.E.2d 377",
+   "name": "Ryan v. Mackolin, 14 Ohio St.2d 213",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Pang v. Minch, 53 Ohio St.3d 186, 559 N.E.2d 1313 ",
+     "sw3d~440~0390-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.3d",
+   "cite": "218 S.W.3d 417",
+   "name": "Neske v. City of St. Louis",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "King-Willmann v. Webster Groves Sch. Dist., 361 S.W.3d 414, 417 n. 4 ",
+     "sw3d~440~0448-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "673 S.W.2d 190",
+   "name": "Johnson v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Geesa v. State, 820 S.W.2d 154, 161 ",
+     "sw3d~440~0818-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "143 S.W.2d 262",
+   "name": "Paisley v. Lucas, 346 Mo. 827",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled in part by",
+     "Novak v. Baumann, 329 S.W.2d 732 ",
+     "sw3d~523~0001-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "810 S.W.2d 738",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "In re Sheshtawy, 154 S.W.3d 114 ",
+     "sw3d~523~0189-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "898 S.W.2d 303",
+   "name": "State v. Turner",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Proctor v. State, 967 S.W.2d 840 ",
+     "sw3d~523~0266-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "360 S.W.2d 215",
+   "name": "Thomas v. Schumaker",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Commonwealth v. Hale, 96 S.W.3d 24, 34 ",
+     "sw3d~523~0405-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.3d",
+   "cite": "4 S.W.3d 579",
+   "name": "Loyd v. Ozark Elec. Co-op., Inc",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Hampton v. Big Boy Steel Erection, 121 S.W.3d 220, 225 ",
+     "sw3d~523~0496-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.3d",
+   "cite": "474 S.W.3d 164",
+   "name": "Motormax Fin. Servs. Corp. v. Knight",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Sanford v. CenturyTel of Mo., LLC, 490 S.W.3d 717 ",
+     "sw3d~537~0838-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "596 S.W.2d 134",
+   "name": "Jones v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Sneed v. State , 670 S.W.2d 262 ",
+     "sw3d~547~0004-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "778 S.W.2d 430",
+   "name": "State v. Jacumin",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Tuttle, 515 S.W.3d at 305-08 ",
+     "sw3d~558~0145-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "985 S.W.2d 83",
+   "name": "State v. Rodriguez",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Denton Cty. v. Beynon , 283 S.W.3d 329, 331 n.11 ",
+     "sw3d~558~0232-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "770 S.W.2d 239",
+   "name": "Tipton v. Commonwealth",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated in part on other grounds by",
+     "Hoskins v. Maricle , 150 S.W.3d 1 ",
+     "sw3d~558~0475-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.3d",
+   "cite": "335 S.W.3d 611",
+   "name": "Ex parte Niswanger",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "Cornwell v. State , 471 S.W.3d 458 ",
+     "sw3d~558~0740-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "549 S.W.2d 886",
+   "name": "Bolin v. Farmers Alliance Mut. Ins. Co",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds in",
+     "Magee v. Blue Ridge Professional Bldg., 821 S.W.2d 839, 842 ",
+     "sw3d~75~0340-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "761 S.W.2d 328",
+   "name": "Crank v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Alford v. State, 866 S.W.2d 619 ",
+     "sw3d~75~0503-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "865 S.W.2d 702",
+   "name": "State v. Hill",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State v. Carson, 941 S.W.2d 518 ",
+     "sw3d~75~0804-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "853 S.W.2d 575",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds, 12 S.W.3d 469 ",
+     "sw3d~79~0171-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "941 S.W.2d 130",
+   "name": "Eastep v. State",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Riney v. State, 28 S.W.3d 561 ",
+     "sw3d~79~0625-01"
+    ],
+    [
+     "overruled on other grounds by",
+     "Riney v. State, 28 S.W.3d 561 ",
+     "sw3d~79~0625-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "S.W.2d",
+   "cite": "820 S.W.2d 154",
+   "name": "Geesa v. State",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "overruled in",
+     "part on other grounds, Paulson v. State, 28 S.W.3d 570, 573 ",
+     "sw3d~79~0736-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.2d",
+   "cite": "900 F.2d 655",
+   "name": "",
+   "verdict": "VERIFIED",
+   "status": "good law",
+   "said": [
+    [
+     "overruled by",
+     "Downey v. Commissioner, 97 T.C. 150, 168-169 ",
+     "tc~100~0634-01"
+    ],
+    [
+     "overruled by",
+     "Downey v. Commissioner, 97 T.C. 150, 168-169 ",
+     "tc~100~0634-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "750 A.2d 1002",
+   "name": "State v. Crannell, 170 Vt. 387, 393",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "State v. Brillon, 2008 VT 35, 183 Vt. 475, 955 A.2d 1108. In any event, because we conclude that the search was permissible as incident to a lawful arrest, we a",
+     "vt~184~0518-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "A.2d",
+   "cite": "559 A.2d 1073",
+   "name": "Levinsky v. Diamond, 151 Vt. 178, 185",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Muzzy v. State, 155 Vt. 279, 280 n.*, 583 A.2d 82, 83 n.* ",
+     "vt~184~0575-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "P.2d",
+   "cite": "790 P.2d 1258",
+   "name": "Hatfield v. Columbia Fed. Sav. Bank, 57 Wn. App. 876, 881",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "overruled on other grounds by",
+     "Burnside v. Simpson Paper Co., 123 Wn.2d 93, 864 P.2d 937 ",
+     "wash-app~84~0634-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "F.3d",
+   "cite": "645 F.3d 630",
+   "name": "United States v. Orocio",
+   "verdict": "VERIFIED",
+   "status": "caution",
+   "said": [
+    [
+     "abrogated in part on other grounds by",
+     "Chaidez v. United States, 133 S. Ct. 1103 ",
+     "wis-2d~354~0088-01"
+    ]
+   ]
+  },
+  {
+   "reporter": "N.W.2d",
+   "cite": "577 N.W.2d 813",
+   "name": "State v. Kenosha Cnty. Bd. of Adjust., 218 Wis. 2d 396, 415",
+   "verdict": "UNVERIFIABLE",
+   "status": null,
+   "said": [
+    [
+     "abrogated on other grounds by",
+     "State ex rel. Ziervogel v. Washington County Bd. of Adjust., 2004 WI 23, ¶¶ 3-8, 269 Wis. 2d 549, 676 N.W.2d 401",
+     "wis-2d~354~0231-01"
+    ]
+   ]
+  }
+ ]
+}

@@ -226,7 +226,7 @@ def haiku_section(w):
 
 def million_section(w):
     """bench/million/: the rules are in docs/BENCHMARK_PROTOCOL.md, and were published before the first run."""
-    runs = [(label, load(f"million-{name}")) for name, label in (("first-run", "First run"), ("second-run", "Second run, fresh citations"), ("third-run", "Third run, fresh again")) if (RES / f"million-{name}.json").exists()]
+    runs = [(label, load(f"million-{name}")) for name, label in (("first-run", "First run"), ("second-run", "Second run, fresh citations"), ("third-run", "Third run, fresh again"), ("fourth-run", "Fourth run, fresh again")) if (RES / f"million-{name}.json").exists()]
     if not runs:
         return
     last = runs[-1][1]
