@@ -172,15 +172,12 @@ The store holds where a case is printed, not what it says. The words are in SQLi
 Both come from the Caselaw Access Project's page for each case, with its page numbers, footnotes and who wrote each
 opinion. `python -m ingest.opinions core` rebuilds the committed file in about 3 minutes.
 
-<<<<<<< HEAD
-## Tables
-=======
 `court_quotes.db` has one table, `q(k, w, n)`: the case ("360 US 264"), a wording courts credit to it, and how many opinions
 print it. Where the brief and Redline's copy differ and other courts print the brief's words at least five times as often, the
 copy is taken for misprinted and the quotation is not flagged. Where they print the copy's words, the flag says how many do.
 
-## Graph
->>>>>>> origin/main
+## Tables
+
 
 | Table | One row for |
 |---|---|
