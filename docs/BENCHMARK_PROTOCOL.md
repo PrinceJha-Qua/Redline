@@ -255,3 +255,13 @@ A missed mark is published as missed.
   **missed** again; another 18.49% were answered with the right citation. Real citations sent for checking: 5.1% (was 5.4%). Of 950 corrections of real
   citations, 4 were wrong. 93 accusations and 113 corrections were read by one reader, Claude, with the rules of the runs before. After the count, the optional
   citation directory showed that 3 of the 48 are wrong as printed after all. They still count against Redline, because the runs before were not looked up there.
+- **2026-12-31, before the seventh run:** most causes of the sixth run's mistakes were fixed in pull request 54. The **seventh run** (seed `20270106`) measures
+  `045419a`, main on that day, and leaves out every volume of the six runs before it. Rules and marks do not change. It reads the national file
+  whose SHA-256 begins `519153bb` (packed), with the page corrections of pull request 45 and the 515 restored citations of pull request 50.
+- **2026-12-31, result of the seventh run (`045419a`):** 1,562,969 real citations and 1,155,000 fakes, all 1,670 jobs finished. It read 482 volumes instead of 500,
+  because the runs before used up the volumes of some reporters. Of 578,284 real citations to reporters where Redline proves fakes, 30 were wrongly called
+  fake: 1 in 19,276 (95% range 1 in 13,800 to 1 in 28,900), mark met, against 1 in 13,595 in the sixth run. The ranges of the two runs overlap, so
+  part of the gain can be chance. Fakes passed as real: 0.03%, mark met. Proved fake: 74.87%, mark of 80% **missed**; another 18.54% were answered with the right
+  citation. Real citations sent for checking: 5.2%. Of 989 corrections of real citations, 4 were wrong. 119 accusations and 96 corrections were read by one
+  reader, Claude. 5 accusations were judged right although the right citation was not found, because the case cannot be in the volume named, such as a
+  federal trade case in A.D.3d. Counting those 5 against Redline too, it is 35, or 1 in 16,500.
