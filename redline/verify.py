@@ -18,7 +18,7 @@ from difflib import SequenceMatcher
 from functools import lru_cache
 from pathlib import Path
 
-from .citations import COVERED, PARALLEL, both_parties, comparable, extract, is_caption, names_agree as _agree, name_tokens, nearly, NEWER_SERIES, OTHER_CITE, party_missing, shares_agency, without_history, _DATABASE, _fold, _initials, _letters, _same_word, _spelled_out, _strip_court_tail
+from .citations import COVERED, PARALLEL, both_parties, comparable, extract, is_caption, names_agree as _agree, name_tokens, nearly, NEWER_SERIES, OTHER_CITE, party_missing, shares_agency, without_history, _DATABASE, _fold, _initials, _letters, _same_word, _party_fits, _spelled_out, _strip_court_tail
 from .directory import LAWSUITS, LOOKUP, directory, page_key
 from .reporters import year_outside_series
 from .status import STANDS_ON, status_of
@@ -264,6 +264,7 @@ def _readings(cite):
             out.append(tail)
     # a line number inside the name: "Castillo v. 24 Marshall", "20 City of Pomona v. SQM", "24Dunn v. U. S."
     out += [y for x in out if (y := re.sub(r"^\d{1,3}(?=[A-Z][a-z])|(?:(?<=^)|(?<=\s))\d{1,2}\s(?=[A-Zv])|(?<=[a-z])\s\d{1,2}(?=\sv\.)", "", x)) != x]
+    out += [m[1] for x in out if (m := re.match(r"[A-Z]{3,}\. ([A-Z][a-z].* v\. .+)", x))]  # "...the scope of the COA. Williams v. United States"
     # "InReid v. State", "SeeBowe v. State": the space was lost
     return out + [m[1] for x in out if (m := re.match(r"(?:In|See|Cf)([A-Z][a-z]+ v\. .+)", x))]
 
@@ -556,7 +557,7 @@ def _contested():
 # "Co. v. Board of Ed.", cut from "Norton Realty &c. Co. v. Board of Ed.", or a sentence about another case
 _HALF_A_NAME = re.compile(r"^(?:Co|Inc|Corp|Ltd|LLC|L\.L\.C|Am|Assn|Ass[’']n|Ctr)\b[.,]* |\bSupreme Court (?:relied|held|said|found)\b|\bsupra\b|\bId\.?$|\d, (?:is|was|are|the)\b|[“”]|\b(?:In this case|held that)\b"
                           # another citation, a page number or a footnote number inside the name: "Wever v. Lincoln Cty., 388 F.3d 601, 606 Crandell"
-                          r"|, ?\d+ [A-Z][\w.]*\.|, \d+(?: \w+)?$|\bNo\. ?\d|^\d{4} \d|^[^v]*[.,] \d{1,2} [A-Z][a-z]+ (?:.* )?v\. ")
+                          r"|, ?\d+ [A-Z][\w.]*\.|, \d+(?: \w+)?$|\bNo\. ?\d|^\d{4} \d|^[^v]*[.,] \d{1,2} [A-Z][a-z]+ (?:.* )?v\. |, \d+ [A-Z][\w. ]{0,9} \d+, (?:aff|rev|lv|mod)|^(?:had|has|have|is|was|were) [a-z]+ [a-z]+ ")
 
 
 def name_lists_digest():
@@ -592,8 +593,16 @@ def _garbled(cited, name):
         return True
     if all(a == b or nation[i] and nation[2 + i] or a.startswith("state") and b.startswith("state") or _near(a, b) for i, (a, b) in enumerate(zip(ours, real))):
         return True  # "Hass v. Hinkle" for "Haas v. Henkel"
-    if ours[1] == real[1] and max(len(ours[0]), len(real[0])) <= 3:  # "D. R. v. State" for "D. P. v. State"
+    if any((ours[i] == real[i] or nation[i] and nation[2 + i]) and max(len(ours[1 - i]), len(real[1 - i])) <= 3 for i in (0, 1)):  # "D. R. v. State" for "D. P. v. State"
         return True
+    whole = [re.split(r"\s+v\.?\s+", re.sub(r"\s+ex rel\..*", "", _strip_court_tail(n))) for n in (cited, name)]
+    for i in (0, 1):
+        a, b, (said, held) = ours[1 - i], real[1 - i], (w[i] for w in whole)
+        if set(name_tokens(said)) - _ANYONE and _party_fits(said, held, _ANYONE) and _near(a, b):
+            return True  # "Wright v. Central of Ga. Ry. Co." for "Weight v. Central of Georgia Railway Co."
+        last = _letters(whole[1][1 - i].split()[-1])
+        if nation[i] and nation[2 + i] and last != b and len(a) == len(last) >= 3 and sum(x != y for x, y in zip(a, last)) == 1:
+            return True  # "United States v. Due" for "United States v. Wang Kun Lue"
     # "Boss v Boss" for "Ross v. Ross": the same slip on both sides
     if all(min(len(a), len(b)) >= 4 and abs(len(a) - len(b)) <= 1 and a[-2:] == b[-2:] and SequenceMatcher(None, a, b).ratio() >= 0.7
            for a, b in zip(ours, real)):
@@ -610,6 +619,19 @@ def _garbled(cited, name):
     return False
 
 
+def _between(store, key, page, name):
+    """Would a ruling of this name stand on this page, in the order of the alphabet? "People v. Gerace" does, where "People v. Gely" is
+    on the page and "People v. Hepburn" on the next one. The first letters of the two neighbours must be close, or it says nothing."""
+    def place(x):
+        people = re.match(r"(?:The )?People v\.? ", x)
+        return bool(people), _letters(re.sub(r"^(?:In re|(?:In the )?Matter of|(?:The )?People v\.?) (?:the )?", "", x))
+    group, word = place(name)
+    near = store.query("SELECT name, first_page FROM cases WHERE volume = :key AND first_page BETWEEN :a AND :b", {"key": key, "a": page - 1, "b": page + 2})
+    rulings = [(c["first_page"], place(c["name"])[1]) for c in near if place(c["name"])[0] == group]
+    before, after = [w for p, w in rulings if p <= page and w and w < word], [w for p, w in rulings if p >= page and w > word]
+    return bool(word and before and after) and ord(min(after)[0]) - ord(max(before)[0]) <= 1
+
+
 def _doubt(store, cite, result):
     """What speaks for a citation whose page Redline has under another name, as (reason, code), or None."""
     case, readings = result.get("page_case"), [r for r in _readings(cite) if comparable(r)]
@@ -621,8 +643,9 @@ def _doubt(store, cite, result):
     if cite.get("cut") or str(cite.get("page_text") or "").startswith("0"):
         return (f"The page number of {cite['text']} is cut off or misread where the brief's text was made, so Redline cannot tell which page is meant. "
                 "Check this citation by hand.", "page_unclear")
-    if cite["reporter"] == "A.D." and (cite["volume"] or 0) <= 100 and any(not b["reporter"].startswith(("N.Y", "A.D.", "Misc")) for b in cite.get("beside", ())):
-        return (f"\"{cite['text']}\" follows another state's reports, so \"A.D.\" here is probably American Decisions, which Redline does not hold, and not "
+    if cite["reporter"] == "A.D." and (cite["volume"] or 0) <= 100 and (
+            "A. D.," in cite["text"] or any(not b["reporter"].startswith(("N.Y", "A.D.", "Misc")) for b in cite.get("beside", ()))):
+        return (f"\"{cite['text']}\" is written or placed as another state's courts do it, so \"A.D.\" here is probably American Decisions, which Redline does not hold, and not "
                 "New York's Appellate Division Reports. Check this citation by hand.", "other_reporter")
     if result.get("problem") in ("wrong_name", "inside_other_case") and not cite["name"] \
             and (not re.fullmatch(r"[^\d]*[a-z]{3}[^\d]*", cite.get("short_name") or "") or re.search(r", J\.,?$", cite["short_name"]) or result["problem"] == "wrong_name"):  # "Atkins, 536 U.S. 14" has one
@@ -659,6 +682,9 @@ def _doubt(store, cite, result):
     if (read := next((c for c in [case, *here] if any(_garbled(x, c["name"]) for x in readings)), None)):
         return (f"{cite['text']} is {_short(read)}. The brief calls it \"{cite['name']}\", which looks like a misprint of that name. Check that this "
                 "is the case you mean.", "name_differs")
+    if cite["reporter"] == "A.D.2d" and store and _between(store, key, cite["page"], cite["name"] or ""):
+        return (f"Redline has {_short(case)} at that page. But New York's Appellate Division prints its short rulings in the order of the alphabet, and "
+                f"\"{cite['name']}\" falls just between the ones Redline has there: a ruling may be missing. Check this citation by hand.", "page_crowded")
     if sums[0] and sums[0] & sums[1]:
         return (f"{cite['text']} is {_short(case)}. The brief calls it \"{cite['name']}\", which looks like a misprint of that name. Check that this "
                 "is the case you mean.", "name_differs")
@@ -796,7 +822,7 @@ def verify(store, cite, as_of=None):
 
 
 # Answers that leave room for "the case is one slip away".
-_MAYBE_A_SLIP = (None, "page_mistyped", "page_not_mapped", "outside_coverage", "after_coverage")
+_MAYBE_A_SLIP = (None, "page_crowded", "page_mistyped", "page_not_mapped", "outside_coverage", "after_coverage")
 
 
 # Why the graph could not answer. The directory may add to these, but never takes back a reason to be careful.
@@ -1021,10 +1047,10 @@ def _from_graph(store, cite, as_of=None):
     for case in fits:
         if not differs(case):
             return _verified(store, cite, case, notes(case), as_of=as_of)
-    for case in starts:
+    for case in at_page:
         same = next((n for n in companions().get(case["id"], ()) if readings and names_agree(cite, n)
                      and any(both_parties(r, (n,), common) for r in readings)), None)
-        if same:  # "Alberts v. California" on the first page of Roth v. United States
+        if same:  # "Alberts v. California" on the first page of Roth v. United States, "Westover v. United States" inside Miranda
             return _verified(store, cite, case, _warnings({**cite, "name": "", "parties": ""}, case), as_of=as_of,
                              note=f"{same} was decided in the same opinion.")
     if fits:
