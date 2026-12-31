@@ -249,3 +249,9 @@ A missed mark is published as missed.
   the same opinions, with the one in twenty still kept back. Track 4 was asked a fourth time, on `bf597ca`: Supreme Court 21 of 24, other courts 151 of 216,
   and 177 with the citation directory. Two cases of the 925 that were reported on `66f8026` are not reported now: in both, an unpublished opinion was
   said to undo a published one, and Redline no longer accepts that. The page shows this fourth result.
+- **2026-12-31, result of the sixth run (`ce091d8`):** 1,704,779 real citations and 1,155,000 fakes, all 1,688 jobs finished. Of 652,552 real citations to
+  reporters where Redline proves fakes, 48 were wrongly called fake: 1 in 13,600 (95% range 1 in 10,400 to 1 in 18,600), mark met, and the same as in
+  the fifth run. The fixes between the two runs did not lower it. Fakes passed as real: 0.03% (was 0.04%), mark met. Proved fake: 75.02%, mark of 80%
+  **missed** again; another 18.49% were answered with the right citation. Real citations sent for checking: 5.1% (was 5.4%). Of 950 corrections of real
+  citations, 4 were wrong. 93 accusations and 113 corrections were read by one reader, Claude, with the rules of the runs before. After the count, the optional
+  citation directory showed that 3 of the 48 are wrong as printed after all. They still count against Redline, because the runs before were not looked up there.
