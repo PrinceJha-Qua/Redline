@@ -85,7 +85,8 @@ def _fold(text):
 
 
 def name_tokens(text):
-    text = re.sub(r"(?<=[A-Z])&(?=[A-Z]\b)", "", text or "")  # "PG&E" is "PGE", the initials of "Pacific Gas & Electric"
+    text = re.sub(r"(?<![A-Za-z])([A-Z])_+", r"\1.", text or "")  # "I_L_ v. State": the child's initials
+    text = re.sub(r"(?<=[A-Z])&(?=[A-Z]\b)", "", text)  # "PG&E" is "PGE", the initials of "Pacific Gas & Electric"
     text = re.sub(r"(?<=\b[A-Z]\.) ?& ?(?=[A-Z]\.)", " ", text)  # "A. T. & S. F. Ry." is "ATSF Ry."
     text = re.sub(r"\b(?!v\b)([A-Za-z])\.(?:(?=[A-Za-z]\b)|\s(?=(?!v\b)[A-Za-z](?:\.|$)))", r"\1", text)  # "J.J." and "J. J." -> "JJ."
     words = re.findall(r"[a-z0-9]+", _fold(text).replace("'", "").replace("’", ""))
@@ -391,7 +392,11 @@ def nearly(cited, names):
                                                       for a, b in zip(ours, k)) for k in known)
 
 
-_CAPTION = re.compile(r"\b(?:In re|Ex parte|In the Matter of|Matter of|ex rel\b)", re.I)
+_CAPTION = re.compile(r"\b(?:In re|Ex parte|In the Matter of|Matter of|In (?:the )?Interest of|ex rel\b)", re.I)
+# "Garran v. SMS Financial V, LLC (In re Garran), 305 F.3d 597": how bankruptcy and family cases are cited
+_ALSO_CALLED = re.compile(r"\s*\(((?:In re|Ex parte|In the (?:Matter|Interest) of|Matter of)\s[^()\n]{2,140}?)\)(?=,?\s*$)", re.I)
+# "The Conemaugh, 189 U.S. 158": a ship, at the start of a sentence or after a signal
+_SHIP = re.compile(r"(?:^|[.;:(“\"]\s*|\b(?:[Ss]ee|[Ss]ee also|[Cc]f\.|[Ii]n|[Aa]ccord|[Cc]iting|[Qq]uoting|and)\s)(The (?!(?:\w+ )?(?:Court|Circuit|Amendment|Constitution|Congress|Act|Clause|Rule|Board|Commission|Government|State|Code|Statute|Commissioner|Secretary)s?\b)[“\"]?[A-Z][\w.'’]*(?: (?:[A-Z][\w.'’]*|of|de|del|la)){0,4}[”\"]?),\s*$")
 
 
 def is_caption(name):
@@ -430,6 +435,9 @@ def _cited_name(text, cite, start, paragraph=0):
     page of a PDF) begins: a name may run over that, but nothing before a whole name is part of it."""
     if start - 160 < paragraph and re.search(r"\s[Vv][Ss]?\.?\s|\b(?:In re|Ex parte|Matter of)\b", text[paragraph:start]):
         text = " " * paragraph + text[paragraph:]
+    if also := _ALSO_CALLED.search(text[max(0, start - 200):start]):
+        text = text[:max(0, start - 200) + also.start()] + ", "
+        start = len(text)
     window = text[max(0, start - 160):start].replace("*", "").replace("_", " ")
     # A short parenthetical inside a party's name is not a boundary: "Standard Oil Co. (Indiana) v. ...",
     # "United States v. Jick (USA) Industries Corp." (no digits, so never a court-and-year parenthetical).
@@ -448,7 +456,7 @@ def _cited_name(text, cite, start, paragraph=0):
         window = window[run_on[-1].end():]
     at = max(window.rfind(" v. "), window.rfind(" v "))
     if at < 0:
-        m = re.search(r"\b(?:In re|Ex parte|Matter of|In the Matter of)\s.*$", window)
+        m = re.search(r"\b(?:In re|Ex parte|Matter of|In the Matter of|In (?:the )?Interest of)\s.*$", window)
         return m.group(0)[-140:] if m else ""  # prose, not a case name
     if re.search(r"\.\s+\.|\d+\.\s+[A-Z][a-z]{2,}|[a-z]{2}[.?!][”\"](?:\s|$)", window[at:]):
         return ""  # sentence break after "v.": that "v." belonged to an earlier citation
@@ -652,7 +660,8 @@ def extract(text):
         header = not short and bool(re.search(r"\b[A-Z][A-Z.,'’&\- ]{4,} [Vv]\. [A-Z][A-Z.,'’&\- ]*[A-Z.]\s*$", flat[max(0, start - 160):start]))
         # "534 F.3d 98 Nos. 18-1498, et al. 837 (10th Cir. 1997)": 98 is the number of the page that ends there
         header = header or not short and len(c.groups.get("page") or "") < 3 and bool(re.match(
-            r"\s(?:[“\"]?[A-Z][a-z]+ [a-zA-Z]+ [a-z]+|Nos?\. ?\d|Id\. at|Appellate Case|Case:? \d|USCA|[A-Z][A-Z.,'’&\- ]{3,} V\. )", after))
+            r"\s(?:[“\"]?[A-Z][a-z]+ [a-zA-Z]+ [a-z]+|Nos?\. ?\d|Id\. at|Appellate Case|Case:? \d|USCA|[A-Z][A-Z.,'’&\- ]{3,} V\. |"
+            r"[A-Z][a-z]* [A-Z][a-z]+,|[A-Z][a-z]+ Term, \d|[“\"][a-z]+ [a-z]+ [a-z]+|\[\d{2,},?\])", after))
         court = m.group(1).strip(" ,") if m else ""
         pin = c.metadata.pin_cite or ""
         pin_page = int(re.match(r"\D*(\d+)", pin).group(1)) if re.match(r"\D*(\d+)", pin) else None
@@ -697,10 +706,12 @@ def extract(text):
             "page": int(page) if page.isdigit() else None,
             "page_text": page,
             "pin": pin_page, **({"unprinted": True} if unprinted else {}), **({"header": True} if header else {}),
-            **({"cut": True} if not short and re.match(r"\.\d", after) else {}),  # "281 App. Div. 6.10": a scan broke the page number
+            **({"cut": True} if not short and (re.match(r"\.\d", after) or len(page) < 3 and pin_page and page.isdigit() and pin_page > int(page) + 400) else {}),  # "281 App. Div. 6.10", "425 S.W.3d 47 at 528": the page number is broken
             "year": year,
             "court": court,
             "name": name,
+            **({"also": m[1]} if name and not short and (m := _ALSO_CALLED.search(flat[max(0, start - 200):start])) else {}),
+            **({"caption": m[1]} if not name and not short and (m := _SHIP.search(flat[max(0, start - 90):start])) else {}),
             "docket": docket,
             "short_name": _short_name(flat, start),
             "short": short,
