@@ -75,9 +75,11 @@ def in_words(o):
     line = f"{verb}{how} by {o['name']}, {o['cite']} ({o['year']})."
     if o.get("said"):
         s = o["said_by"]
-        who = "In its words" if s["cite"] == o["cite"] else f"{s['name']}, {s['cite']} ({s['year']})"
+        who = "In its words" if s["cite"] == o["cite"] else f"{s['name']}{', ' if s['cite'] else ''}{s['cite']} ({s['year']})"
         many = f" {o['opinions']:,} opinions say so." if o["opinions"] > 1 else ""
         line += f"{many} {who}: \u201c{o['said']}\u201d"
+    elif o.get("said_by"):   # listed, without a court's sentence (ingest/treatments.py, congress)
+        line += f" Listed in the {o['said_by']['name']}. No opinion Redline read puts it in words, so read {o['name']} for how much of the case is gone."
     return line
 
 _OVERRULED_BY = """
