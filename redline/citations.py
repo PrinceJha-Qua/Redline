@@ -85,7 +85,8 @@ def _fold(text):
 
 
 def name_tokens(text):
-    text = re.sub(r"(?<=[A-Z])&(?=[A-Z]\b)", "", text or "")  # "PG&E" is "PGE", the initials of "Pacific Gas & Electric"
+    text = re.sub(r"(?<![A-Za-z])([A-Z])_+", r"\1.", text or "")  # "I_L_ v. State": the child's initials
+    text = re.sub(r"(?<=[A-Z])&(?=[A-Z]\b)", "", text)  # "PG&E" is "PGE", the initials of "Pacific Gas & Electric"
     text = re.sub(r"(?<=\b[A-Z]\.) ?& ?(?=[A-Z]\.)", " ", text)  # "A. T. & S. F. Ry." is "ATSF Ry."
     text = re.sub(r"\b(?!v\b)([A-Za-z])\.(?:(?=[A-Za-z]\b)|\s(?=(?!v\b)[A-Za-z](?:\.|$)))", r"\1", text)  # "J.J." and "J. J." -> "JJ."
     words = re.findall(r"[a-z0-9]+", _fold(text).replace("'", "").replace("’", ""))
@@ -652,7 +653,8 @@ def extract(text):
         header = not short and bool(re.search(r"\b[A-Z][A-Z.,'’&\- ]{4,} [Vv]\. [A-Z][A-Z.,'’&\- ]*[A-Z.]\s*$", flat[max(0, start - 160):start]))
         # "534 F.3d 98 Nos. 18-1498, et al. 837 (10th Cir. 1997)": 98 is the number of the page that ends there
         header = header or not short and len(c.groups.get("page") or "") < 3 and bool(re.match(
-            r"\s(?:[“\"]?[A-Z][a-z]+ [a-zA-Z]+ [a-z]+|Nos?\. ?\d|Id\. at|Appellate Case|Case:? \d|USCA|[A-Z][A-Z.,'’&\- ]{3,} V\. )", after))
+            r"\s(?:[“\"]?[A-Z][a-z]+ [a-zA-Z]+ [a-z]+|Nos?\. ?\d|Id\. at|Appellate Case|Case:? \d|USCA|[A-Z][A-Z.,'’&\- ]{3,} V\. |"
+            r"[A-Z][a-z]* [A-Z][a-z]+,|[A-Z][a-z]+ Term, \d|[“\"][a-z]+ [a-z]+ [a-z]+|\[\d{2,},?\])", after))
         court = m.group(1).strip(" ,") if m else ""
         pin = c.metadata.pin_cite or ""
         pin_page = int(re.match(r"\D*(\d+)", pin).group(1)) if re.match(r"\D*(\d+)", pin) else None
@@ -697,7 +699,7 @@ def extract(text):
             "page": int(page) if page.isdigit() else None,
             "page_text": page,
             "pin": pin_page, **({"unprinted": True} if unprinted else {}), **({"header": True} if header else {}),
-            **({"cut": True} if not short and re.match(r"\.\d", after) else {}),  # "281 App. Div. 6.10": a scan broke the page number
+            **({"cut": True} if not short and (re.match(r"\.\d", after) or len(page) < 3 and pin_page and page.isdigit() and pin_page > int(page) + 400) else {}),  # "281 App. Div. 6.10", "425 S.W.3d 47 at 528": the page number is broken
             "year": year,
             "court": court,
             "name": name,
