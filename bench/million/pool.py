@@ -99,6 +99,8 @@ def _quick_slips():
 def _remember_words():
     """The engine reads the same case names over and over. These functions depend on their words alone, so an answer is kept."""
     from redline import agent, citations, verify
+    if hasattr(citations._fold, "cache_info"):
+        return  # the engine does so itself since c2664f7
     for name in ("_fold", "_same_word", "_spelled_out", "_letters", "_agency_acronym", "_strip_leading_junk", "_strip_court_tail"):
         if own := getattr(citations, name, None):
             kept = functools.lru_cache(maxsize=400_000)(own)

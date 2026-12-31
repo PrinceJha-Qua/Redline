@@ -204,3 +204,8 @@ A missed mark is published as missed.
   opinions: from the Supreme Court 21 of 24 (was 20), from other courts 125 of 216 (was 94). None that was reported before is missing now.
   With the optional citation directory installed as well, it is 149 of 216: 5 cases cannot be verified instead of 44. The runs of Track 1 and 2 are
   all without that directory.
+- **2026-12-31, a new track, announced before it ran:** until now every fake was written in Bluebook style, "Kale v. Obuchowski, 985 F.2d 360 (7th Cir.
+  1993)". The people fixing Redline found that a name before "(7th Cir. 1993) 985 F.2d 360", as California writes it, was not read at all before
+  `c2664f7`, so an invented name could pass there, and no run so far could show it. **Track 6** (`bench/million/styles.py`) plants 240 fakes of each of
+  the seven kinds in each of the 11 reporters, seed `20270103`, and asks about each three times: in Bluebook, California and New York style. The same
+  is done with 240 real citations and 240 with a wrong year. It measures `c2664f7`. No mark is set; the three styles are to be compared.
