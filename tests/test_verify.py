@@ -214,7 +214,7 @@ def test_reliance_rule():
 # Each guard below keeps a real citation from being called fabricated when the data cannot prove it.
 # The name is invented, so without the guard each would be FABRICATED (bench/mutations.py checks this).
 @pytest.mark.parametrize("cite, says", [
-    ("6 U.S. 255 (1804)", "disagrees with how courts cite it"),               # volume's page map is suspect
+    ("377 U.S. 500 (1964)", "disagrees with how courts cite it"),             # courts' starts fall inside other cases all over the volume
     ("2 U.S. 408 (1793)", "Courts cite a case starting on page 408"),          # a start page missing from the data
     ("1 U.S. 471 (1789)", "holds several short orders"),                       # order pages
     ("1 F.3d 1585 (9th Cir. 1993)", "is the last page of United States v. Adams"),  # a shared last page

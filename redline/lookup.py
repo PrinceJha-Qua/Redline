@@ -43,7 +43,7 @@ class LookupStore:
         self._volume = lru_cache(maxsize=64)(self._read_volume)
         beside = {v._BESIDE_HYBRID.format(op=op, order=order, columns=v._CASE_COLUMNS): self._beside(op) for op, order in (("<", "DESC"), (">", "ASC"))}
         answers = {
-            v._VOLUME: self.volume, v._AT_PAGE_HYBRID: self.at_page, v._BY_ID: self.case, v._BY_ID_HYBRID: self.case_in_volume,
+            v._VOLUME: self.volume, v._SPANS["hybrid"]: self.spans, v._AT_PAGE_HYBRID: self.at_page, v._BY_ID: self.case, v._BY_ID_HYBRID: self.case_in_volume,
             v._PARALLEL: self.parallel, v._NAMED_IN_VOLUME_PAGES_HYBRID: self.named_pages, v._NAMED_IN_VOLUME_HYBRID: self.named, **beside,
             status._OVERRULED_BY: self.overruled_by, status.STANDS_ON: self.stands_on,
             service._CASE_NODE: self.case_node, service._CASE_HYBRID: self.case_page, service._OVERRULES: self.overrules,
@@ -104,6 +104,10 @@ class LookupStore:
     def volume(self, key):
         a = self._volume(key)[0]
         return [{k: a.get(k) for k in ("last_page", "cases", "order_pages", "cited_starts", "complete", "proves", "audit_ok", "open_ended")}] if a else []
+
+    def spans(self, key):
+        x = self._volume(key)[1]
+        return [{"a": a, "b": b} for a, b in zip(x.get("starts") or [], x.get("ends") or [])]
 
     def at_page(self, key, page):
         a, x = self._volume(key)

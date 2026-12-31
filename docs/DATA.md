@@ -207,6 +207,17 @@ Fowler and Jeon used for Supreme Court precedent. `cited_by` counts distinct cit
 
 ## Overrulings from every court
 
+Two small lists help weigh a case name. `data/name_words.json` (`python -m ingest.name_words`) says how common the commonest words of
+case names are, so "In re" or "State" alone never makes a match. `data/contested.txt.gz` (`python -m ingest.contested`) holds 32,789 names
+that two or more court opinions have cited at a page where Redline has another case. Redline then leaves the citation for a person instead of calling it
+fabricated. The list never verifies anything, because courts copy each other's typing errors.
+
+`data/pagemap_audit.json` (`bench/pagemap_audit.py`) lists stray pages: pages that two or more courts cite as the start of a case where the data
+has none. Redline never proves a fake on such a page, in the case around it, or within five pages of it. The rest of the volume can still prove
+one: in 1.7 million real citations to volumes with stray pages, the name disagreed with the map no more often than in volumes without. A volume is
+distrusted whole when more than 20 stray pages fall inside other cases (258 A.D.2d has 124), and so is 107 F.3d, whose names are on the wrong
+cases in the source. `redline/verify.py` holds the rule (`_sound_here`).
+
 `data/treatments.json.gz` holds 14,706 cases, whichever store is in use: 2,460 overruled or abrogated outright, 10,872 in part or on
 other grounds, 1,374 disapproved. `python -m ingest.treatments` reads them from what opinions say themselves, in two ways: the
 history courts add to a citation ("abrogated by Bell Atl. Corp. v. Twombly, 550 U.S. 544 (2007)") and the overruling court's

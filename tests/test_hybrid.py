@@ -160,7 +160,7 @@ def test_the_file_gives_the_graphs_rows_for_every_question(graph, lookup):
     pages = [{"key": k, "page": p} for k in keys for p in (1, 5, 10, 20, 29, 30, 35, 60, 99)]
     in_volume = [{"vkey": k, "id": i} for k in keys for i in ids]
     named = [{"key": k, "word": w} for k in keys for w in ("v.", "kestrel", "zz")]
-    asked = {verify._VOLUME: [{"key": k} for k in keys], verify._AT_PAGE_HYBRID: pages, verify._BY_ID: [{"id": i} for i in ids],
+    asked = {verify._VOLUME: [{"key": k} for k in keys], verify._SPANS["hybrid"]: [{"key": k} for k in keys], verify._AT_PAGE_HYBRID: pages, verify._BY_ID: [{"id": i} for i in ids],
              verify._BY_ID_HYBRID: in_volume, service._CASE_HYBRID: in_volume, verify._PARALLEL: [{"text": "93 S.Ct. 705"}],
              verify._NAMED_IN_VOLUME_PAGES_HYBRID: named, verify._NAMED_IN_VOLUME_HYBRID: named,
              status._OVERRULED_BY: [{"id": i} for i in ids], status.STANDS_ON: [{"id": i} for i in ids],

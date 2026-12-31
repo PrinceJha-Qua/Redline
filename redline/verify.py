@@ -8,13 +8,17 @@ UNVERIFIABLE  outside Redline's coverage; never called fake
 
 Every verdict comes from a graph query. No language model writes or changes one.
 """
+import gzip
+import hashlib
 import json
+import math
 import os
 import re
+from difflib import SequenceMatcher
 from functools import lru_cache
 from pathlib import Path
 
-from .citations import COVERED, PARALLEL, both_parties, comparable, extract, is_caption, names_agree as _agree, name_tokens, nearly, NEWER_SERIES, party_missing, shares_agency, without_history, _DATABASE, _same_word
+from .citations import COVERED, PARALLEL, both_parties, comparable, extract, is_caption, names_agree as _agree, name_tokens, nearly, NEWER_SERIES, OTHER_CITE, party_missing, shares_agency, without_history, _DATABASE, _fold, _initials, _letters, _same_word, _spelled_out, _strip_court_tail
 from .directory import LAWSUITS, LOOKUP, directory, page_key
 from .reporters import year_outside_series
 from .status import STANDS_ON, status_of
@@ -390,6 +394,35 @@ def _readings(cite):
     return out + [m[1] for x in out if (m := re.match(r"(?:In|See|Cf)([A-Z][a-z]+ v\. .+)", x))]
 
 
+MISPLACED = 20  # starts that courts cite inside another case: with more than this, the names or pages of the volume are mixed up
+NEAR = 5
+# 107 F.3d reached the Caselaw Access Project with its names on the wrong cases (it calls page 1000 "Candies v. Texaco"; the case is
+# Burgio & Campofelice v. New York State Department of Labor). Real citations to it disagree with the map four times as often as elsewhere.
+_SCRAMBLED = {"F3d:107"}
+_SPANS = {"hybrid": "MATCH (v:Volume {key: $key}) UNWIND range(0, size(v.starts) - 1) AS i RETURN v.starts[i] AS a, v.ends[i] AS b",
+          "novolume": "MATCH (c:Case {vkey: $key}) RETURN c.first_page AS a, c.last_page AS b"}
+
+
+@lru_cache(maxsize=4096)
+def _misplaced(store, key, stray):
+    """How many of these pages, where courts say a case starts, fall inside another case."""
+    spans = store.query(_SPANS.get(volume_shape(store, key), "MATCH (:Volume {key: $key})-[:CONTAINS]->(c:Case) RETURN c.first_page AS a, "
+                                                             "c.last_page AS b"), {"key": key})
+    return sum(any(s["a"] < p < s["b"] for s in spans) for p in stray)
+
+
+def _sound_here(store, key, volume, at_page, page):
+    """Is the map right around this page, in a volume where courts cite starts that it does not have?
+
+    Such a page casts doubt on the case around it, not on the volume. In 1.7 million real citations to these volumes, away from the
+    stray pages, the name disagreed with the map no more often than in volumes with none, however many cases were missing. The
+    exceptions are the few volumes where the courts' starts fall inside other cases again and again, such as 258 A.D.2d."""
+    stray = tuple(volume["cited_starts"] or ())
+    return (bool(stray) and bool(at_page) and key not in _SCRAMBLED and all(abs(p - page) > NEAR for p in stray)
+            and not any(c["first_page"] <= p <= c["last_page"] for c in at_page for p in stray)
+            and _misplaced(store, key, stray) <= MISPLACED)
+
+
 def _try_proves_prefixes():
     """Benchmark-only override: prefixes in REDLINE_TRY_PROVES are treated as proving using Volume.audit_ok."""
     raw = os.environ.get("REDLINE_TRY_PROVES", "")
@@ -501,8 +534,180 @@ def _beyond(case, page):
     return case.get("sure_last") is not None and page >= max(case["sure_last"], case["first_page"] + 1)
 
 
+NAME_WORDS = Path(__file__).resolve().parents[1] / "data" / "name_words.json"
+ENOUGH = 6.0  # bits: a made-up name fits the case on a given page this well about once in 64 tries
+# What a caption calls people and papers. "In the Matter of the Application of Smith, Respondent" says "Smith".
+_ROLES = frozenset(name_tokens("parte matter interest appellant appellants appellee appellees respondent respondents plaintiff plaintiffs defendant defendants "
+                               "petitioner petitioners relator relators claimant applicant deceased individually others another etc et al jr sr his her application "
+                               "claim petition proceeding account estate partners servs services fin financial holdings construction constr auth sys health"))
+
+
+@lru_cache(maxsize=1)
+def _name_words():
+    return json.loads(NAME_WORDS.read_text(encoding="utf-8"))["share"] if NAME_WORDS.exists() else {}
+
+
+def name_evidence(cited, name, title=""):
+    """How many bits the words a brief's name shares with the case's say for it: log2(1 / share of all cases with the word).
+    "State" says 2, "Smith" 6, a word in no list 9. None when the two cannot be compared."""
+    if not comparable(cited) or not comparable(name) or not _name_words():
+        return None
+    if _letters(cited) == _letters(name):
+        return 99.0
+    ours, real = set(name_tokens(_spelled_out(cited))) - _ROLES, set(name_tokens(_spelled_out(name))) - _ROLES
+    full = set(name_tokens(title or "")) - _ROLES
+    if not ours:
+        return None
+    bits, joined, silent = 0.0, _letters(name), set()
+    for word in ours:
+        best = 0.0
+        for there, cost in ((real, 0.0), (full - real, math.log2(max(1.0, len(full) / 8)))):  # among sixty words, a chance fit is likelier
+            for other in there:
+                if word == other or len(word) >= 4 and len(other) >= 4 and _same_word(word, other):
+                    best = max(best, math.log2(1 / _name_words().get(other, 1 / 512)) - cost - (0 if word == other else 3 if len(word) >= 7 else 3.5))
+        if not best and (len(word) >= 5 and word in joined or 3 <= len(word) <= 6 and word in _initials(_fold(name))):
+            best = 6.0  # "Mc Donald", "NRDC"
+        bits += best
+        if not best:
+            silent.add(word)
+    sides = [set(name_tokens(_spelled_out(x))) - _ROLES for x in re.split(r"\s+v\.?\s+", cited)]
+    if bits and len(sides) == 2 and not re.search(r"\sv\.?\s", name) and any(side and side <= silent for side in sides):
+        bits -= 4  # one of the two parties is nowhere in the case
+    return bits
+
+
+def _another_caption(cite, cases):
+    """Is this "In re" or "ex rel." name nowhere in the cases at the page, nor in their full titles? The data often names such a case
+    by its parties, but then its title still says whom it is about."""
+    name = cite["name"]
+    words = set(name_tokens(name or "")) - _ROLES - _ANYONE
+    if cite.get("short") or not name or not is_caption(name) or not any(len(w) >= 4 for w in words):
+        return False
+    # "In re Memorandum of Decision" is "In re Judicial Conduct & Disability": a matter with no parties can go by two names
+    if any(c["first_page"] == cite["page"] and is_caption(c["name"]) and not re.search(r"\sv\.?\s", c["name"]) for c in cases):
+        return False
+    return all(name_evidence(x, c["name"], c.get("title")) == 0 for x in {name, *_readings(cite)} if comparable(x) for c in cases)
+
+
+def _guessed(parties):
+    """eyecite's guess at the name, when it reads like one: "the Interest of Beste". Not "affirmed by the Third District"."""
+    ok = re.match(r"(?:the )?(?:Interest|Matter|Estate|Custody|Marriage|Guardianship|Adoption|Welfare) of [A-Z]|[A-Z][^;:§\[\]\d]* v\. [A-Z][^;:§\[\]\d]*$", parties)
+    return parties if ok else ""
+
+
+def _thin(cite, result):
+    """A match that rests on "In re", "Ex parte" or one everyday word is no match."""
+    case = result["case"]
+    cited = cite["name"] or _guessed(cite.get("parties", ""))
+    if cite.get("short") or not cited or not case or "decided in the same opinion" in result["reason"]:
+        return False
+    if _letters(_strip(cited)) and _letters(_strip(cited)) in _letters(_strip(case["name"])):
+        return False
+    if cited.startswith("v. ") or " v. " in cited and not is_caption(cited) and re.search(r"\sv\.?\s", case["name"]) and both_parties(cited, (case["name"],)):
+        return False
+    known = [name_evidence(x, case["name"], result.get("title")) for x in {cited, *_readings(cite)}]
+    known = [b for b in known if b is not None]
+    return bool(known) and max(known) < ENOUGH
+
+
+CONTESTED = Path(__file__).resolve().parents[1] / "data" / "contested.txt.gz"
+
+
+@lru_cache(maxsize=1)
+def _contested():
+    """{"F3d:447 324": ["jordan alternative res"]}: other cases that courts have cited at a page (ingest/contested.py)."""
+    out = {}
+    if CONTESTED.exists():
+        with gzip.open(CONTESTED, "rt", encoding="utf-8") as f:
+            for line in f:
+                key, page, words = line.rstrip("\n").split(" ", 2)
+                out.setdefault(f"{key} {page}", []).append(words)
+    return out
+
+
+# "Co. v. Board of Ed.", cut from "Norton Realty &c. Co. v. Board of Ed.", or a sentence about another case
+_HALF_A_NAME = re.compile(r"^(?:Co|Inc|Corp|Ltd|LLC|L\.L\.C|Am)\b[.,]* |\bsupra\b|\bId\.?$|\d, (?:is|was|are|the)\b|[“”]|\b(?:In this case|held that)\b")
+
+
+def name_lists_digest():
+    """A fingerprint of the two lists of names, for the proof record: a verdict can depend on them."""
+    return "".join(hashlib.sha256(p.read_bytes()).hexdigest() for p in (NAME_WORDS, CONTESTED) if p.exists())
+
+
+def _garbled(cited, name):
+    """One party is the same and the other reads like a scan or a slip of it: "United States v. Hides" for "United States v. Hicks",
+    "Kurds v. State" for "Kunis v. State"."""
+    ours, real = ([_letters(x) for x in re.split(r"\s+v\.?\s+", _strip_court_tail(n))] for n in (cited, name))
+    if len(ours) != 2 or len(real) != 2:
+        return False
+    nation = [bool(re.fullmatch(r"unitedstates(ofamenca)?|us|usa", x)) for x in (*ours, *real)]
+    # "Boss v Boss" for "Ross v. Ross": the same slip on both sides
+    if all(min(len(a), len(b)) >= 4 and abs(len(a) - len(b)) <= 1 and a[-2:] == b[-2:] and SequenceMatcher(None, a, b).ratio() >= 0.7
+           for a, b in zip(ours, real)):
+        return True
+    for i in (0, 1):
+        a, b = ours[1 - i], real[1 - i]
+        same = ours[i] == real[i] or nation[i] and nation[2 + i] or i == 1 and ours[i].startswith("state") and real[i].startswith("state")
+        if same and abs(len(a) - len(b)) <= 2 and min(len(a), len(b)) >= 3 and (a[0] == b[0] or a[-1] == b[-1]) and SequenceMatcher(None, a, b).ratio() >= 0.6:
+            return True
+    return False
+
+
+def _doubt(store, cite, result):
+    """What speaks for a citation whose page Redline has under another name, as (reason, code), or None."""
+    case, readings = result.get("page_case"), [r for r in _readings(cite) if comparable(r)]
+    if cite["reporter"] == "A.D." and (cite.get("year") or 0) >= 1960:
+        # "In re Sol Salins, Inc., 37 A.D. 1699 (1978)" is in Agriculture Decisions
+        return (f"The first series of New York's Appellate Division Reports (A.D.) ended in 1955, and the brief gives {cite['year']}. \"A.D.\" can also "
+                "mean Agriculture Decisions, which Redline does not hold, or be a slip for A.D.2d or A.D.3d. Check this citation by hand.",
+                "other_reporter")
+    if result.get("problem") not in ("wrong_name", "inside_other_case") or not case or not readings:
+        return None
+    where = _contested().get(f"{case['id'].rsplit(':', 1)[0]} {cite['page']}", ())
+    # "United States v. Wilson" leaves one word to compare, so that word must be the whole of what the other courts wrote.
+    if any((name_evidence(x, y) or 0) >= 10 and len(set(name_tokens(x)) - _ROLES) >= 2 or set(name_tokens(x)) == set(y.split())
+           for x in readings for y in where):
+        return (f"Redline has {_short(case)} at that page, but other courts have cited a case by this name there too. The page may hold more than one "
+                "case, or the opinion may have been withdrawn or replaced. Check this citation by hand.", "cited_by_courts")
+    if _HALF_A_NAME.search(cite["name"] or ""):
+        return (f"{cite['text']} is in {_short(case)}. The words before the citation do not read like a whole case name (\"{cite['name']}\"), so Redline "
+                "cannot tell which case is meant. Check this citation by hand.", "name_unclear")
+    if (cite.get("pin") or 0) >= 100 and cite["pin"] < cite["page"] and len(str(cite["pin"])) == len(str(cite["page"])):
+        # "Boyd v. State, 205 S.W.3d 384, 338": no case is quoted at a page before its first, so a number was mistyped
+        return (f"{cite['text']} is in {_short(case)}. But the brief cites page {cite['pin']} of a case it says starts on page {cite['page']}, which "
+                "cannot be: one of the two numbers looks mistyped. Check this citation by hand.", "page_mistyped")
+    if result["problem"] != "wrong_name":
+        return None
+    sums = [set(re.findall(r"\d{2,}", x)) for x in (cite["name"], case["name"])]
+    if any(_garbled(x, case["name"]) for x in readings) or sums[0] and sums[0] & sums[1]:
+        return (f"{cite['text']} is {_short(case)}. The brief calls it \"{cite['name']}\", which looks like a misprint of that name. Check that this "
+                "is the case you mean.", "name_differs")
+    # The back of a volume of the U.S. Reports lists orders, many to a page: "Booker v. Mississippi, 469 U.S. 873"
+    if cite["reporter"] == "U.S." and case["first_page"] == case["last_page"] and cite["page"] > 800:
+        return (f"Page {cite['page']} of {cite['volume']} U.S. lists short orders in many cases; Redline knows only {_short(case)} there. Check this "
+                "citation by hand.", "name_differs")
+    return None
+
+
+def _strip(name):
+    return re.sub(r"\b(?:In re|Ex parte|(?:In )?the (?:Matter|Interest) of|The)\b", "", name or "", flags=re.I)
+
+
 def verify(store, cite, as_of=None):
+    if cite.get("name") and (alone := OTHER_CITE.sub("", cite["name"])) != cite["name"] and comparable(alone):
+        cite = {**cite, "name": alone}
     result = _from_graph(store, cite, as_of)
+    if result["verdict"] == "VERIFIED":
+        result["title"] = next((r.get("title") for r in by_id(store, result["case"]["id"])), "") if cite["name"] or cite.get("parties") else ""
+        thin = _thin(cite, result)
+        del result["title"]
+        if thin:
+            case = result["case"]
+            result = _unverifiable(cite, f"{case['cite']} is {_short(case)}. The brief calls it \"{cite['name'] or cite['parties']}\", and the two names have "
+                                         "little or nothing in common. A case can be printed under more than one name, so check that this is the case "
+                                         "you mean.", reason_code="name_differs")
+    elif result["verdict"] == "FABRICATED" and (doubt := _doubt(store, cite, result)):
+        result = _unverifiable(cite, doubt[0], reason_code=doubt[1])
     if result["verdict"] == "VERIFIED" or cite.get("phantom"):
         return result
     return _from_directory(store, cite, result, as_of) or result
@@ -771,6 +976,8 @@ def _from_graph(store, cite, as_of=None):
         named = bool(elsewhere)
     # A page can belong to two cases: the last page of one opinion and the first of the next.
     agreeing = [c for c in at_page if names_agree(cite, _names(c))] if _readings(cite) else []
+    if not named and at_page and not agreeing and not volume["open_ended"] and _another_caption(cite, at_page):
+        named = True
     if raw_name and not named and at_page and not agreeing:
         case = (starts or at_page)[0]
         return _unverifiable(cite, f"Page {page} of {vol} {reporter} is in {_short(case)}. Redline cannot match "
@@ -833,7 +1040,10 @@ def _from_graph(store, cite, as_of=None):
     if page in set(volume["cited_starts"] or []):
         return _unverifiable(cite, f"Courts cite a case starting on page {page} of {vol} {reporter}, but Redline's "
                                    f"data has no case starting there, so this citation cannot be checked.")
-    if not try_proving:
+    distrusted = not volume["audit_ok"] if try_proving else not volume["complete"] and volume.get("proves") is not False
+    if distrusted and not volume["open_ended"] and _sound_here(store, key, volume, at_page, page):
+        pass
+    elif not try_proving:
         if not volume["complete"]:
             if volume.get("proves") is False:
                 return _unverifiable(cite, f"Redline verifies {reporter} citations and their good-law status, but does not "
