@@ -304,6 +304,7 @@ def _tokens(quote):
     quote = re.sub(r"(?<=\])\d{1,2}\b", "", quote)  # "composition[]6": the number of a footnote
     quote = re.sub(r"\[(\w+)\)", r"[\1]", quote)  # "[including)": the scan read the closing bracket as a parenthesis
     quote = re.sub(r"\[([^\s\[\]]+)(?=[^\[\]]*(?:\[|$))", r"[\1]", quote)  # "[plaintiff's integrity": the bracket is never closed
+    quote = re.sub(r"(?<=\w)\[[?!.;:]\](?=\W|$)", "", quote)  # "multiple jurisdictions[?]": only the punctuation is the brief's
     out, at = [], 0
 
     def gap(most, raw):
@@ -322,6 +323,9 @@ def _tokens(quote):
             inside = re.findall(r"\[([^\[\]]*)\]", raw)
             if not "".join(outside):  # "[the defendant]" stands for words of the brief's own
                 gap(SKIP if _GAP.search(inside[0]) else 15, raw)
+            elif re.fullmatch(r"[^\W_]+\[,\]", raw):  # "statement of facts[,] have" for "facts that they have"
+                out.append(("word", _plain(outside[0]), outside[0]))
+                gap(3, raw)
             elif not "".join(inside).strip() and outside[0] and outside[-1]:  # "can[]not": the space was taken out
                 out.append(("word", _plain("".join(outside)), "".join(outside)))
             elif re.search(r"\w\s+\w", inside[0]) and outside[0]:  # "abridg[e a defendant's] right"
@@ -565,6 +569,23 @@ def _shape(word):
     return word.replace("rn", "m").replace("vv", "w").replace("cl", "d").translate(_LOOKALIKE)
 
 
+# The pen strokes that letters break up into in a scan: "his" and "Ms", "which" and "wMch" leave the same ones.
+_STROKES = str.maketrans({**dict.fromkeys("aceo", "o"), **dict.fromkeys("iltfjr1", "l"), **dict.fromkeys("nuh", "ll"), "m": "lll", "d": "ol", "b": "lo", "w": "vv"})
+
+
+def _broken(brief, scan, ours, theirs):
+    """The opinion's word is no word, or a far rarer one with the same strokes: "lohen" for "when", "conelusory" for "conclusory".
+    Never for a number, and never when the opinion only has more letters: "noninfringing" is a word, however rare."""
+    if not (brief.isalpha() and scan.isalpha()) or brief in scan or ours < 30:
+        return False
+    a, b = brief.translate(_STROKES), scan.translate(_STROKES)
+    if theirs == 0:
+        return brief.endswith(scan) and len(scan) >= 4 or max(SequenceMatcher(None, brief, scan).ratio(), SequenceMatcher(None, a, b).ratio()) >= 0.65
+    # a word that the core cases use: the strokes must be the same, and the letters nearly the same or no word at all ("Ms")
+    alike = SequenceMatcher(None, brief, scan).ratio() >= 0.8 or len(scan) == 2 and len(brief) == 3
+    return a == b and (alike and ours >= 15 * theirs or len(scan) == 1 and scan not in "ai") or (brief, scan) == ("harm", "ham")
+
+
 def _misread(brief, scan, shelf):
     """The opinion's word looks like a scanning error for the brief's: it has the same outline and is far rarer, or it is
     no word any core case uses. Never when one word contains the other: "applicable" is not a misread "inapplicable"."""
@@ -573,6 +594,8 @@ def _misread(brief, scan, shelf):
     if scan[1:2] == "j" and scan[:1] + scan[2:] == brief:  # "[wjhether": the scan read "[w]hether"
         return True
     ours, theirs = shelf.word_cases(brief), shelf.word_cases(scan)
+    if _broken(brief, scan, ours, theirs):
+        return True
     if (len(brief) == len(scan) <= 4 and brief[0] == scan[0] or len(brief) == len(scan) == 2 and brief[1] == scan[1]) and ours > 0 and theirs == 0:  # "oto" for "own"
         return True
     return ours > 0 and theirs == 0 and brief not in scan and scan not in brief and SequenceMatcher(None, brief, scan).ratio() >= 0.7
@@ -597,7 +620,15 @@ def _is_citation(text, run):
     unmarked = unmarked or text.words[run[0]] in _SIGNALS and any(text.words[i].isdigit() for i in run)
     if not (unmarked or any(text.cited[i] for i in run) or any(text.words[i] in ("id", "ibid", "supra", "ante", "post") for i in run)):
         return False
-    return all(text.cited[i] or text.words[i] in _IN_A_CITATION or re.match("[a-z]?[A-Z]", text.raw[i]) or text.words[i][:1].isdigit() for i in run)
+    return all(text.cited[i] or text.words[i] in _IN_A_CITATION or re.match("[a-z]?[A-Z]|[$]", text.raw[i]) or text.words[i][:1].isdigit() for i in run)
+
+
+def _cites(text, run):
+    """The words left out begin with a citation and end inside one or its parentheses. Only where the brief says "(citation omitted)"."""
+    words = [text.raw[k] for k in run]
+    said = text.passage(run[0], run[-1])
+    return words[0][:1].isupper() and bool(re.match(r"[^.;]{2,120}?\bv\. |[^.;()]{0,120}?\b\d+ [A-Z][\w. ]{0,14} \d+", said)) \
+        and bool(re.search(r"\d(?:\w)?\W*$|et seq\W*$|\)\W*$", text.flat[text.at[run[0]][0]:text.at[run[-1]][1] + 3].rstrip()))
 
 
 _NUMBERS = {w: str(n) for n, w in enumerate("one two three four five six seven eight nine ten eleven twelve".split(), 1)}
@@ -670,7 +701,7 @@ def _compare(pat, text, steps, shelf, omitted, ends=(False, False)):
         ours = [i for i, _ in run if i is not None]
         theirs = [k for _, k in run if k is not None]
         mine, real = [pat[i][-1] for i in ours], [text.raw[k] for k in theirs]
-        a, b = "".join(_plain(x) for x in mine), "".join(text.words[k] for k in theirs)
+        a, b = "".join(_plain(x.replace("[", "").replace("]", "")) for x in mine), "".join(text.words[k] for k in theirs)
         if at_ellipsis(ours, theirs):
             pass  # the dots stand for more than SKIP words
         elif a == b:
@@ -679,11 +710,11 @@ def _compare(pat, text, steps, shelf, omitted, ends=(False, False)):
             notes.append("spelling")
         elif not mine and [text.words[k] for k in theirs] == ["and"] and all(text.words[k].isdigit() for k in (theirs[0] - 1, theirs[0] + 1) if 0 <= k < len(text.words)):
             pass  # "§§ 102-103" for "§§ 102 and 103"
-        elif not mine and (_is_citation(text, theirs) or omitted and text.words[theirs[0]] in _SIGNALS):
+        elif not mine and (_is_citation(text, theirs) or omitted and (text.words[theirs[0]] in _SIGNALS or _cites(text, theirs))):
             notes.append("citation")
         elif len(mine) == 1 and (len(theirs) == 1 or len(theirs) == 2 and text.hyphenated(theirs[0])) and _misread(a, b, shelf):
             notes.append(f"scan:{mine[0]}:{text.passage(theirs[0], theirs[-1])}")
-        elif len(ours) == len(theirs) == 1 and _numbered(a, theirs[0], text) or len(ours) != len(theirs) and len(a) == len(b) >= 8 and _shape(a) == _shape(b) \
+        elif len(ours) == len(theirs) == 1 and _numbered(a, theirs[0], text) or len(ours) != len(theirs) and len(a.replace(".", "")) == len(b) >= 6 and not b.isdigit() and _shape(a.replace(".", "")) == _shape(b) \
                 or len(theirs) == 1 and len(ours) == 1 and theirs[0] and text.words[theirs[0] - 1] == b:  # "actual and and" for "actual and imminent"
             notes.append(f"scan:{' '.join(mine)}:{text.passage(theirs[0], theirs[-1])}")
         elif why := _harmless(mine, real, a, b, theirs, text, near_gap(ours)):
@@ -772,6 +803,25 @@ def locate(quote, parts, shelf, omitted=False, exact=False, pins=(), only_pins=F
         there = [f for f in places_found if _on(pins, f) and f["share"] >= best["share"] - 0.1 and bool(f["differences"]) == bool(best["differences"])]
         best = max(there, key=lambda f: f["share"], default=best)
     return best
+
+
+def _broken_up(quote, parts):
+    """(page, the words in the way) when the passage stands in the opinion whole, and the brief's text has a run of other words in the middle
+    of it: the footnote or the footer of a page of the brief, as a PDF's text has it. Or None."""
+    pat = pattern(quote)
+    if len(pat) < 19:
+        return None
+    for text in parts:
+        for k in range(len(text.words)) if pat[0][0] != "word" else text.where.get(pat[0][1], ()):
+            n = 0
+            while n < len(pat) and k + n < len(text.words) and pat[n][0] != "gap" and _fits(pat[n], text.words[k + n]):
+                n += 1
+            for before in (n, n - 1) if n >= 7 else ():
+                for size in range(len(pat) - before - 8, 4, -1):
+                    rest = text.words[k + before:k + before + size]
+                    if len(rest) == size and all(t[0] != "gap" and _fits(t, w) for t, w in zip(pat[-size:], rest)):
+                        return text.page[k], " ".join(t[-1] for t in pat[before:len(pat) - size])
+    return None
 
 
 # ---- how other courts quote the same words ---------------------------------------------------------------------
@@ -985,6 +1035,10 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
             return answer("MATCHES", f"These words are in the later opinion the brief gives with the citation, {_label(appeal['case'])}, {_where(there)}.",
                           appeal["case"], there, theirs, notes=[])
         unheld = not theirs
+    if opinion and not close and (apart := _broken_up(quote, opinion["words"])):
+        return unchecked("page_layout", f"The passage is in {_label(case)}{f', on page {apart[0]}' if apart[0] else ''}, but the brief's text has more words in the "
+                                        f"middle of it: “{apart[1][:120]}{'...' if len(apart[1]) > 120 else ''}”. They look like a footnote or a footer of the brief's "
+                                        "page. Check this quotation by hand.", case)
     # Exactly these words in another case the brief cites: the quotation is real, its citation is not.
     if size >= MIN_WORDS and not close:
         for other in {c["case"]["id"]: c["case"] for c in citations if c.get("case") and c["case"]["id"] != case["id"]}.values():
@@ -1019,6 +1073,8 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
         more = f"; {len(d) - 3} more differences" if len(d) > 3 else ""
         return answer("ALTERED", f"The passage is in {_label(case)}, {where}{', and' if pin['verdict'] == 'WRONG_PAGE' else ', but'} the words differ: "
                       + "; ".join(_describe(x) for x in d[:3]) + more + "."
+                      + (" Redline's copy is a scan, which can misread a number: check it against the printed opinion."
+                         if any(re.search(r"\d", x["brief"]) and re.search(r"\d", x["opinion"]) and len(x["opinion"]) <= 12 for x in d[:3]) else "")
                       + (f" {many:,} or more other opinions quote it as the opinion has it." if side == "copy" and many > 1 else ""), case, found, opinion, pin=pin, notes=_notes(found, after))
     if size < MIN_WORDS:
         return unchecked("too_short", f"“{quote.strip()}” is not in {_label(case)}, but a phrase this short may not be a quotation from it.", case)
