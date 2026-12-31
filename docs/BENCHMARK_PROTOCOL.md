@@ -188,7 +188,8 @@ A missed mark is published as missed.
   swapped name, is counted as a mistake ("wrongly corrected"). The mark of 80% stays on "proved fake" alone, as it was set; the two together
   are reported beside it. Corrections of real citations are judged like accusations.
 - **2026-12-31, before any result was read:** the repeat of Track 3 on volumes 41 to 60 of the draw, announced for `f7bf493`, had stopped after
-  14 volumes. It is done again, all 20, on `104b52a`. The 14 were not looked at.
+  14 volumes. It is done again, all 20. The 14 were not looked at. A first try on `104b52a` lacked most of the opinions' texts and compared next to
+  nothing; it was thrown away. The one reported is on `c2664f7`, with the texts.
 - **2026-12-31, the fifth run stopped after 7 of its 1,688 jobs:** `104b52a` called 479 of the first 11,340 real citations "a typing slip" because the
   citation printed beside them proved the case, although nearly all of them were right as printed. That is a fault of the new answer, not of the
   volumes. It was fixed in `ca34205` (pull request 34), and the whole run started again on that version with the same seed. Of its fakes, only the 5,000 "page of another case"
@@ -212,3 +213,8 @@ A missed mark is published as missed.
 - **2026-12-31, before any of them was checked:** a second draw of real filings, `BRIEFS_SEED=20270101`, by the same rule, leaving out the cases of the
   first draw: 900 more case numbers that the archive holds, 261 with more than a complaint, 2,149 documents. The fixed rule picks the briefs. They are
   checked with `c2664f7`, main on that day, which had been tried on the first draw but never on these.
+- **2026-12-31, result of the second draw of filings:** 120 filings from 67 cases, 8,845 citations, 195 flags. All were read by one reader, Claude,
+  with the rule of the first draw: a flag that could not be settled counts as Redline's mistake. 165 were right (first draw: 228 of 305).
+  Both are in `bench/results`, and the reading is in `bench/million/filings_read_by_hand.json`.
+- **2026-12-31, the records used:** all runs so far read the national file whose SHA-256 begins `f76d04c4`. Pull request 40 replaced it with one that has
+  698 more Supreme Court cases (`7b0666dc`). No number here was measured with that one.

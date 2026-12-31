@@ -18,26 +18,30 @@ The newest and largest test, with [the rules](BENCHMARK_PROTOCOL.md) and three p
 | ...sent for checking | 4.8% | 4.3% | 4.9% | 5.3% |  |
 | Fakes planted | 1,155,000 | 1,155,000 | 1,155,000 | 1,155,000 |  |
 | **Proved fake** | 78.29% | 78.07% | 77.81% | 90.74% | 80%: met |
+| Slip repaired: Redline gives the right citation |  |  |  |  |  |
+| ...a suggestion of another case |  |  |  |  |  |
 | Sent for checking | 20.33% | 20.51% | 21.80% | 9.13% |  |
 | **Passed as real** | 1.38% | 1.42% | 0.39% | 0.12% | below 2%: met |
 
-| Fakes of the last run | Proved | Sent for checking | Passed as real |
-|---|---:|---:|---:|
-| Wrong page | 90.86% | 8.92% | 0.21% |
-| Wrong volume | 85.94% | 13.94% | 0.12% |
-| Digit typo | 80.24% | 19.63% | 0.13% |
-| Swapped name | 92.97% | 6.65% | 0.38% |
-| Invented name | 95.90% | 4.09% | 0.00% |
-| Invented case | 89.48% | 10.52% | 0.00% |
-| Phantom series | 99.82% | 0.18% | 0.00% |
+| Fakes of the last run | Proved | Repaired | Sent for checking | Passed as real |
+|---|---:|---:|---:|---:|
+| Wrong page | 90.86% |  | 8.92% | 0.21% |
+| Wrong volume | 85.94% |  | 13.94% | 0.12% |
+| Digit typo | 80.24% |  | 19.63% | 0.13% |
+| Swapped name | 92.97% |  | 6.65% | 0.38% |
+| Invented name | 95.90% |  | 4.09% | 0.00% |
+| Invented case | 89.48% |  | 10.52% | 0.00% |
+| Phantom series | 99.82% |  | 0.18% | 0.00% |
 
 **Opinions since 2020** that nothing in Redline was built from: 66,304 opinions, 1,514,460 citations. Wrongly called fake: 168 of 747,524 (1 in 4,450).
 
 **Quotations.** 46,034 compared with the case they credit, 92.37% match. One word changed: 98.46% of 97,187 caught. Page number moved: 80.54% of 9,636 caught.
 
-**Overruled cases**, as courts themselves describe them. Reported by Redline: 20 of 24 Supreme Court cases and 94 of 216 from every other court. No warning is not a promise that a case is good law.
+**Overruled cases**, as courts themselves describe them. Reported by Redline: 21 of 24 Supreme Court cases and 125 of 216 from every other court. No warning is not a promise that a case is good law.
 
-**Real filings.** 158 briefs and motions from 81 federal cases, drawn at random, 10,532 citations. Every flag was read: 228 of 305 were right (9 of 11 on citations, 41 of 44 on page numbers, 178 of 250 on quotations).
+**Real filings.** Drawn after the last fixes, and seen by none of them. 120 briefs and motions from 67 federal cases, drawn at random, 8,845 citations. Every flag was read: 165 of 195 were right (1 of 1 on citations, 43 of 44 on page numbers, 121 of 150 on quotations).
+
+**Real filings.** An earlier draw, before the fixes. 158 briefs and motions from 81 federal cases, drawn at random, 10,532 citations. Every flag was read: 228 of 305 were right (9 of 11 on citations, 41 of 44 on page numbers, 178 of 250 on quotations).
 
 ## 1. Real citations: how often does Redline cry wolf?
 
@@ -177,6 +181,15 @@ Each fix came from reading a false alarm:
 | a name that ran into other text is used as proof | `test_the_history_of_another_case_does_not_make_a_citation_fake` |
 | appeals decided together under two names are called fabricated | `test_a_page_circuit_and_year_that_all_fit_are_not_called_fake` |
 | a real citation with a mistyped year is called fabricated | `test_a_mistyped_year_is_a_warning_when_the_case_is_on_the_page` |
+| a real case cited one digit off is called fabricated | `test_one_slip_away[Celotex` |
+| one shared word in a long title verifies a wrong name | `test_a_chance_word_is_no_match[In` |
+| a case decided together is matched on one party | `test_a_case_decided_together_needs_both_parties` |
+| the case name before "(In re Garran)" is not read | `test_both_names_of_a_case_are_read[See` |
+| a ship's name that fits no case is verified | `test_a_ship_is_a_name` |
+| a page number of the brief is used as a page of the reporter | `test_a_page_header_or_page_number_is_no_proof_of_a_fake[THE` |
+| a misprint in Redline's copy of an opinion is held against the brief | `test_other_courts_show_that_the_copy_is_misprinted` |
+| a right second citation is "corrected" where Redline only lacks its page | `test_the_citation_beside_it_proves_the_case` |
+| a party of bare letters fits every name with those initials | `test_a_party_shortened_to_letters[Smith` |
 
 ## 6. Does Redline change what a model files?
 

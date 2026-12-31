@@ -128,6 +128,15 @@
         rows.map(([l, g]) => `<tr><th scope="row">${l}</th>${d.runs.map((r) => `<td>${g(r)}</td>`).join("")}</tr>`).join("") + "</tbody>";
     } else $("runs").hidden = true;
 
+    const T = d.styles;
+    if (T) {
+      const spread = T.rows.map((r) => (r[2] + r[5]) / r[1]), worst = Math.max(...T.rows.map((r) => r[4] / r[1]));
+      $("sty-h").textContent = Math.max(...spread) - Math.min(...spread) < .01 ? "It makes no difference how a state writes its citations." : "California and New York write citations their own way.";
+      $("sty-p").textContent = `Every run above writes its fakes the Bluebook way. Here ${num(T.rows[0][1])} new fakes are each asked three times, once in each style.`;
+      $("sty-b").innerHTML = head("caught", "passed") + T.rows.map((r) => fakeRow(r.slice(0, 7), r[7])).join("");
+      $("sty-n").textContent = `At most ${pct(worst, 1, 2)} pass in any style.`;
+    } else $("styles").hidden = true;
+
     const q = d.quotes;
     if (q) {
       const c = q.changed_all, m = q.page_moved_caught;

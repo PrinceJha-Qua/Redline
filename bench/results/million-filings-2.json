@@ -1,0 +1,1996 @@
+{
+ "engine": "c2664f7",
+ "filings": 120,
+ "cases": 67,
+ "unread": 0,
+ "citations": 8845,
+ "verdicts": {
+  "VERIFIED": 6315,
+  "UNVERIFIABLE": 2529,
+  "FABRICATED": 1
+ },
+ "quotations": 5229,
+ "quote_verdicts": {
+  "MATCHES": 2776,
+  "NOT_CHECKED": 2301,
+  "ALTERED": 135,
+  "NOT_FOUND": 15,
+  "WRONG_CASE": 2
+ },
+ "flags": {
+  "page": {
+   "right": 43,
+   "wrong": 1
+  },
+  "quotation": {
+   "right": 121,
+   "wrong": 29
+  },
+  "citation": {
+   "right": 1
+  }
+ },
+ "right": {
+  "k": 165,
+  "n": 195,
+  "rate": 0.8461538461538461,
+  "ci95": [
+   0.7877162785223275,
+   0.8937298944164542
+  ]
+ },
+ "filings_with_a_flag": 84,
+ "filings_with_a_wrong_flag": 26,
+ "list": [
+  {
+   "key": "cand.358469.29~[1]\ncontinued to supply its services [2] to one who it knew ",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "[1]\ncontinued to supply its services [2] to one who it knew or had reason to know [3] was engaging in\ntrademark infringement.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Louis Vuitton Malletier, S.A. v. Akanoc Solutions, Inc., 658 F.3d 936, on page 942, not page 941 as the brief says.",
+   "case": "Louis Vuitton Malletier, S.A. v. Akanoc Solutions, Inc."
+  },
+  {
+   "key": "cand.358469.29~does not apply to ‘the creation of content’ by a website.",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "does not apply to ‘the creation of content’ by a website.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Perkins v. Linkedin Corp., 53 F. Supp. 3d 1222, on page 1246, not page 1247 as the brief says.",
+   "case": "Perkins v. Linkedin Corp."
+  },
+  {
+   "key": "cand.391192.56~cases presenting a federal\nconstitutional issue which might ",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "cases presenting a federal\nconstitutional issue which might be mooted or presented in a different posture by state court\ndetermination of pertinent state law,",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Colorado River Water Conservation District v. United States, 424 U.S. 800, on page 814, but the words differ: the word “a” was dropped.",
+   "case": "Colorado River Water Conservation District v. United States"
+  },
+  {
+   "key": "cand.391192.56~[cases] where, absent bad faith, harassment or\na patently in",
+   "kind": "quotation",
+   "right": true,
+   "why": "The words are not in the opinion the brief cites for them.",
+   "text": "[cases] where, absent bad faith, harassment or\na patently invalid state statute, federal jurisdiction has been invoked for the purpose of\nrestraining state criminal proceeding.",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Montanore Minerals Corp. v. Bakie, 867 F.3d 1160. Read the opinion before relying on them.",
+   "case": "Montanore Minerals Corp. v. Bakie"
+  },
+  {
+   "key": "cand.391192.56~is an absolute prohibition against enjoining\nstate proceedin",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "is an absolute prohibition against enjoining\nstate proceedings, unless the injunction falls within one of [the] three specifically defined\nexceptions",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Atlantic Coast Line Railroad v. Brotherhood of Locomotive Engineers, 398 U.S. 281, on page 286, but the words differ: the word “court” was dropped.",
+   "case": "Atlantic Coast Line Railroad v. Brotherhood of Locomotive Engineers"
+  },
+  {
+   "key": "cand.391192.58~cases arising under the rules articulated by federal\ncourts ",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "cases arising under the rules articulated by federal\ncourts in the form of federal common law",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Coeur D'Alene Tribe v. Hawks, 933 F.3d 1052, on page 1055, but the words differ: the opinion does not have “the”.",
+   "case": "Coeur D'Alene Tribe v. Hawks"
+  },
+  {
+   "key": "cand.391192.58~the policy\nunderlying the tribal exhaustion rule admits of n",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "the policy\nunderlying the tribal exhaustion rule admits of no distinction between federal and state courts",
+   "verdict": "MATCHES",
+   "reason": "These words are in Ryan Harvey, Rocks Off, Inc. v. Ute Indian Tribe of the Uintah, 416 P.3d 401, on page 432, not page 431 as the brief says.",
+   "case": "Ryan Harvey, Rocks Off, Inc. v. Ute Indian Tribe of the Uintah"
+  },
+  {
+   "key": "cand.391192.58~a federal plaintiff may complain of a legal injury caused by",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "a federal plaintiff may complain of a legal injury caused by a state court judgment,\nbased on an allegedly erroneous legal ruling, in a case in which the federal plaintiff was one of the\nlitigants.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Noel v. Hall, 341 F.3d 1148, on page 1163, but the words differ: the brief has “a” where the opinion has “the”.",
+   "case": "Noel v. Hall"
+  },
+  {
+   "key": "cand.391192.58~the absence of jurisdiction over the subject\nmatter . . . af",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "the absence of jurisdiction over the subject\nmatter . . . affirmatively appears from the fact of the proceedings.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Merrell v. United States, 140 F.2d 602, on page 606, but the words differ: the brief has “fact” where the opinion has “face”.",
+   "case": "Merrell v. United States"
+  },
+  {
+   "key": "cand.391192.58~conflict[] with\nanother final judgment entitled to recogniti",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "conflict[] with\nanother final judgment entitled to recognition.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Wilson v. Marchington, 127 F.3d 805, on page 810, but the words differ: the brief leaves out “that is” without an ellipsis.",
+   "case": "Wilson v. Marchington"
+  },
+  {
+   "key": "cand.391192.58~may, in its discretion, decline to enforce [the] tribal judg",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "may, in its discretion, decline to enforce [the] tribal judgment on equitable\ngrounds.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Wilson v. Marchington, 127 F.3d 805, on page 810, but the words differ: the brief leaves out “recognize and” without an ellipsis.",
+   "case": "Wilson v. Marchington"
+  },
+  {
+   "key": "cand.391192.58~absent statutory authority\nvesting the [state] court with su",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "absent statutory authority\nvesting the [state] court with subject matter jurisdiction",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Alvarado v. Table Mountain Rancheria, 509 F.3d 1008, on page 1016, but the words differ: the brief has “absent” where the opinion has “be”.",
+   "case": "Alvarado v. Table Mountain Rancheria"
+  },
+  {
+   "key": "cand.391192.58~any conferral of state\njurisdiction over the tribes themselv",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "any conferral of state\njurisdiction over the tribes themselves",
+   "verdict": "MATCHES",
+   "reason": "These words are in Bryan v. Itasca County, 426 U.S. 373, on page 389, not page 388 as the brief says.",
+   "case": "Bryan v. Itasca County"
+  },
+  {
+   "key": "cand.391192.58~has been expressly held to permit\nIndian tribes to bring fed",
+   "kind": "quotation",
+   "right": true,
+   "why": "The words are not in the opinion the brief cites for them.",
+   "text": "has been expressly held to permit\nIndian tribes to bring federal court suits to enjoin state court proceedings where the threshold issue is\nwhether the state court has jurisdiction over the subject matter of the dispute.",
+   "verdict": "WRONG_CASE",
+   "reason": "These words are not in Sycuan Band of Mission Indians v. Roache, 54 F.3d 535. They are in Pueblo of Santa Ana v. Nash, 854 F. Supp. 2d 1128, on page 1142.",
+   "case": "Pueblo of Santa Ana v. Nash"
+  },
+  {
+   "key": "cand.391192.58~forced to expend time and effort on\nlitigation in a court th",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "forced to expend time and effort on\nlitigation in a court that does not have jurisdiction over it.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Seneca-Cayuga Tribe v. Oklahoma ex rel. Thompson, 874 F.2d 707, on page 716, but the words differ: the brief has “it” where the opinion has “them”.",
+   "case": "Seneca-Cayuga Tribe v. Oklahoma ex rel. Thompson"
+  },
+  {
+   "key": "cand.391192.58~[c]omity principles require that that we\ntrust our tribal co",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "[c]omity principles require that that we\ntrust our tribal court counterparts can identify and punish bad faith litigants as readily as we can.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Norton v. Ute Indian Tribe of the Uintah & Ouray Reservation, 862 F.3d 1236, on page 1249, but the words differ: the opinion does not have “that”; the word “that” was dropped; the word “by” was dropped.",
+   "case": "Norton v. Ute Indian Tribe of the Uintah & Ouray Reservation"
+  },
+  {
+   "key": "cand.391192.58~There can be no doubt that to allow the exercise of state ju",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "There can be no doubt that to allow the exercise of state jurisdiction\nhere would undermine the authority of the tribal courts over Reservation affairs and hence would\ninfringe on the right of the Indians to govern themselves.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Williams v. Lee, 358 U.S. 217, on page 223, not page 218 as the brief says.",
+   "case": "Williams v. Lee"
+  },
+  {
+   "key": "cand.391192.58~no past liability of the State, or any of its [officers], is",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "no past liability of the State, or any of its [officers], is at issue.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Verizon Maryland Inc. v. Public Service Commission, 535 U.S. 635, on page 646, but the words differ: the word “of” was dropped.",
+   "case": "Verizon Maryland Inc. v. Public Service Commission"
+  },
+  {
+   "key": "cand.391192.58~impose upon the\nState ‘a monetary loss resulting from a past",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "impose upon the\nState ‘a monetary loss resulting from a past breach of legal duty on the part of the defendant state\nofficials.’",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Verizon Maryland Inc. v. Public Service Commission, 535 U.S. 635, on page 646, but the words differ: the word “a” was dropped.",
+   "case": "Verizon Maryland Inc. v. Public Service Commission"
+  },
+  {
+   "key": "cand.391192.58~demonstrated [Cetacean’s] disrespect for a judgment of a dom",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "demonstrated [Cetacean’s] disrespect for a judgment of a domestic\ncourt.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Institute of Cetacean Research v. Sea Shepherd Conservation Society, 725 F.3d 940, on page 947, but the words differ: the brief has “demonstrated” where the opinion has “their”.",
+   "case": "Institute of Cetacean Research v. Sea Shepherd Conservation Society"
+  },
+  {
+   "key": "cand.414928.58~is to avoid repetitive motion practice, delay, and ambush ta",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "is to avoid repetitive motion practice, delay, and ambush tactics,",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Allstate Insurance v. Countrywide Financial Corp., 824 F. Supp. 2d 1164, on page 1175, but the words differ: the word “designed” was dropped.",
+   "case": "Allstate Insurance v. Countrywide Financial Corp."
+  },
+  {
+   "key": "cand.419584.50~The ‘customary\nmethod’ for awarding fees is the lodestar met",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "The ‘customary\nmethod’ for awarding fees is the lodestar method, which is performed by multiplying the number of\nhours reasonably expended by the prevailing party in the litigation by ‘reasonable hourly rate.’",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Hiken v. Department of Defense, 836 F.3d 1037, on page 1044, but the words differ: the word “a” was dropped.",
+   "case": "Hiken v. Department of Defense"
+  },
+  {
+   "key": "cand.419584.50~a crucial means of implementing [FOIA’s open\ngovernment aims",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "a crucial means of implementing [FOIA’s open\ngovernment aims] is a liberal attorneys fee provision.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Cazalas v. United States Department of Justice, 709 F.2d 1051, on page 1057, but the words differ: the brief has “attorneys” where the opinion has “attorney”.",
+   "case": "Cazalas v. United States Department of Justice"
+  },
+  {
+   "key": "cand.419584.50~(1) when the documents were released, (2) what actually trig",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "(1) when the documents were released, (2) what actually triggered the documents’ release,\nand (3) whether the plaintiff was entitled to the documents at an earlier time.",
+   "verdict": "MATCHES",
+   "reason": "These words are in First Amendment Coalition v. United States Department of Justice, 878 F.3d 1119, on page 1129, not page 1128 as the brief says.",
+   "case": "First Amendment Coalition v. United States Department of Justice"
+  },
+  {
+   "key": "cand.419584.50~succeed on any significant issue in litigation which achieve",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "succeed on any significant issue in litigation which achieves some of the benefits the\nparties sought in bringing the suit.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Edmonds v. Federal Bureau of Investigation, 417 F.3d 1319, on page 1326, but the words differ: the brief has “benefits” where the opinion has “benefit”.",
+   "case": "Edmonds v. Federal Bureau of Investigation"
+  },
+  {
+   "key": "cand.419584.50~[T]he first three factors simply\nassist a court in distingui",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "[T]he first three factors simply\nassist a court in distinguishing between requesters who seek documents for private advantage versus\nthose who request documents for public informational purposes.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Davy v. Central Intelligence Agency, 550 F.3d 1155, on page 1160, but the words differ: the opinion does not have “simply”; the brief has “private advantage versus” where the opinion has “public informational purposes and”; the brief has “request” where the opinion has “seek”; 1 more differences.",
+   "case": "Davy v. Central Intelligence Agency"
+  },
+  {
+   "key": "cand.419584.50~a grudging\napplication of the attorney fees provision would ",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "a grudging\napplication of the attorney fees provision would be clearly contrary to congressional intent.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Davy v. Central Intelligence Agency, 550 F.3d 1155, on page 1164, but the words differ: the brief has “the attorney” where the opinion has “this”; the brief leaves out “which would dissuade those who have been denied information from invoking their right to judicial review” without an ellipsis.",
+   "case": "Davy v. Central Intelligence Agency"
+  },
+  {
+   "key": "cand.419584.50~where the plaintiff\nis indigent or a nonprofit public intere",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "where the plaintiff\nis indigent or a nonprofit public interest group, an award of attorney’s fees furthers the FOIA policy of\nexpanding access to government information.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Church of Scientology of California v. United States Postal Service, 700 F.2d 486, on page 494, but the words differ: the opinion does not have “the”.",
+   "case": "Church of Scientology of California v. United States Postal Service"
+  },
+  {
+   "key": "cand.419584.50~[a]ffidavits of the\nplaintiffs’ attorney and other attorneys",
+   "kind": "quotation",
+   "right": false,
+   "why": "The filing's page layout put a footnote or footer in the middle of the sentence; the words themselves are in the opinion.",
+   "text": "[a]ffidavits of the\nplaintiffs’ attorney and other attorneys regarding prevailing fees in the community, and rate\ndeterminations in other cases, particularly those setting a rate for the plaintiffs’ attorney, are satisfactory\nevidence of the prevailing market rate.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Hiken v. Department of Defense, 836 F.3d 1037, on page 1044, but the words differ: the brief has “[a]ffidavits” where the opinion has “vits”.",
+   "case": "Hiken v. Department of Defense"
+  },
+  {
+   "key": "cand.434096.16~is part of the common understanding of what it takes to make",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "is part of the common understanding of what it takes to make a justiciable case.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Steel Co. v. Citizens for a Better Environment, 523 U.S. 83, on page 102, not page 101 as the brief says.",
+   "case": "Steel Co. v. Citizens for a Better Environment"
+  },
+  {
+   "key": "cand.435029.20~827 F.3d 1171",
+   "kind": "citation",
+   "right": true,
+   "why": "The case at that citation is another one.",
+   "text": "827 F.3d 1171",
+   "verdict": "FABRICATED",
+   "reason": "827 F.3d 1171 is United States v. Phillips, 827 F.3d 1171 (9th Cir. 2016), not the case named in the brief (\"United States v. Duarte\").",
+   "case": null
+  },
+  {
+   "key": "cand.435785.28~the federal court action would enjoin the state\nproceeding o",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "the federal court action would enjoin the state\nproceeding or have the practical effect of doing so, i.e., would interfere with the state proceeding\nin a way that Younger disapproves.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in San Jose Silicon Valley Chamber of Commerce Political Action Committee v. City of San Jose, 546 F.3d 1087, on page 1092, but the words differ: the opinion does not have “state”.",
+   "case": "San Jose Silicon Valley Chamber of Commerce Political Action Committee v. City of San Jose"
+  },
+  {
+   "key": "cand.435785.28~Exhaustion in [§ 1983] prisoner cases … is\nmandatory.",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "Exhaustion in [§ 1983] prisoner cases … is\nmandatory.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Porter v. Nussle, 534 U.S. 516, on page 524, but the words differ: the opinion does not have “prisoner”; the word “now” was dropped.",
+   "case": "Porter v. Nussle"
+  },
+  {
+   "key": "cod.182896.43~[P]laintiffs must alleged that the trades were made\nat times",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "[P]laintiffs must alleged that the trades were made\nat times and in quantities that are suspicious enough to support the necessary strong inference of\nscienter.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in In re Qwest Communications International, Inc. Securities Litigation, 396 F. Supp. 2d 1178, on page 1195, but the words differ: the brief has “alleged” where the opinion has “allege”.",
+   "case": "In re Qwest Communications International, Inc. Securities Litigation"
+  },
+  {
+   "key": "cod.182896.43~engage in free-ranging merits inquiries at the class certifi",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "engage in free-ranging merits inquiries at the class certification stage.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Amgen Inc. v. Connecticut Retirement Plans & Trust Funds, 568 U.S. 455, on page 466, but the words differ: the opinion does not have “class”.",
+   "case": "Amgen Inc. v. Connecticut Retirement Plans & Trust Funds"
+  },
+  {
+   "key": "cod.182896.49~the\nplaintiff actually discovered or a reasonably diligent p",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "the\nplaintiff actually discovered or a reasonably diligent plaintiff would have discovered the facts\nconstituting the violation – whichever comes first",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Merck & Co. v. Reynolds, 559 U.S. 633, on page 653, but the words differ: the brief has “actually discovered” where the opinion has “did discover”.",
+   "case": "Merck & Co. v. Reynolds"
+  },
+  {
+   "key": "cod.182896.49~economically logical in light of [defendant’s] repurchase of",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "economically logical in light of [defendant’s] repurchase of its\nown stock at artificially inflated prices",
+   "verdict": "ALTERED",
+   "reason": "The passage is in McNamara v. Pre-Paid Legal Services, Inc., 189 F. App'x 702, on page 718, but the words differ: the brief has “artificially” where the opinion has “allegedly”.",
+   "case": "McNamara v. Pre-Paid Legal Services, Inc."
+  },
+  {
+   "key": "cod.182896.50~the plaintiff actually discovered or a reasonably diligent p",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "the plaintiff actually discovered or a reasonably diligent plaintiff would have discovered\nthe facts constituting the violation – whichever comes first",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Merck & Co. v. Reynolds, 559 U.S. 633, on page 653, but the words differ: the brief has “actually discovered” where the opinion has “did discover”.",
+   "case": "Merck & Co. v. Reynolds"
+  },
+  {
+   "key": "cod.206373.56~[W]here a\ndefendant is conscious of both its conduct and the",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief's words are right; the difference is a misread letter or number in Redline's scanned copy.",
+   "text": "[W]here a\ndefendant is conscious of both its conduct and the existing conditions, and knew or should have\nknown that injury would result, the requirements of [§] 13-21-102 are met.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Blood v. Qwest Services Corp., 224 P.3d 301, on page 314, but the words differ: the brief has “13” where the opinion has “18”.",
+   "case": "Blood v. Qwest Services Corp."
+  },
+  {
+   "key": "cod.212703.34~should not be granted unless it appears beyond doubt that th",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief's words are right; the difference is a misread letter or number in Redline's scanned copy.",
+   "text": "should not be granted unless it appears beyond doubt that the plaintiff can prove no set of\nfacts in support of his claim which would entitle him to relief.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in County of Santa Fe v. Public Service Co., 311 F.3d 1031, on pages 1034 to 1035, but the words differ: the brief has “his” where the opinion has “Ms”.",
+   "case": "County of Santa Fe v. Public Service Co."
+  },
+  {
+   "key": "cod.212703.34~assess whether the plaintiff's complaint alone is legally su",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief's words are right; the difference is a misread letter or number in Redline's scanned copy.",
+   "text": "assess whether the plaintiff's complaint alone is legally sufficient to state a claim for which\nrelief may be granted.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in County of Santa Fe v. Public Service Co., 311 F.3d 1031, on page 1035, but the words differ: the brief has “which” where the opinion has “wMch”.",
+   "case": "County of Santa Fe v. Public Service Co."
+  },
+  {
+   "key": "cod.212703.34~had actual or constructive notice that its action or failure",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "had actual or constructive notice that its action or failure to act\nis substantially certain to result in a constitutional violation, and it consciously or deliberately\nchooses to disregard the risk of harm.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Waller v. City of Denver, 932 F.3d 1277, on page 1284, but the words differ: the brief has “had” where the opinion has “has”.",
+   "case": "Waller v. City of Denver"
+  },
+  {
+   "key": "cod.212703.34~An official is not a\npolicymaker simply because he has discr",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "An official is not a\npolicymaker simply because he has discretionary authority to carry out functions authorized by a\nmunicipal policy.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Dempsey v. City of Baldwin City, 333 F. Supp. 2d 1055, on page 1070, but the words differ: the opinion does not have “a”.",
+   "case": "Dempsey v. City of Baldwin City"
+  },
+  {
+   "key": "cod.217095.29~Four elements\nmust be demonstrated to trigger issue preclusi",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "Four elements\nmust be demonstrated to trigger issue preclusion,",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Botefuhr, 309 F.3d 1263, on page 1282, but the words differ: the brief leaves out “in order” without an ellipsis.",
+   "case": "United States v. Botefuhr"
+  },
+  {
+   "key": "cod.217095.29~the issue previously decided\n[must be] identical to the one ",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "the issue previously decided\n[must be] identical to the one presented in the action in question.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Botefuhr, 309 F.3d 1263, on page 1282, but the words differ: the brief has “to” where the opinion has “with”.",
+   "case": "United States v. Botefuhr"
+  },
+  {
+   "key": "cod.217095.9~Heller refers to ‘dangerous’ and ‘unusual’ conjunctively, su",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "Heller refers to ‘dangerous’ and ‘unusual’ conjunctively, suggesting that even a dangerous\nweapon enjoys constitutional protection if it is widely employed for lawful purposes, i.e., not\nunusual.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Kolbe v. Hogan, 813 F.3d 160, on page 178, but the words differ: the brief has “enjoys” where the opinion has “may enjoy”.",
+   "case": "Kolbe v. Hogan"
+  },
+  {
+   "key": "cod.239409.10~face no greater threat of retaliation than the typical\nplain",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "face no greater threat of retaliation than the typical\nplaintiff alleging Title VII violations, including the other women who, under their real names and\nnot anonymously, have filed sex discrimination suits against large law firm",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Southern Methodist University Ass'n v. Wynne & Jaffe, 599 F.2d 707, on page 713, but the words differ: the brief has “firm” where the opinion has “firms”.",
+   "case": "Southern Methodist University Ass'n v. Wynne & Jaffe"
+  },
+  {
+   "key": "dcd.202028.11~The United States, as sovereign, is immune from suit save as",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief marked the change itself with brackets, dots or \"citation omitted\", so nothing was hidden.",
+   "text": "The United States, as sovereign, is immune from suit save as it consents to be sued,\nand the terms of its consent to be sued in any court define that court’s jurisdiction to entertain the\nsuit.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Sherwood, 312 U.S. 584, on page 586, but the words differ: the brief leaves out “United States v. Thompson, 98 U. S. 486; United States v. Lee, 106 U. S. 196; Kansas v. United States, 204 U. S. 331; Minnesota v. United States, 305 U. S. 382, 387; Keifer & Keifer v. Reconstruction Finance Corp., 306 U. S. 381, 388; United States v. Shaw, 309 U. S. 495 (see cases cited in The Pesaro, 277 F. 473, 474, et seq” without an ellipsis.",
+   "case": "United States v. Sherwood"
+  },
+  {
+   "key": "dcd.202028.11~In the American governmental\nstructure the [C]lause serves t",
+   "kind": "quotation",
+   "right": false,
+   "why": "The filing's page layout put a footnote or footer in the middle of the sentence; the words themselves are in the opinion.",
+   "text": "In the American governmental\nstructure the [C]lause serves the additional function of reinforcing the separation of powers so\nCir. 1984) (sovereign immunity bars suit for money damages against Library of Congress official\nacting in official capacity)\ndeliberately established by the Founders.",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of United States v. Johnson, 383 U.S. 169. Read the opinion before relying on them.",
+   "case": "United States v. Johnson"
+  },
+  {
+   "key": "dcd.218706.38~any discovery by [the plaintiff], even that\nlimited in scope",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "any discovery by [the plaintiff], even that\nlimited in scope, is improper and immediately appealable as a denial of the benefits of the\nqualified immunity defense",
+   "verdict": "MATCHES",
+   "reason": "These words are in Wicks v. Mississippi State Employment Services, 41 F.3d 991, on page 996, not pages 994-995 and 97 as the brief says.",
+   "case": "Wicks v. Mississippi State Employment Services"
+  },
+  {
+   "key": "dcd.218706.39~narrowly tailored to discover\nthe identity of Doe defendants",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "narrowly tailored to discover\nthe identity of Doe defendants[.]",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Attkisson v. Holder, 113 F. Supp. 3d 156, on page 162, but the words differ: the brief has “discover” where the opinion has “discovering”.",
+   "case": "Attkisson v. Holder"
+  },
+  {
+   "key": "dcd.218706.39~[M]ost important for\nthe Court’s reasonableness analysis is ",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "[M]ost important for\nthe Court’s reasonableness analysis is the pendency of the defendants' motion to dismiss.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Guttenberg v. Emery, 26 F. Supp. 3d 88, on page 99, but the words differ: the opinion does not have “the”.",
+   "case": "Guttenberg v. Emery"
+  },
+  {
+   "key": "dcd.221003.56~One must claim an ownership or possessory interest in the pr",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief marked the change itself with brackets, dots or \"citation omitted\", so nothing was hidden.",
+   "text": "One must claim an ownership or possessory interest in the property seized.\nThe burden of establishing standing in forfeiture proceedings is on the claimant.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Five Hundred Thousand Dollars, 730 F.2d 1437, on page 1439, but the words differ: the brief leaves out “United States v. $15,500.00, 558 F.2d 1359, 1361 (9th Cir.1977” without an ellipsis.",
+   "case": "United States v. Five Hundred Thousand Dollars"
+  },
+  {
+   "key": "dcd.221003.56~The government need not have an actual interest in the funds",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "The government need not have an actual interest in the funds in order to invoke the\ndefense.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Kalodner v. Abraham, 310 F.3d 767, on page 770, not page 769 as the brief says.",
+   "case": "Kalodner v. Abraham"
+  },
+  {
+   "key": "dcd.225247.27~[w]e further agree with the Second Circuit that, at a\nminimu",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief's words are right; the difference is a misread letter or number in Redline's scanned copy.",
+   "text": "[w]e further agree with the Second Circuit that, at a\nminimum, Section 3B1.1's ‘otherwise extensive’ prong demands a showing that an activity is the\nfunctional equivalent of an activity involving five or more participants.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Wilson, 240 F.3d 39, on page 49, but the words differ: the brief has “3B1.1 s” where the opinion has “3Bl.l’s”.",
+   "case": "United States v. Wilson"
+  },
+  {
+   "key": "dcd.225247.27~reduce unwarranted federal sentencing disparities,",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "reduce unwarranted federal sentencing disparities,",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Freeman v. United States, 564 U.S. 522, on page 525, but the words differ: the brief leaves out “disparities in” without an ellipsis; the brief has “disparities” where the opinion has “The”.",
+   "case": "Freeman v. United States"
+  },
+  {
+   "key": "dcd.228451.50~Rather, a statute is unconstitutionally vague if, applying t",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief's words are right; the difference is a misread letter or number in Redline's scanned copy.",
+   "text": "Rather, a statute is unconstitutionally vague if, applying the rules for interpreting legal texts, its\nmeaning ‘specifie[s]’ ‘no standard of conduct . . . at all.’",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Bronstein, 849 F.3d 1101, on page 1107, but the words differ: the brief has “specifie[s]” where the opinion has “spe-cifie[s”.",
+   "case": "United States v. Bronstein"
+  },
+  {
+   "key": "dcd.228451.53~on its face, the word ‘corruptly’ is vague.",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "on its face, the word ‘corruptly’ is vague.",
+   "verdict": "MATCHES",
+   "reason": "These words are in United States v. Poindexter, 951 F.2d 369, on page 378, not page 379 as the brief says.",
+   "case": "United States v. Poindexter"
+  },
+  {
+   "key": "dcd.250493.30~in general\nrequires deliberate action in the face of a known",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "in general\nrequires deliberate action in the face of a known risk, the likelihood or impact of which the actor\nunexcusably underestimates or ignores.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Wallace, 964 F.2d 1214, on page 1220, but the words differ: the brief has “unexcusably” where the opinion has “inexcusably”.",
+   "case": "United States v. Wallace"
+  },
+  {
+   "key": "dcd.257573.23~could\nview [the person] and make its own determination of wh",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "could\nview [the person] and make its own determination of whether this was the individual whom\nPlaintiff claims to have served.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Ouriaghli v. Moore, 621 A.2d 392, on page 393, not page 395 as the brief says.",
+   "case": "Ouriaghli v. Moore"
+  },
+  {
+   "key": "dcd.257573.23~(1) whether the default was willful, (2) whether a set-aside",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "(1) whether the default was willful, (2) whether a set-aside would prejudice plaintiff,\nand (3) whether the alleged defense was meritorious.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Keegel v. Key West & Caribbean Trading Co., 627 F.2d 372, on page 373, but the words differ: the opinion does not have “whether”; the opinion does not have “whether”; the opinion does not have “whether”.",
+   "case": "Keegel v. Key West & Caribbean Trading Co."
+  },
+  {
+   "key": "dcd.257573.23~[d]efault judgments are not favored by modern courts,\nand th",
+   "kind": "quotation",
+   "right": true,
+   "why": "The words are not in the opinion the brief cites for them.",
+   "text": "[d]efault judgments are not favored by modern courts,\nand the philosophy of modern federal procedure favors trials on the merits.",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Jackson v. Beech, 636 F.2d 831. Read the opinion before relying on them.",
+   "case": "Jackson v. Beech"
+  },
+  {
+   "key": "dcd.257573.23~[d]efault judgments are not favored by\nmodern courts, and th",
+   "kind": "quotation",
+   "right": true,
+   "why": "The words are not in the opinion the brief cites for them.",
+   "text": "[d]efault judgments are not favored by\nmodern courts, and the philosophy of modern federal procedure favors trials on the merits.",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Jackson v. Beech, 636 F.2d 831. Read the opinion before relying on them.",
+   "case": "Jackson v. Beech"
+  },
+  {
+   "key": "dcd.257901.35~[D]ifferent district courts can and will sentence\ndifferentl",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "[D]ifferent district courts can and will sentence\ndifferently—differently from the Sentencing Guidelines range, differently from the sentence an\nappellate court might have imposed, and differently from how other district courts might have\nsentenced that defendant.",
+   "verdict": "MATCHES",
+   "reason": "These words are in United States v. Gardellini, 545 F.3d 1089, on page 1096, not page 1095 as the brief says.",
+   "case": "United States v. Gardellini"
+  },
+  {
+   "key": "dcd.258501.17~[p]robation is not an act of leniency.  Probation is a subst",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "[p]robation is not an act of leniency.  Probation is a substantial restriction of\nfreedom; it is not forgiveness, and it is not an endorsement of the offense.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Myers, 353 F. Supp. 2d 1026, on page 1032, but the words differ: the brief has “[p]robation” where the opinion has “case”; the brief has “Probation” where the opinion has “but”.",
+   "case": "United States v. Myers"
+  },
+  {
+   "key": "dcd.263670.19~own self-perception of her credentials, [are] irrelevant for",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief marked the change itself with brackets, dots or \"citation omitted\", so nothing was hidden.",
+   "text": "own self-perception of her credentials, [are] irrelevant for purposes of establishing\ndiscriminatory or retaliatory conduct. It is the perception of the decisionmaker which is relevant.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Chavers v. Shinseki, 667 F. Supp. 2d 116, on page 130, but the words differ: the brief leaves out “Talavera v. Fore, 648 F.Supp.2d 118, 136 (D.D.C.2009) (Bates, J.); accord Waterhouse v. District of Columbia, 124 F.Supp.2d 1, 7 (D.D.C.2000) (“‘[P]laintiff's perception of h[er]self, and of h[er] work performance, is not relevant.’”) (quoting Smith v. Chamber of Commerce of the U.S., 645 F.Supp. 604, 608 (D.D.C.1986)), aff'd, 298 F.3d 989, 995 (D.C.Cir.2002” without an ellipsis.",
+   "case": "Chavers v. Shinseki"
+  },
+  {
+   "key": "dcd.263670.19~for equal work on jobs there performance of which\nrequires e",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "for equal work on jobs there performance of which\nrequires equal skill, effort, and responsibility. . .",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Goodrich v. International Brotherhood of Electrical Workers, 712 F.2d 1488, on page 1491, but the words differ: the brief has “there” where the opinion has “the”.",
+   "case": "Goodrich v. International Brotherhood of Electrical Workers"
+  },
+  {
+   "key": "dcd.265536.16~[D]ifferent district courts can and will sentence\ndifferentl",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "[D]ifferent district courts can and will sentence\ndifferently—differently from the Sentencing Guidelines range, differently from the sentence an\nappellate court might have imposed, and differently from how other district courts might have\nsentenced that defendant.",
+   "verdict": "MATCHES",
+   "reason": "These words are in United States v. Gardellini, 545 F.3d 1089, on page 1096, not page 1095 as the brief says.",
+   "case": "United States v. Gardellini"
+  },
+  {
+   "key": "dcd.265668.13~A determination that an individual is a serious risk of flig",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "A determination that an individual is a serious risk of flight must be supported by a\npreponderance of the evidence.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in U.S. v. Vasquez-Benitez, 919 F.3d 546, on page 551, but the words differ: the brief has “serious” where the opinion has “flight”; the opinion does not have “of flight”.",
+   "case": "U.S. v. Vasquez-Benitez"
+  },
+  {
+   "key": "dcd.265668.13~[m]ere opportunity for flight is not sufficient grounds for ",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "[m]ere opportunity for flight is not sufficient grounds for pretrial\ndetention.",
+   "verdict": "MATCHES",
+   "reason": "These words are in United States of America v. Himler, 797 F.2d 156, on page 162, not page 161 as the brief says.",
+   "case": "United States of America v. Himler"
+  },
+  {
+   "key": "dcd.265668.13~preponderance\nmust, of course, go to the ultimate issue:  th",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "preponderance\nmust, of course, go to the ultimate issue:  that no combination or conditions -- either those set out\nin the Bail Reform Act itself or any others that the magistrate or judge might find useful -- can\n‘reasonably’ assure that the defendant will appear for trial.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Xulam, 84 F.3d 441, on page 442, but the words differ: the brief has “or” where the opinion has “of”.",
+   "case": "United States v. Xulam"
+  },
+  {
+   "key": "dcd.265668.13~On a more practical level, the government has taken away all",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "On a more practical level, the government has taken away all his\npassports and travel documents, so it is unlikely he could go far even if he wished to.",
+   "verdict": "MATCHES",
+   "reason": "These words are in United States v. Xulam, 84 F.3d 441, on page 443, not page 444 as the brief says.",
+   "case": "United States v. Xulam"
+  },
+  {
+   "key": "dcd.278529.32~wage war, to conclude peace, to make treaties, to maintain d",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "wage war, to conclude peace, to make treaties, to maintain diplomatic relations with other\nsovereignties",
+   "verdict": "MATCHES",
+   "reason": "These words are in United States v. Curtiss-Wright Export Corp., 299 U.S. 304, on page 318, not page 319 as the brief says.",
+   "case": "United States v. Curtiss-Wright Export Corp."
+  },
+  {
+   "key": "dcd.278529.32~grants to\nthe President the executive power of the governmen",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "grants to\nthe President the executive power of the government—i.e., the general administrative control of\nthose executing the laws, including the power of appointment and removal of executive officers—\na conclusion confirmed by his obligation to take care that the laws be faithfully executed . . . to\nhold otherwise would make it impossible for the President, in case of political or other difference\nwith the Senate or Congress, to take care that the laws be faithfully executed.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Myers v. United States, 272 U.S. 52, on pages 163 to 164, but the words differ: the brief has “difference” where the opinion has “differences”.",
+   "case": "Myers v. United States"
+  },
+  {
+   "key": "dcd.278529.33~wage war, to conclude peace, to make treaties, to maintain d",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "wage war, to conclude peace, to make treaties, to maintain diplomatic relations with other\nsovereignties",
+   "verdict": "MATCHES",
+   "reason": "These words are in United States v. Curtiss-Wright Export Corp., 299 U.S. 304, on page 318, not page 319 as the brief says.",
+   "case": "United States v. Curtiss-Wright Export Corp."
+  },
+  {
+   "key": "dcd.278529.33~grants to\nthe President the executive power of the governmen",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "grants to\nthe President the executive power of the government—i.e., the general administrative control of\nthose executing the laws, including the power of appointment and removal of executive officers—\na conclusion confirmed by his obligation to take care that the laws be faithfully executed . . . to\nhold otherwise would make it impossible for the President, in case of political or other difference\nwith the Senate or Congress, to take care that the laws be faithfully executed.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Myers v. United States, 272 U.S. 52, on pages 163 to 164, but the words differ: the brief has “difference” where the opinion has “differences”.",
+   "case": "Myers v. United States"
+  },
+  {
+   "key": "dcd.283923.21~[i]t is obvious that the public interest is not served by\nha",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "[i]t is obvious that the public interest is not served by\nharassing the defendant.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Salinas, 693 F.2d 348, in footnote 15 on page 351, but the words differ: the brief has “the” where the opinion has “a”.",
+   "case": "United States v. Salinas"
+  },
+  {
+   "key": "dcd.283923.21~sufficient basis for\navoiding dismissal with prejudice.",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "sufficient basis for\navoiding dismissal with prejudice.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Poindexter, 719 F. Supp. 6, on page 11, but the words differ: the word “a” was dropped.",
+   "case": "United States v. Poindexter"
+  },
+  {
+   "key": "dcd.283923.21~the prosecutor to dismiss charges but nevertheless keep them",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "the prosecutor to dismiss charges but nevertheless keep them in\nabeyance for an indefinite period of time in the hope of expectation that something will turn up to\nremove the complications",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Poindexter, 719 F. Supp. 6, on page 11, but the words differ: the brief has “of” where the opinion has “or”.",
+   "case": "United States v. Poindexter"
+  },
+  {
+   "key": "flsd.600611.27~aware of\nfacts from which the inference could be drawn that ",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "aware of\nfacts from which the inference could be drawn that a substantial risk of harm exists, and he must\nalso draw that inference.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Farmer v. Brennan, 511 U.S. 825, on page 837, but the words differ: the word “serious” was dropped; the brief has “that” where the opinion has “the”.",
+   "case": "Farmer v. Brennan"
+  },
+  {
+   "key": "flsd.600611.27~[i]f a prisoner is under the care of medical experts\nas Plai",
+   "kind": "quotation",
+   "right": true,
+   "why": "The words are not in the opinion the brief cites for them.",
+   "text": "[i]f a prisoner is under the care of medical experts\nas Plaintiff was in this case, a non-medical prison official will generally be justified in believing\nthat the prisoner is in capable hands. This follows naturally from the division of labor within a\nprison.",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Durmer v. O'Carroll, 991 F.2d 64. Read the opinion before relying on them.",
+   "case": "Durmer v. O'Carroll"
+  },
+  {
+   "key": "flsd.600611.27~cannot be\nheld liable for the unconstitutional conduct of th",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "cannot be\nheld liable for the unconstitutional conduct of their subordinates under a theory of respondeat\nsuperior…and [b]ecause vicarious liability is inapplicable to…§1983 suits, a plaintiff must plead\nthat each Government-official defendant, through the official’s own actions, has violated the\nConstitution.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Ashcroft v. Iqbal, 556 U.S. 662, on page 676, but the words differ: the brief has “cannot” where the opinion has “not”; the brief has “and” where the opinion has “duties”; the word “individual” was dropped.",
+   "case": "Ashcroft v. Iqbal"
+  },
+  {
+   "key": "flsd.600611.27~If a prisoner is under the care of medical experts as Plaint",
+   "kind": "quotation",
+   "right": true,
+   "why": "The words are not in the opinion the brief cites for them.",
+   "text": "If a prisoner is under the care of medical experts as Plaintiff\nwas in this case, a non-medical prison official will generally be justified in believing that the\nprisoner is in capable hands. This follows naturally from the division of labor within a prison.",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Durmer v. O'Carroll, 991 F.2d 64. Read the opinion before relying on them.",
+   "case": "Durmer v. O'Carroll"
+  },
+  {
+   "key": "flsd.600611.27~the rule, not the exception.",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "the rule, not the exception.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Rowe v. Schreiber, 139 F.3d 1381, on page 1385, not page 1384 as the brief says.",
+   "case": "Rowe v. Schreiber"
+  },
+  {
+   "key": "flsd.621117.30~allowing plaintiffs to proceed with allegations of ‘fraud by",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "allowing plaintiffs to proceed with allegations of ‘fraud by\nhindsight’",
+   "verdict": "MATCHES",
+   "reason": "These words are in Hart v. Internet Wire, Inc., 145 F. Supp. 2d 360, on page 370, not pages 368-369 as the brief says.",
+   "case": "Hart v. Internet Wire, Inc."
+  },
+  {
+   "key": "flsd.621117.48~the jurisdictional issues [in such a\ncase] should be referre",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "the jurisdictional issues [in such a\ncase] should be referred to the merits, for it is impossible to decide one without the other.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Chatham Condominium Ass's v. Century Village, Inc., 597 F.2d 1002, on page 1011, but the words differ: the word “the” was dropped.",
+   "case": "Chatham Condominium Ass's v. Century Village, Inc."
+  },
+  {
+   "key": "flsd.621117.48~and the emphasis should be on economic realities underlying ",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "and the emphasis should be on economic realities underlying a transaction,\nand not on the name appended thereto.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United Housing Foundation, Inc. v. Forman, 421 U.S. 837, on page 849, but the words differ: the brief has “and” where the opinion has “on”; the opinion does not have “emphasis should be on”.",
+   "case": "United Housing Foundation, Inc. v. Forman"
+  },
+  {
+   "key": "flsd.621117.48~the amount of control that investors retain[ed over their in",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "the amount of control that investors retain[ed over their investment]",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Securities & Exchange Commission v. Unique Financial Concepts, Inc., 196 F.3d 1195, on page 1201, but the words differ: the word “the” was dropped.",
+   "case": "Securities & Exchange Commission v. Unique Financial Concepts, Inc."
+  },
+  {
+   "key": "flsd.621117.48~An interest thus\ndoes not fall outside the definition of inv",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "An interest thus\ndoes not fall outside the definition of investment contract merely because the purchaser has some\nnominal involvement with the operation of the business. Rather, ‘the focus is on the dependency\nof the investor on the entrepreneurial or managerial skills of a promoter or other third party.’",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Securities & Exchange Commission v. Merchant Capital, LLC, 483 F.3d 747, on page 755, but the words differ: the opinion does not have “third”.",
+   "case": "Securities & Exchange Commission v. Merchant Capital, LLC"
+  },
+  {
+   "key": "flsd.621117.48~An investor who has the ability to control the profitability",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "An investor who has the ability to control the profitability of his\ninvestment, either by his own efforts or by majority vote in a group venture, is not dependent upon\nthe managerial skill of others.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Gordon v. Terry, 684 F.2d 736, on page 741, but the words differ: the opinion does not have “a”; the brief has “venture” where the opinion has “ventures”; the brief has “skill” where the opinion has “skills”.",
+   "case": "Gordon v. Terry"
+  },
+  {
+   "key": "flsd.669346.32~Perhaps the most important \"private interest",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "Perhaps the most important \"private interest",
+   "verdict": "MATCHES",
+   "reason": "These words are in Ford v. Brown, 319 F.3d 1302, on page 1308, not page 1303 as the brief says.",
+   "case": "Ford v. Brown"
+  },
+  {
+   "key": "flsd.669346.32~the moving\nparty must demonstrate that (A) an adequate alter",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "the moving\nparty must demonstrate that (A) an adequate alternative forum is available, (B) the public and\nprivate interest factors weigh in favor of dismissal, and (C) the plaintiff can reinstate his suit in the\nalternative forum without undue inconvenience or prejudice.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Leon v. Millon Air, Inc., 251 F.3d 1305, on pages 1310 to 1311, but the words differ: the brief has “A” where the opinion has “1”; the brief has “B” where the opinion has “2”; the opinion does not have “interest”; 1 more differences.",
+   "case": "Leon v. Millon Air, Inc."
+  },
+  {
+   "key": "flsd.669346.37~a complaint must contain sufficient factual\nmatter, accepted",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "a complaint must contain sufficient factual\nmatter, accepted as true, to ‘state a claim of relief that is plausible on its face.’ ",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Ashcroft v. Iqbal, 556 U.S. 662, on page 678, but the words differ: the brief has “of” where the opinion has “to”.",
+   "case": "Ashcroft v. Iqbal"
+  },
+  {
+   "key": "flsd.669346.37~[t]he [ Doe] panel also noted\nthat the 'cruise ship allowed ",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief is quoting other words there (another court, the statute, or the other side), not this opinion.",
+   "text": "[t]he [ Doe] panel also noted\nthat the 'cruise ship allowed passengers to come and go from the ship as they\nelected, … was close by and visible from the [nightclub],' and \"passengers and crew\nmembers routinely went back and forth between the [nightclub] and ship …'",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Doe v. Celebrity Cruises, Inc., 394 F.3d 891, on page 901, but the words differ: the brief has “panel also noted that” where the opinion has “the port-of-call”; the brief has “and” where the opinion has “that”; the word “the” was dropped.",
+   "case": "Doe v. Celebrity Cruises, Inc."
+  },
+  {
+   "key": "flsd.669346.37~...the district court must scrutinize the substance of the d",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "...the district court must scrutinize the substance of the dispute\nbetween the parties to evaluate what proof is required, and determine whether the pieces of\nevidence cited by the parties are critical, or even relevant, to the plaintiff's causes of action and to\nany potential defenses to the action",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Van Cauwenberghe v. Biard, 486 U.S. 517, on page 528, but the words differ: the brief has “causes” where the opinion has “cause”.",
+   "case": "Van Cauwenberghe v. Biard"
+  },
+  {
+   "key": "flsd.669346.37~contain[ed] no facts supporting the inference that [the crui",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "contain[ed] no facts supporting the inference that [the cruise line] knew or should have known\nthe [excursion] was unsafe",
+   "verdict": "MATCHES",
+   "reason": "These words are in Ceithaml v. Celebrity Cruises, Inc., 207 F. Supp. 3d 1345, on page 1351, not page 1352 as the brief says.",
+   "case": "Ceithaml v. Celebrity Cruises, Inc."
+  },
+  {
+   "key": "flsd.669346.38~a complaint must contain sufficient factual\nmatter, accepted",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "a complaint must contain sufficient factual\nmatter, accepted as true, to ‘state a claim of relief that is plausible on its face.’ ",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Ashcroft v. Iqbal, 556 U.S. 662, on page 678, but the words differ: the brief has “of” where the opinion has “to”.",
+   "case": "Ashcroft v. Iqbal"
+  },
+  {
+   "key": "flsd.669346.38~[t]he [ Doe] panel also noted\nthat the 'cruise ship allowed ",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief is quoting other words there (another court, the statute, or the other side), not this opinion.",
+   "text": "[t]he [ Doe] panel also noted\nthat the 'cruise ship allowed passengers to come and go from the ship as they\nelected, … was close by and visible from the [nightclub],' and \"passengers and crew\nmembers routinely went back and forth between the [nightclub] and ship …'",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Doe v. Celebrity Cruises, Inc., 394 F.3d 891, on page 901, but the words differ: the brief has “panel also noted that” where the opinion has “the port-of-call”; the brief has “and” where the opinion has “that”; the word “the” was dropped.",
+   "case": "Doe v. Celebrity Cruises, Inc."
+  },
+  {
+   "key": "flsd.669346.38~...the district court must scrutinize the substance of the d",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "...the district court must scrutinize the substance of the dispute\nbetween the parties to evaluate what proof is required, and determine whether the pieces of\nevidence cited by the parties are critical, or even relevant, to the plaintiff's causes of action and to\nany potential defenses to the action",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Van Cauwenberghe v. Biard, 486 U.S. 517, on page 528, but the words differ: the brief has “causes” where the opinion has “cause”.",
+   "case": "Van Cauwenberghe v. Biard"
+  },
+  {
+   "key": "flsd.669346.38~contain[ed] no facts supporting the inference that [the crui",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "contain[ed] no facts supporting the inference that [the cruise line] knew or should have known\nthe [excursion] was unsafe",
+   "verdict": "MATCHES",
+   "reason": "These words are in Ceithaml v. Celebrity Cruises, Inc., 207 F. Supp. 3d 1345, on page 1351, not page 1352 as the brief says.",
+   "case": "Ceithaml v. Celebrity Cruises, Inc."
+  },
+  {
+   "key": "flsd.669346.53~Perhaps the most important \"private interest",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "Perhaps the most important \"private interest",
+   "verdict": "MATCHES",
+   "reason": "These words are in Ford v. Brown, 319 F.3d 1302, on page 1308, not page 1303 as the brief says.",
+   "case": "Ford v. Brown"
+  },
+  {
+   "key": "flsd.669346.53~Southern District of\nFlorida lacks the authority to compel c",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "Southern District of\nFlorida lacks the authority to compel certain witnesses to attend proceedings",
+   "verdict": "MATCHES",
+   "reason": "These words are in Tazoe v. Airbus S.A.S., 631 F.3d 1321, on page 1331, not page 1332 as the brief says.",
+   "case": "Tazoe v. Airbus S.A.S."
+  },
+  {
+   "key": "ilnd.449517.57~entitle[d] . . . to any specific remedial measures",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "entitle[d] . . . to any specific remedial measures",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Doe v. Galster, 768 F.3d 611, on page 621, but the words differ: the brief has “measures” where the opinion has “measure”.",
+   "case": "Doe v. Galster"
+  },
+  {
+   "key": "ilnd.449517.58~does not extend to mere insults indignities, threats, annoya",
+   "kind": "quotation",
+   "right": false,
+   "why": "The opinion does hold these words in nearly the same form; Redline should have said they were altered, not that they are in another case.",
+   "text": "does not extend to mere insults indignities, threats, annoyances, petty oppressions,\nor other trivialities,",
+   "verdict": "WRONG_CASE",
+   "reason": "These words are not in Oates v. Discovery Zone, 116 F.3d 1161. They are in Lewis v. School District #70, 523 F.3d 730, on pages 746 to 747.",
+   "case": "Lewis v. School District #70"
+  },
+  {
+   "key": "ilnd.457459.41~breach of duty\npresent[s] a question[] of fact.",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "breach of duty\npresent[s] a question[] of fact.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Swearingen v. Momentive Specialty Chemicals, Inc., 662 F.3d 969, on page 972, but the words differ: the brief leaves out “and proximate cause” without an ellipsis.",
+   "case": "Swearingen v. Momentive Specialty Chemicals, Inc."
+  },
+  {
+   "key": "ilnd.457459.43~breach of duty\npresent[s] a question[] of fact.",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "breach of duty\npresent[s] a question[] of fact.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Swearingen v. Momentive Specialty Chemicals, Inc., 662 F.3d 969, on page 972, but the words differ: the brief leaves out “and proximate cause” without an ellipsis.",
+   "case": "Swearingen v. Momentive Specialty Chemicals, Inc."
+  },
+  {
+   "key": "mad.216214.20~attempts to bring [] parties to an agreement.",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "attempts to bring [] parties to an agreement.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Cantell v. Hill Holliday Connors Cosmopulos, Inc., 55 Mass. App. Ct. 550, on page 554, but the words differ: the brief has “attempts” where the opinion has “more”.",
+   "case": "Cantell v. Hill Holliday Connors Cosmopulos, Inc."
+  },
+  {
+   "key": "mad.216214.20~The fact\nthat the Legislature specified exception[s] . . . s",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "The fact\nthat the Legislature specified exception[s] . . . strengthens the inference that no other exception was\nintended.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Cantell v. Hill Holliday Connors Cosmopulos, Inc., 55 Mass. App. Ct. 550, on page 553, but the words differ: the word “one” was dropped.",
+   "case": "Cantell v. Hill Holliday Connors Cosmopulos, Inc."
+  },
+  {
+   "key": "mad.216214.20~Statute of Frauds operate[d] as a bar",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "Statute of Frauds operate[d] as a bar",
+   "verdict": "MATCHES",
+   "reason": "These words are in Cantell v. Hill Holliday Connors Cosmopulos, Inc., 55 Mass. App. Ct. 550, on page 554, not page 553 as the brief says.",
+   "case": "Cantell v. Hill Holliday Connors Cosmopulos, Inc."
+  },
+  {
+   "key": "mad.216214.31~attempts to bring [] parties to an agreement.",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "attempts to bring [] parties to an agreement.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Cantell v. Hill Holliday Connors Cosmopulos, Inc., 55 Mass. App. Ct. 550, on page 554, but the words differ: the brief has “attempts” where the opinion has “more”.",
+   "case": "Cantell v. Hill Holliday Connors Cosmopulos, Inc."
+  },
+  {
+   "key": "mad.216214.31~[A]nalyze[d] together as a single quasi-contract claim",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "[A]nalyze[d] together as a single quasi-contract claim",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Mid-Hudson Catskill Rural Migrant Ministry, Inc. v. Fine Host Corp., 418 F.3d 168, on page 175, but the words differ: the brief leaves out “quantum meruit and unjust enrichment” without an ellipsis.",
+   "case": "Mid-Hudson Catskill Rural Migrant Ministry, Inc. v. Fine Host Corp."
+  },
+  {
+   "key": "mad.216214.31~Both parties must understand that the party performing the s",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief's words are right; the difference is a misread letter or number in Redline's scanned copy.",
+   "text": "Both parties must understand that the party performing the services has a reasonable expectation\nof compensation for those services.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Vioni v. American Capital Strategies, Ltd., 508 F. App'x 1, on page 2, but the words differ: the brief has “services” where the opinion has “sendees”.",
+   "case": "Vioni v. American Capital Strategies, Ltd."
+  },
+  {
+   "key": "mad.221790.21~if Title IX’s private right of\naction does not encompass ret",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "if Title IX’s private right of\naction does not encompass retaliation claims, the employee would have no recourse if he were\nsubsequently fired for speaking out.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Jackson v. Birmingham Board of Education, 544 U.S. 167, on page 180, but the words differ: the brief has “employee” where the opinion has “teacher”.",
+   "case": "Jackson v. Birmingham Board of Education"
+  },
+  {
+   "key": "mad.225323.26~task all persons with both the foreknowledge—some would say ",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "task all persons with both the foreknowledge—some would say the clairvoyance—\nto identify any agency orders that might concern them in future litigation and the resources to begin\nan immediate challenge against each of those orders.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Gorss Motels, Inc. v. Safemark Sys., LP, 931 F.3d 1094, on page 1110, but the words differ: the brief has “begin” where the opinion has “bring”.",
+   "case": "Gorss Motels, Inc. v. Safemark Sys., LP"
+  },
+  {
+   "key": "mad.225323.26~A fundamental cannon\nof statutory construction is that, unle",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "A fundamental cannon\nof statutory construction is that, unless otherwise defined, words will be interpreted as taking their\nordinary, contemporary, common meaning.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Perrin v. United States, 444 U.S. 37, on page 42, but the words differ: the brief has “cannon” where the opinion has “canon”.",
+   "case": "Perrin v. United States"
+  },
+  {
+   "key": "mad.225323.26~where Congress includes particular language in one section b",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "where Congress includes particular language in one section but omits it in another\nsection of the same Act, it is generally presumed that Congress acts intentionally and purposely in\nthe disparate inclusion or exclusion.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Dean v. United States, 556 U.S. 568, on page 573, but the words differ: the brief leaves out “of a statute” without an ellipsis.",
+   "case": "Dean v. United States"
+  },
+  {
+   "key": "mad.225323.26~Where Congress intends to refer to [a legal term]… it knows ",
+   "kind": "quotation",
+   "right": true,
+   "why": "The words are not in the opinion the brief cites for them.",
+   "text": "Where Congress intends to refer to [a legal term]… it knows how to do so.",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Brown v. Gardner, 513 U.S. 115. Read the opinion before relying on them.",
+   "case": "Brown v. Gardner"
+  },
+  {
+   "key": "mad.265347.39~(1) one or more of its members would have standing to sue as",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "(1) one or more of its members would have standing to sue as an individual;\n(2) the interests it seeks to protect are germane to the organization’s purpose; and (3) neither the\nclaim asserted nor the relief requested requires the participation of individual members in the\nlawsuit.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Hunt v. Washington State Apple Advertising Commission, 432 U.S. 333, on page 343, but the words differ: the brief has “1 one or more” where the opinion has “bring suit on behalf”; the brief leaves out “its members when: (a” without an ellipsis; the word “otherwise” was dropped; 2 more differences.",
+   "case": "Hunt v. Washington State Apple Advertising Commission"
+  },
+  {
+   "key": "mad.265347.39~The Declaratory Judgment Act\nprovides a procedure for resolv",
+   "kind": "quotation",
+   "right": true,
+   "why": "The words are not in the opinion the brief cites for them.",
+   "text": "The Declaratory Judgment Act\nprovides a procedure for resolving certain kinds of controversies, but it is not a source of\nsubstantive rights in itself.",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Colonial Penn Group, Inc. v. Colonial Deposit Co., 834 F.2d 229. Read the opinion before relying on them.",
+   "case": "Colonial Penn Group, Inc. v. Colonial Deposit Co."
+  },
+  {
+   "key": "njd.546079.59~those allegations that are no more than\nconclusions and thus",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "those allegations that are no more than\nconclusions and thus not entitled to the assumption of truth;",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Santiago v. Warminster Township, 629 F.3d 121, on page 130, but the words differ: the brief has “those” where the opinion has “identify”; the brief leaves out “because they” without an ellipsis; the brief has “and thus” where the opinion has “are”.",
+   "case": "Santiago v. Warminster Township"
+  },
+  {
+   "key": "njd.546079.59~narrowly tailored\nto serve an interest of the highest order.",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "narrowly tailored\nto serve an interest of the highest order.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Bowley v. City of Uniontown Police Department, 404 F.3d 783, on page 788, not page 786 as the brief says.",
+   "case": "Bowley v. City of Uniontown Police Department"
+  },
+  {
+   "key": "njd.546079.59~The\nFCRA plainly does not preempt the entire field.",
+   "kind": "quotation",
+   "right": true,
+   "why": "The words are not in the opinion the brief cites for them.",
+   "text": "The\nFCRA plainly does not preempt the entire field.",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Galper v. JP Morgan Chase Bank, N.A., 802 F.3d 437. Read the opinion before relying on them.",
+   "case": "Galper v. JP Morgan Chase Bank, N.A."
+  },
+  {
+   "key": "nysd.515802.29~the value of the security underlying the options, the exerci",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "the value of the security underlying the options, the exercise price, the time to maturity of the options, and\ninterest rate and the volatility of the stock price.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Comrie v. Enterasys Networks, Inc., 837 A.2d 1, in footnote 87 on page 18, but the words differ: the brief has “and” where the opinion has “an”.",
+   "case": "Comrie v. Enterasys Networks, Inc."
+  },
+  {
+   "key": "nysd.537539.22~The Supreme Court of Virginia has yet to address how the ‘pl",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "The Supreme Court of Virginia has yet to address how the ‘place of the wrong’ should be\ndefined in ‘situations where the defamatory content is published in multiple jurisdictions.’",
+   "verdict": "MATCHES",
+   "reason": "These words are in Gilmore v. Jones, 370 F. Supp. 3d 630, on page 664, not page 645 as the brief says.",
+   "case": "Gilmore v. Jones"
+  },
+  {
+   "key": "nysd.537539.22~uniformity, predictability, and ease of application.",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "uniformity, predictability, and ease of application.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Gilmore v. Jones, 370 F. Supp. 3d 630, on page 665, not page 664 as the brief says.",
+   "case": "Gilmore v. Jones"
+  },
+  {
+   "key": "nysd.537539.22~allege special damages with adequate specificity",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "allege special damages with adequate specificity",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Sheppard v. Cable News Network, Inc., 106 F. Supp. 2d 1000, on page 1002, but the words differ: the brief has “allege” where the opinion has “alleged”.",
+   "case": "Sheppard v. Cable News Network, Inc."
+  },
+  {
+   "key": "nysd.537539.43~It seems well settled that in a defamation action, the place",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief's words are right; the difference is a misread letter or number in Redline's scanned copy.",
+   "text": "It seems well settled that in a defamation action, the place of publication (the last\nevent necessary to render the tort-feasor liable) is the place of the wrong.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in St. Clair v. Righter, 250 F. Supp. 148, on page 150, but the words differ: the brief has “It” where the opinion has “paragraph”; the brief has “in” where the opinion has “m”.",
+   "case": "St. Clair v. Righter"
+  },
+  {
+   "key": "nysd.537539.44~the\nplace where the email was opened and read",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "the\nplace where the email was opened and read",
+   "verdict": "MATCHES",
+   "reason": "These words are in Edwards v. Schwartz, 378 F. Supp. 3d 468, on page 503, not page 502 as the brief says.",
+   "case": "Edwards v. Schwartz"
+  },
+  {
+   "key": "nysd.537539.44~how the ‘place of the wrong’ should be defined\nin ‘situation",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief marked the change itself with brackets, dots or \"citation omitted\", so nothing was hidden.",
+   "text": "how the ‘place of the wrong’ should be defined\nin ‘situations where the defamatory content is published in multiple jurisdictions[?]’",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Gilmore v. Jones, 370 F. Supp. 3d 630, on page 664, but the words differ: the brief has “jurisdictions[?]” where the opinion has “jurisdictions”.",
+   "case": "Gilmore v. Jones"
+  },
+  {
+   "key": "nysd.537884.37~display[ed] awareness that it\nis changing its position,",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "display[ed] awareness that it\nis changing its position,",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Federal Communications Commission v. Fox Television Stations, Inc., 556 U.S. 502, on page 515, but the words differ: the opinion does not have “its”.",
+   "case": "Federal Communications Commission v. Fox Television Stations, Inc."
+  },
+  {
+   "key": "nysd.537884.37~[t]o state a claim for unjust\nenrichment under New York law,",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "[t]o state a claim for unjust\nenrichment under New York law, Plaintiffs must plead facts showing that (1) defendant was\nenriched, (2) at plaintiff’s expense, and (3) equity and good conscience militate against\npermitting defendant to retain what plaintiff is seeking to recover.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Mount v. Pulsepoint, Inc., 684 F. App'x 32, on page 36, but the words differ: the brief has “Plaintiffs” where the opinion has “a plaintiff”.",
+   "case": "Mount v. Pulsepoint, Inc."
+  },
+  {
+   "key": "nysd.546330.15~[A]t this stage of the litigation, only a preliminary showin",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "[A]t this stage of the litigation, only a preliminary showing of\ntypicality and adequacy is required.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Kaplan v. Gelfond, 240 F.R.D. 88, on page 94, but the words differ: the opinion does not have “the”.",
+   "case": "Kaplan v. Gelfond"
+  },
+  {
+   "key": "nysd.546330.54~if . . . the purchaser sells the shares . . . before the rel",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "if . . . the purchaser sells the shares . . . before the relevant truth beings to leak\nout, the misrepresentation will not have led to any loss.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Dura Pharmaceuticals, Inc. v. Broudo, 544 U.S. 336, on page 342, but the words differ: the brief has “beings” where the opinion has “begins”.",
+   "case": "Dura Pharmaceuticals, Inc. v. Broudo"
+  },
+  {
+   "key": "nysd.546330.54~the purchaser sells the shares . . . before the relevant\ntru",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "the purchaser sells the shares . . . before the relevant\ntruth beings to leak out, the misrepresentation will not have led to any loss.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Dura Pharmaceuticals, Inc. v. Broudo, 544 U.S. 336, on page 342, but the words differ: the brief has “beings” where the opinion has “begins”.",
+   "case": "Dura Pharmaceuticals, Inc. v. Broudo"
+  },
+  {
+   "key": "nysd.546330.57~[I]n order [t]o\nestablish loss causation, a plaintiff must a",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief's words are right; the difference is a misread letter or number in Redline's scanned copy.",
+   "text": "[I]n order [t]o\nestablish loss causation, a plaintiff must allege . . . that the subject of the fraudulent statement or\nomission was the cause of the actual loss suffered, i.e., that the misstatement or omission\nconcealed something from the market that, when disclosed, negatively affected the value of the\nsecurity.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in In re Intelligroup Securities Litigation, 527 F. Supp. 2d 262, on page 297, but the words differ: the brief has “when” where the opinion has “lohen”.",
+   "case": "In re Intelligroup Securities Litigation"
+  },
+  {
+   "key": "nysd.550374.33~provides both the standing and the substantive basis for the",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "provides both the standing and the substantive basis for the present\ncontentions",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Weinberger v. Salfi, 422 U.S. 749, on pages 760 to 761, but the words differ: the brief has “present” where the opinion has “presentation of their constitutional”.",
+   "case": "Weinberger v. Salfi"
+  },
+  {
+   "key": "nysd.550374.33~Congress provides that ‘there shall be no administrative or\n",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "Congress provides that ‘there shall be no administrative or\njudicial review’ of specific agency actions,",
+   "verdict": "ALTERED",
+   "reason": "The passage is in DCH Reg'l Med. Ctr. v. Azar, 925 F.3d 503, on pages 505 to 506, but the words differ: the brief has “specific” where the opinion has “specified”.",
+   "case": "DCH Reg'l Med. Ctr. v. Azar"
+  },
+  {
+   "key": "nysd.550374.33~[w]here, as here, ‘a plaintiff alleges injury from a rule or",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief's words are right; the difference is a misread letter or number in Redline's scanned copy.",
+   "text": "[w]here, as here, ‘a plaintiff alleges injury from a rule or regulation that may only potentially affect\nspeech,’ it must ‘articulate a specific present objective harm or a threat of specific future harm.’",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Citizens United v. Schneiderman, 115 F. Supp. 3d 457, on page 473, but the words differ: the brief has “harm” where the opinion has “ham”; the brief has “harm” where the opinion has “ham”.",
+   "case": "Citizens United v. Schneiderman"
+  },
+  {
+   "key": "nysd.550374.40~is when the notice would enable manipulation,",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "is when the notice would enable manipulation,",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Natural Res. Def. Council v. Nat'l Highway Traffic Safety Admin., 894 F.3d 95, in footnote 13 on page 114, but the words differ: the brief leaves out “provided by notice and comment” without an ellipsis.",
+   "case": "Natural Res. Def. Council v. Nat'l Highway Traffic Safety Admin."
+  },
+  {
+   "key": "nysd.551841.34~identify pleadings that, because they are no more\nthan concl",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "identify pleadings that, because they are no more\nthan conclusions, are not entitled to the assumption of truth.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Ashcroft v. Iqbal, 556 U.S. 662, on page 679, but the words differ: the brief has “identify” where the opinion has “identifying”.",
+   "case": "Ashcroft v. Iqbal"
+  },
+  {
+   "key": "nysd.551841.39~Without doubt, it denotes not merely freedom from bodily res",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "Without doubt, it denotes not merely freedom from bodily restraint but also the right\nof the individual to contract, to engage in any of the ​common occupations of life​...and generally\nto enjoy those privileges long recognized as essential to the orderly pursuit of happiness by free\nmen.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Meyer v. Nebraska, 262 U.S. 390, on page 399, but the words differ: the brief leaves out “at common law” without an ellipsis.",
+   "case": "Meyer v. Nebraska"
+  },
+  {
+   "key": "nysd.551841.42~Without doubt, it denotes not merely freedom from bodily res",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "Without doubt, it denotes not merely freedom from bodily restraint but also the right\nof the individual to contract, to engage in any of the common occupations of life...and generally\nto enjoy those privileges long recognized as essential to the orderly pursuit of happiness by free\nmen.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Meyer v. Nebraska, 262 U.S. 390, on page 399, but the words differ: the brief leaves out “at common law” without an ellipsis.",
+   "case": "Meyer v. Nebraska"
+  },
+  {
+   "key": "nysd.551841.42~can properly be characterized as arbitrary, or conscience sh",
+   "kind": "quotation",
+   "right": true,
+   "why": "The words are not in the opinion the brief cites for them.",
+   "text": "can properly be characterized as arbitrary, or conscience shocking, in a\nconstitutional sense.",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Johnson v. Glick, 481 F.2d 1028. Read the opinion before relying on them.",
+   "case": "Johnson v. Glick"
+  },
+  {
+   "key": "nysd.569741.10~purposeful\nactivity—some act by which the defendant purposef",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "purposeful\nactivity—some act by which the defendant purposefully avails itself of the privilege of\nconducting activities within the forum State, thus invoking the benefits and protections of its\nlaws.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Best Van Lines, Inc. v. Walker, 490 F.3d 239, on page 246, not page 247 as the brief says.",
+   "case": "Best Van Lines, Inc. v. Walker"
+  },
+  {
+   "key": "nysd.569741.10~It is well established\nthat negotiation and execution of con",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief's words are right; the difference is a misread letter or number in Redline's scanned copy.",
+   "text": "It is well established\nthat negotiation and execution of contracts by mail and telephone with persons residing in New\nYork is not generally a sufficient basis for personal jurisdiction over non-domiciliaries",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Fischbarg v. Doucet, 38 A.D.3d 270, on page 279, but the words differ: the brief has “non domiciliaries” where the opinion has “nondomicilliaries (Agrashell”.",
+   "case": "Fischbarg v. Doucet"
+  },
+  {
+   "key": "nysd.569741.24~[A] form agreement such as the Rental Agreement here is not\n",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "[A] form agreement such as the Rental Agreement here is not\nautomatically one of adhesion because such claims are judged by whether the party seeking to\nenforce the contract has used high pressure tactics or deceptive language in the contract and\nwhether there is inequality of bargaining power between the parties.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Molino v. Sagamore, 105 A.D.3d 922, on page 923, not page 922 as the brief says.",
+   "case": "Molino v. Sagamore"
+  },
+  {
+   "key": "nysd.587059.11~It\nis well-settled law in New York, that, when there are sev",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "It\nis well-settled law in New York, that, when there are several proximate or efficient causes of an\ninjury, the injury may be attributable to any one or more of the causes",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Skinner v. Stone, Raskin & Israel, 724 F.2d 264, on page 266, but the words differ: the brief has “attributable” where the opinion has “attributed”.",
+   "case": "Skinner v. Stone, Raskin & Israel"
+  },
+  {
+   "key": "nysd.587059.11~collateral estoppel cannot be applied without first\nconsider",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "collateral estoppel cannot be applied without first\nconsideration the availability of [appellate] review",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Johnson v. Watkins, 101 F.3d 792, on page 795, but the words differ: the brief has “consideration” where the opinion has “considering”.",
+   "case": "Johnson v. Watkins"
+  },
+  {
+   "key": "nysd.587059.22~familiarity with the amount and quality of work\nperformed by",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief's words are right; the difference is a misread letter or number in Redline's scanned copy.",
+   "text": "familiarity with the amount and quality of work\nperformed by [Defendants] would enormously facilitate rapid disposition of [the] dispute, while\na great deal of the record would have to be considered anew and relitigated in a state court\nunfamiliar with the proceedings.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Achtman v. Kirby, McInerney & Squire, LLP, 464 F.3d 328, on page 336, but the words differ: the brief has “familiarity” where the opinion has “iarity”.",
+   "case": "Achtman v. Kirby, McInerney & Squire, LLP"
+  },
+  {
+   "key": "nysd.587059.22~brought the facts underlying the state claim before the cour",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "brought the facts underlying the state claim before the court.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Achtman v. Kirby, McInerney & Squire, LLP, 464 F.3d 328, on page 335, not page 336 as the brief says.",
+   "case": "Achtman v. Kirby, McInerney & Squire, LLP"
+  },
+  {
+   "key": "nysd.604099.15~Even for\nuninjurious and unprofitable invasions of copyright",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "Even for\nuninjurious and unprofitable invasions of copyright the court may, if it deems just, impose a\nliability within statutory limits to sanction and vindicate the statutory policy [of discouraging\nwrongful conduct].",
+   "verdict": "ALTERED",
+   "reason": "The passage is in F. W. Woolworth Co. v. Contemporary Arts, Inc., 344 U.S. 228, on page 233, but the words differ: the word “it” was dropped.",
+   "case": "F. W. Woolworth Co. v. Contemporary Arts, Inc."
+  },
+  {
+   "key": "nysd.604099.15~Willfulness in this context means\nthat the defendant reckles",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief's words are right; the difference is a misread letter or number in Redline's scanned copy.",
+   "text": "Willfulness in this context means\nthat the defendant recklessly disregarded the possibility that its conduct represented\ninfringement. A plaintiff is not required to show that the defendant had knowledge that its\nactions constituted an infringement.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Yurman Design, Inc. v. PAJ, Inc., 262 F.3d 101, on page 112, but the words differ: the brief leaves out “Hamil America, 193 F.3d at 97; see Knitwaves, 71 F.3d at 1010 (“Reckless disregard of the copyright holder’s rights ... suffices to warrant award of the enhanced damages” without an ellipsis; the brief has “constituted” where the opinion has “constitute”.",
+   "case": "Yurman Design, Inc. v. PAJ, Inc."
+  },
+  {
+   "key": "nysd.604099.15~to put infringers ‘on notice that it costs less to obey the ",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "to put infringers ‘on notice that it costs less to obey the copyright laws than to\nviolate them,’ . . . a statutory damage award should significantly exceed the amount of unpaid license fees.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Broadcast Music, Inc. v. R Bar of Manhattan, Inc., 919 F. Supp. 656, on page 660, but the words differ: the word “such” was dropped.",
+   "case": "Broadcast Music, Inc. v. R Bar of Manhattan, Inc."
+  },
+  {
+   "key": "nysd.604099.15~[S]tatutory\ndamages are not meant to be merely compensatory ",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "[S]tatutory\ndamages are not meant to be merely compensatory or restitutionary . . . . The statutory award is\nalso meant ‘to discourage wrongful conduct.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Yurman Design, Inc. v. PAJ, Inc., 262 F.3d 101, on pages 113 to 114, not page 112 as the brief says.",
+   "case": "Yurman Design, Inc. v. PAJ, Inc."
+  },
+  {
+   "key": "nysd.615174.35~knowledge of, or knowledge that could\nlead to, the basic fac",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "knowledge of, or knowledge that could\nlead to, the basic facts of the injury, i.e. knowledge of the injury’s existence and knowledge of its\ncause or the person or entity that inflicted it.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Kronisch v. United States, 150 F.3d 112, on page 121, but the words differ: the word “of” was dropped.",
+   "case": "Kronisch v. United States"
+  },
+  {
+   "key": "nysd.615174.49~acts or omissions of law enforcement officers occurring afte",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "acts or omissions of law enforcement officers occurring after",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Limone v. United States, 336 F. Supp. 2d 18, on page 33, but the words differ: the brief leaves out “on or” without an ellipsis.",
+   "case": "Limone v. United States"
+  },
+  {
+   "key": "nysd.615174.49~The presumption is\nrebuttable, and may be overcome by eviden",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief marked the change itself with brackets, dots or \"citation omitted\", so nothing was hidden.",
+   "text": "The presumption is\nrebuttable, and may be overcome by evidence establishing that the police witnesses ‘have not made\na complete and full statement of facts[,] have misrepresented or falsified evidence[,] or [have]\notherwise acted in bad faith.’",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Boyd v. City of New York, 336 F.3d 72, on page 76, but the words differ: the brief leaves out “that they” without an ellipsis.",
+   "case": "Boyd v. City of New York"
+  },
+  {
+   "key": "wawd.270510.43~allege no specific facts suggesting that the defendant has e",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "allege no specific facts suggesting that the defendant has engaged",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Segal Co. (Eastern States), Inc. v. Amazon.Com, 280 F. Supp. 2d 1229, on page 1234, but the words differ: the opinion does not have “the”.",
+   "case": "Segal Co. (Eastern States), Inc. v. Amazon.Com"
+  },
+  {
+   "key": "wawd.270510.43~[A]lthough a claim may be stated\nunder the CLRA in terms con",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "[A]lthough a claim may be stated\nunder the CLRA in terms constituting fraudulent omissions, to be actionable the omission must be\ncontrary to a representation actually made by the defendant, or an omission of a fact the defendant\nwas obliged to disclose.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Hoey v. Sony Electronics Inc., 515 F. Supp. 2d 1099, on page 1103, not page 1106 as the brief says.",
+   "case": "Hoey v. Sony Electronics Inc."
+  },
+  {
+   "key": "wawd.270510.43~so general that the statement could be made regarding any de",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "so general that the statement could be made regarding any design defect in any product.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Hoey v. Sony Electronics Inc., 515 F. Supp. 2d 1099, on page 1106, but the words differ: the word “same” was dropped; the word “of” was dropped.",
+   "case": "Hoey v. Sony Electronics Inc."
+  },
+  {
+   "key": "wawd.270510.43~Federal courts have consistently held that individual consum",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "Federal courts have consistently held that individual consumers lack standing under Section 43(a)\nbecause they are not within the class of persons that the Lanham Act was designed to protect, i.e.\npersons engaged in commerce.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Adams v. Antonelli Coll., 304 F. Supp. 3d 656, on page 662, but the words differ: the opinion does not have “that”.",
+   "case": "Adams v. Antonelli Coll."
+  },
+  {
+   "key": "wawd.270510.43~pass[es] without objection in the trade under the contract d",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief marked the change itself with brackets, dots or \"citation omitted\", so nothing was hidden.",
+   "text": "pass[es] without objection in the trade under the contract description . . . and [is] fit for the\nordinary purposes for which such goods are used.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Tallmadge v. Aurora Chrysler Plymouth, Inc., 25 Wash. App. 90, on page 94, but the words differ: the brief has “and” where the opinion has “are”.",
+   "case": "Tallmadge v. Aurora Chrysler Plymouth, Inc."
+  },
+  {
+   "key": "wawd.270510.43~[D]eceptive conduct [under UTPCPL] does not require proof of",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "[D]eceptive conduct [under UTPCPL] does not require proof of the\nelements of common law fraud, but that knowledge of the falsity of one’s statements or the\nmisleading quality of one’s conduct is still required",
+   "verdict": "MATCHES",
+   "reason": "These words are in Belmont v. MB Investment Partners, Inc., 708 F.3d 470, on page 498, not page 499 as the brief says.",
+   "case": "Belmont v. MB Investment Partners, Inc."
+  },
+  {
+   "key": "wawd.270510.43~when confronted with a still-open question of Ohio law,\n[the",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "when confronted with a still-open question of Ohio law,\n[the Court] would apply Ohio law as it believes the highest court would if presented with the\nissue.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in McKinney v. Bayer Corp., 744 F. Supp. 2d 733, on page 752, but the words differ: the brief leaves out “in Ohio” without an ellipsis.",
+   "case": "McKinney v. Bayer Corp."
+  },
+  {
+   "key": "wawd.274626.24~To determine when a claim accrues, the federal court thus fo",
+   "kind": "quotation",
+   "right": true,
+   "why": "The words are not in the opinion the brief cites for them.",
+   "text": "To determine when a claim accrues, the federal court thus focuses on the time period in\nwhich the complained of acts occurred, not on the time period in which the consequences of the\nacts became most painful",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Abramson v. University of Hawaii, 594 F.2d 202. Read the opinion before relying on them.",
+   "case": "Abramson v. University of Hawaii"
+  },
+  {
+   "key": "wawd.274626.24~consider certain materials\n— documents attached to the compl",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "consider certain materials\n— documents attached to the complaint, documents incorporated by reference in the complaint,\nor matters of judicial notice — without converting the motion to dismiss into a motion for\nsummary judgment.  Certain written instruments attached to pleadings may be considered part of\nthe pleading. See Fed.R.Civ.P. 10(c).  Even if a document is not attached to a complaint, it may\nbe incorporated by reference into a complaint if the plaintiff refers extensively to the document\nor the document forms the basis of the plaintiff's claim.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Ritchie, 342 F.3d 903, on page 908, but the words differ: the brief leaves out “See Van Buskirk v. CNN, 284 F.3d 977, 980(9th Cir.2002); Barron v. Reich, 13 F.3d 1370, 1377 (9th Cir.1994); 2 James Wm. Moore et al., Moore’s Federal Practice § 12.34[2] (3d ed.1999). The government contends that the declaration and exhibits attached to its opposition could be considered under either the doctrine of incorporation by reference or the doctrine of judicial notice” without an ellipsis.",
+   "case": "United States v. Ritchie"
+  },
+  {
+   "key": "wawd.284622.39~When the nonmoving party relies on its own affidavits to opp",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "When the nonmoving party relies on its own affidavits to oppose summary\njudgment, it cannot rely on conclusory allegations unsupported by factual data to create an\nissue of material fact.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Hansen v. United States, 7 F.3d 137, on page 138, but the words differ: the word “only” was dropped.",
+   "case": "Hansen v. United States"
+  },
+  {
+   "key": "wawd.284699.18~So long as there are ‘plausible arguments that a practice\nen",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "So long as there are ‘plausible arguments that a practice\nenhances overall efficiency and makes markets more competitive,’ application of the per se rule\nis not appropriate.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Pennsylvania Avenue Funds v. Borey, 569 F. Supp. 2d 1126, on page 1133, not page 1132 as the brief says.",
+   "case": "Pennsylvania Avenue Funds v. Borey"
+  },
+  {
+   "key": "wawd.284699.19~whether . . . by formal agreement or otherwise.",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "whether . . . by formal agreement or otherwise.",
+   "verdict": "MATCHES",
+   "reason": "These words are in California ex rel. Harris v. Safeway, Inc., 651 F.3d 1118, on page 1132, not page 1133 as the brief says.",
+   "case": "California ex rel. Harris v. Safeway, Inc."
+  },
+  {
+   "key": "wawd.284699.19~activities\ntook place in any particular industry[.]",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "activities\ntook place in any particular industry[.]",
+   "verdict": "MATCHES",
+   "reason": "These words are in United States v. Joyce, 895 F.3d 673, on page 679, not page 678 as the brief says.",
+   "case": "United States v. Joyce"
+  },
+  {
+   "key": "wawd.284699.59~a plaintiff injured by dealing with a non-defendant by virtu",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "a plaintiff injured by dealing with a non-defendant by virtue of a\ndefendant’s raising of prices in the market as a whole.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Sonterra Capital Master Fund v. Barclays Bank Plc, 366 F. Supp. 3d 516, on page 545, not page 533 as the brief says.",
+   "case": "Sonterra Capital Master Fund v. Barclays Bank Plc"
+  },
+  {
+   "key": "wawd.284699.59~predict with confidence that\nthe restraint would be invalida",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "predict with confidence that\nthe restraint would be invalidated in all or almost all instances under the rule of reason.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Leegin Creative Leather Products, Inc. v. PSKS, Inc., 551 U.S. 877, on pages 886 to 887, but the words differ: the brief has “the restraint” where the opinion has “it”.",
+   "case": "Leegin Creative Leather Products, Inc. v. PSKS, Inc."
+  },
+  {
+   "key": "wawd.287491.59~on the basis of sex.",
+   "kind": "page",
+   "right": false,
+   "why": "The brief is quoting other words there (another court, the statute, or the other side), not this opinion.",
+   "text": "on the basis of sex.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Bostock v. Clayton Cnty., 140 S. Ct. 1731, on page 1738, not page 1747 as the brief says.",
+   "case": "Bostock v. Clayton Cnty."
+  },
+  {
+   "key": "wawd.287491.59~a reasoned explanation is needed for disregarding\nfacts and ",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "a reasoned explanation is needed for disregarding\nfacts and circumstances that underlay or were engendered by the prior policy,",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Organized Village of Kake v. United States Department of Agriculture, 795 F.3d 956, on page 966, but the words differ: the opinion does not have “is needed”.",
+   "case": "Organized Village of Kake v. United States Department of Agriculture"
+  },
+  {
+   "key": "wawd.287491.59~[u]nexplained inconsistency in agency policy is ‘a reason fo",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "[u]nexplained inconsistency in agency policy is ‘a reason for holding an interpretation to be an\narbitrary and capricious change.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Organized Village of Kake v. United States Department of Agriculture, 795 F.3d 956, on page 966, but the words differ: the brief has “in” where the opinion has “between”; the brief has “policy” where the opinion has “actions”.",
+   "case": "Organized Village of Kake v. United States Department of Agriculture"
+  },
+  {
+   "key": "wawd.294266.27~a\ncomplaint must contain sufficient factual matter, accepted",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "a\ncomplaint must contain sufficient factual matter, accepted as true, ‘to state a claim to relief\nthat is plausible on its face.’",
+   "verdict": "MATCHES",
+   "reason": "These words are in Ashcroft v. Iqbal, 556 U.S. 662, on page 678, not page 672 as the brief says.",
+   "case": "Ashcroft v. Iqbal"
+  },
+  {
+   "key": "wawd.294266.27~connection to his\nbankruptcy proceeding.",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief is quoting other words there (another court, the statute, or the other side), not this opinion.",
+   "text": "connection to his\nbankruptcy proceeding.",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of B-Real, LLC v. Chaussee (In re Chaussee), 399 B.R. 225. Read the opinion before relying on them.",
+   "case": "B-Real, LLC v. Chaussee (In re Chaussee)"
+  },
+  {
+   "key": "wawd.294266.27~a confirmed plan acts more or less like a court-approved con",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "a confirmed plan acts more or less like a court-approved contract or\nconsent decree that binds both the debtor and all creditors",
+   "verdict": "ALTERED",
+   "reason": "The passage is in In re Harvey, 213 F.3d 318, on page 321, but the words differ: the word “the” was dropped.",
+   "case": "In re Harvey"
+  },
+  {
+   "key": "wawd.294266.27~so outrageous in character, and so extreme in degree, as to ",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief's words are right; the difference is a misread letter or number in Redline's scanned copy.",
+   "text": "so outrageous in character, and so extreme in degree, as to go\nbeyond all possible bounds of decency, and to be regarded as atrocious, and utterly intolerable in\na civilized community.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Grimsby v. Samson, 85 Wash. 2d 52, on page 59, but the words differ: the brief has “all” where the opinion has “dll”.",
+   "case": "Grimsby v. Samson"
+  },
+  {
+   "key": "wawd.294637.28~the court does not give deference to the claim administrator",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "the court does not give deference to the claim administrator’s decision, but rather\ndetermines in the first instance if the claimant has adequately established that he or she is\ndisabled under the terms of the LTD Plan.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Muniz v. Amec Construction Management, Inc., 623 F.3d 1290, on pages 1295 to 1296, but the words differ: the opinion does not have “LTD”.",
+   "case": "Muniz v. Amec Construction Management, Inc."
+  },
+  {
+   "key": "wawd.294637.29~the nonmoving party cannot rely on\nthe pleadings, but must i",
+   "kind": "quotation",
+   "right": true,
+   "why": "The words are not in the opinion the brief cites for them.",
+   "text": "the nonmoving party cannot rely on\nthe pleadings, but must instead come forth with evidence showing that there is a genuine\nissue for trial.",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Celotex Corp. v. Catrett, 477 U.S. 317. Read the opinion before relying on them.",
+   "case": "Celotex Corp. v. Catrett"
+  },
+  {
+   "key": "wawd.294637.29~an employee\nwho cannot sit for more than four hours in an ei",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "an employee\nwho cannot sit for more than four hours in an eight-hour workday cannot\nperform ‘sedentary’ work that requires ‘sitting most of the time.’",
+   "verdict": "MATCHES",
+   "reason": "These words are in Armani v. Northwestern Mutual Life Insurance Co., 840 F.3d 1157, on page 1161, not page 1163 as the brief says.",
+   "case": "Armani v. Northwestern Mutual Life Insurance Co."
+  },
+  {
+   "key": "wawd.294637.33~treating\nphysician’s opinion as insufficient based on [an] a",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "treating\nphysician’s opinion as insufficient based on [an] absence of supporting\nmedical evidence,",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Farhat v. Hartford Life & Accident Insurance, 439 F. Supp. 2d 957, on page 973, but the words differ: the brief has “treating physicians” where the opinion has “December 2004”.",
+   "case": "Farhat v. Hartford Life & Accident Insurance"
+  },
+  {
+   "key": "wawd.294637.33~an employee who cannot sit for more than\nfour hours in an ei",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "an employee who cannot sit for more than\nfour hours in an eight-hour workday cannot perform ‘sedentary’ work that requires ‘sitting\nmost of the time.’",
+   "verdict": "MATCHES",
+   "reason": "These words are in Armani v. Northwestern Mutual Life Insurance Co., 840 F.3d 1157, on page 1161, not page 1163 as the brief says.",
+   "case": "Armani v. Northwestern Mutual Life Insurance Co."
+  },
+  {
+   "key": "wawd.294637.33~[W]hat C.F.R. § 2560.503-1(g)] calls for is a meaningful dia",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief marked the change itself with brackets, dots or \"citation omitted\", so nothing was hidden.",
+   "text": "[W]hat C.F.R. § 2560.503-1(g)] calls for is a meaningful dialogue\nbetween ERISA plan administrators and their beneficiaries.... [I]f the plan\nadministrators believe that more information is needed to make a reasoned\ndecision, they must ask for it.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Booton v. Lockheed Medical Benefit Plan, 110 F.3d 1461, on page 1463, but the words differ: the brief has “[W]hat” where the opinion has “29”; the brief has “g” where the opinion has “f). In simple English, what this regulation”.",
+   "case": "Booton v. Lockheed Medical Benefit Plan"
+  },
+  {
+   "key": "wawd.294637.33~the actual employment prospects are to be\nconsidered in dete",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "the actual employment prospects are to be\nconsidered in determining the duties of an insurer under a disability\npolicy.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Moore v. American United Life Insurance, 150 Cal. App. 3d 610, on page 630, but the words differ: the brief leaves out “of the insured” without an ellipsis.",
+   "case": "Moore v. American United Life Insurance"
+  },
+  {
+   "key": "wawd.294637.33~Such an approach would\nforce patients with serious health ri",
+   "kind": "page",
+   "right": true,
+   "why": "The words are on another page than the one the brief cites.",
+   "text": "Such an approach would\nforce patients with serious health risks to cripple themselves, or even risk\ndeath, in order to be considered disabled …. The law is not so harsh.",
+   "verdict": "MATCHES",
+   "reason": "These words are in Pompe v. Continental Casualty Co., 119 F. Supp. 2d 1004, on page 1011, not page 1010 as the brief says.",
+   "case": "Pompe v. Continental Casualty Co."
+  },
+  {
+   "key": "wawd.334859.45~formulaic recitation[s] of the legal elements of a cause of ",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "formulaic recitation[s] of the legal elements of a cause of action,",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Chavez v. United States, 683 F.3d 1102, on page 1108, not page 1008 as the brief says, and the words differ: the opinion does not have “legal”.",
+   "case": "Chavez v. United States"
+  },
+  {
+   "key": "wawd.334859.45~allegations that are merely\nconclusory, unwarranted deductio",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief's words are right; the difference is a misread letter or number in Redline's scanned copy.",
+   "text": "allegations that are merely\nconclusory, unwarranted deductions of fact, or unreasonable inferences,",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Sprewell v. Golden State Warriors, 266 F.3d 979, on page 988, but the words differ: the brief has “conclusory” where the opinion has “conelusory”.",
+   "case": "Sprewell v. Golden State Warriors"
+  },
+  {
+   "key": "wawd.334859.45~A claim has facial\nplausibility when the pleaded factual con",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "A claim has facial\nplausibility when the pleaded factual content allows the court to draw the reasonable\ninference that the defendant is liable for the misconduct alleged.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Ashcroft v. Iqbal, 556 U.S. 662, on page 678, but the words differ: the brief has “pleaded” where the opinion has “plaintiff pleads”; the word “that” was dropped.",
+   "case": "Ashcroft v. Iqbal"
+  },
+  {
+   "key": "wawd.334859.45~If a complaint is accompanied by attached documents, . . . [",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "If a complaint is accompanied by attached documents, . . . [t]hese documents are\npart of the complaint and may be considered in determining whether the plaintiff can\nprove any sest of facts in support of the claim.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Durning v. First Boston Corp., 815 F.2d 1265, on page 1267, but the words differ: the brief has “sest” where the opinion has “set”.",
+   "case": "Durning v. First Boston Corp."
+  },
+  {
+   "key": "wawd.334859.45~Even if a document is not physically attached to a\ncomplaint",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "Even if a document is not physically attached to a\ncomplaint, it may be incorporated by reference into a complaint if the plaintiff refers\nextensively to the document or the document forms the basis of the plaintiff’s claim.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in United States v. Ritchie, 342 F.3d 903, on page 908, but the words differ: the opinion does not have “physically”.",
+   "case": "United States v. Ritchie"
+  },
+  {
+   "key": "wawd.334859.45~accept as\ntrue allegations that are merely conclusory, unwar",
+   "kind": "quotation",
+   "right": false,
+   "why": "The brief's words are right; the difference is a misread letter or number in Redline's scanned copy.",
+   "text": "accept as\ntrue allegations that are merely conclusory, unwarranted deductions of fact, or unreasonable\ninferences",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Sprewell v. Golden State Warriors, 266 F.3d 979, on page 988, but the words differ: the brief has “conclusory” where the opinion has “conelusory”.",
+   "case": "Sprewell v. Golden State Warriors"
+  },
+  {
+   "key": "wawd.334859.59~A\ncomplaint may fail to show a right to relief either by lac",
+   "kind": "quotation",
+   "right": false,
+   "why": "The filing's page layout put a footnote or footer in the middle of the sentence; the words themselves are in the opinion.",
+   "text": "A\ncomplaint may fail to show a right to relief either by lacking a cognizable legal theory or\nthe buyout price at 75% of the original purchase price (excluding taxes, delivery, and installation\nfees).  (Contract § 20.)\nby lacking sufficient facts alleged under a cognizable legal theory.",
+   "verdict": "NOT_FOUND",
+   "reason": "These words are not in Redline's copy of Woods v. U.S. Bank N.A., 831 F.3d 1159. Read the opinion before relying on them.",
+   "case": "Woods v. U.S. Bank N.A."
+  },
+  {
+   "key": "wawd.338063.21~The district court abuses its discretion in issuing\nan overb",
+   "kind": "quotation",
+   "right": true,
+   "why": "The quotation differs from the opinion in at least one unmarked word.",
+   "text": "The district court abuses its discretion in issuing\nan overbroad injunction.",
+   "verdict": "ALTERED",
+   "reason": "The passage is in Stormans, Inc. v. Selecky, 586 F.3d 1109, on page 1142, not page 1140 as the brief says, and the words differ: the brief has “abuses” where the opinion has “abused”; the brief has “issuing” where the opinion has “applying an erroneous legal standard of review, failing to properly consider the balance of hardships and the public interest, and entering”.",
+   "case": "Stormans, Inc. v. Selecky"
+  }
+ ]
+}

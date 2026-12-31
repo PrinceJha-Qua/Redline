@@ -63,18 +63,32 @@ def run(name):
 
 
 def filings():
-    r = read("filings")
+    r, before = read("filings-2") or read("filings"), read("filings")
     if not r:
         return None
     f, right = r["flags"], r["right"]
-    n = {k: (c.get("right", 0), c.get("right", 0) + c.get("wrong", 0)) for k, c in f.items()}
+    n = {k: (f.get(k, {}).get("right", 0), sum(f.get(k, {}).values())) for k in ("citation", "page", "quotation")}
+    then = "" if r is before or not before or r["engine"] == before["engine"] else (
+        f" These are filings no fix had seen. On an earlier draw of {before['filings']}, before the fixes, {before['right']['k']} of {before['right']['n']} flags were right.")
     return {"headline": f"On real filings, {right['k']} of {right['n']} flags were right.",
             "text": f"We drew {r['filings']} briefs and motions at random from {r['cases']} federal cases, ran Redline on them, and read every flag against the filing and the opinion. "
-                    f"They hold {r['citations']:,} citations. When we could not be sure, we counted the flag as Redline's mistake. This was measured before the latest fixes, which were tried on these filings.",
-            "rows": [[f"{n['citation'][0]} of {n['citation'][1]}", "flags on a citation were right. Lawyers had filed the wrong volume, page or series, and the case is somewhere else."],
+                    f"They hold {r['citations']:,} citations. When we could not be sure, we counted the flag as Redline's mistake.{then}",
+            "rows": [[f"{n['citation'][0]} of {n['citation'][1]}", "flags on a citation were right. The volume, page or series is wrong, and the case is somewhere else."],
                      [f"{n['page'][0]} of {n['page'][1]}", "flags on a page number were right. The quoted words are on another page of the opinion."],
-                     [f"{n['quotation'][0]} of {n['quotation'][1]}", "flags on a quotation were right: a word dropped, added or changed. The rest are Redline's weak spot. It reads line numbers and footnote numbers as words, and trips over citations left out of a quotation."],
+                     [f"{n['quotation'][0]} of {n['quotation'][1]}", "flags on a quotation were right: a word dropped, added or changed. About half of the others come from misread letters in our scanned opinions."],
                      [f"{r['filings'] - r['filings_with_a_wrong_flag']} of {r['filings']}", "filings came back with no wrong flag at all."]]}
+
+
+def styles():
+    r = read("styles")
+    if not r:
+        return None
+    rows = []
+    for key, name, example in (("bluebook", "Bluebook", "Kale v. Obuchowski, 985 F.2d 360 (7th Cir. 1993)"), ("california", "California", "Kale v. Obuchowski (7th Cir. 1993) 985 F.2d 360"),
+                               ("new_york", "New York", "Kale v Obuchowski, 985 F2d 360 [7th Cir 1993]")):
+        f = r["styles"][key]["fakes"]
+        rows.append([name, f["n"], f["proved"]["k"], f["sent_for_checking"]["k"], f["passed_as_real"]["k"] + f["not_noticed"]["k"], f["repaired"]["k"], 0, example])
+    return {"engine": r["engine"], "rows": rows, "real": {k: [v["by_kind"]["real"]["n"], v["by_kind"]["real"]["proved"]["k"]] for k, v in r["styles"].items()}}
 
 
 def modern():
@@ -101,7 +115,7 @@ def main():
         m = quotes["page_moved"]
         quotes["note"] = (f"The quotations that did not match were not read one by one here. Some are real misquotes, some are changes the court marked, and some are scanning faults. "
                           f"Of the moved page numbers, {m['ON_PAGE'] / sum(m.values()):.1%} were wrongly accepted, and the rest of the misses were left unchecked, with the reason given.")
-    out = {"runs": [r for r in map(run, ("first-run", "second-run", "third-run", "fourth-run", "fifth-run")) if r], "quotes": quotes, "overruled": over, "filings": filings(), "modern": modern(), "slips": slips(),
+    out = {"runs": [r for r in map(run, ("first-run", "second-run", "third-run", "fourth-run", "fifth-run")) if r], "quotes": quotes, "overruled": over, "filings": filings(), "modern": modern(), "styles": styles(), "slips": slips(),
            "examples": [[NAMES[k], r["rows"]] for k, r in pool.results("examples")]}
     path = pool.ROOT / "web" / "data" / "benchmark.json"
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
