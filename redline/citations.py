@@ -16,7 +16,7 @@ from eyecite import get_citations
 from eyecite.models import FullCaseCitation, ShortCaseCitation
 
 from .directory import after_number, before_number, not_a_case, past_line_number, plain_name
-from .reporters import phantom_series
+from .reporters import phantom_series, unpunctuated
 
 logging.getLogger("eyecite").setLevel(logging.ERROR)  # "Unknown overlap case" notices on string cites
 
@@ -456,7 +456,10 @@ OTHER_CITE = re.compile(r"(?<=[\w.)]),\s*\d{1,4}\s+[A-Z][A-Za-z.]{1,8}(?:\s?(?:[
 
 
 # "Kale v. Obuchowski (7th Cir. 1993) 985 F.2d 360", "People v. McElroy (1897) 116 Cal. 583": the California style, court and year first
-_YEAR_FIRST = re.compile(r"(?<=[A-Za-z.'’\]])\s?\(((?:[A-Z0-9][^()]{1,40}?\s)?)(1[6-9]\d\d|20\d\d)\),?\s*$")
+_YEAR_FIRST = re.compile(r"(?<=[\w.'’\])])\s?\(((?:[A-Z0-9][^()]{1,40}?\s)?)(1[6-9]\d\d|20\d\d)\),?\s*$")
+_ENDS_IN_CITE = re.compile(r"\d\s+[A-Z][\w.'’ ]{0,24}\s(?:at\s)?\d+(?:[,\-–\s]+\d+)*$")
+# What stands before that, when no name could be read in it: "Graham's Appeal (1872) 82 U.S. 51", "The Grapeshot (1894) 152 U.S. 318"
+_BEFORE_YEAR = re.compile(r"(?:^|[.;:(“\"]\s+|\b(?:[Ss]ee|[Ss]ee also|[Cc]f\.|[Ii]n|[Aa]ccord|[Cc]iting|[Qq]uoting)\s)((?!See\b|In\s(?!re\b|the\b))[A-Z][\w.'’]*(?:\s[^;“”]{1,140})?)$")
 # "In re Cymbalta Litigation (No. II), 138 F. Supp. 3d", "Compton v. Citibank (South Dakota), N.A., 364 S.W.3d": part of the name, not a court and year
 _IN_THE_NAME = re.compile(r"\s\((?![^()]*(?:\d{4}|\bv\.|\bJ\.|curiam|concurring|dissenting|opinion|Cir\.|\b(?:In re|Ex parte|Matter of)\b))(?:[A-Z]|[Nn][Oo]\. ?|\d)[^()]{0,60}\)"
                           r"(?=(?:[.,]?\s(?:N\.\s?A\.|Inc|Ltd|L\.?L\.?C|L\.?P|Co|Corp|Litig|Litigation|Cases?)(?!\w)[^()]{0,16})?,\s*$)")
@@ -611,6 +614,8 @@ def _respell(flat, at, wide):
     """The reporters eyecite would miss, written the way it knows, and where that was done. Places still point into the
     original text."""
     edits = sorted((m.start(), m.end(), right) for pattern, right in _MISTYPED for m in pattern.finditer(flat) if m.group() != right)
+    plain, reporter = unpunctuated()
+    edits = sorted(edits + [(m.start(), m.end(), reporter[m.group()[:-1]] + " ") for m in plain.finditer(flat)])
     if not edits:
         return flat, at, wide, []
     out, places, gaps, last, size, respelled = [], [], {}, 0, 0, []
@@ -728,20 +733,25 @@ def extract(text):
                 end += taken
                 after = flat[end:end + 80]
         first = _YEAR_FIRST.search(flat[max(0, start - 60):start]) if not short else None
+        if first and _ENDS_IN_CITE.search(flat[max(0, start - 100):max(0, start - 60) + first.start()]):
+            first = None  # "Roe v. Wade, 410 U.S. 113 (1973) 93 S. Ct. 705": that year belongs to the citation before
         if first:
             head = max(0, start - 60) + first.start()
             name, docket = _cited_name(flat[:head] + ", ", c, head + 2, broken(start)), ""
+            name = re.sub(r"^.*\d\], ", "", name)  # "[82 L.Ed.2d 530, 104 S.Ct. 3296], Segura v. United States (1984) 468 U.S. 796"
+            unread = _BEFORE_YEAR.search(flat[max(0, head - 160, broken(start)):head]) if not name else None
             if name and not year:
                 court, year = first[1].strip(" ,"), int(first[2])
         else:
-            name, docket = "" if short else named(start), ""
+            name, docket, unread = "" if short else named(start), "", None
         if not short and _DATABASE.search(reporter):  # "Doe v. Roe, No. 19-cv-1234 (ABC), 2020 WL 1234567, at *3 (S.D.N.Y. Jan. 3, 2020)"
             before, docket = before_number(flat[max(0, start - 300):start])
             name = "" if not_a_case(flat[max(0, start - 120):start]) else plain_name(_cited_name(before, None, len(before)) or name)
             place, decided, _ = after_number(after + flat[end + 80:end + 170])
             court, year = (place, decided) if decided else (court, year)
         name = "" if _PAGE_HEADER.search(name) else re.sub(r"(?<=[a-z])- (?=[a-z])", "", name)  # "See- ger", split across lines
-        parties = "" if short else " v. ".join(_DOCKET.sub("", x) for x in (c.metadata.plaintiff, c.metadata.defendant) if x)
+        # In "Smith v. Jones (N.Y. App. Div. 1961) 12 A.D.2d 762" eyecite takes the court for a party
+        parties = "" if short or first and name else " v. ".join(_DOCKET.sub("", x) for x in (c.metadata.plaintiff, c.metadata.defendant) if x)
         found.append({
             "text": matched,
             "span": [start, end],
@@ -755,7 +765,7 @@ def extract(text):
             "court": court,
             "name": name,
             **({"also": m[1]} if name and not short and (m := _ALSO_CALLED.search(flat[max(0, start - 200):start])) else {}),
-            **({"caption": m[1]} if not name and not short and (m := _SHIP.search(flat[max(0, start - 90):start])) else {}),
+            **({"caption": m[1]} if not name and not short and (m := unread or _SHIP.search(flat[max(0, start - 90):start])) else {}),
             "docket": docket,
             "short_name": _short_name(flat, start),
             "short": short,

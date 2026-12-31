@@ -83,9 +83,12 @@ MUTATIONS = [
     ("words of the opinion on appeal are held against the first opinion", "redline/quotes.py",
      "if size >= MIN_WORDS and not close and event.get(\"later\") is not None:", "if False:"),
     ("words that other courts quote from the case are called missing", "redline/quotes.py",
-     'if many := _quoted_by(shelf.quoted(case["id"]), quote):\n        return {**unchecked("quoted_by_courts"', 'if many := 0:\n        return {**unchecked("quoted_by_courts"'),
+     'if many := _quoted_by(_elsewhere(shelf, case), quote):\n        return {**unchecked("quoted_by_courts"', 'if many := 0:\n        return {**unchecked("quoted_by_courts"'),
     ("a footnote in the middle of a quotation is held against the brief", "redline/quotes.py",
      "if opinion and not close and (apart := _broken_up(quote, opinion[\"words\"])):", "if apart := None:"),
+    ("a name misprinted on both sides is called fabricated", "redline/verify.py",
+     "or _near(a, b) for i, (a, b) in enumerate(zip(ours, real))):", "for i, (a, b) in enumerate(zip(ours, real))):"),
+    ("in the California style, the court is taken for a party", "redline/citations.py", "if short or first and name else", "if short else"),
 ]
 
 

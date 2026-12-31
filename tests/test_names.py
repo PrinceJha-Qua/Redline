@@ -128,3 +128,39 @@ def test_an_invented_caption_is_a_fake():
 def test_agriculture_decisions_are_not_new_york_cases():
     cite = extract("In re Sol Salins, Inc., 37 A.D. 1699 (1978)")[-1]
     assert verify._doubt(None, cite, {"problem": "series_not_in_print"})[1] == "other_reporter"
+
+
+@pytest.mark.parametrize("text", [
+    "Hass v. Hinkle, 216 U. S. 462 (1910)", "United States v. Merx, 376 U.S. 192 (1964)", "as if the gift had been absolute. Stone, J., 278 U. S. 346"])
+def test_a_misprint_or_a_judge_is_no_fake(text):
+    assert one(text)["verdict"] == "UNVERIFIABLE"
+
+
+@pytest.mark.parametrize("text", [
+    "United States v. [Billy] Young, 470 U.S. 1 (1985)", "at the time of the Court's September 6, 2012 Order, Coleman v. Thompson, 501 U.S. 722 (1991)"])
+def test_words_around_and_inside_a_name(text):
+    assert one(text)["verdict"] == "VERIFIED"
+
+
+@pytest.mark.parametrize("text, reporter, name", [
+    ("Dorsey v State, 61 Ga App 278 [Ga Ct App 1939]", "Ga. App.", "Dorsey v State"), ("Dorsey v State, 57 So 3d 1246 [Miss 2011]", "So. 3d", "Dorsey v State"),
+    ("Dorsey v State, 5 F Appx 278 [2d Cir 2014]", "F. App'x", "Dorsey v State"), ("Dorsey v State, 5 Cal App 4th 278", "Cal. App. 4th", "Dorsey v State")])
+def test_reporters_without_periods(text, reporter, name):
+    from redline.citations import extract
+    found = extract(f"See {text}.")
+    assert [(c["reporter"], c["name"]) for c in found] == [(reporter, name)]
+    assert found[0]["text"] in text  # as the brief writes it
+
+
+def test_prose_is_no_reporter_without_periods():
+    from redline.citations import extract
+    assert extract("We paid 12 Ga workers 40 dollars, and So 3 of 5 Cal State students left.") == []
+
+
+def test_the_court_of_a_california_citation_is_no_party():
+    # "N.Y. App. Div." used to be read as a party, which every "In re City of New York" agreed with
+    from redline.citations import extract
+    assert extract("See Quintrell v. Yablonski Mfg. Co. (N.Y. App. Div. 1961) 12 A.D.2d 762.")[0]["parties"] == ""
+    assert one("The Grapeshot (1894) 152 U.S. 318")["verdict"] == "UNVERIFIABLE"
+    assert one("Knox v. Service Employees International Union, Local 1000 (1887) 123 U.S. 335")["verdict"] != "VERIFIED"
+    assert one("Knox v. Service Employees International Union, Local 1000 (2012) 567 U.S. 298")["verdict"] == "VERIFIED"
