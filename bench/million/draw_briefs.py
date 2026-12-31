@@ -8,6 +8,7 @@ law (decided by the fixed rule in `is_brief`, which never looks at what Redline 
     python bench/million/draw_briefs.py     # -> data/scratch/million/briefs/*.pdf
 """
 import concurrent.futures
+import os
 import random
 import re
 import sys
@@ -20,11 +21,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import pool  # noqa: E402
 
-SEED, CASES, DOCS, PER_CASE = 20261229, 900, 12, 4
+SEED, CASES, DOCS, PER_CASE = int(os.getenv("BRIEFS_SEED", "20261229")), 900, 12, 4  # another seed draws fresh filings
 COURTS = {"cand": (350000, 440000), "nysd": (480000, 630000), "txsd": (1400000, 1950000), "ilnd": (340000, 470000),
           "flsd": (550000, 680000), "dcd": (200000, 285000), "mad": (200000, 280000), "cod": (180000, 240000),
           "wawd": (270000, 340000), "njd": (400000, 560000)}
-OUT = pool.SCRATCH / "briefs"
+OUT = pool.SCRATCH / ("briefs" if SEED == 20261229 else f"briefs-{SEED}")
+OLD = pool.SCRATCH / "briefs" if SEED != 20261229 else None  # cases of the first draw are left out
 FILING = re.compile(r"memorandum (?:of|in)|brief in|motion (?:to|for)|opposition to|reply (?:in|to|brief|memorandum)|response (?:to|in)", re.I)
 BY_THE_COURT = re.compile(r"so ordered|it is (?:hereby )?ordered|report and recommendation|united states (?:district|magistrate) judge\s*$|opinion and order|memorandum opinion|"
                           r"order (?:granting|denying)", re.I | re.M)
@@ -64,7 +66,7 @@ def get(where, method="GET"):
             why = e
         except Exception as e:
             why = e
-        time.sleep(2 ** attempt)
+        time.sleep(60 * (attempt + 1) if getattr(why, "code", 0) == 429 else 2 ** attempt)  # 429: we were asked to slow down
     raise RuntimeError(f"the archive did not answer for {where}: {why!r}")
 
 
@@ -81,7 +83,10 @@ def main():
         court = rng.choice(sorted(COURTS))
         tries.append((court, rng.randint(*COURTS[court])))
     docs = {t: rng.sample(range(5, 61), DOCS) for t in dict.fromkeys(tries)}
-    with concurrent.futures.ThreadPoolExecutor(3) as p:
+    if OLD:
+        seen = {tuple(f.stem.split(".")[:2]) for f in OLD.glob("*.pdf")}
+        docs = {t: d for t, d in docs.items() if (t[0], str(t[1])) not in seen}
+    with concurrent.futures.ThreadPoolExecutor(int(os.getenv("BRIEFS_THREADS", "3"))) as p:
         found = [t for t, ok in zip(docs, p.map(lambda t: has(url(*t, 1)), docs)) if ok][:CASES]
         print(f"{len(docs)} case numbers drawn, {len(found)} in the archive", flush=True)
         want = [(*t, d) for t in found for d in docs[t]]

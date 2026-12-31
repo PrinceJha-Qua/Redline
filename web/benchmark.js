@@ -119,7 +119,7 @@
         ["Real citations sent for checking", (r) => pct(r.proving.sent_for_checking, r.proving.n)],
         ["Fakes proved", (r) => pct(r.fakes[1], r.fakes[0])], ["Fakes sent for checking", (r) => pct(r.fakes[2], r.fakes[0])], ["Fakes passed as real", (r) => pct(r.fakes[3], r.fakes[0], 2)],
         ["Real citations wrongly called fake", (r) => `${oneIn(r.errors.k, r.errors.n)}<small>${num(r.errors.k)} of ${num(r.errors.n)}</small>`]];
-      $("runs-t").innerHTML = `<thead><tr><th></th>${d.runs.map((_, i) => `<th>${["First", "Second", "Third"][i]} run<small>${["before any fix", "after the first fixes", "after the second fixes"][i]}</small></th>`).join("")}</tr></thead><tbody>` +
+      $("runs-t").innerHTML = `<thead><tr><th></th>${d.runs.map((_, i) => `<th>${["First", "Second", "Third", "Fourth"][i]} run<small>${["before any fix", "after the first fixes", "after the second fixes", "after the third fixes"][i]}</small></th>`).join("")}</tr></thead><tbody>` +
         rows.map(([l, g]) => `<tr><th scope="row">${l}</th>${d.runs.map((r) => `<td>${g(r)}</td>`).join("")}</tr>`).join("") + "</tbody>";
     } else $("runs").hidden = true;
 
@@ -136,8 +136,8 @@
     const o = d.overruled;
     if (o) {
       const a = o["U.S. Reports"].outright, b = o["everything else"].outright;
-      $("over-h").textContent = `Overruled cases were Redline’s weakest answer.`;
-      $("over-p").textContent = `We searched the same opinions for cases that courts themselves describe as overruled or abrogated, then asked Redline about each. At the time its list came from one official table, which covers Supreme Court decisions only and leaves some of those out. It has since learned to read overrulings from the courts’ own opinions, and that has not been tested here on a fresh sample yet. No warning does not mean the case is still good law.`;
+      $("over-h").textContent = `Overruled cases: it knows ${num(a.says_overruled.k)} of ${num(a.cases)} from the Supreme Court, and ${pct(b.says_overruled.k, b.cases, 0)} from everyone else.`;
+      $("over-p").textContent = `We searched court opinions since 2020 for cases they describe as overruled or abrogated, then asked Redline about each. It reads overrulings from the courts’ own words in opinions up to 2018, so it misses many that were overruled since.`;
       $("over-b").innerHTML = head("knows", "misses") + [["Supreme Court cases", a], ["Cases of every other court", b]].map(([l, r]) =>
         bar(l, [["g", r.says_overruled.k, "reported as overruled"], ["v", r.cases - r.says_overruled.k, "not reported"]], r.cases, [pct(r.says_overruled.k, r.cases, 0), pct(r.cases - r.says_overruled.k, r.cases, 0)], `${num(r.cases)} cases`)).join("");
       $("over-n").textContent = o.note || "";

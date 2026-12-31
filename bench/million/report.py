@@ -139,7 +139,9 @@ def track2(name):
             continue
         slug, kind, _ = job.split("~")
         audited += res.get("audited", 0)
-        for _t, v, why, _r, warned in res["rows"]:
+        for _t, v, why, _r, warned, *slip in res["rows"]:
+            if slip and slip[0]:  # since the fifth run: "a real case, mistyped", with the right citation (1) or a wrong one (-1)
+                v, why = ("C" if slip[0] == 1 else "W"), "mistyped"
             for c in (kinds[kind], cells[f"{slug} {kind}"]) + ((reps[slug],) if kind in planted.FAKES else ()):
                 c[v] += 1
                 c["n"] += 1
@@ -148,7 +150,8 @@ def track2(name):
                 whys[why] += 1
 
     def row(c):
-        return {"n": c["n"], "proved": rate(c["F"], c["n"]), "sent_for_checking": rate(c["U"], c["n"]), "passed_as_real": rate(c["V"] + c["N"], c["n"])}
+        return {"n": c["n"], "proved": rate(c["F"], c["n"]), "sent_for_checking": rate(c["U"], c["n"]), "passed_as_real": rate(c["V"] + c["N"], c["n"]),
+                **({"corrected": rate(c["C"], c["n"]), "wrongly_corrected": rate(c["W"], c["n"])} if c["C"] + c["W"] else {})}
     fakes = [kinds[k] for k in planted.FAKES if kinds[k]["n"]]
     total = sum(fakes, collections.Counter())
     cell = [cells[k] for k in cells if k.split()[1] in planted.FAKES]

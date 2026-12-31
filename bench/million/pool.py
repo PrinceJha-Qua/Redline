@@ -1,4 +1,6 @@
-"""One copy of the store, shared by every worker.
+"""Many workers, one job each at a time. With the SQLite lookup file, the default, each worker opens the file itself.
+
+The rest of this page is about the graph store (BENCH_STORE=data/packs/redline-us-all-hybrid): one copy, shared by every worker.
 
 The all-cases store takes about 6 GB of memory, so a machine that could hold two copies can only run two checks at
 once. Here one process opens the store and answers queries; the workers run Redline's real `check()` and send it their
@@ -26,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ENGINE = Path(os.getenv("REDLINE_ENGINE") or ROOT)  # a checkout of the Redline under test, when it is not this one
 sys.path.insert(0, str(ENGINE))
 import redline  # noqa: E402,F401  (now, so that no later import can find another copy)
-STORE = ROOT / "data" / "packs" / "redline-us-all-hybrid"
+STORE = Path(os.getenv("BENCH_STORE") or ROOT / "data" / "lookup" / "redline-us-all.sqlite")  # python -m ingest.lookup, once
 SCRATCH = ROOT / "data" / "scratch" / "million"
 
 
@@ -98,6 +100,25 @@ class SharedStore:
         return [{k: r[k] for k in ("name", "title", "cite", "first_page", "last_page")} for r in self._with(key, word)[:10]]
 
 
+class OwnFile:
+    """A lookup file (SQLite) takes little memory, so each worker opens it for itself. Answers already given are remembered."""
+
+    def __init__(self, path, limit=250_000):
+        from functools import lru_cache
+
+        from redline.lookup import LookupStore
+        self.store, self.limit, self.seen, self.audited = LookupStore(path), limit, {}, 0
+        self.store._volume = lru_cache(maxsize=400)(self.store._read_volume)
+
+    def query(self, cypher, params=None):
+        key = (cypher, tuple(sorted(params.items())) if params else None)
+        if key not in self.seen:
+            if len(self.seen) >= self.limit:
+                self.seen.clear()
+            self.seen[key] = self.store.query(cypher, params)
+        return [dict(r) for r in self.seen[key]]
+
+
 def _quick_syllables():
     """The engine's `citations._syllables` builds a regular expression for every run of words in a party, half the running
     time. The expression can only match when the first letters of the run are all in the word and it starts with the first,
@@ -127,11 +148,11 @@ def _quick_syllables():
     citations._syllables = both
 
 
-def _worker(conn, jobs, done, fn, out):
+def _worker(conn, jobs, done, fn, out, path=None):
     import eyecite.helpers
     _quick_syllables()
     eyecite.helpers.get_court_by_paren = functools.lru_cache(maxsize=None)(eyecite.helpers.get_court_by_paren)
-    store = SharedStore(conn)
+    store = OwnFile(path) if path else SharedStore(conn)
     while (job := jobs.get()) is not None:
         t = time.time()
         try:
@@ -159,10 +180,11 @@ def run(name, jobs, fn, workers=4, store=STORE, minutes=9):
     if not todo:
         return True
     ctx = mp.get_context("fork")
+    own = Path(store) if str(store).endswith(".sqlite") else None
     jobs_q, done_q, conns, procs = ctx.Queue(1), ctx.Queue(), [], []
     for _ in range(workers):
         mine, theirs = ctx.Pipe()
-        p = ctx.Process(target=_worker, args=(theirs, jobs_q, done_q, fn, out), daemon=True)
+        p = ctx.Process(target=_worker, args=(theirs, jobs_q, done_q, fn, out, own), daemon=True)
         p.start()
         theirs.close()
         conns.append(mine)
@@ -190,9 +212,10 @@ def run(name, jobs, fn, workers=4, store=STORE, minutes=9):
             else:
                 counted[0] += 1
                 counted[1] += m[1]
-    import relate
-    from redline.store import _plain
-    cur = relate.connect(str(store), read_only=True).cursor()  # in this thread: redline.store.Store hands each query to another
+    if own is None:
+        import relate
+        from redline.store import _plain
+        cur = relate.connect(str(store), read_only=True).cursor()  # in this thread: redline.store.Store hands each query to another
 
     def answer(cypher, params):
         cur.execute(cypher, params or {})

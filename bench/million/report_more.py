@@ -44,7 +44,7 @@ def overruled(name):
     # "cert. denied, 453 U.S. 922, overruled by": 453 U.S. 922 is a page of orders, and it is the case before it that was overruled
     orders = [r for r in rows if r["reporter"] == "U.S." and r["verdict"] == "UNVERIFIABLE"]
     rows = [r for r in rows if r not in orders]
-    out = {"engine": ENGINE, "pages_of_orders_left_out": len(orders), "mentions_found": len(json.loads((pool.SCRATCH / "overruled-found.json").read_text())), "cases": len(rows)}
+    out = {"engine": ENGINE, "pages_of_orders_left_out": len(orders), "mentions_found": len(json.loads((pool.SCRATCH / ("overruled-found.json" if name == "overruled-first-run" else f"{name}-found.json")).read_text())), "cases": len(rows)}
     for label, some in (("U.S. Reports", [r for r in rows if r["reporter"] == "U.S."]), ("everything else", [r for r in rows if r["reporter"] != "U.S."])):
         full = [r for r in some if any(re.match(r"(overruled|abrogated),? (by|in)", s[0]) for s in r["said"])]
         part = [r for r in some if r not in full]

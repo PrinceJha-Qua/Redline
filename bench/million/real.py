@@ -18,7 +18,7 @@ import pool  # noqa: E402
 
 BASE = "https://static.case.law"
 SEED, PER_PROVING, OTHERS = 20261229, 25, 225
-RUNS = [20261229, 20261230, 20261231, 20270101]  # the seeds of our runs, in order
+RUNS = [20261229, 20261230, 20261231, 20270101, 20270102]  # the seeds of our runs, in order
 FRAME = pool.SCRATCH / "volumes.json"
 TUNED = pool.SCRATCH / "tuned.json"
 
@@ -99,18 +99,19 @@ def why(r):
 def opinion(check, store, text):
     """Every citation in one opinion, and the words around each one called fabricated."""
     cites = check(store, text)["citations"]
-    rows, flags = [], []
+    rows, flags, slips = [], [], []
     for c in cites:
         rows.append([c["reporter"], c["volume"], c["page"], c["verdict"][0], why(c), int(c["short"]), c["status"] or ""])
-        if c["verdict"] == "FABRICATED":
+        if c["verdict"] == "FABRICATED" or c.get("correction"):
             a, b = c["span"]
             same = [[o["text"], o["name"], o["year"]] for o in cites if o is not c and not o["short"]
                     and o["volume"] and o["page"] and o["reporter"]]
-            flags.append({"citation": c["text"], "reporter": c["reporter"], "volume": c["volume"], "page": c["page"],
+            (flags if c["verdict"] == "FABRICATED" else slips).append({"citation": c["text"], "reporter": c["reporter"], "volume": c["volume"], "page": c["page"],
                           "year": c["year"], "name": c["name"], "short_name": c["short_name"], "short": c["short"],
                           "pin": c["pin"], "problem": c["problem"], "reason": c["reason"],
-                          "context": " ".join(text[max(0, a - 220):b + 120].split()), "others": same})
-    return {"rows": rows, "flags": flags} if cites else None
+                          "context": " ".join(text[max(0, a - 220):b + 120].split()), "others": same,
+                          **({"correction": c["correction"]["cite"], "corrected_name": c["correction"]["name"]} if c.get("correction") else {})})
+    return {"rows": rows, "flags": flags, "slips": slips} if cites else None
 
 
 def check_volume(store, job):
