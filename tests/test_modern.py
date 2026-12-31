@@ -317,3 +317,4 @@ def test_extending_turns_on_a_reporter_that_passed_after_the_store_was_built(mod
 def test_the_history_of_another_case_does_not_make_a_citation_fake(modern_store):
     c = check(modern_store, "Brannigan v. Osterhaus, 197 Conn. App. 1, 18, appeal denied, 12 F.4th 100 (9th Cir. 2021).")["citations"][-1]
     assert (c["verdict"], c["reason_code"]) == ("UNVERIFIABLE", "name_unclear")
+    assert "could not read a clear case name" in c["reason"]
