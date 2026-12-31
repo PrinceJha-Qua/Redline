@@ -1,4 +1,4 @@
-"""The citation directory: cases at citations the graph has no page map for.
+"""The citation directory: cases at citations the store has no page map for.
 
 Parallel reporters ("123 P.2d 456" for "20 Cal. 2d 1"), Westlaw and Lexis numbers, the numbers states give their own
 opinions ("2021 IL App (1st) 200123"), and hundreds of small reporters. Redline has no access to Westlaw or Lexis. It
@@ -6,7 +6,7 @@ knows their numbers from two free sources: CourtListener's citation table, and t
 name, docket number, court and date next to the number when they cite it.
 
 This module reads those parts out of a brief and looks them up. ingest/directory.py builds the file. It is SQLite on
-disk, not part of the graph: millions of short rows that are only ever looked up by key need no memory that way.
+disk, not part of the store: millions of short rows that are only ever looked up by key need no memory that way.
 """
 import json
 import os

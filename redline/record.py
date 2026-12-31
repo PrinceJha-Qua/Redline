@@ -1,5 +1,5 @@
 """The proof record: every citation in a brief, what Redline answered, the real case on each cited page,
-and the graph queries behind each answer, in one file that anyone with Redline can run again.
+and the database queries behind each answer, in one file that anyone with Redline can run again.
 
     build(store, text)     check a brief and write down the evidence
     rerun(store, record)   ask the same questions again and compare every answer

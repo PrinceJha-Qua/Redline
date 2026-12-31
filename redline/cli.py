@@ -1,4 +1,4 @@
-"""redline check brief.txt | redline opinions add F3d:925 | redline record brief.docx | redline certify brief.docx | redline rerun record.pdf | redline query "MATCH ..." | redline serve | redline word | redline mcp"""
+"""redline check brief.txt | redline opinions add F3d:925 | redline record brief.docx | redline certify brief.docx | redline rerun record.pdf | redline query "SELECT ..." | redline serve | redline word | redline mcp"""
 import argparse
 import json
 import sys

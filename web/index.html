@@ -21,7 +21,7 @@
       <a href="rerun">Rerun a record</a>
       <a href="rules">Court rules</a>
       <a href="toa">Table of authorities</a>
-      <a href="#relate">Relate</a>
+      <a href="#engine">Engine</a>
       <a href="app#upload">Upload</a>
       <a href="extension">Extension</a>
       <a href="#connect">Connect AI</a>
@@ -36,7 +36,7 @@
   <span class="sticker s2" aria-hidden="true">Verified</span>
   <span class="sticker s3" aria-hidden="true">Caution</span>
 
-  <p class="eyebrow" id="eyebrow">Built on Relate by Neo4j · runs on your machine</p>
+  <p class="eyebrow" id="eyebrow">Every published US case · runs on your machine</p>
   <h1>Don't just flag a fake citation. <span class="marker">Prove it.</span></h1>
   <p class="lede">“Not found” can mean a fake case or a gap in someone's database. Redline shows <b>the real case printed on the cited page</b>, then writes a <b>proof record</b> that a court, a colleague or opposing counsel can run again, <span id="lede-where">on their own machine</span>. No AI decides a verdict.</p>
 
@@ -79,12 +79,12 @@
   </ul>
   <ul class="scale-row" aria-label="What it takes">
     <li class="sc-lead">All of it in</li>
-    <li><b>≈6 GB</b><span>memory</span></li>
-    <li><b>630 MB</b><span>on disk</span></li>
-    <li><b>17 min</b><span>to build from raw data</span></li>
+    <li><b>≈160 MB</b><span>memory</span></li>
+    <li><b>1.3 GB</b><span>on disk</span></li>
+    <li><b>4 min</b><span>to build from raw data</span></li>
     <li><b>≈1 ms</b><span>per citation</span></li>
   </ul>
-  <p class="scale-note" id="scale-note">The all-cases store, built from the Caselaw Access Project. Memory, disk, build time and speed measured on it: <a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/SCALING_RELATE.md">SCALING_RELATE.md</a>.</p>
+  <p class="scale-note" id="scale-note">The all-cases store, built from the Caselaw Access Project. Memory, disk, build time and speed measured on it: <a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/STORE.md">STORE.md</a>.</p>
 </div>
 
 <section class="proof-sec" id="proof">
@@ -103,9 +103,9 @@
         <div class="k">What volume 925 says <span class="live" id="live" title="Checked live against the store">● live</span></div>
         <div data-varghese-strip></div>
         <p class="quote" id="varghese">Page 1339 of 925 F.3d is inside <b>J.D. v. Azar</b>, 925 F.3d 1291 (D.C. Cir. 2019), which runs from page 1291 to 1349. No case named Varghese is in volume 925.</p>
-        <pre class="cy"><span class="kw">MATCH</span> (:Volume {key:<span class="st">'F3d:925'</span>})-[:CONTAINS]-&gt;(c:Case)
-<span class="kw">WHERE</span> c.first_page &lt;= <span class="nm">1339</span> <span class="kw">AND</span> c.last_page &gt;= <span class="nm">1339</span>
-<span class="kw">RETURN</span> c.name, c.first_page, c.last_page</pre>
+        <pre class="cy"><span class="kw">SELECT</span> name, first_page, last_page <span class="kw">FROM</span> cases
+<span class="kw">WHERE</span> volume = <span class="st">'F3d:925'</span>
+  <span class="kw">AND</span> first_page &lt;= <span class="nm">1339</span> <span class="kw">AND</span> last_page &gt;= <span class="nm">1339</span></pre>
       </div>
   </div>
   <div class="rec-grid">
@@ -354,25 +354,25 @@ The record lists exactly the 7 citations in the brief.
   <ol class="decs">
     <li class="dec"><h3>A citation is a pointer.</h3><p>So a wrong one is proof, not a guess.</p><b><span id="dec-fab">101</span> citations from real sanctioned filings proved fake from page evidence alone</b></li>
     <li class="dec"><h3>A wrong “fabricated” is worse than a miss.</h3><p>Every doubt goes to “unverifiable”. A reporter earns fake-proving only after 1,500+ real citations with zero false alarms.</p><b>14 reporters have earned it · then 1 error in 10,471 on 638,743 fresh citations</b></li>
-    <li class="dec"><h3>The graph where relationships live, lists where they don't.</h3><p>Only cases a query walks are nodes; every other case lives in its volume's page lists.</p><b>1.9% of cases are nodes · 6.6 M cases in ≈6 GB</b></li>
-    <li class="dec"><h3>Prove the shrink changed nothing.</h3><p>Every answer compared with the brute-force graph. A negative control finds 365,458 differences between stores that do differ.</p><b>1,506,331 answers · 0 differences</b></li>
+    <li class="dec"><h3>Read only what a question needs.</h3><p>One file on disk, looked up by volume and page. Nothing is loaded up front, so a small server answers for every case.</p><b><span data-cases-m>6.7</span> M cases · ≈160 MB of memory</b></li>
+    <li class="dec"><h3>Prove the move changed nothing.</h3><p>Before we left our graph database, both versions checked the same 10,000 citations, 8,000 of them tampered with.</p><b>10,000 citations · 0 verdicts differ</b></li>
     <li class="dec"><h3>Trust nothing, cross-check everything.</h3><p>All cases rebuilt from raw data by separate code, and each of 16 safeguards removed in turn.</p><b>0 differences · 12 of 12 caught</b></li>
-    <li class="dec"><h3>Read the database, not just the docs.</h3><p>A Relate query-planner cliff, found and bisected from real data, then reported upstream.</p><b><a href="#relate">The story, below ↓</a></b></li>
+    <li class="dec"><h3>Read the database, not just the docs.</h3><p>A query-planner cliff in our first database, found and bisected from real data, then reported upstream.</p><b><a href="#engine">The story, below ↓</a></b></li>
   </ol>
   <p class="swipe-hint" aria-hidden="true">Swipe for all six →</p>
 
 
 </section>
 
-<section class="relate-sec" id="relate" aria-labelledby="rs-title">
+<section class="engine-sec" id="engine" aria-labelledby="rs-title">
   <div class="rs-in">
-    <p class="rs-k"><span>Built on Relate</span><span>Given back to Relate</span></p>
-    <h2 class="rs-title" id="rs-title">We pushed Relate to <em><span data-cases-m>6.7</span> million cases</em>. <br>Where it slowed down, we found why, and gave it back.</h2>
-    <p class="rs-lede">Relate is the graph database Redline runs on. Every published US case in one store showed us a query-planner cliff that smaller graphs never hit. We traced it to one trigger, worked around it, and reported it upstream, so every Relate user gets the speed once it is fixed.</p>
+    <p class="rs-k"><span>Started on Relate</span><span>Given back to Relate</span></p>
+    <h2 class="rs-title" id="rs-title"><em><span data-cases-m>6.7</span> million cases</em>, first in 6 GB of memory. <br>Now in 160 MB.</h2>
+    <p class="rs-lede">Redline began on Relate, a graph database by Neo4j. Every published US case in one store showed us a query-planner cliff that smaller graphs never hit, and we reported it upstream. Then we measured what a verdict really reads, and moved it all into one SQLite file.</p>
     <ol class="rs-steps">
-      <li><span class="rs-n">1 · Push</span><b><span data-cases-m>6.7</span> M cases in ≈6 GB</b><p>Every published US case in one Relate store, answering in about 1 ms a citation.</p></li>
+      <li><span class="rs-n">1 · Push</span><b><span data-cases-m>6.7</span> M cases in ≈6 GB</b><p>Every published US case in one Relate store answered in about 1 ms a citation, but had to sit in memory.</p></li>
       <li><span class="rs-n">2 · Find</span><b>0.2 ms → 274 ms</b><p>One query got over 1,000× slower as the graph grew. We bisected it to one trigger: any node with 256 or more outgoing edges.</p></li>
-      <li><span class="rs-n">3 · Give back</span><b><a href="https://github.com/relatedb/relate/issues/1163">relate#1163</a></b><p>Filed with a self-contained repro. Still in Relate 1.5.0, up to 1,739× slower. Meanwhile we split the query at <code>WITH</code>: 0.3 ms at full scale.</p></li>
+      <li><span class="rs-n">3 · Give back</span><b><a href="https://github.com/relatedb/relate/issues/1163">relate#1163</a></b><p>Filed with a self-contained repro. Still in Relate 1.5.0, up to 1,739× slower. Splitting the query at <code>WITH</code> avoids it.</p></li>
     </ol>
     <div class="rs-grid">
     <figure class="cliff" aria-labelledby="cliff-cap">
@@ -387,9 +387,9 @@ The record lists exactly the 7 citations in the brief.
     </figure>
       <div class="rs-uses">
         <p class="rs-big"><b>1,739×</b> faster with the split, same rows. Once Relate's planner is fixed, nobody needs the workaround.</p>
-        <p class="rs-uk">Relate features Redline leans on</p>
-        <ul class="feat-chips" aria-label="Relate features Redline uses">
-          <li>Cypher traversals</li><li>list properties for page maps</li><li>full-text index on a relationship property</li><li>read-only transactions for what-if</li><li>directory stores</li>
+        <p class="rs-uk">What the SQLite store does</p>
+        <ul class="feat-chips" aria-label="What the SQLite store does">
+          <li>one file, no database server</li><li>an index for every lookup</li><li>full-text search of what courts said</li><li>opened read-only</li><li>what-ifs on a copy in memory</li>
         </ul>
       </div>
     </div>
@@ -406,7 +406,7 @@ The record lists exactly the 7 citations in the brief.
     <li><span>No network connection while checking</span><em>✓ enforced by a test</em></li>
     <li><span>No brief text in logs</span><em>✓ enforced by a test</em></li>
     <li><span>Uploads never touch the disk</span><em>✓ enforced by a test</em></li>
-    <li><span>The graph is opened read-only</span><em>✓ enforced by a test</em></li>
+    <li><span>The case database is opened read-only</span><em>✓ enforced by a test</em></li>
     <li><span>The page can only talk to this server (CSP)</span><em>✓ enforced by a test</em></li>
   </ul>
   <p class="hint guards-note">The hosted demo is for public text: what you check there is sent to that server, though never stored. Check client documents with Redline on your own machine. <a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/PRIVACY.md">How each guarantee is tested →</a></p>
@@ -416,7 +416,7 @@ The record lists exactly the 7 citations in the brief.
   <div class="sec-head">
     <span class="sec-n">07</span>
     <h2>How it works: six things Redline does</h2>
-    <p>Each one is a query over the citation graph, not a model's guess. The grey boxes are real output; run the first four yourself.</p>
+    <p>Each one is a query over who cites whom, not a model's guess. The grey boxes are real output; run the first four yourself.</p>
   </div>
 
   <div class="feats">
@@ -432,7 +432,7 @@ The record lists exactly the 7 citations in the brief.
 
     <article class="feat f-amber">
       <header><span class="num">2</span><h3>Sees what a case stands on</h3></header>
-      <p>A real case can rest on law that no longer exists. Redline follows the citation graph to overruled precedent and quotes what the court said about it.</p>
+      <p>A real case can rest on law that no longer exists. Redline follows its citations to overruled precedent and quotes what the court said about it.</p>
       <button type="button" class="ex" data-try="The Fifth Circuit applied that framework. Southwestern Elec. Power Co. v. EPA, 920 F.3d 999, 1013 (5th Cir. 2019).">
         <span class="ex-in">Southwestern Elec. Power Co. v. EPA, 920 F.3d 999 (5th Cir. 2019)</span>
         <span class="ex-out">Relies on <b>Chevron</b>, overruled by <b>Loper Bright</b> (2024). <span class="chip s-cau">caution</span></span>
@@ -467,7 +467,7 @@ The record lists exactly the 7 citations in the brief.
         <span class="ex-in">What if <b>Miranda v. Arizona</b> fell?</span>
         <span class="ex-out"><b>688</b> of the 1,754 decisions citing it rely on it.</span>
       </div>
-      <footer>Runs in a transaction Relate refuses to commit</footer>
+      <footer>Runs on a copy in memory; the data never changes</footer>
     </article>
 
     <article class="feat f-lav">
@@ -549,7 +549,7 @@ The record lists exactly the 7 citations in the brief.
     <article class="tier"><h3>For legal-AI vendors</h3><p>A verification API that checks every citation their models write.</p><span class="chip v-unk">API</span></article>
   </div>
   <p class="market">≈1.37 million US lawyers (<a href="https://www.americanbar.org/news/profile-legal-profession/">ABA, 2025</a>). A one-seat legal research subscription runs about $125–$271 a month (<a href="https://www.vaquill.ai/blog/legal-research-costs-what-firms-pay">Vaquill</a>).</p>
-  <p class="hint market-ill"><b>Illustration, not a forecast:</b> at 1% of US lawyers paying $20 a month, that is ≈$3.3 M a year. The all-cases store needs about 6 GB of memory, so one 16 GB server answers for all 6.6 M cases.</p>
+  <p class="hint market-ill"><b>Illustration, not a forecast:</b> at 1% of US lawyers paying $20 a month, that is ≈$3.3 M a year. The all-cases store needs about 160 MB of memory, so the smallest server answers for all 6.7 M cases.</p>
 </section>
 
 <section class="close box">
@@ -565,8 +565,8 @@ The record lists exactly the 7 citations in the brief.
       <li>what-if overruling, and overrulings as of a filing date</li>
       <li>repairs, and the sanctions replay</li>
       <li>the hosted demo and Docker</li>
-      <li><span id="box-tests">827</span> tests and mutation testing</li>
-      <li>the raw cross-check and the equivalence harness</li>
+      <li><span id="box-tests">799</span> tests and mutation testing</li>
+      <li>the cross-checks against the raw data and by a second implementation</li>
       <li>the Relate issue, <a href="https://github.com/relatedb/relate/issues/1163">#1163</a></li>
     </ul>
   </div>
@@ -580,8 +580,8 @@ make setup &amp;&amp; make run      # http://127.0.0.1:8000</pre>
 </section>
 
 <footer class="foot">
-  <span>Data: Caselaw Access Project, Harvard Law School Library; overrulings from Wikipedia (CC BY-SA 4.0). Graph: Relate by Neo4j.</span>
-  <span>Citation verdicts come from graph queries and quotation verdicts from a word-for-word comparison, never from a language model.</span>
+  <span>Data: Caselaw Access Project, Harvard Law School Library; overrulings from Wikipedia (CC BY-SA 4.0).</span>
+  <span>Citation verdicts come from database queries and quotation verdicts from a word-for-word comparison, never from a language model.</span>
 </footer>
 
 <script src="static/samples.js"></script>

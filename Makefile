@@ -20,7 +20,7 @@ fetch-all:        ## download every CAP reporter (40,622 volumes, about 3.4 GB g
 	$(PY) -m ingest.fetch_cap --all
 	$(PY) -m ingest.overrulings
 
-all-cases: fetch-all  ## build the store of every case: data/redline-us-all.sqlite (about ALLMIN min)
+all-cases: fetch-all  ## build the store of every case: data/redline-us-all.sqlite (about 10 min after the download)
 	$(PY) bench/pagemap_audit.py
 	$(PY) -m ingest.build_store --pack all
 	$(PY) bench/crosscheck_raw.py data/redline-us-all.sqlite
