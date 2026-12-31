@@ -578,8 +578,23 @@ def row(statements):
             name, (cites or [""])[0], int(date[:4])]
 
 
+_PLAIN = re.compile(r"\b(?:United States|State|People|Commonwealth|City|County|Town|Estate|Marriage|In re|In the Matter|Matter|Interest|"
+                    r"Ex parte|ex rel|The|Pers|Personal|Restraint|of|v|U\.? ?S)\b\.?", re.I)
+
+
 def _same(name, year):
-    return "".join(c for c in name.lower() if c.isalpha())[:12], year
+    """Equal for one case written two ways. "United States v." and the like are passed over: Gomez and Lopez are two cases."""
+    letters = "".join(c for c in _PLAIN.sub("", name).lower() if c.isalpha())
+    return letters[:12] or name.lower(), year
+
+
+# Series that ended before RECENT. A court that prints "142 U.S. 2111 (2022)" or "261 A.2d 381 (Pa. 2021)" has mistyped it.
+_ENDED_SERIES = re.compile(r"(?:F|A|P|S\. ?W|N\. ?E|So|F\. ?Supp)\. ?2d")
+
+
+def _mistyped(cite, year):
+    m = re.match(r"(\d+) (.+?) \d+$", cite)
+    return bool(m) and year >= RECENT and (bool(_ENDED_SERIES.fullmatch(m[2])) or m[2] == "U.S." and int(m[1]) < 585)
 
 
 def _joined(overrulings):
@@ -674,7 +689,7 @@ def _recent(work):
 
 def recent(work, out_file=OUT):
     def since(cases):
-        rows = {k: [r for r in rs if r[1] and r[2] and r[3] >= RECENT] for k, rs in cases.items()}
+        rows = {k: [r for r in rs if r[1] and r[2] and r[3] >= RECENT and not _mistyped(r[2], r[3])] for k, rs in cases.items()}
         return {k: rs for k, rs in rows.items() if rs}
 
     look, data = _Lookup(work / "seen.json"), json.loads(gzip.decompress(OUT.read_bytes()))

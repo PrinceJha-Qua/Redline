@@ -259,3 +259,16 @@ def test_a_case_cited_from_two_reporters_is_one_overruling():
     joined = t._joined({"US:601:346": [said("US:601:346", "601 U.S. 346", "other", 1)],
                         "SCt:144:967": [said("SCt:144:967", "144 S. Ct. 967", "other", 2), said("SCt:144:967", "144 S. Ct. 967", "", 3)]})
     assert list(joined) == ["US:601:346"] and {s["by"]["cite"] for s in joined["US:601:346"]} == {"601 U.S. 346"} and len(joined["US:601:346"]) == 3
+
+
+def test_two_cases_against_the_same_government_are_two_overrulings():
+    assert t._same("United States v. Lopez", 2026) != t._same("United States v. Gomez", 2026)
+    assert t._same("Commonwealth v. Small", 2020) != t._same("Commonwealth v. Hill", 2020)
+    assert t._same("Muldrow v. City of St. Louis, Missouri", 2024) == t._same("Muldrow v. City of St. Louis", 2024)
+
+
+@pytest.mark.parametrize("cite, year, mistyped", [
+    ("142 U.S. 2111", 2022, True), ("261 A.2d 381", 2021, True), ("597 U.S. 1", 2022, False), ("142 S. Ct. 2111", 2022, False),
+    ("261 A.3d 381", 2021, False), ("886 S.E.2d 393", 2023, False), ("410 U.S. 113", 1973, False)])
+def test_a_citation_that_cannot_be_from_that_year_is_not_repeated(cite, year, mistyped):
+    assert t._mistyped(cite, year) is mistyped

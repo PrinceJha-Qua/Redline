@@ -214,7 +214,7 @@ one: in 1.7 million real citations to volumes with stray pages, the name disagre
 distrusted whole when more than 20 stray pages fall inside other cases (258 A.D.2d has 124), and so is 107 F.3d, whose names are on the wrong
 cases in the source. `redline/verify.py` holds the rule (`_sound_here`).
 
-`data/treatments.json.gz` holds 15,939 cases, whichever store is in use: 2,732 overruled or abrogated outright, 11,792 in part or on
+`data/treatments.json.gz` holds 15,939 cases, whichever store is in use: 2,733 overruled or abrogated outright, 11,791 in part or on
 other grounds, 1,415 disapproved. `python -m ingest.treatments` reads them from what opinions say themselves, in two ways: the
 history courts add to a citation ("abrogated by Bell Atl. Corp. v. Twombly, 550 U.S. 544 (2007)") and the overruling court's
 own announcement ("we overrule Griffin v. State, 533 So.2d 444"). A sentence counts only when Redline verifies the overruled
@@ -233,9 +233,10 @@ When opinions differ, the overruling court's words decide, and otherwise what mo
 **Overrulings since 2019.** The Caselaw Access Project ends around then, so the same sentences are also read in CourtListener's opinions
 (`scan-recent` and `recent`). About 31% of its opinions are read so far, the parts with the most recent ones first. They add an overruling
 since 2019 to 1,154 cases and change nothing that was there. One opinion in 20 was left out of the build: of the 130 cases those
-opinions call overruled since 2019, Redline knew 4 before and knows 104 now. Two samples of 100 new rows were read by hand. The first had two
-mistakes and the second had one, each naming or weighing the overruling wrongly. All three causes are fixed and are now tests, so the list as it
-stands has not been sampled again.
+opinions call overruled since 2019, Redline knew 4 before and knows 104 now. Three samples of 100 new rows
+were read by hand. The first had two mistakes (the next citation taken for the overruling case, and "in other part" read as outright). The second
+had two (the first kind again, and a court's mistyped "261 A.2d 381" for 261 A.3d 381). After those kinds were fixed, the third had one, another
+mistyped citation, with the right case and year. All these kinds are fixed now and are tests.
 
 **Congress's table.** The Congressional Research Service lists the Supreme Court decisions that later decisions overruled. Redline verifies 278 of
 the 292 and did not mark 106 of those as overruled, because no opinion it had read says so in words. `python -m ingest.treatments congress` adds them. Their
