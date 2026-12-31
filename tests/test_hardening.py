@@ -108,11 +108,11 @@ def test_a_real_case_named_another_way_is_verified(cite):
 def test_initials_and_states():
     assert names_agree("K. E. S. v. State of Ga", "K. E. S. v. State", frozenset({"state"}))
     assert not names_agree("R. T. L. v. State of Ga", "K. E. S. v. State", frozenset({"state"}))
-    assert name_tokens("S.E.C. v. Murphy") == name_tokens("S. E. C. v. Murphy") == ["sec", "murphy"]
+    assert name_tokens("S.E.C. v. Murphy") == name_tokens("S. E. C. v. Murphy") == ("sec", "murphy")
 
 
 def test_one_party_right_is_a_question_and_no_party_right_is_an_accusation():
-    one, none = service.check_text("See Daniels v. Allen, 344 U.S. 443 (1953). See United States v. Garrett, 760 F.3d 692 (7th Cir. 2014).",
+    one, none = service.check_text("See Michaels v. Allen, 344 U.S. 443 (1953). See United States v. Garrett, 760 F.3d 692 (7th Cir. 2014).",
                                    suggest=False)["citations"]
     assert (one["verdict"], one["reason_code"]) == ("UNVERIFIABLE", "name_differs") and "Brown v. Allen" in one["reason"]
     assert (none["verdict"], none["problem"]) == ("FABRICATED", "wrong_name")

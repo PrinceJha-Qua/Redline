@@ -76,6 +76,12 @@ MUTATIONS = [
      "(beside := _proved_beside(store, cite)) and not accused:", "False and (beside := _proved_beside(store, cite)):"),
     ("a party of bare letters fits every name with those initials", "redline/citations.py",
      "or max(map(len, ours), default=0) < 4:", "or False:"),
+    ("a name whose telling word is nowhere in the case is verified", "redline/verify.py",
+     "    if _telling_word_missing(", "    if False and _telling_word_missing("),
+    ("the name before \"(9th Cir. 1993) 985 F.2d 360\" is not read", "redline/citations.py",
+     "        if first:\n", "        if False:\n"),
+    ("words of the opinion on appeal are held against the first opinion", "redline/quotes.py",
+     "if size >= MIN_WORDS and not close and event.get(\"later\") is not None:", "if False:"),
 ]
 
 

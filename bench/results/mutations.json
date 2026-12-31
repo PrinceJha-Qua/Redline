@@ -1,6 +1,6 @@
 {
-  "mutations": 26,
-  "killed": 26,
+  "mutations": 29,
+  "killed": 29,
   "results": [
     {
       "mutation": "a volume whose page map disagrees with the courts is still used as proof",
@@ -9,7 +9,7 @@
       "caught_by": [
         "tests/test_proofs_a1.py::test_try_proves_unset_keeps_product_behavior"
       ],
-      "seconds": 15.6
+      "seconds": 19.4
     },
     {
       "mutation": "a volume whose cases are mixed up is trusted away from its stray pages",
@@ -18,7 +18,7 @@
       "caught_by": [
         "tests/test_names.py::test_no_fake_is_proved_beside_a_stray_page"
       ],
-      "seconds": 12.3
+      "seconds": 16.7
     },
     {
       "mutation": "a page courts cite as a case start, missing from the data, is called fabricated",
@@ -27,7 +27,7 @@
       "caught_by": [
         "tests/test_modern.py::test_a_page_courts_cite_as_a_start_proves_nothing"
       ],
-      "seconds": 12.4
+      "seconds": 16.5
     },
     {
       "mutation": "a page of short orders is called fabricated",
@@ -36,7 +36,7 @@
       "caught_by": [
         "tests/test_verify.py::test_guards_keep_unprovable_citations_unverifiable[1"
       ],
-      "seconds": 25.0
+      "seconds": 33.5
     },
     {
       "mutation": "a shared last page between two opinions is called fabricated",
@@ -45,7 +45,7 @@
       "caught_by": [
         "tests/test_verify.py::test_guards_keep_unprovable_citations_unverifiable[1"
       ],
-      "seconds": 25.9
+      "seconds": 32.6
     },
     {
       "mutation": "names never agree",
@@ -54,7 +54,7 @@
       "caught_by": [
         "tests/test_agent.py::test_chevron_was_good_law_in_2023"
       ],
-      "seconds": 2.2
+      "seconds": 2.7
     },
     {
       "mutation": "a passing mention counts as reliance",
@@ -63,7 +63,7 @@
       "caught_by": [
         "tests/test_verify.py::test_a_passing_mention_is_not_reliance"
       ],
-      "seconds": 27.4
+      "seconds": 31.5
     },
     {
       "mutation": "a case cited after it was overruled counts as resting on it",
@@ -72,7 +72,7 @@
       "caught_by": [
         "tests/test_verify.py::test_a_passing_mention_is_not_reliance"
       ],
-      "seconds": 25.7
+      "seconds": 30.2
     },
     {
       "mutation": "checking as of a date ignores the date",
@@ -90,7 +90,7 @@
       "caught_by": [
         "tests/test_agent.py::test_did_you_mean_suggests_nothing_rather_than_the_wrong_case[Miller"
       ],
-      "seconds": 2.6
+      "seconds": 3.2
     },
     {
       "mutation": "a repair accepts any shorter word as an abbreviation",
@@ -99,7 +99,7 @@
       "caught_by": [
         "tests/test_agent.py::test_did_you_mean_suggests_nothing_rather_than_the_wrong_case[Ford"
       ],
-      "seconds": 2.5
+      "seconds": 2.7
     },
     {
       "mutation": "a what-if is not thrown away",
@@ -108,7 +108,7 @@
       "caught_by": [
         "tests/test_agent.py::test_what_if_rolls_back_and_never_touches_the_store"
       ],
-      "seconds": 2.6
+      "seconds": 2.8
     },
     {
       "mutation": "find_authority ranks overruled cases first",
@@ -126,7 +126,7 @@
       "caught_by": [
         "tests/test_modern.py::test_a_page_no_case_is_sure_to_cover_proves_nothing[140]"
       ],
-      "seconds": 12.7
+      "seconds": 16.9
     },
     {
       "mutation": "a name that ran into other text is used as proof",
@@ -135,7 +135,7 @@
       "caught_by": [
         "tests/test_modern.py::test_the_history_of_another_case_does_not_make_a_citation_fake"
       ],
-      "seconds": 12.9
+      "seconds": 16.1
     },
     {
       "mutation": "appeals decided together under two names are called fabricated",
@@ -144,7 +144,7 @@
       "caught_by": [
         "tests/test_modern.py::test_a_page_circuit_and_year_that_all_fit_are_not_called_fake"
       ],
-      "seconds": 13.1
+      "seconds": 19.3
     },
     {
       "mutation": "a real citation with a mistyped year is called fabricated",
@@ -153,7 +153,7 @@
       "caught_by": [
         "tests/test_modern.py::test_a_mistyped_year_is_a_warning_when_the_case_is_on_the_page"
       ],
-      "seconds": 13.2
+      "seconds": 19.2
     },
     {
       "mutation": "a real case cited one digit off is called fabricated",
@@ -162,7 +162,7 @@
       "caught_by": [
         "tests/test_slips.py::test_one_slip_away[Celotex"
       ],
-      "seconds": 23.0
+      "seconds": 27.9
     },
     {
       "mutation": "one shared word in a long title verifies a wrong name",
@@ -171,7 +171,7 @@
       "caught_by": [
         "tests/test_other_names.py::test_a_chance_word_is_no_match[In"
       ],
-      "seconds": 12.5
+      "seconds": 18.1
     },
     {
       "mutation": "a case decided together is matched on one party",
@@ -180,7 +180,7 @@
       "caught_by": [
         "tests/test_other_names.py::test_a_case_decided_together_needs_both_parties"
       ],
-      "seconds": 13.4
+      "seconds": 20.4
     },
     {
       "mutation": "the case name before \"(In re Garran)\" is not read",
@@ -189,7 +189,7 @@
       "caught_by": [
         "tests/test_other_names.py::test_both_names_of_a_case_are_read[See"
       ],
-      "seconds": 14.0
+      "seconds": 17.7
     },
     {
       "mutation": "a ship's name that fits no case is verified",
@@ -198,7 +198,7 @@
       "caught_by": [
         "tests/test_other_names.py::test_a_ship_is_a_name"
       ],
-      "seconds": 14.1
+      "seconds": 16.1
     },
     {
       "mutation": "a page number of the brief is used as a page of the reporter",
@@ -207,7 +207,7 @@
       "caught_by": [
         "tests/test_hardening.py::test_a_page_header_or_page_number_is_no_proof_of_a_fake[THE"
       ],
-      "seconds": 12.0
+      "seconds": 17.0
     },
     {
       "mutation": "a misprint in Redline's copy of an opinion is held against the brief",
@@ -216,7 +216,7 @@
       "caught_by": [
         "tests/test_quotes.py::test_other_courts_show_that_the_copy_is_misprinted"
       ],
-      "seconds": 19.6
+      "seconds": 23.8
     },
     {
       "mutation": "a right second citation is \"corrected\" where Redline only lacks its page",
@@ -225,7 +225,7 @@
       "caught_by": [
         "tests/test_slips.py::test_the_citation_beside_it_proves_the_case"
       ],
-      "seconds": 27.1
+      "seconds": 29.1
     },
     {
       "mutation": "a party of bare letters fits every name with those initials",
@@ -234,7 +234,34 @@
       "caught_by": [
         "tests/test_other_names.py::test_a_party_shortened_to_letters[Smith"
       ],
-      "seconds": 16.1
+      "seconds": 18.1
+    },
+    {
+      "mutation": "a name whose telling word is nowhere in the case is verified",
+      "file": "redline/verify.py",
+      "killed": true,
+      "caught_by": [
+        "tests/test_other_names.py::test_a_shortened_word_is_the_telling_word"
+      ],
+      "seconds": 17.4
+    },
+    {
+      "mutation": "the name before \"(9th Cir. 1993) 985 F.2d 360\" is not read",
+      "file": "redline/citations.py",
+      "killed": true,
+      "caught_by": [
+        "tests/test_other_names.py::test_names_before_a_parenthesis_are_read[Kale"
+      ],
+      "seconds": 16.7
+    },
+    {
+      "mutation": "words of the opinion on appeal are held against the first opinion",
+      "file": "redline/quotes.py",
+      "killed": true,
+      "caught_by": [
+        "tests/test_quotes.py::test_words_may_be_from_the_opinion_on_appeal"
+      ],
+      "seconds": 21.9
     }
   ]
 }
