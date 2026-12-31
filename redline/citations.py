@@ -135,7 +135,7 @@ _TRAIL_COURT = re.compile(
 )
 # "Skadal v. Brown, Mo., 351 S.W.2d 684": Missouri and Kentucky courts name the state before the volume
 _TRAIL_STATE = re.compile(r"(?<=\w)\.?,\s*(?:Mo|Ky|Tex|Tenn|Ark|Ala|Fla|Ga|Miss|Okl|Okla|La|supra)(?:\.\s*(?:Civ\.\s*|Cr\.\s*)?App)?\.?\s*$")
-_JUNK_SIGNAL = re.compile(r"\b(?:In|See|Also|Compare|Accord|Cf|Under|Following|Citing|Quoting|Contra|But)\b\.?\s+(?=[A-Z])", re.I)
+_JUNK_SIGNAL = re.compile(r"\b(?:In|See|Also|Compare|Accord|Cf|Under|Following|Citing|Quoting|Contra|But|Neither|Nor|Unlike|Although|Whereas)\b\.?\s+(?=[A-Z])", re.I)
 
 
 def _strip_court_tail(name):
@@ -219,7 +219,7 @@ def _syllables(word, party):
 
 
 # Bluebook abbreviations too short, or too unlike the word, to be matched letter by letter.
-_SHORT_FORMS = [(re.compile(r"\bR\. ?Rs?\.|\bRR\b"), "Railroad"), (re.compile(r"\bEd\.?$"), "Education"), (re.compile(r"\bRys?\."), "Railway"), (re.compile(r"\bAm(?:\.|$)"), "American"),
+_SHORT_FORMS = [(re.compile(r"\bR\. ?R(?:s?\.|$)|\bRR\b"), "Railroad"), (re.compile(r"\bEd\.?$"), "Education"), (re.compile(r"\bRys?\."), "Railway"), (re.compile(r"\bAm(?:\.|$)"), "American"),
                 (re.compile(r"\bAmtrak\b", re.I), "National Railroad Passenger"), (re.compile(r"\bFannie Mae\b", re.I), "Federal National Mortgage"),
                 (re.compile(r"\bFreddie Mac\b", re.I), "Federal Home Loan Mortgage"),
                 (re.compile(r"\bTr\."), "Trust"), (re.compile(r"^Ct\."), "Connecticut"), (re.compile(r"\bCt\b\.?"), "Court"), (re.compile(r"\bMfg\b\.?"), "Manufacturing"), (re.compile(r"\bS\.?[Ww]\."), "Southwest"), (re.compile(r"\bN\.?[Ww]\."), "Northwest"), (re.compile(r"\bGE\b"), "General Electric"),
@@ -258,6 +258,23 @@ def names_agree(cited, actual, common=frozenset()):
         re.sub(r"\b(?:State|Commonwealth|People) of (?:the State of )?(?=[A-Z])", "", cited), actual, common)
 
 
+def _in_initials(cited, actual):
+    """"United States v. Boston & M. R. Co." for "United States v. Boston & Maine Railroad": the same words in the same order,
+    some of them only as a letter. One word of four letters or more must stand in full in the party that is shortened."""
+    sides = [[re.findall(r"[a-z]+", re.sub(r"\b(?:and|the|of|co|company|corp|inc)\b", " ", _fold(p))) for p in re.split(r"\s+v\.?\s+", n)]
+             for n in (re.sub(r"\bU\. ?S\.?(?=\s|$)", "United States", cited), actual)]
+    if len(sides[0]) != 2 or len(sides[1]) != 2:
+        return False
+    short = False
+    for ours, real in zip(*sides):
+        if ours == real:
+            continue
+        if len(ours) != len(real) or not all(a == b or len(a) == 1 and b[0] == a for a, b in zip(ours, real)) or max(map(len, ours), default=0) < 4:
+            return False
+        short = True
+    return short
+
+
 def _agree_as(cited, actual, common):
     """True unless the cited name and the real name share nothing that identifies a case.
 
@@ -272,6 +289,8 @@ def _agree_as(cited, actual, common):
         return True  # nothing to compare
     if "$" not in cited and _letters(cited) == _letters(actual.split("\t")[0]):
         return True  # "D Amato" and "D'Amato", "J olivet" and "Jolivet", "AF.F" and "A.F.F."
+    if _in_initials(cited, actual):
+        return True
     cited_joined = [cited_t[i] + cited_t[i + 1] for i in range(len(cited_t) - 1)]
     actual_joined = {actual_t[i] + actual_t[i + 1] for i in range(len(actual_t) - 1)}
     raw = [w for w in re.findall(r"[a-z]+", _fold(actual)) if w != "v"]  # "DiRe" for "Di Re": "re" alone is no word of a name

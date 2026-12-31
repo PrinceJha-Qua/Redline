@@ -61,5 +61,45 @@ def test_a_child_named_by_initials():
 def test_a_case_decided_together_needs_both_parties():
     """Rust v. Sullivan was decided with New York v. Sullivan, Secretary of Health and Human Services: "Servs." is no match."""
     assert verdict("Brannigan v. Moskowitz Fin. Servs., LLC, 500 U.S. 173 (1991)")[0] == "FABRICATED"
+    assert verdict("Alberts v. Westinghouse Electric Corp., 354 U.S. 476 (1957)")[0] != "VERIFIED"  # Alberts v. California was
     assert verdict("New York v. Sullivan, 500 U.S. 173 (1991)")[0] == "VERIFIED"
     assert verdict("Alberts v. California, 354 U.S. 476 (1957)")[0] == "VERIFIED"
+
+
+@pytest.mark.parametrize("text, want", [
+    ("United States v. Pennsylvania R. R., 266 U.S. 191 (1924)", ("VERIFIED", None)),  # United States & ICC v. Pennsylvania Railroad
+    ("Commercial Pictures Corp. v. Regents, 346 U.S. 587 (1954)", ("VERIFIED", None)),  # decided with Superior Films
+    ("Neither Scott v. United States, 436 U.S. 128 (1978)", ("VERIFIED", None)),
+    ("Satcher v. Virginia, 507 U.S. 1046 (1993)", ("UNVERIFIABLE", "name_differs")),  # a page of orders
+])
+def test_real_cases_the_benchmark_saw_accused(text, want):
+    assert verdict(text) == want
+
+
+@pytest.mark.parametrize("cited, real, same", [
+    ("U. S. v. Boston & M. R. Co", "United States v. Boston & Maine Railroad", True),
+    ("U. S. v. Boston & M. R. Co", "United States v. Boston & Albany Railroad", False),
+    ("Smith v. B. & M. R. Co", "Smith v. Boston & Maine Railroad", False),  # letters alone fit too many names
+    ("Jones v. Boston & M. R. Co", "Smith v. Boston & Maine Railroad", False),
+    ("S. v. Daniels", "Smith v. Daniels", False),
+])
+def test_a_party_shortened_to_letters(cited, real, same):
+    from redline.citations import _in_initials
+    assert _in_initials(cited, real) is same
+
+
+@pytest.mark.parametrize("cited, real, same", [
+    ("Pinker v. State", "Fluker v. State", True), ("United States v. Family", "United States v. Farrelly", True),
+    ("Roberts v. State", "Falcon v. State", False), ("Porter v. State", "Miller v. State", False),
+])
+def test_a_name_a_few_strokes_off(cited, real, same):
+    assert verify._garbled(cited, real) is same
+
+
+def test_land_sued_by_its_address():
+    land = {"id": "F3d:95:422", "name": "United States v. One Tract of Real Property", "first_page": 422, "last_page": 430, "year": 1996,
+            "cite": "95 F.3d 422", "court": "6th Cir."}
+    cite = extract("United States v. 266 Tonawanda Trail, 95 F.3d 422 (6th Cir. 1996)")[0]
+    assert verify._doubt(None, cite, {"problem": "wrong_name", "page_case": land})[1] == "name_differs"
+    cite = extract("United States v. Harris, 95 F.3d 422 (6th Cir. 1996)")[0]
+    assert verify._doubt(None, cite, {"problem": "wrong_name", "page_case": land}) is None
