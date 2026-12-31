@@ -15,7 +15,7 @@
 ![store](https://img.shields.io/badge/store-one%20SQLite%20file-0f7c6b)
 ![cases](https://img.shields.io/badge/cases-6%2C708%2C407-c0392b)
 ![benchmark](https://img.shields.io/badge/planted%20fakes%20stopped-99.6%25%20of%201%2C155%2C000-2e7d32)
-![tests](https://img.shields.io/badge/tests-958-555)
+![tests](https://img.shields.io/badge/tests-969-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
 **[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales](docs/STORE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Proof records](docs/RECORD.md)** · **[Certificates](docs/CERTIFICATE.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)**
@@ -128,7 +128,7 @@ On top of the verdicts:
 ## How the data is kept
 
 - **Two SQLite files with the same tables,** opened **read-only** and in process. There is no database server.
-  - `data/redline-us.sqlite`: the **core store**. U.S. Reports, F.3d, F.4th and F. Supp. 3d from volume 1 to 2026, and 18 more reporters from about 2018 on: 363,624 cases, 157 MB. It is in this repository compressed (41 MB) and unpacks itself on first use, so a fresh clone runs with no download.
+  - `data/redline-us.sqlite`: the **core store**. U.S. Reports, F.3d, F.4th and F. Supp. 3d from volume 1 to 2026, and 18 more reporters from about 2018 on: 363,569 cases, 157 MB. It is in this repository compressed (41 MB) and unpacks itself on first use, so a fresh clone runs with no download.
   - `data/redline-us-all.sqlite`: the **all-cases store**. 6,708,407 cases, 1.3 GB, built from public data with `make all-cases`: every case the Caselaw Access Project publishes, plus the volumes since 2020.
 - **Read from disk, not loaded.** A check reads the few rows it needs. The server uses about 160 MB of memory with every case in the store, and answers its first question in 0.2 seconds.
 - **Local and private.** A firm's draft brief never leaves the machine (see [Privacy](#privacy)).
@@ -260,13 +260,14 @@ own copy (Docker + Caddy + HTTPS, any Ubuntu VM): [docs/DEPLOY.md](docs/DEPLOY.m
 
 | Path | What | Size |
 |---|---|---|
-| **`data/redline-us.sqlite.xz`** | **The core store, committed to this repo:** U.S. Reports, F.3d, F.4th, F. Supp. 3d and recent state volumes, 363,624 cases. Unpacks to `data/redline-us.sqlite` on first use | 41 MB, 157 MB unpacked |
+| **`data/redline-us.sqlite.xz`** | **The core store, committed to this repo:** U.S. Reports, F.3d, F.4th, F. Supp. 3d and recent state volumes, 363,569 cases. Unpacks to `data/redline-us.sqlite` on first use | 41 MB, 157 MB unpacked |
 | `data/redline-us-all.sqlite` | The all-cases store (`make all-cases`; not in git) | 1.3 GB |
 | `data/opinions/core.sqlite` | The text of the 1,000 most-cited Supreme Court cases, for quote checking | 20 MB |
 | `data/opinions/court_quotes.db` | What other courts quote from 61,519 cases, and how many opinions print the same words | 11 MB |
 | `data/reporters_all.json` | All 401 CAP reporters: how citations name them, and which prove fakes | |
 | `data/pagemap_audit.json` | Pages courts cite as a case start where the data has none (protected from "fabricated") | |
 | `data/us_missing.json` | 698 Supreme Court cases the Harvard scans lack, such as *Bivens* and *Reynolds v. Sims*, from CourtListener | |
+| `data/renumbered.json` | 2,370 cases the Harvard data puts on the wrong page, such as *Johnson v. M'Intosh*, with the page courts cite | |
 | `data/companions.json` | 1,254 cases the Supreme Court decided in another case's opinion (*Alberts v. California* is *Roth*), so citing one is not called a wrong name | |
 | `data/raw/` | Downloaded CAP metadata (not in git) | 3.4 GB gzipped |
 
@@ -335,7 +336,7 @@ web/              index.html (landing) · app.html (checker) · rules.html (cour
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · false_alarms_modern.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
                   crosscheck_raw.py · mutations.py · brief_sweep.py · relate_repro/ · results/
-tests/            961 tests: verdicts, guards, status, agent tools, markup, privacy, store, API
+tests/            969 tests: verdicts, guards, status, agent tools, markup, privacy, store, API
 docs/             RECORD · WORD · TOA · STORE · SCALING_RELATE (history) · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST · COURT_RULES
 data/             redline-us.sqlite.xz (committed store) · modern/ (page maps since 2020) · reporters_all.json · pagemap_audit.json · overrulings.json · companions.json · court_rules/ (AI rules and the source texts)
 scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh · check_court_rules.py (have the orders changed?)

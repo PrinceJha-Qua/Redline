@@ -67,8 +67,8 @@ def test_store_is_read_only(store):
 
 # ---- cases the scans of the U.S. Reports lack (ingest/missing_us.py)
 
-FILLED = [("Bivens v. Six Unknown Named Agents", "403 U.S. 388", 1971), ("Reynolds v. Sims", "377 U.S. 533", 1964),
-          ("Massiah v. United States", "377 U.S. 201", 1964), ("Wyman v. Bowens", "397 U.S. 49", 1970),
+FILLED = [("Bivens v. Six Unknown Named Agents", "403 U.S. 388", 1971), 
+          ("Wyman v. Bowens", "397 U.S. 49", 1970),
           ("United States v. Dixon", "509 U.S. 688", 1993), ("Buckley v. Valeo", "424 U.S. 1", 1976)]
 
 
@@ -103,8 +103,47 @@ def test_a_filled_case_carries_its_overruling(store):
 def test_filled_cases_leave_existing_ids_alone(store):
     import json
     from ingest.build_store import MISSING
+    from ingest.renumber import MOVED
+    moved = {(key, page) for key, cases in json.loads(MOVED.read_text(encoding="utf-8")).items() for _, _, page, *_ in cases}
     for m in json.loads(MISSING.read_text(encoding="utf-8")):
+        if (f"US:{m['volume']}", m["page"]) in moved:
+            continue  # the scan has it too, on another page: one case, which is now at the right one
         rows = store.query("SELECT id, name, cluster FROM cases WHERE volume = :v AND first_page = :p ORDER BY n", {"v": f"US:{m['volume']}", "p": m["page"]})
         ours = [r for r in rows if r["cluster"] == m["cluster"]]
         assert len(ours) == 1 and len({r["id"] for r in rows}) == len(rows), (m, rows)
         assert all(int((r["id"].split(".") + ["1"])[1]) < int((ours[0]["id"].split(".") + ["1"])[1]) for r in rows if not r["cluster"])
+
+
+@pytest.mark.parametrize("name, cite, year, scan", [
+    ("Johnson v. M'Intosh", "21 U.S. 543", 1823, "US:21:240"), ("Page v. Lloyd", "30 U.S. 304", 1831, "US:30:195"),
+    ("Murray v. Schooner Charming Betsy", "6 U.S. 64", 1804, "US:6:34"), ("Reynolds v. Sims", "377 U.S. 533", 1964, "US:377:665"),
+    ("Linkletter v. Walker", "381 U.S. 618", 1965, "US:381:632"), ("Belmontes v. Woodford", "350 F.3d 861", 2003, "F3d:350:809"),
+    ("Knowles v. Shinseki", "571 F.3d 1167", 2009, "F3d:571:1147"), ("Gopets Ltd. v. Hise", "657 F.3d 1024", 2011, "F3d:657:1010")])
+def test_cases_stand_at_the_page_courts_cite_and_not_the_page_of_the_scan(store, monkeypatch, name, cite, year, scan):
+    monkeypatch.setenv("REDLINE_DIRECTORY", "none")
+    v = _say(store, f"{name}, {cite} ({year}).")
+    assert v["verdict"] == "VERIFIED" and v["case"]["cite"] == cite and v["case"]["id"] == scan and not v["warnings"], v["reason"]
+    assert len(store.query("SELECT id FROM cases WHERE volume = :v AND first_page = :p AND name = :n", {"v": ":".join(scan.split(":")[:2]), "p": v["case"]["first_page"], "n": v["case"]["name"]})) == 1
+
+
+def test_moving_cases_twice_changes_nothing(tmp_path):
+    import json
+    import shutil
+    import sqlite3
+    from ingest.renumber import MOVED, apply
+    from redline.store import DEFAULT_STORE
+    copy = tmp_path / "store.sqlite"
+    shutil.copy(DEFAULT_STORE, copy)
+    db = sqlite3.connect(copy)
+    before = db.execute("SELECT * FROM volumes WHERE key IN ('US:21', 'US:381', 'F3d:350')").fetchall()
+    assert apply(db, json.loads(MOVED.read_text(encoding="utf-8"))) == 0
+    assert db.execute("SELECT * FROM volumes WHERE key IN ('US:21', 'US:381', 'F3d:350')").fetchall() == before
+
+
+def test_the_pages_of_a_moved_opinion_follow_its_citation():
+    from redline.quotes import texts
+    case = {"id": "F3d:571:1147", "first_page": 1167, "last_page": 1170}
+    part = {"type": "majority", "author": "", "first_page": 1147, "text": "one two \x011148\x02three", "notes": []}
+    assert texts({"parts": [part]}, case)[0].page == [1167, 1167, 1168]
+    assert texts({"parts": [part | {"first_page": 1167, "text": "one \x011168\x02two"}]}, case)[0].page == [1167, 1168]  # its text had the right numbers
+    assert texts({"parts": [part]}, case | {"id": "US:21:240", "first_page": 543, "last_page": 605})[0].page == [None] * 3  # another printing

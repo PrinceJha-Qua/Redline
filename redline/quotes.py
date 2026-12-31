@@ -407,7 +407,18 @@ class _Text:
         return " ".join(self.flat[self.at[a][0]:self.at[b][1]].split())
 
 
-def texts(opinion):
+def _moved(opinion, case):
+    """What to add to the page numbers in an opinion's text to get the pages courts cite. A few volumes were numbered wrongly when they were
+    scanned: the store has the right pages (ingest/renumber.py), and the case's id still has the scan's. None when no number does it."""
+    scan = re.match(r"[^:]+:\d+:(\d+)", case["id"]) if case else None
+    by = case["first_page"] - int(scan[1]) if scan and case.get("first_page") else 0
+    if not by:
+        return 0
+    pages = [int(p) for part in opinion["parts"] for p in (part["first_page"], *re.findall(f"{PAGE}(\\d+){END}", part["text"])) if p]
+    return next((x for x in (0, by) if pages and case["first_page"] <= min(pages) + x and max(pages) + x <= case["last_page"]), None)
+
+
+def texts(opinion, case=None):
     """The parts of an opinion in the order they should be searched: the court's own words before a dissent's,
     text before footnotes, and the syllabus last because it is not part of the opinion."""
     rank = {"majority": 0, "head": 9}
@@ -415,6 +426,9 @@ def texts(opinion):
     for part in sorted(opinion["parts"], key=lambda p: rank.get(p["type"], 1)):
         out.append(_Text(part["text"], part["first_page"], part))
         out += [_Text(n["text"], n["page"], part, n["label"]) for n in part["notes"]]
+    if (by := _moved(opinion, case)) != 0:
+        for text in out:
+            text.page = [p + by if p and by else None for p in text.page]
     return out
 
 
@@ -854,6 +868,11 @@ def _side(rows, quote, passage, near=3):
 _CUT = re.compile(r"(?:\.\s*){3,}|…|\*\s*\*\s*\*|\[[^\]]*\s[^\]]*\]|\[\]")
 
 
+def _elsewhere(shelf, case):
+    """How other courts quote the case, under the page they cite, which is not always the one in its id."""
+    return shelf.quoted(":".join([*case["id"].split(":")[:2], str(case["first_page"])]) if case.get("first_page") else case["id"])
+
+
 def _quoted_by(rows, quote):
     """How many other opinions, at the least, quote these very words from the case. 0 when courts mostly print that stretch of words
     another way, or when the quotation is too short to say."""
@@ -971,7 +990,7 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
     def text_of(case):
         if case["id"] not in opinions:
             opinion = shelf.get(case["id"])
-            opinions[case["id"]] = {**opinion, "words": texts(opinion)} if opinion else None
+            opinions[case["id"]] = {**opinion, "words": texts(opinion, case)} if opinion else None
         return opinions[case["id"]]
 
     def unchecked(code, reason, case=None):
@@ -998,6 +1017,7 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
 
     # The brief names a page before the opinion begins: the reporter's syllabus, which Redline does not hold.
     opens = min((p["first_page"] for p in opinion["parts"] if p["type"] != "head" and p["first_page"]), default=0) if opinion else 0
+    opens += opens and (_moved(opinion, case) or 0)
     syllabus = " U.S. " in case["cite"] and bool(event["pins"]) and all(case.get("first_page", 0) <= x and y < opens for x, y in event["pins"])
     near = None
     if found and event["pins"] and not _on(event["pins"], found):
@@ -1058,14 +1078,14 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
             none, more = f"Redline's source has no text for {_label(case)}.", {}
         else:
             none, more = f"The text of {_label(case)} is not on this machine.", {"volume": key}
-        many = _quoted_by(shelf.quoted(case["id"]), quote)
+        many = _quoted_by(_elsewhere(shelf, case), quote)
         return {**unchecked("no_text", none + (f" But {many:,} or more other opinions quote these same words from this case." if many else ""), case),
                 **more, **({"quoted_by": many} if many else {})}
     if certain is None and (close or size >= MIN_WORDS):
         return unchecked("unclear_source", f"The brief credits these words to another source, so Redline did not hold them against {_label(case)}.", case)
     if close:
         d = found["differences"]
-        side, many = _side(shelf.quoted(case["id"]), quote, found["passage"])
+        side, many = _side(_elsewhere(shelf, case), quote, found["passage"])
         if side == "brief":  # "tlie", "2265" for 2255: the copy is misprinted, and so is no evidence against the brief
             return answer("MATCHES", f"These words are in {_label(case)}, {where}.", case, {**found, "differences": []}, opinion, pin=pin,
                           notes=[f"Against Redline's copy, {_describe(d[0])}. But {many:,} or more other opinions quote this case as the brief does, so "
@@ -1081,7 +1101,7 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
     if not certain:
         return unchecked("unclear_source", f"These words are not in {_label(case)}, the nearest citation, but the brief does not clearly "
                                            "credit them to it.", case)
-    if many := _quoted_by(shelf.quoted(case["id"]), quote):
+    if many := _quoted_by(_elsewhere(shelf, case), quote):
         return {**unchecked("quoted_by_courts", f"These words are not in Redline's copy of {_label(case)}, but {many:,} or more other opinions quote them from this "
                                                 "case, so the copy may be incomplete. Read the opinion before relying on them.", case), "quoted_by": many}
     return answer("NOT_FOUND", f"These words are not in Redline's copy of {_label(case)}. Read the opinion before relying on them.",

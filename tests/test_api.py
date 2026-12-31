@@ -50,7 +50,7 @@ def test_coverage(client):
     assert body["engine"] == "SQLite"
     assert {r["abbr"] for r in body["reporters"] if r["proves"]} == {"U.S.", "F.3d", "F.4th", "F. Supp. 3d", "So. 3d", "S.W.3d",
                                                                       "Cal. 5th", "Cal. App. 5th"}
-    assert len(body["reporters"]) == 22 and body["cases"] == 363624
+    assert len(body["reporters"]) == 22 and body["cases"] == 363569
 
 
 def test_mcp_lists_and_calls_tools(client):
