@@ -164,6 +164,13 @@ def test_words_a_scan_broke_in_two_are_found_on_the_cited_page():
     assert (q["page"], q["pin"]["verdict"], q["notes"]) == (89, "ON_PAGE", [])
 
 
+def test_line_numbers_of_pleading_paper_are_not_words_of_the_quotation():
+    margin = " ".join(f"{w} {i // 3 + 11} ||" if i % 3 == 2 else w for i, w in enumerate(THREADBARE.split()))
+    text = f"“{margin}” {IQBAL}, 678 (2009)."
+    q = one(text)
+    assert q["verdict"] == "MATCHES" and q["text"] == margin and text[slice(*q["span"])] == margin
+
+
 def test_a_note_on_a_dissent():
     dissent = next(p for p in Shelf().get("US:550:544")["parts"] if p["type"] == "dissent")
     words = next(s for s in dissent["text"].split(". ") if 12 < len(s.split()) < 30 and s.isascii() and '"' not in s and not any(c < " " for c in s))
