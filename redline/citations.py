@@ -77,6 +77,7 @@ def _abbreviation(word):
     return core[:1].isupper() and core.lower() not in _SENTENCE_ENDERS
 
 
+@lru_cache(maxsize=65536)
 def _fold(text):
     """Drop accents and undo the commonest OCR swaps: "Muñiz" -> "muniz", "Cornejo" ~ "Camejo"."""
     text = re.sub("[‐-―−]", "-", text).replace("fñ", "ffi")  # "Al–Moayad" typed with a dash is "Al-Moayad"
@@ -84,13 +85,14 @@ def _fold(text):
     return text.lower().replace("rn", "m").replace("ri", "n")  # "Cornejo"/"Camejo", "Marin"/"Mann"
 
 
+@lru_cache(maxsize=65536)
 def name_tokens(text):
     text = re.sub(r"(?<![A-Za-z])([A-Z])_+", r"\1.", text or "")  # "I_L_ v. State": the child's initials
     text = re.sub(r"(?<=[A-Z])&(?=[A-Z]\b)", "", text)  # "PG&E" is "PGE", the initials of "Pacific Gas & Electric"
     text = re.sub(r"(?<=\b[A-Z]\.) ?& ?(?=[A-Z]\.)", " ", text)  # "A. T. & S. F. Ry." is "ATSF Ry."
     text = re.sub(r"\b(?!v\b)([A-Za-z])\.(?:(?=[A-Za-z]\b)|\s(?=(?!v\b)[A-Za-z](?:\.|$)))", r"\1", text)  # "J.J." and "J. J." -> "JJ."
     words = re.findall(r"[a-z0-9]+", _fold(text).replace("'", "").replace("’", ""))
-    return [w for w in words if w not in _STOP and not w.isdigit() and len(w) > 1]
+    return tuple(w for w in words if w not in _STOP and not w.isdigit() and len(w) > 1)
 
 
 def _abbreviates(short, long):
@@ -107,6 +109,7 @@ def _abbreviates(short, long):
     return all(ch in it for ch in short)
 
 
+@lru_cache(maxsize=65536)
 def _same_word(c, a):
     if c == a or {c, a} == {"railroad", "railway"}:
         return True
@@ -195,6 +198,7 @@ def _agencies(cited):
     return {w.lower() for w in capitals} & _LITIGANTS
 
 
+@lru_cache(maxsize=65536)
 def _agency_acronym(word, plain):
     """"DOJ" for "Department of Justice": initials that count "of", which most acronyms leave out. `plain` is the
     real name, folded. One agency is a party to hundreds of cases, so this never identifies a case on its own."""
@@ -222,7 +226,7 @@ def _syllables(word, party):
 _SHORT_FORMS = [(re.compile(r"\bR\. ?R(?:s?\.|$)|\bRR\b"), "Railroad"), (re.compile(r"\bEd\.?$"), "Education"), (re.compile(r"\bRys?\."), "Railway"), (re.compile(r"\bAm(?:\.|$)"), "American"),
                 (re.compile(r"\bAmtrak\b", re.I), "National Railroad Passenger"), (re.compile(r"\bFannie Mae\b", re.I), "Federal National Mortgage"),
                 (re.compile(r"\bFreddie Mac\b", re.I), "Federal Home Loan Mortgage"),
-                (re.compile(r"\bTr\."), "Trust"), (re.compile(r"^Ct\."), "Connecticut"), (re.compile(r"\bCt\b\.?"), "Court"), (re.compile(r"\bMfg\b\.?"), "Manufacturing"), (re.compile(r"\bS\.?[Ww]\."), "Southwest"), (re.compile(r"\bN\.?[Ww]\."), "Northwest"), (re.compile(r"\bGE\b"), "General Electric"),
+                (re.compile(r"\bTr\."), "Trust"), (re.compile(r"\bP['’]ship\b"), "Partnership"), (re.compile(r"^Ct\."), "Connecticut"), (re.compile(r"\bCt\b\.?"), "Court"), (re.compile(r"\bMfg\b\.?"), "Manufacturing"), (re.compile(r"\bS\.?[Ww]\."), "Southwest"), (re.compile(r"\bN\.?[Ww]\."), "Northwest"), (re.compile(r"\bGE\b"), "General Electric"),
                 (re.compile(r"\bCHAMPUS\b"), "Civilian Health Medical Program Uniformed Services")]
 
 
@@ -236,6 +240,7 @@ _SHORT_FORMS += [(re.compile(rf"\b{short}"), word) for short, word in (
 _STATE_OF = re.compile(r"\b(State|Commonwealth|People) of (?:the State of )?[A-Z][\w.]*(?: (?:York|Jersey|Hampshire|Mexico|Carolina|Dakota|Island|Virginia|Y\.|J\.|H\.|M\.|C\.|D\.|I\.|Va\.?))?")
 
 
+@lru_cache(maxsize=65536)
 def _spelled_out(name):
     """"Am. R.R." -> "Am. American R.R. Railroad": the short form stays, as it may be how the data has it."""
     for short, word in _SHORT_FORMS:
@@ -248,6 +253,7 @@ def _initials(plain):
                    if w not in {"of", "the", "and", "v", "for", "in", "on", "ex", "rel", "a", "an"})
 
 
+@lru_cache(maxsize=65536)
 def _letters(name):
     return re.sub(r"[^a-z]", "", _fold(name))
 
@@ -411,11 +417,11 @@ def nearly(cited, names):
                                                       for a, b in zip(ours, k)) for k in known)
 
 
-_CAPTION = re.compile(r"\b(?:In re|Ex parte|In the Matter of|Matter of|In (?:the )?Interest of|ex rel\b)", re.I)
+_CAPTION = re.compile(r"\b(?:In re|Ex parte|In the Matter of|Matter of|In (?:the )?(?:Best )?Interests? of|Succession of|ex rel\b)", re.I)
 # "Garran v. SMS Financial V, LLC (In re Garran), 305 F.3d 597": how bankruptcy and family cases are cited
 _ALSO_CALLED = re.compile(r"\s*\(((?:In re|Ex parte|In the (?:Matter|Interest) of|Matter of)\s[^()\n]{2,140}?)\)(?=,?\s*$)", re.I)
 # "The Conemaugh, 189 U.S. 158": a ship, at the start of a sentence or after a signal
-_SHIP = re.compile(r"(?:^|[.;:(“\"]\s*|\b(?:[Ss]ee|[Ss]ee also|[Cc]f\.|[Ii]n|[Aa]ccord|[Cc]iting|[Qq]uoting|and)\s)(The (?!(?:\w+ )?(?:Court|Circuit|Amendment|Constitution|Congress|Act|Clause|Rule|Board|Commission|Government|State|Code|Statute|Commissioner|Secretary)s?\b)[“\"]?[A-Z][\w.'’]*(?: (?:[A-Z][\w.'’]*|of|de|del|la)){0,4}[”\"]?),\s*$")
+_SHIP = re.compile(r"(?:^|[.;:(“\"]\s*|\b(?:[Ss]ee|[Ss]ee also|[Cc]f\.|[Ii]n|[Aa]ccord|[Cc]iting|[Qq]uoting|and)\s)(The (?!(?:\w+ )?(?:Court|Circuit|Amendment|Constitution|Congress|Act|Clause|Rule|Board|Commission|Government|State|Code|Statute|Commissioner|Secretary)s?\b)[“\"]?\s?[A-ZÆŒ][\w.'’]*(?: (?:[A-Z][\w.'’]*|&|of|de|del|la)){0,5}[”\"]?),\s*$")
 
 
 def is_caption(name):
@@ -449,6 +455,13 @@ _RUN_ON = re.compile(r"(?:^|,\s)\d+\s[A-Z][\w.' ]{0,20}?,?\s\d+(?:,\s[\d\-–]+)
 OTHER_CITE = re.compile(r"(?<=[\w.)]),\s*\d{1,4}\s+[A-Z][A-Za-z.]{1,8}(?:\s?(?:[A-Z][a-z]{0,6}\.?|\d[a-z]+|\(\d[a-z]+\)))*,?\s*[DS]?\d{1,5}(?:,\s*(?:at\s+)?\d+(?:[-–]\d+)?)*$")
 
 
+# "Kale v. Obuchowski (7th Cir. 1993) 985 F.2d 360", "People v. McElroy (1897) 116 Cal. 583": the California style, court and year first
+_YEAR_FIRST = re.compile(r"(?<=[A-Za-z.'’\]])\s?\(((?:[A-Z0-9][^()]{1,40}?\s)?)(1[6-9]\d\d|20\d\d)\),?\s*$")
+# "In re Cymbalta Litigation (No. II), 138 F. Supp. 3d", "Compton v. Citibank (South Dakota), N.A., 364 S.W.3d": part of the name, not a court and year
+_IN_THE_NAME = re.compile(r"\s\((?![^()]*(?:\d{4}|\bv\.|\bJ\.|curiam|concurring|dissenting|opinion|Cir\.|\b(?:In re|Ex parte|Matter of)\b))(?:[A-Z]|[Nn][Oo]\. ?|\d)[^()]{0,60}\)"
+                          r"(?=(?:[.,]?\s(?:N\.\s?A\.|Inc|Ltd|L\.?L\.?C|L\.?P|Co|Corp|Litig|Litigation|Cases?)(?!\w)[^()]{0,16})?,\s*$)")
+
+
 def _cited_name(text, cite, start, paragraph=0):
     """The words before the citation, back to the previous citation boundary. `paragraph` is where the paragraph (or the
     page of a PDF) begins: a name may run over that, but nothing before a whole name is part of it."""
@@ -475,7 +488,7 @@ def _cited_name(text, cite, start, paragraph=0):
         window = window[run_on[-1].end():]
     at = max(window.rfind(" v. "), window.rfind(" v "))
     if at < 0:
-        m = re.search(r"\b(?:In re|Ex parte|Matter of|In the Matter of|In (?:the )?Interest of)\s.*$", window)
+        m = re.search(r"\b(?:In re|Ex parte|Matter of|In the Matter of|In (?:the )?(?:Best )?Interests? [oO]f:?|Succession of)\s.*$", window)
         return m.group(0)[-140:] if m else ""  # prose, not a case name
     if re.search(r"\.\s+\.|\d+\.\s+[A-Z][a-z]{2,}|[a-z]{2}[.?!][”\"](?:\s|$)", window[at:]):
         return ""  # sentence break after "v.": that "v." belonged to an earlier citation
@@ -558,6 +571,7 @@ _MISTYPED = [(re.compile(pattern), right) for pattern, right in (
     (r"(?<=\d )(?:F|f)\.? ?(?:S|s)upp\.? ?(?:2d|2nd)\.? ?(?=(?:at )?\d)", "F. Supp. 2d "),
     (r"(?<=\d )(?:F|f)\.? ?(?:S|s)upp\.? ?(?:3d|3rd)\.? ?(?=(?:at )?\d)", "F. Supp. 3d "),
     (r"(?<=\d )(?:S\.? ?Ct|s\. ?ct)\.? ?(?=(?:at )?\d)", "S. Ct. "),
+    (r"(?<=\(\d )Cr\.?(?=\) ?\d)", "Cranch"),  # "7 U.S. (3 Cr.) 267"
     # "493 S.W.2d 1. c. 35" is "l. c." (at the place cited), with an l read as a 1: never page 1
     (r"(?<=\d S\.W\.[23]d),? [1lI]\.? ?c\.(?= ?\d)", " at"),
     (r"(?<=\d )U\. ?S\.,? \d{1,2} (?:Pet|How|Wall|Cranch|Wheat|Dall|Black)\. (?=\d)", "U.S. "),  # "32 U.S. 7 Pet. 404"
@@ -653,6 +667,10 @@ def extract(text):
 
     def named(start):
         name = _cited_name(flat, c, start, broken(start))
+        if not name and (part := _IN_THE_NAME.search(flat[max(0, start - 200):start])):
+            i = max(0, start - 200)
+            whole = flat[:i + part.start()] + flat[i + part.end():start]
+            name = _cited_name(whole, c, len(whole), broken(start))
         name = _TABLE_HEAD.sub("", name)
         page = _PAGES_BEFORE.match(name)  # in a table of authorities, the page numbers of the entry above
         if page and (page.group(2) or (i := flat.rfind(page.group(), 0, start)) >= 0 and text[at[i + page.end() - 1]] in "\r\n"):
@@ -709,7 +727,14 @@ def extract(text):
                 matched, page = matched[:matched.rfind(page)].rstrip() + f" {real}", str(real)
                 end += taken
                 after = flat[end:end + 80]
-        name, docket = "" if short else named(start), ""
+        first = _YEAR_FIRST.search(flat[max(0, start - 60):start]) if not short else None
+        if first:
+            head = max(0, start - 60) + first.start()
+            name, docket = _cited_name(flat[:head] + ", ", c, head + 2, broken(start)), ""
+            if name and not year:
+                court, year = first[1].strip(" ,"), int(first[2])
+        else:
+            name, docket = "" if short else named(start), ""
         if not short and _DATABASE.search(reporter):  # "Doe v. Roe, No. 19-cv-1234 (ABC), 2020 WL 1234567, at *3 (S.D.N.Y. Jan. 3, 2020)"
             before, docket = before_number(flat[max(0, start - 300):start])
             name = "" if not_a_case(flat[max(0, start - 120):start]) else plain_name(_cited_name(before, None, len(before)) or name)

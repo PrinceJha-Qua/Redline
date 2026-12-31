@@ -439,3 +439,13 @@ def test_other_courts_show_that_the_copy_is_misprinted(courts):
 
 def test_without_the_file_nothing_changes():
     assert Shelf().quoted("US:556:662") == [] and quotes._side([], "a b c", "a x c") == (None, 0)
+
+
+def test_words_may_be_from_the_opinion_on_appeal():
+    invented = "“the practice complained of falls within the scope of the consent the plaintiffs gave when they signed.”"
+    q = one(f"The court held that {invented} {IQBAL}, 678 (2009), aff'd, 745 F. App'x 8, 9 (9th Cir. 2018).")
+    assert (q["verdict"], q["reason_code"]) == ("NOT_CHECKED", "later_opinion") and "745 F. App'x 8" in q["reason"]
+    q = one(f"The court held that {invented} {IQBAL}, 678 (2009), cert. denied, 745 F. App'x 8, 9 (9th Cir. 2018).")
+    assert q["verdict"] == "NOT_FOUND"
+    q = one(f"The court held that “{THREADBARE}” {TWOMBLY}, 555 (2007), aff'd, {IQBAL}, 678 (2009).")
+    assert q["verdict"] == "MATCHES" and q["case"]["id"] == "US:556:662"

@@ -103,3 +103,56 @@ def test_land_sued_by_its_address():
     assert verify._doubt(None, cite, {"problem": "wrong_name", "page_case": land})[1] == "name_differs"
     cite = extract("United States v. Harris, 95 F.3d 422 (6th Cir. 1996)")[0]
     assert verify._doubt(None, cite, {"problem": "wrong_name", "page_case": land}) is None
+
+
+@pytest.mark.parametrize("text, name, year", [
+    ("Kale v. Obuchowski (7th Cir. 1993) 985 F.2d 360", "Kale v. Obuchowski", 1993),
+    ("(People v. McElroy (1897) 116 Cal. 583, 586)", "People v. McElroy", 1897),
+    ("Smith v. Jones, 5 F.3d 1 (9th Cir. 1993) 985 F.2d 360", "", None),  # the court and year of the citation before
+    ("CFTC v. Incomco, Inc. (Lincolnwood), 580 F.Supp. 1486 (S.D.N.Y. 1984)", "CFTC v. Incomco, Inc", 1984),
+    ("Compton v. Citibank (South Dakota), N.A., 364 S.W.3d 866 (Tex. App. 2012)", "Compton v. Citibank, N.A", 2012),
+    ("In re Cymbalta Products Liability Litigation (No. II), 138 F. Supp. 3d 1345 (J.P.M.L. 2015)", "In re Cymbalta Products Liability Litigation", 2015),
+    ("In the Best Interest of E.T., 106 S.W.3d 817 (Tex. App. 2003)", "In the Best Interest of E.T", 2003),
+])
+def test_names_before_a_parenthesis_are_read(text, name, year):
+    cite = extract(text)[-1]
+    assert (cite["name"], cite["year"]) == (name, year)
+
+
+def test_a_fake_in_the_california_style_is_caught():
+    assert verdict("Brenner v. Halloway (1967) 388 U.S. 1") == ("FABRICATED", None)
+    assert verdict("Loving v. Virginia (1967) 388 U.S. 1") == ("VERIFIED", None)
+
+
+@pytest.mark.parametrize("cited, name, title, missing", [
+    ("In re Stalter", "Scott v. State", "Willie SCOTT v. STATE of Mississippi", True),
+    ("In re Brian F.", "Bellamy v. Fischer", "George Bellamy v. Brian Fischer, as Commissioner", False),
+    ("Wisconsin Central Rd. Co. v. United States", "Wisconsin Central Railroad v. United States", "", False),
+    ("United States v. Western Pacific R.R.", "United States v. Western Pacific Railroad", "", False),
+    ("United States v. Shelly Oil Co.", "United States v. Skelly Oil Co.", "", False),
+    ("In re A. S.", "Smith v. Jones", "", False),  # only letters: nothing to go by
+])
+def test_the_telling_word_of_a_name(cited, name, title, missing):
+    assert verify._telling_word_missing({cited}, name, title) is missing
+
+
+def test_cranch_shortened_to_two_letters():
+    assert verdict("Marbury v. Madison, 5 U.S. (1 Cr.) 137 (1803)") == ("VERIFIED", None)
+
+
+@pytest.mark.parametrize("text", ["Daniels v. Allen, 344 U.S. 443 (1953)",
+                                  "In re Int'l Club Enter., Inc., 109 B.R. 562 (Bankr. D.R.I. 1990)"])
+def test_other_real_names(text):
+    cite = service.check_text(text)["citations"][0]
+    assert cite["verdict"] == "VERIFIED" or cite.get("reason_code") == "outside_coverage", cite["reason"]
+
+
+def test_a_shortened_word_is_the_telling_word():
+    assert not verify._telling_word_missing({"In re Int'l Club Enter., Inc"}, "Geremia v. Fordson Associates (In re International Club Enterprises, Inc.)", "")
+    assert verify._thin({"name": "In re Stalter", "parties": ""}, {"case": {"name": "Scott v. State"}, "title": "Willie SCOTT v. STATE of Mississippi", "reason": ""})
+    assert not verify._thin({"name": "In re Anthony T", "parties": ""},
+                            {"case": {"name": "San Diego County Health and Human Services Agency v. Brooke H."}, "title": "", "reason": ""})
+    assert not verify._telling_word_missing({"In re 229 Main St. Ltd. P’ship"}, "229 Main Street Ltd. Partnership v. Massachusetts Department of Environmental Protection", "")
+    # every word but the one that says which case it is
+    assert verify._thin({"name": "In re New York City Asbestos Litigation", "parties": ""},
+                        {"case": {"name": "Wilson v. New York City Transit Authority"}, "title": "", "reason": ""})

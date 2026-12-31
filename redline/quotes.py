@@ -95,6 +95,8 @@ _PARALLEL_GAP = re.compile(r"(?:,\s*(?:at\s+)?[\d\s,&*–—-]*(?:\s*n{1,2}\.\s?
 _QUOTING = re.compile(r"\b(?:quoting|citing|cited in|quoted in)\s+(?:\w+\s+)?$", re.I)
 # "aff'd, 561 U.S. 358 (2010)": what follows is still about the case before.
 _HISTORY = re.compile(r"(?:\b(?:aff|rev)['’]d|\b(?:affirmed|reversed|vacated|remanded|overruled|abrogated|superseded|modified|amended|cert\.|certiorari|recognized))\b[^()“”\"]{0,80}$", re.I)
+# "262 F. Supp. 3d 943 (N.D. Cal. 2017), aff'd, 745 F. App'x 8": the words may be from either opinion
+_ON_APPEAL = re.compile(r"^[\s,;]*(?:\w+\s+){0,3}?(?:(?:aff|rev)['’]d|affirmed|reversed|vacated|remanded|modified|amended|opinion after)\b(?![^()]*\bcert)", re.I)
 _IN_PARENS = re.compile(r"[\s,.;]*(?:\([^()]*\)[\s,.]*)*\([^()“\"]*[“\"]?")
 _WEAK_SIGNAL = re.compile(r"\b(?:in|cf|also|accord|but|e\.g|generally|compare)\b", re.I)
 _YEAR_PAREN = re.compile(r"[^()\n]{0,40}\((?:[^()]*?)\b(?:1[6-9]|20)\d\d\)")
@@ -145,6 +147,8 @@ def _events(text, citations):
                            and (between.count("(") > between.count(")") or _QUOTING.search(between)
                                 or prior["nested"] and ")" not in between and re.fullmatch(r"[\s;,]*(?:and\s*)?", between)))
         history = bool(prior and "\n\n" not in between and _HISTORY.search(between))
+        if history and not e["id"] and prior["cite"] is not None and _ON_APPEAL.match(between):
+            prior["later"] = e["cite"]
         e["nested"] = e["nested"] or history
         e["sure"] = not e["id"] and not history
         e["quoted"] = bool(prior and "\n\n" not in between and _QUOTING.search(between))
@@ -946,6 +950,16 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
     if close and size == MIN_WORDS and [d["brief"] for d in found["differences"]] == [pattern(quote)[0][-1]]:
         close = False  # "Thus, unsupported by probable cause": the brief's own first word, and four words that are the court's
         size -= 1
+    if size >= MIN_WORDS and not close and event.get("later") is not None:
+        appeal = citations[event["later"]]
+        theirs = text_of(appeal["case"]) if appeal.get("case") else None
+        there = locate(quote, theirs["words"], shelf, omitted) if theirs else None
+        if there and not there["differences"]:
+            return answer("MATCHES", f"These words are in the later opinion the brief gives with the citation, {_label(appeal['case'])}, {_where(there)}.",
+                          appeal["case"], there, theirs, notes=[])
+        if not theirs:
+            return unchecked("later_opinion", f"The brief cites {_label(case)} together with a later opinion in the same case, {appeal['text']}. Redline does not "
+                                              "have that opinion's text, and the words may be from it. Check them by hand.", case)
     # Exactly these words in another case the brief cites: the quotation is real, its citation is not.
     if size >= MIN_WORDS and not close:
         for other in {c["case"]["id"]: c["case"] for c in citations if c.get("case") and c["case"]["id"] != case["id"]}.values():
