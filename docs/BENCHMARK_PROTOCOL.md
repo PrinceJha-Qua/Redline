@@ -187,3 +187,9 @@ A missed mark is published as missed.
   a fake made from a real case, where the correction is the very citation it was made from. A correction to any other case, or of an invented or
   swapped name, is counted as a mistake ("wrongly corrected"). The mark of 80% stays on "proved fake" alone, as it was set; the two together
   are reported beside it. Corrections of real citations are judged like accusations.
+- **2026-12-31, before any result was read:** the repeat of Track 3 on volumes 41 to 60 of the draw, announced for `f7bf493`, had stopped after
+  14 volumes. It is done again, all 20, on `104b52a`. The 14 were not looked at.
+- **2026-12-31, the fifth run stopped after 7 of its 1,688 jobs:** `104b52a` called 479 of the first 11,340 real citations "a typing slip" because the
+  citation printed beside them proved the case, although nearly all of them were right as printed. That is a fault of the new answer, not of the
+  volumes. It was fixed in `ca34205` (pull request 34), and the whole run started again on that version with the same seed. Of its fakes, only the 5,000 "page of another case"
+  in A.D. had been answered; what was looked at there is how the typing-slip answer is counted.
