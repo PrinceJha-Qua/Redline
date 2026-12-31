@@ -682,6 +682,20 @@ def _one_slip(number):
     return sorted(int(x) for x in out if x and x[0] != "0" and int(x) != int(number))
 
 
+_ABOUT = re.compile(r"\b(?:In re|Matter of|Ex parte|Estate of|Interest of|Application of|ex rel)\b", re.I)
+
+
+def _other_state(cited, real):
+    """The brief gives one state's court and the case is another's: "Tex. App." and "Mo. Ct. App."."""
+    ours, theirs = (re.match(r"([A-Z][a-z]{1,4}|N\. ?[A-CE-Z][a-z]*|N\. ?D(?!\.\s?[A-Z])|S\. ?C|S\. ?D(?!\.\s?[A-Z])|W\. ?Va)\b\.?", x or "") for x in (cited, real))
+    ours, theirs = (m and re.sub(r"[^a-z]", "", m[1].lower()) for m in (ours, theirs))
+    return bool(ours and theirs and ours in _STATES and theirs in _STATES and ours != theirs)
+
+
+_STATES = frozenset("ala ariz ark cal colo conn del fla ga haw idaho ill ind iowa kan ky la me md mass mich minn miss mo mont neb nev nh nj nm ny nc nd ohio "
+                    "okla or pa ri sc sd tenn tex utah vt va wash wva wis wyo".split())
+
+
 def _mistyped(store, cite):
     """The real case the brief most likely means, when the citation is one slip away from it: "Celotex Corp. v. Catrett, 417 U.S. 317"
     is at 477 U.S. 317. None when no case fits, or more than one does."""
@@ -705,6 +719,10 @@ def _mistyped(store, cite):
             bits = max((name_evidence(x, c["name"], c.get("title"), same=None) or 0) for x in {name, *readings})
             if _letters(name) == _letters(c["name"]) and set(name_tokens(name)) - _ROLES - set(_name_words()):
                 bits += 5  # letter for letter, with a word too rare for the list: "Blockburger v. United States"
+            if not two and re.search(r"\sv\.?\s", c["name"]) and not re.search(_ABOUT, c.get("title") or ""):
+                bits -= 6  # "In re Hoffman" is not every suit with a Hoffman in it
+            if _other_state(cite.get("court"), c.get("court")):
+                bits -= 6  # "Cook v. State" of Georgia is not the one of Texas
             gap = abs(year - c["year"]) if year and c.get("year") else None
             if bits + (0 if gap is None else 5 if gap <= 1 else -6) >= SLIP:
                 found[c["id"]] = c
