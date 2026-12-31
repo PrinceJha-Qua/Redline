@@ -1,98 +1,100 @@
 {
- "engine": "77e3851",
- "volumes": 40,
- "opinions": 5012,
- "quotations": 105212,
+ "engine": "6aec78a",
+ "volumes": 20,
+ "opinions": 2441,
+ "quotations": 55679,
  "answers": {
-  "NOT_CHECKED:no_text": 43877,
-  "MATCHES": 42521,
-  "NOT_CHECKED:case_not_verified": 10554,
-  "ALTERED": 3358,
-  "NOT_CHECKED:too_short": 2677,
-  "NOT_CHECKED:unclear_source": 2008,
-  "NOT_FOUND": 94,
-  "NOT_CHECKED:fabricated_citation": 62,
-  "WRONG_CASE": 61
+  "NOT_CHECKED:no_text": 23310,
+  "MATCHES": 22485,
+  "NOT_CHECKED:case_not_verified": 5866,
+  "ALTERED": 1540,
+  "NOT_CHECKED:too_short": 1353,
+  "NOT_CHECKED:unclear_source": 998,
+  "NOT_FOUND": 47,
+  "NOT_CHECKED:later_opinion": 28,
+  "NOT_CHECKED:fabricated_citation": 23,
+  "WRONG_CASE": 21,
+  "NOT_CHECKED:syllabus": 8
  },
- "compared": 46034,
+ "compared": 24093,
  "matched": {
-  "k": 42521,
-  "n": 46034,
-  "rate": 0.9236868401616197,
+  "k": 22485,
+  "n": 24093,
+  "rate": 0.9332586228365085,
   "ci95": [
-   0.9212238303773801,
-   0.9260962586119985
+   0.9300338938326622,
+   0.93637835639849
   ]
  },
  "changed": {
   "negation dropped": {
-   "k": 9966,
-   "n": 10277,
-   "rate": 0.9697382504621972,
+   "k": 5338,
+   "n": 5512,
+   "rate": 0.9684325108853411,
    "ci95": [
-    0.9662416082115624,
-    0.9729652316070347
+    0.9634709060453304,
+    0.9728896254708115
    ]
   },
   "word added": {
-   "k": 28874,
-   "n": 28970,
-   "rate": 0.9966862271315153,
+   "k": 15903,
+   "n": 15958,
+   "rate": 0.9965534528136358,
    "ci95": [
-    0.9959547999133116,
-    0.9973150338401642
+    0.9955161781381745,
+    0.9974025655041505
    ]
   },
   "word dropped": {
-   "k": 27985,
-   "n": 28970,
-   "rate": 0.9659993096306524,
+   "k": 15414,
+   "n": 15958,
+   "rate": 0.9659105151021431,
    "ci95": [
-    0.9638478458069442,
-    0.9680566476339789
+    0.9629775293749585,
+    0.9686720312195045
    ]
   },
   "word swapped": {
-   "k": 28864,
-   "n": 28970,
-   "rate": 0.9963410424577149,
+   "k": 15916,
+   "n": 15958,
+   "rate": 0.9973680912395037,
    "ci95": [
-    0.9955762932442835,
-    0.9970034024707681
+    0.9964440710324056,
+    0.9981025133695083
    ]
   }
  },
  "changed_all": {
-  "k": 95689,
-  "n": 97187,
-  "rate": 0.9845864158786669,
+  "k": 52571,
+  "n": 53386,
+  "rate": 0.9847338253474693,
   "ci95": [
-   0.9837921406673442,
-   0.9853515752675166
+   0.9836576333060092,
+   0.9857568344461198
   ]
  },
  "pages": {
-  "ON_PAGE": 33393,
-  "NO_PAGE": 5996,
-  "NOT_CHECKED": 1707,
-  "WRONG_PAGE": 449
+  "ON_PAGE": 17317,
+  "NO_PAGE": 3025,
+  "NOT_CHECKED": 1043,
+  "WRONG_PAGE": 218
  },
  "page_moved": {
-  "WRONG_PAGE": 7761,
-  "NOT_CHECKED: the brief does not clearly tie them to the citation to page .": 1110,
-  "NOT_CHECKED: a phrase this short may be from another passage.": 470,
-  "ON_PAGE": 205,
-  "NOT_CHECKED: its words differ too much to be sure it is the one meant.": 50,
-  "NOT_CHECKED: nearly the same words are on page .": 23,
-  "not tied to the case": 17
+  "WRONG_PAGE": 4386,
+  "NOT_CHECKED: the brief does not clearly tie them to the citation to page .": 560,
+  "NOT_CHECKED: a phrase this short may be from another passage.": 208,
+  "ON_PAGE": 97,
+  "NOT_CHECKED: its words differ too much to be sure it is the one meant.": 25,
+  "not tied to the case": 14,
+  "NOT_CHECKED: nearly the same words are on page .": 8
  },
  "page_moved_caught": {
-  "k": 7761,
-  "n": 9636,
-  "rate": 0.8054171855541719,
+  "k": 4386,
+  "n": 5298,
+  "rate": 0.8278595696489242,
   "ci95": [
-   0.7973691882894371,
-   0.813280145069309
+   0.8174202669176021,
+   0.8379363591444597
   ]
  }
 }
