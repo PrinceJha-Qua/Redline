@@ -476,3 +476,30 @@ def test_id_may_go_back_to_the_report_cited_before_the_case():
     for before, sure in ((report, False), ("", True)):
         text = before + f"After {IQBAL} (2009), plaintiffs could not sue. {words} Id. at 679."
         assert quotes._events(text, service.check_text(text)["citations"])[-1]["sure"] is sure
+
+
+@pytest.mark.parametrize("brief, scan, same", [
+    ("his", "ms", True), ("which", "wmch", True), ("when", "lohen", True), ("harm", "ham", True), ("services", "sendees", True), ("all", "dll", True),
+    ("familiarity", "iarity", True), ("conclusory", "conelusory", True), ("in", "m", True),
+    ("tortious", "tortuous", False), ("causal", "casual", False), ("statute", "statue", False), ("infringing", "noninfringing", False),
+    ("a", "the", False), ("13", "18", False)])
+def test_letters_broken_by_a_scan(brief, scan, same):
+    assert quotes._misread(brief, scan, Shelf()) is same
+
+
+def test_changes_the_brief_marks_itself():
+    assert quotes.pattern("in multiple jurisdictions[?]") == quotes.pattern("in multiple jurisdictions")
+    q = one(f"“Threadbare recitals of the elements of a cause of action[,] by mere conclusory statements, do not suffice.” {IQBAL}, 678 (2009).")
+    assert q["verdict"] == "MATCHES"
+
+
+def test_a_footnote_in_the_middle_of_a_quotation():
+    cut = THREADBARE.replace(", supported", ", 3 The parties signed it in May of that year, and nobody paid. Ex. 4 at 2. supported")
+    q = one(f"“{cut}” {IQBAL}, 678 (2009).")
+    assert (q["verdict"], q["reason_code"]) == ("NOT_CHECKED", "page_layout") and "The parties signed it" in q["reason"]
+
+
+def test_a_changed_number_says_that_the_copy_is_a_scan():
+    q = one("“At the time the FBI agents began questioning Westover, he had been in custody for over 18 hours and had been interrogated at length "
+            "during that period.” Miranda v. Arizona, 384 U.S. 436 (1966).")
+    assert q["verdict"] == "ALTERED" and "check it against the printed opinion" in q["reason"]
