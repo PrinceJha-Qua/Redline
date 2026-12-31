@@ -28,7 +28,7 @@ Measured on one machine with 4 processors and 16 GB of memory on 2026-12-31. The
 | What-if | 22 cases | the same |
 | Finding authority | 200 propositions | the same first case in 196; 96% of all cases listed are the same |
 | Related cases | 200 | the same set in 198 |
-| Suggested repairs | 150 | the same in 145; the other 5 differ in order |
+| Suggested repairs | 150 | the same in 149; the other differs in order |
 
 Search ranks text a little differently in the two databases, which is why finding authority is not identical.
 
