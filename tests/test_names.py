@@ -75,7 +75,7 @@ def test_initials_joined_by_an_ampersand():
 @pytest.mark.parametrize("text, verdict", [
     ("Halvorsen v. Brannigan, 386 U.S. 171 (1967)", "FABRICATED"),  # two stray pages in the volume, neither near Vaca v. Sipes
     ("Vaca v. Sipes, 386 U.S. 171 (1967)", "VERIFIED"),
-    ("Halvorsen v. Brannigan, 377 U.S. 533 (1964)", "UNVERIFIABLE"),  # courts' starts fall inside other cases all over this one
+    ("Halvorsen v. Brannigan, 166 U.S. 200 (1897)", "UNVERIFIABLE"),  # courts' starts fall inside other cases all over this one
 ])
 def test_a_stray_page_casts_doubt_on_its_case_and_not_on_the_volume(text, verdict):
     assert one(text)["verdict"] == verdict

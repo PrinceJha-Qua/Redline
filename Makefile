@@ -14,6 +14,7 @@ data: fetch       ## build the store of federal cases: data/redline-us.sqlite an
 	$(PY) bench/pagemap_audit.py
 	$(PY) -m ingest.build_store --pack core
 	$(PY) -m ingest.extend_store
+	$(PY) -m ingest.renumber
 	$(PY) -m ingest.store_file
 
 fetch-all:        ## download every CAP reporter (40,622 volumes, about 3.4 GB gzipped, resumable)
@@ -25,6 +26,7 @@ all-cases: fetch-all  ## build the store of every case: data/redline-us-all.sqli
 	$(PY) -m ingest.build_store --pack all
 	$(PY) bench/crosscheck_raw.py data/redline-us-all.sqlite
 	$(PY) -m ingest.extend_store --store data/redline-us-all.sqlite
+	$(PY) -m ingest.renumber --store data/redline-us-all.sqlite
 	@echo "REDLINE_STORE=data/redline-us-all.sqlite make run"
 
 modern-fetch:     ## download CourtListener's bulk data (9 GB of tables, then a 55 GB file read as a stream)

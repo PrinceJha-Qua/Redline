@@ -153,7 +153,7 @@ new one. Nearly all are typing mistakes in the opinions; every one is listed in 
 | | Core store `data/redline-us.sqlite` | All-cases store `data/redline-us-all.sqlite` |
 |---|---|---|
 | Committed to git | yes, compressed (`.xz`, 41 MB) | no; `make all-cases` builds it |
-| Cases | 363,624 | 6,708,407 |
+| Cases | 363,569 | 6,708,407 |
 | Citations between cases | 987,792: all by the Supreme Court and F.3d to the Supreme Court, and later ones to overruled cases | the same, and every citation of an overruled case |
 | Size on disk | 157 MB | 1.3 GB |
 
@@ -202,6 +202,11 @@ opinions start on the same page, the longer one keeps the plain id and the other
 `status` is `overruled` or `overruled in part` where the overruling list says so.
 
 ## Overrulings from every court
+
+`data/renumbered.json` (`python -m ingest.renumber`) lists 2,370 cases that the Harvard data puts on the wrong page, in 179 volumes: 350 F.3d is 52 pages off
+from page 132 on, and six early volumes of the U.S. Reports are scans of another printing. The step moves them to the page courts cite, in both stores. A case is on the
+list when its official citation in the same data disagrees with its first page and later opinions cite the new page. The head of `ingest/renumber.py` has the
+whole rule. The step also joins 55 cases that `data/us_missing.json` had added because the scan's copy stood elsewhere.
 
 `data/us_missing.json` (`python -m ingest.missing_us`) lists 698 Supreme Court cases that the Harvard scans lack or file among one-line orders:
 *Bivens*, *Reynolds v. Sims*, *Massiah*, *Buckley v. Valeo*. CourtListener lists each one at its page, and at least two later opinions cite
