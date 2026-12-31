@@ -240,3 +240,18 @@ A missed mark is published as missed.
   the first result stays in `bench/results/million-styles.json`, the new one is `million-styles-2.json`.
 - **2026-12-31, result of Track 6 again (`ce091d8`), 18,480 new fakes in each style:** proved or repaired: Bluebook 93.3%, California 93.3%, New York 92.2%. Missed:
   0.05%, 0.04% and 0.05%. All were read as citations. In Bluebook style 10 passed; in the first run it was 2.
+- **2026-12-31:** Track 4 on opinions since 2020 was asked a third time, on `0c4e1f2` (pull request 49: 16,430 overruled cases, read from all opinions
+  since 2019 except one in twenty). The 1,456 opinions of this test were checked to be all among the ones kept back. From the Supreme Court 21 of 24
+  as before, from other courts 128 of 216 (was 125), and 152 with the citation directory (was 149). Many more cases are on the list now, but few of
+  them are the ones this test asks about: it also asks about cases overruled long before 2019, and that reading adds only later overrulings. It reads
+  the national file whose SHA-256 begins `519153bb` (packed), with the corrections of pull requests 45 and 50.
+- **2026-12-31:** that gap was passed on in words, without the cases, and closed in pull request 51, which also adds overrulings from before 2019 out of
+  the same opinions, with the one in twenty still kept back. Track 4 was asked a fourth time, on `bf597ca`: Supreme Court 21 of 24, other courts 151 of 216,
+  and 177 with the citation directory. Two cases of the 925 that were reported on `66f8026` are not reported now: in both, an unpublished opinion was
+  said to undo a published one, and Redline no longer accepts that. The page shows this fourth result.
+- **2026-12-31, result of the sixth run (`ce091d8`):** 1,704,779 real citations and 1,155,000 fakes, all 1,688 jobs finished. Of 652,552 real citations to
+  reporters where Redline proves fakes, 48 were wrongly called fake: 1 in 13,600 (95% range 1 in 10,400 to 1 in 18,600), mark met, and the same as in
+  the fifth run. The fixes between the two runs did not lower it. Fakes passed as real: 0.03% (was 0.04%), mark met. Proved fake: 75.02%, mark of 80%
+  **missed** again; another 18.49% were answered with the right citation. Real citations sent for checking: 5.1% (was 5.4%). Of 950 corrections of real
+  citations, 4 were wrong. 93 accusations and 113 corrections were read by one reader, Claude, with the rules of the runs before. After the count, the optional
+  citation directory showed that 3 of the 48 are wrong as printed after all. They still count against Redline, because the runs before were not looked up there.
