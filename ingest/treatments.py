@@ -26,6 +26,10 @@ The Caselaw Access Project ends around 2019. For overrulings since then, the sam
     python -m ingest.treatments find WORK          the same step as above
     python -m ingest.treatments recent WORK        add what they say to data/treatments.json.gz
 
+Then the Supreme Court cases in Congress's own table of overruled decisions that no opinion was read to call overruled:
+
+    python -m ingest.treatments congress           add data/congress_overruled.tsv to data/treatments.json.gz
+
 `recent` only adds: overrulings from RECENT on, by a case it can cite. One opinion in 20 (attest.held_out) is not used, and
 `recent` prints how many of the cases overruled in those the finished list knows.
 """
@@ -145,17 +149,19 @@ _TEXTS = ("plain_text", "html_with_citations", "html_lawbox", "xml_harvard", "ht
 _TABLES = {}
 
 
-def _about():
-    """{cluster: (name, date)} and {cluster: its citations}, for every case in CourtListener."""
+def _about(clusters):
+    """{cluster: (name, date)} and {cluster: its citations}, for these cases of CourtListener."""
     if not _TABLES:
         names, cites = {}, defaultdict(list)
         with gzip.open(RAW / "clusters.tsv.gz", "rt", encoding="utf-8") as f:
             for line in f:
                 c = line.rstrip("\n").split("\t")
-                names[c[0]] = (c[2] or c[3] or c[4], c[1])
+                if c[0] in clusters:
+                    names[c[0]] = (c[2] or c[3] or c[4], c[1])
         with bz2.open(next(RAW.glob("citations-*.csv.bz2")), "rt", encoding="utf-8") as f:
             for r in csv.DictReader(f, doublequote=False, escapechar="\\"):
-                cites[r["cluster_id"]].append(f"{r['volume']} {r['reporter']} {r['page']}")
+                if r["cluster_id"] in clusters:
+                    cites[r["cluster_id"]].append(f"{r['volume']} {r['reporter']} {r['page']}")
         _TABLES.update(names=names, cites=cites)
     return _TABLES["names"], _TABLES["cites"]
 
@@ -285,7 +291,7 @@ class _Passage:
             if not of:
                 continue
             by = self.next_case(m.end())
-            if by and ";" in t[m.end():by["span"][0]]:   # "abrogated by Wells-Yates, ¶ 55; People v. Castillo, 2022 COA 20": Castillo is the next citation
+            if by and _ENDED.search(t[m.end():by["span"][0]]):
                 continue
             end = by["span"][1] if by else m.end() + 90
             close = t.find(")", end) + 1
@@ -350,6 +356,10 @@ class _Passage:
 # The foot of a page, in the middle of a sentence: "abrogated by -12- Bluegrass Trust", "116 A.3d -6- J-S25024-25 1103".
 _FOOTER = re.compile(r"\s-\s?\d{1,3}\s?-(?:\s+J-[A-Z]\d+-\d\d)?(?=\s)")
 _LINE_NUMBER = re.compile(r"(?<=\bother )\d{1,2} (?=(?:grounds?|points?|issues?)\b)|(?<=\bon )\d{1,2} (?=other (?:grounds?|points?|issues?)\b)")
+
+
+# "abrogated by Wells-Yates, ¶ 55; People v. Castillo, 2022 COA 20": Castillo is the next citation, not the overruling case.
+_ENDED = re.compile(r"[;¶“]|\)\. ")
 
 
 def finds(opinion):
@@ -568,6 +578,22 @@ def row(statements):
             name, (cites or [""])[0], int(date[:4])]
 
 
+def _same(name, year):
+    return "".join(c for c in name.lower() if c.isalpha())[:12], year
+
+
+def _joined(overrulings):
+    """One entry for a case cited both as 601 U.S. 346 and as 144 S. Ct. 967: same name, same year."""
+    groups = defaultdict(list)
+    for statements in overrulings.values():
+        groups[_same(statements[0]["by"]["name"], statements[0]["by"]["year"])].append(statements)
+    out = {}
+    for group in groups.values():
+        by = max(group, key=lambda s: ((s[0]["by"]["id"] or "").startswith("US:"), bool(s[0]["by"]["id"]), len(s)))[0]["by"]
+        out[by["id"] or by["cite"]] = [{**s, "by": by} for statements in group for s in statements]
+    return out
+
+
 def gather(statements, look):
     """{overruled case id: rows}, and why the other statements were left out."""
     cases, why = defaultdict(lambda: defaultdict(list)), Counter()
@@ -597,6 +623,7 @@ def gather(statements, look):
             why["kept"] += 1
     out = {}
     for case_id, overrulings in sorted(cases.items()):
+        overrulings = _joined(overrulings)
         if case_id.startswith("US:"):   # one court's slip about a Supreme Court case would reach thousands of briefs
             overrulings = {k: s for k, s in overrulings.items()
                            if len({x["src"][0] for x in s}) > 1 or s[0]["src"][3] == "U.S."}
@@ -628,19 +655,20 @@ def tie(work, without=None, out_file=OUT):
 
 def _recent(work):
     """(statements for the list, statements of the opinions held out), each with its opinion's name, date and citations."""
-    names, cites = _about()
+    said = [f for p in sorted((work / "found").glob("courtlistener~*.json")) for f in json.loads(p.read_text(encoding="utf-8"))
+            if f["form"] != "is" or f["by"]]   # "Smith v. Jones, 190 A.3d 782, are overruled": its exceptions
+    names, cites = _about({f["src"][0] for f in said})
     use, test = [], []
-    for p in sorted((work / "found").glob("courtlistener~*.json")):
-        for f in json.loads(p.read_text(encoding="utf-8")):
-            cluster = f["src"][0]
-            if cluster not in names or f["form"] == "is" and not f["by"]:   # "Smith v. Jones, 190 A.3d 782, are overruled": its exceptions
-                continue
-            (name, date), printed = names[cluster], cites.get(cluster, [])
-            by = f["by"] and f["by"]["year"] or 9999
-            if date[:4] < str(RECENT) or by < RECENT:
-                continue
-            court = "U.S." if any(re.match(r"\d+ (?:U\.S\.|S\. Ct\.) \d", c) for c in printed) else ""
-            (test if held_out(cluster) else use).append({**f, "src": [f"courtlistener~{cluster}", name, printed, court, date]})
+    for f in said:
+        cluster = f["src"][0]
+        if cluster not in names:
+            continue
+        (name, date), printed = names[cluster], cites.get(cluster, [])
+        by = f["by"] and f["by"]["year"] or 9999
+        if date[:4] < str(RECENT) or by < RECENT:
+            continue
+        court = "U.S." if any(re.match(r"\d+ (?:U\.S\.|S\. Ct\.) \d", c) for c in printed) else ""
+        (test if held_out(cluster) else use).append({**f, "src": [f"courtlistener~{cluster}", name, printed, court, date]})
     return use, test
 
 
@@ -656,7 +684,7 @@ def recent(work, out_file=OUT):
     before, added, known = set(data), 0, since(known)
     for case_id, rows in since(new).items():
         have = data.get(case_id, [])
-        rows = [r for r in rows if all((r[0] or r[2]) not in (h[0], h[2]) for h in have)]
+        rows = [r for r in rows if all((r[0] or r[2]) not in (h[0], h[2]) and _same(r[1], r[3]) != _same(h[1], h[3]) for h in have)]
         if rows:
             data[case_id] = sorted(have + rows, key=_order)[:max(PER_CASE, len(have))]
             added += 1
@@ -667,5 +695,39 @@ def recent(work, out_file=OUT):
     (work / "held-out.json").write_text(json.dumps({k: rows for k, rows in known.items() if k not in data}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+CONGRESS = OUT.with_name("congress_overruled.tsv")
+TABLE = "Table of Supreme Court Decisions Overruled by Subsequent Decisions, Congressional Research Service"
+
+
+def congress(out_file=OUT):
+    """Add what Congress's table lists and neither the store nor the opinions say. No court is quoted: the row names the table."""
+    from redline.status import overrulings_of
+    from redline.verify import verify
+    look = _Lookup(Path("/nonexistent"))
+
+    def case(name, cite, year):
+        (c,) = extract(f"{name}, {cite} ({year}).")
+        v = verify(look.store, c)
+        return v["case"] if v["verdict"] == "VERIFIED" else None
+
+    data, listed, unknown, added = json.loads(gzip.decompress(OUT.read_bytes())), 0, 0, set()
+    for line in CONGRESS.read_text(encoding="utf-8").splitlines()[1:]:
+        name, cite, year, part, by_name, by_cite, by_year = line.split("\t")
+        listed += 1
+        of = case(name, cite, year)
+        by = case(by_name, by_cite, by_year) or {"id": None, "name": by_name, "cite": by_cite, "year": int(by_year)}
+        if not of or of["id"] == by["id"]:
+            unknown += 1
+        elif of["id"] in added or not any(o.get("verb") != "disapproved" for o in overrulings_of(look.store, of["id"])):
+            added.add(of["id"])
+            row = [by["id"], by["name"], by["cite"], by["year"], "U.S.", "overruled", part, 1, "", TABLE, "", 2024]
+            data[of["id"]] = sorted(data.get(of["id"], []) + [row], key=_order)
+    Path(out_file).write_bytes(gzip.compress(json.dumps(dict(sorted(data.items())), ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0))
+    print(f"{listed} on the table, {unknown} that Redline does not verify, {len(added)} cases added; {len(data):,} cases")
+
+
 if __name__ == "__main__":
-    {"scan": scan, "find": find, "tie": tie, "scan-recent": scan_recent, "recent": recent}[sys.argv[1]](Path(sys.argv[2]), *sys.argv[3:])
+    if sys.argv[1] == "congress":
+        congress(*sys.argv[2:])
+    else:
+        {"scan": scan, "find": find, "tie": tie, "scan-recent": scan_recent, "recent": recent}[sys.argv[1]](Path(sys.argv[2]), *sys.argv[3:])

@@ -59,6 +59,7 @@ def test_a_statement_is_tied_to_both_cases(text, expected):
     "We overrule appellant’s sole issue. See Jackson v. Denno, 378 U.S. 368 (1964).",
     "Auer v. Robbins, 519 U.S. 452, 117 S.Ct. 905 (1997), should be overruled.",
     "People v. Gaskins, 825 P.2d 30 (Colo. 1992), abrogated on other grounds by Wells-Yates, ¶¶ 55-56; People v. Castillo, 2022 COA 20.",
+    "People v. Gaskins, 825 P.2d 30 (Colo. 1992), abrogated on other grounds by Wells-Yates, ¶¶ 26-27). It weighs “the culpability of the offender.” People v. Session, 2020 COA 158.",
     "Jackson v. State, 276 Ga. 408 (2003), was not overruled by Smith v. State, 280 Ga. 1 (2005).",
 ])
 def test_a_wish_or_another_thing_overruled_is_left_out(text):
@@ -211,7 +212,7 @@ def test_recent_overrulings_are_added_and_nothing_known_is_lost(tmp_path, monkey
     (tmp_path / "found").mkdir()
     (tmp_path / "found" / "courtlistener~0.json").write_text(json.dumps(
         [f for n, text in says.items() for f in t.finds({"at": n, "name": "", "cites": [], "court": "", "date": "", "p": [["", text]]})]))
-    monkeypatch.setattr(t, "_about", lambda: ({n: ("Later v. Later", "2023-01-01") for n in says}, {}))
+    monkeypatch.setattr(t, "_about", lambda clusters: ({n: ("Later v. Later", "2023-01-01") for n in says}, {}))
     seen = []
     monkeypatch.setattr(t, "gather", lambda use, look: (seen.append([f["of"][0]["text"] for f in use]) or {
         f["of"][0]["text"]: [["", f["by"]["name"], f["by"]["text"], f["by"]["year"], "9th Cir.", *t.kind_of(f), 1, f["said"], "Later v. Later", "", 2023]]
@@ -227,3 +228,34 @@ def test_an_opinion_without_a_citation_is_quoted_by_name_and_year():
     o = {"verb": "abrogated", "partial": False, "name": "Doe v. Roe", "cite": "900 F.3d 5", "year": 2021, "opinions": 1, "said": "words",
          "said_by": {"name": "Later v. Later", "cite": "", "year": 2023}}
     assert "Later v. Later (2023): " in in_words(o)
+
+
+@pytest.mark.parametrize("brief, status_, by", [
+    ("Adair v. United States, 208 U.S. 161 (1908).", "overruled", "Lincoln Federal Labor Union"),
+    ("Hawkins v. United States, 358 U.S. 74 (1958).", "overruled", "Trammel v. United States"),
+    ("Colegrove v. Green, 328 U.S. 549 (1946).", "overruled in part", "Wesberry v. Sanders"),
+    ("Hildwin v. Florida, 490 U.S. 638 (1989).", "overruled", "Hurst v. Florida, 577 U.S. 92 (2016)"),
+])
+def test_a_case_on_congress_s_table_is_overruled_and_no_court_is_quoted(brief, status_, by):
+    (c,) = service.check_text(brief)["citations"]
+    assert c["status"] == status_ and by in c["reason"]
+    assert "Congressional Research Service" in c["reason"] and "“" not in c["reason"]
+
+
+def test_every_case_on_congress_s_table_that_redline_verifies_is_overruled():
+    good, seen = [], 0
+    for line in t.CONGRESS.read_text(encoding="utf-8").splitlines()[1:]:
+        name, cite, year = line.split("\t")[:3]
+        for c in service.check_text(f"{name}, {cite} ({year}).", suggest=False)["citations"]:
+            if c["verdict"] == "VERIFIED":
+                seen += 1
+                good += [cite] if "overruled" not in c["status"] else []
+    assert seen > 270 and good == []
+
+
+def test_a_case_cited_from_two_reporters_is_one_overruling():
+    def said(id, cite, kind, n):
+        return {"by": {"id": id, "name": "Muldrow v. City of St. Louis", "cite": cite, "year": 2024, "court": "U.S."}, "kind": kind, "src": [n]}
+    joined = t._joined({"US:601:346": [said("US:601:346", "601 U.S. 346", "other", 1)],
+                        "SCt:144:967": [said("SCt:144:967", "144 S. Ct. 967", "other", 2), said("SCt:144:967", "144 S. Ct. 967", "", 3)]})
+    assert list(joined) == ["US:601:346"] and {s["by"]["cite"] for s in joined["US:601:346"]} == {"601 U.S. 346"} and len(joined["US:601:346"]) == 3
