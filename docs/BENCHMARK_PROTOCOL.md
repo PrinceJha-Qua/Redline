@@ -229,3 +229,6 @@ A missed mark is published as missed.
 - **2026-12-31, result of Track 6 (`c2664f7`), 18,480 fakes in each style:** proved or repaired: Bluebook 93.6%, California 58.5%, New York 77.9%. Passed as
   real: 0.01%, 0.57% and 0.01%. In New York style another 15.6% were not read as citations at all, because "Ga App" and "So 3d" were not known
   without periods. That is as bad as passing, because nobody is told, so the page counts it as missed.
+- **2026-12-31, result of Track 3 on volumes 41 to 60 (`6aec78a`):** 24,093 quotations compared, 93.3% match (92.4% on the first 40 volumes, engine `77e3851`).
+  One word changed: 98.5% of 53,386 caught, as before. Page number moved: 82.8% of 5,298 caught (was 80.5%), and 97 wrongly accepted. The first result
+  is kept in `bench/results/million-quotes-before.json`.

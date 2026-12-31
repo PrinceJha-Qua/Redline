@@ -103,7 +103,7 @@ On top of the verdicts:
 | The same verdicts after moving from a graph database to SQLite | **10,000 citations, 8,000 of them tampered with: 0 verdicts differ** | [docs/STORE.md](docs/STORE.md) |
 | Speed | **≈1 ms per citation** across all 6.7 M cases, with the whole server in about 160 MB of memory | [docs/STORE.md](docs/STORE.md) |
 | 1,363 quotations from real opinions compared with the case they credit | **92% match**; 1 called altered in 13, mostly true slips or scanning errors; **6** called wrong outright, 4 of them rightly | `bench/results/quotes-held-out.json`, [docs/QUOTES.md](docs/QUOTES.md) |
-| Quotations with one word changed, on 40 fresh volumes | **98.5%** of 97,187 changes caught; 80.5% of 9,636 moved page numbers | `bench/results/million-quotes.json` |
+| Quotations with one word changed, on 20 fresh volumes | **98.5%** of 53,386 changes caught; 82.8% of 5,298 moved page numbers (80.5% before the last fixes) | `bench/results/million-quotes.json` |
 | Pages courts cited for 1,008 quotations | **10** called wrong, 9 of them rightly | `bench/results/quotes-pins-held-out.json` |
 | Safeguards removed one at a time | **31 of 31** caught by the tests | `bench/results/mutations.json` |
 
