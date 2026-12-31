@@ -23,7 +23,7 @@ ENGINE = Path(os.getenv("REDLINE_ENGINE") or ROOT)  # a checkout of the Redline 
 sys.path.insert(0, str(ENGINE))
 import redline  # noqa: E402
 from redline.store import Store  # noqa: E402  (now, so that no later import can find another copy)
-STORE = ROOT / "data" / "redline-us-all.sqlite"
+STORE = Path(os.getenv("REDLINE_BENCH_STORE") or ROOT / "data" / "redline-us-all.sqlite")
 SCRATCH = ROOT / "data" / "scratch" / "million"
 
 

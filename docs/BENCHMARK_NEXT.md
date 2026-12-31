@@ -9,7 +9,7 @@ most the fix could bring, not a promise. The next run, on fresh volumes, decides
 | 2 | **Repair the volumes Redline still does not trust.** A.D., S.W.2d and U.S. Reports are the worst. | 15,315 fakes sent for checking. | At most 1.3 points. |
 | 3 | **Say which of several cases on one page is meant.** Many short orders share a page. | 13,364 fakes sent for checking. | At most 1.2 points. Most of these should stay with a person. |
 | 4 | **Suggest nothing when the only link is a common name.** "In re Hoffman" was answered with Hoffman v. Board of Zoning, and "People v. Smith" with another Smith. | 1,568 fakes got the wrong suggestion, 0.14%. | Nearly all of them. |
-| 5 | **Know more overruled cases from outside the Supreme Court.** | 125 of 216 that courts describe as overruled outright since 2020 are reported, 149 with the citation directory. From the Supreme Court it is 21 of 24. | The mistake that hurts a client most. |
+| 5 | **Know more overruled cases from outside the Supreme Court.** | 128 of 216 that courts describe as overruled outright since 2020 are reported, 152 with the citation directory. From the Supreme Court it is 21 of 24. | The mistake that hurts a client most. |
 | 6 | **Do not blame a brief for a misread letter in our scan** ("sendees" for "services"). | 15 of the 30 wrong flags on real filings. | 85% of flags right becomes about 92%. |
 
 ## Done, and what it brought
@@ -22,5 +22,5 @@ most the fix could bring, not a promise. The next run, on fresh volumes, decides
 | Name the right case for a one-digit slip, instead of only accusing (fifth run) | 90.7% proved, no repairs | 75.1% proved and 18.5% repaired, together 93.5% |
 | Forgive line numbers, footnote numbers and marked omissions in quotations | 228 of 305 flags on real filings right | 165 of 195, on filings no fix had seen |
 | Read New York and California citations as well as Bluebook ones | 77.9% and 58.5% of fakes caught, and 15.6% of the New York ones not noticed | 92.2% and 93.3% caught, 0.05% and 0.04% missed |
-| Read overrulings from the courts' own sentences | 11 of 25 from the Supreme Court, 0 of 109 from other courts | 21 of 24, and 125 of 216, in opinions since 2020 |
+| Read overrulings from the courts' own sentences | 11 of 25 from the Supreme Court, 0 of 109 from other courts | 21 of 24, and 128 of 216, in opinions since 2020 |
 | The price | 4.3% of real citations sent for checking | 5.4% |
