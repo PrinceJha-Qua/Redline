@@ -202,3 +202,5 @@ A missed mark is published as missed.
 - **2026-12-31:** Track 4 on opinions since 2020 was asked again on `66f8026` (pull request 36), which adds overrulings read from about a third of the
   opinions since 2019 and from Congress's table. The opinions of this test are one in twenty, kept back from that reading. Same questions, same
   opinions: from the Supreme Court 21 of 24 (was 20), from other courts 125 of 216 (was 94). None that was reported before is missing now.
+  With the optional citation directory installed as well, it is 149 of 216: 5 cases cannot be verified instead of 44. The runs of Track 1 and 2 are
+  all without that directory.

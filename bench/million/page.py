@@ -93,7 +93,8 @@ def main():
         over.pop("rows")
         old = read("overruled-before")["everything else"]["outright"]
         k = over["everything else"]["outright"]
-        over["note"] = (f"Before December 31 it knew {old['says_overruled']['k']} of {old['cases']} from the other courts, on an older sample. Of the {k['cases'] - k['says_overruled']['k']} not reported now, "
+        extra = over.get("with_directory", {}).get("everything else")
+        over["note"] = (f"With the optional citation directory installed, which covers more state cases, it knows {extra['k']} of {extra['n']} from the other courts. " if extra else "") + (f"Before December 31 it knew {old['says_overruled']['k']} of {old['cases']} from the other courts, on an older sample. Of the {k['cases'] - k['says_overruled']['k']} not reported now, "
                         f"{k['answers'].get('UNVERIFIABLE', 0)} came back as cases Redline cannot verify. No warning does not mean the case is still good law.")
     quotes = read("quotes")
     if quotes:
