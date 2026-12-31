@@ -28,6 +28,9 @@ ALSO = {
     "US:244:12": ["North German Lloyd v. Guaranty Trust Co."],      # The Kronprinzessin Cecilie
     "US:400:112": ["Texas v. Mitchell", "United States v. Arizona", "United States v. Idaho"],  # Oregon v. Mitchell
     "US:419:102": ["Blanchette v. Connecticut General Insurance Corps."],  # Regional Rail Reorganization Act Cases
+    "US:327:114": ["Smith v. United States"],                       # Estep v. United States, "No. 66 ... No. 292"
+    "US:331:704": ["Harrison v. Greyvan Lines, Inc."],              # United States v. Silk: "the above two cases"
+    "US:395:85": ["YMCA v. United States"],                         # National Board of Young Men's Christian Assns. v. United States
 }
 
 

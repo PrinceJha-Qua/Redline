@@ -2,7 +2,7 @@
 import pytest
 
 from redline import service, verify
-from redline.citations import extract
+from redline.citations import extract, names_agree
 
 
 def checked(text, i=0):
@@ -99,3 +99,29 @@ def test_a_number_that_could_not_be_read_is_no_slip(missing):
     cite = {**extract("Celotex Corp. v. Catrett, 417 U.S. 317 (1986)")[0], missing: None}
     assert verify._mistyped(service.store(), cite) is None
     assert verify.verify(service.store(), cite)["verdict"] == "UNVERIFIABLE"
+
+
+@pytest.mark.parametrize("text", [
+    "Thompson v. State, 425 S.W.3d 47 at 528; Robinson, 368 S.W.3d at 601.",
+    "Panther Partners Inc. v. Ikanos Commc'ns Inc., 681 F.3d 36 In Macquarie, the Supreme Court held that a claim fails.",
+    "Rivera v. P.R. Elec. Power Auth., 4 F. Supp. 3d 39 “a plaintiff who files a proposed class action cannot bind others.",
+    "Baumgartner v. United States, 322 U.S. 34 January Term, 2022 665, 673-674 (1944).",
+])
+def test_a_page_number_of_the_document_is_no_page_of_the_reporter(text):
+    cite = extract(text)[0]
+    assert cite.get("header") or cite.get("cut")
+
+
+def test_an_ordinary_low_page_is_read_as_before():
+    for text in ("Roe v. Wade, 410 U.S. 13 (1973).", "Terry v. Ohio, 392 U.S. 1, 9 (1968).", "In Mapp v. Ohio, 367 U.S. 64 the Court"):
+        cite = extract(text)[0]
+        assert not cite.get("header") and not cite.get("cut")
+
+
+def test_a_childs_initials_in_underscores_are_initials():
+    assert names_agree("I. L. v. State", "In re of I_L_ v. State")
+
+
+@pytest.mark.parametrize("text", ["Harrison v. Greyvan Lines, 331 U.S. 704 (1947)", "Smith v. United States, 327 U.S. 114 (1946)"])
+def test_cases_decided_under_another_caption(text):
+    assert service.check_text(text)["citations"][0]["verdict"] != "FABRICATED"

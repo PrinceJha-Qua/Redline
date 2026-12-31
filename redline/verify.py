@@ -253,7 +253,7 @@ def _readings(cite):
     short = cite.get("short_name", "")
     if re.search(r"^\d|\d\s+[A-Z][\w.' ]*\s\d|\bCourt\b|^(?:Wall|Pet|How|Cranch|Wheat|Dall)\b", short):  # "14 Wall. 511, 81 U.S. 511", "affirmed by the Supreme Court in 1915"
         short = ""
-    out = [y for x in (cite["name"] or short, cite.get("parties", "")) if x and comparable(y := without_history(x))]
+    out = [y for x in (cite["name"] or short, cite.get("also", ""), cite.get("parties", "")) if x and comparable(y := without_history(x))]
     # "...to pass FACE, United States v. Wilson": the word before the comma may belong to the sentence
     for x in list(out):
         left, v, right = x.partition(" v. ")
@@ -407,7 +407,7 @@ ENOUGH = 6.0  # bits: a made-up name fits the case on a given page this well abo
 # What a caption calls people and papers. "In the Matter of the Application of Smith, Respondent" says "Smith".
 _ROLES = frozenset(name_tokens("parte matter interest appellant appellants appellee appellees respondent respondents plaintiff plaintiffs defendant defendants "
                                "petitioner petitioners relator relators claimant applicant deceased individually others another etc et al jr sr his her application "
-                               "claim petition proceeding account estate partners servs services fin financial holdings construction constr auth sys health"))
+                               "claim petition proceeding account estate last testament codicils probate proving judicial settlement intermediate accounting acquiring partners servs services fin financial holdings construction constr auth sys health"))
 
 
 @lru_cache(maxsize=1)
@@ -427,6 +427,7 @@ def name_evidence(cited, name, title="", same=99.0):
     if not ours:
         return None
     bits, joined, silent = 0.0, _letters(name), set()
+    pairs = {a + b for x in (cited, name) for w in [name_tokens(_spelled_out(x))] for a, b in zip(w, w[1:])}
     for word in ours:
         best = 0.0
         for there, cost in ((real, 0.0), (full - real, math.log2(max(1.0, len(full) / 8)))):  # among sixty words, a chance fit is likelier
@@ -434,7 +435,8 @@ def name_evidence(cited, name, title="", same=99.0):
                 if word == other or len(word) >= 4 and len(other) >= 4 and _same_word(word, other):
                     best = max(best, math.log2(1 / _name_words().get(other, 1 / 512)) - cost - (0 if word == other else 3 if len(word) >= 7 else 3.5))
         if not best and (len(word) >= 5 and word in joined or 3 <= len(word) <= 6 and word in _initials(_fold(name))):
-            best = 6.0  # "Mc Donald", "NRDC"
+            # "Mc Donald", "NRDC"; but the "Stein" of "In re Stein" is no part of "Steinbrenner"
+            best = 6.0 if word in pairs or any(word in p and p in real for p in pairs) or word in _initials(_fold(name)) else 3.0
         bits += best
         if not best:
             silent.add(word)
@@ -463,18 +465,38 @@ def _guessed(parties):
     return parties if ok else ""
 
 
+IN_TITLE = 16.0  # bits, when only the full title of a case fits: it can name dozens of people, and one of them is a "Scott"
+
+
+def _printed_in(cited, title):
+    """Does the full title hold the brief's name, word after word? "In re Ludlow Hosp. Soc., Inc." in "In re LUDLOW HOSPITAL SOCIETY, INC.,
+    Debtor. David J. NOONAN, Trustee, v. SECRETARY OF HEALTH"."""
+    ours, theirs = name_tokens(_spelled_out(_strip(cited))), name_tokens(_spelled_out(title or ""))
+    if is_caption(cited) and is_caption((title or "")[:30]) and " v. " not in cited:  # "In re ESTATE OF Mary CALLAHAN, Deceased (Oughton v. Parkhurst)"
+        first = set(name_tokens(re.split(r"\sv\.?\s|[a-z]{3}\.\s", title)[0]))
+        if (whom := set(ours) - _ROLES) and whom <= first:
+            return True
+    return bool(ours) and any(all(a == b or _same_word(a, b) for a, b in zip(ours, theirs[i:])) for i in range(len(theirs) - len(ours) + 1))
+
+
 def _thin(cite, result):
     """A match that rests on "In re", "Ex parte" or one everyday word is no match."""
     case = result["case"]
     cited = cite["name"] or _guessed(cite.get("parties", ""))
     if cite.get("short") or not cited or not case or "decided in the same opinion" in result["reason"]:
         return False
-    if _letters(_strip(cited)) and _letters(_strip(cited)) in _letters(_strip(case["name"])):
-        return False
+    whole, words = _letters(_strip(cited)), [_letters(w) for w in re.split(r"[\s\-–/]+", _strip(case["name"]))]
+    if whole and whole in _letters(_strip(case["name"])) and any("".join(words[i:j]) == whole for i in range(len(words)) for j in range(i + 1, len(words) + 1)):
+        return False  # word for word, and so not the "Stein" of "Steinbrenner"
     if cited.startswith("v. ") or " v. " in cited and not is_caption(cited) and re.search(r"\sv\.?\s", case["name"]) and both_parties(cited, (case["name"],)):
         return False
     known = [name_evidence(x, case["name"], result.get("title")) for x in {cited, *_readings(cite)}]
     known = [b for b in known if b is not None]
+    if not known and case["name"] and " v. " in cited and comparable(cited) and not comparable(case["name"]):
+        return True  # "Galloway v. Sorensen Ins. Co." for "In re A. S.": nothing in the name can be compared
+    if known and ENOUGH <= max(known) < IN_TITLE and not any(_printed_in(x, result.get("title")) for x in {cited, *_readings(cite)}):
+        # "In re Exide Technologies" shares one word with the full title of Medtronic Navigation, Inc. v. Brainlab
+        return max((b for x in {cited, *_readings(cite)} if (b := name_evidence(x, case["name"])) is not None), default=ENOUGH) < ENOUGH
     return bool(known) and max(known) < ENOUGH
 
 
@@ -655,7 +677,11 @@ def verify(store, cite, as_of=None):
     if result["verdict"] == "VERIFIED":
         result["title"] = next((r.get("title") for r in by_id(store, result["case"]["id"])), "") if cite["name"] or cite.get("parties") else ""
         thin = _thin(cite, result)
-        del result["title"]
+        title = result.pop("title")
+        if not thin and not cite["name"] and not cite.get("short") and (unread := cite.get("caption")) and "decided in the same opinion" not in result["reason"]:
+            # "The Conemaugh, 402 U.S. 183" is McGautha v. California. Only a doubt: "The Fourth Amendment, 392 U.S. 1" can look the same
+            thin = not (name_evidence(unread, result["case"]["name"], title) or 0)
+            cite = {**cite, "name": unread} if thin else cite
         if thin:
             case = result["case"]
             result = _unverifiable(cite, f"{case['cite']} is {_short(case)}. The brief calls it \"{cite['name'] or cite['parties']}\", and the two names have "
@@ -910,7 +936,8 @@ def _from_graph(store, cite, as_of=None):
         if not differs(case):
             return _verified(store, cite, case, notes(case), as_of=as_of)
     for case in starts:
-        same = next((n for n in companions().get(case["id"], ()) if readings and names_agree(cite, n)), None)
+        same = next((n for n in companions().get(case["id"], ()) if readings and names_agree(cite, n)
+                     and any(both_parties(r, (n,), common) for r in readings)), None)
         if same:  # "Alberts v. California" on the first page of Roth v. United States
             return _verified(store, cite, case, _warnings({**cite, "name": "", "parties": ""}, case), as_of=as_of,
                              note=f"{same} was decided in the same opinion.")
