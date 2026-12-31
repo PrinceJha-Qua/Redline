@@ -80,6 +80,22 @@ def test_a_case_that_only_reports_the_change_is_not_the_overruler():
                  "Landgraf v. USI Film Prods., 511 U.S. 244 (1994).")
     assert t.only_recognised(f)
 
+    # Two more from the last hand check: the case that did it is named in short, and the next full citation is another's.
+    (f,) = finds("Leon v. Juanita's Foods (2022) 85 Cal.App.5th 740, 752, overruled in part by Hohenshelt, at p. 349, which "
+                 "applied a bright line, and Williams v. West Coast Hospitals, Inc. (2022) 86 Cal.App.5th 1054, 1074.")
+    assert t.only_recognised(f)
+    (f,) = finds("PMC, Inc. v. Saban Entertainment, Inc. (1996) 45 Cal.App.4th 579, disapproved on other grounds in Korea Supply, "
+                 "[supra, 29 Cal.4th] at p. 1159. (Drink Tank Ventures LLC v. Real Soda (2021) 71 Cal.App.5th 528, 538.)")
+    assert t.only_recognised(f)
+    (f,) = finds("People v. Verdugo (2020) 44 Cal.App.5th 320, 336 abrogated on other grounds by Lewis, supra, 11 Cal.5th 952.")
+    assert not t.only_recognised(f)
+
+
+def test_an_unpublished_opinion_cannot_overrule_a_published_one():
+    later = {**case("4th Cir.", None, 2019), "id": None, "cite": "776 F. App’x 106"}
+    assert t.could_overrule(later, case("4th Cir.", "F3d:340:200", 2003)) is False
+    assert t.could_overrule(later, case("D. Md.", "FSupp3d:1:1", 2015)) is not False
+
 
 def case(court, id=None, year=1990):
     return {"id": id or "X:1:1", "court": court, "year": year}
@@ -202,7 +218,8 @@ def test_the_next_case_in_the_list_is_not_a_parallel_citation_of_the_overruler()
 
 
 def test_recent_overrulings_are_added_and_nothing_known_is_lost(tmp_path, monkeypatch, capsys):
-    """CourtListener's opinions add rows. A bare "are overruled" (exceptions), an old overruling and a held-out opinion do not."""
+    """CourtListener's opinions add rows. A bare "are overruled" (exceptions) and a held-out opinion do not. An older
+    overruling counts when the overruling case is verified and the overruled one is not on the list."""
     old = {"X:1:1": [["X:2:2", "Old v. Old", "2 F.3d 2", 1995, "9th Cir.", "overruled", "", 3, "said", "Old v. Old", "2 F.3d 2", 1995]]}
     known = tmp_path / "known.json.gz"
     known.write_bytes(gzip.compress(json.dumps(old).encode()))
@@ -212,6 +229,7 @@ def test_recent_overrulings_are_added_and_nothing_known_is_lost(tmp_path, monkey
     says = {clusters[0]: "Jackson v. State, 9 F.3d 1 (9th Cir. 1993), abrogated by Doe v. Roe, 900 F.3d 5 (9th Cir. 2021).",
             clusters[1]: "The objections of the company in Smith v. Jones, 8 F.3d 1 (9th Cir. 1993), are overruled.",
             clusters[2]: "Bell v. Bell, 7 F.3d 1 (9th Cir. 1993), overruled by Hall v. Hall, 100 F.3d 5 (9th Cir. 1996).",
+            clusters[3]: "Old v. Older, 5 F.3d 1 (9th Cir. 1993), overruled by Unknown v. Unknown, 101 F.3d 5 (9th Cir. 1996).",
             out_of_sight: "Cole v. Cole, 6 F.3d 1 (9th Cir. 1993), overruled by Poe v. Poe, 901 F.3d 5 (9th Cir. 2022)."}
     (tmp_path / "found").mkdir()
     (tmp_path / "found" / "courtlistener~0.json").write_text(json.dumps(
@@ -219,12 +237,12 @@ def test_recent_overrulings_are_added_and_nothing_known_is_lost(tmp_path, monkey
     monkeypatch.setattr(t, "_about", lambda clusters: ({n: ("Later v. Later", "2023-01-01") for n in says}, {}))
     seen = []
     monkeypatch.setattr(t, "gather", lambda use, look: (seen.append([f["of"][0]["text"] for f in use]) or {
-        f["of"][0]["text"]: [["", f["by"]["name"], f["by"]["text"], f["by"]["year"], "9th Cir.", *t.kind_of(f), 1, f["said"], "Later v. Later", "", 2023]]
+        f["of"][0]["text"]: [["" if "Unknown" in f["by"]["name"] else "X:9:9", f["by"]["name"], f["by"]["text"], f["by"]["year"], "9th Cir.", *t.kind_of(f), 1, f["said"], "Later v. Later", "", 2023]]
         for f in use}, Counter()))
     t.recent(tmp_path, tmp_path / "new.json.gz")
     new = json.loads(gzip.decompress((tmp_path / "new.json.gz").read_bytes()))
-    assert seen == [["9 F.3d 1"], ["6 F.3d 1"]]
-    assert new.keys() == {"X:1:1", "9 F.3d 1"} and new["X:1:1"] == old["X:1:1"]
+    assert seen == [["9 F.3d 1"], ["6 F.3d 1"], ["7 F.3d 1", "5 F.3d 1"], []]
+    assert new.keys() == {"X:1:1", "9 F.3d 1", "7 F.3d 1"} and new["X:1:1"] == old["X:1:1"]
     assert "held out: 1 cases" in capsys.readouterr().out
 
 

@@ -11,8 +11,8 @@ Everything in Redline's stores is rebuilt from public sources with `make data` (
 | [Caselaw Access Project](https://static.case.law), Harvard Law School Library: *United States Reports* (vols. 1–572, 1754–2014) and *Federal Reporter, Third Series* (vols. 1–935, 1990–2019) | Every case's name, court, date and page range; parallel citations; the citations each opinion makes, already resolved to case ids; the court's parenthetical on a citation | Released without restriction (March 2024) |
 | [CourtListener bulk data](https://www.courtlistener.com/help/api/bulk-data/), Free Law Project, release 2026-09-30 | Volumes the Harvard data does not reach: case names, dates, courts, how long each opinion is, the page numbers printed inside it, and how 1.4 million opinions since 2020 cite other cases | Free of known copyright restrictions |
 | [Wikipedia: List of overruled United States Supreme Court decisions](https://en.wikipedia.org/wiki/List_of_overruled_United_States_Supreme_Court_decisions), which follows the Library of Congress table | 144 explicit overrulings, including 6 partial ones | CC BY-SA 4.0 |
-| Every opinion in the [Caselaw Access Project](https://static.case.law), all 40,622 volumes, and four fifths of CourtListener's opinions | 16,397 cases a later opinion calls overruled, abrogated or disapproved, with the sentence that says so | Released without restriction; free of known copyright restrictions |
-| [Table of Supreme Court Decisions Overruled by Subsequent Decisions](https://constitution.congress.gov/resources/decisions-overruled/), Congressional Research Service | 292 overruled decisions (`data/congress_overruled.tsv`). 110 of the cases are in neither of the two lists above | A work of the U.S. Government |
+| Every opinion in the [Caselaw Access Project](https://static.case.law), all 40,622 volumes, and CourtListener's opinions | 18,742 cases a later opinion calls overruled, abrogated or disapproved, with the sentence that says so | Released without restriction; free of known copyright restrictions |
+| [Table of Supreme Court Decisions Overruled by Subsequent Decisions](https://constitution.congress.gov/resources/decisions-overruled/), Congressional Research Service | 292 overruled decisions (`data/congress_overruled.tsv`). 105 of the cases are in neither of the two lists above | A work of the U.S. Government |
 
 Downloads land in `data/raw/` (about 2.4 GB, not committed). `ingest/fetch_cap.py` is resumable
 and refuses truncated files.
@@ -224,8 +224,8 @@ one: in 1.7 million real citations to volumes with stray pages, the name disagre
 distrusted whole when more than 20 stray pages fall inside other cases (258 A.D.2d has 124), and so is 107 F.3d, whose names are on the wrong
 cases in the source. `redline/verify.py` holds the rule (`_sound_here`).
 
-`data/treatments.json.gz` holds 16,397 cases, whichever store is in use: 2,813 overruled or abrogated outright, 12,081 in part or on
-other grounds, 1,503 disapproved. `python -m ingest.treatments` reads them from what opinions say themselves, in two ways: the
+`data/treatments.json.gz` holds 18,742 cases, whichever store is in use: 2,989 overruled or abrogated outright, 13,941 in part or on
+other grounds, 1,812 disapproved. `python -m ingest.treatments` reads them from what opinions say themselves, in two ways: the
 history courts add to a citation ("abrogated by Bell Atl. Corp. v. Twombly, 550 U.S. 544 (2007)") and the overruling court's
 own announcement ("we overrule Griffin v. State, 533 So.2d 444"). A sentence counts only when Redline verifies the overruled
 case, the overruling case is named and not older, and its court had the power to overrule. A claim about a Supreme Court case
@@ -241,17 +241,23 @@ needs two opinions, or the Supreme Court's own.
 When opinions differ, the overruling court's words decide, and otherwise what most opinions say.
 
 **Overrulings since 2019.** The Caselaw Access Project ends around then, so the same sentences are also read in CourtListener's opinions
-(`scan-recent` and `recent`). About 81% of its opinions are read so far, the parts with the most recent ones first. They add an overruling
-since 2019 to 1,624 cases and change nothing that was there. One opinion in 20 was left out of the build: of the 221 cases those
-opinions call overruled since 2019, Redline knew 11 before and knows 188 now (85%). Three samples of 100 new rows
+(`scan-recent` and `recent`). All of its opinions in the public file are read. They add an overruling
+since 2019 to 1,663 cases and change nothing that was there, except that rows where an unpublished opinion
+is said to undo a published one are dropped. One opinion in 20 was left out of the build: of the 230 cases those
+opinions call overruled since 2019, Redline knew 11 before and knows 195 now (85%). Three samples of 100 new rows
 were read by hand. The first had two mistakes (the next citation taken for the overruling case, and "in other part" read as outright). The second
 had two (the first kind again, and a court's mistyped "261 A.2d 381" for 261 A.3d 381). After those kinds were fixed, the third had one, another
 mistyped citation, with the right case and year. As the list grew, 80 and
-then 60 more were read: one each was wrong (a statute's work credited to a court, and a Texas court said to overrule a federal one). All these kinds are
+then 60 more were read: one each was wrong (a statute's work credited to a court, and a Texas court said to overrule a federal one). Of the last 54, all
+read, two credited the wrong later case, because the right one was named only in short. All these kinds are
 fixed now and are tests.
 
+**Older overrulings in the same opinions.** They also report what was overruled before 2019. `recent` adds those too, for 2,317 cases
+that were not on the list at all, and only when the overruling case is one Redline verifies. In the opinions left out, 873 cases are called
+overruled before 2019: the list knew 612 of them and knows 794 now (91%). All of 100 new rows drawn at random said what the court's sentence says.
+
 **Congress's table.** The Congressional Research Service lists the Supreme Court decisions that later decisions overruled. Redline verifies all
-292, and 110 of the cases were not marked as overruled, because no opinion it had read says so in words. `python -m ingest.treatments congress` adds them. Their
+292, and 105 of the cases were not marked as overruled, because no opinion it had read says so in words. `python -m ingest.treatments congress` adds them. Their
 reason names the table, quotes no court, and tells the reader to check how much of the case is gone: the table lists *Texas v. White*,
 which courts still cite on other points. The table was copied from the data of [Zhang, Savelka and Ashley (2025)](https://arxiv.org/abs/2510.20941), since
 Congress's site was out of reach, and stops in 2024.

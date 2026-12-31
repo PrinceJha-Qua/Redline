@@ -203,6 +203,10 @@ def test_the_reporters_own_page_numbers_show_how_far_a_case_runs():
     ("Lomax v. Ortiz-Marquez, 140 S. Ct.  23 1721, 1723 (2020)", 1721, 1723),  # line 23 of pleading paper
     ("Roe v. Wade, 410 U.S. 113, 120 (1973)", 113, 120),
     ("Foo v. Bar, 12 U.S. 5, 9 L. Ed. 200 (1810)", 5, None),
+    ("Adams v. California, 487 F.3d 1 || 684, 689 (9th Cir. 2007)", 684, 689),  # with the two bars of the margin
+    ("Taylor v. Sturgell, 553 2 || U.S. 880, 891 (2008)", 880, 891),
+    ("Bell Atl. Corp.\n9 || v. Twombly, 550 U.S.\n10 || 544 (2007)", 544, None),
+    ("| Roe v. Wade | 410 U.S. 23 || 1973 |", 23, None),  # a table: the bars end the cell
 ])
 def test_line_numbers_are_not_read_as_pages(text, page, pin):
     from redline.citations import extract
@@ -318,3 +322,8 @@ def test_the_history_of_another_case_does_not_make_a_citation_fake(modern_store)
     c = check(modern_store, "Brannigan v. Osterhaus, 197 Conn. App. 1, 18, appeal denied, 12 F.4th 100 (9th Cir. 2021).")["citations"][-1]
     assert (c["verdict"], c["reason_code"]) == ("UNVERIFIABLE", "name_unclear")
     assert "could not read a clear case name" in c["reason"]
+
+
+def test_a_page_that_ends_at_the_bar_of_a_margin_proves_nothing(modern_store):
+    assert one(modern_store, "Varghese v. China Southern Airlines, 100 U.S. 4 | (1880).")["verdict"] == "UNVERIFIABLE"
+    assert one(modern_store, "Varghese v. China Southern Airlines, 100 U.S. 4 (1880).")["verdict"] == "FABRICATED"
