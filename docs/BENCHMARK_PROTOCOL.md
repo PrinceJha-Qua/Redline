@@ -193,3 +193,6 @@ A missed mark is published as missed.
   citation printed beside them proved the case, although nearly all of them were right as printed. That is a fault of the new answer, not of the
   volumes. It was fixed in `ca34205` (pull request 34), and the whole run started again on that version with the same seed. Of its fakes, only the 5,000 "page of another case"
   in A.D. had been answered; what was looked at there is how the typing-slip answer is counted.
+- **2026-12-31, during the fifth run:** the benchmark (not Redline) got two more shortcuts, because the new search for a slip took most of the time.
+  It asks the quicker of that search's two questions first, and it keeps the answers of functions that depend on their words alone. On 740 fakes
+  the whole answers were identical with and without them, and one search in 50 is still done the engine's own way; a difference stops the job.
