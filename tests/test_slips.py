@@ -55,6 +55,8 @@ def test_the_citation_beside_it_proves_the_case(monkeypatch):
     ("Mori v. U.S", "Mort v. United States", True), ("D. R v. State", "D. P. v. State", True),
     ("Wright v. Central of Ga. Ry. Co", "Weight v. Central of Georgia Railway Co.", True), ("United States v. Due", "United States v. Wang Kun Lue", True),
     ("United States v. C.B", "United States v. C.R.", True), ("Parker v. Central of Ga. Ry. Co", "Weight v. Central of Georgia Railway Co.", False),
+    ("Burning v. Commonwealth", "Bunning v. Kentucky", True), ("State v. Rug", "State v. Ruff", True), ("United States v. De Ri", "United States v. Di Re", True),
+    ("State v. Day", "State v. Ruff", False), ("Burning v. Commonwealth", "Bunning v. Ohio", False),
     ("Wilson v. State", "Dixon v. State", False), ("Halvorsen v. Brannigan", "Vaca v. Sipes", False),
 ])
 def test_a_scan_leaves_the_same_strokes(cited, real, same):
@@ -185,6 +187,15 @@ def test_a_short_ruling_that_the_records_may_lack(name, between):
     ("United States v. States of Louisiana, Texas, Mississippi, Alabama & Florida, 363 U.S. 1 (1960)", "UNVERIFIABLE"),
     ("beyond the scope of the COA. Miranda v. Arizona, 384 U.S. 436 (1966)", "VERIFIED"),
     ("Gilchrist v. Bale, 34 A. D., 471", "UNVERIFIABLE"),  # American Decisions
+    ("U. S. vs. Tynen, 78 U. S., 11 Wall., 88", "VERIFIED"),  # 11 is the volume of Wallace's reports
+    ("Very v. Levy, 54 U. S. 13 How., 345", "VERIFIED"),
+    ("Pownall v. United States, 334 U. S. 742 (1948)", "VERIFIED"),  # decided with Lichter v. United States
+    ("CharlesPaul v. United States, 371 U.S. 245 (1963)", "VERIFIED"),
+    ("McDonnell Douglas and Texas Dep’t of Community Affairs v. Burdine. See 411 U.S. 792 (1973)", "UNVERIFIABLE"),
+    ("United States v. $8,850.00, 461 U.S. 555 (1983)", "VERIFIED"),  # "Eight Thousand Eight Hundred & Fifty Dollars"
+    ("United States v. $9,999.00, 460 U.S. 1 (1983)", "FABRICATED"),
+    ("J. v. K., 460 U.S. 1 (1983)", "UNVERIFIABLE"),
+    ("AT & T Corp. v. FCC, 525 U.S. 366 (1999)", "UNVERIFIABLE"),
 ])
 def test_ways_that_courts_cite(text, verdict):
     assert checked(text)["verdict"] == verdict

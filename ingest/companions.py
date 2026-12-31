@@ -35,6 +35,8 @@ ALSO = {
     "US:346:587": ["Commercial Pictures Corp. v. Regents"],         # Superior Films, Inc. v. Department of Education
     "US:324:697": ["Dize v. Maddrix", "Arsenal Building Corp. v. Greenberg"],  # Brooklyn Savings Bank v. O'Neil
     "US:329:338": ["Dodez v. United States"],                       # Gibson v. United States
+    "US:334:742": ["Pownall v. United States", "Alexander Wool Combing Co. v. United States"],  # Lichter v. United States
+    "US:95:557": ["West St. Louis Savings Bank v. Parmalee"],       # West St. Louis Savings Bank v. Shawnee County Bank
     "US:346:441": ["United States v. Denmark", "United States v. Braun"],  # United States v. Five Gambling Devices
     "US:395:85": ["YMCA v. United States"],                         # National Board of Young Men's Christian Assns. v. United States
 }

@@ -75,7 +75,7 @@ MUTATIONS = [
     ("a right second citation is \"corrected\" where Redline only lacks its page", "redline/verify.py",
      "(beside := _proved_beside(store, cite)) and not accused:", "False and (beside := _proved_beside(store, cite)):"),
     ("a party of bare letters fits every name with those initials", "redline/citations.py",
-     "or max(map(len, ours), default=0) < 4 and not (known[1 - i] and len(ours) > 1):", "or False:"),
+     "or max(map(len, ours), default=0) < 4 and not (known[1 - i] and len(ours) > 1 or len(ours) >= 3):", "or False:"),
     ("a name whose telling word is nowhere in the case is verified", "redline/verify.py",
      "    if _telling_word_missing(", "    if False and _telling_word_missing("),
     ("the name before \"(9th Cir. 1993) 985 F.2d 360\" is not read", "redline/citations.py",
@@ -90,6 +90,7 @@ MUTATIONS = [
      "or _near(a, b) for i, (a, b) in enumerate(zip(ours, real))):", "for i, (a, b) in enumerate(zip(ours, real))):"),
     ("in the California style, the court is taken for a party", "redline/citations.py", "if short or first and name else", "if short else"),
     ("the line numbers of pleading paper stay in quotations", "redline/quotes.py", "typed, text = text, without_margin(text)", "typed = text"),
+    ("a suit against a sum of money fits every case", "redline/citations.py", "if not cited_t and \"$\" in cited:", "if False:"),
     ("a case decided with another is only known on its first page", "redline/verify.py", "    for case in at_page:\n        same = next(", "    for case in starts:\n        same = next("),
     ("a page cut off by the bar of a margin is enough to accuse", "redline/citations.py", r"\.\d|\s?\|", r"\.\d"),
 ]
