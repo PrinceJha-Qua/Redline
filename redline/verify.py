@@ -652,7 +652,13 @@ def _mistyped(store, cite):
             gap = abs(year - c["year"]) if year and c.get("year") else None
             if bits + (0 if gap is None else 5 if gap <= 1 else -6) >= SLIP:
                 found[c["id"]] = c
-    return next(iter(found.values())) if len(found) == 1 else None
+    if len(found) != 1:
+        return None
+    meant = next(iter(found.values()))
+    here = f"{prefixes.get(reporter)}:{vol}"
+    if meant["id"].startswith(here + ":") and any(page in (v["cited_starts"] or []) for v in store.query(_VOLUME, {"key": here})):
+        return None  # courts cite Hartford Fire Insurance v. California at 509 U.S. 764; Redline's data starts it at 766
+    return meant
 
 
 def _proved_beside(store, cite):
@@ -687,7 +693,8 @@ def verify(store, cite, as_of=None):
             result = _unverifiable(cite, f"{case['cite']} is {_short(case)}. The brief calls it \"{cite['name'] or cite['parties']}\", and the two names have "
                                          "little or nothing in common. A case can be printed under more than one name, so check that this is the case "
                                          "you mean.", reason_code="name_differs")
-    elif result["verdict"] == "FABRICATED" and (doubt := _doubt(store, cite, result)):
+    accused = result["verdict"] == "FABRICATED"  # Redline knows what is printed there, and it is not this case
+    if accused and (doubt := _doubt(store, cite, result)):
         result = _unverifiable(cite, doubt[0], reason_code=doubt[1])
     if result["verdict"] == "VERIFIED" or cite.get("phantom"):
         return result
@@ -697,7 +704,10 @@ def verify(store, cite, as_of=None):
         meant = _mistyped(store, cite)
         if meant:
             why = f"but {_short(meant)}, is one digit or series away. Correct the citation."
-        elif beside := _proved_beside(store, cite):
+        elif (beside := _proved_beside(store, cite)) and not accused:
+            # "Perry v. Farmer, 47 Ariz. 185, 54 P.2d 999": Redline lacks that page of P.2d, which is no evidence against it
+            result["reason"] += f" The case itself is real: the citation beside it, {beside[1]}, is {_short(beside[0])}. Only {cite['text']} is unchecked."
+        elif beside:
             meant, other = beside
             why = f"but the citation beside it, {other}, is {_short(meant)}. The case is real. Correct the citation."
         if meant:

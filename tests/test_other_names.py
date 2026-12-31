@@ -61,5 +61,6 @@ def test_a_child_named_by_initials():
 def test_a_case_decided_together_needs_both_parties():
     """Rust v. Sullivan was decided with New York v. Sullivan, Secretary of Health and Human Services: "Servs." is no match."""
     assert verdict("Brannigan v. Moskowitz Fin. Servs., LLC, 500 U.S. 173 (1991)")[0] == "FABRICATED"
+    assert verdict("Alberts v. Westinghouse Electric Corp., 354 U.S. 476 (1957)")[0] != "VERIFIED"  # Alberts v. California was
     assert verdict("New York v. Sullivan, 500 U.S. 173 (1991)")[0] == "VERIFIED"
     assert verdict("Alberts v. California, 354 U.S. 476 (1957)")[0] == "VERIFIED"
