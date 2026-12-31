@@ -60,7 +60,9 @@ def research_store_path():
     Defaults to the same path as the verdict store, so with neither env-var set behaviour is
     exactly as before: one store opened once, used for everything.
     """
-    return Path(os.getenv("REDLINE_RESEARCH_STORE") or os.getenv("REDLINE_STORE") or DEFAULT_STORE)
+    own = os.getenv("REDLINE_RESEARCH_STORE")
+    # a lookup file has no citation graph, so research then uses the core store
+    return Path(own) if own else DEFAULT_STORE if store_path().suffix == ".sqlite" else store_path()
 
 
 def _plain(value):
@@ -69,6 +71,15 @@ def _plain(value):
     if isinstance(value, list):
         return [_plain(v) for v in value]
     return value
+
+
+def open_store(path=None):
+    """The store at `path`: a Relate graph, or a lookup file made from one (redline/lookup.py)."""
+    path = Path(path) if path else store_path()
+    if path.suffix == ".sqlite":
+        from .lookup import LookupStore
+        return LookupStore(path)
+    return Store(path)
 
 
 class Store:

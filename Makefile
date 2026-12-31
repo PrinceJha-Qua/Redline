@@ -1,6 +1,6 @@
 PY ?= .venv/bin/python
 
-.PHONY: directory coverage setup fetch data pack fetch-all all-cases store modern-fetch modern extend test run bench verify scale clean
+.PHONY: lookup directory coverage setup fetch data pack fetch-all all-cases store modern-fetch modern extend test run bench verify scale clean
 
 setup:            ## create the virtualenv and install Redline
 	uv venv --python 3.12 .venv
@@ -34,6 +34,10 @@ store:            ## download the prebuilt all-cases store (about 400 MB) instea
 	mkdir -p data/packs
 	curl -fL --retry 3 "$(STORE_URL)" | tar -xz -C data/packs
 	@echo "REDLINE_STORE=data/packs/redline-us-all-hybrid REDLINE_RESEARCH_STORE=data/redline-us make run"
+
+lookup:           ## the all-cases store as one SQLite file for checking briefs: data/lookup/ (about 4 min; needs the store)
+	$(PY) -m ingest.lookup
+	@echo "REDLINE_STORE=data/lookup/redline-us-all.sqlite make run"
 
 modern-fetch:     ## download CourtListener's bulk data (9 GB of tables, then a 55 GB file read as a stream)
 	$(PY) -m ingest.courtlistener fetch

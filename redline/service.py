@@ -6,7 +6,7 @@ from . import agent, certificate, record
 from .opinions import Shelf
 from .quotes import check_quotes
 from .status import listed, status_of, treatments
-from .store import Store, research_store_path
+from .store import open_store, research_store_path
 from .directory import directory
 from .verify import check, coverage, listed_volumes, page_map, store_shape, volume_shape
 
@@ -18,7 +18,7 @@ MAX_TEXT = 200_000
 def store():
     global _store
     if _store is None:
-        _store = Store()
+        _store = open_store()
     return _store
 
 
@@ -38,7 +38,7 @@ def research_store():
         if rp == vp:
             _research_store = store()
         else:
-            _research_store = Store(str(rp))
+            _research_store = open_store(rp)
     return _research_store
 
 
@@ -176,13 +176,22 @@ ORDER BY node.cited_by DESC, score DESC LIMIT $limit
 """
 
 
+_CASE_NODE = """
+MATCH (c:Case {id: $id}) OPTIONAL MATCH (k:Court {id: c.court})
+RETURN c AS case, k.name AS court_name
+"""
+_OVERRULES = """
+MATCH (c:Case {id: $id})-[r:OVERRULES]->(o:Case)
+RETURN o.id AS id, o.name AS name, o.cite AS cite, o.year AS year, r.partial AS partial
+"""
+
+
 def get_case(case_id):
     s = store()
     rs = research_store()
     # The court is matched by its id (the case's court property), so a store without DECIDED_BY edges
     # gives the same answer.
-    rows = s.query("MATCH (c:Case {id: $id}) OPTIONAL MATCH (k:Court {id: c.court}) "
-                   "RETURN c AS case, k.name AS court_name", {"id": case_id})
+    rows = s.query(_CASE_NODE, {"id": case_id})
     if rows:
         case = rows[0]["case"]
         case["court_name"] = rows[0]["court_name"]
@@ -207,8 +216,7 @@ def get_case(case_id):
     cited_by = rs.query("MATCH (c:Case {id: $id})<-[r:CITES]-(f:Case) RETURN f.id AS id, f.name AS name, f.cite AS cite, "
                         "f.year AS year, f.court AS court, r.weight AS weight, r.parenthetical AS parenthetical "
                         "ORDER BY r.weight DESC, f.year DESC LIMIT 25", {"id": case_id})
-    overrules = s.query("MATCH (c:Case {id: $id})-[r:OVERRULES]->(o:Case) RETURN o.id AS id, o.name AS name, "
-                        "o.cite AS cite, o.year AS year, r.partial AS partial", {"id": case_id})
+    overrules = s.query(_OVERRULES, {"id": case_id})
     return {"case": case, "status": st["status"], "reason": st["reason"], "overruled_by": st["overruled_by"],
             "overrules": overrules, "stands_on": st["stands_on"], "mentions": st.get("mentions", []), "cites": cites, "cited_by": cited_by}
 
@@ -238,7 +246,7 @@ def search(q, limit=10):
 def get_coverage():
     s = store()
     meta = s.query("MATCH (m:Meta) RETURN m AS meta")[0]["meta"]
-    return {"engine": "Relate", "store": str(s.path), "hosted": os.getenv("REDLINE_HOSTED") == "1", "pack": meta["pack"], "built": meta["built"],
+    return {"engine": "SQLite, built from the Relate graph" if s.path.suffix == ".sqlite" else "Relate", "store": str(s.path), "hosted": os.getenv("REDLINE_HOSTED") == "1", "pack": meta["pack"], "built": meta["built"],
             "cases": meta["cases"], "citations": meta["citations"], "overrulings": meta["overrulings"],
             "treated": len(treatments()),   # cases that later opinions call overruled, abrogated or disapproved
             "volumes": meta.get("volumes"),

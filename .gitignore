@@ -10,4 +10,5 @@ data/scratch/
 *.egg-info/
 data/opinions/local.sqlite*
 data/directory/
+data/lookup/
 data/sqlite-store.sqlite

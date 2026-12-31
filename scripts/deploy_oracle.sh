@@ -3,21 +3,22 @@
 #
 #   scripts/deploy_oracle.sh ubuntu@<public-ip> ~/.ssh/oracle_key [ref]
 #
-# Ships the `main` branch (never a private working branch) plus the all-cases store, builds the Docker
+# Ships the `main` branch (never a private working branch) plus the all-cases file (or store), builds the Docker
 # image on the VM, and serves it at https://<ip-with-dashes>.sslip.io through Caddy (free certificate,
 # no domain to buy). Re-run it to update. Needs ports 80 and 443 open in the VCN security list.
 set -euo pipefail
 HOST="${1:?usage: $0 ubuntu@IP KEY [ref]}"; KEY="${2:?ssh key path}"; REF="${3:-main}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-STORE="$ROOT/data/packs/redline-us-all-hybrid"
-[ -d "$STORE" ] || { echo "Missing $STORE: build it with python -m ingest.build_store --pack us-all-hybrid" >&2; exit 1; }
+STORE=data/lookup/redline-us-all.sqlite                         # small memory: `make lookup`
+[ -f "$ROOT/$STORE" ] || STORE=data/packs/redline-us-all-hybrid   # needs 6 GB of memory
+[ -e "$ROOT/$STORE" ] || { echo "Missing $ROOT/$STORE: build it with make all-cases, then make lookup" >&2; exit 1; }
 IP="${HOST#*@}"; DOMAIN="${IP//./-}.sslip.io"
 SSH=(ssh -i "$KEY" -o StrictHostKeyChecking=accept-new "$HOST")
 
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 git -C "$ROOT" archive "$REF" | tar -x -C "$tmp"
 rm -rf "$tmp/AGENTS.md" "$tmp/docs/handoff" "$tmp/docs/SCALING.md"   # private notes never ship
-mkdir -p "$tmp/data/packs" && cp -rL "$STORE" "$tmp/data/packs/"
+mkdir -p "$tmp/$(dirname $STORE)" && cp -rL "$ROOT/$STORE" "$tmp/$STORE"
 [ -d "$ROOT/data/directory" ] && cp -rL "$ROOT/data/directory" "$tmp/data/"  # parallel, Westlaw and Lexis citations (1.7 GB)
 
 echo "== preparing the VM (Docker, firewall)"
