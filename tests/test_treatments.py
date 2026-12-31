@@ -218,7 +218,8 @@ def test_the_next_case_in_the_list_is_not_a_parallel_citation_of_the_overruler()
 
 
 def test_recent_overrulings_are_added_and_nothing_known_is_lost(tmp_path, monkeypatch, capsys):
-    """CourtListener's opinions add rows. A bare "are overruled" (exceptions), an old overruling and a held-out opinion do not."""
+    """CourtListener's opinions add rows. A bare "are overruled" (exceptions) and a held-out opinion do not. An older
+    overruling counts when the overruling case is verified and the overruled one is not on the list."""
     old = {"X:1:1": [["X:2:2", "Old v. Old", "2 F.3d 2", 1995, "9th Cir.", "overruled", "", 3, "said", "Old v. Old", "2 F.3d 2", 1995]]}
     known = tmp_path / "known.json.gz"
     known.write_bytes(gzip.compress(json.dumps(old).encode()))
@@ -228,6 +229,7 @@ def test_recent_overrulings_are_added_and_nothing_known_is_lost(tmp_path, monkey
     says = {clusters[0]: "Jackson v. State, 9 F.3d 1 (9th Cir. 1993), abrogated by Doe v. Roe, 900 F.3d 5 (9th Cir. 2021).",
             clusters[1]: "The objections of the company in Smith v. Jones, 8 F.3d 1 (9th Cir. 1993), are overruled.",
             clusters[2]: "Bell v. Bell, 7 F.3d 1 (9th Cir. 1993), overruled by Hall v. Hall, 100 F.3d 5 (9th Cir. 1996).",
+            clusters[3]: "Old v. Older, 5 F.3d 1 (9th Cir. 1993), overruled by Unknown v. Unknown, 101 F.3d 5 (9th Cir. 1996).",
             out_of_sight: "Cole v. Cole, 6 F.3d 1 (9th Cir. 1993), overruled by Poe v. Poe, 901 F.3d 5 (9th Cir. 2022)."}
     (tmp_path / "found").mkdir()
     (tmp_path / "found" / "courtlistener~0.json").write_text(json.dumps(
@@ -235,12 +237,12 @@ def test_recent_overrulings_are_added_and_nothing_known_is_lost(tmp_path, monkey
     monkeypatch.setattr(t, "_about", lambda clusters: ({n: ("Later v. Later", "2023-01-01") for n in says}, {}))
     seen = []
     monkeypatch.setattr(t, "gather", lambda use, look: (seen.append([f["of"][0]["text"] for f in use]) or {
-        f["of"][0]["text"]: [["", f["by"]["name"], f["by"]["text"], f["by"]["year"], "9th Cir.", *t.kind_of(f), 1, f["said"], "Later v. Later", "", 2023]]
+        f["of"][0]["text"]: [["" if "Unknown" in f["by"]["name"] else "X:9:9", f["by"]["name"], f["by"]["text"], f["by"]["year"], "9th Cir.", *t.kind_of(f), 1, f["said"], "Later v. Later", "", 2023]]
         for f in use}, Counter()))
     t.recent(tmp_path, tmp_path / "new.json.gz")
     new = json.loads(gzip.decompress((tmp_path / "new.json.gz").read_bytes()))
-    assert seen == [["9 F.3d 1"], ["6 F.3d 1"]]
-    assert new.keys() == {"X:1:1", "9 F.3d 1"} and new["X:1:1"] == old["X:1:1"]
+    assert seen == [["9 F.3d 1"], ["6 F.3d 1"], ["7 F.3d 1", "5 F.3d 1"], []]
+    assert new.keys() == {"X:1:1", "9 F.3d 1", "7 F.3d 1"} and new["X:1:1"] == old["X:1:1"]
     assert "held out: 1 cases" in capsys.readouterr().out
 
 
