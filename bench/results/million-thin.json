@@ -1,0 +1,50 @@
+{
+ "seed": 20270108,
+ "versions": {
+  "045419a": {
+   "a sum of money": {
+    "VERIFIED": 1649,
+    "UNVERIFIABLE": 1
+   },
+   "letter v. letter": {
+    "VERIFIED": 1646,
+    "FABRICATED": 4
+   },
+   "In re letter": {
+    "VERIFIED": 1648,
+    "UNVERIFIABLE": 2
+   },
+   "In re two letters": {
+    "UNVERIFIABLE": 1590,
+    "VERIFIED": 60
+   },
+   "real": {
+    "VERIFIED": 631,
+    "UNVERIFIABLE": 1
+   }
+  },
+  "aa1c89f": {
+   "a sum of money": {
+    "FABRICATED": 1601,
+    "VERIFIED": 1,
+    "UNVERIFIABLE": 48
+   },
+   "letter v. letter": {
+    "UNVERIFIABLE": 1646,
+    "FABRICATED": 4
+   },
+   "In re letter": {
+    "VERIFIED": 1648,
+    "UNVERIFIABLE": 2
+   },
+   "In re two letters": {
+    "UNVERIFIABLE": 1590,
+    "VERIFIED": 60
+   },
+   "real": {
+    "VERIFIED": 628,
+    "UNVERIFIABLE": 4
+   }
+  }
+ }
+}

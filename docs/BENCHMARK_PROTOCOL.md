@@ -265,3 +265,11 @@ A missed mark is published as missed.
   citation. Real citations sent for checking: 5.2%. Of 989 corrections of real citations, 4 were wrong. 119 accusations and 96 corrections were read by one
   reader, Claude. 5 accusations were judged right although the right citation was not found, because the case cannot be in the volume named, such as a
   federal trade case in A.D.3d. Counting those 5 against Redline too, it is 35, or 1 in 16,500.
+- **2026-12-31, before the eighth run:** most causes of the seventh run's mistakes were fixed in pull request 57. The **eighth run** (seed `20270107`) measures
+  `aa1c89f`, main on that day, and leaves out every volume of the seven runs before it, so it has 475 volumes to read. Rules and marks do not change. It reads a new
+  national file (SHA-256 of the packed file begins `cfd0732c`) with about 13,500 more page numbers corrected and 439 listings with a wrong volume removed.
+- **2026-12-31, a new track, announced before it ran:** the people fixing Redline found that "United States v. $9,999.00, 460 U.S. 1" passed as real, because a
+  name made only of a sum of money or of single letters left nothing to compare. All invented names of Track 2 have words, so no run could show it.
+  **Track 7** (`bench/million/thin.py`, seed `20270108`) puts such names on the place of a real case with an ordinary name: four forms, 150 of each in
+  each of the 11 reporters. It also asks about up to 200 real cases per reporter that do have such names. It measures `045419a`, before the fix, and `aa1c89f`, after
+  it, with the same citations. No mark is set.
