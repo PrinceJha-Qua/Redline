@@ -72,6 +72,10 @@ MUTATIONS = [
      'if cite.get("header") or _PAGE_FURNITURE.search(cite["name"] or ""):', 'if _PAGE_FURNITURE.search(cite["name"] or ""):'),
     ("a misprint in Redline's copy of an opinion is held against the brief", "redline/quotes.py",
      'if side == "brief":', "if False:"),
+    ("a right second citation is \"corrected\" where Redline only lacks its page", "redline/verify.py",
+     "(beside := _proved_beside(store, cite)) and not accused:", "False and (beside := _proved_beside(store, cite)):"),
+    ("a party of bare letters fits every name with those initials", "redline/citations.py",
+     "or max(map(len, ours), default=0) < 4:", "or False:"),
 ]
 
 

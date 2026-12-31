@@ -555,6 +555,10 @@ def _garbled(cited, name):
         same = ours[i] == real[i] or nation[i] and nation[2 + i] or i == 1 and ours[i].startswith("state") and real[i].startswith("state")
         if same and abs(len(a) - len(b)) <= 2 and min(len(a), len(b)) >= 3 and (a[0] == b[0] or a[-1] == b[-1]) and SequenceMatcher(None, a, b).ratio() >= 0.6:
             return True
+        # "Pinker v. State" for "Fluker v. State": letters that break up into nearly the same strokes
+        if same and min(len(a), len(b)) >= 6 and abs(len(a) - len(b)) <= 2 and (a[0] == b[0] or a[-1] == b[-1]) \
+                and SequenceMatcher(None, a.translate(_STROKES), b.translate(_STROKES)).ratio() >= 0.85:
+            return True
     return False
 
 
@@ -591,8 +595,16 @@ def _doubt(store, cite, result):
         # "Boyd v. State, 205 S.W.3d 384, 338": no case is quoted at a page before its first, so a number was mistyped
         return (f"{cite['text']} is in {_short(case)}. But the brief cites page {cite['pin']} of a case it says starts on page {cite['page']}, which "
                 "cannot be: one of the two numbers looks mistyped. Check this citation by hand.", "page_mistyped")
+    # The back of a volume of the U.S. Reports lists orders, many to a page: "Booker v. Mississippi, 469 U.S. 873"
+    if cite["reporter"] == "U.S." and case["last_page"] - case["first_page"] <= 5 and 800 < cite["page"] < 1300:  # opinions in chambers start at 1301
+        return (f"Page {cite['page']} of {cite['volume']} U.S. lists short orders in many cases; Redline knows only {_short(case)} there. Check this "
+                "citation by hand.", "name_differs")
     if result["problem"] != "wrong_name":
         return None
+    # "United States v. 266 Tonawanda Trail" for "United States v. One Tract of Real Property ...": land is sued by its address or by its description
+    if re.search(r"\bv\.? (?:One|Certain|Two|Three|A) (?:Parcel|Tract|Lot|Piece)|\bReal Property\b", case["name"]) and re.search(r"^(?:United States|U\. ?S\.) v\.? (?:No\. )?\d+ [A-Z]", cite["name"] or ""):
+        return (f"{cite['text']} is {_short(case)}, a suit against land. The brief names the land by an address (\"{cite['name']}\"), and it may be the "
+                "same land. Check this citation by hand.", "name_differs")
     sums = [set(re.findall(r"\d{2,}", x)) for x in (cite["name"], case["name"])]
     key = case["id"].rsplit(":", 1)[0]
     here = [c for c in store.query(_AT_PAGE, {"key": key, "page": cite["page"]}) if c["first_page"] == cite["page"]] if store else []
@@ -602,10 +614,6 @@ def _doubt(store, cite, result):
     if sums[0] and sums[0] & sums[1]:
         return (f"{cite['text']} is {_short(case)}. The brief calls it \"{cite['name']}\", which looks like a misprint of that name. Check that this "
                 "is the case you mean.", "name_differs")
-    # The back of a volume of the U.S. Reports lists orders, many to a page: "Booker v. Mississippi, 469 U.S. 873"
-    if cite["reporter"] == "U.S." and case["last_page"] - case["first_page"] <= 5 and cite["page"] > 800:
-        return (f"Page {cite['page']} of {cite['volume']} U.S. lists short orders in many cases; Redline knows only {_short(case)} there. Check this "
-                "citation by hand.", "name_differs")
     return None
 
 
