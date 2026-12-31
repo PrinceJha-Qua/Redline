@@ -166,3 +166,8 @@ A missed mark is published as missed.
   garbled name, and 44 count against Redline, 32 of them only because the records could not settle them. The mark of 1 in 10,000 is met by
   the measured rate (61 of 638,743) but its 95% range, 1 in 8,200 to 1 in 13,900, reaches across the mark. Three more readings against Redline
   would miss it.
+- **2026-12-31, before the fourth run:** more fixes were merged as `18ebbaf`. They let most distrusted volumes prove a fake away from their stray
+  pages, call invented "In re" and "ex rel." names fake, and send more doubtful names to a person. They were tried on the first three
+  runs. The **fourth run** (seed `20270101`) leaves out every volume of those runs and the 373 tuned volumes, and its fakes are new.
+  The rules and the marks do not change. Watched most closely: wrong accusations of real citations in volumes that used to be
+  distrusted, and of "In re" names.

@@ -27,7 +27,7 @@ from .agent import did_you_mean
 from .citations import extract, name_tokens
 from .store import recording
 from .status import treatments_digest
-from .verify import common_words, companions, coverage, page_map, reporter_prefixes, store_shape, verify
+from .verify import common_words, companions, coverage, name_lists_digest, page_map, reporter_prefixes, store_shape, verify
 
 SCHEMA = "redline-record/1"
 MAX_CITATIONS = 2_000
@@ -36,10 +36,10 @@ MAX_ROW_CHARS = 1_500
 MAX_CHUNK = 200_000   # eyecite is given at most this much text at a time
 
 # The modules that decide a verdict. Their hash tells a rerun whether the rules have changed since.
-_RULES = ("verify.py", "citations.py", "reporters.py", "status.py", "agent.py")
+_RULES = ("verify.py", "citations.py", "directory.py", "reporters.py", "status.py", "agent.py")
 
 _CITED = ("text", "name", "short_name", "parties", "short", "volume", "reporter", "page", "page_text", "pin",
-          "year", "court")
+          "year", "court", "docket")
 
 
 class RecordError(ValueError):
@@ -63,6 +63,7 @@ class _Cited(_Strict):
     pin: int | None = Field(ge=0, le=10**12)
     year: int | None = Field(ge=0, le=9999)
     court: str = Field(max_length=500)
+    docket: str = Field(default="", max_length=200)  # not in records made before Redline read docket numbers
 
 
 def _json(value):
@@ -94,7 +95,7 @@ def _version(package):
 @lru_cache(maxsize=1)
 def engine():
     here = Path(__file__).parent
-    rules = "".join((here / f).read_text(encoding="utf-8") for f in _RULES) + _json(companions()) + treatments_digest()
+    rules = "".join((here / f).read_text(encoding="utf-8") for f in _RULES) + _json(companions()) + treatments_digest() + name_lists_digest()
     return {"redline": _version("redline"), "rules": _sha(rules), "eyecite": _version("eyecite")}
 
 
@@ -252,7 +253,7 @@ def _reread(cited):
     found = extract(cited["text"])
     if len(found) != 1 or _place(found[0]) != _place(cited):
         return None
-    cite = {**cited, "span": [0, len(cited["text"])]}
+    cite = {"docket": "", **cited, "span": [0, len(cited["text"])]}
     if found[0].get("phantom"):
         cite["phantom"] = found[0]["phantom"]  # explained by this copy of Redline, not by the record
     return cite

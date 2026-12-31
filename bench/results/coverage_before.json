@@ -1,0 +1,3016 @@
+{
+ "opinions": 5936,
+ "held_back_opinions": 66320,
+ "citations": 106940,
+ "answers": {
+  "verified": 72728,
+  "unverifiable": 34080,
+  "fabricated": 132
+ },
+ "verified": 0.6801,
+ "by_kind": {
+  "State reporters": {
+   "citations": 35363,
+   "verified": 0.6477,
+   "answers": {
+    "unverifiable": 12435,
+    "verified": 22904,
+    "fabricated": 24
+   }
+  },
+  "Federal appeals courts": {
+   "citations": 32077,
+   "verified": 0.966,
+   "answers": {
+    "verified": 30986,
+    "unverifiable": 1014,
+    "fabricated": 77
+   }
+  },
+  "Supreme Court": {
+   "citations": 15077,
+   "verified": 0.9396,
+   "answers": {
+    "verified": 14167,
+    "unverifiable": 886,
+    "fabricated": 24
+   }
+  },
+  "Westlaw numbers": {
+   "citations": 12816,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 12816
+   }
+  },
+  "Official state numbers": {
+   "citations": 5568,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 5568
+   }
+  },
+  "Federal trial courts": {
+   "citations": 5038,
+   "verified": 0.9272,
+   "answers": {
+    "unverifiable": 360,
+    "verified": 4671,
+    "fabricated": 7
+   }
+  },
+  "Lexis numbers": {
+   "citations": 1001,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 1001
+   }
+  }
+ },
+ "by_citing_court": {
+  "federal": {
+   "citations": 66662,
+   "verified": 0.7504,
+   "answers": {
+    "verified": 50023,
+    "unverifiable": 16527,
+    "fabricated": 112
+   }
+  },
+  "state": {
+   "citations": 40278,
+   "verified": 0.5637,
+   "answers": {
+    "unverifiable": 17553,
+    "verified": 22705,
+    "fabricated": 20
+   }
+  }
+ },
+ "by_reporter": {
+  "F.3d": {
+   "citations": 22594,
+   "verified": 0.9764,
+   "answers": {
+    "verified": 22060,
+    "unverifiable": 460,
+    "fabricated": 74
+   }
+  },
+  "U.S.": {
+   "citations": 12941,
+   "verified": 0.9517,
+   "answers": {
+    "verified": 12316,
+    "unverifiable": 601,
+    "fabricated": 24
+   }
+  },
+  "WL": {
+   "citations": 12816,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 12816
+   }
+  },
+  "F.2d": {
+   "citations": 5541,
+   "verified": 0.963,
+   "answers": {
+    "verified": 5336,
+    "unverifiable": 205
+   }
+  },
+  "S.W.3d": {
+   "citations": 2497,
+   "verified": 0.9511,
+   "answers": {
+    "verified": 2375,
+    "unverifiable": 115,
+    "fabricated": 7
+   }
+  },
+  "F. App'x": {
+   "citations": 2219,
+   "verified": 0.9157,
+   "answers": {
+    "verified": 2032,
+    "unverifiable": 187
+   }
+  },
+  "P.3d": {
+   "citations": 2212,
+   "verified": 0.4385,
+   "answers": {
+    "verified": 970,
+    "unverifiable": 1242
+   }
+  },
+  "Ohio": {
+   "citations": 1775,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 1775
+   }
+  },
+  "F. Supp. 2d": {
+   "citations": 1773,
+   "verified": 0.9825,
+   "answers": {
+    "verified": 1742,
+    "unverifiable": 24,
+    "fabricated": 7
+   }
+  },
+  "A.2d": {
+   "citations": 1719,
+   "verified": 0.5579,
+   "answers": {
+    "verified": 959,
+    "unverifiable": 760
+   }
+  },
+  "F. Supp. 3d": {
+   "citations": 1690,
+   "verified": 0.8864,
+   "answers": {
+    "verified": 1498,
+    "unverifiable": 192
+   }
+  },
+  "F.4th": {
+   "citations": 1667,
+   "verified": 0.9286,
+   "answers": {
+    "unverifiable": 116,
+    "verified": 1548,
+    "fabricated": 3
+   }
+  },
+  "N.W.2d": {
+   "citations": 1658,
+   "verified": 0.392,
+   "answers": {
+    "unverifiable": 1008,
+    "verified": 650
+   }
+  },
+  "S. Ct.": {
+   "citations": 1533,
+   "verified": 0.8728,
+   "answers": {
+    "verified": 1338,
+    "unverifiable": 195
+   }
+  },
+  "A.D.3d": {
+   "citations": 1512,
+   "verified": 0.6792,
+   "answers": {
+    "verified": 1027,
+    "unverifiable": 482,
+    "fabricated": 3
+   }
+  },
+  "A.3d": {
+   "citations": 1309,
+   "verified": 0.7739,
+   "answers": {
+    "verified": 1013,
+    "unverifiable": 296
+   }
+  },
+  "S.E.2d": {
+   "citations": 1169,
+   "verified": 0.1446,
+   "answers": {
+    "unverifiable": 1000,
+    "verified": 169
+   }
+  },
+  "P.2d": {
+   "citations": 1038,
+   "verified": 0.2013,
+   "answers": {
+    "unverifiable": 829,
+    "verified": 209
+   }
+  },
+  "S.W.2d": {
+   "citations": 1004,
+   "verified": 0.9313,
+   "answers": {
+    "verified": 935,
+    "unverifiable": 68,
+    "fabricated": 1
+   }
+  },
+  "N.E.2d": {
+   "citations": 998,
+   "verified": 0.2184,
+   "answers": {
+    "unverifiable": 780,
+    "verified": 218
+   }
+  },
+  "So. 2d": {
+   "citations": 981,
+   "verified": 0.9633,
+   "answers": {
+    "verified": 945,
+    "unverifiable": 36
+   }
+  },
+  "P.R. Dec.": {
+   "citations": 963,
+   "verified": 0.6231,
+   "answers": {
+    "unverifiable": 363,
+    "verified": 600
+   }
+  },
+  "Cal. App. 4th": {
+   "citations": 900,
+   "verified": 0.9822,
+   "answers": {
+    "verified": 884,
+    "unverifiable": 16
+   }
+  },
+  "So. 3d": {
+   "citations": 878,
+   "verified": 0.7301,
+   "answers": {
+    "unverifiable": 237,
+    "verified": 641
+   }
+  },
+  "Cal. 4th": {
+   "citations": 803,
+   "verified": 0.9888,
+   "answers": {
+    "verified": 794,
+    "unverifiable": 9
+   }
+  },
+  "Ohio St. 3d": {
+   "citations": 760,
+   "verified": 0.8276,
+   "answers": {
+    "verified": 629,
+    "unverifiable": 131
+   }
+  },
+  "Cal. App. 5th": {
+   "citations": 754,
+   "verified": 0.4019,
+   "answers": {
+    "verified": 303,
+    "unverifiable": 449,
+    "fabricated": 2
+   }
+  },
+  "Conn.": {
+   "citations": 712,
+   "verified": 0.4494,
+   "answers": {
+    "verified": 320,
+    "unverifiable": 392
+   }
+  },
+  "U.S. Dist. LEXIS": {
+   "citations": 679,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 679
+   }
+  },
+  "N.J.": {
+   "citations": 624,
+   "verified": 0.8974,
+   "answers": {
+    "verified": 560,
+    "unverifiable": 64
+   }
+  },
+  "NY Slip Op": {
+   "citations": 571,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 571
+   }
+  },
+  "L. Ed. 2d": {
+   "citations": 564,
+   "verified": 0.8528,
+   "answers": {
+    "verified": 481,
+    "unverifiable": 83
+   }
+  },
+  "Wash. 2d": {
+   "citations": 555,
+   "verified": 0.7748,
+   "answers": {
+    "unverifiable": 125,
+    "verified": 430
+   }
+  },
+  "N.Y.3d": {
+   "citations": 503,
+   "verified": 0.5984,
+   "answers": {
+    "verified": 301,
+    "unverifiable": 202
+   }
+  },
+  "F. Supp.": {
+   "citations": 496,
+   "verified": 0.9355,
+   "answers": {
+    "verified": 464,
+    "unverifiable": 32
+   }
+  },
+  "B.R.": {
+   "citations": 477,
+   "verified": 0.914,
+   "answers": {
+    "unverifiable": 41,
+    "verified": 436
+   }
+  },
+  "F.R.D.": {
+   "citations": 460,
+   "verified": 0.8761,
+   "answers": {
+    "unverifiable": 57,
+    "verified": 403
+   }
+  },
+  "N.E.3d": {
+   "citations": 459,
+   "verified": 0.5948,
+   "answers": {
+    "unverifiable": 186,
+    "verified": 273
+   }
+  },
+  "N.Y.2d": {
+   "citations": 455,
+   "verified": 0.9253,
+   "answers": {
+    "verified": 421,
+    "unverifiable": 34
+   }
+  },
+  "Mich. App.": {
+   "citations": 445,
+   "verified": 0.791,
+   "answers": {
+    "unverifiable": 93,
+    "verified": 352
+   }
+  },
+  "Ariz.": {
+   "citations": 383,
+   "verified": 0.8146,
+   "answers": {
+    "verified": 312,
+    "unverifiable": 71
+   }
+  },
+  "Or. App.": {
+   "citations": 368,
+   "verified": 0.394,
+   "answers": {
+    "unverifiable": 223,
+    "verified": 145
+   }
+  },
+  "N.J. Super.": {
+   "citations": 358,
+   "verified": 0.8687,
+   "answers": {
+    "verified": 311,
+    "unverifiable": 47
+   }
+  },
+  "Va.": {
+   "citations": 352,
+   "verified": 0.4403,
+   "answers": {
+    "unverifiable": 197,
+    "verified": 155
+   }
+  },
+  "Mich.": {
+   "citations": 346,
+   "verified": 0.7717,
+   "answers": {
+    "verified": 267,
+    "unverifiable": 79
+   }
+  },
+  "Ill. 2d": {
+   "citations": 338,
+   "verified": 0.9941,
+   "answers": {
+    "verified": 336,
+    "unverifiable": 2
+   }
+  },
+  "Wis. 2d": {
+   "citations": 333,
+   "verified": 0.7387,
+   "answers": {
+    "verified": 246,
+    "unverifiable": 87
+   }
+  },
+  "IL": {
+   "citations": 313,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 313
+   }
+  },
+  "Mass.": {
+   "citations": 310,
+   "verified": 0.7903,
+   "answers": {
+    "verified": 245,
+    "unverifiable": 65
+   }
+  },
+  "W. Va.": {
+   "citations": 292,
+   "verified": 0.9384,
+   "answers": {
+    "verified": 274,
+    "unverifiable": 18
+   }
+  },
+  "IL App (1st)": {
+   "citations": 288,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 288
+   }
+  },
+  "Cal. 5th": {
+   "citations": 287,
+   "verified": 0.8432,
+   "answers": {
+    "unverifiable": 45,
+    "verified": 242
+   }
+  },
+  "M.J.": {
+   "citations": 284,
+   "verified": 0.8451,
+   "answers": {
+    "verified": 240,
+    "unverifiable": 44
+   }
+  },
+  "N.C.": {
+   "citations": 267,
+   "verified": 0.7453,
+   "answers": {
+    "unverifiable": 68,
+    "verified": 199
+   }
+  },
+  "Va. App.": {
+   "citations": 267,
+   "verified": 0.7079,
+   "answers": {
+    "unverifiable": 78,
+    "verified": 189
+   }
+  },
+  "UT": {
+   "citations": 266,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 266
+   }
+  },
+  "Or.": {
+   "citations": 261,
+   "verified": 0.5632,
+   "answers": {
+    "unverifiable": 114,
+    "verified": 147
+   }
+  },
+  "Kan.": {
+   "citations": 259,
+   "verified": 0.5328,
+   "answers": {
+    "verified": 138,
+    "unverifiable": 121
+   }
+  },
+  "Ill. App. 3d": {
+   "citations": 258,
+   "verified": 0.9922,
+   "answers": {
+    "verified": 256,
+    "unverifiable": 2
+   }
+  },
+  "IL App (2d)": {
+   "citations": 246,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 246
+   }
+  },
+  "Neb.": {
+   "citations": 245,
+   "verified": 0.2163,
+   "answers": {
+    "unverifiable": 192,
+    "verified": 53
+   }
+  },
+  "A.D.2d": {
+   "citations": 238,
+   "verified": 0.9748,
+   "answers": {
+    "verified": 232,
+    "unverifiable": 3,
+    "fabricated": 3
+   }
+  },
+  "Cal. 3d": {
+   "citations": 232,
+   "verified": 1.0,
+   "answers": {
+    "verified": 232
+   }
+  },
+  "Wash. App.": {
+   "citations": 217,
+   "verified": 0.9724,
+   "answers": {
+    "verified": 211,
+    "unverifiable": 6
+   }
+  },
+  "Ga. App.": {
+   "citations": 216,
+   "verified": 0.6435,
+   "answers": {
+    "unverifiable": 76,
+    "verified": 139,
+    "fabricated": 1
+   }
+  },
+  "Idaho": {
+   "citations": 200,
+   "verified": 0.73,
+   "answers": {
+    "verified": 146,
+    "unverifiable": 54
+   }
+  },
+  "Conn. App.": {
+   "citations": 186,
+   "verified": 0.5538,
+   "answers": {
+    "unverifiable": 83,
+    "verified": 103
+   }
+  },
+  "Mass. App. Ct.": {
+   "citations": 181,
+   "verified": 0.5635,
+   "answers": {
+    "unverifiable": 79,
+    "verified": 102
+   }
+  },
+  "N.Y.S.2d": {
+   "citations": 179,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 179
+   }
+  },
+  "Ga.": {
+   "citations": 174,
+   "verified": 0.6322,
+   "answers": {
+    "unverifiable": 64,
+    "verified": 110
+   }
+  },
+  "OK": {
+   "citations": 165,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 165
+   }
+  },
+  "Mont.": {
+   "citations": 156,
+   "verified": 0.7885,
+   "answers": {
+    "verified": 123,
+    "unverifiable": 33
+   }
+  },
+  "N.C. App.": {
+   "citations": 150,
+   "verified": 0.7333,
+   "answers": {
+    "unverifiable": 40,
+    "verified": 110
+   }
+  },
+  "Md.": {
+   "citations": 147,
+   "verified": 0.8163,
+   "answers": {
+    "verified": 120,
+    "unverifiable": 27
+   }
+  },
+  "Cal. App. 3d": {
+   "citations": 144,
+   "verified": 0.9861,
+   "answers": {
+    "verified": 142,
+    "unverifiable": 2
+   }
+  },
+  "WY": {
+   "citations": 142,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 142
+   }
+  },
+  "N.M.": {
+   "citations": 137,
+   "verified": 0.9854,
+   "answers": {
+    "verified": 135,
+    "unverifiable": 2
+   }
+  },
+  "MT": {
+   "citations": 130,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 130
+   }
+  },
+  "Ohio App. 3d": {
+   "citations": 128,
+   "verified": 0.9844,
+   "answers": {
+    "verified": 126,
+    "unverifiable": 2
+   }
+  },
+  "UT App": {
+   "citations": 127,
+   "verified": 0.0,
+   "answers": {
+    "unverifiable": 127
+   }
+  }
+ },
+ "why_not": {
+  "outside_coverage": 19303,
+  "unproven_series": 5493,
+  "after_coverage": 5007,
+  "none": 2616,
+  "page_not_mapped": 868,
+  "name_differs": 457,
+  "name_unclear": 187,
+  "unpublished": 87,
+  "line_number": 61,
+  "agency_only": 1
+ },
+ "flagged": [
+  {
+   "opinion": "9910794",
+   "cite": "535 U.S. 16",
+   "name": "Mickens v. Taylor",
+   "problem": "inside_other_case",
+   "reason": "Page 16 of 535 U.S. is inside New York v. Federal Energy Regulatory Commission, 535 U.S. 1 (2002), which runs from page 1 to 42. Mickens v. Taylor is 535 U.S. 162.",
+   "around": "The presumed prejudice standard of Cuyler is clearly established only when the conflict is due to multiple concurrent representations. Mickens v. Taylor, 535 U.S. 16 (2002). Armengau did not represent multiple clients in this case who had conflicting in"
+  },
+  {
+   "opinion": "9651920",
+   "cite": "931 F.3d 764",
+   "name": "Busby v. City of Orlando",
+   "problem": "inside_other_case",
+   "reason": "Page 764 of 931 F.3d is inside Justice Network Inc. v. Craighead Cnty., 931 F.3d 753 (8th Cir. 2019), which runs from page 753 to 765. No case named Busby is in volume 931.",
+   "around": "’” Kentucky v. Graham, 473 U.S. 159, 165 (1985) (citing Monell v. Dep’t of Social Servs., 436 U.S. 658, 690 n.55 (1978)); see also Busby v. City of Orlando, 931 F.3d 764, 776 (11th Cir. 1991). Accordingly, because Plaintiff sued Chief Quiñones in her offici"
+  },
+  {
+   "opinion": "9651920",
+   "cite": "783 F.3d 1002",
+   "name": "Byrd v. Clark",
+   "problem": "series_not_in_print",
+   "reason": "F.3d began in 1993, and the earliest case printed in it was decided in 1990; a 1986 F.3d citation cannot exist.",
+   "around": "8). The plaintiff bears the burden of establishing the causal link between a government policy or custom and the injury which is alleged. See Byrd v. Clark, 783 F.3d 1002, 1008 (11 Cir. 1986) (citing id)."
+  },
+  {
+   "opinion": "9849150",
+   "cite": "527 F.3d 185",
+   "name": "Sealed Plaintiff v. Sealed Defendant",
+   "problem": "inside_other_case",
+   "reason": "Page 185 of 527 F.3d is inside Humane Society of the United States v. Kempthorne, 527 F.3d 181 (D.C. Cir. 2008), which runs from page 181 to 188. No case matching \"Sealed Plaintiff v. Sealed Defendant\" is in volume 527.",
+   "around": "Mindful of the Second Circuit’s instruction that a pro se plaintiff’s pleadings must be liberally construed, see, e.g., Sealed Plaintiff v. Sealed Defendant, 527 F.3d 185, 191 (2d Cir. 2008), the Court will treat Plaintiff’s request as a new motion for appoin"
+  },
+  {
+   "opinion": "10700904",
+   "cite": "240 F.3d 824",
+   "name": "Yoshida v. Liberty Myt. Ins. 19 Co",
+   "problem": "series_not_in_print",
+   "reason": "F.3d began in 1993, and the earliest case printed in it was decided in 1990; a 1957 F.3d citation cannot exist.",
+   "around": "Co. of State of Penn., 50 Cal.4th 1370, 1386 18 (2010) AIU Ins. Co. v. Superior Ct., 51 Cal.3d 807, 825-826 (1990); Yoshida v. Liberty Myt. Ins. 19 Co., 240 F.3d 824, 827 (9th Cir. 1957). Here, however, Evanston has not explained how 20 § 2750.5—under"
+  },
+  {
+   "opinion": "9535440",
+   "cite": "437 F.Supp.2d 1083",
+   "name": "Gandy v. United States",
+   "problem": "inside_other_case",
+   "reason": "Page 1083 of 437 F. Supp. 2d is inside Rosenbauer America, LLC. v. Advantech Service & Parts, LLC, 437 F. Supp. 2d 1081 (D.S.D. 2006), which runs from page 1081 to 1084. Gandy v. United States is 437 F. Supp. 2d 1085.",
+   "around": "(Ariz. Ct. App. 1998) (explaining that survival actions “carry on the claim that 21 the decedent would have had for his injuries”); Gandy v. United States, 437 F.Supp.2d 22 1083, 1087 (D. Ariz. 2006) (under Arizona’s survival statute, “[t]he claim passes from the 23 dec"
+  },
+  {
+   "opinion": "9481652",
+   "cite": "338 F.3d 1215",
+   "name": "United States v. Kimoana",
+   "problem": "inside_other_case",
+   "reason": "Page 1215 of 338 F.3d is inside Reynolds v. McInnes, 338 F.3d 1201 (11th Cir. 2003), which runs from page 1201 to 1220. No case named Kimoana is in volume 338.",
+   "around": "thority of third-parties sharing hotel rooms to consent to a search of the room even if the room is not registered in their name. See United States v. Kimoana, 338 F.3d 1215, 1222 (10th Cir. 2004) (“Although [d]efendant was not the registered guest who had paid f"
+  },
+  {
+   "opinion": "9583501",
+   "cite": "34 Cal. App. 5th 400",
+   "name": "Cox v. 5 Griffin",
+   "problem": "inside_other_case",
+   "reason": "Page 400 of 34 Cal. App. 5th is inside People v. Superior Court, 34 Cal. App. 5th 376 (Cal. Ct. App. 2019), which starts at page 376 and runs at least to page 416. Cox v. Griffin is 34 Cal. App. 5th 440.",
+   "around": "3 “False arrest and false imprisonment are the same tort. 4 False arrest is a way of committing false imprisonment.” Cox v. 5 Griffin, 34 Cal. App. 5th 400, 446, fn. 6 (4th Dist. 2019) 6 (citation omitted); see also Martinez v. City"
+  },
+  {
+   "opinion": "9511832",
+   "cite": "343 P.38d 608",
+   "name": "",
+   "problem": "no_such_series",
+   "reason": "There is no P.38d: the Pacific Reporter was published as P., P.2d and P.3d.",
+   "around": "ourt’s decision regarding an award of attorney fees... for an abuse of discretion.” Las Vegas Metro. Police Dep’t vu. Blackjack Bonding, Inc., 131 Nev. 80, 89, 343 P.38d 608, 614 (2015), Following trial, respondents moved for attorney fees under NRCP 68, which pe"
+  },
+  {
+   "opinion": "10312631",
+   "cite": "104 F.4th 473",
+   "name": "United States v. Stevens",
+   "problem": "inside_other_case",
+   "reason": "Page 473 of 104 F.4th is inside Elsy Diaz-Hernandez v. Merrick Garland, 104 F.4th 465 (4th Cir. 2024), which starts at page 465 and runs at least to page 479. No case named Stevens is in volume 104.",
+   "around": "nder 18 U.S.C. § 111(a)(1), finding that the offenses have different elements. Memorandum Opinion and Order [Dkt. No. 166] at 2. See United States v. Stevens, 104 F.4th 4 473, 481 (D.C. Cir. 2024) (18 U.S.C. § 231(a)(3) and 18 U.S.C. § 111(a)(1) have “distinct require"
+  },
+  {
+   "opinion": "10783342",
+   "cite": "569 S.W.3d 740",
+   "name": "Piranha Partners v. Neuhoﬀ",
+   "problem": "inside_other_case",
+   "reason": "Page 740 of 569 S.W.3d is inside Alorica v. Tovar, 569 S.W.3d 736 (Tex. App. Ct. 2018), which runs from page 736 to 745. No case named Piranha is in volume 569.",
+   "around": "he contractual language according to its plain, ordinary, and generally accepted meaning unless the instrument directs otherwise. Piranha Partners v. Neuhoﬀ, 569 S.W.3d 740, 743 (Tex. 2020); URI, 543 S.W.3d at 763-64. A court will examine the entire agreement a"
+  },
+  {
+   "opinion": "9693923",
+   "cite": "881 F.3d 557",
+   "name": "Swanigan v. City of Chi",
+   "problem": "inside_other_case",
+   "reason": "Page 557 of 881 F.3d is inside Heraeus Kulzer, GmbH v. Biomet, Inc., 881 F.3d 550 (7th Cir. 2018), which runs from page 550 to 568. No case matching \"Swanigan v. City of Chi\" is in volume 881.",
+   "around": "ort the motion to dismiss. Lastly, the documents themselves are not the type that courts have taken judicial notice in the past. See Swanigan v. City of Chi., 881 F.3d 557 (7th Cir. 2019) (taking judicial notice of facts from a prior proceeding within the same"
+  },
+  {
+   "opinion": "9693923",
+   "cite": "653 F.3d 488",
+   "name": "Board of Regents of Univ. of Wis. System v. Phoenix Intern. Software, Inc",
+   "problem": "wrong_name",
+   "reason": "653 F.3d 488 is Pakovich v. Verizon Ltd Plan, 653 F.3d 488 (7th Cir. 2011), not the case named in the brief (\"Board of Regents of Univ. of Wis. System v. Phoenix Intern. Software, Inc\").",
+   "around": "t in federal courts by her own citizens as well as by citizens of another State.” Board of Regents of Univ. of Wis. System v. Phoenix Intern. Software, Inc., 653 F.3d 488, 457 (7th Cir. 2011) (quoting Edelman v. Jordan, 415 U.S. 651, 662-63 (1974)). For thes"
+  },
+  {
+   "opinion": "10758218",
+   "cite": "371 S.W.3d 862",
+   "name": "Kostecki v. Fairway Pines",
+   "problem": "inside_other_case",
+   "reason": "Page 862 of 371 S.W.3d is inside Rivermont Village, Inc. v. Preferred Land Title, Inc., 371 S.W.3d 858 (Mo. Ct. App. 2012), which runs from page 858 to 863. No case named Kostecki is in volume 371.",
+   "around": "ded pleadings. Courts require defendants to answer new allegations so that issues are properly framed and notice is preserved. See Kostecki v. Fairway Pines, 371 S.W.3d 862, 872 (Tex. App.—Houston [14th Dist.] 2012). GLO’s silence is therefore a judicial admiss"
+  },
+  {
+   "opinion": "9740651",
+   "cite": "557 U.S. 237",
+   "name": "Musacchio v. United States",
+   "problem": "inside_other_case",
+   "reason": "Page 237 of 557 U.S. is inside Forest Grove School District v. T. A., 557 U.S. 230 (9th Cir. 2009), which runs from page 230 to 260. No case named Musacchio is in volume 557.",
+   "around": "urt decides upon a rule of law, that decision should continue to govern the same issues in subsequent stages in the same case.’” Musacchio v. United States, 557 U.S. 237, 244-45 (2016) (quoting Pepper v. United States, 562 U.S. 476, 506 (2011)); accord Arizo"
+  },
+  {
+   "opinion": "9967697",
+   "cite": "47 U.S. 242",
+   "name": "Anderson v. Liberty Lobby, Inc",
+   "problem": "inside_other_case",
+   "reason": "Page 242 of 47 U.S. is inside Bein v. Heath, 47 U.S. 228 (1848), which runs from page 228 to 248. No case named Anderson is in volume 47.",
+   "around": "howing that there is a genuine issue for trial’” and “‘may not rest upon the mere allegations or denials of his pleading.’” Anderson v. Liberty Lobby, Inc., 47 U.S. 242, 248 (1986) (quoting First Nat’l Bank of Arizona v. Cities Serv. Co., 391 U.S. 253, 288-"
+  },
+  {
+   "opinion": "9789637",
+   "cite": "213 F.3d 174",
+   "name": "Eastern Shore Mkt. Inc. v. J.D. Assoc.’s, LLP",
+   "problem": "inside_other_case",
+   "reason": "Page 174 of 213 F.3d is inside Howerton v. Fletcher, 213 F.3d 171 (4th Cir. 2000), which runs from page 171 to 175. No case matching \"Eastern Shore Mkt. Inc. v. J.D. Assoc.’s, LLP\" is in volume 213.",
+   "around": ")(1)(a). Courts “need not accept as true unwarranted inferences, unreasonable conclusions, or arguments.” Eastern Shore Mkt. Inc. v. J.D. Assoc.’s, LLP, 213 F.3d 174, 180 (4th Cir. 2000). The nonmoving party must present sufficient evidence from which"
+  },
+  {
+   "opinion": "10106826",
+   "cite": "831 F.3d 562",
+   "name": "United States v. Scott",
+   "problem": "inside_other_case",
+   "reason": "Page 562 of 831 F.3d is inside True the Vote, Inc. v. Internal Revenue Service, 831 F.3d 551 (D.C. Cir. 2016), which runs from page 551 to 564. United States v. Scott is 831 F.3d 1027.",
+   "around": "s are not “permissible conditions” because they fail the “narrowly tailored” prong of the special conditions test. Id. at 399; see also United States v. Scott, 831 F.3d 562, 571–72 (5th Cir. 2016) (holding imposition of an absolute lifetime Internet ban constitu"
+  },
+  {
+   "opinion": "9413328",
+   "cite": "593 U.S. 686",
+   "name": "Borden v. United States",
+   "problem": "inside_other_case",
+   "reason": "Page 686 of 593 U.S. is inside California v. Texas, 593 U.S. 659 (2021), which starts at page 659 and runs at least to page 705. Borden v. United States is 593 U.S. 420.",
+   "around": "n aﬃrming the district court’s sentence of Ant- woyn Anderson to 235-months imprisonment for reconsideration in light of Borden v. United States, 593 U.S. 686, 141 S. Ct. 1817 (2021). After remand, Anderson ﬁled a petition for initial en ban"
+  },
+  {
+   "opinion": "9458042",
+   "cite": "879 F.3d 1156",
+   "name": "Simmons v. Bradshaw",
+   "problem": "inside_other_case",
+   "reason": "Page 1156 of 879 F.3d is inside Cita Trust Co. AG v. Fifth Third Bank, 879 F.3d 1151 (11th Cir. 2018), which runs from page 1151 to 1157. Simmons v. Bradshaw is 879 F.3d 1157.",
+   "around": "trial,” Swint, 51 F.3d at 992, where the jury can “find the relevant facts bearing on the qualified immunity issue,” Simmons v. Brad- shaw, 879 F.3d 1156, 1164–65 (11th Cir. 2018). At trial Sellers can “urge the jury to view the record"
+  },
+  {
+   "opinion": "10453801",
+   "cite": "520 U.S. 889",
+   "name": "Bracy v. Gramley",
+   "problem": "inside_other_case",
+   "reason": "Page 889 of 520 U.S. is inside Saratoga Fishing Co. v. J. M. Martinac & Co., 520 U.S. 875 (1997), which runs from page 875 to 892. Bracy v. Gramley is 520 U.S. 899.",
+   "around": "ion can be rebutted when a petitioner provides \"specific allegations\" and other evidence of a decisionmaker's bias in his particular case. Bracy v. Gramley, 520 U.S. 889, 909 (1997) (cited by Higgason v. Lemmon, 6 Fed. App'x 433, 435 (7th Cir. 2001) (applyin"
+  },
+  {
+   "opinion": "9951306",
+   "cite": "13 F.3d 604",
+   "name": "Travitz v. Ne. Dep’t ILGWU Health & Welfare Fund",
+   "problem": "inside_other_case",
+   "reason": "Page 604 of 13 F.3d is inside Flanders v. Meachum, 13 F.3d 600 (2d Cir. 1994), which runs from page 600 to 605. No case matching \"Travitz v. Ne. Dep’t ILGWU Health & Welfare Fund\" is in volume 13.",
+   "around": "on for summary judgment waives that argument. Aetna Health Inc. v. Davila, 542 U.S. 200, 212 n.2 (2004); Travitz v. Ne. Dep’t ILGWU Health & Welfare Fund, 13 F.3d 604, 711 (3d Cir. 1994); Fischer v. G4S Secure Sols USA, Inc., Civil Action No. 10-6792 (JBS"
+  },
+  {
+   "opinion": "6475035",
+   "cite": "517 S.W.3d 849",
+   "name": "15 v. AT&T Corp",
+   "problem": "wrong_name",
+   "reason": "517 S.W.3d 849 is E-Learning LLC v. AT & T Corp., 517 S.W.3d 849 (Tex. App. 2017), not the case named in the brief (\"15 v. AT&T Corp\").",
+   "around": "and delivery of the contract with the intent that it be mutual and binding.” E-Learning LLC 15 v. AT&T Corp., 517 S.W.3d 849, 858 (Tex. App.—San Antonio 2017, no pet.). “An acceptance must not change the terms of"
+  },
+  {
+   "opinion": "9967147",
+   "cite": "301 F.3d 937",
+   "name": "Burchett v. Kiefer",
+   "problem": "wrong_name",
+   "reason": "301 F.3d 937 is United States v. Replogle, 301 F.3d 937 (8th Cir. 2002), not the case named in the brief (\"Burchett v. Kiefer\").",
+   "around": "d in the light most favorable to the non-moving party. Matsushita Elec. Indus. Co., Ltd. v. Zenith Radio Corp., 475 U.S. 574, 587 (1986); Burchett v. Kiefer, 301 F.3d 937, 942 (6th Cir. 2002). “Once the moving party presents eviden"
+  },
+  {
+   "opinion": "9847903",
+   "cite": "626 F.3d 11",
+   "name": "United States v. United States Currency",
+   "problem": "series_not_in_print",
+   "reason": "F.3d began in 1993, and the earliest case printed in it was decided in 1990; a 1980 F.3d citation cannot exist.",
+   "around": "es in order to ‘select that means which ‘strikes a fair balance ... and... accommodates both parties.” Id. (quoting United States v. United States Currency, 626 F.3d 11, 16 (6\" Cir. 1980)). Courts must “give due consideration to the nature of the proceedin"
+  },
+  {
+   "opinion": "10205502",
+   "cite": "301 S.W.3d 411",
+   "name": "Scott & White Mem. Hosp. v. Fair",
+   "problem": "inside_other_case",
+   "reason": "Page 411 of 301 S.W.3d is inside Ramirez v. State, 301 S.W.3d 410 (Tex. App. 2009), which runs from page 410 to 422. No case matching \"Scott & White Mem. Hosp. v. Fair\" is in volume 301.",
+   "around": "turally occurring condition and an open and obvious condition are matters of law to be determined by the Court. See, e.g., Scott & White Mem. Hosp. v. Fair, 301 S.W.3d 411, 419 (Tex. 2010). Texas courts have consistently held as a m"
+  },
+  {
+   "opinion": "9763250",
+   "cite": "214 F.3d 1033",
+   "name": "Dunahoo v. Apfel",
+   "problem": "inside_other_case",
+   "reason": "Page 1033 of 214 F.3d is inside Cable & Computer Technology Inc. v. Lockheed Sanders, Inc., 214 F.3d 1030 (9th Cir. 2000), which runs from page 1030 to 1041. No case named Dunahoo is in volume 214.",
+   "around": "s of medication; [and] 5. functional restrictions. Id. The ALJ is not required to discuss each factor individually or in depth. See Dunahoo v. Apfel, 214 F.3d 1033, 1038 (8th Cir. 2001). Here, the ALJ acknowledged Plainti"
+  },
+  {
+   "opinion": "9721023",
+   "cite": "385 S.W.3d 904",
+   "name": "Smith v. Deneve",
+   "problem": "inside_other_case",
+   "reason": "Page 904 of 385 S.W.3d is inside Smith v. Smith, 385 S.W.3d 902 (Ark. Ct. App. 2011), which runs from page 902 to 907. No case matching \"Smith v. Deneve\" is in volume 385.",
+   "around": "ight of control or management of the enterprise.” Metroplexcore, LLC v. Parsons Transp., Inc., 743 F.3d 964, 972 (5th Cir. 2014) (quoting Smith v. Deneve, 385 S.W.3d 904, 913 (Tex. App. 2009)).3 In a joint venture, a community of interest is “a commonly shar"
+  },
+  {
+   "opinion": "9507774",
+   "cite": "43 U.S. 601",
+   "name": "Broadrick v. Oklahoma",
+   "problem": "inside_other_case",
+   "reason": "Page 601 of 43 U.S. is inside Pollard's Lessee v. Files, 43 U.S. 591 (1844), which runs from page 591 to 607. No case named Broadrick is in volume 43.",
+   "around": "e putative father because, ordinarily, constitutional rights are personal and may not be asserted vicariously.\" (emphasis added) (citing Broadrick v. Oklahoma, 43 U.S. 601 (1973))). ¶16 We need not reach the merits of Mother's claim that she has been denied e"
+  },
+  {
+   "opinion": "10634147",
+   "cite": "442 U.S. 307",
+   "name": "Jackson v. Virginia",
+   "problem": "inside_other_case",
+   "reason": "Page 307 of 442 U.S. is inside Babbitt v. United Farm Workers National Union, 442 U.S. 289 (1979), which runs from page 289 to 318. No case named Jackson is in volume 442.",
+   "around": "ions taken by 25 Petitioner consistent with a plan, and evidence consistent with a motive to commit the 26 murder. (Report at 21–24); Jackson v. Virginia, 442 U.S. 307, 319 (1979). The Report 27"
+  },
+  {
+   "opinion": "9822064",
+   "cite": "441 U.S. 89",
+   "name": "Erickson v. Pardus",
+   "problem": "inside_other_case",
+   "reason": "Page 89 of 441 U.S. is inside Ambach v. Norwick, 441 U.S. 68 (1979), which runs from page 68 to 90. No case named Erickson is in volume 441.",
+   "around": "3 A court reviews the complaint of a plaintiff proceeding in forma pauperis pursuant to 4 Federal Rule of Civil Procedure 8. Erickson v. Pardus, 441 U.S. 89, 93–94 (2007). Rule 8 5 requires that the complaint contain “a short and plain stateme"
+  },
+  {
+   "opinion": "10272843",
+   "cite": "328 F. Supp. 2d 329",
+   "name": "Affiliated FM Ins. Co. v. Kuehne + Nagel, Inc",
+   "problem": "series_not_in_print",
+   "reason": "F. Supp. 2d ended in 2014; a 2018 F. Supp. 2d citation cannot exist.",
+   "around": "tween the signatories or where the non-signatory had an active role in the company that was the signatory.’” Affiliated FM Ins. Co. v. Kuehne + Nagel, Inc., 328 F. Supp. 2d 329, 336 (S.D.N.Y. 2018) (quoting Vinson, 256 F. Supp. 3d at 325)."
+  },
+  {
+   "opinion": "5313777",
+   "cite": "669 S.E.3d at 286",
+   "name": "",
+   "problem": "no_such_series",
+   "reason": "There is no S.E.3d: the South Eastern Reporter was published as S.E. and S.E.2d.",
+   "around": "the Supreme Court of Virginia was tasked with determining whether there was sufficient evidence to support Noakes’s conviction for involuntary manslaughter. 669 S.E.3d at 286. There, Noakes, an in-home child-care provider, had been caring for Noah Colassaco for a"
+  },
+  {
+   "opinion": "9957222",
+   "cite": "536 U.S. 322",
+   "name": "Miller-E/ v. Cockrell",
+   "problem": "inside_other_case",
+   "reason": "Page 322 of 536 U.S. is inside Atkins v. Virginia, 536 U.S. 304 (2002), which runs from page 304 to 354. No case named Miller-E/ is in volume 536.",
+   "around": "onstitutional claims is debatable or wrong and that any dispositive procedural ruling by the district court is likewise debatable. See Miller-E/ v. Cockrell, 536 U.S. 322, 336 (2003); Slack v. McDaniel, 529 U.S. 473, 484 (2000); Rose v. Lee, 252 F.3d 676, 68"
+  },
+  {
+   "opinion": "4771203",
+   "cite": "772 F.3d 328",
+   "name": "United States v. Sabillon-Umana",
+   "problem": "inside_other_case",
+   "reason": "Page 328 of 772 F.3d is inside United States v. Pizarro, 772 F.3d 284 (1st Cir. 2014), which runs from page 284 to 330. United States v. Sabillon-Umana is 772 F.3d 1328.",
+   "around": "devise that threaten to require individuals to linger longer in federal prison than the law demands?’” Id. at 1908 (quoting United States v. Sabillon-Umana, 772 F.3d 328, 1333–34 (10th Cir. 2014) (Gorsuch, J.)). We thus exercise our discretion to consider t"
+  },
+  {
+   "opinion": "10232150",
+   "cite": "97 F. 4th 963",
+   "name": "Babaria v. Blinken",
+   "problem": "inside_other_case",
+   "reason": "Page 963 of 97 F.4th is inside National Association of Realtors v. United States, 97 F.4th 951 (D.C. Cir. 2024), which starts at page 951 and runs at least to page 968. No case named Babaria is in volume 97.",
+   "around": "U.S. at 338–39 (cleaned up). 19 34 See Babaria v. Blinken, 97 F. 4th 963, 980 (9th Cir. 2023) (“The long immigrant 20"
+  },
+  {
+   "opinion": "9617073",
+   "cite": "647 F.3d 938",
+   "name": "United States v. McQuade",
+   "problem": "series_not_in_print",
+   "reason": "F.3d began in 1993, and the earliest case printed in it was decided in 1990; a 1981 F.3d citation cannot exist.",
+   "around": "1 ‘with some particularity, definiteness, and certainty.’” Escobedo v. Applebees, 787 F.3d 2 1226, 1234 (9th Cir. 2015) (citing United States v. McQuade, 647 F.3d 938, 940 (9th Cir. 3 1981). “An affidavit in support of an IFP application is sufficient w"
+  },
+  {
+   "opinion": "9597628",
+   "cite": "447 F.3d 1171",
+   "name": "17 Kamakana v. City and Cty. of Honolulu",
+   "problem": "inside_other_case",
+   "reason": "Page 1171 of 447 F.3d is inside United States v. Diaz-Argueta, 447 F.3d 1167 (9th Cir. 2006), which runs from page 1167 to 1172. Kamakana v. City and County of Honolulu is 447 F.3d 1172.",
+   "around": "ng presumption 16 in favor of public access” to judicial records by meeting the “compelling reasons” standard. 17 Kamakana v. City and Cty. of Honolulu, 447 F.3d 1171, 1178-79 (9th Cir. 2006); see also Ctr. for 18 Auto Safety v. Chrysler Grp., LLC, 809"
+  },
+  {
+   "opinion": "10644641",
+   "cite": "13 AD3d 479",
+   "name": "NYCTL 1996-1 Trust v King",
+   "problem": "inside_other_case",
+   "reason": "Page 479 of 13 A.D.3d is inside Georgopulos v. Gertz Plaza, Inc., 13 A.D.3d 478 (N.Y. App. Div. 2004), which runs from page 478 to 480. NYCTL 1996-1 Trust v. King is 13 A.D.3d 429.",
+   "around": "gedly improperly served (see Federal Natl. Mtge. Assn. v Doodnauth, 234 AD3d 936, 938; U.S. Bank N.A. v Gotterup, 203 AD3d 982, 983; NYCTL 1996-1 Trust v King, 13 AD3d 479; 3 Bergman on New York Mortgage Foreclosures § 23.45). Kaplan's remaining contentions ei"
+  },
+  {
+   "opinion": "9811010",
+   "cite": "464 F.3d 772",
+   "name": "Canterbury v. Spence",
+   "problem": "series_not_in_print",
+   "reason": "F.3d began in 1993, and the earliest case printed in it was decided in 1990; a 1972 F.3d citation cannot exist.",
+   "around": "attendant upon each’ before subjecting that patient to a course of treatment.” Perna v. Pirozzi, 457 A.2d 431, 438 (N.J. 1983) (quoting Canterbury v. Spence, 464 F.3d 772, 780 (D.C. Cir. 1972)). The Supreme Court of New Jersey has adopted the “prudent patien"
+  },
+  {
+   "opinion": "9571451",
+   "cite": "476 F.3d 964",
+   "name": "Roy v. Lampert",
+   "problem": "inside_other_case",
+   "reason": "Page 964 of 476 F.3d is inside United States v. Martinez, 476 F.3d 961 (D.C. Cir. 2007), which runs from page 961 to 971. No case named Lampert is in volume 476.",
+   "around": "2 recognized, “[i]t is clear that pro se status, on its own, is not enough to warrant 3 equitable tolling.” Roy v. Lampert, 476 F.3d 964, 970 (9th Cir. 2006). Ignorance of 4 the law and lack of legal sophistication do not"
+  },
+  {
+   "opinion": "9965596",
+   "cite": "44 U.S. 111",
+   "name": "United States v. Kubrick",
+   "problem": "wrong_name",
+   "reason": "44 U.S. 111 is Waller v. Best, 44 U.S. 111 (N.Y. Sup. Ct. 1845), not the case named in the brief (\"United States v. Kubrick\").",
+   "around": "f limitations does not begin to run until the plaintiff knows or has reason to know of the injury which is the basis of the action. United States v. Kubrick, 44 U.S. 111, 122-24 (1979) (stating that under federal law, a cause of action accrues when the plain"
+  },
+  {
+   "opinion": "10970305",
+   "cite": "435 F.3d 11",
+   "name": "Lugosch v. Pyramid Co. of Onondaga",
+   "problem": "inside_other_case",
+   "reason": "Page 11 of 435 F.3d is inside United States v. Jiménez-Torres, 435 F.3d 3 (1st Cir. 2006), which runs from page 3 to 15. No case matching \"Lugosch v. Pyramid Co. of Onondaga\" is in volume 435.",
+   "around": "bmit a letter establishing why sealing is appropriate under Lugosch v. Pyramid Co. of Onondaga, 435 F.3d 11 (2d Cir. 2006), by Thursday, September 3, 2026."
+  },
+  {
+   "opinion": "9909267",
+   "cite": "433 U.S. 408",
+   "name": "Pace v. DiGuglielmo",
+   "problem": "inside_other_case",
+   "reason": "Page 408 of 433 U.S. is inside Dayton Board of Education v. Brinkman, 433 U.S. 406 (1977), which runs from page 406 to 424. No case named Pace is in volume 433.",
+   "around": "89804, at *5 (S.D. Ohio May 13, 2019) (citing Payne v. Moore, No. 5:15-cv-821, 2016 WL 703721, at *4-5 (N.D. Ohio Jan. 22, 2016) (citing Pace v. DiGuglielmo, 433 U.S. 408, 417 (2005); Williams v. Birkett, 670 F.3d 729 (6th Cir. 2012)). Petitioner’s April 201"
+  },
+  {
+   "opinion": "10282734",
+   "cite": "494 U.S. 15",
+   "name": "Carden v. Arkoma Assocs",
+   "problem": "inside_other_case",
+   "reason": "Page 15 of 494 U.S. is inside Preseault v. Interstate Commerce Commission, 494 U.S. 1 (1990), which runs from page 1 to 25. Carden v. Arkoma Associates is 494 U.S. 185.",
+   "around": "). But the citizenship of “an unincorporated entity depends on the citizenship of all the members.” GMAC, 357 F.3d at 828 (citing Carden v. Arkoma Assocs., 494 U.S. 15, 195–96 (1990)). Accordingly, the citizenship of a limited liability company (“LLC”) i"
+  },
+  {
+   "opinion": "9786889",
+   "cite": "878 F.3d 484",
+   "name": "Harmon v. Thornburgh",
+   "problem": "inside_other_case",
+   "reason": "Page 484 of 878 F.3d is inside Connecticut General Life Insurance Co. v. Humble Surgical Hospital, L.L.C., 878 F.3d 478 (5th Cir. 2017), which runs from page 478 to 488. No case named Harmon is in volume 878.",
+   "around": "individual petitioners is proscribed.”17 Nat’l Mining Ass’n v. U.S. Army Corps of Eng’rs, 145 F.3d 1399, 1409 (D.C. Cir. 1998) (quoting Harmon v. Thornburgh, 878 F.3d 484, 495 n.21 (D.C. Cir. 1989)); see also Allina Health Servs. v. Sebelius, 746 F.3d 1102, 1"
+  },
+  {
+   "opinion": "10681284",
+   "cite": "532 U.S. 426",
+   "name": "Rumsfeld v. Padilla",
+   "problem": "inside_other_case",
+   "reason": "Page 426 of 532 U.S. is inside Cooper Industries, Inc. v. Leatherman Tool Group, Inc., 532 U.S. 424 (2001), which runs from page 424 to 450. No case named Rumsfeld is in volume 532.",
+   "around": "udicial district. After all, the proper respondent in a habeas case is the petitioner’s custodian at the time he filed his petition, see Rumsfeld v. Padilla, 532 U.S. 426, 434 (2004), and Abdeljaber has been—and continues to be—incarcerated at a federal priso"
+  },
+  {
+   "opinion": "4892602",
+   "cite": "591 S.W.2d 318",
+   "name": "Giuliani v. Guiler",
+   "problem": "inside_other_case",
+   "reason": "Page 318 of 591 S.W.2d is inside Moran Corp. v. Seven J Stock Farm, Inc., 591 S.W.2d 316 (Tex. Civ. App. 1979), which runs from page 316 to 320. No case named Giuliani is in volume 591.",
+   "around": "that the trial court’s refusal to allow Johnson to amend her complaint to include a new tort can be adequately remedied on appeal. Giuliani v. Guiler, 591 S.W.2d 318 (Ky. 1997), provides further support for our holding that the trial court’s denial of Jo"
+  },
+  {
+   "opinion": "10171223",
+   "cite": "435 U.S. 539",
+   "name": "Nixon 17 v. Warner Commc’ns, Inc",
+   "problem": "inside_other_case",
+   "reason": "Page 539 of 435 U.S. is inside Vermont Yankee Nuclear Power Corp. v. Natural Resources Defense Council, Inc., 435 U.S. 519 (1978), which runs from page 519 to 558. No case matching \"Nixon 17 v. Warner Commc’ns, Inc\" is in volume 435.",
+   "around": "tion that might harm a litigant’s competitive 16 standing.” Ctr. For Auto Safety, 809 F.3d at 1097 (quoting Nixon 17 v. Warner Commc’ns, Inc., 435 U.S. 539, 598 (1978)). 18 Defendants’ request states only that “the D"
+  },
+  {
+   "opinion": "10924337",
+   "cite": "789 F.3d 790",
+   "name": "Vance v. Am. Haw. Cruises Inc",
+   "problem": "series_not_in_print",
+   "reason": "F.3d began in 1993, and the earliest case printed in it was decided in 1990; a 1986 F.3d citation cannot exist.",
+   "around": "uan Pollo Franchising, Inc. v. B&K Pollo Enters., Inc., 2015 WL 10695881, at *1 n.1 (C.D. Cal. Aug. 6, 25 2015); see also Vance v. Am. Haw. Cruises Inc., 789 F.3d 790, 792 (9th Cir. 1986) (holding Rule 52(a)’s purpose is “achieved if the district court"
+  },
+  {
+   "opinion": "9706433",
+   "cite": "38 F.3d 1143",
+   "name": "United States v. Fisher",
+   "problem": "wrong_name",
+   "reason": "38 F.3d 1143 is United States v. Jenkins, 38 F.3d 1143 (10th Cir. 1994), not the case named in the brief (\"United States v. Fisher\").",
+   "around": ". Oklahoma, 58 F.3d 1447, 1471 (10th Cir. 1995) (“[t]he allegations must be specific and particularized, not general or conclusory”); United States v. Fisher, 38 F.3d 1143, 1147 (10th Cir. 1994) (rejecting On February 26, 2019, petitioner Marryssa Middleton fi"
+  },
+  {
+   "opinion": "9803408",
+   "cite": "578 F.3d 265",
+   "name": "Leslie v. Att’y Gen",
+   "problem": "inside_other_case",
+   "reason": "Page 265 of 578 F.3d is inside Century Surety Co. v. Hardscape Construction Specialties, Inc., 578 F.3d 262 (5th Cir. 2009), which runs from page 262 to 270. No case named Leslie is in volume 578.",
+   "around": "y, Petitioner’s detention shifted back to 8 U.S.C. § 1226(c) as the stay of removal rendered his removal order non-final. See, e.g., Leslie v. Att’y Gen., 578 F.3d 265, 268-70 (3d Cir. 2012). On June 10, 2019, Petitioner"
+  },
+  {
+   "opinion": "10806451",
+   "cite": "457 F.3d 674",
+   "name": "Hart v. FedEx Ground Package Sys. Inc",
+   "problem": "inside_other_case",
+   "reason": "Page 674 of 457 F.3d is inside Yuan Rong Chen v. Gonzales, 457 F.3d 670 (7th Cir. 2006), which runs from page 670 to 675. Hart v. FedEx Ground Package System Inc. is 457 F.3d 675.",
+   "around": "S.C. § 1332. As the party invoking federal jurisdiction, plaintiff bears the burden of demonstrating its existence. Hart v. FedEx Ground Package Sys. Inc., 457 F.3d 674, 679 (7th Cir. 2006). “If the court determines at any time that it lacks subject-matter"
+  },
+  {
+   "opinion": "9592598",
+   "cite": "11 F.3d 1179",
+   "name": "Adams v. Johnson, 355",
+   "problem": "inside_other_case",
+   "reason": "Page 1179 of 11 F.3d is inside Serbin v. Ziebart International Corp., 11 F.3d 1163 (3d Cir. 1993), which runs from page 1163 to 1180. No case named Adams is in volume 11.",
+   "around": "usory allegations of law and unwarranted inferences 10 are insufficient to defeat a motion to dismiss for failure to state a claim.” Adams v. Johnson, 355, 11 F.3d 1179, 1183 (9th Cir. 2004) (citations omitted). Moreover, it is inappropriate to assume the"
+  },
+  {
+   "opinion": "9518059",
+   "cite": "483 F.3d 17",
+   "name": "Papakosmas v. Papakosmas",
+   "problem": "inside_other_case",
+   "reason": "Page 17 of 483 F.3d is inside Eastern Savings Bank, FSB v. LaFata, 483 F.3d 13 (1st Cir. 2007), which runs from page 13 to 24. Papakosmas v. Papakosmas is 483 F.3d 617.",
+   "around": "October 3, 2023 Title: Danil Chvanov v. Iana Chvanova Hague Convention, art. 3; see also Papakosmas v. Papakosmas, 483 F.3d 17, 622 (9th Cir. 2007)."
+  },
+  {
+   "opinion": "9636790",
+   "cite": "375 F.3d 1312",
+   "name": "Exergen Corp. v. Wal-Mart Stores, Inc",
+   "problem": "inside_other_case",
+   "reason": "Page 1312 of 375 F.3d is inside University of Rochester v. G.D. Searle & Co., 375 F.3d 1303 (Fed. Cir. 2004), which runs from page 1303 to 1327. No case named Exergen is in volume 375.",
+   "around": "claim limitations, or combination of claim limitations, that are supposedly absent from the information of record.” Exergen Corp. v. Wal-Mart Stores, Inc., 375 F.3d 1312, 1329-30 (Fed. Cir. 2009). Such an allegation is “necessary to explain both ‘why’ the w"
+  },
+  {
+   "opinion": "9458669",
+   "cite": "293 AD2d 17",
+   "name": "Liberatore v Calvino",
+   "problem": "wrong_name",
+   "reason": "293 A.D.2d 17 is In re Boccieri, 293 A.D.2d 17 (N.Y. App. Div. 2002), not the case named in the brief (\"Liberatore v Calvino\").",
+   "around": "arm statute\" unless they have been ' used by the de fendant to actively participate in business transactions in New York '\" (Liberatore v Calvino, 293 AD2d 2 17,220 [1st Dept 2002]) (quoting Levisohn, Lerner, Ber;:er & Langsam v Medical Tapi"
+  },
+  {
+   "opinion": "9616564",
+   "cite": "4 F. Supp. 2d 1048",
+   "name": "Platte Anchor Bolt, Inc. v. IFH, Inc",
+   "problem": "wrong_name",
+   "reason": "4 F. Supp. 2d 1048 is International Brotherhood of Electrical Workers, Local 57 v. Utah Power & Light Co., 4 F. Supp. 2d 1048 (D. Utah 1998), not the case named in the brief (\"Platte Anchor Bolt, Inc. v. IFH, Inc\").",
+   "around": "f the litigation.” Luxul Tech. Inc. v. NectarLux, LLC, 2015 WL 3 ||4692571, at *3 (N.D. Cal. Aug. 6, 2015) (quoting Platte Anchor Bolt, Inc. v. IFH, Inc., 4 F. Supp. 2d 1048, 1057 (N.D. Cal. 2004)). □ 5 A motion to s"
+  },
+  {
+   "opinion": "10952936",
+   "cite": "683 F.3d 1177",
+   "name": "Robidoux v. Rosengren",
+   "problem": "wrong_name",
+   "reason": "683 F.3d 1177 is Braunstein v. Arizona Department of Transportation, 683 F.3d 1177 (9th Cir. 2012), not the case named in the brief (\"Robidoux v. Rosengren\").",
+   "around": "requires a district court to ‘conduct its own inquiry to determine whether the settlement 5 serves the best interests of the minor.’” Robidoux v. Rosengren, 683 F.3d 1177, 1181 (9th 6 Cir. 2011) (quoting Dacanay v. Mendoza, 573 F.2d 1075, 1078 (9th Cir. 1978"
+  },
+  {
+   "opinion": "10789031",
+   "cite": "115 A.D.3d 739",
+   "name": "U.S. Bank, N.A. v Rawn",
+   "problem": "wrong_name",
+   "reason": "115 A.D.3d 739 is U.S. Bank, National Ass'n v. Razon, 115 A.D.3d 739 (N.Y. App. Div. 2014), not the case named in the brief (\"U.S. Bank, N.A. v Rawn\").",
+   "around": "D.3d 838, 4 NYS3d 47 [2d Dept 2015]; Wells Fargo Bank, NA vAmbrosov, 120 A.D.3d 1225, 993 N.Y.S.2d 322 [2d Dept 2014]; U.S. Bank, N.A. v Rawn , 115 A.D.3d 739,981 N.Y.S.2d 571 [2d Dept 2014]; HSBC Bank USA, N.A. v Roldan , 80 A.D.3d 566, 91"
+  },
+  {
+   "opinion": "9712642",
+   "cite": "735 F.3d 387",
+   "name": "Warner v. Comm’r of Soc. Sec",
+   "problem": "inside_other_case",
+   "reason": "Page 387 of 735 F.3d is inside United States v. Lawrence, 735 F.3d 385 (6th Cir. 2013), which runs from page 385 to 445. No case named Warner is in volume 735.",
+   "around": "as failed to apply the correct legal standards or has made findings of fact unsupported by substantial evidence in the record.” Warner v. Comm’r of Soc. Sec., 735 F.3d 387, 390 (6th Cir. 2004) (internal quotation marks and citation omitted). District courts ca"
+  },
+  {
+   "opinion": "9769646",
+   "cite": "364 F.3d 912",
+   "name": "Martin v. Aubuchon",
+   "problem": "wrong_name",
+   "reason": "364 F.3d 912 is Stone v. Harry, 364 F.3d 912 (8th Cir. 2004), not the case named in the brief (\"Martin v. Aubuchon\").",
+   "around": "roper legal framework.” , 795 F.3d 777, 787 (8th Cir. 2015) (quoting Martin v. Aubuchon , 364 F.3d 912, 914 (8th Cir. 2004)). Still, even complaints must allege facts that, if true, state"
+  },
+  {
+   "opinion": "10201856",
+   "cite": "956 F.32d 229",
+   "name": "In re Stevens",
+   "problem": "no_such_series",
+   "reason": "There is no F.32d: the Federal Reporter was published as F., F.2d, F.3d and F.4th.",
+   "around": "24 Sister jurisdictions have held that serological hair comparison is “scientifically invalid and unreliable.” See, e.g., In re Stevens, 956 F.32d 229, 238 (4th Cir. 2020). Civil No. 20-1589"
+  },
+  {
+   "opinion": "9617169",
+   "cite": "423 F. Supp. 2d 1036",
+   "name": "28 1 Yamagiwa v. City of Half Moon Bay",
+   "problem": "inside_other_case",
+   "reason": "Page 1036 of 423 F. Supp. 2d is inside Swords To Plowshares v. Kemp, 423 F. Supp. 2d 1031 (N.D. Cal. 2005), which runs from page 1031 to 1038. No case named Yamagiwa is in volume 423.",
+   "around": "(Brennan, J., dissenting)). 28 1 Yamagiwa v. City of Half Moon Bay, 423 F. Supp. 2d 1036, 1088 (N.D. Cal. 2007). 2 California Code of Civil Procedure section 1263.205 pr"
+  },
+  {
+   "opinion": "9916038",
+   "cite": "772 F.3d 580",
+   "name": "Vandiver v. Prison Health Servs",
+   "problem": "inside_other_case",
+   "reason": "Page 580 of 772 F.3d is inside Doe v. Harris, 772 F.3d 563 (9th Cir. 2014), which runs from page 563 to 583. No case named Vandiver is in volume 772.",
+   "around": "common sense, could draw the reasonable inference that he was under an existing danger at the time he filed his complaint.” Vandiver v. Prison Health Servs., 772 F.3d 580, 585 (6th Cir. 2013) (cleaned up). The Sixth Circuit has come to the same conclusion in"
+  },
+  {
+   "opinion": "9840814",
+   "cite": "685 F.3d 751",
+   "name": "Echevarria v. Sec’y of Health & Human Servs",
+   "problem": "series_not_in_print",
+   "reason": "F.3d began in 1993, and the earliest case printed in it was decided in 1990; a 1982 F.3d citation cannot exist.",
+   "around": "e. See Sherman v. Berryhill, 16-CV-9303, 2018 WL 1399210, at *10 (S.D.N.Y. Mar. 20, 2018); Echevarria v. Sec’y of Health & Human Servs., 685 F.3d 751, 755 (2d Cir. 1982)). “Where there are gaps in the administrative record"
+  },
+  {
+   "opinion": "9840814",
+   "cite": "564 U.S. 870",
+   "name": "SSA. Heckler v. Edwards",
+   "problem": "inside_other_case",
+   "reason": "Page 870 of 564 U.S. is inside Brown v. Entertainment Merchants Ass'n, 564 U.S. 786 (2011), which runs from page 786 to 872. No case named Heckler is in volume 564.",
+   "around": "2015 WL 6115648, at *21 (S.D.N.Y. October 16, 2015). Nevertheless, they are binding on all components of the SSA. Heckler v. Edwards, 564 U.S. 870, 873 n. 3 (1984); see Capitano v. Secretary of Health & Human Servs., 83-CV-623"
+  },
+  {
+   "opinion": "9662776",
+   "cite": "33 F.3d 1325",
+   "name": "Burnette v. Taylor",
+   "problem": "inside_other_case",
+   "reason": "Page 1325 of 33 F.3d is inside Bryan v. Center, 33 F.3d 1318 (11th Cir. 1994), which runs from page 1318 to 1337. No case named Burnette is in volume 33.",
+   "around": "iberately indifferent is subjective and each defendant is “judged separately and on the basis of what that person knows.” Burnette v. Taylor, 33 F.3d 1325, 1331 (11th Cir. 2008). To allege deliberate indifference, a plaintiff must sho"
+  },
+  {
+   "opinion": "9662776",
+   "cite": "62 F.3d 557",
+   "name": "Youmans v. Gagnon",
+   "problem": "inside_other_case",
+   "reason": "Page 557 of 62 F.3d is inside Moench v. Robertson, 62 F.3d 553 (3d Cir. 1995), which runs from page 553 to 573. No case named Youmans is in volume 62.",
+   "around": "(11th Cir. Feb. 4, 2022) (same). serious harm; (2) disregard of that risk; (3) by conduct that is more than [gross] negligence.” Youmans v. Gagnon, 62 F.3d 557, 564 (11th Cir. 2010)."
+  },
+  {
+   "opinion": "9982994",
+   "cite": "828 F.3d 323",
+   "name": "Gomez-Perez v. Lynch",
+   "problem": "inside_other_case",
+   "reason": "Page 323 of 828 F.3d is inside Ohio Valley Environmental Coalition, Inc. v. United States Army Corps of Engineers, 828 F.3d 316 (4th Cir. 2016), which runs from page 316 to 324. No case named Gomez-Perez is in volume 828.",
+   "around": "received ineffective assistance of counsel on appeal because his attorney did not bring to the appellate court’s attention the case of Gomez-Perez v. Lynch, 828 F.3d 323 (5th Cir. 2016). Doc. 1 at PageID 6; Doc. 2 at PageID 46-49. The record reflects that mo"
+  },
+  {
+   "opinion": "9848271",
+   "cite": "369 F.3d 656",
+   "name": "U.S. v. Newton",
+   "problem": "inside_other_case",
+   "reason": "Page 656 of 369 F.3d is inside Paramedics Electromedicina Comercial, Ltda. v. GE Medical Systems Information Technologies, Inc., 369 F.3d 645 (2d Cir. 2004), which runs from page 645 to 659. United States v. Newton is 369 F.3d 659.",
+   "around": ", 167 (2d Cir. 2017) (“Handcuffing is ordinarily not incident to a Terry stop, and tends to show that a stop has ripened into an arrest.”); U.S. v. Newton, 369 F.3d 656, 676 (2d Cir. 2004) (citations omitted) (stating, for purposes of Miranda, “[hjandcuffs"
+  },
+  {
+   "opinion": "9848271",
+   "cite": "564 F.3d 46",
+   "name": "Jones v. Parmley",
+   "problem": "wrong_name",
+   "reason": "564 F.3d 46 is Centennial Insurance v. Patterson, 564 F.3d 46 (1st Cir. 2009), not the case named in the brief (\"Jones v. Parmley\").",
+   "around": "terial factual dispute as to any remaining claims, the Court declines to rule on the application of qualified immunity at this time. See Jones v. Parmley, 564 F.3d 46, 54 (2d Cir. 2006) (affirming district court’s decision not to rule on qualified immunit"
+  },
+  {
+   "opinion": "9848589",
+   "cite": "556 F.3d 303",
+   "name": "Poupore v. Astrue",
+   "problem": "inside_other_case",
+   "reason": "Page 303 of 556 F.3d is inside Dickerson v. Lexington Insurance, 556 F.3d 290 (5th Cir. 2009), which runs from page 290 to 307. No case named Poupore is in volume 556.",
+   "around": "ans ‘more than a mere scintilla. It means such relevant evidence as a reasonable mind might accept as adequate to support a conclusion.’” Poupore v. Astrue, 556 F.3d 303, 305 (2d Cir. 2009) (per curiam) (quoting Consol. Edison Co. v. NLRB, 305 U.S. 197, 229"
+  },
+  {
+   "opinion": "9594468",
+   "cite": "658 F.3d 725",
+   "name": "San Diego 22 Police Officers’ Ass’n v. San Diego City Emps.’ Ret. Sys",
+   "problem": "inside_other_case",
+   "reason": "Page 725 of 658 F.3d is inside Doe v. Elmbrook School District, 658 F.3d 710 (7th Cir. 2011), which runs from page 710 to 740. No case matching \"San Diego 22 Police Officers’ Ass’n v. San Diego City Emps.’ Ret. Sys\" is in volume 658.",
+   "around": "21 30, 2024), R. & R. adopted, 2024 WL 1320975 (C.D. Cal. Mar. 27, 2024); see also San Diego 22 Police Officers’ Ass’n v. San Diego City Emps.’ Ret. Sys., 658 F.3d 725, 740 (9th Cir. 2009) 23 (“[T]he absence of any actionable constitutional violation nega"
+  },
+  {
+   "opinion": "10229491",
+   "cite": "45 F.3d 359",
+   "name": "Loper Bright Enters., Inc. v. Raimondo",
+   "problem": "inside_other_case",
+   "reason": "Page 359 of 45 F.3d is inside White v. York International Corp., 45 F.3d 357 (10th Cir. 1995), which runs from page 357 to 363. No case named Loper is in volume 45.",
+   "around": "ed States Supreme Court, Chevron deference has been subjected to similar criticism. See, e.g., Loper Bright Enters., Inc. v. Raimondo, 45 F.3d 359 (D.C. Cir. 2022), cert. granted in part, 143 S. Ct. 2429. That"
+  },
+  {
+   "opinion": "10326539",
+   "cite": "458 U.S. 14",
+   "name": "Immigr. & Naturalization Servs. v. Miranda",
+   "problem": "inside_other_case",
+   "reason": "Page 14 of 458 U.S. is inside Toll v. Moreno, 458 U.S. 1 (1982), which runs from page 1 to 49. No case named Immigr is in volume 458.",
+   "around": "rst factor, the Supreme Court has held the passage of time alone cannot justify a claim of unreasonable delay. See Immigr. & Naturalization Servs. v. Miranda, 458 U.S. 14, 18–19 (1982). Additionally, Courts across the country have declined to find delays of up"
+  },
+  {
+   "opinion": "6447853",
+   "cite": "216 F.3d 26",
+   "name": "Consulting Inc. v. Republic of Angola",
+   "problem": "inside_other_case",
+   "reason": "Page 26 of 216 F.3d is inside United States v. Mathis, 216 F.3d 18 (D.C. Cir. 2000), which runs from page 18 to 29. Phoenix Consulting, Inc. v. Republic of Angola is 216 F.3d 36.",
+   "around": "consider the complaint, any undisputed facts, and ‘the [C]ourt’s resolution of disputed facts.’” Id. (quoting Phoenix Consulting Inc. v. Republic of Angola, 216 F.3d 26, 40 (D.C. Cir. 2000)). When a defendant files a motion to dismiss for lack of subject-ma"
+  },
+  {
+   "opinion": "9967816",
+   "cite": "696 F.3d 341",
+   "name": "Serv. Emps. Int’l Union Local 1 v. Husted",
+   "problem": "inside_other_case",
+   "reason": "Page 341 of 696 F.3d is inside ZF Meritor, LLC v. Eaton Corp., 696 F.3d 254 (3d Cir. 2012), which runs from page 254 to 352. No case matching \"Serv. Emps. Int’l Union Local 1 v. Husted\" is in volume 696.",
+   "around": "18 p. 21]. Defendant bears the burden of proving the absence of harm to other affected parties, Serv. Emps. Int’l Union Local 1 v. Husted, 696 F.3d 341, 343 (6th Cir. 2012). In light of plaintiffs’ arguments that additional time will preju"
+  },
+  {
+   "opinion": "4781337",
+   "cite": "558 S.W.3d 318",
+   "name": "State v. Goodson",
+   "problem": "series_not_in_print",
+   "reason": "S.W.3d began in 1999, and the earliest case printed in it was decided in 1993; a 1977 S.W.3d citation cannot exist.",
+   "around": ".3d 776, 782 (Mo. banc 2019). After examining the record here, it contains the facts essential to a meaningful review of Peckham’s claim. See State v. Goodson, 558 S.W.3d 318, 319 (Mo. App. 1977). 7 The other possible mode of analysis is the “me"
+  },
+  {
+   "opinion": "9685612",
+   "cite": "530 F.3d 797",
+   "name": "Limestone Dev. Corp. v. Vill. of Lemont",
+   "problem": "inside_other_case",
+   "reason": "Page 797 of 530 F.3d is inside Barnes-Wallace v. City of San Diego, 530 F.3d 776 (9th Cir. 2008), which runs from page 776 to 799. No case named Limestone is in volume 530.",
+   "around": "en discriminatory act occurred, “even though one of the effects . . . did not occur until later”) (emphasis added); Limestone Dev. Corp. v. Vill. of Lemont, 530 F.3d 797, 805 (7th Cir. 2008); see also Tearpock-Martini v. Borough of Shickshinny, 756 F.3d 232,"
+  },
+  {
+   "opinion": "9535662",
+   "cite": "689 F.3d 1045",
+   "name": "Sheppard v. David Evans & Assoc",
+   "problem": "inside_other_case",
+   "reason": "Page 1045 of 689 F.3d is inside Pacific Rivers Council v. United States Forest Service, 689 F.3d 1012 (9th Cir. 2012), which runs from page 1012 to 1047. No case named Sheppard is in volume 689.",
+   "around": "ifferent 25 groups . . . fall more harshly on one group than another and cannot be justified by business 26 necessity.” Sheppard v. David Evans & Assoc., 689 F.3d 1045, 1049 n.1 (9th Cir. 2012) 27 (quoting Pottenger v. Potlach Corp., 329 F.3d 740, 749 (9"
+  },
+  {
+   "opinion": "10962560",
+   "cite": "207 F.3d 15",
+   "name": "Castillo v. Marshall",
+   "problem": "inside_other_case",
+   "reason": "Page 15 of 207 F.3d is inside United States v. Dumas, 207 F.3d 11 (1st Cir. 2000), which runs from page 11 to 18. No case named Castillo is in volume 207.",
+   "around": "28 U.S.C. § 1915(e)(2). 23 A complaint is frivolous under Section 1915 where there is no subject matter jurisdiction. 24 See Castillo v. Marshall, 207 F.3d 15, 15 (9th Cir. 1997) (citation omitted); see also Pratt v. Sumner, 25 807 F.2d 817, 819"
+  },
+  {
+   "opinion": "9923832",
+   "cite": "768 F.3d 303",
+   "name": "Garcia v. Salt Lake City",
+   "problem": "series_not_in_print",
+   "reason": "F.3d began in 1993, and the earliest case printed in it was decided in 1990; a 1985 F.3d citation cannot exist.",
+   "around": "n individual’s constitutional rights.” Quintana v. Santa Fe Cnty. Bd. of Comm’rs, 973 F.3d 1022, 1033-34 (10th Cir. 2020) (quoting Garcia v. Salt Lake City, 768 F.3d 303, 310 (10th Cir. 1985)). In some situations, municipal “policies may be unconstitutional"
+  },
+  {
+   "opinion": "9845138",
+   "cite": "285 F. Supp. 2d 309",
+   "name": "Allstate Ins. Co. v. Nandi",
+   "problem": "inside_other_case",
+   "reason": "Page 309 of 285 F. Supp. 2d is inside Bennett v. Artuz, 285 F. Supp. 2d 305 (E.D.N.Y. 2003), which runs from page 305 to 313. No case matching \"Allstate Ins. Co. v. Nandi\" is in volume 285.",
+   "around": "he attorney has no right to compensation or a retaining lien, notwithstanding the existence of a retainer agreement.’” Allstate Ins. Co. v. Nandi, 285 F. Supp. 2d 309, 312 (S.D.N.Y. 2003) (quoting Gurry v. Glaxo Wellcome, Inc., No. 98-cv-6243, 2000 WL 17"
+  },
+  {
+   "opinion": "10225231",
+   "cite": "737 F.3d 368",
+   "name": "Slakan v. Porter",
+   "problem": "series_not_in_print",
+   "reason": "F.3d began in 1993, and the earliest case printed in it was decided in 1990; a 1984 F.3d citation cannot exist.",
+   "around": "t show that the supervisor’s corrective inaction amounts to deliberate indifference or ‘tacit authorization of the offensive [practices].’” Slakan v. Porter, 737 F.3d 368, 372 (4th Cir. 1984) (quoting Orpiano v. Johnson, 632 F.2d 1096, 1101 (4th Cir. 1980)) ("
+  },
+  {
+   "opinion": "10325965",
+   "cite": "403 F.3d 693",
+   "name": "Hells Canyon Pres. Council v. U.S. Forest Serv",
+   "problem": "inside_other_case",
+   "reason": "Page 693 of 403 F.3d is inside Hudson v. Craven, 403 F.3d 691 (9th Cir. 2005), which runs from page 691 to 702. Hells Canyon Preservation Council v. United States Forest Service is 403 F.3d 683.",
+   "around": "smiss a plaintiffs action with prejudice because of his failure to prosecute cannot seriously be doubted.”); Hells Canyon Pres. Council v. U.S. Forest Serv., 403 F.3d 693, 689 (9th Cir. 2005) (“[C]ourts may dismiss under Rule 41(b) sua sponte, at least under"
+  },
+  {
+   "opinion": "10822153",
+   "cite": "97 F. Supp. 2d 557",
+   "name": "Tenhove v. Colvin",
+   "problem": "inside_other_case",
+   "reason": "Page 557 of 97 F. Supp. 2d is inside Citigroup Inc. v. City Holding Co., 97 F. Supp. 2d 549 (S.D.N.Y. 2000), which runs from page 549 to 571. No case named Tenhove is in volume 97.",
+   "around": "in a work setting on a regular and continuing basis, i.e., for eight hours a day and five days a week or an equivalent work schedule. See Tenhove v. Colvin, 97 F. Supp. 2d 557, 568 (E.D. Wisc. 2013); SSR 96-8p, 1996 WL 374184, *2; accord Moore v. Colvin, 743 F.3d"
+  },
+  {
+   "opinion": "10894664",
+   "cite": "357 F.8d 197",
+   "name": "McEachin v. McGuinnis",
+   "problem": "no_such_series",
+   "reason": "There is no F.8d: the Federal Reporter was published as F., F.2d, F.3d and F.4th.",
+   "around": "nsustainable of cases”). A court must “construe [pro se] pleadings liberally, particularly when they allege civil rights violations,” McEachin v. McGuinnis, 357 F.8d 197, 200 (2d Cir. 2004), but even pro se pleadings must meet the notice requirements of Rule"
+  },
+  {
+   "opinion": "9890323",
+   "cite": "934 F.3d 30",
+   "name": "Borey v. Nat’l Union Fire Ins. Co. of Pittsburgh",
+   "problem": "inside_other_case",
+   "reason": "Page 30 of 934 F.3d is inside Parent/Professional Advocacy League v. City of Springfield, 934 F.3d 13 (1st Cir. 2019), which runs from page 13 to 35. No case named Borey is in volume 934.",
+   "around": "As a general matter, economic harm is rarely irreparable. Borey v. Nat’l Union Fire Ins. Co. of Pittsburgh, 934 F.3d 30, 34 (2d Cir. 1991). Ordinarily, economic injury only constitutes irreparable harm under"
+  },
+  {
+   "opinion": "9703259",
+   "cite": "836 F.3d 772",
+   "name": "Petties v. Carter",
+   "problem": "inside_other_case",
+   "reason": "Page 772 of 836 F.3d is inside United States v. Acacia Mental Health Clinic, LLC, 836 F.3d 770 (7th Cir. 2016), which runs from page 770 to 784. Petties v. Carter is 836 F.3d 722.",
+   "around": "ectively serious medical condition, and then determining whether the individual defendant was deliberately indifferent to that condition.\" Petties v. Carter, 836 F.3d 772, 727-728 (7th Cir. 2016) (en banc)."
+  },
+  {
+   "opinion": "10728653",
+   "cite": "268 Ga. App. 772",
+   "name": "Lundy v. Hancock County",
+   "problem": "inside_other_case",
+   "reason": "Page 772 of 268 Ga. App. is inside Morris v. Gavin, Inc., 268 Ga. App. 771 (Ga. Ct. App. 2004), which runs from page 771 to 773. No case named Lundy is in volume 268.",
+   "around": "basis for an appellant’s argument, and mere conclusory statements are not the type of meaningful argument contemplated by our rules.” Lundy v. Hancock County, 268 Ga. App. 772, 781 (9) (a) (890 SE2d 92) (2023). Indeed, as we have previously explained, vague assert"
+  },
+  {
+   "opinion": "9520764",
+   "cite": "125 F.3d 1346",
+   "name": "Lewis v. Callahan",
+   "problem": "inside_other_case",
+   "reason": "Page 1346 of 125 F.3d is inside Lawmaster v. Ward, 125 F.3d 1341 (10th Cir. 1997), which runs from page 1341 to 1353. Lewis v. Callahan is 125 F.3d 1436.",
+   "around": "person would accept as adequate to support a conclusion.” Crawford v. Comm'r of Soc. Sec., 363 F.3d 1155, 1158 (11th Cir. 2004) (quoting Lewis v. Callahan, 125 F.3d 1346, 1349 (11th Cir. 1997)). Even if the Commissioner's decision is not supported by a pre"
+  },
+  {
+   "opinion": "10669050",
+   "cite": "30 Cal. App. 5th 151",
+   "name": "Gonsalves v. Li",
+   "problem": "inside_other_case",
+   "reason": "Page 151 of 30 Cal. App. 5th is inside Modisette v. Apple Inc., 30 Cal. App. 5th 136 (Cal. Ct. App. 2018), which starts at page 136 and runs at least to page 157. No case named Gonsalves is in volume 30.",
+   "around": "rmit those allegations to 14 proceed. See Opp’n at 14-15. The citations provided appear to be in error. For example, Solano cites to “Gonsalves v. Li, 30 Cal. App. 5th 151 (2018)” for the proposition that “when a 15 party fails to respond to specific allegat"
+  },
+  {
+   "opinion": "9849401",
+   "cite": "577 U.S. 52",
+   "name": "Dist. Attorney's Off. for Third Jud. Dist. v. Osborne",
+   "problem": "inside_other_case",
+   "reason": "Page 52 of 577 U.S. is inside Directv, Inc. v. Imburgia, 577 U.S. 47 (2015), which starts at page 47 and runs at least to page 68. No case named Dist is in volume 577.",
+   "around": "hallenge the constitutionality of any procedures available to vindicate an interest in state clemency.\" Dist. Attorney's Off. for Third Jud. Dist. v. Osborne, 577 U.S. 52, 67-68 (2009) (citing Connecticut Bd. of Pardons v. Dumschat, 452"
+  },
+  {
+   "opinion": "10278628",
+   "cite": "21 Am. Jur. 2d 213",
+   "name": "",
+   "problem": "no_such_series",
+   "reason": "There is no Am. Jur.2d: the American Jurist and Law Magazine has one series, Am. Jur..",
+   "around": "rosecution need not establish that the accused intended the precise harm or precise result which resulted from his acts.’’ (Emphasis added; footnotes omitted.) 21 Am. Jur. 2d 213–14, Criminal Law § 127 (1998); see also State v. Salamon, 287 Conn. 509, 572, 949 A.2d 10"
+  },
+  {
+   "opinion": "9489725",
+   "cite": "176 AD2d 22",
+   "name": "Evans v. New York City Haus. Auth",
+   "problem": "inside_other_case",
+   "reason": "Page 22 of 176 A.D.2d is inside Golding v. Golding, 176 A.D.2d 20 (N.Y. App. Div. 1992), which runs from page 20 to 25. No case matching \"Evans v. New York City Haus. Auth\" is in volume 176.",
+   "around": "s sufficient (see e.g. Clarke v. Veolia Transportation Servs., inc., 204 AD3d 666 f2d Dept 20221; Evans v. New York City Haus. Auth., 176 AD2d 22\\[lst Dept 1991]; Ayala v. City of]\\-'ew York, 189 AD2d 632 [1st Dept I 993])"
+  },
+  {
+   "opinion": "10675709",
+   "cite": "524 U.S. 516",
+   "name": "Porter v. Nussle",
+   "problem": "inside_other_case",
+   "reason": "Page 516 of 524 U.S. is inside Eastern Enterprises v. Apfel, 524 U.S. 498 (1998), which runs from page 498 to 568. No case named Porter is in volume 524.",
+   "around": "ing an action with respect to prison conditions pursuant to 42 U.S.C. § 1983, or any other federal law. See 42 U.S.C. § 1997e(a); see also Porter v. Nussle, 524 U.S. 516, 524 (2002) (exhaustion also mandatory for Bivens suits brought by federal prisoners)."
+  },
+  {
+   "opinion": "10675709",
+   "cite": "404 U.S. 471",
+   "name": "Marrissey v. Brewer",
+   "problem": "inside_other_case",
+   "reason": "Page 471 of 404 U.S. is inside Federal Power Commission v. Florida Power & Light Co., 404 U.S. 453 (1972), which runs from page 453 to 476. No case named Marrissey is in volume 404.",
+   "around": "Supreme Court has stated that “[d]ue process is flexible and calls for such procedural protections as the particular situation demands.” Marrissey v. Brewer, 404 U.S. 471, 481 (1972). Its flexibility is “recognition that not all situations calling for proced"
+  },
+  {
+   "opinion": "10931175",
+   "cite": "596 U.S. 41",
+   "name": "Morgan v. Sundance Inc",
+   "problem": "inside_other_case",
+   "reason": "Page 41 of 596 U.S. is inside Thompson v. Clark, 596 U.S. 36 (2022), which starts at page 36 and runs at least to page 58. Morgan v. Sundance, Inc. is 596 U.S. 411.",
+   "around": "., 2019 Guam 14122. The court does so notwithstanding the Association's 4 5 argument that the U.S. Supreme Court's decision in Morgan v. Sundance Inc., 596 U.S. 41 I 6 (2022) has \"watered down\" the policy favoring arbitration in the context of the F"
+  },
+  {
+   "opinion": "10968279",
+   "cite": "747 F.3d 1152",
+   "name": "Albino 14 v. Baca",
+   "problem": "inside_other_case",
+   "reason": "Page 1152 of 747 F.3d is inside United States v. Lopez, 747 F.3d 1141 (9th Cir. 2014), which runs from page 1141 to 1155. Albino v. Baca is 747 F.3d 1162.",
+   "around": "fense, and the defendants bear the burden of 13 raising and proving the absence of exhaustion. Jones v. Bock, 549 U.S. 199, 216 (2007); Albino 14 v. Baca, 747 F.3d 1152, 1166 (9th Cir. 2014). “In the rare event that a failure to exhaust is clear 15 on the"
+  },
+  {
+   "opinion": "10031633",
+   "cite": "12 AD3d 455",
+   "name": "Connery v Sultan",
+   "problem": "wrong_name",
+   "reason": "12 A.D.3d 455 is People v. Cintron, 12 A.D.3d 455 (N.Y. App. Div. 2004), not the case named in the brief (\"Connery v Sultan\").",
+   "around": "old in his complaint bars his argument of not being a covered person is rejected. The references to serious injury are deemed surplusage (see Connery v Sultan, 12 AD3d 455 [1st Dept 2015]). As Plaintiff is not a covered person, he is neither required to establ"
+  },
+  {
+   "opinion": "9833724",
+   "cite": "548 F.3d 738",
+   "name": "Leonard-Hayselden v. San Diego Police Department",
+   "problem": "wrong_name",
+   "reason": "548 F.3d 738 is Romoland School District v. Inland Empire Energy Center, LLC, 548 F.3d 738 (9th Cir. 2008), not the case named in the brief (\"Leonard-Hayselden v. San Diego Police Department\").",
+   "around": "ot sue under criminal statutes. See Leonard-Hayselden v. San Diego Police Department, No. 3:23-cv-1298-JO-BLM, 2023 WL 1 Inland Empire Energy Ctr., LLC, 548 F.3d 738, 748 (9th Cir. 2008). Such dismissal is without 2 prejudice. See Fed. R. Civ. P. 41(a"
+  },
+  {
+   "opinion": "10377084",
+   "cite": "102 AD2d 471",
+   "name": "Scher v. Paramount Pictures Corp",
+   "problem": "wrong_name",
+   "reason": "102 A.D.2d 471 is Weiss v. New York State Human Rights Appeal Board, 102 A.D.2d 471 (N.Y. App. Div. 1984), not the case named in the brief (\"Scher v. Paramount Pictures Corp\").",
+   "around": "ar showing that a party’s failure to comply with discovery orders was willful, contumacious or in bad faith (see Scher v. Paramount Pictures Corp, 102 AD2d 471 [1st Dept 2001]). 1 This motion was filed while Judge Sweeti"
+  },
+  {
+   "opinion": "10620292",
+   "cite": "505 S.W.3d 451",
+   "name": "Builders First Source-S. Tex., LP v. Ortiz",
+   "problem": "inside_other_case",
+   "reason": "Page 451 of 505 S.W.3d is inside Doe v. St. Louis County Police Department, 505 S.W.3d 450 (Mo. Ct. App. 2016), which runs from page 450 to 455. No case named Builders is in volume 505.",
+   "around": "s of fact and conclusions of law, we will imply all findings necessary to support the trial court’s judgment. See Builders First Source-S. Tex., LP v. Ortiz, 505 S.W.3d 451, 456 (Tex. App.— Houston [14th Dist.] 2017, pet. denied); see Nipp v. Broumley, 285 S.W."
+  },
+  {
+   "opinion": "9609330",
+   "cite": "886 F.3d 1060",
+   "name": "20 City of Ponoma v. SQM N. Am. Corp",
+   "problem": "inside_other_case",
+   "reason": "Page 1060 of 886 F.3d is inside Looney v. Moore, 886 F.3d 1058 (11th Cir. 2018), which runs from page 1058 to 1070. No case named City is in volume 886.",
+   "around": "ikelihood that the discovery will lead to 19 relevant evidence. 20 City of Ponoma v. SQM N. Am. Corp., 886 F.3d 1060, 1066 (9th Cir. 2017) (citation omitted). 21 The Court first considers the questi"
+  },
+  {
+   "opinion": "9962261",
+   "cite": "578 U.S. 220",
+   "name": "Spokeo, Inc. v. Robins",
+   "problem": "inside_other_case",
+   "reason": "Page 220 of 578 U.S. is inside Bank Markazi v. Peterson, 578 U.S. 212 (2016), which starts at page 212 and runs at least to page 242. Spokeo, Inc. v. Robins is 578 U.S. 330.",
+   "around": "] bear[s] the burden of establishing these elements.” Disability Rights S.C. v. McMaster, 24 F.4th 893, 899 (4th Cir. 2022) (quoting Spokeo, Inc. v. Robins, 578 U.S. 220, 228 (2016)) (internal quotation marks omitted). Ordinarily, a party “must assert h[er"
+  },
+  {
+   "opinion": "9962261",
+   "cite": "106 S.E.3d 258",
+   "name": "Rogers v. Florence Printing Co",
+   "problem": "no_such_series",
+   "reason": "There is no S.E.3d: the South Eastern Reporter was published as S.E. and S.E.2d.",
+   "around": "exercise due care.” Id. “The element distinguishing actionable negligence from willful tort is inadvertence.” Id. (citing Rogers v. Florence Printing Co., 106 S.E.3d 258, 264 (S.C. 1958). In the instant case, it appears that Mary Doe asserts both a negligen"
+  },
+  {
+   "opinion": "10369978",
+   "cite": "334 F.3d 1161",
+   "name": "Shotz v. City of Plantation",
+   "problem": "wrong_name",
+   "reason": "334 F.3d 1161 is United States v. Brown, 334 F.3d 1161 (D.C. Cir. 2003), not the case named in the brief (\"Shotz v. City of Plantation\").",
+   "around": "f Title VI also 2 precludes liability against those who do not receive federal funding, including 3 individuals.’” (quoting Shotz v. City of Plantation, 334 F.3d 1161, 1169-70, n.11 4 (11th Cir. 2003)); see also Mendoza v. Inslee, No. 19-cv-06216-BHS, 2"
+  },
+  {
+   "opinion": "10223795",
+   "cite": "917 F.3d 130",
+   "name": "Bray v. Ins. Co. of Pa",
+   "problem": "inside_other_case",
+   "reason": "Page 130 of 917 F.3d is inside Francis v. Kings Park Manor, Inc., 917 F.3d 109 (2nd Cir. 2019), which runs from page 109 to 142. No case named Bray is in volume 917.",
+   "around": "ory judgment action, the scope of uninsured/underinsured motorist coverage pursuant to both an insurance contract and Virginia law); Bray v. Ins. Co. of Pa., 917 F.3d 130, 132–34 (4th Cir. 1990) (interpreting the word “use” in accordance with Virginia law, an"
+  },
+  {
+   "opinion": "9680825",
+   "cite": "525 F.3d 661",
+   "name": "Rickher v. Home Depot, Inc",
+   "problem": "inside_other_case",
+   "reason": "Page 661 of 525 F.3d is inside United States v. Cole, 525 F.3d 656 (8th Cir. 2008), which runs from page 656 to 662. No case named Rickher is in volume 525.",
+   "around": "n at trial. Id. at 250–51. The court must construe all facts and make all reasonable inferences in favor of the nonmoving party. Rickher v. Home Depot, Inc., 525 F.3d 661, 664 (7th Cir. 2008). a. Fourteenth Amendment"
+  },
+  {
+   "opinion": "9680825",
+   "cite": "525 F.3d 661",
+   "name": "Rickher v. Home Depot, Inc",
+   "problem": "inside_other_case",
+   "reason": "Page 661 of 525 F.3d is inside United States v. Cole, 525 F.3d 656 (8th Cir. 2008), which runs from page 656 to 662. No case named Rickher is in volume 525.",
+   "around": "cept Ashford’s version of the facts, and so the Court assumes that Nurse Sanders indeed told Ashford that the site was infected. Rickher v. Home Depot, Inc., 525 F.3d 661, 664 (7th Cir. 2008). Defendants effectively ask the Court to make a credibility determ"
+  },
+  {
+   "opinion": "9675469",
+   "cite": "1 F.3d 559",
+   "name": "Condo v. Sysco Corp",
+   "problem": "inside_other_case",
+   "reason": "Page 559 of 1 F.3d is inside National Labor Relations Board v. Shelby Memorial Hospital Ass'n, 1 F.3d 550 (7th Cir. 1993), which runs from page 550 to 570. Condo v. Sysco Corp. is 1 F.3d 599.",
+   "around": "nd IMWL] to determine a defendant’s status as an employer.” Natal v. Medistar, Inc., 221 F. Supp. 3d 999, 1003 (N.D. Ill. 2016) (citing Condo v. Sysco Corp., 1 F.3d 559, 601 n.3 (7th Cir. 1993)). Whether a person or entity is an “employer” for these purpose"
+  },
+  {
+   "opinion": "10227972",
+   "cite": "43 F.4th 200",
+   "name": "Dallas County, Texas. Whitaker v. Monroe Staffing Servs., LLC",
+   "problem": "inside_other_case",
+   "reason": "Page 200 of 43 F.4th is inside Doe v. Brown University, 43 F.4th 195 (1st Cir. 2022), which starts at page 195 and runs at least to page 212. No case named Dallas is in volume 43.",
+   "around": "nguage of exclusion’ confers mandatory jurisdiction” in the state and federal courts located in Dallas County, Texas. Whitaker v. Monroe Staffing Servs., LLC, 43 F.4th 200, 210 n.7 (4th Cir. 2022) (quoting BAE Sys. Tech. Sol. & Servs., 884 F.3d at 472); see al"
+  },
+  {
+   "opinion": "9570971",
+   "cite": "874 F.3d 12",
+   "name": "",
+   "problem": "inside_other_case",
+   "reason": "Page 12 of 874 F.3d is inside United States v. Bain, 874 F.3d 1 (1st Cir. 2017), which runs from page 1 to 33. Revels v. Berryhill is 874 F.3d 648.",
+   "around": "874 F.3d 648, 654 (9th Cir. 2017). “Where evidence is susceptible 11 to more than one rational interpretation, the ALJ’s decision should be upheld.” Revels, 874 F.3d 12 at 654 (internal quotation marks and citation omitted). However, the Court “must consid"
+  },
+  {
+   "opinion": "9607205",
+   "cite": "809 F.3d 38",
+   "name": "Ctr. for Auto Safety v. Chrysler Grp., LLC",
+   "problem": "inside_other_case",
+   "reason": "Page 38 of 809 F.3d is inside LimoLiner, Inc. v. Dattco, Inc., 809 F.3d 33 (1st Cir. 2015), which runs from page 33 to 42. Center for Auto Safety v. Chrysler Group, LLC is 809 F.3d 1092.",
+   "around": "t apply equally to a motion addressing matters that are only 27 “tangentially related to the merits of a case.” Ctr. for Auto Safety v. Chrysler Grp., LLC, 809 F.3d 1 38 (2016). A litigant seeking to seal documents or information in connection with such a mo"
+  },
+  {
+   "opinion": "9708146",
+   "cite": "709 F.3d 361",
+   "name": "United States v. O’Neill",
+   "problem": "series_not_in_print",
+   "reason": "F.3d began in 1993, and the earliest case printed in it was decided in 1990; a 1983 F.3d citation cannot exist.",
+   "around": "f a claim. Fed. R. Civ. P. 21; CVI/Beta Ventures, Inc. v. Custom Optical Frames, Inc., 896 F. Supp. 505, 506 (D. Md. 1995) (citing United States v. O’Neill, 709 F.3d 361, 369 (5th Cir. 1983)). “In determining whether severance is proper, courts consider: “"
+  },
+  {
+   "opinion": "9639592",
+   "cite": "11 F.3d 1483",
+   "name": "Mitchell v. Fracass",
+   "problem": "inside_other_case",
+   "reason": "Page 1483 of 11 F.3d is inside Core-Vent Corp. v. Nobel Industries AB, 11 F.3d 1482 (9th Cir. 1993), which runs from page 1482 to 1495. No case named Mitchell is in volume 11.",
+   "around": "ounds of failure to state a claim, courts must use the standards set forth in Rule 12(b)(6). Fed. R. Civ. P. 12(b)(6); see Mitchell v. Fracass, 11 F.3d 1483, 1490 (11th Cir. 1997) (holding that “[t]he language of section 1915(e)(2)(B)(ii) tracks"
+  },
+  {
+   "opinion": "10803309",
+   "cite": "687 F.3d 508",
+   "name": "Brockington v. Boykins",
+   "problem": "inside_other_case",
+   "reason": "Page 508 of 687 F.3d is inside McGarry v. Pallito, 687 F.3d 505 (2d Cir. 2012), which runs from page 505 to 514. No case named Brockington is in volume 687.",
+   "around": "laint plausibly alleges that Davis did not pose a threat to Defendants when the John Doe Deputies employed lethal force. Cf. Brockington v. Boykins, 687 F.3d 508, 507 (4th Cir. 2011) (plaintiff stated claim for excessive force when he was repeat"
+  },
+  {
+   "opinion": "10803309",
+   "cite": "743 F.3d 227",
+   "name": "Milligan v. City of Newport News",
+   "problem": "series_not_in_print",
+   "reason": "F.3d began in 1993, and the earliest case printed in it was decided in 1990; a 1984 F.3d citation cannot exist.",
+   "around": "y when the constitutionally offensive actions of employees are taken in furtherance of some municipal ‘policy or custom.” Milligan v. City of Newport News, 743 F.3d 227, 229 (4th Cir. 1984). Accordingly, to plead a Monell claim, the Estate is “obliged to ‘"
+  },
+  {
+   "opinion": "9637917",
+   "cite": "294 F.3d 1301",
+   "name": "Mitchell v. Brown & Williamson Tobacco Corp",
+   "problem": "inside_other_case",
+   "reason": "Page 1301 of 294 F.3d is inside Bess v. Check Express, 294 F.3d 1298 (11th Cir. 2002), which runs from page 1298 to 1309. Mitchell v. Brown & Williamson Tobacco Corp. is 294 F.3d 1309.",
+   "around": "ental injury must be accompanied by allegations of physical injuries that are greater than de minimis. Mitchell v. Brown & Williamson Tobacco Corp., 294 F.3d 1301, 1312-13 (11th Cir. 2002). We have previously held that a forced ‘dry"
+  },
+  {
+   "opinion": "10916097",
+   "cite": "391 F.3d 101",
+   "name": "Toguchi v. Chung",
+   "problem": "inside_other_case",
+   "reason": "Page 101 of 391 F.3d is inside United States v. Pabon-Cruz, 391 F.3d 86 (2d Cir. 2004), which runs from page 86 to 106. Toguchi v. Soon Hwang Chung is 391 F.3d 1051.",
+   "around": "from which the inference could be drawn that a substantial risk of serious 6 harm exists,’ but that person ‘must also draw the inference.’” Toguchi v. Chung, 391 F.3d 101, 7 1057 (9th Cir. 2004) (citation omitted). “If a [prison official] should have been aw"
+  },
+  {
+   "opinion": "9725267",
+   "cite": "487 F.8d 232",
+   "name": "United States v. Stevens",
+   "problem": "no_such_series",
+   "reason": "There is no F.8d: the Federal Reporter was published as F., F.2d, F.3d and F.4th.",
+   "around": "7 F. Supp. 2d 805, 807 (2.D. La. 1999)); see also Vatier v. Navistar Int'l Corp., 150 F. Supp. 3d 703, 706 (M.D. La. 2015) (citing United States v. Stevens, 487 F.8d 232, 240 (5th Cir. 2007)). Similarly, a magistrate judge's order is “contrary to law” only i"
+  },
+  {
+   "opinion": "9589406",
+   "cite": "435 U.S. 516",
+   "name": "Porter v. Nussle",
+   "problem": "inside_other_case",
+   "reason": "Page 516 of 435 U.S. is inside Malone v. White Motor Corp., 435 U.S. 497 (1978), which runs from page 497 to 518. No case named Porter is in volume 435.",
+   "around": "the process, Booth v. Churner, 8 532 U.S. 731, 741 (2001), and the exhaustion requirement applies to all suits relating to prison 9 life, Porter v. Nussle, 435 U.S. 516, 532 (2002). 10 In rare cases where a failure to exhaust is cl"
+  },
+  {
+   "opinion": "10206775",
+   "cite": "436 F.3d 388",
+   "name": "Fordoche, Inc. v. Texaco, Inc",
+   "problem": "inside_other_case",
+   "reason": "Page 388 of 436 F.3d is inside Duvall v. Attorney General of the United States, 436 F.3d 382 (3d Cir. 2006), which runs from page 382 to 392. No case named Fordoche is in volume 436.",
+   "around": "Civ. P. 56(a). “[A] fact is genuinely in dispute only if a reasonable jury could return a verdict for the nonmoving party.” Fordoche, Inc. v. Texaco, Inc., 436 F.3d 388, 392 (5th Cir. 2006). The moving party bears the initial burden of demonstrating the abs"
+  },
+  {
+   "opinion": "10931301",
+   "cite": "35 U.S. 347",
+   "name": "US., 389 v. US., 347",
+   "problem": "inside_other_case",
+   "reason": "Page 347 of 35 U.S. is inside United States v. Bradley, 35 U.S. 343 (1836), which runs from page 343 to 365.",
+   "around": "unreasonable. See US., 389 v. US., 347,35 U.S. 347,357 389 U"
+  },
+  {
+   "opinion": "10259568",
+   "cite": "199 F.3d 34",
+   "name": "Byrd v. Henderson",
+   "problem": "inside_other_case",
+   "reason": "Page 34 of 199 F.3d is inside Rhode Island Ass'n of Realtors v. Whitehouse, 199 F.3d 26 (1st Cir. 1999), which runs from page 26 to 37. No case named Byrd is in volume 199.",
+   "around": "t court under D.C. Code § 23-110. Garris v. Lindsay, 794 F.2d 722, 725 (D.C.Cir.)(per curiam), cert denied, 479 U.S. 993 (1986); see also Byrd v. Henderson, 199 F.3d 34, 36-37 (D.C. Cir. 1997) (“Since passage of the Court Reform"
+  },
+  {
+   "opinion": "10658416",
+   "cite": "97 F. Supp. 2d 557",
+   "name": "Tenhove v. Colvin",
+   "problem": "inside_other_case",
+   "reason": "Page 557 of 97 F. Supp. 2d is inside Citigroup Inc. v. City Holding Co., 97 F. Supp. 2d 549 (S.D.N.Y. 2000), which runs from page 549 to 571. No case named Tenhove is in volume 97.",
+   "around": "in a work setting on a regular and continuing basis, i.e., for eight hours a day and five days a week or an equivalent work schedule. See Tenhove v. Colvin, 97 F. Supp. 2d 557, 568 (E.D. Wisc. 2013); SSR 96-8p, 1996 WL 374184, *2; accord Moore v. Colvin, 743 F.3d"
+  },
+  {
+   "opinion": "9615497",
+   "cite": "24 F.3d 1071",
+   "name": "Serrano v. F. rancis",
+   "problem": "inside_other_case",
+   "reason": "Page 1071 of 24 F.3d is inside United States v. Fowlie, 24 F.3d 1070 (9th Cir. 1994), which runs from page 1070 to 1078. No case named Serrano is in volume 24.",
+   "around": "4 (9th Cir. 1993). A prisoner is entitled to certain due 23 || process protections when he is charged with a disciplinary violation. Serrano v. F. rancis, 24 F.3d 1071, 1077 (9th Cir. 2003), citing Wolff v. McDonnell, 418 U.S. 539, 564-571 25 ||4974)"
+  },
+  {
+   "opinion": "9803614",
+   "cite": "31 F.3d 1214",
+   "name": "Giuffre v. Bissell",
+   "problem": "inside_other_case",
+   "reason": "Page 1214 of 31 F.3d is inside United States v. Mittelstaedt, 31 F.3d 1208 (2d Cir. 1994), which runs from page 1208 to 1221. Giuffre v. Bissell is 31 F.3d 1241.",
+   "around": "tional approach: “a prosecutor enjoys absolute immunity for actions performed in a judicial or “quasi-judicial” capacity.” Id. (quoting Giuffre v. Bissell, 31 F.3d 1214, 1251 (3d Cir. 1994)). The immunity applies to a prosecutor’s actions are “‘intimatel"
+  },
+  {
+   "opinion": "7857179",
+   "cite": "535 U.S. 519",
+   "name": "Vermont Yankee Nuclear Power Corp. v. Nat. Res. Def. Council., Inc",
+   "problem": "inside_other_case",
+   "reason": "Page 519 of 535 U.S. is inside Verizon Communications Inc. v. Federal Communications Commission, 535 U.S. 467 (2002), which runs from page 467 to 563. No case named Vermont is in volume 535.",
+   "around": "y or statutory basis for imposing such a requirement, and so the Court cannot impose one. Vermont Yankee Nuclear Power Corp. v. Nat. Res. Def. Council., Inc., 535 U.S. 519 (1978); see also 5 U.S.C. § 706(2)(D) (requiring courts to set aside agency action for i"
+  },
+  {
+   "opinion": "5301696",
+   "cite": "372 F.3d 773",
+   "name": "Boyd v. Benton County",
+   "problem": "inside_other_case",
+   "reason": "Page 773 of 372 F.3d is inside Grillette v. Warden, Winn Correctional Center, 372 F.3d 765 (5th Cir. 2004), which runs from page 765 to 776. No case named Boyd is in volume 372.",
+   "around": "of Civil Procedure 8(c)(1). 8 20-16428 was unlawful.” Boyd v. Benton County, 372 F.3d 773, 781 (9th Cir. 2004). As our citations to Bryan, LaLonde, Johnson, Jones, and Guy make c"
+  },
+  {
+   "opinion": "9915362",
+   "cite": "992 F.3d 718",
+   "name": "Fritz v. Charter Twp. of Comstock",
+   "problem": "inside_other_case",
+   "reason": "Page 718 of 992 F.3d is inside Gary Jacobsen v. Michael Klinefelter, 992 F.3d 717 (8th Cir. 2021), which starts at page 717 and runs at least to page 721. No case named Fritz is in volume 992.",
+   "around": "be taken as true, and the motion may be granted only if the moving party is nevertheless clearly entitled to judgment.” Fritz v. Charter Twp. of Comstock, 992 F.3d 718, 722 (6th Cir. 2010) (citing JPMorgan Chase Bank v. Winget, 510 F.3d 577, 581 (6th Cir"
+  }
+ ],
+ "disputed": [
+  {
+   "cite": "456 U.S. 694",
+   "code": "name_differs",
+   "name": "Ins. Corp. of Ir. v. Compagnie des Bauxites de Guinee",
+   "docket": "",
+   "court": "",
+   "reason": "456 U.S. 694 is Insurance Corp. of Ireland v. Compagnie Des Bauxites De Guinee, 456 U.S. 694 (1982). The brief calls it \"Ins. Corp. of Ir. v. Compagnie des Bauxites de Guinee\": only part of that name fits. Check that this is the case you mean.",
+   "around": "oppel do not apply, and a party does not waive the requirement by failing to challenge jurisdiction.” Ins. Corp. of Ir. v. Compagnie des Bauxites de Guinee, 456 U.S. 694, 702 (1982) (citations omitted). Finally, delay in addressing the issue only compounds"
+  },
+  {
+   "cite": "951 F.2d 1153",
+   "code": "name_differs",
+   "name": "Martinez v. Yist",
+   "docket": "",
+   "court": "9th Cir.",
+   "reason": "951 F.2d 1153 is Martinez v. Ylst, 951 F.2d 1153 (9th Cir. 1991). The brief calls it \"Martinez v. Yist\": part of the name is the same and the rest is not. The name may be mistyped, or that of a case decided with it. Check that this is the case you mean.",
+   "around": "e advised that failure to 11 | file objections within the specified time may waive the right to appeal the District Court’s order. 12 | Martinez v. Yist, 951 F.2d 1153 (9th Cir. 1991). 13 | DATED: July 15, 2026 14 15"
+  },
+  {
+   "cite": "127 DPR 499",
+   "code": "name_differs",
+   "name": "Torres Solano v. P.R.T.C",
+   "docket": "",
+   "court": "",
+   "reason": "127 P.R. Dec. 499 is Torres Solano v. Puerto Rico Telephone Co., 127 P.R. Dec. 499 (P.R. 1990). The brief calls it \"Torres Solano v. P.R.T.C\": only part of that name fits. Check that this is the case you mean.",
+   "around": "artes v. Sheraton, 182 DPR 368, 383 (2011) (corchetes en el original). Atinente a la controversia que nos ocupa, en Torres Solano v. P.R.T.C., 127 DPR 499 (1990), nuestro Tribunal Supremo validó el reglamento de personal de la Puerto Rico Tele"
+  },
+  {
+   "cite": "466 U.S. 668",
+   "code": "name_differs",
+   "name": "PageID 1801. v. Washington",
+   "docket": "",
+   "court": "",
+   "reason": "466 U.S. 668 is Strickland v. Washington, 466 U.S. 668 (1984). The brief calls it \"PageID 1801. v. Washington\": only part of that name fits. Check that this is the case you mean.",
+   "around": "minal Trial Error and Misconduct, cited by Mr. White.” Id. at PageID 1801. v. Washington, 466 U.S. 668 (1984): A convicted defendant's claim tha"
+  },
+  {
+   "cite": "771 F.3d 559",
+   "code": "name_differs",
+   "name": "nutson v. Sirius XM Radio 27 2 Unless otherwise indicated, all internal citations, quotations, and alterations are omitted from the 28 1 Inc",
+   "docket": "",
+   "court": "9th Cir.",
+   "reason": "771 F.3d 559 is Knutson v. Sirius XM Radio Inc., 771 F.3d 559 (9th Cir. 2014). The brief calls it \"nutson v. Sirius XM Radio 27 2 Unless otherwise indicated, all internal citations, quotations, and alterations are omitted from the 28 1 Inc\": only part of that name fits. Check that this is the case you mean.",
+   "around": "l internal citations, quotations, and alterations are omitted from the 28 1 Inc., 771 F.3d 559, 565 (9th Cir. 2014). Arbitration is a matter of contract, and a party 2 “cannot be req"
+  },
+  {
+   "cite": "1 N.C. (Mart.) 5",
+   "code": "name_differs",
+   "name": "Bayard v. Singleton",
+   "docket": "",
+   "court": "",
+   "reason": "1 N.C. 5 is Ward's Case, 1 N.C. 5 (C.C.D.N.C. 1793). The brief calls it \"Bayard v. Singleton\", and a case printed under a title without parties can be cited by its parties. Check that this is the case you mean.",
+   "around": "y rule arises out of our state constitution, only this Court could determine that such exclusionary rule has a good faith exception. See Bayard v. Singleton, 1 N.C. (Mart.) 5, 6–7 (1787) (“[N]o act th[e General Assembly] could pass[ ] could by any means repeal or"
+  },
+  {
+   "cite": "1 N.C. (Mart.) 5",
+   "code": "name_differs",
+   "name": "Bayard v. Singleton",
+   "docket": "",
+   "court": "",
+   "reason": "1 N.C. 5 is Ward's Case, 1 N.C. 5 (C.C.D.N.C. 1793). The brief calls it \"Bayard v. Singleton\", and a case printed under a title without parties can be cited by its parties. Check that this is the case you mean.",
+   "around": "majority correctly recognizes that “the General Assembly may not dictate this Court’s interpretation of the state constitution.” (citing Bayard v. Singleton, 1 N.C. (Mart.) 5, 6–7 (1787)). But just as the legislature cannot create exceptions to constitutional rul"
+  },
+  {
+   "cite": "481 P.3d 1222",
+   "code": "name_differs",
+   "name": "Smith v. Zilverberg, 137 Nev. 65, 67",
+   "docket": "",
+   "court": "",
+   "reason": "481 P.3d 1222 is Anderson (Montgomery) Vs. State, 481 P.3d 1222 (Nev. 2021). The brief calls it \"Smith v. Zilverberg, 137 Nev. 65, 67\", and a case printed under a title without parties can be cited by its parties. Check that this is the case you mean.",
+   "around": "\"We review a decision to grant or deny an anti-SLAPP special motion to dismiss de novo.\" Smith v. Zilverberg, 137 Nev. 65, 67, 481 P.3d 1222, 1226 (2021). As explained above, the anti-SLAPP framework dema"
+  },
+  {
+   "cite": "550 U.S. 544",
+   "code": "name_differs",
+   "name": "Bell Ail. Corp. v. Twombly",
+   "docket": "",
+   "court": "",
+   "reason": "550 U.S. 544 is Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007). The brief calls it \"Bell Ail. Corp. v. Twombly\": only part of that name fits. Check that this is the case you mean.",
+   "around": "to dismiss under Rule 12(b)(6), a complaint must plead “enough facts to state a claim to relief that is plausible on its face.” Bell Ail. Corp. v. Twombly, 550 U.S. 544, §70 (2007). A claim is facially plausible “when the plaintiff pleads factual content th"
+  },
+  {
+   "cite": "991 F.3d 724",
+   "code": "name_differs",
+   "name": "Bennett v. Council 31 of the AFSCME",
+   "docket": "",
+   "court": "7th Cir.",
+   "reason": "991 F.3d 724 is Susan Bennett v. Council 31 of the American Fed, 991 F.3d 724 (7th Cir. 2021). The brief calls it \"Bennett v. Council 31 of the AFSCME\": only part of that name fits. Check that this is the case you mean.",
+   "around": "ped reading of Knight” that it “would functionally overrule the decision”), cert. denied, 141 8. Ct, 2721 (2021) (mem.); Bennett v. Council 31 of the AFSCME, 991 F.3d 724, 734-35 (7th Cir. 2021) (rejecting argument that Knight “addressed only whether the plai"
+  },
+  {
+   "cite": "83 F.4th 460",
+   "code": "name_differs",
+   "name": "Williams v. Skrmetti",
+   "docket": "",
+   "court": "6th Cir.",
+   "reason": "83 F.4th 460 is L. W. v. Jonathan Skrmetti, 83 F.4th 460 (6th Cir. 2023). The brief calls it \"Williams v. Skrmetti\": only part of that name fits. Check that this is the case you mean.",
+   "around": "iff has established.” Gill v. Whitford, 585 U.S. 48, 66 (2018) (quoting Lewis v. Casey, 518 U.S. 343, 357 (1996)); see L. W. by & through Williams v. Skrmetti, 83 F.4th 460, 490 (6th Cir. 2023), cert. granted sub nom. United States v. Skrmetti, 2024 WL 3089532 ("
+  },
+  {
+   "cite": "57 F.4th 545",
+   "code": "name_differs",
+   "name": "Kentucky v. Biden",
+   "docket": "",
+   "court": "6th Cir.",
+   "reason": "57 F.4th 545 is Commonwealth of Ky. v. Joseph R. Biden, 57 F.4th 545 (6th Cir. 2023). The brief calls it \"Kentucky v. Biden\": only part of that name fits. Check that this is the case you mean.",
+   "around": "iams v. Skrmetti, 83 F.4th 460, 490 (6th Cir. 2023), cert. granted sub nom. United States v. Skrmetti, 2024 WL 3089532 (U.S. June 24, 2024); Kentucky v. Biden, 57 F.4th 545, 556 (6th Cir. 2023). We do not find the NAACP’s counterarguments convincing at t"
+  },
+  {
+   "cite": "129 S. Ct. 1937",
+   "code": "name_differs",
+   "name": "",
+   "docket": "",
+   "court": "",
+   "reason": "129 S. Ct. 1937 is a parallel citation of Ashcroft v. Iqbal, 556 U.S. 662 (2009), not of the case named in the brief (\"\"). Check this citation by hand.",
+   "around": "pleaded factual content “allows the court to draw the reasonable inference that the defendant is liable for the misconduct alleged.” Jgbal, 556 U.S. at 678, 129 S. Ct. 1937 (citing Bell Atl. Corp. v. Twombly, 550 U.S. 544, 556, 127 S. Ct. 1955, 167 L. Ed. 2d 92"
+  },
+  {
+   "cite": "954 F.3d 240",
+   "code": "name_differs",
+   "name": "Cruson v. Jackson Life Ins. Co",
+   "docket": "",
+   "court": "Sth Cir",
+   "reason": "954 F.3d 240 is Richard Tredinnick v. Jackson National Life, 954 F.3d 240 (5th Cir. 2020). The brief calls it \"Cruson v. Jackson Life Ins. Co\": only part of that name fits. Check that this is the case you mean.",
+   "around": "tive class members’ claims on personal jurisdiction grounds before the plaintiff has formally moved for class certification. Cruson v. Jackson Life Ins. Co., 954 F.3d 240, 250-51 (Sth Cir, 2020) (holding that “a personal jurisdiction defense as to putative no"
+  },
+  {
+   "cite": "951 F.2d 1153",
+   "code": "name_differs",
+   "name": "Martinez v. YIst",
+   "docket": "",
+   "court": "9th Cir.",
+   "reason": "951 F.2d 1153 is Martinez v. Ylst, 951 F.2d 1153 (9th Cir. 1991). The brief calls it \"Martinez v. YIst\": part of the name is the same and the rest is not. The name may be mistyped, or that of a case decided with it. Check that this is the case you mean.",
+   "around": "rties are advised that failure to file objections within the specified time may waive the right to 10 | appeal the District Court’s order. Martinez v. YIst, 951 F.2d 1153 (9th Cir. 1991). 11 | DATED: July 21, 2025 12 1"
+  },
+  {
+   "cite": "509 F.3d 661",
+   "code": "name_differs",
+   "name": "Wagstaff v. U.S. Dept. of Ed",
+   "docket": "",
+   "court": "5th Cir.",
+   "reason": "509 F.3d 661 is Wagstaff v. United States Department of Education, 509 F.3d 661 (5th Cir. 2007). The brief calls it \"Wagstaff v. U.S. Dept. of Ed\": only part of that name fits. Check that this is the case you mean.",
+   "around": ", 510 U.S. at 475. Because the FDCPA does not contain such a waiver, Dowd’s FDCPA claim is barred by sovereign immunity. See Wagstaff v. U.S. Dept. of Ed., 509 F.3d 661, 664 (5th Cir. 2007) (“[B]ecause the FDCPA does not contain an unequivocal and express"
+  },
+  {
+   "cite": "951 F.2d 1153",
+   "code": "name_differs",
+   "name": "Martinez v. Yist",
+   "docket": "",
+   "court": "9th Cir. 4",
+   "reason": "951 F.2d 1153 is Martinez v. Ylst, 951 F.2d 1153 (9th Cir. 1991). The brief calls it \"Martinez v. Yist\": part of the name is the same and the rest is not. The name may be mistyped, or that of a case decided with it. Check that this is the case you mean.",
+   "around": "the specified time may waive the right to appeal the District Court’s order. See 3 | Turner v. Duncan, 158 F.3d 449, 455 (9th Cir. 1998); Martinez v. Yist, 951 F.2d 1153 (9th Cir. 4 1991). 5 6 IT IS SO ORDERED. Dated: _ August 22, 2025"
+  },
+  {
+   "cite": "951 F.2d 1153",
+   "code": "name_differs",
+   "name": "Martinez v. YIst",
+   "docket": "",
+   "court": "9th Cir.",
+   "reason": "951 F.2d 1153 is Martinez v. Ylst, 951 F.2d 1153 (9th Cir. 1991). The brief calls it \"Martinez v. YIst\": part of the name is the same and the rest is not. The name may be mistyped, or that of a case decided with it. Check that this is the case you mean.",
+   "around": "ties are advised that failure to file objections within the specified time may waive the right to 12 || appeal the District Court’s order. Martinez v. YIst, 951 F.2d 1153 (9th Cir. 1991). 13 || Dated: February 22, 2023 i"
+  },
+  {
+   "cite": "950 F.3d 535",
+   "code": "name_differs",
+   "name": "Paskert v. Kemna-ASA Auto Plaza, Inc",
+   "docket": "",
+   "court": "8th Cir.",
+   "reason": "950 F.3d 535 is Jennifer Paskert v. Brent Burns, 950 F.3d 535 (8th Cir. 2020). The brief calls it \"Paskert v. Kemna-ASA Auto Plaza, Inc\": only part of that name fits. Check that this is the case you mean.",
+   "around": "e’s motion for summary judgment before the district court, Mobley failed to argue his constructive- discharge claim. See Paskert v. Kemna-ASA Auto Plaza, Inc., 950 F.3d 535, 540 (8th Cir. 2020). Therefore, the claim is not properly before this Court, and the dis"
+  },
+  {
+   "cite": "450 Mich 349",
+   "code": "name_differs",
+   "name": "People v Peterson",
+   "docket": "",
+   "court": "",
+   "reason": "450 Mich. 349 is People v. Smith, 450 Mich. 349 (Mich. 1995). The brief calls it \"People v Peterson\": only part of that name fits. Check that this is the case you mean.",
+   "around": "might be incorrectly construed by the jury as inconsistent with that of an abuse victim or to rebut an attack on the victim’s credibility.” People v Peterson, 450 Mich 349, 373; 537 NW2d 857 (1995). However, an expert “may not testify “that children overwhelmin"
+  },
+  {
+   "cite": "43 F.4th 737",
+   "code": "name_differs",
+   "name": "T.M.S. v. Heart of 4 CarDon, LLC",
+   "docket": "",
+   "court": "7th Cir.",
+   "reason": "43 F.4th 737 is T. S. v. Heart of CarDon, LLC, 43 F.4th 737 (7th Cir. 2022). The brief calls it \"T.M.S. v. Heart of 4 CarDon, LLC\": only part of that name fits. Check that this is the case you mean.",
+   "around": "“all the operations of a business” principally 3 engaged in providing health programs and activities. T.S. by & through T.M.S. v. Heart of 4 CarDon, LLC, 43 F.4th 737, 743 (7th Cir. 2022); Kadel at *9-10. 5 Accordingly, Blue Cross’s third"
+  },
+  {
+   "cite": "950 F.3d 299",
+   "code": "name_differs",
+   "name": "Canada v. United States",
+   "docket": "",
+   "court": "5th Cir.",
+   "reason": "950 F.3d 299 is William Canada, Jr. v. USA (IRS), 950 F.3d 299 (5th Cir. 2020). The brief calls it \"Canada v. United States\": only part of that name fits. Check that this is the case you mean.",
+   "around": "robate court proceedings. The Court takes judicial notice of filings in the related proceedings, as matters of public record. See Canada v. United States, 950 F.3d 299, 313 n.16 (5th Cir. 2020) (taking judicial notice “of the record in prior related"
+  },
+  {
+   "cite": "12 F.4th 509",
+   "code": "name_differs",
+   "name": "Rutila v. Dep’t of Transportation",
+   "docket": "",
+   "court": "5th Cir.",
+   "reason": "12 F.4th 509 is Rutila v. TRAN, 12 F.4th 509 (5th Cir. 2021). The brief calls it \"Rutila v. Dep’t of Transportation\": only part of that name fits. Check that this is the case you mean.",
+   "around": "v. Tyson Foods, Inc., No. 22-10061, 2022 WL 4990424 (5th Cir. Oct. 3, 2022) (same). 9 See, e.g., Rutila v. Dep’t of Transportation, 12 F.4th 509, 511 n.3 (5th Cir. 2021) (“But, ‘mindful that we are a court of review, not of first v"
+  },
+  {
+   "cite": "549 U.S. 384",
+   "code": "name_differs",
+   "name": "Wallace v. Keto",
+   "docket": "",
+   "court": "",
+   "reason": "549 U.S. 384 is Wallace v. Kato, 549 U.S. 384 (2007). The brief calls it \"Wallace v. Keto\": part of the name is the same and the rest is not. The name may be mistyped, or that of a case decided with it. Check that this is the case you mean.",
+   "around": "ute of limitations begins running when the facts supporting the cause of action are or should be apparent to the plaintiff. See Wallace v. Keto, 549 U.S. 384, 388 (2007); Fogle v. Pierson, 435 F.3d 1252, 1258 (10th Cir. 2006)."
+  },
+  {
+   "cite": "140 F.4th 138",
+   "code": "name_differs",
+   "name": "Extra Energy, Inc. v. Lawson",
+   "docket": "",
+   "court": "4th Cir.",
+   "reason": "140 F.4th 138 is Extra Energy, Incorporated v. DOWCP, 140 F.4th 138 (4th Cir. 2025). The brief calls it \"Extra Energy, Inc. v. Lawson\": only part of that name fits. Check that this is the case you mean.",
+   "around": "reaction to those particles, legal pneumoconiosis does not require evidence of particles in the miner’s lungs.” Extra Energy, Inc. v. Lawson, 140 F.4th 138, 144 (4th Cir. 2025) (cleaned up). Relevant here, the Department of Labor"
+  },
+  {
+   "cite": "140 F.4th 138",
+   "code": "name_differs",
+   "name": "Extra Energy, Inc. v. Lawson",
+   "docket": "",
+   "court": "4th Cir.",
+   "reason": "140 F.4th 138 is Extra Energy, Incorporated v. DOWCP, 140 F.4th 138 (4th Cir. 2025). The brief calls it \"Extra Energy, Inc. v. Lawson\": only part of that name fits. Check that this is the case you mean.",
+   "around": "rd’s order is limited and is governed by the same standard the Board applies when reviewing an ALJ’s decision.” Extra Energy, Inc. v. Lawson, 140 F.4th 138, 146 (4th Cir. 2025) (cleaned up). “That standard is de novo for legal conclusio"
+  },
+  {
+   "cite": "140 F.4th 138",
+   "code": "name_differs",
+   "name": "Extra Energy, Inc. v. Lawson",
+   "docket": "",
+   "court": "4th Cir.",
+   "reason": "140 F.4th 138 is Extra Energy, Incorporated v. DOWCP, 140 F.4th 138 (4th Cir. 2025). The brief calls it \"Extra Energy, Inc. v. Lawson\": only part of that name fits. Check that this is the case you mean.",
+   "around": "In our view, these issues amount to a question of “whether the ALJ erred in resolving [a] battle of the experts.” Extra Energy, Inc. v. Lawson, 140 F.4th 138, 146 (4th Cir. 2025) (cleaned up). As we have explained, our review in such a si"
+  },
+  {
+   "cite": "459 F. Supp. 3d 411",
+   "code": "name_differs",
+   "name": "Whitted v. Easter",
+   "docket": "",
+   "court": "D. Conn.",
+   "reason": "459 F. Supp. 3d 411 is Martinez-Brooks v. Easter, 459 F. Supp. 3d 411 (D. Conn. 2020). The brief calls it \"Whitted v. Easter\": only part of that name fits. Check that this is the case you mean.",
+   "around": "1276, 1286 (11th Cir. 2020). Brady relies heavily on a decision from the United States District Court of Connecticut, which she cites as Whitted v. Easter, 459 F. Supp. 3d 411 (D. Conn. 2020). ECF No. 98. That citation is for a different, if similar case: Martinez"
+  },
+  {
+   "cite": "10 Ohio St.3d 77",
+   "code": "name_differs",
+   "name": "Inc. 8 OHIO FIRST DISTRICT COURT OF APPEALS v. Cleveland",
+   "docket": "",
+   "court": "",
+   "reason": "10 Ohio St. 3d 77 is Seasons Coal Co. v. City of Cleveland, 10 Ohio St. 3d 77 (Ohio 1984). The brief calls it \"Inc. 8 OHIO FIRST DISTRICT COURT OF APPEALS v. Cleveland\": part of the name is the same and the rest is not. The name may be mistyped, or that of a case decided with it. Check that this is the case you mean.",
+   "around": "79, ¶ 21, quoting Seasons Coal Co., Inc. 8 OHIO FIRST DISTRICT COURT OF APPEALS v. Cleveland, 10 Ohio St.3d 77 (1984) (“‘If the evidence is susceptible of more than one construction, the reviewing co"
+  },
+  {
+   "cite": "41 Ohio St.3d 1",
+   "code": "name_differs",
+   "name": "Delman v. Cleveland Hts",
+   "docket": "",
+   "court": "",
+   "reason": "41 Ohio St. 3d 1 is Delman v. City of Cleveland Heights, 41 Ohio St. 3d 1 (Ohio 1989). The brief calls it \"Delman v. Cleveland Hts\": only part of that name fits. Check that this is the case you mean.",
+   "around": "nicating the information.” (Emphasis in original.) Universal Contr. Corp. v. Aug, 2004-Ohio-7133, ¶ 11 (1st Dist.), quoting Delman v. Cleveland Hts., 41 Ohio St.3d 1, 4 (1989). “In negligent- misrepresentation claims, the scope of the special duty and th"
+  },
+  {
+   "cite": "185 DPR 307",
+   "code": "name_differs",
+   "name": "IG Builders v. BBVAPR",
+   "docket": "",
+   "court": "",
+   "reason": "185 P.R. Dec. 307 is IG Builders Corp. v. 577 Headquarters Corp., 185 P.R. Dec. 307 (P.R. 2012). The brief calls it \"IG Builders v. BBVAPR\": only part of that name fits. Check that this is the case you mean.",
+   "around": "e disponer el recurso de manera eficiente. 2 Véase también Medina Nazario v. McNeil Healthcare LLC, 194 DPR 723, 728-729 (2016); IG Builders et al. v. BBVAPR, 185 DPR 307, 337-338 (2012); Pueblo v. Díaz de León, 176 DPR 913, 917 (2009). KLCE202400867"
+  },
+  {
+   "cite": "73 F.3d 1057",
+   "code": "name_differs",
+   "name": "tates v. One Parcel of Real Property, With Buildings, Appurtenances, Improvements, and Contents, Known As: 2121 East 30th Street, Tulsa Okla",
+   "docket": "",
+   "court": "10th Cir.",
+   "reason": "73 F.3d 1057 is United States v. 2121 East 30th Street, 73 F.3d 1057 (10th Cir. 1996). The brief calls it \"tates v. One Parcel of Real Property, With Buildings, Appurtenances, Improvements, and Contents, Known As: 2121 East 30th Street, Tulsa Okla\": only part of that name fits. Check that this is the case you mean.",
+   "around": "United States v. One Parcel of Real Property, With Buildings, Appurtenances, Improvements, and Contents, Known As: 2121 East 30th Street, Tulsa Okla., 73 F.3d 1057, 1059 (10th Cir. 1996)(“One Parcel”)(quoting Thomas v. Arn, 474 U.S. 140, 147 (1985))."
+  },
+  {
+   "cite": "201 A.3d 825",
+   "code": "name_differs",
+   "name": "Commonwealth v. Ransome",
+   "docket": "",
+   "court": "Pa. Super.",
+   "reason": "201 A.3d 825 is Com. v. Ransome, 201 A.3d 825 (Pa. Super. Ct. 2018). The brief calls it \"Commonwealth v. Ransome\": only part of that name fits. Check that this is the case you mean.",
+   "around": "ommonwealth did not establish the length of the gun Ransome possessed, and affirmed the judgment of sentence in all other respects. Commonwealth v. Ransome, 201 A.3d 825 (Pa. Super. 2018) (Table). Ransome filed an unsuccessful petition for allowanc"
+  },
+  {
+   "cite": "951 F.2d 1153",
+   "code": "name_differs",
+   "name": "Martinez v. YIst",
+   "docket": "",
+   "court": "9th Cir.",
+   "reason": "951 F.2d 1153 is Martinez v. Ylst, 951 F.2d 1153 (9th Cir. 1991). The brief calls it \"Martinez v. YIst\": part of the name is the same and the rest is not. The name may be mistyped, or that of a case decided with it. Check that this is the case you mean.",
+   "around": "is advised that 23 || failure to file objections within the specified time may waive the right to appeal the District 24 || Court’s order. Martinez v. YIst, 951 F.2d 1153 (9th Cir. 1991). 25 | Dated: July 26, 2021 □□ / dp"
+  },
+  {
+   "cite": "113 S.Ct. 2786",
+   "code": "name_differs",
+   "name": "Fed. R. Evid. 702. 22 509 U.S. 579",
+   "docket": "",
+   "court": "",
+   "reason": "113 S.Ct. 2786 is a parallel citation of Daubert v. Merrell Dow Pharmaceuticals, Inc., 509 U.S. 579 (1993), not of the case named in the brief (\"Fed. R. Evid. 702. 22 509 U.S. 579\"). Check this citation by hand.",
+   "around": "e and relevant expert testimony is presented to the jury.”26 21 Fed. R. Evid. 702. 22 509 U.S. 579, 113 S.Ct. 2786, 125 L.Ed.2d 469 (1993). 23 526 U.S. 137, 119 S.Ct. 1167, 143 L.Ed.2d 2"
+  },
+  {
+   "cite": "125 L.Ed.2d 469",
+   "code": "name_differs",
+   "name": "",
+   "docket": "",
+   "court": "",
+   "reason": "125 L.Ed.2d 469 is a parallel citation of Daubert v. Merrell Dow Pharmaceuticals, Inc., 509 U.S. 579 (1993), not of the case named in the brief (\"\"). Check this citation by hand.",
+   "around": "xpert testimony is presented to the jury.”26 21 Fed. R. Evid. 702. 22 509 U.S. 579, 113 S.Ct. 2786, 125 L.Ed.2d 469 (1993). 23 526 U.S. 137, 119 S.Ct. 1167, 143 L.Ed.2d 238 (1999)."
+  },
+  {
+   "cite": "124 S.W.3d 154",
+   "code": "name_differs",
+   "name": "PAGE 6 Co. v. Schaefer",
+   "docket": "",
+   "court": "Tex.",
+   "reason": "124 S.W.3d 154 is American Manufacturers Mutual Insurance Co. v. Schaefer, 124 S.W.3d 154 (Tex. 2003). The brief calls it \"PAGE 6 Co. v. Schaefer\": only part of that name fits. Check that this is the case you mean.",
+   "around": "of interpretation. Abdullatif, 561 S.W.3d at 609-10 (citing Am. Mfrs. Mut. Ins. AMENDED OPINION AND ORDER | PAGE 6 Co. v. Schaefer, 124 S.W.3d 154, 162 (Tex. 2003). A court will determine and enforce the parties’ intent as it was expre"
+  },
+  {
+   "cite": "66 AD3d 583",
+   "code": "name_differs",
+   "name": "Ewadi v City of NY",
+   "docket": "",
+   "court": "",
+   "reason": "66 A.D.3d 583 is Nzingha Ewadi v. City of New York, 66 A.D.3d 583 (N.Y. App. Div. 2009). The brief calls it \"Ewadi v City of NY\": only part of that name fits. Check that this is the case you mean.",
+   "around": "or employee of a party, he shall be served with a subpoena.\" A party is \"not obligated to produce a witness who is not under its control\" (Ewadi v City of NY, 66 AD3d 583, 583 [1st Dept 2009]); and it is the plaintiff's burden to show such control (see New GPC"
+  },
+  {
+   "cite": "159 N.E.3d 248",
+   "code": "name_differs",
+   "name": "State v. Grimes, 151 Ohio St.3d 19, 2017-Ohio-2927, 85 N.E.3d 700, overruled on other grounds, Harper, 160 Ohio St.3d 480, 2020-Ohio-2913",
+   "docket": "",
+   "court": "",
+   "reason": "159 N.E.3d 248 is State v. Harper (Slip Opinion), 159 N.E.3d 248 (Ohio 2020). The brief calls it \"State v. Grimes, 151 Ohio St.3d 19, 2017-Ohio-2927, 85 N.E.3d 700, overruled on other grounds, Harper, 160 Ohio St.3d 480, 2020-Ohio-2913\": only part of that name fits. Check that this is the case you mean.",
+   "around": "court’s decision in State v. Grimes, 151 Ohio St.3d 19, 2017-Ohio-2927, 85 N.E.3d 700, overruled on other grounds, Harper, 160 Ohio St.3d 480, 2020-Ohio-2913, 159 N.E.3d 248, the prosecutor believed that the court needed to inform Bates of these aspects of postre"
+  },
+  {
+   "cite": "159 N.E.3d 248",
+   "code": "name_differs",
+   "name": "e v. Jordan, 104 Ohio St.3d 21, 2004-Ohio-6085, 817 N.E.2d 864, ¶ 23, overruled on other grounds, Harper, 160 Ohio St.3d 480, 2020-Ohio-2913",
+   "docket": "",
+   "court": "",
+   "reason": "159 N.E.3d 248 is State v. Harper (Slip Opinion), 159 N.E.3d 248 (Ohio 2020). The brief calls it \"e v. Jordan, 104 Ohio St.3d 21, 2004-Ohio-6085, 817 N.E.2d 864, ¶ 23, overruled on other grounds, Harper, 160 Ohio St.3d 480, 2020-Ohio-2913\": only part of that name fits. Check that this is the case you mean.",
+   "around": "ing hearing.” State v. Jordan, 104 Ohio St.3d 21, 2004-Ohio-6085, 817 N.E.2d 864, ¶ 23, overruled on other grounds, Harper, 160 Ohio St.3d 480, 2020-Ohio-2913, 159 N.E.3d 248. The trial court must advise the offender at the sentencing hearing of the term of superv"
+  },
+  {
+   "cite": "566 F.3d 94",
+   "code": "name_differs",
+   "name": "Est. of Weingeroff v. Pilatus Aircraft Ltd",
+   "docket": "",
+   "court": "3d Cir.",
+   "reason": "566 F.3d 94 is D'Jamoos v. Pilatus Aircraft Ltd., 566 F.3d 94 (3d Cir. 2009). The brief calls it \"Est. of Weingeroff v. Pilatus Aircraft Ltd\": only part of that name fits. Check that this is the case you mean.",
+   "around": "case.” Warner y. Warner, No, 23-3334, 2024 WL 1198112, at *2 n.4 (D.N.J. Mar. 20, 2024) (citing D’Jamoos ex vel. Est. of Weingeroff v. Pilatus Aircraft Ltd., 566 F.3d 94, 102 (3d Cir. 2009)), The exercise of personal jurisdiction over a non-resident defe"
+  },
+  {
+   "cite": "42 F.4th 366",
+   "code": "name_differs",
+   "name": "Fischer v. FedEx Corp",
+   "docket": "",
+   "court": "",
+   "reason": "42 F.4th 366 is Christa Fischer v. Federal Express Corp, 42 F.4th 366 (3d Cir. 2022). The brief calls it \"Fischer v. FedEx Corp\": only part of that name fits. Check that this is the case you mean.",
+   "around": "urisdiction,” meaning the Court must have personal jurisdiction over the defendant with respect to each plaintiff’s individual claim. Fischer v. FedEx Corp., 42 F.4th 366, 380 Gd Cir, 2022), The FLSA does not authorize nationwide service of process, and there"
+  },
+  {
+   "cite": "69 F.4th 924",
+   "code": "name_differs",
+   "name": "Schaerr v. United States Dep't of Just",
+   "docket": "",
+   "court": "D.C. Cir.",
+   "reason": "69 F.4th 924 is Gene Schaerr v. DOJ, 69 F.4th 924 (D.C. Cir. 2023). The brief calls it \"Schaerr v. United States Dep't of Just\": only part of that name fits. Check that this is the case you mean.",
+   "around": "gency withholds records under the FOIA, “[t]he agency bears the burden of demonstrating a FOIA exemption applies.” Schaerr v. United States Dep't of Just., 69 F.4th 924, 929 (D.C. Cir. 2023) (citing § 552(a)(4)(B)). The agency must “provide ‘reasonably spe"
+  },
+  {
+   "cite": "931 F. Supp. 2d 77",
+   "code": "name_differs",
+   "name": "Nat'l Sec. Couns. v. C.LA",
+   "docket": "",
+   "court": "D.D.C.",
+   "reason": "931 F. Supp. 2d 77 is National Security Counselors v. Central Intelligence Agency, 931 F. Supp. 2d 77 (D.D.C. 2013). The brief calls it \"Nat'l Sec. Couns. v. C.LA\": only part of that name fits. Check that this is the case you mean.",
+   "around": "53, 363 (4th Cir. 2009) (“FOIA d[oes] not require [agencies] to perform an entirely new, duplicative search for each request.’’); Nat'l Sec. Couns. v. C.LA., 931 F. Supp. 2d 77, 103 (D.D.C. 2013) (When the same requester “files a duplicative FOIA request for the e"
+  },
+  {
+   "cite": "928 F. 2d 824",
+   "code": "name_differs",
+   "name": "Price 9 v. Alaska",
+   "docket": "",
+   "court": "9th Cir.",
+   "reason": "928 F.2d 824 is Price v. Akaka, 928 F.2d 824 (9th Cir. 1990). The brief calls it \"Price 9 v. Alaska\": part of the name is the same and the rest is not. The name may be mistyped, or that of a case decided with it. Check that this is the case you mean.",
+   "around": "relief sought, rather than the caption of the complaint, in 8 determining if the state was the real party in interest); Price 9 v. Alaska, 928 F. 2d 824, 828 (9th Cir. 1990) (relying on the 10 basis of the claims asserted and the na"
+  },
+  {
+   "cite": "915 F.2d 1171",
+   "code": "name_differs",
+   "name": "Kronholm v. Fed. Deposit Ins. Corp",
+   "docket": "",
+   "court": "8th Cir.",
+   "reason": "915 F.2d 1171 is Roche v. Federal Deposit Insurance, 915 F.2d 1171 (8th Cir. 1990). The brief calls it \"Kronholm v. Fed. Deposit Ins. Corp\": only part of that name fits. Check that this is the case you mean.",
+   "around": "itations omitted). The existence of jurisdiction is a threshold requirement that must be assured in every federal case. Kronholm v. Fed. Deposit Ins. Corp., 915 F.2d 1171, 1174 (8th Cir. 1990); Sanders v. Clemco Indus., 823 F.2d 214, 216 (8th Cir. 1987) (“The"
+  },
+  {
+   "cite": "1 N.C. (Mart.) 5",
+   "code": "name_differs",
+   "name": "Bayard v. Singleton",
+   "docket": "",
+   "court": "",
+   "reason": "1 N.C. 5 is Ward's Case, 1 N.C. 5 (C.C.D.N.C. 1793). The brief calls it \"Bayard v. Singleton\", and a case printed under a title without parties can be cited by its parties. Check that this is the case you mean.",
+   "around": "See id. at 852–53 (“The fundamental right to property is as old as our state.” (citing N.C. Const. of 1776, Declaration of Rights § XII; Bayard v. Singleton, 1 N.C. (Mart.) 5, 9 (1787))). At the same time, laws enacted by our General Assembly grant countie"
+  },
+  {
+   "cite": "294 N.C. 679",
+   "code": "name_differs",
+   "name": "SCHOOLDEV E., LLC v. TOWN OF WAKE FOREST Riggs, J., dissenting of Edenton",
+   "docket": "",
+   "court": "",
+   "reason": "294 N.C. 679 is George v. Town of Edenton, 294 N.C. 679 (N.C. 1978). The brief calls it \"SCHOOLDEV E., LLC v. TOWN OF WAKE FOREST Riggs, J., dissenting of Edenton\": only part of that name fits. Check that this is the case you mean.",
+   "around": "-27- SCHOOLDEV E., LLC V. TOWN OF WAKE FOREST Riggs, J., dissenting of Edenton, 294 N.C. 679, 684 (1978)); see also Long v. Branham, 271 N.C. 264, 268 (1967) (“[C]onstruction in fav"
+  },
+  {
+   "cite": "11 F.4th 604",
+   "code": "name_differs",
+   "name": "Davis v. Buchanan County, Missouri",
+   "docket": "",
+   "court": "8th Cir.",
+   "reason": "11 F.4th 604 is Brenda Davis v. Michelle L. Munger, 11 F.4th 604 (8th Cir. 2021). The brief calls it \"Davis v. Buchanan County, Missouri\": only part of that name fits. Check that this is the case you mean.",
+   "around": "vide medical care for incarcerated persons are state actors acting under color of state law for the purposes of § 1983. Davis v. Buchanan County, Missouri, 11 F.4th 604, 617 (8th Cir. 2021). See also West v. Atkins, 487 U.S. 42, 57, (1988) (because the pro"
+  },
+  {
+   "cite": "951 F.2d 1153",
+   "code": "name_differs",
+   "name": "Martinez v. YIst",
+   "docket": "",
+   "court": "",
+   "reason": "951 F.2d 1153 is Martinez v. Ylst, 951 F.2d 1153 (9th Cir. 1991). The brief calls it \"Martinez v. YIst\": part of the name is the same and the rest is not. The name may be mistyped, or that of a case decided with it. Check that this is the case you mean.",
+   "around": "aintiff is advised that failure to file objections within the specified 4 || time may waive the right to appeal the District Court’s order. Martinez v. YIst, 951 F.2d 1153 5 | (th Cir. 1991). 6 | DATED: January 12, 2021"
+  },
+  {
+   "cite": "177 DPR 345",
+   "code": "name_differs",
+   "name": "S.L.G. Rivera Carrasquillo v. A.A.A",
+   "docket": "",
+   "court": "",
+   "reason": "177 P.R. Dec. 345 is Rivera Figueroa v. Autoridad de Acueductos y Alcantarillados, 177 P.R. Dec. 345 (P.R. 2009). The brief calls it \"S.L.G. Rivera Carrasquillo v. A.A.A\": only part of that name fits. Check that this is the case you mean.",
+   "around": "constituyen un abuso de discreción: 4 Dávila Nieves v. Meléndez Marín, 187 DPR 750, 770 (2013). 5 Id., págs. 770-771; S.L.G. Rivera Carrasquillo v. A.A.A., 177 DPR 345, 356 (2009); Serrano Muñoz v. Auxilio Mutuo, 171 DPR 717, 741 (2007). 6 Colón v. Lotería"
+  },
+  {
+   "cite": "125 DPR 294",
+   "code": "name_differs",
+   "name": "Elba ABM v. UPR",
+   "docket": "",
+   "court": "",
+   "reason": "125 P.R. Dec. 294 is Elba A.B.M. v. Universidad de Puerto Rico, 125 P.R. Dec. 294 (P.R. 1990). The brief calls it \"Elba ABM v. UPR\": only part of that name fits. Check that this is the case you mean.",
+   "around": "nzález Massas, pág. 844. 32 Monllor v. Soc. de Gananciales, 138 DPR 600, 604 (1995). 33 Colón Chévere v. Class Otero, 196 DPR 855, 864 (2016); Elba ABM v. UPR, 125 DPR 294, 309 (1990). 34 Colón Chévere v. Class Otero, supra; Hernández v. Televicentro, 168 DPR 8"
+  },
+  {
+   "cite": "123 DPR 712",
+   "code": "name_differs",
+   "name": "76 Andino Nieves v. AAA",
+   "docket": "",
+   "court": "",
+   "reason": "123 P.R. Dec. 712 is Andino Nieves v. Autoridad de Acueductos, 123 P.R. Dec. 712 (P.R. 1989). The brief calls it \"76 Andino Nieves v. AAA\": only part of that name fits. Check that this is the case you mean.",
+   "around": "deras Tratadas v. Sun. Alliance et al., 185 DPR 880, 935 (2012). 75 Semidey Ramos v. Farmacia Belmonte, 211 DPR 222, 237, (Sentencia). 76 Andino Nieves v. AAA, 123 DPR 712, 716 (1989); Garriga, Jr. v. Tribunal Superior, 88 DPR 245, 252 (1963). Las costas son aq"
+  },
+  {
+   "cite": "123 DPR 712",
+   "code": "name_differs",
+   "name": "80 Andino Nieves v. A.A.A",
+   "docket": "",
+   "court": "",
+   "reason": "123 P.R. Dec. 712 is Andino Nieves v. Autoridad de Acueductos, 123 P.R. Dec. 712 (P.R. 1989). The brief calls it \"80 Andino Nieves v. A.A.A\": only part of that name fits. Check that this is the case you mean.",
+   "around": "257. 78 JTP Development Corp. v. Majestic Realty Corp., 130 DPR 456, 460 (1992). 79 Maderas Tratadas v. Sun Alliance et al., supra. 80 Andino Nieves v. A.A.A., 123 DPR 712, 719 (1989). 81 Maderas Tratadas v. Sun Alliance et al., supra. KLAN202300536 cons. KLAN"
+  },
+  {
+   "cite": "179 DPR 503",
+   "code": "name_differs",
+   "name": "88 Andamios de PR v. Newport Bonding",
+   "docket": "",
+   "court": "",
+   "reason": "179 P.R. Dec. 503 is Andamios de Puerto Rico, Inc. v. JPH Contractors Corp., 179 P.R. Dec. 503 (P.R. 2010). The brief calls it \"88 Andamios de PR v. Newport Bonding\": only part of that name fits. Check that this is the case you mean.",
+   "around": "20, 21, 22 y 26 no encuentran apoyo en la prueba desfilada en el juicio y deben ser enmendadas y algunas eliminadas. 88 Andamios de PR v. Newport Bonding, 179 DPR 503, 520 (2010). 89 Torres Montalvo v. García Padilla, 194 DPR 760, 790 (2016). 90 Meléndez V"
+  },
+  {
+   "cite": "554 F.3d 1219",
+   "code": "name_differs",
+   "name": "Bray v. Astrue",
+   "docket": "",
+   "court": "9th 13 Cir.",
+   "reason": "554 F.3d 1219 is Bray v. Commissioner of Social Security Administration, 554 F.3d 1219 (9th Cir. 2009). The brief calls it \"Bray v. Astrue\": only part of that name fits. Check that this is the case you mean.",
+   "around": "nderstanding of SSA disability programs and their evidentiary requirements are relevant in 12 assessing weight to give to a medical opinion); Bray v. Astrue, 554 F.3d 1219, 1221, 1227 (9th 13 Cir. 2009) (ALJ properly relied “in large part on the DDS physician"
+  },
+  {
+   "cite": "88 F.4th 588",
+   "code": "name_differs",
+   "name": "Smith v. Sch. Bd. of Concordia Par",
+   "docket": "",
+   "court": "5th Cir.",
+   "reason": "88 F.4th 588 is Delta Charter v. Sch Bd Concordia Prsh, 88 F.4th 588 (5th Cir. 2023). The brief calls it \"Smith v. Sch. Bd. of Concordia Par\": only part of that name fits. Check that this is the case you mean.",
+   "around": "ses the district court’s analysis and wholly neglects to explain how it erred, the party forfeits that argument.” (quoting Smith v. Sch. Bd. of Concordia Par., 88 F.4th 588, 594 (5th Cir. 2023) (cleaned up))), cert. denied, 145 S. Ct. 1930 (2025); Milteer v. Nav"
+  },
+  {
+   "cite": "951 F.2d 1153",
+   "code": "name_differs",
+   "name": "Martinez v. Yist",
+   "docket": "",
+   "court": "9th Cir. 13",
+   "reason": "951 F.2d 1153 is Martinez v. Ylst, 951 F.2d 1153 (9th Cir. 1991). The brief calls it \"Martinez v. Yist\": part of the name is the same and the rest is not. The name may be mistyped, or that of a case decided with it. Check that this is the case you mean.",
+   "around": "he specified time may waive the right to appeal the District Court’s order. See 12 | Turner v. Duncan, 158 F.3d 449, 455 (9th Cir. 1998); Martinez v. Yist, 951 F.2d 1153 (9th Cir. 13 1991). 14 15 IT IS SO ORDERED. Dated: _ June 11, 2026"
+  },
+  {
+   "cite": "185 DPR 307",
+   "code": "name_differs",
+   "name": "IG Builders v. BBVAPR",
+   "docket": "",
+   "court": "",
+   "reason": "185 P.R. Dec. 307 is IG Builders Corp. v. 577 Headquarters Corp., 185 P.R. Dec. 307 (P.R. 2012). The brief calls it \"IG Builders v. BBVAPR\": only part of that name fits. Check that this is the case you mean.",
+   "around": "goza Meléndez, supra. 16 Caribbean Orthopedics v. Medshape et al., 207 DPR 994, 1004 (2021). 17 4 LPRA Ap. XXII – B, R. 40; IG Builders et al. v. BBVAPR, 185 DPR 307, 339– 340 (2012). 18 McNeil Healthcare v. Mun. Las Piedras I, supra, pág. 404; 800 Pon"
+  },
+  {
+   "cite": "803 f.3d 610",
+   "code": "name_differs",
+   "name": "Appeals for the Eleventh Circuit’s United States v. Johnson",
+   "docket": "",
+   "court": "11th Cir.",
+   "reason": "803 F.3d 610 is United States v. Johnson, 803 F.3d 610 (11th Cir. 2015). The brief calls it \"Appeals for the Eleventh Circuit’s United States v. Johnson\": part of the name is the same and the rest is not. The name may be mistyped, or that of a case decided with it. Check that this is the case you mean.",
+   "around": "that Laureano-Salgado’s sentence must be vacated in light of the Court of Appeals for the Eleventh Circuit’s United States v. Johnson, 803 f.3d 610 (11th Cir. 2015) and the United States Supreme Court’s decision in Johnson v."
+  }
+ ],
+ "gap_examples": {
+  "none": [
+   {
+    "cite": "60 Cal.App.5th 557",
+    "name": "",
+    "reason": "Page 557 of 60 Cal. App. 5th is inside Schmid v. 11 City and County of San Francisco, 60 Cal. App. 5th 470 (Cal. Ct. App. 2021), which starts at page 470. Without a case name Redline cannot tell wheth",
+    "around": "hat crime alone.”]; People v. Alaybue (2020) 51 Cal.App.5th 207, 223 [“Senate Bill 1437 does not apply to attempted murder.”]; accord People v. Harris (2021) 60 Cal.App.5th 557, 566, review granted Apr. 21, 2021, S267529 [“[R]elief under section 1170.95 is not"
+   },
+   {
+    "cite": "833 SE2d 296",
+    "name": "",
+    "reason": "Page 296 of 833 S.E.2d is inside Thompson v. Thompson, 833 S.E.2d 274 (2019), which starts at page 274. Without a case name Redline cannot tell whether this is a pin cite to that case or a wrong citat",
+    "around": "further obligation or control.” 2 OCGA § 15-11-214 (c); see In the Interest of A. L., 351 Ga. App. 824, 825 n. 4 (833 SE2d 296) (2019) (recognizing that the juvenile court can exercise jurisdiction over a dependency"
+   },
+   {
+    "cite": "68 Cal.App.5th 967",
+    "name": "",
+    "reason": "Page 967 of 68 Cal. App. 5th is inside Medina v. Equilon Enterprises, LLC, 68 Cal. App. 5th 868 (Cal. Ct. App. 2021), which starts at page 868. Without a case name Redline cannot tell whether this is ",
+    "around": " 383–384 [2012 plea to attempted murder]; People v. Flores, supra, 76 Cal.App.5th at p. 978 [2010 plea to second degree murder]; People v. Enyon (2021) 68 Cal.App.5th 967, 971 [2013 plea to first degree murder].) As noted, under the unusual circumstances of th"
+   },
+   {
+    "cite": "320 Cal. Rptr. 3d 843",
+    "name": "Entertainment LLC v. Vigilant Insurance Company, 15 Cal. 5th 1106, 548 P.3d 303",
+    "reason": "Redline has no page map for volume 320 of Cal. Rptr. 3d.",
+    "around": "xington Insurance Company, 34 Wn. App. 2d 108 (2025); Another Planet Entertainment LLC v. Vigilant Insurance Company, 15 Cal. 5th 1106, 548 P.3d 303, 320 Cal. Rptr. 3d 843 (2024); Starr Surplus Lines Insurance Company v. Eighth Judicial District Court in and f"
+   },
+   {
+    "cite": "81 Cal.App.5th 232",
+    "name": "",
+    "reason": "Page 232 of 81 Cal. App. 5th is inside Suites, LLC v. Fireman’s Fund Ins. Co, 81 Cal. App. 5th 96 (Cal. Ct. App. 2022), which starts at page 96. Without a case name Redline cannot tell whether this is",
+    "around": "courts are divided on this issue. (Compare People v. Rojas (2022) 80 Cal.App.5th 542 (Rojas), review granted Oct. 19, 2022, S275835, with People v. Lee (2022) 81 Cal.App.5th 232 (Lee), review granted Oct. 19, 2022, S275449.) In Rojas, a divided panel in the Fi"
+   },
+   {
+    "cite": "15 U.S. 662",
+    "name": "",
+    "reason": "Page 662 is after the last opinion in volume 15 of U.S. (page 426). Order lists, such as certiorari denials are printed there and are not in Redline's data.",
+    "around": "the “short and plaint statement” requirements of Rule 8, 14 its allegations must also include the specificity required by Twombly and Ashcroft v. Iqbal, 556 15 U.S. 662, 679 (2009). 16 To avoid dismissal"
+   },
+   {
+    "cite": "709 S.E.2d 607",
+    "name": "Berberich v. Jack",
+    "reason": "Redline has no page map for volume 709 of S.E.2d.",
+    "around": "e to use due care, i.e., that degree of care which a person of ordinary prudence and reason would exercise under the same circumstances.” Berberich v. Jack, 709 S.E.2d 607, 612 (S.C. 2011) (quoting Hart v. Doe, 198 S.E.2d 526, 529 (S.C. 1973)). It is often re"
+   },
+   {
+    "cite": "693 S.E.2d 53",
+    "name": "Boggs v. Camden-Clark Mem’l Hosp. Corp",
+    "reason": "Redline has no page map for volume 693 of S.E.2d.",
+    "around": "s, courts are to construe it “against the drafter, especially when dealing with exceptions and words of limitation.” Boggs v. Camden-Clark Mem’l Hosp. Corp., 693 S.E.2d 53, 58 (W. Va. 2010) (quotations and citations omitted); First Mercury Ins. Co., Inc. v. Ru"
+   },
+   {
+    "cite": "697 N.E.2d 28",
+    "name": "Page 5 of 9 State",
+    "reason": "Page 28 of 697 N.E.2d is in Weeks v. State, 697 N.E.2d 28 (Ind. 1998). Redline cannot match \"Page 5 of 9 State\" to that case: it may be a short name, a relator or an \"In re\" caption the data does not ",
+    "around": "virtue of being mentally ill.” Weeks v. Court of Appeals of Indiana | Memorandum Decision 19A-CR-2917 | August 12, 2020 Page 5 of 9 State, 697 N.E.2d 28, 30 (Ind. 1998) (quoting Archer v. State, 689 N.E.2d 678, 684 (Ind. 1997). [11]"
+   },
+   {
+    "cite": "350 F.3d 925",
+    "name": "13 Indep. Towers of Washington v. Washington",
+    "reason": "Courts cite a case starting on page 925 of 350 F.3d, but Redline's data has no case starting there, so this citation cannot be checked.",
+    "around": "ction between the supervisor’s wrongful conduct and the constitutional violation.”17 And “there can be no 13 Indep. Towers of Washington v. Washington, 350 F.3d 925, 929 (9th Cir. 2003) (quoting the now familiar maxim, “[j]udges are not like pigs, hunti"
+   },
+   {
+    "cite": "956 NW2d 544",
+    "name": "",
+    "reason": "Page 544 of 956 N.W.2d is inside State v. Hillery, 956 N.W.2d 492 (Iowa 2021), which starts at page 492. Without a case name Redline cannot tell whether this is a pin cite to that case or a wrong cita",
+    "around": "day decision-making and discipline—and they must be willing to cooperate with each other in joint decision-making.” Bofysil v Bofysil, 332 Mich App 232, 249; 956 NW2d 544 (2020) (quotation marks and citation omitted). Under MCL 722.26a(1), when joint custody i"
+   },
+   {
+    "cite": "16 U.S. 753",
+    "name": "",
+    "reason": "Page 753 is after the last opinion in volume 16 of U.S. (page 644). Order lists, such as certiorari denials are printed there and are not in Redline's data.",
+    "around": "46 Trump v. Hawaii, 138 S. Ct. 2392, 2418–19 (2019. See Kleindienst v. Mandel, 408 16 U.S. 753, 762 (1972) (“It is clear that Mandel personally, as an unadmitted and 17"
+   }
+  ],
+  "after_coverage": [
+   {
+    "cite": "2017-Ohio-696",
+    "name": "State v. Winbush",
+    "reason": "Volume 2017 of Ohio is after volume 20 (1851), where Redline's Ohio data ends. Check this citation by hand.",
+    "around": "nding of sufficiency.” (Citations omitted.) State v. McCrary, 10th Dist. Franklin No. 10AP-881, 2011-Ohio- 3161, ¶ 11. Accord State v. Winbush, 2017-Ohio-696, 85 N.E.3d 501, ¶ 58 (2d Dist.). Consequently, “a determination that a conviction"
+   },
+   {
+    "cite": "384 N.C. 635",
+    "name": "Sprouse v. Mary B. Turner Trucking Co",
+    "reason": "Volume 384 of N.C. is after volume 369 (2017), where Redline's N.C. data ends. Check this citation by hand.",
+    "around": "ve claims for workers’ compensation benefits, employees must prove that the workplace accident caused their injuries. Sprouse v. Mary B. Turner Trucking Co., 384 N.C. 635, 643 (2023). We imposed this causal requirement because the Workers’ Compensation"
+   },
+   {
+    "cite": "249 Ariz. 256",
+    "name": "State v. Robertson",
+    "reason": "Volume 249 of Ariz. is after volume 242 (2017), where Redline's Ariz. data ends. Check this citation by hand.",
+    "around": ", but failed to offer those records at trial, thereby waiving any objection. See State v. Dixon, 226 Ariz. 545, 554, ¶ 44 (2011); accord State v. Robertson, 249 Ariz. 256, 260, ¶ 15 (2020) (“The invited error doctrine prevents a party from injecting error into"
+   },
+   {
+    "cite": "204 DPR 581",
+    "name": "Capó Cruz v. Junta de Planificación",
+    "reason": "Volume 204 of P.R. Dec. is after volume 198 (2017), where Redline's P.R. Dec. data ends. Check this citation by hand.",
+    "around": "023); OEG v. Martínez Giraud, 210 DPR 79, 88-89 (2022); Moreno Lorenzo y otros v. Depto. Fam., 207 DPR 833, 839 (2021); Capó Cruz v. Junta de Planificación, 204 DPR 581, 591 (2020); Municipio de San Juan v. CRIM, 178 DPR 163, 175 (2010). Esta presunción de"
+   },
+   {
+    "cite": "185 Conn. App. 425",
+    "name": "Martinez v. Premier Maintenance, Inc",
+    "reason": "Volume 185 of Conn. App. is after volume 149 (2014), where Redline's Conn. App. data ends. Check this citation by hand.",
+    "around": "judg- ment is inappropriate.’’ (Citations omitted; internal quo- tation marks omitted.) Martinez v. Premier Mainte- nance, Inc., 185 Conn. App. 425, 434–35, 197 A.3d 919 (2018). We next set forth the relevant princ"
+   },
+   {
+    "cite": "382 Wis. 2d 496",
+    "name": "Tetra Tech",
+    "reason": "Volume 382 of Wis. 2d is after volume 378 (2017), where Redline's Wis. 2d data ends. Check this citation by hand.",
+    "around": "ill give ‘due weight’ to the experience, technical competence, and specialized knowledge of an administrative agency as we consider its arguments.” Tetra Tech, 382 Wis. 2d 496, ¶108; WIS. STAT. § 227.57(10). ¶10 When reviewing statutory language, this co"
+   },
+   {
+    "cite": "71 Va. App. 792",
+    "name": "Otey v. Commonwealth",
+    "reason": "Volume 71 of Va. App. is after volume 67 (2017), where Redline's Va. App. data ends. Check this citation by hand.",
+    "around": "s v. Commonwealth, 54 Va. (13 Gratt.) 803, 806 (1856)). “A violation of the owner’s possessory right constitutes a trespassory taking.” Otey v. Commonwealth, 71 Va. App. 792, 799 (2020) (quoting Overstreet v. Commonwealth, 17 Va. App. 234, 236 (1993)). “"
+   },
+   {
+    "cite": "2011 Ohio 5204",
+    "name": "State v. Lester, 130 Ohio St.3d 303",
+    "reason": "Volume 2011 of Ohio is after volume 20 (1851), where Redline's Ohio data ends. Check this citation by hand.",
+    "around": " conviction, the judgment entry of conviction offered must contain the four elements described in Crim.R. 32(C) and in State v. Lester, 130 Ohio St.3d 303, 2011 Ohio 5204, 958 N.E.2d 142, paragraph one of the syllabus. A finding of guilt is not enough.” Gwen a"
+   },
+   {
+    "cite": "220 Cal. App.  16",
+    "name": "Khourie, Crew & Jaeger v. Sabek, Inc",
+    "reason": "Volume 220 of Cal. App. is after volume 140 (1983), where Redline's Cal. App. data ends. Check this citation by hand.",
+    "around": "4 15 Cal. Civ. Proc. Code § 415.20(a); see also Khourie, Crew & Jaeger v. Sabek, Inc., 220 Cal. App. 16 3d 1009, 1013 (1990). 17 Although"
+   },
+   {
+    "cite": "2010-NMCA-046",
+    "name": "Rivera v. Am. Gen. Fin. Servs., Inc",
+    "reason": "Volume 2010 of NMCA is after volume 10 (2016), where Redline's NMCA data ends. Check this citation by hand.",
+    "around": "ntent to grant to a class of entities, to which the non-signatory belonged, rights under the arbitration provisions. See Rivera v. Am. Gen. Fin. Servs., Inc., 2010-NMCA-046, ¶¶ 20-22, 242 P.3d 351, reversed on other grounds by 2011-NMSC-033, 259 P.3d 803. What"
+   },
+   {
+    "cite": "303 Va. 176",
+    "name": "Commonwealth v. Garrick",
+    "reason": "Volume 303 of Va. is after volume 267 (2004), where Redline's Va. data ends. Check this citation by hand.",
+    "around": ". On appeal, this Court “may neither find facts nor draw inferences that favor the losing party that the factfinder did not.” Commonwealth v. Garrick, 303 Va. 176, 182 (2024). The question of “[w]hat the elements of the offense are” is one of statutor"
+   },
+   {
+    "cite": "486 Mass. 510",
+    "name": "Commonwealth v. Feliz",
+    "reason": "Volume 486 of Mass. is after volume 477 (2017), where Redline's Mass. data ends. Check this citation by hand.",
+    "around": "verstated -- the phone was seized to preserve evidence important to prosecuting the defendant for sexual crimes against children. See Commonwealth v. Feliz, 486 Mass. 510, 517 (2020) (\"sexual exploitation and abuse of children constitutes a government objectiv"
+   }
+  ],
+  "outside_coverage": [
+   {
+    "cite": "2021 WL 2255901",
+    "name": "Oyekwe v. Rsch. Now Grp., Inc",
+    "reason": "WL is outside Redline's data, so this citation cannot be checked. Redline holds 390 federal and state reporters, 1658–2026 (listed at /api/coverage).",
+    "around": "matter, I can issue an Opinion and Order as opposed to a Memorandum and Recommendation. See Oyekwe v. Rsch. Now Grp., Inc., No. 3:19-CV-1085-S, 2021 WL 2255901, at *1 (N.D. Tex. June 3, 2021) (“[O]bjections to a bill of costs . . . under Rule"
+   },
+   {
+    "cite": "2024 WL 3272832",
+    "name": "Ahmad v. U.S. Citizenship & Immigration Servs",
+    "reason": "WL is outside Redline's data, so this citation cannot be checked. Redline holds 390 federal and state reporters, 1658–2026 (listed at /api/coverage).",
+    "around": " Moreover, the consequences of the agency’s delay must be quite severe as “painful consequences of [] delay are inherent in our immigration system.” Ahmad, 2024 WL 3272832, at *7 (quoting Azam v. Bitter, Civ. No. 23-4137, 2024 WL 912516, at *10 (D.N.J. Mar. 4,"
+   },
+   {
+    "cite": "2010-NMSC-042",
+    "name": "Branch",
+    "reason": "NMSC is outside Redline's data, so this citation cannot be checked. Redline holds 390 federal and state reporters, 1658–2026 (listed at /api/coverage).",
+    "around": "t be deemed to be fatal.” State v. Myers, 2009-NMSC-016, ¶ 43, 146 N.M. 128, 207 P.3d 1105 (internal quotation marks and citation omitted); see also Branch, 2010-NMSC-042, ¶¶ 18-22 (concluding that where the initial and amended charges arose from the same unde"
+   },
+   {
+    "cite": "2010 WL 4340401",
+    "name": "Mesumbe v. Howard Univ",
+    "reason": "WL is outside Redline's data, so this citation cannot be checked. Redline holds 390 federal and state reporters, 1658–2026 (listed at /api/coverage).",
+    "around": " that the defendant discriminated against the plaintiff “because of his race, national origin, or ethnic background.” Mesumbe v. Howard Univ., No. 10-7067, 2010 WL 4340401, at *1 (D.C. Cir. Oct. 19, 2010). As Amtrak observes, the complaint contains no allegati"
+   },
+   {
+    "cite": "2024 WL 5158473",
+    "name": "Finneman v. United States Dep’t of Ag",
+    "reason": "WL is outside Redline's data, so this citation cannot be checked. Redline holds 390 federal and state reporters, 1658–2026 (listed at /api/coverage).",
+    "around": "248 (1986) (citation modified). A court views the evidence and reasonable inferences therefrom in the light most favorable to the nonmoving party. Finneman, 2024 WL 5158473, at *5; Foster, 529 F. Supp. 3d at 997."
+   },
+   {
+    "cite": "1991 WL 544257",
+    "name": "Turnbull v. Missouri Pac. R. Co",
+    "reason": "WL is outside Redline's data, so this citation cannot be checked. Redline holds 390 federal and state reporters, 1658–2026 (listed at /api/coverage).",
+    "around": "rfunctorily, or in bad faith breached the duty of fair representation; and (3) that the jury’s verdict and damages were 6 Turnbull v. Missouri Pac. R. Co., 1991 WL 544257 at *1 (W.D. Okla. Dec. 10, 1991) (citing McHargue v. Stokes Div. of Pennwalt Corp., 912"
+   },
+   {
+    "cite": "41 CIT __",
+    "name": "Inc. v. United States",
+    "reason": "CIT is outside Redline's data, so this citation cannot be checked. Redline holds 390 federal and state reporters, 1658–2026 (listed at /api/coverage).",
+    "around": "ute irreparable harm, the losses generally must be more severe than shown here and be “imminent and unavoidable.” Harmoni Int’l Spice, Inc. v. United States, 41 CIT __, __, 211 F. Supp. 3d 1298, 1308–09 (2017) (“Harmoni”). Plaintiff’s largely unsubstantiat"
+   },
+   {
+    "cite": "1957-NMSC-071",
+    "name": "See Greenwood",
+    "reason": "NMSC is outside Redline's data, so this citation cannot be checked. Redline holds 390 federal and state reporters, 1658–2026 (listed at /api/coverage).",
+    "around": " the right [to a jury trial] existed either at common law or by statute at the time” the New Mexico Constitution was adopted and took effect. See Greenwood, 1957-NMSC-071, ¶ 15. We have explained that to determine whether the cause of action at issue lies with"
+   },
+   {
+    "cite": "2020 WL 1891854",
+    "name": "Saillant v. Hoover",
+    "reason": "WL is outside Redline's data, so this citation cannot be checked. Redline holds 390 federal and state reporters, 1658–2026 (listed at /api/coverage).",
+    "around": "on alleged “constitutionally deficient conditions of confinement that threaten his life and health” in light of the COVID-19 pandemic); Saillant v. Hoover, 2020 WL 1891854, *3 (M.D.Pa. April 16, 2020) (the court agreed with the conclusions of the courts in Ver"
+   },
+   {
+    "cite": "2024 WL 3034878",
+    "name": "Mountain View Health & Rehab. Ctr., Inc. v. Keele",
+    "reason": "WL is outside Redline's data, so this citation cannot be checked. Redline holds 390 federal and state reporters, 1658–2026 (listed at /api/coverage).",
+    "around": "cument, the party is barred from disputing the document’s authenticity. See id. at *4; Mountain View Health & Rehab. Ctr., Inc. v. Keele, No. 08-23-00033-CV, 2024 WL 3034878, at *4 (Tex. App.—El Paso June 17, 2024, pet. denied) (mem. op.). We agree with"
+   },
+   {
+    "cite": "2025 WL 2411010",
+    "name": "",
+    "reason": "WL is outside Redline's data, so this citation cannot be checked. Redline holds 390 federal and state reporters, 1658–2026 (listed at /api/coverage).",
+    "around": "zate v. Andrews, No. 1:25-CV- 00942-KES-SKO (HC), 2025 WL 2230521, at *7 (E.D. Cal. Aug. 4, 2025), 3 converted to preliminary injunction sub nom, 2025 WL 2411010, at *1 (E.D. Cal. Aug. 20, 2025), the court ordered immediate release of in immig"
+   },
+   {
+    "cite": "2026 WL 1214932",
+    "name": "Mulanena",
+    "reason": "WL is outside Redline's data, so this citation cannot be checked. Redline holds 390 federal and state reporters, 1658–2026 (listed at /api/coverage).",
+    "around": "at basis alone. However, this Court in Mulanena considered multiple historical harms as analogical to the concept of false or misleading email. Mulanena, 2026 WL 1214932, at *4. The Court found each of those arguments unavailing. Id."
+   }
+  ],
+  "unpublished": [
+   {
+    "cite": "175 Ill. 2d 541",
+    "name": "People v. Johnson",
+    "reason": "The brief says this decision was unpublished or is only listed in a table. Redline's data does not hold those, so this citation cannot be checked.",
+    "around": "-96- 0050 (1997) (unpublished order under Illinois Supreme Court Rule 23)), and the supreme court denied his petition for leave to appeal (People v. Johnson, 175 Ill. 2d 541 (1997) (table)). ¶ 21 On August 17, 1999, defendant filed his initial pro se postconvi"
+   },
+   {
+    "cite": "185 N.E.3d 966",
+    "name": "People v. Banks, 38 N.Y.3d 948",
+    "reason": "The brief says this decision was unpublished or is only listed in a table. Redline's data does not hold those, so this citation cannot be checked.",
+    "around": ".Y. Slip Op. 75430(U) (3d Dep’t 2021); (SR: 999). On March 31, 2022, the New York Court of Appeals denied leave to appeal. People v. Banks, 38 N.Y.3d 948, 185 N.E.3d 966 (Table) (2022); (SR: 1006). On June 10, 2022, Petitioner filed"
+   },
+   {
+    "cite": "272 A.3d 485",
+    "name": "Frempong v. Phillips",
+    "reason": "The brief says this decision was unpublished or is only listed in a table. Redline's data does not hold those, so this citation cannot be checked.",
+    "around": " have recognized only that the rule confers authority upon a trial court to enter nonsuit in the exercise of its discretion. See, e.g., Frempong v. Phillips, 272 A.3d 485 at *3 (Pa. Super. filed January 19, 2022) (non-precedential decision cited for its observ"
+   },
+   {
+    "cite": "38 N.Y.3d 948",
+    "name": "People v. Banks",
+    "reason": "The brief says this decision was unpublished or is only listed in a table. Redline's data does not hold those, so this citation cannot be checked.",
+    "around": "5755508, 2021 N.Y. Slip Op. 75430(U) (3d Dep’t 2021); (SR: 999). On March 31, 2022, the New York Court of Appeals denied leave to appeal. People v. Banks, 38 N.Y.3d 948, 185 N.E.3d 966 (Table) (2022); (SR: 1006). On June 10, 2022, Pe"
+   },
+   {
+    "cite": "968 F.2d 1220",
+    "name": "Cirafici v. City of Ithaca",
+    "reason": "The brief says this decision was unpublished or is only listed in a table. Redline's data does not hold those, so this citation cannot be checked.",
+    "around": "statute of limitations defect through a transfer of venue” because it “would reward plaintiffs for their lack of diligence”); Cirafici v. City of Ithaca, 968 F.2d 1220 (unpublished table decision), 1992 WL 149862, at *2 (9th Cir. 1992) (holding transfer"
+   },
+   {
+    "cite": "127 F.3d 1100",
+    "name": "United States v. Neal",
+    "reason": "The brief says this decision was unpublished or is only listed in a table. Redline's data does not hold those, so this citation cannot be checked.",
+    "around": "980) (“[I]f such a witness either admits or denies the [conduct], we do not think that the documents relating to it are admissible.”); United States v. Neal, 127 F.3d 1100 (4th Cir. 1997) (Table) (“Under Rule 608(b)…[w]hether [the witness] admitted or denied ["
+   },
+   {
+    "cite": "91 F.3d 134",
+    "name": "Tompkins & McMaster v. United States",
+    "reason": "The brief says this decision was unpublished or is only listed in a table. Redline's data does not hold those, so this citation cannot be checked.",
+    "around": "vy to a third party, who was the taxpayer’s nominee or alter ego); cf. Tompkins & McMaster v. United States, Civil Action No. 95-1882, 1996 WL 389483, at *2, 91 F.3d 134 (Table) (4th Cir. July 12, 1996) (“A wrongful levy action is the exclusive remedy availa"
+   },
+   {
+    "cite": "54 P.3d 1266",
+    "name": "Graff v. Allstate Insurance Co, 113 Wn. App. 799",
+    "reason": "The brief says this decision was unpublished or is only listed in a table. Redline's data does not hold those, so this citation cannot be checked.",
+    "around": "Tulalip Tribes of Washington v. Lexington Insurance Co., 34 Wn. App. 2d 108, 566 P.3d 149 (2025) Graff v. Allstate Insurance Co, 113 Wn. App. 799, 54 P.3d 1266 (2002) Quest Diagnostics Inc. v. AIG Specialty Insurance Co., No. 85285-0-I, 2024"
+   },
+   {
+    "cite": "946 F.2d 894",
+    "name": "Davis v. Young",
+    "reason": "The brief says this decision was unpublished or is only listed in a table. Redline's data does not hold those, so this citation cannot be checked.",
+    "around": "at standard. Thus, there can be little doubt but that § 29-26-115(b) . . . applies in this federal” action applying Tennessee law.). See also Davis v. Young, 946 F.2d 894, at *3 (6th Cir. 1991) (Table) (discussing § 29-26-115(b)’s waiver provision, “The statut"
+   },
+   {
+    "cite": "241 A.3d 372",
+    "name": "Valle v. Margle",
+    "reason": "The brief says this decision was unpublished or is only listed in a table. Redline's data does not hold those, so this citation cannot be checked.",
+    "around": "on cited for its observation that “Rule 218(a) permits a court to enter a judgment of non pros on its own motion . . . .”) (emphasis added); Valle v. Margle, 241 A.3d 372, at *3 (Pa. Super. filed Oct. 7, 2020) (non-precedential decision cited for its acknowled"
+   },
+   {
+    "cite": "238 F.3d 421",
+    "name": "Jones v. Kimberly-Clark Corp",
+    "reason": "The brief says this decision was unpublished or is only listed in a table. Redline's data does not hold those, so this citation cannot be checked.",
+    "around": "ty of the district court . . . to search the entire record to determine whether there is a genuine issue of material fact.” Jones v. Kimberly-Clark Corp., 238 F.3d 421 (Table) (6th Cir. 2000) (citing Guarino v. Brookfield Township Trustees, 980 F.2d 399, 4"
+   },
+   {
+    "cite": "223 A.3d 1283",
+    "name": "Com. v. O’Connell",
+    "reason": "The brief says this decision was unpublished or is only listed in a table. Redline's data does not hold those, so this citation cannot be checked.",
+    "around": "tioner timely sought leave to appeal from the Pennsylvania Supreme Court, which was denied on February 3, 2020.3 ECF No. 11-1 at 938. See Com. v. O’Connell, 223 A.3d 1283 Pa. 2020) (Table). See also Docket, O’Connell, No. 289 WAL 2019 (availabl"
+   }
+  ],
+  "unproven_series": [
+   {
+    "cite": "672 NW2d 351",
+    "name": "",
+    "reason": "Redline verifies N.W.2d citations and their good-law status, but does not yet call N.W.2d citations fabricated: that waits until a false-alarm test on real N.W.2d citations shows none. Check this cita",
+    "around": "lished opinion may serve as “a guide because of the limited caselaw on the subject matter.” Peterson Novelties, Inc v City of Berkley, 259 Mich App 1, 20 n 16; 672 NW2d 351 (2003). -19- the disallowance of the ta"
+   },
+   {
+    "cite": "292 P.3d 1276",
+    "name": "Ralston v. Yim, 129 Hawaiʻi 46, 57",
+    "reason": "Redline verifies P.3d citations and their good-law status, but does not yet call P.3d citations fabricated: that waits until a false-alarm test on real P.3d citations shows none. Check this citation b",
+    "around": "(2) demonstrating that the non-movant will be unable to carry his or her burden of proof at trial. Ralston v. Yim, 129 Hawaiʻi 46, 57, 292 P.3d 1276, 1287 (2013). Noguchi attempted to demonstrate that the causation element o"
+   },
+   {
+    "cite": "66 A.2d 101",
+    "name": "",
+    "reason": "Redline verifies A.2d citations and their good-law status, but does not yet call A.2d citations fabricated: that waits until a false-alarm test on real A.2d citations shows none. Check this citation b",
+    "around": "doctrine has been recognized and applied in Rhode Island with delivery of other instruments: namely, deeds, bailments, and gifts. , , 66 A.2d 101 (R.I. 1949); , 43 A. 537 (R.I. 1898); , 2015 WL 4282297,"
+   },
+   {
+    "cite": "344 P3d 109",
+    "name": "State v. Mercer, 269 Or App 135, 137",
+    "reason": "Redline verifies P.3d citations and their good-law status, but does not yet call P.3d citations fabricated: that waits until a false-alarm test on real P.3d citations shows none. Check this citation b",
+    "around": "he trial court upheld the secretary’s determination, and plaintiffs appealed, ORS 246.910(3). Reviewing for legal error, State v. Mercer, 269 Or App 135, 137, 344 P3d 109, rev den, 357 Or 299 (2015), we conclude that none of the measures violates the single- s"
+   },
+   {
+    "cite": "212 N.J. 618",
+    "name": "State v. Nash",
+    "reason": "Redline verifies N.J. citations and their good-law status, but does not yet call N.J. citations fabricated: that waits until a false-alarm test on real N.J. citations shows none. Check this citation b",
+    "around": "efendant's failure to prove both prongs of the Strickland standard by a preponderance of the evidence required the denial of his PCR petition. State v. Nash, 212 N.J. 618, 542 (2013). B. Finally, defendant contend"
+   },
+   {
+    "cite": "26 NY3d 1009",
+    "name": "",
+    "reason": "Redline verifies N.Y.3d citations and their good-law status, but does not yet call N.Y.3d citations fabricated: that waits until a false-alarm test on real N.Y.3d citations shows none. Check this cita",
+    "around": "f these issues now raised and chose to credit the identification of defendant as the shooter\" (People v Lanier, 130 AD3d 1310, 1311 [3d Dept 2015], lv denied 26 NY3d 1009 [2015]; see People v Cross, 174 AD3d 1311, 1314-1315 [4th Dept 2019], lv denied 34 NY3d 9"
+   },
+   {
+    "cite": "760 NW2d 882",
+    "name": "",
+    "reason": "Redline verifies N.W.2d citations and their good-law status, but does not yet call N.W.2d citations fabricated: that waits until a false-alarm test on real N.W.2d citations shows none. Check this cita",
+    "around": "a factual basis of support. Therefore, Purdle has not shown that his lawyer was ineffective for failing to object. See People v Petri, 279 Mich App 407, 413; 760 NW2d 882 (2008) (stating that a party may not leave it to this Court to search for the factual bas"
+   },
+   {
+    "cite": "153 N.W.2d 855",
+    "name": "State v. Holiday, 182 Neb. 229",
+    "reason": "Redline verifies N.W.2d citations and their good-law status, but does not yet call N.W.2d citations fabricated: that waits until a false-alarm test on real N.W.2d citations shows none. Check this cita",
+    "around": "tate v. Hernandez, supra note 4. See, State v. Windels, supra note 3; State v. White, 193 Neb. 93, 225 N.W.2d 426 (1975); State v. Holiday, 182 Neb. 229, 153 N.W.2d 855 (1967), modified 182 Neb. 410, 155 N.W.2d 378. 50 State v. Windels, supra note 3, 244"
+   },
+   {
+    "cite": "200 Cal.  27",
+    "name": "Baltazar v. Forever 21, Inc., 62 Cal. 4th 1237, 1243",
+    "reason": "Redline verifies Cal. citations and their good-law status, but does not yet call Cal. citations fabricated: that waits until a false-alarm test on real Cal. citations shows none. Check this citation b",
+    "around": "sion or surprise due to unequal bargaining power, the latter on overly 26 harsh or one-sided results.’” Baltazar v. Forever 21, Inc., 62 Cal. 4th 1237, 1243, 200 Cal. 27 Rptr. 3d 7, 12, 367 P.3d 6, 11 (2016) (quoting Sonic-Calabasas A, Inc. v. Moreno, 57 28"
+   },
+   {
+    "cite": "453 N.E.2d 648",
+    "name": "Svoboda v. City of Brunswick, 6 Ohio St.3d 348, 352",
+    "reason": "Redline verifies N.E.2d citations and their good-law status, but does not yet call N.E.2d citations fabricated: that waits until a false-alarm test on real N.E.2d citations shows none. Check this cita",
+    "around": "ot applicable when the trial court fails to give Civ. R. 41(B)(1) notice prior to dismissal. (See, also, Svoboda v. City of Brunswick, 6 Ohio St.3d 348, 352, 453 N.E.2d 648 (1983), where the dissenting justices noted the majority’s discussion of the underlying"
+   },
+   {
+    "cite": "541 N.W.2d 45",
+    "name": "Whitten v. Malcolm",
+    "reason": "Redline verifies N.W.2d citations and their good-law status, but does not yet call N.W.2d citations fabricated: that waits until a false-alarm test on real N.W.2d citations shows none. Check this cita",
+    "around": "al’s ability to compete, unless narrowly tailored and no more restrictive than reasonably necessary to protect the employer’s interests. Whitten v. Malcolm, 541 N.W.2d 45 (Neb. 1995); DCS Sanitation Mgmt., Inc., 435 F.3d at 897. When determining whether"
+   },
+   {
+    "cite": "561 A.2d 432",
+    "name": "Ferryman v. City of Groton",
+    "reason": "Redline verifies A.2d citations and their good-law status, but does not yet call A.2d citations fabricated: that waits until a false-alarm test on real A.2d citations shows none. Check this citation b",
+    "around": ", 893 N.E.2d 583, 590 (Ill. 2008) (“In general, the right to indemnity may be based upon an express contract or implied in law.”); Ferryman v. City of Groton, 561 A.2d 432, 11 and that plain language controls the contrac"
+   }
+  ],
+  "name_differs": [
+   {
+    "cite": "951 F.2d 1153",
+    "name": "Martinez v. YIst",
+    "reason": "951 F.2d 1153 is Martinez v. Ylst, 951 F.2d 1153 (9th Cir. 1991). The brief calls it \"Martinez v. YIst\": part of the name is the same and the rest is not. The name may be mistyped, or that of a case d",
+    "around": "ntiff is advised that failure to file objections within the specified 11 || time may waive the right to appeal the District Court’s order. Martinez v. YIst, 951 F.2d 1153 12 | (9th Cir. 1991). 13 IT IS SO ORDERED. 14 | DATED: March 31, 2025 15"
+   },
+   {
+    "cite": "167 DPR 684",
+    "name": "Asamblea Legislativa. Vélez v. A.R.Pe",
+    "reason": "167 P.R. Dec. 684 is Vélez Rodríguez v. Administración de Reglamentos y Permisos, 167 P.R. Dec. 684 (P.R. 2006). The brief calls it \"Asamblea Legislativa. Vélez v. A.R.Pe\": only part of that name fits",
+    "around": "cuentan con una vasta experiencia y conocimiento especializado sobre los asuntos que le han sido encomendados por la Asamblea Legislativa. Vélez v. A.R.Pe., 167 DPR 684, 693 (2006). Subyace en esta actitud deferente el reconocimiento de la pericia y la expe"
+   },
+   {
+    "cite": "951 F.2d 1153",
+    "name": "Martinez v. Yist",
+    "reason": "951 F.2d 1153 is Martinez v. Ylst, 951 F.2d 1153 (9th Cir. 1991). The brief calls it \"Martinez v. Yist\": part of the name is the same and the rest is not. The name may be mistyped, or that of a case d",
+    "around": "e advised that failure to 11 | file objections within the specified time may waive the right to appeal the District Court’s order. 12 | Martinez v. Yist, 951 F.2d 1153 (9th Cir. 1991). 13 | DATED: July 15, 2026 14 15"
+   },
+   {
+    "cite": "348 Pa.Super. 285",
+    "name": "Pargas of Wilkes–Barre, Inc. v. Caladie",
+    "reason": "348 Pa. Super. 285 is Wilkes-Barre Iron & Wire Works, Inc. v. Pargas of Wilkes-Barre, Inc., 348 Pa. Super. 285 (Pa. Super. Ct. 1985). The brief calls it \"Pargas of Wilkes–Barre, Inc. v. Caladie\": only",
+    "around": "erdict may have been based on improperly admitted evidence. Wilkes– Barre Iron & Wire Works, Inc. v. Pargas of Wilkes–Barre, Inc. v. Caladie, 348 Pa.Super. 285, 294, 502 A.2d 210, 215 (1985) (citations omitted). Coughlin v. Massaquoi, 138 A.3"
+   },
+   {
+    "cite": "951 F.2d 1153",
+    "name": "Martinez v. YIst",
+    "reason": "951 F.2d 1153 is Martinez v. Ylst, 951 F.2d 1153 (9th Cir. 1991). The brief calls it \"Martinez v. YIst\": part of the name is the same and the rest is not. The name may be mistyped, or that of a case d",
+    "around": "aintiff is advised that failure to file objections within the specified 8 | time may waive the right to appeal the District Court’s order. Martinez v. YIst, 951 F.2d 1153 9 | (th Cir. 1991). 10 IT IS SO ORDERED. 11 | DATED: May 4, 2026 12"
+   },
+   {
+    "cite": "326 A.3d 107",
+    "name": "T.E.A. v. Adams",
+    "reason": "326 A.3d 107 is Adams, J. v. Adams, Jr., R., 326 A.3d 107 (Pa. Super. Ct. 2024). The brief calls it \"T.E.A. v. Adams\": only part of that name fits. Check that this is the case you mean.",
+    "around": "ranted here. Pennsylvania courts “possess an inherent power to enforce their orders by way of the power of contempt.” Adams o/b/o T.E.A. v. Adams, 326 A.3d 107, 112 (Pa. Super. 2024) (quoting Com., Dep’t of Env’t Prot. v. Cromwell Twp., Huntingdon"
+   },
+   {
+    "cite": "487 U.S.          22",
+    "name": "Stewart Org., Inc. v. Ricoh Corp",
+    "reason": "487 U.S. 22 is Stewart Organization, Inc. v. Ricoh Corp., 487 U.S. 22 (1988). The brief calls it \"Stewart Org., Inc. v. Ricoh Corp\": only part of that name fits. Check that this is the case you mean.",
+    "around": "selection clause be ‘given controlling weight in all but the most exceptional cases.’” Id. at 59-60 (quoting Stewart Org., Inc. v. Ricoh Corp., 487 U.S. 22, 33 (1988) (Kennedy, J., concurring)). “As a general mat"
+   },
+   {
+    "cite": "975 F.3d 300",
+    "name": "Ctr. for Investigative Reporting v. Se. Pa. Transp. Auth",
+    "reason": "975 F.3d 300 is Center for Investigative Repor v. SEPTA, 975 F.3d 300 (3d Cir. 2020). The brief calls it \"Ctr. for Investigative Reporting v. Se. Pa. Transp. Auth\": only part of that name fits. Check ",
+    "around": "by a permanent injunction.” eBay Inc. v. MercExchange, L.L.C., 547 U.S. 388, 391 (2006); see also Ctr. for Investigative Reporting v. Se. Pa. Transp. Auth., 975 F.3d 300, 317 (3d Cir. 2020). First, DGU has suffered irreparable harm due to the finding"
+   },
+   {
+    "cite": "581 F.3d 299",
+    "name": "Blakley v. Comm’r. of Soc. Sec",
+    "reason": "581 F.3d 297 is Desmet v. Commissioner of Internal Revenue, 581 F.3d 297 (6th Cir. 2009). It covers page 299. The brief calls it \"Blakley v. Comm’r. of Soc. Sec\": only part of that name fits. Check th",
+    "around": "efers to that finding even if there is substantial evidence in the record that would have supported an opposite conclusion.” Blakley v. Comm’r. of Soc. Sec., 581 F.3d 299, 406 (6th Cir. 2009)(citing Key v. Callahan, 109 F.3d 270, 273 (6th Cir. 1997)). Howeve"
+   },
+   {
+    "cite": "981 F.3d 319",
+    "name": "Estate of Joseph v. Bartlett",
+    "reason": "981 F.3d 319 is Katie Joseph v. John Doe, 981 F.3d 319 (5th Cir. 2020). The brief calls it \"Estate of Joseph v. Bartlett\": only part of that name fits. Check that this is the case you mean.",
+    "around": "s a plaintiff to show that the bystander officer had a clearly established constitutional duty to intervene. Joseph on behalf of Estate of Joseph v. Bartlett, 981 F.3d 319, 345 (5th Cir. 2020)). In Joseph, the cour"
+   },
+   {
+    "cite": "185 DPR 307",
+    "name": "IG Builders v. BBVAPR",
+    "reason": "185 P.R. Dec. 307 is IG Builders Corp. v. 577 Headquarters Corp., 185 P.R. Dec. 307 (P.R. 2012). The brief calls it \"IG Builders v. BBVAPR\": only part of that name fits. Check that this is the case yo",
+    "around": "sor para autorizar su expedición y adjudicar sus méritos”. Rivera Gómez v. Arcos Dorados Puerto Rico, 212 DPR 194, 209 (2023); IG Builders et al. v. BBVAPR, 185 DPR 307, 338 (2012). Ahora bien, el ejercicio de esta discreción no es absoluto. La Regla"
+   },
+   {
+    "cite": "719 F.3d 392",
+    "name": "Mumfrey v. Powermatic, Inc",
+    "reason": "719 F.3d 392 is Mumfrey v. CVS Pharmacy, Inc., 719 F.3d 392 (5th Cir. 2013). The brief calls it \"Mumfrey v. Powermatic, Inc\": only part of that name fits. Check that this is the case you mean.",
+    "around": "ing the amount in controversy before filing a notice of removal. Chapman v. Powermatic, Inc., 969 F.2d 160, 162 (5th Cir. 1992); Mumfrey v. Powermatic, Inc., 719 F.3d 392, 400 (5th Cir. 2013); Bosky, 288 F.3d at 211. Defendant is advised that requests for jur"
+   }
+  ],
+  "page_not_mapped": [
+   {
+    "cite": "594 U.S. 199",
+    "name": "Jones v. Bock",
+    "reason": "Redline knows of no case starting on page 199 in volume 594 of U.S.. The one before it, Mahanoy Area School Dist. v. B. L., 594 U.S. 180 (2021), is known to run only to page 199, so Redline cannot tel",
+    "around": "must review the instant action under 28 U.S.C. § 1915A and McGore v. Wrigglesworth, 114 F.3d 601 (6th Cir. 1997), overruled on other grounds by Jones v. Bock, 594 U.S. 199 (2007). Under § 1915A, the trial court must review the complaint and dismiss the compla"
+   },
+   {
+    "cite": "162 AD3d 1411",
+    "name": "People v Secor",
+    "reason": "Redline knows of no case starting on page 1411 in volume 162 of A.D.3d. The one before it, Mercedes-Benz Fin. Servs. USA, LLC v. Allstate Ins. Co, 162 A.D.3d 1183 (N.Y. App. Div. 2018), is known to ru",
+    "around": "imes is not against the weight of the evidence (see People v Watkins, 180 AD3d 1222, 1230-1231 [2020], lvs denied 35 NY3d 1026, 1030 [2020]; People v Secor, 162 AD3d 1411, 1413 [2018], lv denied 32 NY3d 941 [2018]; People v Stocum, 143 AD3d 1160, 1162-1163 [20"
+   },
+   {
+    "cite": "476 F.Supp.3d 987",
+    "name": "Webcore-Obayashi Joint Venture v. 28 Zurich American Ins. Co",
+    "reason": "Redline knows of no case starting on page 987 in volume 476 of F. Supp. 3d. The one before it, Saperstein v. Thomas P. Gohagan & Co, 476 F. Supp. 3d 965 (N.D. Cal. 2020), is known to run only to page ",
+    "around": "ies is whether the “manifestation of 27 loss” rule for triggering insurance claims applies. Webcore-Obayashi Joint Venture v. 28 Zurich American Ins. Co., 476 F.Supp.3d 987, 993 (N.D. Cal. 2020). A “manifestation of 1 loss” policy is triggered at the time “ap"
+   },
+   {
+    "cite": "86 F.4th 640",
+    "name": "NLRA].’” Tesla, Inc. v. NLRB",
+    "reason": "Redline knows of no case starting on page 640 in volume 86 of F.4th. The one before it, Boudreaux v. LA State Bar Assoc, 86 F.4th 620 (5th Cir. 2023), is known to run only to page 639, so Redline cann",
+    "around": "’s decisions. We “affirm the Board’s conclusions ‘if they have a reasonable basis in the law and are not inconsistent with the [NLRA].’” Tesla, Inc. v. NLRB, 86 F.4th 640, 647 (2023) (quoting In-N-Out Burger, Inc. v. NLRB, 894 F.3d 707, 714 (5th Cir. 2018) (al"
+   },
+   {
+    "cite": "143 S. Ct. 2414",
+    "name": "Kincaid v. Williams",
+    "reason": "Redline knows of no case starting on page 2414 in volume 143 of S. Ct.. The one before it, McClinton v. United States, 143 S. Ct. 2400 (2023), is known to run only to page 2403, so Redline cannot tell",
+    "around": "rous places. See id. at 858 (Thomas, J., concurring in the judgment) (“Prisons are necessarily dangerous places . . . .”); Kincaid v. Williams, 143 S. Ct. 2414, 2419 n.2 (2023) (Alito, J., dissenting) (referring to “the uniquely dangerous co"
+   },
+   {
+    "cite": "357 So. 3d 1168",
+    "name": "Johnson v. Johnson",
+    "reason": "Redline knows of no case starting on page 1168 in volume 357 of So. 3d. The one before it, Storey Mountain, LLC v. George, 357 So. 3d 709 (Fla. Dist. Ct. App. 2023), is known to run only to page 714, ",
+    "around": "Aggrieved, Emanuel appeals. STANDARD OF REVIEW ¶10. Our review of domestic-relations matters is limited. Johnson v. Johnson, 357 So. 3d 1168, 1173 (¶12) (Miss. Ct. App. 2023). Although “[w]e review questions of law de novo[,]” we"
+   },
+   {
+    "cite": "615 F. Supp. 3d 563",
+    "name": "Coleman v. Winbigler",
+    "reason": "Redline knows of no case starting on page 563 in volume 615 of F. Supp. 3d. The one before it, Trejo-Munoz v. Henderson, 615 F. Supp. 3d 558 (S.D. Tex. 2022), is known to run only to page 562, so Redl",
+    "around": "6, 261 n.4 (6th Cir. 1977)). Failure to establish this element “weighs against granting the motion for a preliminary injunction.” Coleman v. Winbigler, 615 F. Supp. 3d 563, 569 (E.D. Ky. 2022); see O’Toole v. O’Connor, 802 F.3d 783, 788 (6th Cir. 2015) (“[A] f"
+   },
+   {
+    "cite": "190 N.E.3d 964",
+    "name": "Synergy Healthcare Res., LLC v. Telamon Corp",
+    "reason": "Redline knows of no case starting on page 964 in volume 190 of N.E.3d. The one before it, Providence Bank & Trust Co. v. Raoul, 190 N.E.3d 910 (Ill. App. Ct. 2022), is known to run only to page 919, s",
+    "around": "alleged spoliator either negligently or intentionally destroyed, mutilated, altered, or concealed the evidence.” Synergy Healthcare Res., LLC v. Telamon Corp., 190 N.E.3d 964, 968 (Ind. Ct. App. 2022). This Court holds that the trial court did not abuse its di"
+   },
+   {
+    "cite": "338 So. 3d 1001",
+    "name": "Dickson v. Curtis",
+    "reason": "Redline knows of no case starting on page 1001 in volume 338 of So. 3d. The one before it, Allstate Mortg. Sols. Transfer, Inc. v. Bank of Am., N.A, 338 So. 3d 985 (Fla. Dist. Ct. App. 2022), is known",
+    "around": " are insufficient to support the issuance of an injunction if there are no other allegations of current violence or imminent danger. See Dickson v. Curtis, 338 So. 3d 1001, 1005 (Fla. 3d DCA 2022) (recognizing that there is no “bright line rule” regarding remo"
+   },
+   {
+    "cite": "123 F.4th 178",
+    "name": "United States v. Gaspar",
+    "reason": "Redline knows of no case starting on page 178 in volume 123 of F.4th. The one before it, United States v. Canada, 123 F.4th 159 (4th Cir. 2024), is known to run only to page 162, so Redline cannot tel",
+    "around": "2 USCA4 Appeal: 23-4644 Doc: 28 Filed: 10/08/2025 Pg: 3 of 4 explanation.” United States v. Gaspar, 123 F.4th 178, 183 (4th Cir. 2024) (internal quotation marks and brackets omitted). Moreover,"
+   },
+   {
+    "cite": "206 AD3d 1112",
+    "name": "Bovee v Posniewski Enters., Inc",
+    "reason": "Redline knows of no case starting on page 1112 in volume 206 of A.D.3d. The one before it, Freeman v. State of New York, 206 A.D.3d 1102 (N.Y. App. Div. 2022), is known to run only to page 1105, so Re",
+    "around": "hat it neither created nor had actual or constructive notice of the dangerous condition that caused the plaintiff's fall\" (Bovee v Posniewski Enters., Inc., 206 AD3d 1112, 1112 [3d Dept 2022] [citations omitted]). \"[A] defendant can also demonstrate entitlemen"
+   },
+   {
+    "cite": "350 So. 3d 136",
+    "name": "Menchillo v. State",
+    "reason": "Redline knows of no case starting on page 136 in volume 350 of So. 3d. The one before it, Mizell v. State, 350 So. 3d 97 (Fla. Dist. Ct. App. 2022), is known to run only to page 102, so Redline cannot",
+    "around": "device, or other deadly weapon except . . . a common pocketknife . . . .\" (emphasis added)). Thus, we will not consider this issue. See Menchillo v. State, 350 So. 3d 136, 139 n.1 (Fla. 2d DCA 2022) (\"For an appellant to raise an issue properly on appeal, he m"
+   }
+  ],
+  "name_unclear": [
+   {
+    "cite": "340 So. 3d 252",
+    "name": "",
+    "reason": "Redline could not read a clear case name before 340 So. 3d 252, so it cannot tell whether the case at that page is the one meant. Check this citation by hand.",
+    "around": "rsed the trial court's judgment, and remanded the matter for further proceedings. See Successions of Millet, 2021- 0355 ( La. App. 1 Cir. 12/ 22/ 21), 340 So. 3d 252. Thereafter, on February 7, 2022, Dean and Michelle, in their capac"
+   },
+   {
+    "cite": "78 Cal.App.5th 926",
+    "name": "",
+    "reason": "Redline could not read a clear case name before 78 Cal.App.5th 926, so it cannot tell whether the case at that page is the one meant. Check this citation by hand.",
+    "around": " and 2021 delays were due to the COVID-19 pandemic. (Hernandez-Valenzuela, supra, 75 Cal.App.5th at pp. 1127–1129, 1134; Elias v. Superior Court (2022) 78 Cal.App.5th 926, 942–943 [concluding “a year of continuances based on the COVID-19 pandemic” from May 202"
+   },
+   {
+    "cite": "296 So.3d 1067",
+    "name": "",
+    "reason": "Redline could not read a clear case name before 296 So.3d 1067, so it cannot tell whether the case at that page is the one meant. Check this citation by hand.",
+    "around": "rbed on appeal absent a clear abuse of discretion. Succession of Olsen, 19-348 (La. App. 5 Cir. 1/29/20), 290 So.3d 727, 735, writ denied, 20-362 (La. 6/3/20), 296 So.3d 1067. 20-CA-307 18 The purpose of CINC"
+   },
+   {
+    "cite": "65 Cal.App.5th 244",
+    "name": "",
+    "reason": "Redline could not read a clear case name before 65 Cal.App.5th 244, so it cannot tell whether the case at that page is the one meant. Check this citation by hand.",
+    "around": "se of this discretion is given great deference on appeal.” (City of Los Angeles v. Decker (1977) 18 Cal.3d 860, 871–872; accord, Moreno v. Bassi (2021) 65 Cal.App.5th 244, 263.) Any determination underlying its ruling, however, “is scrutinized under the test a"
+   },
+   {
+    "cite": "45 Cal.App.5th 428",
+    "name": "",
+    "reason": "Redline could not read a clear case name before 45 Cal.App.5th 428, so it cannot tell whether the case at that page is the one meant. Check this citation by hand.",
+    "around": "r is ineligible for resentencing.’ ” (Lewis, supra, 11 Cal.5th at p. 960; see also People v. Gentile, supra, 10 Cal.5th at pp. 842-843; People v. Turner (2020) 45 Cal.App.5th 428, 433-434.) II. Equal Protection Argument We begin with Ba"
+   },
+   {
+    "cite": "79 Cal.App.5th 197",
+    "name": "",
+    "reason": "Redline could not read a clear case name before 79 Cal.App.5th 197, so it cannot tell whether the case at that page is the one meant. Check this citation by hand.",
+    "around": "act in question would directly, naturally, and probably result in physical force being applied to another, i.e., a battery.’ ” (People v. Cruz-Partida (2022) 79 Cal.App.5th 197, 207 (Cruz-Partida).) “ ‘In reviewing a challenge to the sufficiency of the evidenc"
+   },
+   {
+    "cite": "85 Cal.App.5th 198",
+    "name": "",
+    "reason": "Redline could not read a clear case name before 85 Cal.App.5th 198, so it cannot tell whether the case at that page is the one meant. Check this citation by hand.",
+    "around": "ns] or if the court's factual findings are not supported by substantial evidence [citation].” (Shapell SoCal Rental Properties, LLC v. Chico's FAS, Inc. (2022) 85 Cal.App.5th 198, 213.) Substantial Evidence Supports Trial Court’s Factual Finding that Purport"
+   },
+   {
+    "cite": "74 Cal.App.5th 1067",
+    "name": "",
+    "reason": "Redline could not read a clear case name before 74 Cal.App.5th 1067, so it cannot tell whether the case at that page is the one meant. Check this citation by hand.",
+    "around": "e that the amended statute applies here, as defendants’ judgments are not yet final on appeal. (People v. Delgado (2022) 58 74 Cal.App.5th 1067, 1087 [Assem. Bill 333 amendments to § 186.22 apply retroactively to defendant whose judg"
+   },
+   {
+    "cite": "301 So. 3d 32",
+    "name": "",
+    "reason": "Redline could not read a clear case name before 301 So. 3d 32, so it cannot tell whether the case at that page is the one meant. Check this citation by hand.",
+    "around": "y terminated when the Louisiana Supreme Court denied Petitioner’s writ application on September 8, 2020, Louisiana v. Turner, No. 2020-KH-00625 (La. 9/8/20), 301 So. 3d 32 (mem.). Petitioner then filed this federal application for postconviction relief on Octo"
+   },
+   {
+    "cite": "41 Cal.App.5th 1083",
+    "name": "",
+    "reason": "Redline could not read a clear case name before 41 Cal.App.5th 1083, so it cannot tell whether the case at that page is the one meant. Check this citation by hand.",
+    "around": "be in the child’s best interest.” (Montenegro v. Diaz, supra, 26 Cal.4th at p. 256; 10 see In re Marriage of McKean (2019) 41 Cal.App.5th 1083, 1089- 1090 [family court’s modification of custody order from joint to sole custody was"
+   },
+   {
+    "cite": "107 Cal.App.5th 500",
+    "name": "",
+    "reason": "Redline could not read a clear case name before 107 Cal.App.5th 500, so it cannot tell whether the case at that page is the one meant. Check this citation by hand.",
+    "around": "evidence, contradicted or uncontradicted, to support a rational fact finder’s findings beyond a reasonable doubt.’ [Citation.]” (People v. Davis (2024) 107 Cal.App.5th 500, 509 (Davis).) “ ‘A reversal for insufficient evidence “is unwarranted unless it appears"
+   },
+   {
+    "cite": "75 Cal.App.5th 191",
+    "name": "",
+    "reason": "Redline could not read a clear case name before 75 Cal.App.5th 191, so it cannot tell whether the case at that page is the one meant. Check this citation by hand.",
+    "around": "ains a valid theory of attempted murder after the enactment of Senate Bill No. 775.” (Coley, supra, 77 Cal.App.5th at p. 548, citing People v. Sanchez (2022) 75 Cal.App.5th 191, 197; see People v. Ramos (2024) 103 Cal.App.5th 460, 465.) In addition, even given"
+   }
+  ],
+  "line_number": [
+   {
+    "cite": "563 U.S.  20",
+    "name": "Pinholster",
+    "reason": "The number after \"563 U.S.\" may be a line or page number of the page the text was copied from, not a page of the reporter. Check this citation by hand.",
+    "around": "d highly deferential “for evaluating state-court rulings, [and] . . . 19 demands that state-court decisions be given the benefit of the doubt.” Pinholster, 563 U.S. 20 at 181 (citations and internal quotation marks omitted). 21 The Ant"
+   },
+   {
+    "cite": "553 F.3d  14",
+    "name": "Moore-Thomas",
+    "reason": "The number after \"553 F.3d\" may be a line or page number of the page the text was copied from, not a page of the reporter. Check this citation by hand.",
+    "around": ", 552 U.S. 364 (2008)—which analyze “ordinary” preemption without 13 considering any jurisdictional effect of the preemption issue. See Moore-Thomas, 553 F.3d 14 at 1244 (explaining difference between “ordinary” and “complete” preemption and the 15"
+   },
+   {
+    "cite": "572 F.3d  25",
+    "name": "Moss",
+    "reason": "The number after \"572 F.3d\" may be a line or page number of the page the text was copied from, not a page of the reporter. Check this citation by hand.",
+    "around": "and “facts that are ‘merely consistent with’ a defendant’s 24 liability” falls short of satisfying the plausibility standard. Iqbal, 556 U.S. at 678; Moss, 572 F.3d 25 at 969. 26"
+   },
+   {
+    "cite": "882 F.3d   5",
+    "name": "Linde",
+    "reason": "The number after \"882 F.3d\" may be a line or page number of the page the text was copied from, not a page of the reporter. Check this citation by hand.",
+    "around": "ot have to prove that the [defendant's] own acts constitute[d] international 4 terrorism satisfying all the definitional requirements of § 2331(1).\" Linde, 882 F.3d 5 at 328. 6 As to what a plaintiff will be required to prove, Congress,"
+   },
+   {
+    "cite": "882 F.3d  10",
+    "name": "Linde",
+    "reason": "The number after \"882 F.3d\" may be a line or page number of the page the text was copied from, not a page of the reporter. Check this citation by hand.",
+    "around": "upport in violation of 18 U.S.C. § 2339B, which requires\" proof only of the 9 defendant's \"knowledge of the organization's connection to terrorism.\" Linde, 882 F.3d 10 at 329-30; see generally Holder v. Humanitarian Law Project, 561 U.S. 1, 16-17 (2010)"
+   },
+   {
+    "cite": "428 F.3d    6",
+    "name": "Clemens v. U.S. Dist. Ct",
+    "reason": "The number after \"428 F.3d\" may be a line or page number of the page the text was copied from, not a page of the reporter. Check this citation by hand.",
+    "around": "nable person with knowledge of all the facts would conclude that the 5 |} judge’s impartiality might reasonably be questioned.” Clemens v. U.S. Dist. Ct., 428 F.3d 6 || 1175, 1178 (9th Cir. 2005) (internal quotation marks and citation omitted). At botto"
+   },
+   {
+    "cite": "683 F.3d  15",
+    "name": "Rearden",
+    "reason": "The number after \"683 F.3d\" may be a line or page number of the page the text was copied from, not a page of the reporter. Check this citation by hand.",
+    "around": "ctors are to be “applied in a flexible fashion” such that they “function 14 as a proxy or substitute for consumer confusion, not a rote checklist.” Rearden, 683 F.3d 15 at 1209 (citing Network Automation, Inc. v. Advanced Sys. Concepts, Inc., 638 F.3d 1137,"
+   },
+   {
+    "cite": "549 S.W.2d  65",
+    "name": "Butler v. State, 261 Ark. 369",
+    "reason": "The number after \"549 S.W.2d\" may be a line or page number of the page the text was copied from, not a page of the reporter. Check this citation by hand.",
+    "around": "llenging the legality of a sentence of life without parole for capital murder had been considered and rejected by this court in Butler v. State, 261 Ark. 369, 549 S.W.2d 65 (1977). In the petition under section 16-90-111 at issue in this appeal, Millsap"
+   },
+   {
+    "cite": "534 F.3d  7",
+    "name": "Moreno v. City of Sacramento",
+    "reason": "The number after \"534 F.3d\" may be a line or page number of the page the text was copied from, not a page of the reporter. Check this citation by hand.",
+    "around": "ow much time he was required to spend on the case; after all, he won, and 6 || might not have, had he been more of a slacker.” Moreno v. City of Sacramento, 534 F.3d 7\\| 1106, 1112 (9th Cir. 2008). 8 Fourth, the Commissioner challenges severa"
+   },
+   {
+    "cite": "143 S.W.3d    2",
+    "name": "IHS Cedars Treatment Ctr. of DeSoto, Texas, Inc. v. Mason",
+    "reason": "The number after \"143 S.W.3d\" may be a line or page number of the page the text was copied from, not a page of the reporter. Check this citation by hand.",
+    "around": "is “existence of a legal duty, breach of that duty, and damages proximately caused by the breach.” IHS Cedars Treatment Ctr. of DeSoto, Texas, Inc. v. Mason, 143 S.W.3d 2 Because that is enough to resolve this case, the undersigned makes no recommendation wit"
+   },
+   {
+    "cite": "465 U.S.  11",
+    "name": "Pennhurst",
+    "reason": "The number after \"465 U.S.\" may be a line or page number of the page the text was copied from, not a page of the reporter. Check this citation by hand.",
+    "around": "of federalism that underlie the Eleventh Amendment.”). This is true 10 whether the relief requested is “prospective or retroactive” in nature. Pennhurst, 465 U.S. 11 at 106. 12 Here, P"
+   },
+   {
+    "cite": "328 F.3d  18",
+    "name": "R&R. Reyna-Tapia",
+    "reason": "The number after \"328 F.3d\" may be a line or page number of the page the text was copied from, not a page of the reporter. Check this citation by hand.",
+    "around": "ngly, 17 the Court hereby accepts and adopts that portion of the R&R. Reyna-Tapia, 328 F.3d 18 at 1121."
+   }
+  ],
+  "agency_only": [
+   {
+    "cite": "395 F. Supp. 2d 17",
+    "name": "AP v. United States DOD",
+    "reason": "395 F. Supp. 2d 17 is Associated Press v. United States Department of Defense, 395 F. Supp. 2d 17 (S.D.N.Y. 2005). The brief calls it \"AP v. United States DOD\": the agency is the same and the other pa",
+    "around": "old arguments previously rejected nor an opportunity for making new arguments that could have been previously advanced.’”) (quoting AP v. United States DOD, 395 F. Supp. 2d 17, 19 (S.D.N.Y. 2005)). Plaintiff also has not shown that new"
+   }
+  ]
+ }
+}

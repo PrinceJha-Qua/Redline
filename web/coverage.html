@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redline · What it covers</title>
+<meta name="description" content="How many of the cases US judges cite Redline can verify, by reporter, measured on opinions it had never seen. And what is still missing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23fffcf5' stroke='%23141210' stroke-width='3'/%3E%3Cpath d='M7 18l18-3' stroke='%23ff5446' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="static/theme.js"></script>
+<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/landing.css">
+<link rel="stylesheet" href="static/rules.css">
+</head>
+<body class="landing">
+<nav class="top">
+  <div class="top-in">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><b>Redline</b></a>
+    <div class="links"><a href="./#proof">Proof</a><a href="app#upload">Upload</a><a href="rerun">Rerun a record</a><a href="extension">Extension</a><a href="replay">Sanctions replay</a><a href="https://github.com/PrinceJha-Qua/Redline">GitHub</a><button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false">☾</button><a class="btn small" href="app">Open the checker</a></div>
+  </div>
+</nav>
+
+<header class="hero rr-hero">
+  <h1>What Redline covers, and what it doesn't.</h1>
+  <p class="lede">We took opinions US judges wrote since 2020, kept them out of our data, and checked every case they cite. This is how many Redline could verify.</p>
+</header>
+
+<section class="cr" id="cv">
+  <p class="hint">Loading the measurement…</p>
+</section>
+
+<section class="cr">
+  <h2>What is still missing</h2>
+  <ul class="cv-list">
+    <li><b>Some Westlaw and Lexis numbers.</b> Redline has no access to either service. It knows their numbers from two free places: CourtListener's list, and the opinions in which judges cite them next to the case name, docket number and court. When nobody has cited a number, Redline looks up the lawsuit by its docket number and tells you whether that is real.</li>
+    <li><b>The newest volumes of some state reporters.</b> No free source has every state case after about 2019.</li>
+    <li><b>Decisions nobody published.</b> Orders that exist only on a court's own docket have no citation to check.</li>
+    <li><b>Statutes, regulations and agency rulings.</b> Redline checks court decisions only.</li>
+  </ul>
+  <h2>What Redline does with a gap</h2>
+  <p>It says <b>UNVERIFIABLE</b> and tells you to check by hand. It says <b>FABRICATED</b> only when a printed volume it holds proves that the case can't be there. The lists on this page are never used to call a case fake.</p>
+</section>
+
+<footer class="foot"><span>Sources: the Caselaw Access Project (Harvard Law School Library) and CourtListener's bulk data (Free Law Project). <a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/DATA.md">How the data is built</a>.</span></footer>
+
+<script src="static/coverage.js"></script>
+<script src="static/cursor.js"></script>
+</body>
+</html>

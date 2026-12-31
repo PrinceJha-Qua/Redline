@@ -106,6 +106,47 @@ CourtListener does not have every case, so these maps work differently from the 
 
 Known only this far: opinions CourtListener released by 2026-09-30, and state cases thin out after 2020.
 
+## The citation directory
+
+`data/directory/` answers the citations the graph has no page map for. It is two SQLite files on disk, looked up by key, so
+it costs a server no memory. Redline runs without it, and then says it cannot check those citations.
+
+| File | Size | Holds |
+|---|---|---|
+| `citations.sqlite` | 655 MB | 12,624,766 citations of 7,489,408 cases, in 1,274 series |
+| `lawsuits.sqlite` | 1,039 MB | 19,123,477 lawsuits by court and docket number |
+
+- **Listed by CourtListener:** 11,352,699 citations. Parallel reporters ("123 P.2d 456"), Westlaw and Lexis numbers, the numbers
+  states give their own opinions ("2021 IL App (1st) 200123") and hundreds of smaller reporters.
+- **Written by the courts:** Redline has no access to Westlaw or Lexis. Judges who cite a Westlaw number write the case name, docket
+  number, court and date next to it, so 10.9 million opinions give the rest. A name known from one lawsuit only
+  counts if the opinion was written before 2023, when chatbots began to invent citations.
+- **Lawsuits:** when nobody has listed a Westlaw or Lexis number, Redline looks up the docket number. The answer stays
+  `UNVERIFIABLE`, with the reason `lawsuit_found` or `docket_differs`. Bankruptcies, warrants and criminal cases without an opinion are
+  left out.
+
+The directory can only turn an answer into `VERIFIED` or explain an `UNVERIFIABLE`. It never makes anything `FABRICATED`.
+
+`make directory` builds it after `make modern-fetch` and `python -m ingest.attest` (about 1 hour, 7 GB of memory).
+
+### How much of what judges cite is covered
+
+`make coverage` checks every full case citation in opinions since 2020 that were held back from the data (one in 20, chosen by id).
+
+| Citations to | Checked | Before the directory | Now |
+|---|---|---|---|
+| State reporters | 35,363 | 64.8% | 89.5% |
+| Federal appeals courts | 32,077 | 96.6% | 97.2% |
+| Supreme Court | 15,077 | 94.0% | 94.9% |
+| Westlaw numbers | 12,816 | 0.0% | 68.9% |
+| Official state numbers | 5,568 | 0.0% | 88.6% |
+| Federal trial courts | 5,038 | 92.7% | 96.2% |
+| Lexis numbers | 1,001 | 0.0% | 38.3% |
+| **All** | **106,940** | **68.0%** | **89.9%** |
+
+For another 1.8% the lawsuit is confirmed by its docket number. 104 were called fabricated, against 132 without the directory, and no
+new one. Nearly all are typing mistakes in the opinions; every one is listed in `bench/results/coverage.json`. `bench/results/coverage_before.json` is the run without the directory.
+
 ## The two stores
 
 | | Core store `data/redline-us/` | Federal pack `data/packs/redline-federal/` |
@@ -165,6 +206,17 @@ Fowler and Jeon used for Supreme Court precedent. `cited_by` counts distinct cit
 `status` is `overruled` or `overruled in part` where the overruling list says so.
 
 ## Overrulings from every court
+
+Two small lists help weigh a case name. `data/name_words.json` (`python -m ingest.name_words`) says how common the commonest words of
+case names are, so "In re" or "State" alone never makes a match. `data/contested.txt.gz` (`python -m ingest.contested`) holds 32,789 names
+that two or more court opinions have cited at a page where Redline has another case. Redline then leaves the citation for a person instead of calling it
+fabricated. The list never verifies anything, because courts copy each other's typing errors.
+
+`data/pagemap_audit.json` (`bench/pagemap_audit.py`) lists stray pages: pages that two or more courts cite as the start of a case where the data
+has none. Redline never proves a fake on such a page, in the case around it, or within five pages of it. The rest of the volume can still prove
+one: in 1.7 million real citations to volumes with stray pages, the name disagreed with the map no more often than in volumes without. A volume is
+distrusted whole when more than 20 stray pages fall inside other cases (258 A.D.2d has 124), and so is 107 F.3d, whose names are on the wrong
+cases in the source. `redline/verify.py` holds the rule (`_sound_here`).
 
 `data/treatments.json.gz` holds 14,706 cases, whichever store is in use: 2,460 overruled or abrogated outright, 10,872 in part or on
 other grounds, 1,374 disapproved. `python -m ingest.treatments` reads them from what opinions say themselves, in two ways: the
