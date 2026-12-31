@@ -37,6 +37,8 @@ The newest and largest test, with [the rules](BENCHMARK_PROTOCOL.md) and three p
 
 **Quotations.** 46,034 compared with the case they credit, 92.37% match. One word changed: 98.46% of 97,187 caught. Page number moved: 80.54% of 9,636 caught.
 
+**The same fakes in three styles.** Proved fake or answered with the right citation, and missed (passed as real, or not read as a citation): Bluebook 93.65%, 2; California 58.49%, 106; New York 77.91%, 2,877 of 18,480.
+
 **Overruled cases**, as courts themselves describe them. Reported by Redline: 21 of 24 Supreme Court cases and 125 of 216 from every other court. No warning is not a promise that a case is good law.
 
 **Real filings.** Drawn after the last fixes, and seen by none of them. 120 briefs and motions from 67 federal cases, drawn at random, 8,845 citations. Every flag was read: 165 of 195 were right (1 of 1 on citations, 43 of 44 on page numbers, 121 of 150 on quotations).
@@ -167,7 +169,7 @@ Each fix came from reading a false alarm:
 | a volume whose page map disagrees with the courts is still used as proof | `test_try_proves_unset_keeps_product_behavior` |
 | a volume whose cases are mixed up is trusted away from its stray pages | `test_no_fake_is_proved_beside_a_stray_page` |
 | a page courts cite as a case start, missing from the data, is called fabricated | `test_a_page_courts_cite_as_a_start_proves_nothing` |
-| a page of short orders is called fabricated | `test_guards_keep_unprovable_citations_unverifiable[1` |
+| a page of short orders is called fabricated | `test_cases_the_scans_lack_are_verified_and_prove_no_fake[Wyman` |
 | a shared last page between two opinions is called fabricated | `test_guards_keep_unprovable_citations_unverifiable[1` |
 | names never agree | `test_chevron_was_good_law_in_2023` |
 | a passing mention counts as reliance | `test_a_passing_mention_is_not_reliance` |
@@ -194,6 +196,7 @@ Each fix came from reading a false alarm:
 | the name before "(9th Cir. 1993) 985 F.2d 360" is not read | `test_names_before_a_parenthesis_are_read[Kale` |
 | words of the opinion on appeal are held against the first opinion | `test_words_may_be_from_the_opinion_on_appeal` |
 | words that other courts quote from the case are called missing | `test_words_other_courts_quote_are_not_called_missing` |
+| a footnote in the middle of a quotation is held against the brief | `test_a_footnote_in_the_middle_of_a_quotation` |
 
 ## 6. Does Redline change what a model files?
 

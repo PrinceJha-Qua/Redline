@@ -189,7 +189,9 @@ A missed mark is published as missed.
   are reported beside it. Corrections of real citations are judged like accusations.
 - **2026-12-31, before any result was read:** the repeat of Track 3 on volumes 41 to 60 of the draw, announced for `f7bf493`, had stopped after
   14 volumes. It is done again, all 20. The 14 were not looked at. A first try on `104b52a` lacked most of the opinions' texts and compared next to
-  nothing; it was thrown away. The one reported is on `c2664f7`, with the texts.
+  nothing; it was thrown away. The one reported is on
+  `6aec78a`, main when it began, with the texts, but without the file of wordings that courts quote (`court_quotes.db`): that file
+  is built from opinions that may include the ones tested here.
 - **2026-12-31, the fifth run stopped after 7 of its 1,688 jobs:** `104b52a` called 479 of the first 11,340 real citations "a typing slip" because the
   citation printed beside them proved the case, although nearly all of them were right as printed. That is a fault of the new answer, not of the
   volumes. It was fixed in `ca34205` (pull request 34), and the whole run started again on that version with the same seed. Of its fakes, only the 5,000 "page of another case"
@@ -224,3 +226,6 @@ A missed mark is published as missed.
   citation, an answer that did not exist when the mark was set, so it is reported beside the mark and not counted for it. The accusations and
   corrections that the rules could not decide were read by one reader, Claude. Where neither the records nor another citation of the same case could settle
   it, it counts against Redline. Of 998 corrections of real citations, 5 were wrong. They are not among the 48; with them it is 1 in 12,317.
+- **2026-12-31, result of Track 6 (`c2664f7`), 18,480 fakes in each style:** proved or repaired: Bluebook 93.6%, California 58.5%, New York 77.9%. Passed as
+  real: 0.01%, 0.57% and 0.01%. In New York style another 15.6% were not read as citations at all, because "Ga App" and "So 3d" were not known
+  without periods. That is as bad as passing, because nobody is told, so the page counts it as missed.

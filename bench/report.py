@@ -265,7 +265,7 @@ def million_section(w):
           f"Page number moved: {share(q['page_moved_caught'])} of {q['page_moved_caught']['n']:,} caught.\n")
     if (RES / "million-styles.json").exists():
         s = load("million-styles")["styles"]
-        w("**The same fakes in three styles.** Proved fake or answered with the right citation, and passed as real: " + "; ".join(
+        w("**The same fakes in three styles.** Proved fake or answered with the right citation, and missed (passed as real, or not read as a citation): " + "; ".join(
             f"{name} {share({'k': s[k]['fakes']['proved']['k'] + s[k]['fakes']['repaired']['k'], 'n': s[k]['fakes']['n'], 'rate': s[k]['fakes']['proved']['rate'] + s[k]['fakes']['repaired']['rate']})}, "
             f"{s[k]['fakes']['passed_as_real']['k'] + s[k]['fakes']['not_noticed']['k']:,}" for k, name in (('bluebook', 'Bluebook'), ('california', 'California'), ('new_york', 'New York'))) + f" of {s['bluebook']['fakes']['n']:,}.\n")
     if (RES / "million-overruled.json").exists():

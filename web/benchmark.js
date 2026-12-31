@@ -29,7 +29,7 @@
   }
   const head = (a, b) => `<div class="br h" aria-hidden="true"><span class="l"></span><span class="trk"></span><span class="n">${a}</span><span class="n">${b}</span></div>`;
   // n, proved, sent for checking, passed, and since the fifth run: corrected ("the case is at..."), and corrected to a wrong place
-  const fakeRow = ([label, n, f, u, v, c = 0, w = 0], note) => bar(label, [["f", f, "proved fake"], ["c", c, "slips repaired with the right citation"], ["u", u + w, "sent for checking"], ["v", v, "passed as real"]].filter((p) => p[0] !== "c" || c), n, [pct(f + c, n), pct(v, n)], note);
+  const fakeRow = ([label, n, f, u, v, c = 0, w = 0], note) => bar(label, [["f", f, "proved fake"], ["c", c, "slips repaired with the right citation"], ["u", u + w, "sent for checking"], ["v", v, "passed as real"]].filter((p) => p[0] !== "c" || c), n, [pct(f + c, n), pct(v, n, 2)], note);
 
   function field(run) {
     const c = $("field"), [n, f, u0, v, fixed = 0, w = 0] = run.fakes, u = u0 + w, side = 100, all = side * side;
@@ -84,7 +84,7 @@
     $("why").innerHTML = `Why the rest were sent for checking and not proved: ${why.map(([k, n]) => `${causes[k]} (<b>${pct(n, u, 0)}</b>)`).join(", ")}. In each case Redline has a doubt, and it does not accuse on a doubt.${w ? ` In ${pct(w, n, 2)} of all fakes it suggested a citation that is not the one the fake was made from.` : ""}`;
 
     let kind = 0, at = d.examples.map(() => 0);
-    const said = { F: ["v-fab", "Proved fake"], U: ["s-cau", "Sent for checking"], V: ["v-ok", "Passed as real: a miss"], N: ["v-ok", "Not noticed: a miss"] };
+    const said = { F: ["v-fab", "Proved fake"], C: ["fix", "Sent to the right place"], U: ["s-cau", "Sent for checking"], V: ["v-ok", "Passed as real: a miss"], N: ["v-ok", "Not noticed: a miss"] };
     function example() {
       const [, rows] = d.examples[kind], [text, verdict, reason] = rows[at[kind] % rows.length];
       $("ex").innerHTML = `<q>${esc(text)}</q><span class="chip ${said[verdict][0]}">${said[verdict][1]}</span><p>${esc(reason || "")}</p>`;
@@ -130,11 +130,11 @@
 
     const T = d.styles;
     if (T) {
-      const spread = T.rows.map((r) => (r[2] + r[5]) / r[1]), worst = Math.max(...T.rows.map((r) => r[4] / r[1]));
-      $("sty-h").textContent = Math.max(...spread) - Math.min(...spread) < .01 ? "It makes no difference how a state writes its citations." : "California and New York write citations their own way.";
-      $("sty-p").textContent = `Every run above writes its fakes the Bluebook way. Here ${num(T.rows[0][1])} new fakes are each asked three times, once in each style.`;
-      $("sty-b").innerHTML = head("caught", "passed") + T.rows.map((r) => fakeRow(r.slice(0, 7), r[7])).join("");
-      $("sty-n").textContent = `At most ${pct(worst, 1, 2)} pass in any style.`;
+      const [, C, Y] = T.rows, n = C[1];
+      $("sty-h").textContent = "California and New York write citations their own way. Redline reads them less well.";
+      $("sty-p").textContent = `Every run above writes its fakes the Bluebook way. Here ${num(n)} new fakes are each asked three times, once in each style, so any difference is the style’s.`;
+      $("sty-b").innerHTML = head("caught", "missed") + T.rows.map((r) => fakeRow(r.slice(0, 7), r[7])).join("");
+      $("sty-n").textContent = `In New York style, ${pct(Y[8], n)} were not read as citations at all, because Redline did not know “Ga App” and “So 3d” without periods. They count as missed. In California style it often did not use the name, so it left ${pct(C[3], n)} for a person to check. We found this by building this test, and it is next to be fixed.`;
     } else $("styles").hidden = true;
 
     const q = d.quotes;

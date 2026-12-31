@@ -31,7 +31,7 @@ def draw(store, name):
     out = []
     for t in rng.sample(texts, EACH):
         c = check(store, t)["citations"][0]
-        out.append([t, c["verdict"][0], c["reason"]])
+        out.append([t, "C" if c.get("correction") else c["verdict"][0], c["reason"]])
     return {"n": len(out), "rows": out}
 
 
@@ -88,7 +88,7 @@ def styles():
     for key, name, example in (("bluebook", "Bluebook", "Kale v. Obuchowski, 985 F.2d 360 (7th Cir. 1993)"), ("california", "California", "Kale v. Obuchowski (7th Cir. 1993) 985 F.2d 360"),
                                ("new_york", "New York", "Kale v Obuchowski, 985 F2d 360 [7th Cir 1993]")):
         f = r["styles"][key]["fakes"]
-        rows.append([name, f["n"], f["proved"]["k"], f["sent_for_checking"]["k"], f["passed_as_real"]["k"] + f["not_noticed"]["k"], f["repaired"]["k"], 0, example])
+        rows.append([name, f["n"], f["proved"]["k"], f["sent_for_checking"]["k"], f["passed_as_real"]["k"] + f["not_noticed"]["k"], f["repaired"]["k"], 0, example, f["not_noticed"]["k"]])
     return {"engine": r["engine"], "rows": rows, "real": {k: [v["by_kind"]["real"]["n"], v["by_kind"]["real"]["proved"]["k"]] for k, v in r["styles"].items()}}
 
 
