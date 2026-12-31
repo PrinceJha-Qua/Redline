@@ -30,6 +30,7 @@ ALSO = {
     "US:419:102": ["Blanchette v. Connecticut General Insurance Corps."],  # Regional Rail Reorganization Act Cases
     "US:327:114": ["Smith v. United States"],                       # Estep v. United States, "No. 66 ... No. 292"
     "US:331:704": ["Harrison v. Greyvan Lines, Inc."],              # United States v. Silk: "the above two cases"
+    "US:346:587": ["Commercial Pictures Corp. v. Regents"],         # Superior Films, Inc. v. Department of Education
     "US:395:85": ["YMCA v. United States"],                         # National Board of Young Men's Christian Assns. v. United States
 }
 
