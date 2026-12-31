@@ -17,7 +17,7 @@ i.f { background: var(--red); } i.u { background: var(--amber); } i.v { backgrou
 .landing .sec-head.left p { max-width: 720px; }
 
 .marks { display: grid; gap: 14px; }
-.mk { display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 200px) minmax(0, 190px); gap: 6px 20px; align-items: center; background: var(--paper); border: var(--bw) solid var(--line); border-radius: var(--r); padding: 14px 18px; box-shadow: var(--sh); }
+.mk { display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 150px); gap: 6px 20px; align-items: center; background: var(--paper); border: var(--bw) solid var(--line); border-radius: var(--r); padding: 14px 18px; box-shadow: var(--sh); }
 .mk .chip { justify-self: start; font-size: 13px; } .mk.met .chip { background: var(--green); } .mk.missed .chip { background: var(--amber); }
 .mk b { font-size: 17px; } .mk span.m { color: var(--muted); font-size: 14.5px; } .mk span.r { font: 700 24px/1.1 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) { .mk { grid-template-columns: minmax(0, 1fr) auto; } .mk b { grid-column: 1 / -1; order: -1; } .mk .chip { order: 3; } .mk span.m { order: 2; } .mk span.r { order: 1; } }
@@ -71,6 +71,6 @@ i.f { background: var(--red); } i.u { background: var(--amber); } i.v { backgrou
 #tip { position: fixed; z-index: 30; pointer-events: none; max-width: 270px; background: var(--ink); color: var(--paper); border-radius: 6px; padding: 7px 11px; font-size: 13.5px; line-height: 1.45; }
 #filings .evc { background: var(--paper); }
 #fil-b { display: grid; gap: 14px; }
-.judged.wide .jrow { grid-template-columns: 124px minmax(0, 1fr); } .judged.wide .jrow b { white-space: nowrap; }
+.judged.wide .jrow { grid-template-columns: 146px minmax(0, 1fr); } .judged.wide .jrow b { white-space: nowrap; }
 @media (max-width: 700px) { .judged.wide .jrow { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 .fixed-only[hidden] { display: none; }

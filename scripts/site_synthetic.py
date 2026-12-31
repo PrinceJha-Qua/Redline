@@ -26,7 +26,7 @@ def fmt(n):
 
 def pct(a, b, d=1):
     v = 100 * a / b
-    return f"{v:.{d}f}%" if v < 99.95 else "100%"
+    return "100%" if a == b else f"{int(v * 100) / 100}%" if v >= 99.95 else f"{v:.{d}f}%"  # never round a miss away
 
 
 def block(d):
@@ -52,7 +52,7 @@ def block(d):
       <div class="rt-text">
         <h3>planted fake citations stopped</h3>
         <p>Each is a real citation from the court records with one thing changed, so the right answer is certain. Redline proves
-        <b>{pct(a["proved"]["k"], n)}</b> of them fake, {f"answers {pct(ok, n)} with the right citation (a slip of one digit), " if ok else ""}and marks {pct(check, n)} for a person to check. {pct(passed, n)} pass as real.
+        <b>{pct(a["proved"]["k"], n)}</b> of them fake, {f"answers {pct(ok, n)} with the right citation (a slip of one digit), " if ok else ""}and marks {pct(check, n)} for a person to check. {pct(passed, n, 2)} pass as real.
         On {fmt(e["n"])} real citations that judges wrote, it called {fmt(e["k"])} fake by mistake, 1 in {fmt(round(e["n"] / e["k"]))}, and marked {pct(p["sent_for_checking"], p["n"])} for checking.</p>
         <a class="btn ghost" href="benchmark">See the whole benchmark →</a>
       </div>

@@ -57,6 +57,7 @@ def run(name):
             "different": a["different_citations"], "verified": a["verified"]["k"], "checking": a["sent_for_checking"]["k"], "accused": a["called_fabricated"]["k"],
             "proving": a["to_proving_reporters"], "judged": a["accusations"], "errors": a["redline_errors"], "errors_harsh": a["redline_errors_with_misspelled_names"],
             "why_real": a["why_sent_for_checking"],
+            **({"corrections": {"right": c["right"], "wrong": c.get("wrong", 0) + c.get("read", 0)}} if (c := a.get("corrections_of_real_citations")) else {}),
             "fakes": short(b["all"]), "ci": {k: b["all"][k]["ci95"] for k in ("proved", "sent_for_checking", "passed_as_real")},
             "kinds": [[NAMES[k], *short(v)] for k, v in b["by_kind"].items()], "reporters": [[REPORTERS[k], *short(v)] for k, v in b["by_reporter"].items()],
             "controls": {k: [*short(v), v["year_warnings"]] for k, v in b["controls"].items()}, "why": b["why_sent_for_checking"]}

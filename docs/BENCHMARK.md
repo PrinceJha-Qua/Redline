@@ -8,30 +8,30 @@ Redline's promise is narrow: when it says **fabricated**, the citation cannot be
 
 The newest and largest test, with [the rules](BENCHMARK_PROTOCOL.md) and three pass marks published before it ran. The sections below it are older and smaller, and most of them were tuned on: their zeros say that every error found was fixed, not that none is left. This is the test of what is left.
 
-| | First run | Second run, fresh citations | Third run, fresh again | Fourth run, fresh again | Mark |
-|---|---:|---:|---:|---:|---:|
-| Engine | `b4e5412` | `c780698` | `f7bf493` | `89470cc` |  |
-| Real citations judges wrote | 1,724,655 | 1,645,619 | 1,699,473 | 1,649,388 |  |
-| ...to reporters where Redline proves fakes | 655,111 | 645,938 | 638,743 | 636,650 |  |
-| **...of those, wrongly called fake** | 235 of 655,111 (1 in 2,788) | 136 of 645,938 (1 in 4,750) | 61 of 638,743 (1 in 10,471) | 60 of 636,650 (1 in 10,611) | 1 in 10,000: met |
-| ...counting garbled names as errors too | 391 of 655,111 (1 in 1,675) | 244 of 645,938 (1 in 2,647) | 116 of 638,743 (1 in 5,506) | 78 of 636,650 (1 in 8,162) |  |
-| ...sent for checking | 4.8% | 4.3% | 4.9% | 5.3% |  |
-| Fakes planted | 1,155,000 | 1,155,000 | 1,155,000 | 1,155,000 |  |
-| **Proved fake** | 78.29% | 78.07% | 77.81% | 90.74% | 80%: met |
-| Slip repaired: Redline gives the right citation |  |  |  |  |  |
-| ...a suggestion of another case |  |  |  |  |  |
-| Sent for checking | 20.33% | 20.51% | 21.80% | 9.13% |  |
-| **Passed as real** | 1.38% | 1.42% | 0.39% | 0.12% | below 2%: met |
+| | First run | Second run, fresh citations | Third run, fresh again | Fourth run, fresh again | Fifth run, fresh again | Mark |
+|---|---:|---:|---:|---:|---:|---:|
+| Engine | `b4e5412` | `c780698` | `f7bf493` | `89470cc` | `b807f30` |  |
+| Real citations judges wrote | 1,724,655 | 1,645,619 | 1,699,473 | 1,649,388 | 1,726,847 |  |
+| ...to reporters where Redline proves fakes | 655,111 | 645,938 | 638,743 | 636,650 | 652,806 |  |
+| **...of those, wrongly called fake** | 235 of 655,111 (1 in 2,788) | 136 of 645,938 (1 in 4,750) | 61 of 638,743 (1 in 10,471) | 60 of 636,650 (1 in 10,611) | 48 of 652,806 (1 in 13,600) | 1 in 10,000: met |
+| ...counting garbled names as errors too | 391 of 655,111 (1 in 1,675) | 244 of 645,938 (1 in 2,647) | 116 of 638,743 (1 in 5,506) | 78 of 636,650 (1 in 8,162) | 62 of 652,806 (1 in 10,529) |  |
+| ...sent for checking | 4.8% | 4.3% | 4.9% | 5.3% | 5.4% |  |
+| Fakes planted | 1,155,000 | 1,155,000 | 1,155,000 | 1,155,000 | 1,155,000 |  |
+| **Proved fake** | 78.29% | 78.07% | 77.81% | 90.74% | 75.05% | 80%: missed |
+| Slip repaired: Redline gives the right citation |  |  |  |  | 18.50% |  |
+| ...a suggestion of another case |  |  |  |  | 0.14% |  |
+| Sent for checking | 20.33% | 20.51% | 21.80% | 9.13% | 6.28% |  |
+| **Passed as real** | 1.38% | 1.42% | 0.39% | 0.12% | 0.04% | below 2%: met |
 
 | Fakes of the last run | Proved | Repaired | Sent for checking | Passed as real |
 |---|---:|---:|---:|---:|
-| Wrong page | 90.86% |  | 8.92% | 0.21% |
-| Wrong volume | 85.94% |  | 13.94% | 0.12% |
-| Digit typo | 80.24% |  | 19.63% | 0.13% |
-| Swapped name | 92.97% |  | 6.65% | 0.38% |
-| Invented name | 95.90% |  | 4.09% | 0.00% |
-| Invented case | 89.48% |  | 10.52% | 0.00% |
-| Phantom series | 99.82% |  | 0.18% | 0.00% |
+| Wrong page | 87.32% | 3.28% | 8.84% | 0.07% |
+| Wrong volume | 55.42% | 34.43% | 9.96% | 0.04% |
+| Digit typo | 4.69% | 91.76% | 3.51% | 0.04% |
+| Swapped name | 92.62% | 0.00% | 6.97% | 0.10% |
+| Invented name | 96.03% |  | 3.97% | 0.00% |
+| Invented case | 89.50% |  | 10.50% | 0.00% |
+| Phantom series | 99.79% |  | 0.21% | 0.00% |
 
 **Opinions since 2020** that nothing in Redline was built from: 66,304 opinions, 1,514,460 citations. Wrongly called fake: 168 of 747,524 (1 in 4,450).
 
@@ -190,6 +190,10 @@ Each fix came from reading a false alarm:
 | a misprint in Redline's copy of an opinion is held against the brief | `test_other_courts_show_that_the_copy_is_misprinted` |
 | a right second citation is "corrected" where Redline only lacks its page | `test_the_citation_beside_it_proves_the_case` |
 | a party of bare letters fits every name with those initials | `test_a_party_shortened_to_letters[Smith` |
+| a name whose telling word is nowhere in the case is verified | `test_a_shortened_word_is_the_telling_word` |
+| the name before "(9th Cir. 1993) 985 F.2d 360" is not read | `test_names_before_a_parenthesis_are_read[Kale` |
+| words of the opinion on appeal are held against the first opinion | `test_words_may_be_from_the_opinion_on_appeal` |
+| words that other courts quote from the case are called missing | `test_words_other_courts_quote_are_not_called_missing` |
 
 ## 6. Does Redline change what a model files?
 

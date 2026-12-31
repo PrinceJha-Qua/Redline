@@ -60,7 +60,7 @@
 
   function page(d) {
     const run = d.runs[d.runs.length - 1], [n, f, u0, v, fixed = 0, w = 0] = run.fakes, u = u0 + w, P = run.proving, E = run.errors;
-    const fill = { fakes: num(n), stopped: pct(f + u + fixed, n), fixed: pct(fixed, n), proved: pct(f, n), checking: pct(u, n), "real-checking": pct(P.sent_for_checking, P.n), passed: pct(v, n, 2) };
+    const fill = { fakes: num(n), stopped: `${Math.floor(1e4 * (f + u + fixed) / n) / 100}%`, fixed: pct(fixed, n), proved: pct(f, n), checking: pct(u, n), "real-checking": pct(P.sent_for_checking, P.n), passed: pct(v, n, 2) };
     document.querySelectorAll("[data-n]").forEach((e) => { e.textContent = fill[e.dataset.n]; });
     document.querySelectorAll(".fixed-only").forEach((e) => { e.hidden = !fixed; });
     field(run);
@@ -99,7 +99,7 @@
 
     const J = run.judged, wrong = (J.redline || 0) + (J.read || 0), acc = run.accused;
     $("real-h").textContent = `Real citations wrongly called fake: ${oneIn(E.k, E.n)}.`;
-    $("real-p").innerHTML = `We also ran ${num(run.opinions)} published opinions through it: ${num(run.citations)} citations that judges wrote. ${num(P.n)} of them are to reporters where Redline proves fakes. It called ${num(acc)} citations fake, and every one was judged against the raw court records.`;
+    $("real-p").innerHTML = `We also ran ${num(run.opinions)} published opinions through it: ${num(run.citations)} citations that judges wrote. ${num(P.n)} of them are to reporters where Redline proves fakes. It called ${num(acc)} citations fake, and every one was judged against the raw court records.${run.corrections ? ` For ${num(run.corrections.right)} more it gave the right place of a mistyped citation, and ${num(run.corrections.wrong)} times it suggested a change to a citation that was fine.` : ""}`;
     $("judged").innerHTML = `<div class="trk jbar" tabindex="0" role="img" aria-label="${num(J.text)} right, ${num(J.name || 0)} name garbled, ${num(wrong)} wrong" data-tip="${num(acc)} citations called fake">` +
       `<i class="g" style="flex:${J.text} 0 0"></i>${J.name ? `<i class="n" style="flex:${J.name} 0 0"></i>` : ""}<i class="f" style="flex:${wrong} 0 0"></i></div><div class="jd">` +
       `<div class="jrow"><b>${num(J.text)}</b><p><i class="v" style="background:var(--green)"></i>Redline was right: the citation is wrong as printed.</p></div>` +

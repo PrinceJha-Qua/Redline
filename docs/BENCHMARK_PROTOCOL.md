@@ -218,3 +218,9 @@ A missed mark is published as missed.
   Both are in `bench/results`, and the reading is in `bench/million/filings_read_by_hand.json`.
 - **2026-12-31, the records used:** all runs so far read the national file whose SHA-256 begins `f76d04c4`. Pull request 40 replaced it with one that has
   698 more Supreme Court cases (`7b0666dc`). No number here was measured with that one.
+- **2026-12-31, result of the fifth run (`b807f30`):** 1,726,847 real citations and 1,155,000 fakes, all 1,688 jobs finished. Of 652,806 real citations to
+  reporters where Redline proves fakes, 48 were wrongly called fake: 1 in 13,600, mark met, and for the first time the whole 95% range is on the right
+  side of 1 in 10,000. Fakes passed as real: 0.04%, mark met. Proved fake: 75.05%, mark of 80% **missed**: another 18.50% were answered with the right
+  citation, an answer that did not exist when the mark was set, so it is reported beside the mark and not counted for it. The accusations and
+  corrections that the rules could not decide were read by one reader, Claude. Where neither the records nor another citation of the same case could settle
+  it, it counts against Redline. Of 998 corrections of real citations, 5 were wrong. They are not among the 48; with them it is 1 in 12,317.
