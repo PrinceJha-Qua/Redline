@@ -167,10 +167,10 @@ The store holds where a case is printed, not what it says. The words are in SQLi
 | File | What | In git |
 |---|---|---|
 | `core.sqlite` | the 1,000 Supreme Court cases that courts cite most (vols. 1–572), and how many of them use each word | yes, 20 MB |
+| `court_quotes.db` | the words that 3 or more opinions quote from a Supreme Court case or a core case, and 5 or more from any other: 208,241 wordings of 61,519 cases, read out of 37% of CourtListener's opinions (`ingest/court_quotes.py`) | yes, 11 MB |
 | `local.sqlite` | whole volumes you add with `redline opinions add F3d:925` | no |
-| `court_quotes.db` | optional: how other opinions quote each case, a second reading of a page the scan may have misread | no |
 
-Both come from the Caselaw Access Project's page for each case, with its page numbers, footnotes and who wrote each
+The two opinion files come from the Caselaw Access Project's page for each case, with its page numbers, footnotes and who wrote each
 opinion. `python -m ingest.opinions core` rebuilds the committed file in about 3 minutes.
 
 `court_quotes.db` has one table, `q(k, w, n)`: the case ("360 US 264"), a wording courts credit to it, and how many opinions

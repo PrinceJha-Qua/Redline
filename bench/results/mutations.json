@@ -1,6 +1,6 @@
 {
-  "mutations": 29,
-  "killed": 29,
+  "mutations": 30,
+  "killed": 30,
   "results": [
     {
       "mutation": "a volume whose page map disagrees with the courts is still used as proof",
@@ -262,6 +262,15 @@
         "tests/test_quotes.py::test_words_may_be_from_the_opinion_on_appeal"
       ],
       "seconds": 21.9
+    },
+    {
+      "mutation": "words that other courts quote from the case are called missing",
+      "file": "redline/quotes.py",
+      "killed": true,
+      "caught_by": [
+        "tests/test_quotes.py::test_words_other_courts_quote_are_not_called_missing"
+      ],
+      "seconds": 23.7
     }
   ]
 }
