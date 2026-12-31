@@ -450,14 +450,17 @@ def _between(f):
     """The words from "overruled by" to the overruling case's name."""
     if not f["by"] or not f.get("bytext"):
         return ""
-    return f["bytext"][:max(0, f["bytext"].find((f["by"]["name"] or "#")[:12]))].lower()
+    named = f["bytext"].find((f["by"]["name"] or "#")[:12])
+    if named < 0:   # named in short, "by statute on other grounds, Whyte, 928 F.3d at 1331": up to its citation
+        named = f["bytext"].find(f["by"]["text"])
+    return f["bytext"][:max(0, named)].lower()
 
 
 def kind_of(f):
     """(verb, "" for outright | "part" | "other" for on other grounds)"""
     verb = next(v for v in ("disapproved", "abrogated", "overruled") if f["verb"][:6] == v[:6])
     q, more = f["q"], _between(f)
-    if re.search(r"(?:other|different|unrelated).*ground", more) or re.match(r"\s*other parts?\b", f.get("bytext") or ""):   # "abrogated in other part by Bruen"
+    if re.search(r"(?:other|different|unrelated).*ground|(?:other|different|unrelated|separate) (?:parts?|respects?)\b|(?:ir|non-?|not )relevant part", more):
         q += " on other grounds"
     elif re.search(r"\bpar[ti]\b|to the extent", more):
         q += " part"
@@ -498,7 +501,8 @@ class _Lookup:
             return self.short(cite)
         key = _key(cite)
         if key not in self.seen:
-            v = verify(self.store, dict(cite))
+            # here "also" lists the parallel citations of an overruling case; to verify it is a case's other name
+            v = verify(self.store, {k: x for k, x in cite.items() if k != "also" or not isinstance(x, list)})
             self.seen[key] = [v["verdict"], v.get("case") and {k: v["case"][k] for k in ("id", "name", "cite", "court", "year")}]
         verdict, case = self.seen[key]
         return case if verdict == "VERIFIED" else None
@@ -609,6 +613,10 @@ def _joined(overrulings):
     return out
 
 
+# "Floyd v. State, 2024 WL 4757855" names no court, but it is a State's, which cannot overrule a federal one.
+_STATE_CASE = re.compile(r"^(?:State|People|Commonwealth)(?: of [\w ]+)? v\.|v\. (?:State|Commonwealth)$")
+
+
 def gather(statements, look):
     """{overruled case id: rows}, and why the other statements were left out."""
     cases, why = defaultdict(lambda: defaultdict(list)), Counter()
@@ -627,7 +635,7 @@ def gather(statements, look):
             why["both are the same case"] += 1
         elif not of["year"] <= by["year"] <= int(f["src"][4][:4]) + 1:
             why["the years do not fit"] += 1
-        elif could_overrule(by, of) is False:
+        elif could_overrule(by, of) is False or not by["id"] and _STATE_CASE.search(by["name"]) and re.match(r"F(?:2d|3d|4th|Supp)", of["id"]):
             why["that court could not overrule it"] += 1
         elif (of["id"], by["id"]) in MISTAKEN:
             why["checked by hand and wrong"] += 1

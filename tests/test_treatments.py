@@ -40,6 +40,8 @@ def tied(text):
      ("907 F.3d 659", "597 U.S. 1", ("abrogated", "other"))),
     ("Fyock v. Sunnyvale, 779 F.3d 991, 998 (9th Cir. 2015), abrogated in other part by Bruen, 597 U.S. 1.",
      ("779 F.3d 991", "597 U.S. 1", ("abrogated", "other"))),
+    ("Salem v. Holder, 647 F.3d 111 (4th Cir. 2011), abrogated in an irrelevant part by Moncrieffe, 569 U.S. 184.",
+     ("647 F.3d 111", "569 U.S. 184", ("abrogated", "other"))),
     ("Roary v. State, 385 Md. 217, 867 A.2d 1095 (2005), is overruled.", ("385 Md. 217", None, ("overruled", ""))),
     ("In doing so, we overrule our decision in Jackson v. State, 276 Ga. 408 (577 SE2d 570) (2003).",
      ("276 Ga. 408", None, ("overruled", ""))),
@@ -72,6 +74,8 @@ def test_a_dissent_cannot_announce_an_overruling_but_may_report_one():
 
 
 def test_a_case_that_only_reports_the_change_is_not_the_overruler():
+    (f,) = finds("United States v. Mozie, 752 F.3d 1271, 1283 (11th Cir. 2014), abrogated by statute on other grounds, Whyte, 928 F.3d 1317.")
+    assert t.only_recognised(f)
     (f,) = finds("Library of Cong. v. Shaw, 478 U.S. 310 (1986), abrogated by statute on other grounds as recognized in "
                  "Landgraf v. USI Film Prods., 511 U.S. 244 (1994).")
     assert t.only_recognised(f)
@@ -272,3 +276,17 @@ def test_two_cases_against_the_same_government_are_two_overrulings():
     ("261 A.3d 381", 2021, False), ("886 S.E.2d 393", 2023, False), ("410 U.S. 113", 1973, False)])
 def test_a_citation_that_cannot_be_from_that_year_is_not_repeated(cite, year, mistyped):
     assert t._mistyped(cite, year) is mistyped
+
+
+def test_an_overruling_case_with_parallel_citations_can_be_verified(tmp_path):
+    (f,) = finds("Conley v. Gibson, 355 U.S. 41 (1957), abrogated by Bell Atl. Corp. v. Twombly, 550 U.S. 544, 127 S. Ct. 1955 (2007).")
+    assert isinstance(f["by"]["also"], list) and f["by"]["also"]
+    assert t._Lookup(tmp_path / "seen.json")(f["by"])["id"] == "US:550:544"
+
+
+def test_a_state_case_known_only_by_a_westlaw_number_does_not_overrule_a_federal_one(tmp_path):
+    f = {"src": ["courtlistener~1", "Later v. Later", ["700 S.W.3d 1"], "", "2025-01-01"]}
+    told = finds("United States v. Garrett, 24 F.4th 485 (5th Cir. 2022), abrogated on other grounds by Floyd v. State, "
+                 "No. PD-1048-23, 2024 WL 4757855 (Tex. Crim. App. Nov. 13, 2024).")
+    out, why = t.gather([{**told[0], **f}], t._Lookup(tmp_path / "seen.json"))
+    assert out == {} and why["that court could not overrule it"] == 1
