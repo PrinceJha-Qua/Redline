@@ -652,7 +652,7 @@ def extract(text):
         header = not short and bool(re.search(r"\b[A-Z][A-Z.,'’&\- ]{4,} [Vv]\. [A-Z][A-Z.,'’&\- ]*[A-Z.]\s*$", flat[max(0, start - 160):start]))
         # "534 F.3d 98 Nos. 18-1498, et al. 837 (10th Cir. 1997)": 98 is the number of the page that ends there
         header = header or not short and len(c.groups.get("page") or "") < 3 and bool(re.match(
-            r"\s(?:Nos?\. ?\d|Id\. at|Appellate Case|Case:? \d|USCA|[A-Z][A-Z.,'’&\- ]{3,} V\. )", after))
+            r"\s(?:[“\"]?[A-Z][a-z]+ [a-zA-Z]+ [a-z]+|Nos?\. ?\d|Id\. at|Appellate Case|Case:? \d|USCA|[A-Z][A-Z.,'’&\- ]{3,} V\. )", after))
         court = m.group(1).strip(" ,") if m else ""
         pin = c.metadata.pin_cite or ""
         pin_page = int(re.match(r"\D*(\d+)", pin).group(1)) if re.match(r"\D*(\d+)", pin) else None
@@ -663,6 +663,12 @@ def extract(text):
             matched = re.split(r"\bat\b", typed)[0] + matched[matched.rfind("at "):] if short and "at " in matched else typed
         if not short and page.isdigit() and len(page) < 3 and (gap := wide.get(end - len(page) - 1)):
             matched = matched[:-len(page)].rstrip() + " " * gap + page  # verify() asks whether 23 in "S. Ct.   23" is a line number
+        broken_up = re.match(r"((?: \d){1,3})(?=,| ?\(\D|\.\s)", after) if not short and page.isdigit() and len(page) <= 2 else None
+        if broken_up and len(page + broken_up.group(1).replace(" ", "")) <= 4:  # "736 F. Supp. 2d 3 9 1, 399": a PDF spaced out the digits
+            joined = page + broken_up.group(1).replace(" ", "")
+            matched, page = matched[:matched.rfind(page)] + joined, joined
+            end += broken_up.end()
+            after = flat[end:end + 80]
         moved = _AFTER_LINE_NUMBER.match(after) if not short and not _DATABASE.search(reporter) and page.isdigit() and int(page) < 100 else None
         if moved:  # "140 S. Ct.  23 1721, 1723": 23 is a line number of pleading paper, 1721 the page
             matched, page = matched[:matched.rfind(page)].rstrip() + " " + moved.group(1), moved.group(1)

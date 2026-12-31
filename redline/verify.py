@@ -641,7 +641,7 @@ _STROKES = str.maketrans({**dict.fromkeys("aceo", "o"), **dict.fromkeys("iltfjr1
 
 
 def _same_strokes(a, b):
-    return len(a) >= 4 and len(b) >= 4 and a.translate(_STROKES) == b.translate(_STROKES)
+    return max(len(a), len(b)) >= 4 and a.translate(_STROKES) == b.translate(_STROKES)
 
 
 def _garbled(cited, name):
@@ -650,7 +650,7 @@ def _garbled(cited, name):
     ours, real = ([_letters(x) for x in re.split(r"\s+v\.?\s+", _strip_court_tail(n))] for n in (cited, name))
     if len(ours) != 2 or len(real) != 2:
         return False
-    nation = [bool(re.fullmatch(r"unitedstates(ofamenca)?|us|usa", x)) for x in (*ours, *real)]
+    nation = [bool(re.fullmatch(r"unitedstates(ofamenca|ofamerica)?|usa?", x)) for x in (*ours, *real)]
     if all(a == b or _same_strokes(a, b) or nation[i] and nation[2 + i] for i, (a, b) in enumerate(zip(ours, real))) \
             or any(a != b and len(a) >= 5 and _same_strokes(a, b) for a, b in zip(ours, real)):
         return True
@@ -679,7 +679,11 @@ def _doubt(store, cite, result):
     if cite.get("cut") or str(cite.get("page_text") or "").startswith("0"):
         return (f"The page number of {cite['text']} is cut off or misread where the brief's text was made, so Redline cannot tell which page is meant. "
                 "Check this citation by hand.", "page_unclear")
-    if result.get("problem") in ("wrong_name", "inside_other_case") and not cite["name"]:
+    if cite["reporter"] == "A.D." and (cite["volume"] or 0) <= 100 and any(not b["reporter"].startswith(("N.Y", "A.D.", "Misc")) for b in cite.get("beside", ())):
+        return (f"\"{cite['text']}\" follows another state's reports, so \"A.D.\" here is probably American Decisions, which Redline does not hold, and not "
+                "New York's Appellate Division Reports. Check this citation by hand.", "other_reporter")
+    if result.get("problem") in ("wrong_name", "inside_other_case") and not cite["name"] \
+            and (not re.fullmatch(r"[^\d]*[a-z]{3}[^\d]*", cite.get("short_name") or "") or result["problem"] == "wrong_name"):  # "Atkins, 536 U.S. 14" has one
         return (f"Redline could not read a case name before {cite['text']}, so it cannot tell whether {_short(case) if case else 'the case there'} is "
                 "the one meant. Check this citation by hand.", "name_unclear")
     if result.get("problem") not in ("wrong_name", "inside_other_case") or not case or not readings:
@@ -806,6 +810,7 @@ def verify(store, cite, as_of=None):
             result = _unverifiable(cite, f"This looks like a typing slip. {cite['text']} is {'in ' + _short(there) if there else 'not where Redline has this case'}, "
                                          + why, reason_code="mistyped")
             result["correction"] = {k: meant[k] for k in ("id", "name", "cite", "court", "year")}
+            result["suggestions"] = [{**result["correction"], "cited_by": None}]  # the repair the site, Word and the marked-up brief offer
             result["evidence"]["nodes"] = [_evidence_case(meant, "actual")]
     return result
 
