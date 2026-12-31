@@ -237,4 +237,6 @@ A missed mark is published as missed.
   the national file of pull request 40 after `python -m ingest.renumber`, which moves 1,418 cases to the page where courts cite them (SHA-256 begins
   `ef315af1`). The judge and the planted fakes still use the raw records, where those pages are wrong, so a planted citation from such a page
   can count against Redline although Redline is right. Nothing is taken out for it. **Track 6** is repeated with new fakes (seed `20270105`) on the same version;
-  the first result is kept in `bench/results/million-styles-before.json`.
+  the first result stays in `bench/results/million-styles.json`, the new one is `million-styles-2.json`.
+- **2026-12-31, result of Track 6 again (`ce091d8`), 18,480 new fakes in each style:** proved or repaired: Bluebook 93.3%, California 93.3%, New York 92.2%. Missed:
+  0.05%, 0.04% and 0.05%. All were read as citations. In Bluebook style 10 passed; in the first run it was 2.
