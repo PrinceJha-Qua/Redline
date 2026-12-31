@@ -2,8 +2,8 @@
 .git
 **/__pycache__
 data/raw
-data/packs/*
-!data/packs/redline-us-all-hybrid
+data/redline-us.sqlite
+data/*.part
 data/scratch
 bench/results
 *.egg-info

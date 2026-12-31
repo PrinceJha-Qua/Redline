@@ -17,16 +17,16 @@ from pathlib import Path
 
 from ingest.courtlistener import REPORTERS
 from redline.citations import is_caption, name_tokens, names_agree
-from redline.service import store as graph
+from redline.service import store as open_store
 from redline.verify import common_words, coverage
 
 OUT = Path(__file__).resolve().parents[1] / "data" / "contested.txt.gz"
 
 
 def main(path):
-    store = graph()
+    store = open_store()
     common = common_words(store)
-    proves = {r["prefix"] for r in store.query("MATCH (r:Reporter) RETURN r.prefix AS prefix, r.proves AS proves") if r["proves"] is not False}
+    proves = {r["prefix"] for r in store.query("SELECT prefix, proves FROM reporters") if r["proves"] is not False}
     said = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(set)))
     with gzip.open(path, "rt") as f:
         for line in f:
@@ -35,14 +35,10 @@ def main(path):
                 said[f"{REPORTERS[rep]}:{vol}"][int(page)][name].add(citing)
     kept = []
     for key in sorted(said):
-        row = store.query("MATCH (v:Volume {key: $key}) RETURN v.starts AS starts, v.ends AS ends, v.names AS names, v.titles AS titles", {"key": key})
-        if not row or not row[0]["starts"]:
-            continue
-        v = row[0]
         there = collections.defaultdict(list)
-        for i, (a, b) in enumerate(zip(v["starts"], v["ends"])):
-            full = f"{v['names'][i]}\t{(v['titles'] or [''] * (i + 1))[i] or ''}"
-            for p in range(a, min(b, a + 400) + 1):
+        for c in store.query("SELECT name, title, first_page, last_page FROM cases WHERE volume = :key", {"key": key}):
+            full, a = f"{c['name']}\t{c['title'] or ''}", c["first_page"]
+            for p in range(a, min(c["last_page"], a + 400) + 1):
                 if p in said[key]:
                     there[p].append((full, set(name_tokens(full))))
         for page, names in said[key].items():

@@ -1,11 +1,11 @@
 {
-  "store": "data/redline-us",
-  "nodes": 219772,
-  "relationships": 1374372,
-  "page_lookups": 264100,
+  "store": "redline-us.sqlite",
+  "cases": 362922,
+  "citations": 987792,
+  "page_lookups": 551521,
   "page_disagreements": [],
-  "chain_cases": 15685,
+  "chain_cases": 19493,
   "chain_disagreements": [],
   "agree": true,
-  "seconds": 80.3
+  "seconds": 16.6
 }

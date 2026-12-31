@@ -1,6 +1,6 @@
 """The text of opinions, kept on this machine, so a quotation can be compared with the words the court wrote.
 
-The Relate stores hold where every case is printed, not what it says. The words live beside them in SQLite
+The stores hold where every case is printed, not what it says. The words live beside them in SQLite
 files under data/opinions/ (or REDLINE_OPINIONS), one row per case, keyed by the same case id:
 
     core.sqlite    committed: the Supreme Court cases courts cite most, and how many use each word

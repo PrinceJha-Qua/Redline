@@ -1,5 +1,8 @@
 # Scaling Relate to every published US case
 
+> **History.** Redline moved to SQLite on 2026-12-31 ([STORE.md](STORE.md)). This page describes the store before that, and the
+> commands in it work at commit `89470cc`.
+
 Redline started with 170,651 cases (U.S. Reports and F.3d). It now serves **6,585,543 cases from 387
 federal and state reporters** in one Relate store:
 - about **6.1 GB of RAM**

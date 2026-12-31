@@ -1,12 +1,12 @@
-"""Build the citation directory: which case is at a citation, for every citation the graph does not answer.
+"""Build the citation directory: which case is at a citation, for every citation the store does not answer.
 
     python -m ingest.directory cites      # Westlaw and Lexis numbers in court opinions -> database_attested.tsv.gz
     python -m ingest.directory build      # -> data/directory/citations.sqlite
     python -m ingest.directory lawsuits   # -> data/directory/lawsuits.sqlite
 
-The Caselaw Access Project scanned one reporter for each case, so the graph knows "20 Cal. 2d 1" but not the same case at
+The Caselaw Access Project scanned one reporter for each case, so the store knows "20 Cal. 2d 1" but not the same case at
 "123 P.2d 456". CourtListener lists 18 million citations: parallel reporters, Westlaw and Lexis numbers, the numbers
-states give their own opinions, and 600 smaller reporters. This file holds the ones the graph has no case for.
+states give their own opinions, and 600 smaller reporters. This file holds the ones the store has no case for.
 
 An entry only ever helps to verify a citation. It is a row in a SQLite file, read from disk by key, so it costs a
 hosted copy no memory.
@@ -24,8 +24,6 @@ from collections import Counter, defaultdict
 from itertools import groupby
 from pathlib import Path
 
-import relate
-
 from ingest.attest import _pattern, about_fakes, held_out
 from ingest.courtlistener import DATABASE, RAW, RELEASE, around, table
 from ingest.modern_maps import _court, _key, _name
@@ -34,7 +32,7 @@ from redline.directory import DEFAULT, after_number, before_number, court_key, d
 from redline.verify import common_words_of
 
 ROOT = Path(__file__).resolve().parents[1]
-STORE = ROOT / "data" / "packs" / "redline-us-all-hybrid"
+STORE = ROOT / "data" / "redline-us-all.sqlite"
 
 
 # ---- what courts write next to a Westlaw or Lexis number
@@ -141,8 +139,8 @@ def attest(db, series, courts, starts, say):
     with open(listing, "w") as f:
         for name_, vol, page, name, court, date, by in witnesses():
             name_ = spelled.setdefault(_squash(name_), name_)
-            if in_graph(starts.get((name_, vol), {}).get(page), name):
-                continue  # the graph answers this one
+            if in_store(starts.get((name_, vol), {}).get(page), name):
+                continue  # the store answers this one
             sid = series.setdefault(name_, len(series) + 1)
             f.write(f"{sid} {vol} {page}\t{name}\t{court}\t{date}\t{by}\n")
             citing.add(by)
@@ -150,7 +148,7 @@ def attest(db, series, courts, starts, say):
             if date:
                 wanted.add(hash((_key(name), date[:4])))
     subprocess.run(["sort", "-S", "2G", "-T", str(RAW), "-o", str(listing), str(listing)], check=True, env={**os.environ, "LC_ALL": "C"})
-    say(f"{n:,} citations written by {len(citing):,} opinions, to places the graph has no case for")
+    say(f"{n:,} citations written by {len(citing):,} opinions, to places the store has no case for")
     lawsuit, written = {}, {}
     decided = defaultdict(list)  # (name, year) -> CourtListener's decisions
     with gzip.open(RAW / "clusters.tsv.gz", "rt") as f:
@@ -230,30 +228,19 @@ CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT);
 """
 
 
-def graph_starts(path):
-    """{(reporter, volume): {first page: [(case id, name)]}} of the graph. Read in a process of its own, which gives the
-    graph's 6 GB back when it ends."""
-    with mp.get_context("spawn").Pool(1) as pool:
-        return pool.apply(_graph_starts, (str(path),))
-
-
-def _graph_starts(path):
-    con = relate.connect(path, read_only=True)
-    cur = con.cursor()
+def store_starts(path):
+    """{(reporter, volume): {first page: [(case id, name)]}} of the store."""
     out = {}
-    cur.execute("MATCH (r:Reporter) RETURN r.abbr AS abbr")
-    for abbr in [r["abbr"] for r in map(dict, cur.fetchall())]:
-        cur.execute("MATCH (v:Volume {reporter: $r}) RETURN v.vol AS vol, v.starts AS starts, v.ids AS ids, v.names AS names", {"r": abbr})
-        for v in map(dict, cur.fetchall()):
-            pages = out[abbr, v["vol"]] = {}
-            for p, i, n in zip(v["starts"] or [], v["ids"] or [], v["names"] or []):
-                pages.setdefault(p, []).append((i, n))
+    con = sqlite3.connect(f"{Path(path).resolve().as_uri()}?mode=ro", uri=True)
+    for rep, vol, page, i, name in con.execute(
+            "SELECT v.reporter, v.vol, c.first_page, coalesce(c.id, v.key || ':' || c.first_page), c.name FROM volumes v JOIN printed c ON c.volume = v.n ORDER BY c.n"):
+        out.setdefault((rep, vol), {}).setdefault(page, []).append((i, name))
     con.close()
     return out
 
 
-def in_graph(here, name):
-    """The id of the graph's case on a page that has this name. Several short cases can share a page."""
+def in_store(here, name):
+    """The id of the store's case on a page that has this name. Several short cases can share a page."""
     key = _key(name)
     return next((i for i, n in here or () if _key(n) == key), None) or next((i for i, n in here or () if names_agree(name, n)), None)
 
@@ -274,8 +261,8 @@ def build(store=STORE, release=RELEASE, listed_only=False):
     work.unlink(missing_ok=True)
     db = sqlite3.connect(work)
     db.executescript("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA cache_size=-400000;" + SCHEMA)
-    starts = graph_starts(store)
-    say(f"{len(starts):,} volumes in the graph")
+    starts = store_starts(store)
+    say(f"{len(starts):,} volumes in the store")
 
     db.execute("ATTACH ':memory:' AS mem")
     db.execute("CREATE TABLE mem.names (id INTEGER PRIMARY KEY, name TEXT)")
@@ -300,15 +287,15 @@ def build(store=STORE, release=RELEASE, listed_only=False):
         v, p, c = int(vol), page_key(page), int(cluster)
         here = starts.get((rep, v), {}).get(p)
         name = db.execute("SELECT name FROM mem.names WHERE id = ?", (c,)).fetchone() if here else None
-        known = in_graph(here, name[0]) if name else None
-        if known:  # the graph has this case here: keep only the way back to it
+        known = in_store(here, name[0]) if name else None
+        if known:  # the store has this case here: keep only the way back to it
             graph.setdefault(c, known)
-            stats["in the graph"] += 1
+            stats["in the store"] += 1
             continue
         put(rep, v, p, c, 0)
         listed.add(c)
     db.execute("DROP TABLE mem.names")
-    say(f"{rows:,} citations the graph lacks, of {len(listed):,} cases; {dict(stats)}")
+    say(f"{rows:,} citations the store lacks, of {len(listed):,} cases; {dict(stats)}")
 
     courts, court_id = {}, {}
     for cid, cite, full in table("courts", ("id", "citation_string", "full_name"), release):
@@ -432,7 +419,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=("cites", "build", "lawsuits"))
     ap.add_argument("--workers", type=int, default=mp.cpu_count())
-    ap.add_argument("--store", default=STORE, help="the graph whose cases are left out")
+    ap.add_argument("--store", default=STORE, help="the store whose cases are left out")
     ap.add_argument("--listed-only", action="store_true", help="leave out what is known only from court opinions")
     a = ap.parse_args()
     {"cites": lambda: cites(a.workers), "build": lambda: build(a.store, listed_only=a.listed_only), "lawsuits": lawsuits}[a.step]()

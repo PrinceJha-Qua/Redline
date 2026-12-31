@@ -1,3 +1,5 @@
+> **History.** This is the hackathon submission, built on Relate: commit `89470cc`. Redline has since moved to SQLite ([STORE.md](STORE.md)).
+
 # Redline: Devpost submission
 
 Each section below matches a field on the Devpost form.
