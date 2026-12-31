@@ -22,6 +22,7 @@ from .citations import COVERED, PARALLEL, both_parties, comparable, extract, is_
 from .directory import LAWSUITS, LOOKUP, directory, page_key
 from .reporters import year_outside_series
 from .status import STANDS_ON, status_of
+from .store import is_recording
 
 _CASE_COLUMNS = "id, name, title, cite, court, year, first_page, last_page, stub, cluster, attested, sure_last"
 
@@ -288,7 +289,7 @@ def _sound_here(store, key, volume, at_page, page):
     stray = tuple(volume["cited_starts"] or ())
     return (bool(stray) and bool(at_page) and key not in _SCRAMBLED and all(abs(p - page) > NEAR for p in stray)
             and not any(c["first_page"] <= p <= c["last_page"] for c in at_page for p in stray)
-            and _misplaced(store, key, stray) <= MISPLACED)
+            and (_misplaced.__wrapped__ if is_recording() else _misplaced)(store, key, stray) <= MISPLACED)
 
 
 def _try_proves_prefixes():
@@ -461,7 +462,7 @@ def _another_caption(cite, cases):
 
 def _guessed(parties):
     """eyecite's guess at the name, when it reads like one: "the Interest of Beste". Not "affirmed by the Third District"."""
-    ok = re.match(r"(?:the )?(?:Interest|Matter|Estate|Custody|Marriage|Guardianship|Adoption|Welfare) of [A-Z]|[A-Z][^;:§\[\]\d]* v\. [A-Z][^;:§\[\]\d]*$", parties)
+    ok = re.match(r"(?:the )?(?:Interest|Matter|Estate|Custody|Marriage|Guardianship|Adoption|Welfare|Succession) of [A-Z]|[A-Z][^;:§\[\]\d]* v\. [A-Z][^;:§\[\]\d]*$", parties)
     return parties if ok else ""
 
 
@@ -479,6 +480,37 @@ def _printed_in(cited, title):
     return bool(ours) and any(all(a == b or _same_word(a, b) for a, b in zip(ours, theirs[i:])) for i in range(len(theirs) - len(ours) + 1))
 
 
+# "In re Finjan Holdings, Inc. Secs. Litig." is Grier v. Finjan Holdings: these say what the suit is about, not whose it is.
+_KIND_OF_SUIT = frozenset(name_tokens("litig litigation secs securities derivative shareholder shareholders antitrust products product liability liab practices sales "
+                                      "marketing cases actions class erisa patent"))
+
+
+def _telling_word_missing(readings, name, title):
+    """In no reading of the brief's name does the rarest word of either party stand in the case's name or full title:
+    "In re Brian F." for Bellamy v. Fischer. False when there is no word to go by."""
+    there = set(name_tokens(_spelled_out(name))) | set(name_tokens(_spelled_out(title or "")))
+    run, first, seen = _letters(name), _initials(_fold(name)), False
+    for x in readings:
+        for party in re.split(r"\s+v\.?\s+", x):
+            words = name_tokens(_spelled_out(party))
+            if any(a + b in there for a, b in zip(words, words[1:])):
+                return False
+            own = [w for w in set(words) - _ROLES if len(w) >= 4 and w != "pship" and re.search("[aeiouy]", w)]
+            if not own or len(own) < len(set(words) - _ROLES) and any(len(w) <= 7 and w in first for w in words):
+                if set(words) - _ROLES:
+                    return False  # only short forms: nothing to go by
+                continue
+            own = [w for w in own if w not in _KIND_OF_SUIT]
+            if not own:
+                continue
+            seen, rarest = True, max(own, key=lambda w: (1 / _name_words().get(w, 1 / 512), w))
+            if rarest in there or len(rarest) >= 5 and rarest in run or len(rarest) <= 7 and rarest in first \
+                    or any(o != "state" and _same_word(rarest, o) and (rarest[:4] == o[:4] or len(rarest) <= 5 and rarest[-1] == o[-1]  # "Int'l"
+                                                                         or SequenceMatcher(None, rarest, o).ratio() >= 0.7) for o in there):
+                return False
+    return seen
+
+
 def _thin(cite, result):
     """A match that rests on "In re", "Ex parte" or one everyday word is no match."""
     case = result["case"]
@@ -490,6 +522,10 @@ def _thin(cite, result):
         return False  # word for word, and so not the "Stein" of "Steinbrenner"
     if cited.startswith("v. ") or " v. " in cited and not is_caption(cited) and re.search(r"\sv\.?\s", case["name"]) and both_parties(cited, (case["name"],)):
         return False
+    if re.match(r"In re [A-Z][\w'’]+ [A-Z]\b\.?$", cited) and re.search(r"\b(?:Services|Servs|Agency|Welfare|Children)\b.* v\. .+ [A-Z]\.$", case["name"]):
+        return False  # "In re Anthony T.": a child, in a case the data names by the county's agency and a parent's initial
+    if _telling_word_missing({x for x in (cited, *_readings(cite)) if x}, case["name"], result.get("title")):
+        return True
     known = [name_evidence(x, case["name"], result.get("title")) for x in {cited, *_readings(cite)}]
     known = [b for b in known if b is not None]
     if not known and case["name"] and " v. " in cited and comparable(cited) and not comparable(case["name"]):
@@ -646,15 +682,15 @@ def _mistyped(store, cite):
     prefixes, common = reporter_prefixes(store), common_words(store)
     places = [(reporter, v, page) for v in _one_slip(vol)] + [(reporter, vol, p) for p in _one_slip(page)]
     places += [(r, vol, page) for family in _SERIES if reporter in family for r in family if r != reporter]
-    found = {}
+    found, readings, two = {}, _readings(cite), re.search(r"\sv\.?\s", name)
     for r, v, p in places:
         if r not in prefixes:
             continue
         key = f"{prefixes[r]}:{v}"
         for c in store.query(_AT_PAGE, {"key": key, "page": p}):
-            if c["first_page"] != p or not any(_agree(x, _names(c), common) for x in _readings(cite)) or re.search(r"\sv\.?\s", name) and not same_parties(name, c["name"]):
+            if c["first_page"] != p or two and not same_parties(name, c["name"]) or not any(_agree(x, _names(c), common) for x in readings):  # the quick test first
                 continue
-            bits = max((name_evidence(x, c["name"], c.get("title"), same=None) or 0) for x in {name, *_readings(cite)})
+            bits = max((name_evidence(x, c["name"], c.get("title"), same=None) or 0) for x in {name, *readings})
             if _letters(name) == _letters(c["name"]) and set(name_tokens(name)) - _ROLES - set(_name_words()):
                 bits += 5  # letter for letter, with a word too rare for the list: "Blockburger v. United States"
             gap = abs(year - c["year"]) if year and c.get("year") else None
@@ -710,6 +746,8 @@ def verify(store, cite, as_of=None):
     if result["verdict"] == "FABRICATED" or result["verdict"] == "UNVERIFIABLE" and result.get("reason_code") in _MAYBE_A_SLIP:
         there, beside = result.get("page_case"), None
         meant = _mistyped(store, cite)
+        if not meant and cite.get("first") and (whole := _mistyped(store, cite["first"])) and cite["page"] in range(whole["first_page"], whole["last_page"] + 1):
+            meant = whole  # the short form of a citation with a slip in it has the same slip
         if meant:
             why = f"but {_short(meant)}, is one digit or series away. Correct the citation."
         elif (beside := _proved_beside(store, cite)) and not accused:

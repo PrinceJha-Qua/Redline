@@ -1,7 +1,7 @@
 {
  "store": "data/redline-us-all.sqlite",
  "volumes": 40118,
- "cases": 6585520,
+ "cases": 6586218,
  "volumes_differing": 0,
  "volume_examples": [],
  "caution_edges_raw": 121373,
@@ -15,5 +15,5 @@
   "weight": []
  },
  "agree": true,
- "seconds": 373.8
+ "seconds": 333.7
 }

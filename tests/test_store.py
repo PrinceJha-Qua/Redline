@@ -63,3 +63,48 @@ def test_appeals_courts_rest_on_chevron(store):
 def test_store_is_read_only(store):
     with pytest.raises(sqlite3.OperationalError, match="readonly"):
         store.query("DELETE FROM printed")
+
+
+# ---- cases the scans of the U.S. Reports lack (ingest/missing_us.py)
+
+FILLED = [("Bivens v. Six Unknown Named Agents", "403 U.S. 388", 1971), ("Reynolds v. Sims", "377 U.S. 533", 1964),
+          ("Massiah v. United States", "377 U.S. 201", 1964), ("Wyman v. Bowens", "397 U.S. 49", 1970),
+          ("United States v. Dixon", "509 U.S. 688", 1993), ("Buckley v. Valeo", "424 U.S. 1", 1976)]
+
+
+def _say(store, text):
+    from redline.citations import extract
+    from redline.verify import verify
+    return verify(store, extract(text)[0])
+
+
+@pytest.mark.parametrize("name, cite, year", FILLED)
+def test_cases_the_scans_lack_are_verified_and_prove_no_fake(store, monkeypatch, name, cite, year):
+    monkeypatch.setenv("REDLINE_DIRECTORY", "none")
+    v = _say(store, f"{name}, {cite} ({year}).")
+    assert v["verdict"] == "VERIFIED" and v["case"]["cluster"] and not v["warnings"], v["reason"]
+    # another name at that page: the scan is known to be wrong here, so nothing is proved
+    volume, page = cite.split(" U.S. ")
+    assert _say(store, f"Harrington v. Pemberton Mills, {cite} ({year}).")["verdict"] == "UNVERIFIABLE"
+    if name != "Wyman v. Bowens":  # one page long: the scan has the case after it, and that one can prove a fake
+        assert _say(store, f"Harrington v. Pemberton Mills, {volume} U.S. {int(page) + 1} ({year}).")["verdict"] == "UNVERIFIABLE"
+
+
+def test_a_pin_deep_inside_a_filled_case_is_no_mistake(store):
+    v = _say(store, "United States v. Dixon, 509 U.S. 688, 696 (1993).")  # the scan starts the case at page 690
+    assert v["verdict"] == "VERIFIED" and not v["warnings"]
+
+
+def test_a_filled_case_carries_its_overruling(store):
+    v = _say(store, "Strawbridge v. Curtiss, 7 U.S. 267 (1806).")
+    assert v["verdict"] == "VERIFIED" and v["status"].startswith("overruled"), v
+
+
+def test_filled_cases_leave_existing_ids_alone(store):
+    import json
+    from ingest.build_store import MISSING
+    for m in json.loads(MISSING.read_text(encoding="utf-8")):
+        rows = store.query("SELECT id, name, cluster FROM cases WHERE volume = :v AND first_page = :p ORDER BY n", {"v": f"US:{m['volume']}", "p": m["page"]})
+        ours = [r for r in rows if r["cluster"] == m["cluster"]]
+        assert len(ours) == 1 and len({r["id"] for r in rows}) == len(rows), (m, rows)
+        assert all(int((r["id"].split(".") + ["1"])[1]) < int((ours[0]["id"].split(".") + ["1"])[1]) for r in rows if not r["cluster"])

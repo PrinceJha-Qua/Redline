@@ -160,7 +160,7 @@ Each fix came from reading a false alarm:
 
 **An independent implementation.** `bench/crosscheck.py` reads the store's tables whole into plain Python (362,922 cases, 987,792 citations) and recomputes the two answers every verdict rests on. Which case owns a page: 551,521 lookups (every case's first and last page, and 40 random pages per volume), 0 disagreements with the SQL in `redline/verify.py`. What a case stands on: 19,493 cases citing an overruled case, 0 disagreements with `redline/status.py`.
 
-**Would the tests notice?** `bench/mutations.py` breaks one safeguard at a time in a copy of the code and runs the test suite: 26 of 26 mutations are caught.
+**Would the tests notice?** `bench/mutations.py` breaks one safeguard at a time in a copy of the code and runs the test suite: 30 of 30 mutations are caught.
 
 | Safeguard removed | Caught by |
 |---|---|
