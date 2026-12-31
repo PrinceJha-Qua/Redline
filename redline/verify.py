@@ -254,7 +254,9 @@ def _readings(cite):
     short = cite.get("short_name", "")
     if re.search(r"^\d|\d\s+[A-Z][\w.' ]*\s\d|\bCourt\b|^(?:Wall|Pet|How|Cranch|Wheat|Dall)\b", short):  # "14 Wall. 511, 81 U.S. 511", "affirmed by the Supreme Court in 1915"
         short = ""
-    out = [y for x in (cite["name"] or short, cite.get("also", ""), cite.get("parties", "")) if x and comparable(y := without_history(x))]
+    name = re.sub(r"\s?\[[A-Z][\w.’' ]*\](?=\s[A-Z])", "", cite["name"] or "")  # "United States v. [Billy] Young"
+    name = re.sub(r"^.*?\b\d{4} Order, (?=[A-Z])", "", name)  # "the Court's September 6, 2012 Order, Coleman v. Thompson"
+    out = [y for x in (name or short, cite.get("also", ""), cite.get("parties", "")) if x and comparable(y := without_history(x))]
     # "...to pass FACE, United States v. Wilson": the word before the comma may belong to the sentence
     for x in list(out):
         left, v, right = x.partition(" v. ")
@@ -552,7 +554,7 @@ def _contested():
 
 
 # "Co. v. Board of Ed.", cut from "Norton Realty &c. Co. v. Board of Ed.", or a sentence about another case
-_HALF_A_NAME = re.compile(r"^(?:Co|Inc|Corp|Ltd|LLC|L\.L\.C|Am)\b[.,]* |\bsupra\b|\bId\.?$|\d, (?:is|was|are|the)\b|[“”]|\b(?:In this case|held that)\b"
+_HALF_A_NAME = re.compile(r"^(?:Co|Inc|Corp|Ltd|LLC|L\.L\.C|Am|Assn|Ass[’']n|Ctr)\b[.,]* |\bSupreme Court (?:relied|held|said|found)\b|\bsupra\b|\bId\.?$|\d, (?:is|was|are|the)\b|[“”]|\b(?:In this case|held that)\b"
                           # another citation, a page number or a footnote number inside the name: "Wever v. Lincoln Cty., 388 F.3d 601, 606 Crandell"
                           r"|, ?\d+ [A-Z][\w.]*\.|, \d+(?: \w+)?$|\bNo\. ?\d|^\d{4} \d|^[^v]*[.,] \d{1,2} [A-Z][a-z]+ (?:.* )?v\. ")
 
@@ -570,16 +572,26 @@ def _same_strokes(a, b):
     return max(len(a), len(b)) >= 4 and a.translate(_STROKES) == b.translate(_STROKES)
 
 
+def _near(a, b):
+    """The letters of one name, misread or mistyped: "Bern" and "Benn", "Rearm" and "Hearne", "Riff" and "Iliff"."""
+    if min(len(a), len(b)) < 3 or abs(len(a) - len(b)) > 2:
+        return False
+    alike, strokes = SequenceMatcher(None, a, b).ratio(), SequenceMatcher(None, a.translate(_STROKES), b.translate(_STROKES)).ratio()
+    return alike >= 0.6 and (a[0] == b[0] or a[-1] == b[-1]) or strokes >= 0.8 and alike >= 0.5
+
+
 def _garbled(cited, name):
     """One party is the same and the other reads like a scan or a slip of it: "United States v. Hides" for "United States v. Hicks",
     "Kurds v. State" for "Kunis v. State"."""
-    ours, real = ([_letters(x) for x in re.split(r"\s+v\.?\s+", _strip_court_tail(n))] for n in (cited, name))
+    ours, real = ([_letters(x) for x in re.split(r"\s+v\.?\s+", re.sub(r"\s+ex rel\..*", "", _strip_court_tail(n)))] for n in (cited, name))
     if len(ours) != 2 or len(real) != 2:
         return False
     nation = [bool(re.fullmatch(r"unitedstates(ofamenca|ofamerica)?|usa?", x)) for x in (*ours, *real)]
     if all(a == b or _same_strokes(a, b) or nation[i] and nation[2 + i] for i, (a, b) in enumerate(zip(ours, real))) \
             or any(a != b and len(a) >= 5 and _same_strokes(a, b) for a, b in zip(ours, real)):
         return True
+    if all(a == b or nation[i] and nation[2 + i] or a.startswith("state") and b.startswith("state") or _near(a, b) for i, (a, b) in enumerate(zip(ours, real))):
+        return True  # "Hass v. Hinkle" for "Haas v. Henkel"
     if ours[1] == real[1] and max(len(ours[0]), len(real[0])) <= 3:  # "D. R. v. State" for "D. P. v. State"
         return True
     # "Boss v Boss" for "Ross v. Ross": the same slip on both sides
@@ -613,7 +625,7 @@ def _doubt(store, cite, result):
         return (f"\"{cite['text']}\" follows another state's reports, so \"A.D.\" here is probably American Decisions, which Redline does not hold, and not "
                 "New York's Appellate Division Reports. Check this citation by hand.", "other_reporter")
     if result.get("problem") in ("wrong_name", "inside_other_case") and not cite["name"] \
-            and (not re.fullmatch(r"[^\d]*[a-z]{3}[^\d]*", cite.get("short_name") or "") or result["problem"] == "wrong_name"):  # "Atkins, 536 U.S. 14" has one
+            and (not re.fullmatch(r"[^\d]*[a-z]{3}[^\d]*", cite.get("short_name") or "") or re.search(r", J\.,?$", cite["short_name"]) or result["problem"] == "wrong_name"):  # "Atkins, 536 U.S. 14" has one
         return (f"Redline could not read a case name before {cite['text']}, so it cannot tell whether {_short(case) if case else 'the case there'} is "
                 "the one meant. Check this citation by hand.", "name_unclear")
     if result.get("problem") not in ("wrong_name", "inside_other_case") or not case or not readings:
