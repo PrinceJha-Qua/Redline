@@ -75,8 +75,10 @@
 
     $("kinds").innerHTML = head("proved", "passed") + run.kinds.slice().sort((a, b) => b[2] - a[2]).map((k) => fakeRow(k)).join("");
     $("reps").innerHTML = head("proved", "passed") + run.reporters.slice().sort((a, b) => b[2] - a[2]).map((k) => fakeRow(k)).join("");
-    const w = run.why, untrusted = w.volume_not_trusted || 0;
-    $("why").innerHTML = `Most fakes that Redline could not prove have one cause. <b>${pct(untrusted, u, 0)}</b> of those sent for checking are in volumes whose page records have a gap or a clash somewhere, so Redline does not trust them enough to accuse anyone. Repairing those volumes is the largest gain left.`;
+    const causes = { volume_not_trusted: "the volume’s page records have a gap or a clash somewhere", shared_page: "several cases share the page", name_differs: "part of the name fits by chance",
+      after_last: "the page is after the last case Redline holds in the volume", short_name: "the name is one short or common word", gap_in_map: "the page is in a gap of the records" };
+    const why = Object.entries(run.why).filter(([k]) => causes[k]).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    $("why").innerHTML = `Why the rest were sent for checking and not proved: ${why.map(([k, n]) => `${causes[k]} (<b>${pct(n, u, 0)}</b>)`).join(", ")}. In each case Redline has a doubt, and it does not accuse on a doubt.`;
 
     let kind = 0, at = d.examples.map(() => 0);
     const said = { F: ["v-fab", "Proved fake"], U: ["s-cau", "Sent for checking"], V: ["v-ok", "Passed as real: a miss"], N: ["v-ok", "Not noticed: a miss"] };

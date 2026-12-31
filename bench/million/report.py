@@ -118,12 +118,15 @@ def track1(name):
             pairs_all.append((wrong + j.get("name", 0), n_prove))
             tot["opinions"] += 1
     v = collections.Counter(r["verdict"] for r in rows)
+    slips = pool.SCRATCH / f"{name}-slips.jsonl"
+    slips = collections.Counter(json.loads(line)["verdict"] for line in open(slips)) if slips.exists() else {}
     wrong, harsh, n = v["redline"] + v["read"], v["redline"] + v["read"] + v["name"], tot["prove:n"]
     for r in rows:
         by_rep[r["reporter"]]["judged:" + r["verdict"]] += 1
     return {"volumes": vols, "opinions": tot["opinions"], "citations": tot["n"], "different_citations": len(distinct), "shortcut_answers_checked": audited,
             "verified": rate(tot["V"], tot["n"]), "sent_for_checking": rate(tot["U"], tot["n"]), "called_fabricated": rate(tot["F"], tot["n"]),
             "to_proving_reporters": {"n": n, "verified": tot["prove:V"], "sent_for_checking": tot["prove:U"], "called_fabricated": tot["prove:F"]},
+            **({"corrections_of_real_citations": dict(slips)} if slips else {}),  # "a typing slip; the case is at ...": right, wrong, or not settled (read)
             "accusations": dict(v), "accusation_rules": dict(collections.Counter(f"{r['verdict']}: {r['rule']}" for r in rows).most_common()),
             "redline_errors": {**rate(wrong, n), "ci95_by_opinion": by_opinion(pairs)},
             "redline_errors_with_misspelled_names": {**rate(harsh, n), "ci95_by_opinion": by_opinion(pairs_all)},

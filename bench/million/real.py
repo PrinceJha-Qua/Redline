@@ -108,7 +108,7 @@ def opinion(check, store, text):
                     and o["volume"] and o["page"] and o["reporter"]]
             (flags if c["verdict"] == "FABRICATED" else slips).append({"citation": c["text"], "reporter": c["reporter"], "volume": c["volume"], "page": c["page"],
                           "year": c["year"], "name": c["name"], "short_name": c["short_name"], "short": c["short"],
-                          "pin": c["pin"], "problem": c["problem"], "reason": c["reason"],
+                          "pin": c["pin"], "problem": c.get("problem"), "reason": c.get("reason"),
                           "context": " ".join(text[max(0, a - 220):b + 120].split()), "others": same,
                           **({"correction": c["correction"]["cite"], "corrected_name": c["correction"]["name"]} if c.get("correction") else {})})
     return {"rows": rows, "flags": flags, "slips": slips} if cites else None
