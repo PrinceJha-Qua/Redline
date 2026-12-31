@@ -19,8 +19,19 @@ script reads every volume of the Caselaw Access Project for both, and keeps a se
 
 `tie` needs the store with every reporter: REDLINE_STORE=data/redline-us-all.sqlite. `tie WORK volumes.txt out.json.gz`
 leaves the listed volumes unread, for a test on opinions the data was not built from.
+
+The Caselaw Access Project ends around 2019. For overrulings since then, the same sentences are read in CourtListener's opinions:
+
+    python -m ingest.treatments scan-recent WORK   read CourtListener's opinions (55 GB as a stream, about 3 hours on 4 cores)
+    python -m ingest.treatments find WORK          the same step as above
+    python -m ingest.treatments recent WORK        add what they say to data/treatments.json.gz
+
+`recent` only adds: overrulings from RECENT on, by a case it can cite. One opinion in 20 (attest.held_out) is not used, and
+`recent` prints how many of the cases overruled in those the finished list knows.
 """
+import bz2
 import concurrent.futures as cf
+import csv
 import gzip
 import io
 import json
@@ -32,12 +43,16 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from ingest import bulk
+from ingest.attest import held_out
+from ingest.courtlistener import RAW, _get as _fetch, _size, to_text, url
 from redline.citations import extract
 
 OUT = Path(__file__).resolve().parents[1] / "data" / "treatments.json.gz"
 CAP = "https://static.case.law"
 LONGEST = 430   # characters of a court's sentence kept
 PER_CASE = 4    # overrulings kept for one case
+RECENT = 2019   # CourtListener's opinions are read for overrulings from this year on
 
 # Said by a court, checked by hand, and wrong or disputed: (case, the case said to have overruled it).
 MISTAKEN = {
@@ -123,6 +138,52 @@ def scan(work):
                if v.get("reporter_slug") and v.get("volume_folder")}
     jobs = [(s, f, raw / f"{s}~{f}.gz") for s, f in sorted(volumes)]
     _all([j for j in jobs if not j[2].exists()], _scan_one, 4)
+
+
+_NEW_YEAR = re.compile(r"\b20(?:19|2\d)\b")
+_TEXTS = ("plain_text", "html_with_citations", "html_lawbox", "xml_harvard", "html_columbia", "html", "html_anon_2020")   # the first that is not empty
+_TABLES = {}
+
+
+def _about():
+    """{cluster: (name, date)} and {cluster: its citations}, for every case in CourtListener."""
+    if not _TABLES:
+        names, cites = {}, defaultdict(list)
+        with gzip.open(RAW / "clusters.tsv.gz", "rt", encoding="utf-8") as f:
+            for line in f:
+                c = line.rstrip("\n").split("\t")
+                names[c[0]] = (c[2] or c[3] or c[4], c[1])
+        with bz2.open(next(RAW.glob("citations-*.csv.bz2")), "rt", encoding="utf-8") as f:
+            for r in csv.DictReader(f, doublequote=False, escapechar="\\"):
+                cites[r["cluster_id"]].append(f"{r['volume']} {r['reporter']} {r['page']}")
+        _TABLES.update(names=names, cites=cites)
+    return _TABLES["names"], _TABLES["cites"]
+
+
+def _scan_stretch(job):
+    link, start, total, header, out = job
+    at, keep = {name: i for i, name in enumerate(header)}, []
+    for r in bulk.rows(bulk.stretch(link, start, total)):
+        if len(r) != len(header) or not r[0].isdigit():
+            continue
+        text = next((r[at[c]] for c in _TEXTS if r[at[c]].strip()), "")
+        if not _NEW_YEAR.search(text) or not _SAYS.search(text):
+            continue
+        said = passages(" ".join((text if r[at["plain_text"]].strip() else to_text(text)).split()))
+        if said:
+            keep.append({"at": r[at["cluster_id"]], "name": "", "date": "", "cites": [], "court": "", "p": [[r[at["type"]], p] for p in said]})
+    tmp = out.with_suffix(".tmp")
+    tmp.write_bytes(gzip.compress(json.dumps(keep, ensure_ascii=False).encode(), 5))
+    tmp.rename(out)
+
+
+def scan_recent(work):
+    raw, link = work / "raw", url("opinions")
+    raw.mkdir(parents=True, exist_ok=True)
+    total = _size(link)
+    header = bz2.BZ2Decompressor().decompress(_fetch(link, 0, (1 << 20) - 1)).split(b"\n", 1)[0].decode().split(",")
+    jobs = [(link, start, total, header, raw / f"courtlistener~{n:05d}.gz") for n, start in enumerate(range(0, total, bulk.STRETCH))]
+    _all([j for j in jobs if not j[4].exists()], _scan_stretch, 4)
 
 
 # ---- find: who overruled whom, sentence by sentence ----------------------------------------------------------------
@@ -224,6 +285,8 @@ class _Passage:
             if not of:
                 continue
             by = self.next_case(m.end())
+            if by and ";" in t[m.end():by["span"][0]]:   # "abrogated by Wells-Yates, ¶ 55; People v. Castillo, 2022 COA 20": Castillo is the next citation
+                continue
             end = by["span"][1] if by else m.end() + 90
             close = t.find(")", end) + 1
             yield {"form": "history", "verb": m["verb"].lower(), "how": m["how"].lower(), "of": of, "by": by,
@@ -284,9 +347,15 @@ class _Passage:
                    "of": of, "by": by, "said": t[start:stop]}
 
 
+# The foot of a page, in the middle of a sentence: "abrogated by -12- Bluegrass Trust", "116 A.3d -6- J-S25024-25 1103".
+_FOOTER = re.compile(r"\s-\s?\d{1,3}\s?-(?:\s+J-[A-Z]\d+-\d\d)?(?=\s)")
+_LINE_NUMBER = re.compile(r"(?<=\bother )\d{1,2} (?=(?:grounds?|points?|issues?)\b)|(?<=\bon )\d{1,2} (?=other (?:grounds?|points?|issues?)\b)")
+
+
 def finds(opinion):
     """Every statement in one opinion's passages that a case was overruled, abrogated or disapproved."""
     for kind, text in opinion["p"]:
+        text = _LINE_NUMBER.sub("", _FOOTER.sub("", text))
         if not (_HISTORY.search(text) or _WE.search(text) or _TOLD.search(text)):
             continue   # reading the citations is the slow part
         p = _Passage(text)
@@ -378,7 +447,7 @@ def kind_of(f):
     """(verb, "" for outright | "part" | "other" for on other grounds)"""
     verb = next(v for v in ("disapproved", "abrogated", "overruled") if f["verb"][:6] == v[:6])
     q, more = f["q"], _between(f)
-    if re.search(r"(?:other|different|unrelated).*ground", more):
+    if re.search(r"(?:other|different|unrelated).*ground", more) or re.match(r"\s*other parts?\b", f.get("bytext") or ""):   # "abrogated in other part by Bruen"
         q += " on other grounds"
     elif re.search(r"\bpar[ti]\b|to the extent", more):
         q += " part"
@@ -493,7 +562,7 @@ def row(statements):
         kind = "" if kinds[""] * 2 >= len(opinions) else "part" if kinds["part"] >= kinds["other"] else "other"
     fit = [s for s in own or statements if (s["verb"], s["kind"]) == (verb, kind)] \
         or [s for s in statements if s["kind"] == kind] or statements
-    best = min(fit, key=lambda s: (abs(len(s["said"]) - 160) > 150, -int(s["src"][4][:3]), abs(len(s["said"]) - 160), s["src"][0]))
+    best = min(fit, key=lambda s: (not s["src"][2], abs(len(s["said"]) - 160) > 150, -int(s["src"][4][:3]), abs(len(s["said"]) - 160), s["src"][0]))
     by, (_, name, cites, _, date) = best["by"], best["src"]
     return [by["id"], by["name"], by["cite"], by["year"], by["court"], verb, kind, len(opinions), shorten(best["said"]),
             name, (cites or [""])[0], int(date[:4])]
@@ -535,8 +604,13 @@ def gather(statements, look):
                 why["one opinion alone on a Supreme Court case"] += 1
                 continue
         rows = [row(s) for s in overrulings.values()]
-        out[case_id] = sorted(rows, key=lambda r: (r[5] == "disapproved", bool(r[6]), -r[7], r[2]))[:PER_CASE]
+        out[case_id] = sorted(rows, key=_order)[:PER_CASE]
     return out, why
+
+
+def _order(r):
+    """Outright before in part, disapproved last, then the one most opinions report."""
+    return r[5] == "disapproved", bool(r[6]), -r[7], r[2]
 
 
 def tie(work, without=None, out_file=OUT):
@@ -552,5 +626,46 @@ def tie(work, without=None, out_file=OUT):
     print(why.most_common())
 
 
+def _recent(work):
+    """(statements for the list, statements of the opinions held out), each with its opinion's name, date and citations."""
+    names, cites = _about()
+    use, test = [], []
+    for p in sorted((work / "found").glob("courtlistener~*.json")):
+        for f in json.loads(p.read_text(encoding="utf-8")):
+            cluster = f["src"][0]
+            if cluster not in names or f["form"] == "is" and not f["by"]:   # "Smith v. Jones, 190 A.3d 782, are overruled": its exceptions
+                continue
+            (name, date), printed = names[cluster], cites.get(cluster, [])
+            by = f["by"] and f["by"]["year"] or 9999
+            if date[:4] < str(RECENT) or by < RECENT:
+                continue
+            court = "U.S." if any(re.match(r"\d+ (?:U\.S\.|S\. Ct\.) \d", c) for c in printed) else ""
+            (test if held_out(cluster) else use).append({**f, "src": [f"courtlistener~{cluster}", name, printed, court, date]})
+    return use, test
+
+
+def recent(work, out_file=OUT):
+    def since(cases):
+        rows = {k: [r for r in rs if r[1] and r[2] and r[3] >= RECENT] for k, rs in cases.items()}
+        return {k: rs for k, rs in rows.items() if rs}
+
+    look, data = _Lookup(work / "seen.json"), json.loads(gzip.decompress(OUT.read_bytes()))
+    use, test = _recent(work)
+    (new, why), (known, _) = gather(use, look), gather(test, look)
+    look.save()
+    before, added, known = set(data), 0, since(known)
+    for case_id, rows in since(new).items():
+        have = data.get(case_id, [])
+        rows = [r for r in rows if all((r[0] or r[2]) not in (h[0], h[2]) for h in have)]
+        if rows:
+            data[case_id] = sorted(have + rows, key=_order)[:max(PER_CASE, len(have))]
+            added += 1
+    Path(out_file).write_bytes(gzip.compress(json.dumps(dict(sorted(data.items())), ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0))
+    print(f"{added:,} cases with an overruling since {RECENT} added; {len(data):,} cases, {Path(out_file).stat().st_size >> 10:,} KB")
+    print(why.most_common())
+    print(f"held out: {len(known)} cases overruled since {RECENT}; on the list before {len(before & set(known))}, now {len(set(data) & set(known))}")
+    (work / "held-out.json").write_text(json.dumps({k: rows for k, rows in known.items() if k not in data}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 if __name__ == "__main__":
-    {"scan": scan, "find": find, "tie": tie}[sys.argv[1]](Path(sys.argv[2]), *sys.argv[3:])
+    {"scan": scan, "find": find, "tie": tie, "scan-recent": scan_recent, "recent": recent}[sys.argv[1]](Path(sys.argv[2]), *sys.argv[3:])
