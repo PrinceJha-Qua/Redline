@@ -2,7 +2,7 @@
 
 The full file, table q(k, w, n), is read out of CourtListener's public opinions: a case ("550 US 544"), words two or more opinions
 put in quotation marks and credit to it, and how many opinions. This keeps the wordings of 3 or more opinions for the Supreme Court
-and the cases whose text Redline ships, and of 5 or more for the rest.
+and the cases whose text Redline ships, and of 6 or more for the rest.
 
     python -m ingest.court_quotes FULL.sqlite
 """
@@ -43,7 +43,7 @@ def main(full):
     with closing(sqlite3.connect(f"{(OUT.parent / 'core.sqlite').as_uri()}?mode=ro", uri=True)) as db:
         core = {"{1} {0} {2}".format(*i.split(":")[:3]) for i, in db.execute("SELECT id FROM opinions")}
     with closing(sqlite3.connect(f"{Path(full).resolve().as_uri()}?mode=ro", uri=True)) as db:
-        rows = [r for r in db.execute("SELECT k, w, n FROM q WHERE n >= 3 ORDER BY k") if r[2] >= 5 or r[0] in core or r[0].split(" ")[1] == "US"]
+        rows = [r for r in db.execute("SELECT k, w, n FROM q WHERE n >= 3 ORDER BY k") if r[2] >= 6 or r[0] in core or r[0].split(" ")[1] == "US"]
     print(f"{len(rows):,} wordings of {write(rows, OUT):,} cases, {OUT.stat().st_size / 1e6:.1f} MB")
 
 

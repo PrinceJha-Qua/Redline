@@ -15,7 +15,7 @@
 ![store](https://img.shields.io/badge/store-one%20SQLite%20file-0f7c6b)
 ![cases](https://img.shields.io/badge/cases-6%2C708%2C407-c0392b)
 ![benchmark](https://img.shields.io/badge/planted%20fakes%20stopped-99.6%25%20of%201%2C155%2C000-2e7d32)
-![tests](https://img.shields.io/badge/tests-980-555)
+![tests](https://img.shields.io/badge/tests-990-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
 **[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales](docs/STORE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Proof records](docs/RECORD.md)** · **[Certificates](docs/CERTIFICATE.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)**
@@ -263,7 +263,7 @@ own copy (Docker + Caddy + HTTPS, any Ubuntu VM): [docs/DEPLOY.md](docs/DEPLOY.m
 | **`data/redline-us.sqlite.xz`** | **The core store, committed to this repo:** U.S. Reports, F.3d, F.4th, F. Supp. 3d and recent state volumes, 363,569 cases. Unpacks to `data/redline-us.sqlite` on first use | 41 MB, 157 MB unpacked |
 | `data/redline-us-all.sqlite` | The all-cases store (`make all-cases`; not in git) | 1.3 GB |
 | `data/opinions/core.sqlite` | The text of the 1,000 most-cited Supreme Court cases, for quote checking | 20 MB |
-| `data/opinions/court_quotes.db` | What other courts quote from 61,519 cases, and how many opinions print the same words | 11 MB |
+| `data/opinions/court_quotes.db` | What other courts quote from 101,250 cases, and how many opinions print the same words | 22 MB |
 | `data/reporters_all.json` | All 401 CAP reporters: how citations name them, and which prove fakes | |
 | `data/pagemap_audit.json` | Pages courts cite as a case start where the data has none (protected from "fabricated") | |
 | `data/us_missing.json` | 698 Supreme Court cases the Harvard scans lack, such as *Bivens* and *Reynolds v. Sims*, from CourtListener | |
@@ -336,7 +336,7 @@ web/              index.html (landing) · app.html (checker) · rules.html (cour
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · false_alarms_modern.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
                   crosscheck_raw.py · mutations.py · brief_sweep.py · relate_repro/ · results/
-tests/            980 tests: verdicts, guards, status, agent tools, markup, privacy, store, API
+tests/            990 tests: verdicts, guards, status, agent tools, markup, privacy, store, API
 docs/             RECORD · WORD · TOA · STORE · SCALING_RELATE (history) · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST · COURT_RULES
 data/             redline-us.sqlite.xz (committed store) · modern/ (page maps since 2020) · reporters_all.json · pagemap_audit.json · overrulings.json · companions.json · court_rules/ (AI rules and the source texts)
 scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh · check_court_rules.py (have the orders changed?)
