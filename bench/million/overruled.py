@@ -4,6 +4,7 @@
     python bench/million/overruled.py check     # ask Redline about each case found
     python bench/million/overruled.py find-since-2020 held_out.jsonl.gz     # the same, in opinions no part of Redline was built from
     python bench/million/overruled.py check overruled-since-2020
+    REDLINE_DIRECTORY=data/directory python bench/million/overruled.py check overruled-since-2020-directory   # with the optional citation directory
 
 Redline's list of overruled cases comes from one official table of Supreme Court decisions. This asks a different
 source: opinions that write "Smith v. Jones, 1 F.3d 1 (1st Cir. 1993), overruled by Doe v. Roe, 2 F.3d 2 (1st Cir. 1995)".
@@ -67,7 +68,7 @@ def find_since(path):
 def job(store, name):
     from redline.verify import check
     rows, seen = [], {}
-    for x in json.loads((FOUND if name == "all" else pool.SCRATCH / f"{name}-found.json").read_text()):
+    for x in json.loads((FOUND if name == "all" else pool.SCRATCH / f"{name.removesuffix('-directory')}-found.json").read_text()):
         cites = check(store, x["context"])["citations"]
         c = next((c for c in cites if c["text"].replace(" ", "") == x["cite"].replace(" ", "")), None)
         if c:

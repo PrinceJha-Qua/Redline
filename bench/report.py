@@ -226,7 +226,7 @@ def haiku_section(w):
 
 def million_section(w):
     """bench/million/: the rules are in docs/BENCHMARK_PROTOCOL.md, and were published before the first run."""
-    runs = [(label, load(f"million-{name}")) for name, label in (("first-run", "First run"), ("second-run", "Second run, fresh citations"), ("third-run", "Third run, fresh again"), ("fourth-run", "Fourth run, fresh again")) if (RES / f"million-{name}.json").exists()]
+    runs = [(label, load(f"million-{name}")) for name, label in (("first-run", "First run"), ("second-run", "Second run, fresh citations"), ("third-run", "Third run, fresh again"), ("fourth-run", "Fourth run, fresh again"), ("fifth-run", "Fifth run, fresh again")) if (RES / f"million-{name}.json").exists()]
     if not runs:
         return
     last = runs[-1][1]
@@ -247,12 +247,14 @@ def million_section(w):
             ("...sent for checking", [f"{100 * t['to_proving_reporters']['sent_for_checking'] / t['to_proving_reporters']['n']:.1f}%" for t in t1], ""),
             ("Fakes planted", [f"{t['n']:,}" for t in t2], ""),
             ("**Proved fake**", [share(t["proved"]) for t in t2], "80%: " + met(t2[-1]["proved"]["rate"] > .8)),
+            ("Slip repaired: Redline gives the right citation", [share(t["corrected"]) if "corrected" in t else "" for t in t2], ""),
+            ("...a suggestion of another case", [share(t["wrongly_corrected"]) if "corrected" in t else "" for t in t2], ""),
             ("Sent for checking", [share(t["sent_for_checking"]) for t in t2], ""),
             ("**Passed as real**", [share(t["passed_as_real"]) for t in t2], "below 2%: " + met(t2[-1]["passed_as_real"]["rate"] < .02))):
         w(f"| {label} | " + " | ".join(cells) + f" | {mark} |")
-    w("\n| Fakes of the last run | Proved | Sent for checking | Passed as real |\n|---|---:|---:|---:|")
+    w("\n| Fakes of the last run | Proved | Repaired | Sent for checking | Passed as real |\n|---|---:|---:|---:|---:|")
     for k, r in last["track2"]["by_kind"].items():
-        w(f"| {k.replace('_', ' ').capitalize()} | {share(r['proved'])} | {share(r['sent_for_checking'])} | {share(r['passed_as_real'])} |")
+        w(f"| {k.replace('_', ' ').capitalize()} | {share(r['proved'])} | {share(r['corrected']) if 'corrected' in r else ''} | {share(r['sent_for_checking'])} | {share(r['passed_as_real'])} |")
     w("")
     if (RES / "million-modern.json").exists():
         t = load("million-modern")["track1"]
@@ -261,16 +263,23 @@ def million_section(w):
         q = load("million-quotes")
         w(f"**Quotations.** {q['compared']:,} compared with the case they credit, {share(q['matched'])} match. One word changed: {share(q['changed_all'])} of {q['changed_all']['n']:,} caught. "
           f"Page number moved: {share(q['page_moved_caught'])} of {q['page_moved_caught']['n']:,} caught.\n")
+    if (RES / "million-styles.json").exists():
+        s = load("million-styles")["styles"]
+        w("**The same fakes in three styles.** Proved fake or answered with the right citation, and missed (passed as real, or not read as a citation): " + "; ".join(
+            f"{name} {share({'k': s[k]['fakes']['proved']['k'] + s[k]['fakes']['repaired']['k'], 'n': s[k]['fakes']['n'], 'rate': s[k]['fakes']['proved']['rate'] + s[k]['fakes']['repaired']['rate']})}, "
+            f"{s[k]['fakes']['passed_as_real']['k'] + s[k]['fakes']['not_noticed']['k']:,}" for k, name in (('bluebook', 'Bluebook'), ('california', 'California'), ('new_york', 'New York'))) + f" of {s['bluebook']['fakes']['n']:,}.\n")
     if (RES / "million-overruled.json").exists():
         o = load("million-overruled")
         a, b = o["U.S. Reports"]["outright"], o["everything else"]["outright"]
         w(f"**Overruled cases**, as courts themselves describe them. Reported by Redline: {a['says_overruled']['k']} of {a['cases']} Supreme Court cases and "
           f"{b['says_overruled']['k']} of {b['cases']} from every other court. No warning is not a promise that a case is good law.\n")
-    if (RES / "million-filings.json").exists():
-        f = load("million-filings")
+    for draw, when in (("million-filings-2", "Drawn after the last fixes, and seen by none of them. "), ("million-filings", "An earlier draw, before the fixes. ")):
+        if not (RES / f"{draw}.json").exists():
+            continue
+        f = load(draw)
         k = f["flags"]
         of = lambda c: f"{c.get('right', 0)} of {c.get('right', 0) + c.get('wrong', 0)}"
-        w(f"**Real filings.** {f['filings']} briefs and motions from {f['cases']} federal cases, drawn at random, {f['citations']:,} citations. Every flag was read: "
+        w(f"**Real filings.** {when}{f['filings']} briefs and motions from {f['cases']} federal cases, drawn at random, {f['citations']:,} citations. Every flag was read: "
           f"{f['right']['k']} of {f['right']['n']} were right ({of(k['citation'])} on citations, {of(k['page'])} on page numbers, {of(k['quotation'])} on quotations).\n")
 
 

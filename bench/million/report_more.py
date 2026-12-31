@@ -51,6 +51,10 @@ def overruled(name):
         out[label] = {k: {"cases": len(g), "says_overruled": rate(sum((r["status"] or "").startswith("overruled") for r in g), len(g)),
                           "answers": dict(collections.Counter(r["status"] or r["verdict"] for r in g).most_common())}
                       for k, g in (("outright", full), ("in part or on other grounds", part))}
+    more = [x for _, r in pool.results(f"{name}-directory") for x in r["rows"] if x["cite"] not in {o["cite"] for o in orders}]
+    if more:  # the same questions with the optional citation directory installed
+        full = lambda us: [r for r in more if (r["reporter"] == "U.S.") == us and any(re.match(r"(overruled|abrogated),? (by|in)", s[0]) for s in r["said"])]
+        out["with_directory"] = {k: rate(sum((r["status"] or "").startswith("overruled") for r in full(us)), len(full(us))) for k, us in (("U.S. Reports", True), ("everything else", False))}
     out["rows"] = rows
     return out
 

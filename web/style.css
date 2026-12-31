@@ -109,6 +109,7 @@ a { color: inherit; }
   padding: 1px 8px; font: 700 11.5px/1.6 var(--mono); letter-spacing: .04em; text-transform: uppercase;
   white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--on); background: var(--paper);
 }
+.fix { background: var(--blue); }
 .v-fab, .s-ovr { background: var(--red); }
 .v-ok, .s-good { background: var(--green); }
 .s-cau { background: var(--amber); }

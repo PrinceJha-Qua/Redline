@@ -187,3 +187,45 @@ A missed mark is published as missed.
   a fake made from a real case, where the correction is the very citation it was made from. A correction to any other case, or of an invented or
   swapped name, is counted as a mistake ("wrongly corrected"). The mark of 80% stays on "proved fake" alone, as it was set; the two together
   are reported beside it. Corrections of real citations are judged like accusations.
+- **2026-12-31, before any result was read:** the repeat of Track 3 on volumes 41 to 60 of the draw, announced for `f7bf493`, had stopped after
+  14 volumes. It is done again, all 20. The 14 were not looked at. A first try on `104b52a` lacked most of the opinions' texts and compared next to
+  nothing; it was thrown away. The one reported is on
+  `6aec78a`, main when it began, with the texts, but without the file of wordings that courts quote (`court_quotes.db`): that file
+  is built from opinions that may include the ones tested here.
+- **2026-12-31, the fifth run stopped after 7 of its 1,688 jobs:** `104b52a` called 479 of the first 11,340 real citations "a typing slip" because the
+  citation printed beside them proved the case, although nearly all of them were right as printed. That is a fault of the new answer, not of the
+  volumes. It was fixed in `ca34205` (pull request 34), and the whole run started again on that version with the same seed. Of its fakes, only the 5,000 "page of another case"
+  in A.D. had been answered; what was looked at there is how the typing-slip answer is counted.
+- **2026-12-31, during the fifth run:** the benchmark (not Redline) got two more shortcuts, because the new search for a slip took most of the time.
+  It asks the quicker of that search's two questions first, and it keeps the answers of functions that depend on their words alone. On 740 fakes
+  the whole answers were identical with and without them, and one search in 50 is still done the engine's own way; a difference stops the job.
+- **2026-12-31, 15% into the fifth run:** main got the fixes for the fourth run's mistakes (`b807f30`, pull request 35), so the fifth run was started
+  again on it, with the same seed, to measure the version people use. Nothing seen in the first 15% (12 accusations and one correction left
+  to read) had been passed to the people who made the fixes.
+- **2026-12-31:** Track 4 on opinions since 2020 was asked again on `66f8026` (pull request 36), which adds overrulings read from about a third of the
+  opinions since 2019 and from Congress's table. The opinions of this test are one in twenty, kept back from that reading. Same questions, same
+  opinions: from the Supreme Court 21 of 24 (was 20), from other courts 125 of 216 (was 94). None that was reported before is missing now.
+  With the optional citation directory installed as well, it is 149 of 216: 5 cases cannot be verified instead of 44. The runs of Track 1 and 2 are
+  all without that directory.
+- **2026-12-31, a new track, announced before it ran:** until now every fake was written in Bluebook style, "Kale v. Obuchowski, 985 F.2d 360 (7th Cir.
+  1993)". The people fixing Redline found that a name before "(7th Cir. 1993) 985 F.2d 360", as California writes it, was not read at all before
+  `c2664f7`, so an invented name could pass there, and no run so far could show it. **Track 6** (`bench/million/styles.py`) plants 240 fakes of each of
+  the seven kinds in each of the 11 reporters, seed `20270103`, and asks about each three times: in Bluebook, California and New York style. The same
+  is done with 240 real citations and 240 with a wrong year. It measures `c2664f7`. No mark is set; the three styles are to be compared.
+- **2026-12-31, before any of them was checked:** a second draw of real filings, `BRIEFS_SEED=20270101`, by the same rule, leaving out the cases of the
+  first draw: 900 more case numbers that the archive holds, 261 with more than a complaint, 2,149 documents. The fixed rule picks the briefs. They are
+  checked with `c2664f7`, main on that day, which had been tried on the first draw but never on these.
+- **2026-12-31, result of the second draw of filings:** 120 filings from 67 cases, 8,845 citations, 195 flags. All were read by one reader, Claude,
+  with the rule of the first draw: a flag that could not be settled counts as Redline's mistake. 165 were right (first draw: 228 of 305).
+  Both are in `bench/results`, and the reading is in `bench/million/filings_read_by_hand.json`.
+- **2026-12-31, the records used:** all runs so far read the national file whose SHA-256 begins `f76d04c4`. Pull request 40 replaced it with one that has
+  698 more Supreme Court cases (`7b0666dc`). No number here was measured with that one.
+- **2026-12-31, result of the fifth run (`b807f30`):** 1,726,847 real citations and 1,155,000 fakes, all 1,688 jobs finished. Of 652,806 real citations to
+  reporters where Redline proves fakes, 48 were wrongly called fake: 1 in 13,600, mark met, and for the first time the whole 95% range is on the right
+  side of 1 in 10,000. Fakes passed as real: 0.04%, mark met. Proved fake: 75.05%, mark of 80% **missed**: another 18.50% were answered with the right
+  citation, an answer that did not exist when the mark was set, so it is reported beside the mark and not counted for it. The accusations and
+  corrections that the rules could not decide were read by one reader, Claude. Where neither the records nor another citation of the same case could settle
+  it, it counts against Redline. Of 998 corrections of real citations, 5 were wrong. They are not among the 48; with them it is 1 in 12,317.
+- **2026-12-31, result of Track 6 (`c2664f7`), 18,480 fakes in each style:** proved or repaired: Bluebook 93.6%, California 58.5%, New York 77.9%. Passed as
+  real: 0.01%, 0.57% and 0.01%. In New York style another 15.6% were not read as citations at all, because "Ga App" and "So 3d" were not known
+  without periods. That is as bad as passing, because nobody is told, so the page counts it as missed.

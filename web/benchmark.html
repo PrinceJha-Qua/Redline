@@ -26,6 +26,7 @@
     <p class="lede">Each one is a real citation from the court records with something changed: a page, a volume, a digit, a name. We know every one is wrong. This is what Redline said about them.</p>
     <dl class="bm-key">
       <div><dt><i class="f"></i>Proved fake</dt><dd data-n="proved"></dd><dd class="w">Redline shows what is really printed on that page.</dd></div>
+      <div class="fixed-only" hidden><dt><i class="c"></i>Repaired</dt><dd data-n="fixed"></dd><dd class="w">One digit off a real case. Redline says so and gives the right citation.</dd></div>
       <div><dt><i class="u"></i>Sent for checking</dt><dd data-n="checking"></dd><dd class="w">It cannot prove it, says so, and a person looks. Of real citations to the same reporters, <span data-n="real-checking"></span> get this answer.</dd></div>
       <div><dt><i class="v"></i>Passed as real</dt><dd data-n="passed"></dd><dd class="w">The misses. They are shown here too.</dd></div>
     </dl>
@@ -46,7 +47,7 @@
   <div class="sec-head left"><h2>Which fakes get through?</h2>
     <p>Seven kinds, the same number of each, in the 11 reporters where Redline can prove a fake.</p></div>
   <div class="box bars" id="kinds"></div>
-  <p class="keyline"><span><i class="f"></i>proved fake</span><span><i class="u"></i>sent for checking</span><span><i class="v"></i>passed as real</span></p>
+  <p class="keyline"><span><i class="f"></i>proved fake</span><span class="fixed-only" hidden><i class="c"></i>repaired</span><span><i class="u"></i>sent for checking</span><span><i class="v"></i>passed as real</span></p>
   <div class="try-one box">
     <div class="to-head"><h3>See one for yourself</h3><p>Drawn at random from the run, whatever the answer was.</p></div>
     <div class="to-pick" role="group" aria-label="Kind of fake" id="ex-kinds"></div>
@@ -76,9 +77,15 @@
 </section>
 
 <section id="runs">
-  <div class="sec-head left"><h2>Four runs, because each one taught us something.</h2>
+  <div class="sec-head left"><h2>Five runs, because each one taught us something.</h2>
     <p>After each run its errors were read and fixed. The next run uses volumes and fakes that nobody had looked at.</p></div>
   <div class="scroll"><table class="tbl" id="runs-t"></table></div>
+</section>
+
+<section id="styles">
+  <div class="sec-head left"><h2 id="sty-h">Three ways to write the same citation</h2><p id="sty-p"></p></div>
+  <div class="box bars" id="sty-b"></div>
+  <p class="under-note" id="sty-n"></p>
 </section>
 
 <section id="quotes">
