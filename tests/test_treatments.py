@@ -92,7 +92,7 @@ def test_a_case_that_only_reports_the_change_is_not_the_overruler():
 
 
 def test_an_unpublished_opinion_cannot_overrule_a_published_one():
-    later = case("4th Cir.", "FAppx:776:106", 2019)
+    later = {**case("4th Cir.", None, 2019), "id": None, "cite": "776 F. App’x 106"}
     assert t.could_overrule(later, case("4th Cir.", "F3d:340:200", 2003)) is False
     assert t.could_overrule(later, case("D. Md.", "FSupp3d:1:1", 2015)) is not False
 

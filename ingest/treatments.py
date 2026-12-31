@@ -423,12 +423,12 @@ def _rank(court, year):
 
 def _unpublished_over_published(by, of):
     """An unpublished opinion does not bind, so it cannot undo a published one."""
-    return (by or "").startswith("FAppx:") and bool(re.match(r"F(?:2d|3d|4th):", of))
+    return bool(re.search(r"\bF\. ?App|\bFed\. ?App", by or "") and re.match(r"F(?:2d|3d|4th):", of))
 
 
 def could_overrule(by, of):
     """Could the court of `by` overrule the court of `of`? None when a court is not known."""
-    if _unpublished_over_published(by["id"], of["id"]):
+    if _unpublished_over_published(by.get("cite"), of["id"]):
         return False
     b, o = _court(by["court"]), _court(of["court"])
     if b == "U.S." or (by["id"] or "").startswith("US:"):
@@ -712,7 +712,7 @@ def recent(work, out_file=OUT):
 
     look, data = _Lookup(work / "seen.json"), json.loads(gzip.decompress(OUT.read_bytes()))
     use, test = _recent(work)
-    data = {k: kept for k, rs in data.items() if (kept := [r for r in rs if not _unpublished_over_published(r[0], k)])}
+    data = {k: kept for k, rs in data.items() if (kept := [r for r in rs if not _unpublished_over_published(r[2], k)])}
     (new, why), (known, _) = gather(use, look), gather(test, look)
     look.save()
     before, added, known = set(data), 0, since(known)
