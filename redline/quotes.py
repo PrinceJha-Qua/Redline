@@ -972,6 +972,7 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
     if close and size == MIN_WORDS and [d["brief"] for d in found["differences"]] == [pattern(quote)[0][-1]]:
         close = False  # "Thus, unsupported by probable cause": the brief's own first word, and four words that are the court's
         size -= 1
+    unheld = False
     if size >= MIN_WORDS and not close and event.get("later") is not None:
         appeal = citations[event["later"]]
         theirs = text_of(appeal["case"]) if appeal.get("case") else None
@@ -979,19 +980,20 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
         if there and not there["differences"]:
             return answer("MATCHES", f"These words are in the later opinion the brief gives with the citation, {_label(appeal['case'])}, {_where(there)}.",
                           appeal["case"], there, theirs, notes=[])
-        if not theirs:
-            return unchecked("later_opinion", f"The brief cites {_label(case)} together with a later opinion in the same case, {appeal['text']}. Redline does not "
-                                              "have that opinion's text, and the words may be from it. Check them by hand.", case)
+        unheld = not theirs
     # Exactly these words in another case the brief cites: the quotation is real, its citation is not.
     if size >= MIN_WORDS and not close:
         for other in {c["case"]["id"]: c["case"] for c in citations if c.get("case") and c["case"]["id"] != case["id"]}.values():
             theirs = text_of(other)
             there = locate(quote, theirs["words"], shelf, exact=True) if theirs else None
             if there and there["part"] != "head":
-                if not certain or not opinion:
+                if not certain or not opinion or unheld:
                     return answer("MATCHES", f"These words are in {_label(other)}, {_where(there)}.", other, there, theirs, notes=[])
                 return answer("WRONG_CASE", f"These words are not in {_label(case)}. They are in {_label(other)}, {_where(there)}.",
                               other, there, theirs)
+    if unheld:
+        return unchecked("later_opinion", f"The brief cites {_label(case)} together with a later opinion in the same case, {appeal['text']}. Redline does not "
+                                          "have that opinion's text, and the words may be from it. Check them by hand.", case)
     if not opinion:
         key = ":".join(case["id"].split(":")[:2])
         if shelf.has_volume(key):
