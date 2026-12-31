@@ -173,9 +173,14 @@ The graph holds where a case is printed, not what it says. The words are in SQLi
 |---|---|---|
 | `core.sqlite` | the 1,000 Supreme Court cases that courts cite most (vols. 1–572), and how many of them use each word | yes, 20 MB |
 | `local.sqlite` | whole volumes you add with `redline opinions add F3d:925` | no |
+| `court_quotes.db` | optional: how other opinions quote each case, a second reading of a page the scan may have misread | no |
 
 Both come from the Caselaw Access Project's page for each case, with its page numbers, footnotes and who wrote each
 opinion. `python -m ingest.opinions core` rebuilds the committed file in about 3 minutes.
+
+`court_quotes.db` has one table, `q(k, w, n)`: the case ("360 US 264"), a wording courts credit to it, and how many opinions
+print it. Where the brief and Redline's copy differ and other courts print the brief's words at least five times as often, the
+copy is taken for misprinted and the quotation is not flagged. Where they print the copy's words, the flag says how many do.
 
 ## Graph
 
