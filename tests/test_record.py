@@ -11,7 +11,7 @@ from redline import cli, record, record_pdf, service
 from redline.store import recording
 from redline.verify import page_map
 
-from .test_hybrid import hybrid_store  # noqa: F401  (a small store of another shape and other data)
+from .test_hybrid import graph, hybrid_store, lookup  # noqa: F401  (a small store of another shape and other data)
 from .test_privacy import no_network  # noqa: F401
 
 BRIEFS = Path(__file__).parent / "fixtures" / "briefs"

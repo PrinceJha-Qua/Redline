@@ -1,0 +1,1222 @@
+{
+ "cand.357463.39~actionable misrepresentation, no\nliability attaches if the d": {
+  "right": false,
+  "why": "The words are the court's own; the brief only left out a citation or editor's mark between two sentences."
+ },
+ "cand.357463.39~allow the court to\ndraw the reasonable inference that the de": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.357463.39~[t]he law is well established that actionable misrepresentat": {
+  "right": false,
+  "why": "The words are the court's own; the brief only left out a citation or editor's mark between two sentences."
+ },
+ "cand.357463.52~to believe that it would be paid\neither its total billed cha": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.357463.53~where the\nexistence of an ERISA plan is a critical factor in": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.357463.53~Factual allegations\nmust be enough to raise a right to relie": {
+  "right": false,
+  "why": "The brief marks the change with brackets or dots, as it should."
+ },
+ "cand.362540.10~that the adverse party has a histo1y of\n14 disposing of evid": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "cand.362540.10~[C]ourt-directed service under Rule 4(f)(3) is as favored as": {
+  "right": false,
+  "why": "The brief marks the change with brackets or dots, as it should."
+ },
+ "cand.362540.19~[C]ourt-directed service under Rule 4(f)(3) is as favored as": {
+  "right": false,
+  "why": "The brief marks the change with brackets or dots, as it should."
+ },
+ "cand.363564.25~[t]hreadbare recitals of elements of a cause of action, supp": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.363564.25~determining whether a complaint states a plausible claim is ": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.363564.25~can prove facts which [they have] not alleged, or that the d": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.363564.25~(1) receipt of a benefit; and (2) unjust retention of the be": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.363564.25~[T]here is no cause of action in California for unjust enric": {
+  "right": false,
+  "why": "The words are the court's own; the brief only left out a citation or editor's mark between two sentences."
+ },
+ "cand.376954.56~allow the court to draw the reasonable inference that the de": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.376954.56~[a] public entity shall make reasonable modifications in\npol": {
+  "right": false,
+  "why": "The brief quotes another source (a rule, the Constitution, a report or a later case) and Redline compared it with the case cited beside it."
+ },
+ "cand.390480.9~all factual allegations in the complaint as\ntrue and constru": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.390480.9~laws of nature, physical phenomena, and abstract ideas.": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "cand.390480.9~inventive concept sufficient to ensure that the patent in pr": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.390480.9~they [we]re drawn to a specific\nimprovement to the way compu": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.390480.9~specific improvement in the way computers operate.": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.411636.50~found no case which imposes liability\nbased on the defendant": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.415869.22~utiliz[ing] accounts on California-headquartered Internet co": {
+  "right": false,
+  "why": "A scanning fault in the printed source or in the brief's PDF, not a change of words."
+ },
+ "cand.415869.22~the only possible premise of [X’s] cause of action\nof unjust": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.415869.22~tortious conduct [took place] from his residence in Michigan": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.415869.48~[o]perating a website in conjunction with ‘something\nmore’—c": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.415869.48~[A] plaintiff need not allege the interference and a second\n": {
+  "right": false,
+  "why": "A block quotation ran into a footnote on the brief's page and was read as one text."
+ },
+ "cand.415869.48~consuming\nroughly 24 minutes of telephone time during the fi": {
+  "right": false,
+  "why": "Same words: only a hyphen, a numeral or the section sign is written differently."
+ },
+ "cand.415869.48~[I]t is undisputed that eBay’s server and its capacity are p": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "cand.415869.48~The balancing test . . . is fact intensive and is not conduc": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.415869.49~mere injury to a forum resident is not\nsufficient.": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.415869.49~crack[ing] plaintiff’s access and authorization codes and to": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.415869.49~not be a correct\nstatement of California law or general Amer": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cand.415869.49~overburdened the [plaintiff’s] system,\ndenying some subscrib": {
+  "right": false,
+  "why": "A scanning fault in the printed source or in the brief's PDF, not a change of words."
+ },
+ "cand.415869.49~reduce the incentive of [the plaintiff] to\nproduce the produ": {
+  "right": false,
+  "why": "The brief marks the change with brackets or dots, as it should."
+ },
+ "cod.185842.38~may consider several factors to make the factual determinati": {
+  "right": false,
+  "why": "A scanning fault in the printed source or in the brief's PDF, not a change of words."
+ },
+ "cod.185842.38~could\nbe compiled only at considerable expense": {
+  "right": false,
+  "why": "A scanning fault in the printed source or in the brief's PDF, not a change of words."
+ },
+ "cod.192545.16~[b]ecause abrogation of sovereign immunity upsets the fundam": {
+  "right": false,
+  "why": "The brief marks the change with brackets or dots, as it should."
+ },
+ "cod.192545.16~invocation of\nArticle I authority was expressly and repeated": {
+  "right": false,
+  "why": "The words are correctly attributed: the brief names the right case, and Redline picked a neighbouring citation."
+ },
+ "cod.192545.16~It would be incongruous to hold\nthat Congress may abrogate t": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cod.192545.16~sweeps so broadly, … [it] cannot be\ndeemed a congruent and p": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cod.192545.22~pursuant to a valid exercise of power.": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cod.192545.22~[b]ecause abrogation of sovereign immunity upsets the fundam": {
+  "right": false,
+  "why": "The brief marks the change with brackets or dots, as it should."
+ },
+ "cod.192545.22~invocation of Article I\nauthority was expressly and repeated": {
+  "right": false,
+  "why": "The words are correctly attributed: the brief names the right case, and Redline picked a neighbouring citation."
+ },
+ "cod.192545.22~It would be incongruous to hold\nthat Congress may abrogate t": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cod.192545.22~sweeps so broadly, … [it] cannot be\ndeemed a congruent and p": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cod.192545.24~Congress intended to abrogate state sovereign immunity under": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cod.192545.25~It would\nbe incongruous to hold that Congress may abrogate t": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "cod.192545.25~not [provide] a basis for\nCRCA to abrogate Florida Atlantic ": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cod.193952.50~[A]s California’s laws mimic the federal civil rights laws\na": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cod.209086.13~[W]hen challenging an investigational drug under 10 U.S.C. §": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cod.209086.30~[W]hen challenging an investigational drug under 10 U.S.C. §": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cod.209086.36~courts would soon be overwhelmed with\nrequests for what woul": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cod.209086.37~courts would soon be overwhelmed with\nrequests for what woul": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cod.212227.45~323 F.3d 610": {
+  "right": true,
+  "why": "The citation is wrong: another case is printed at that place."
+ },
+ "cod.227985.13~adapt rules and policies to the demands of changing\ncircumst": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "cod.238992.16~699 F.3d 802": {
+  "right": true,
+  "why": "The citation is wrong: another case is printed at that place."
+ },
+ "dcd.210146.28~[T]he declaratory judgment procedure will not be used to pre": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "dcd.210146.28~OFAC has\nengendered a delay of remarkable duration,": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "dcd.212147.27~Article III does not require that the defendant be the most\n": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "dcd.219859.19~if a party makes no showing of irreparable injury, the court": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "dcd.219859.19~presumes the validity of agency decisions.": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "dcd.219859.19~Protection against governmental arbitrariness is the core of": {
+  "right": false,
+  "why": "The quotation is from the reporter's syllabus printed before the opinion, which Redline does not hold."
+ },
+ "dcd.219859.19~only the most egregious executive action can be said to be a": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "dcd.219859.19~frequently reiterated standard requires Petitioners seeking ": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "dcd.220204.35~Congress shall have Power To lay and collect Taxes, Duties, ": {
+  "right": false,
+  "why": "The brief quotes another source (a rule, the Constitution, a report or a later case) and Redline compared it with the case cited beside it."
+ },
+ "dcd.221883.44~there c[ould] be no recovery for negligently caused emotiona": {
+  "right": false,
+  "why": "The brief marks the change with brackets or dots, as it should."
+ },
+ "dcd.221883.44~the nature of the corporate ownership and control; failure t": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "dcd.221883.44~[N]owhere … has Plaintiff alleged any facts or shown any\nevi": {
+  "right": false,
+  "why": "The brief marks the change with brackets or dots, as it should."
+ },
+ "dcd.228008.48~legitimate concern that a lenient sentence for a serious off": {
+  "right": false,
+  "why": "A scanning fault in the printed source or in the brief's PDF, not a change of words."
+ },
+ "dcd.228008.48~has the capacity courts lack to ‘base its determinations on ": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "dcd.228008.48~[W]here judge and Commission both determine\nthat the Guideli": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "dcd.228008.48~the Commission’s recommendation of a sentencing range will ‘": {
+  "right": false,
+  "why": "The quotation is from the reporter's syllabus printed before the opinion, which Redline does not hold."
+ },
+ "dcd.228008.48~[D]ifferent district courts can and will sentence differentl": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "dcd.230301.18~[i]n setting forth the statutory factors that\njustify a cont": {
+  "right": false,
+  "why": "The quotation is from the reporter's syllabus printed before the opinion, which Redline does not hold."
+ },
+ "dcd.230301.18~documents detailing the hundreds financial transactions that": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "dcd.230301.18~hundreds and thousands of documents that needs to be catalog": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "dcd.231272.33~[D]ifferent district courts can and will sentence\ndifferentl": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "dcd.231272.33~a period of incarceration followed by\nperiod of probation,": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "dcd.231272.33~primary\npurpose . . . to enable a judge to impose a short se": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "dcd.239791.10~advocate the\noverthrow of the government.": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "dcd.239791.10~[a]\nregulation on access to [a tool used for communication b": {
+  "right": false,
+  "why": "The brief marks the change with brackets or dots, as it should."
+ },
+ "dcd.239791.54~Such blind reliance on ‘facts’ provided by [Phillips’s] coun": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "dcd.270270.15~pulls us—and both parties and several scholars—into dense hi": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "dcd.278147.38~disclosure of law enforcement\ntechniques and procedures, to ": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "dcd.279257.21~‘[a] . . . failure to show any\nirreparable harm’ constitutes": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "dcd.279257.21~the essence of [a] claim is a request for specific performan": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "dcd.279257.21~capacity to adapt to\nchanging circumstances and meet its sta": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "dcd.279257.21~In determining whether a matter has been committed solely to": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "dcd.279257.21~capacity to adapt to changing circumstances and meet its sta": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "dcd.279257.21~acknowledged that ‘the executive branch necessarily withhold": {
+  "right": false,
+  "why": "The brief quotes another source (a rule, the Constitution, a report or a later case) and Redline compared it with the case cited beside it."
+ },
+ "dcd.279257.38~change of circumstances between entry of the injunction and ": {
+  "right": false,
+  "why": "A scanning fault in the printed source or in the brief's PDF, not a change of words."
+ },
+ "dcd.279257.39~This court retains the power to make rational distinctions b": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "flsd.576078.10~a formulaic recitation of the elements of\nthe cause of actio": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "flsd.576078.10~a\nplaintiff must plead ‘facts as to time, place, and substan": {
+  "right": false,
+  "why": "No difference in the words can be seen."
+ },
+ "flsd.576078.31~a formulaic recitation of the elements of\nthe cause of actio": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "flsd.648921.33~the existence of subject matter jurisdiction in fact, irresp": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "flsd.648921.33~[t]he district court has the power to dismiss for lack of\nsu": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "flsd.648921.48~the\nexistence of subject matter jurisdiction in fact, irresp": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "flsd.648921.55~weigh the evidence and determine the truth of the matter, bu": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "flsd.668413.23~Rule 11 sanctions are proper ‘(1) when a party files a plead": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "flsd.668413.23~[t]he mere fact that [a\ndefendant] can ‘foresee’ that an art": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "flsd.668413.23~couched in the narrowest terms to accomplish\nthe pin-pointed": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "flsd.668413.30~guaranty [is] to prevent against previous\nrestraints on publ": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "flsd.668413.30~couched in the narrowest terms to accomplish\nthe pin-pointed": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "flsd.671011.40~As a general rule, as long as the prosecutor has probable\nca": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "flsd.671011.40~it is incumbent on [Defendant] to demonstrative actual vindi": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.392729.12~proceedings against those who deliberately traffic in infrin": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.392729.12~cannot favor a defendant whose injury results from the knowi": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.404611.37~causal\nconnection between a victim's race, religion, etc., a": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.404611.37~Competitor's unauthorized access to insurer's computer datab": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "ilnd.404611.37~chose to voluntarily download and install": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.404611.37~[t]his argument seems destined to failure, especially in\nlig": {
+  "right": false,
+  "why": "The words are the court's own; the brief only left out a citation or editor's mark between two sentences."
+ },
+ "ilnd.404611.37~(1) an unauthorized intrusion or prying into the plaintiff's": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.404611.37~(1) the commencement or\ncontinuance of an original criminal ": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "ilnd.404611.37~To establish a claim for IIED, a plaintiff must establish th": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.404611.37~When pleading an IIED claim, a litigant cannot rely on\nboile": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "ilnd.404611.37~First, a plaintiff's claim based on Illinois civil conspirac": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "ilnd.404611.47~It is well-settled that\ninsufficiently-developed arguments a": {
+  "right": false,
+  "why": "The words are the court's own; the brief only left out a citation or editor's mark between two sentences."
+ },
+ "ilnd.404611.47~give[s] the defendant fair notice of what the . . . claim is": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.408872.11~State Judges, as well as federal, have the responsibility to": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.408872.11~Where a federal right is\nimplicated, the State must provide ": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "ilnd.408872.11~The Supreme Court long ago recognized that federal injunctiv": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.408872.11~Rights to social security benefits are within the exclusive ": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "ilnd.408872.11~The same result obtains when the State, although not solicit": {
+  "right": false,
+  "why": "A scanning fault in the printed source or in the brief's PDF, not a change of words."
+ },
+ "ilnd.408872.11~We now hold that the suppression by the prosecution of evide": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "ilnd.408872.16~Courts are constituted\nby authority and they cannot go beyon": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "ilnd.408872.16~We note initially that \"[a] judgment, order or decree entere": {
+  "right": false,
+  "why": "The brief quotes another source (a rule, the Constitution, a report or a later case) and Redline compared it with the case cited beside it."
+ },
+ "ilnd.408872.33~Further held, absent a constitutional challenge, section 205": {
+  "right": false,
+  "why": "Not certain enough to hold against the brief, so it counts as Redline's mistake."
+ },
+ "ilnd.409996.11~named plaintiffs who represent a class ‘must allege\nand show": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.422387.16~proceedings against those who deliberately traffic in\ninfrin": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.422387.16~When\ndetermining whether a plaintiff has met his burden, jur": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "ilnd.422387.16~[o]ne who adopts the marks of another for similar goods acts": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.422387.16~cannot favor a defendant whose injury results from the\nknowi": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.422387.16~[I]t is virtually axiomatic that the public interest can onl": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.422387.16~from metatags, metanames or any other\nkeywords on his websit": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.422387.16~since the\nassets in question ... were the profits of the [de": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.429718.14~proceedings against those who deliberately traffic in\ninfrin": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "ilnd.429718.40~But if the infringer has failed to produce any evidence …\nth": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "mad.201759.28~Thus,\nunsupported by probable cause.": {
+  "right": false,
+  "why": "The brief quotes another source (a rule, the Constitution, a report or a later case) and Redline compared it with the case cited beside it."
+ },
+ "mad.201759.28~In a malicious prosecution case brought under Section 1983,\n": {
+  "right": false,
+  "why": "The brief quotes another source (a rule, the Constitution, a report or a later case) and Redline compared it with the case cited beside it."
+ },
+ "mad.201759.28~the ‘plus’ cannot be the loss of [a] job with a private empl": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.204047.34~statutory safe harbor for certain for certain forward-lookin": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.204047.34~[t]he fact that [a company] may have fallen short of\nsome of": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "mad.204047.34~The required state of mind for liability under section 10(b)": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "mad.204047.34~involves\n. . . an extreme departure from the standards of or": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.204047.34~[e]ven if the statements at issue\nwere material and false or": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.206602.20~“Commercial activities” under the “private party test” are t": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "mad.206602.20~many parties do trade and traffic in the\ntelevision news bus": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.206602.20~not otherwise encompassed in 1605(a)(2).": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.207898.45~[T]he proper parties for substitution are\nthe successors or ": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "mad.207898.45~[A] person may be a ‘successor’ under Rule 25(a)(1) if [he o": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "mad.209408.40~490 F.3d 50": {
+  "right": false,
+  "why": "The case is really printed there; Redline did not match the name (\"Com. of P.R.\" is Puerto Rico)."
+ },
+ "mad.209856.32~In interpreting\nthe plain language of a statute, this Court ": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.209856.32~simply calls for enough facts to\nraise a reasonable expectat": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.220892.18~270 F.3d 343": {
+  "right": true,
+  "why": "The citation is wrong: another case is printed at that place."
+ },
+ "mad.220892.18~must consider the complaint, in its entirety, as well as oth": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.220892.18~[A] court ‘may look to matters of public record in resolving": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.220892.18~entitled to take\njudicial notice of the records of relevant ": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.220892.18~may properly consider the relevant entirety\nof a document in": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.220892.18~the only pieces of evidence\nneeded to decide the question of": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.220892.20~serve[s] as [an] intermediar[y] for\nother parties’ potential": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "mad.220892.20~perceives no\nmaterial differences between how the …[Ninth Ci": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.220892.20~We have recognized that a defendant will not be considered t": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "mad.220892.20~neither...subsection [§230(c)(1)] nor any other declares a g": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.220892.20~involve[s] a more detailed analysis of the facts at issue an": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "mad.220892.26~732 F.3d 1302": {
+  "right": true,
+  "why": "The citation is wrong: another case is printed at that place."
+ },
+ "mad.220892.26~137 F.3d 7": {
+  "right": true,
+  "why": "The citation is wrong: another case is printed at that place."
+ },
+ "mad.220892.26~‘[O]nly the\nmost compelling reasons can justify non-disclosu": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.220892.26~The First Circuit has suggested a ‘practical, commonsense ap": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.220892.26~may consider implications from documents attached\nto or fair": {
+  "right": false,
+  "why": "Not certain enough to hold against the brief, so it counts as Redline's mistake."
+ },
+ "mad.220892.26~More\noften than not, statements in a court filing are disput": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "mad.220892.40~whether…[Monsarrat’s post is a] literary\ncomposition[]6,… or": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "mad.220892.40~The question of artistic merit or value has no bearing upon ": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "mad.220892.40~on an even handed\nbasis": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.220892.40~consisted primarily of re-posted comments submitted by reade": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.231343.30~a District\nCourt may dismiss a case . . . even without affor": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.238450.23~violat[ed] their rights of freedom of association and other\n": {
+  "right": false,
+  "why": "The brief marks the change with brackets or dots, as it should."
+ },
+ "mad.238450.23~appellees’ principal claim is that they have a right to forc": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "mad.241519.29~the highest known to the law.": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "mad.241519.29~An injury in fact is defined as ‘an invasion of a legally pr": {
+  "right": false,
+  "why": "The brief quotes another source (a rule, the Constitution, a report or a later case) and Redline compared it with the case cited beside it."
+ },
+ "mad.241519.29~finding fiduciaries breached\ntheir duties by ‘[failing to] (": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.267127.30~A civil rights conspiracy\nas commonly defined is a combinati": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "mad.267127.30~(1) the complained-of conduct was committed under the color ": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.267127.30~The bar for such a showing is quite high, and [the First\nCir": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.267127.30~to allow[] the [C]ourt to draw the reasonable\ninference": {
+  "right": false,
+  "why": "The brief marks the change with brackets or dots, as it should."
+ },
+ "mad.267127.30~Because there is no clear, all-\npurpose definition of ‘uncon": {
+  "right": false,
+  "why": "Same words: only a hyphen, a numeral or the section sign is written differently."
+ },
+ "mad.267127.54~[i]n determining whether the Ex parte Young doctrine avoids\n": {
+  "right": false,
+  "why": "The quotation is from the reporter's syllabus printed before the opinion, which Redline does not hold."
+ },
+ "mad.267127.54~evidence favorable to an accused upon request violates due p": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.267127.57~must accept as true all well-pleaded facts, analyze those fa": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "mad.267127.57~likely ... that the injury will be\nredressed by a favorable ": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "njd.416142.34~must do more than simply show that there is some metaphysica": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "njd.416142.34~a series of separate acts that collectively\nconstitute one ‘": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "njd.416142.34~[E]ven if a claim of discrimination based on a single discri": {
+  "right": false,
+  "why": "Same words: only a hyphen, a numeral or the section sign is written differently."
+ },
+ "njd.416142.34~a significant change in employment\nstatus, such as discharge": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.492915.35~where the District Court makes a\ndecision intended to be ‘fi": {
+  "right": false,
+  "why": "Same words: only a hyphen, a numeral or the section sign is written differently."
+ },
+ "nysd.499515.28~where the District Court makes a\ndecision intended to be ‘fi": {
+  "right": false,
+  "why": "Same words: only a hyphen, a numeral or the section sign is written differently."
+ },
+ "nysd.500089.27~where the District Court makes a\ndecision intended to be ‘fi": {
+  "right": false,
+  "why": "Same words: only a hyphen, a numeral or the section sign is written differently."
+ },
+ "nysd.507265.56~690 F. Supp 2d 388": {
+  "right": true,
+  "why": "The citation is wrong: another case is printed at that place."
+ },
+ "nysd.507265.56~not whether the plaintiff will ultimately prevail but\nwhethe": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.507265.56~A motion to dismiss under Federal Rule of Civil\nProcedure l ": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "nysd.507265.56~it appears beyond a\nreasonable doubt that Plaintiff can prov": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.507265.56~the perspective .. . of a 'reasonable person in the plaintif": {
+  "right": false,
+  "why": "Not certain enough to hold against the brief, so it counts as Redline's mistake."
+ },
+ "nysd.507265.56~to prevail in a Section 1983 claim against a municipality, a": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "nysd.507265.56~To show a policy, custom, or practice, the plaintiff\nneed no": {
+  "right": true,
+  "why": "The words are from another case."
+ },
+ "nysd.507265.56~Constitutional deprivations actionable under X 1983 may be\n'": {
+  "right": false,
+  "why": "Not certain enough to hold against the brief, so it counts as Redline's mistake."
+ },
+ "nysd.507265.56~[i]t is well established in this Circuit that when examining": {
+  "right": false,
+  "why": "A scanning fault in the printed source or in the brief's PDF, not a change of words."
+ },
+ "nysd.540664.43~Merely charging a breach of a ‘duty of care’, employing lang": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.555662.5~the ‘industrial common law of the shop’ to the various needs": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.556316.40~768 F. Supp. 2d 758": {
+  "right": true,
+  "why": "The citation is wrong: another case is printed at that place."
+ },
+ "nysd.556316.40~A ‘best efforts’ clause imposes an obligation to act with go": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.556316.40~good faith business judgment [to] devis[e] a strategy for ac": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "nysd.556316.40~preclude the finding of a fiduciary or other special relatio": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.556316.40~[a] false statement is material if the\ninformation would nat": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.556316.40~entered into the [contract] based on [counterclaim–plaintiff": {
+  "right": false,
+  "why": "The brief marks the change with brackets or dots, as it should."
+ },
+ "nysd.556316.40~[T]he out-of-pocket rule\napplies to both the claim for fraud": {
+  "right": false,
+  "why": "Not certain enough to hold against the brief, so it counts as Redline's mistake."
+ },
+ "nysd.556316.40~are\ncalculated to compensate plaintiffs for what they lost b": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.566761.45~The objection that a federal court lacks subject-matter juri": {
+  "right": false,
+  "why": "The words are the court's own; the brief only left out a citation or editor's mark between two sentences."
+ },
+ "nysd.569912.56~779 F.3d 167": {
+  "right": false,
+  "why": "The case is really printed there; the source data has it under another name."
+ },
+ "nysd.569912.56~to state a claim for relief that is plausible on its face.": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.569912.56~threadbare recitals of the elements for a cause of action.": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.569912.56~the speech . . . owes its existence to a public employee’s p": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "nysd.569912.56~(1) an official policy or custom that (2) causes the plainti": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.569912.56~A government official performing a discretionary function\nis": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.575522.16~reasonable detail the scope and method of the agency’s searc": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "nysd.575522.16~deference to . . . a conclusory ‘catch-all’ assertion is ina": {
+  "right": false,
+  "why": "A scanning fault in the printed source or in the brief's PDF, not a change of words."
+ },
+ "nysd.575522.16~sufficient particularization as to allow the\nCourt to make a": {
+  "right": false,
+  "why": "A scanning fault in the printed source or in the brief's PDF, not a change of words."
+ },
+ "nysd.575522.21~[i]t is crucial that government officials, who are expected\n": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "nysd.575522.21~final ‘talking points’\nfor use in response to media inquirie": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "nysd.575522.22~[i]t is crucial that government officials, who are expected\n": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "nysd.575522.22~final ‘talking points’\nfor use in response to media inquirie": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "nysd.575522.22~because the final responses to [] written queries [from a\nco": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.575522.29~[a]ffidavits or declarations1 supplying facts indicating\ntha": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "nysd.575522.29~(1)‘predecisional,’ i.e., ‘prepared in order to assist an ag": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "nysd.575522.29~sufficient information to evaluate whether those judgments a": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.584498.31~166 F. Supp. 3d 527": {
+  "right": true,
+  "why": "The citation is wrong: another case is printed at that place."
+ },
+ "nysd.584498.31~Where the arbitration clause is broad, there arises a presum": {
+  "right": false,
+  "why": "The brief quotes another source (a rule, the Constitution, a report or a later case) and Redline compared it with the case cited beside it."
+ },
+ "nysd.584498.31~a signatory to arbitrate a\ndispute, the Second Circuit has ‘": {
+  "right": false,
+  "why": "The brief quotes another source (a rule, the Constitution, a report or a later case) and Redline compared it with the case cited beside it."
+ },
+ "nysd.584498.31~so grossly unreasonable\nor unconscionable in the light of th": {
+  "right": false,
+  "why": "The brief quotes another source (a rule, the Constitution, a report or a later case) and Redline compared it with the case cited beside it."
+ },
+ "nysd.584498.36~generally applicable contract defenses,\nsuch as fraud, dures": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "nysd.584498.36~[c]ourts applying New York law have uniformly held that clas": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.584498.41~[W]hen an employer ceases\noperating due to ‘not reasonably f": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "nysd.584498.41~to satisfy a condition precedent precluded a\nfinding that th": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.584498.44~In deciding motions to compel, courts apply a standard like ": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.591909.23~falsely accused [plaintiff] of participating in an illegal c": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "nysd.591909.23~charges\nof mental and physical cruelty and adultery.": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.599611.40~the phrase ‘involving commerce’ in the FAA is the ‘functiona": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.599611.40~aware of nothing in the text of the Copyright Act evincing a": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.599611.40~court concludes that some, but not all\nof the claims in the ": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "nysd.599611.51~demonstrate an absence of overreaching,\ncoercive use of domi": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.599611.51~that absent a preliminary injunction [it] will suffer an inj": {
+  "right": false,
+  "why": "A scanning fault in the printed source or in the brief's PDF, not a change of words."
+ },
+ "nysd.599611.52~clients to whom the employee\nnever acquired a relationship t": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.599611.52~‘To satisfy the\nirreparable harm requirement, plaintiffs mus": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.599611.52~the failure to act sooner undercuts the sense of urgency tha": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "nysd.599611.52~aware of nothing in the text of the Copyright Act evincing a": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.599611.52~[a] signatory will be estopped ‘to avoid [ ] arbitration wit": {
+  "right": false,
+  "why": "The brief quotes another source (a rule, the Constitution, a report or a later case) and Redline compared it with the case cited beside it."
+ },
+ "nysd.599611.52~court concludes that some, but not all\nof the claims in the ": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "nysd.599611.52~the\nphrase ‘involving commerce’ in the FAA is the ‘functiona": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.599711.35~532 U.S. 83": {
+  "right": true,
+  "why": "The citation is wrong: another case is printed at that place."
+ },
+ "nysd.599711.35~Conclusory\nstatements . . . ‘[do] not constitute the prima f": {
+  "right": false,
+  "why": "The brief marks the change with brackets or dots, as it should."
+ },
+ "nysd.599711.35~knew [their] co-conspirator (Dechert)\nwas carrying out acts ": {
+  "right": false,
+  "why": "Not certain enough to hold against the brief, so it counts as Redline's mistake."
+ },
+ "nysd.599711.35~a\nplaintiff seeking to satisfy the irreparable harm requirem": {
+  "right": false,
+  "why": "The brief quotes another source (a rule, the Constitution, a report or a later case) and Redline compared it with the case cited beside it."
+ },
+ "nysd.599711.35~We conclude that\nhearsay testimony is admissible to support ": {
+  "right": false,
+  "why": "The brief quotes another source (a rule, the Constitution, a report or a later case) and Redline compared it with the case cited beside it."
+ },
+ "nysd.599711.37~conspired to steal and used Plaintiffs’ trade secrets . . . ": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.614812.25~[C]lass certification can be made only if the judge\nresolves": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.614812.25~The total number of employees at both sites,\nhowever, was ne": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.614812.25~[T]he policy behind the New York Labor\nlaw makes clear that ": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.621601.21~[d]ismissal of a\npro se complaint is appropriate where a pla": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.621601.21~Where jurisdiction rests upon diversity of citizenship, a fe": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.621601.41~Plaintiff\ncannot circumvent the one-year limitation period a": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "nysd.621601.41~all [flowed] from the effect on his\nreputation cause by defe": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.621601.41~[I]t is well settled that a plaintiff may not circumvent the": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.621601.41~should have been dismissed as duplicative of the\ndefamation ": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "nysd.621601.41~fails because it falls within the ambit of other traditional": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.621601.41~will not toll a limitations statute where plaintiffs possess": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.624722.42~One … infringes vicariously\nby profiting from direct infring": {
+  "right": true,
+  "why": "The words are on the page Redline names, not the one cited."
+ },
+ "nysd.624722.42~sought to use [the infringing search feature] to attract fre": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.624722.42~lend[ed] legitimacy to the products … draw[ing] customers to": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "nysd.624722.42~[t]he ability to block infringers’ access to a particular\nen": {
+  "right": false,
+  "why": "The words are correctly attributed: the brief names the right case, and Redline picked a neighbouring citation."
+ },
+ "nysd.627551.19~the question is\nthus whether plaintiff's allegations in the ": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "nysd.627551.19~Monetary damages are insufficient to compensate for the inju": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "nysd.627551.19~The cost to Target of\ncompliance is likely to be minimal in ": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "nysd.627551.19~[T]he public interest would be served by enforcing the ADA a": {
+  "right": true,
+  "why": "The opinion does not contain these words."
+ },
+ "wawd.278355.37~This court finds that the outbound call lists are relevant t": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "wawd.278355.52~Under the fiduciary shield doctrine, a person's mere associa": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "wawd.278355.52~For claims sounding in tort, a corporate officer can be subj": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "wawd.278355.52~[c]ases which have found 11\npersonal liability on the part o": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "wawd.278355.52~(l) ‘general 7\njurisdiction’ which arises when a defendant’s": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "wawd.278355.52~Unless a defendant’s contacts with a forum are so substantia": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "wawd.278355.52~The 18\nplaintiff cannot ‘simply rest on the bare allegations": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "wawd.278355.52~The inquiry whether a forum State may assert specific jurisd": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "wawd.278355.52~Two principles animate [this] 13\n‘defendant-focused’ inquiry": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "wawd.278355.52~First, the relationship 14\nbetween the nonresident defendant": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "wawd.278355.52~Second, the minimum contacts analysis examines ‘the defendan": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "wawd.278355.52~It follows that ‘a defendant's relationship with a plaintiff": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "wawd.278355.52~enough 22\nfacts to state a claim to relief that is plausible": {
+  "right": false,
+  "why": "A line number or footnote number on the brief's page was read as a word of the quotation."
+ },
+ "wawd.278355.52~[t]hreadbare recitals of 5\nelements of a cause of action, su": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "wawd.285731.11~[s]ometimes the issues are plain enough from the pleadings\nt": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "wawd.297258.52~that the proposed\nagreement is not the product of fraud by o": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "wawd.297258.52~fees awards range from 20 percent to 30\npercent of the fund ": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "wawd.297258.52~means that the determination of its truth or falsity will re": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "wawd.297258.52~The test of typicality is whether other members have the sam": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "wawd.317762.15~overt affirmative action to specifically\npermit the actions ": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "wawd.317762.16~events make it absolutely clear the alleged\nwrongful behavio": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ },
+ "wawd.317762.16~acting within this authority the\nagency took overt affirmati": {
+  "right": true,
+  "why": "The quotation differs from the opinion in at least one unmarked word."
+ }
+}

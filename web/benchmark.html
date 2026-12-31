@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redline · The benchmark</title>
+<meta name="claude:search" content="The Redline benchmark: a report page on how well a legal citation checker catches made-up case citations. A field of 10,000 dots shows how over a million planted fakes were answered; below it are results by kind of fake and by law reporter, errors on real court opinions, quotation checks and how to rerun it. Cream paper, black rules, red, amber and green.">
+<meta name="description" content="Millions of citations, rules published before the run, every mistake counted. How Redline does, and where it still fails.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23fffcf5' stroke='%23141210' stroke-width='3'/%3E%3Cpath d='M7 18l18-3' stroke='%23ff5446' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="static/theme.js"></script>
+<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/landing.css">
+<link rel="stylesheet" href="static/benchmark.css">
+</head>
+<body class="landing">
+<nav class="top">
+  <div class="top-in">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><b>Redline</b></a>
+    <div class="links"><a href="#fakes">Fakes</a><a href="#real">Real citations</a><a href="#quotes">Quotes</a><a href="#filings">Real filings</a><a href="#rerun">Rerun it</a><a href="https://github.com/PrinceJha-Qua/Redline">GitHub</a><button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false">☾</button><a class="btn small site-only" href="app">Open the checker</a></div>
+  </div>
+</nav>
+
+<header class="hero bm">
+  <div class="bm-say">
+    <h1><span data-n="fakes"></span> fake citations. <span class="marker"><span data-n="stopped"></span> stopped.</span></h1>
+    <p class="lede">Each one is a real citation from the court records with something changed: a page, a volume, a digit, a name. We know every one is wrong. This is what Redline said about them.</p>
+    <dl class="bm-key">
+      <div><dt><i class="f"></i>Proved fake</dt><dd data-n="proved"></dd><dd class="w">Redline shows what is really printed on that page.</dd></div>
+      <div><dt><i class="u"></i>Sent for checking</dt><dd data-n="checking"></dd><dd class="w">It cannot prove it, says so, and a person looks. Of real citations to the same reporters, <span data-n="real-checking"></span> get this answer.</dd></div>
+      <div><dt><i class="v"></i>Passed as real</dt><dd data-n="passed"></dd><dd class="w">The misses. They are shown here too.</dd></div>
+    </dl>
+  </div>
+  <figure class="bm-field box">
+    <canvas id="field" role="img"></canvas>
+    <figcaption><span id="field-cap"></span></figcaption>
+  </figure>
+</header>
+
+<section id="marks">
+  <div class="sec-head left"><h2 id="marks-h"></h2>
+    <p>The rules and these three marks were <a href="https://github.com/PrinceJha-Qua/Redline/commit/1a99e72">published before the first citation was checked</a>. A missed mark stays on the page.</p></div>
+  <div class="marks" id="marks-rows"></div>
+</section>
+
+<section id="fakes">
+  <div class="sec-head left"><h2>Which fakes get through?</h2>
+    <p>Seven kinds, the same number of each, in the 11 reporters where Redline can prove a fake.</p></div>
+  <div class="box bars" id="kinds"></div>
+  <p class="keyline"><span><i class="f"></i>proved fake</span><span><i class="u"></i>sent for checking</span><span><i class="v"></i>passed as real</span></p>
+  <div class="try-one box">
+    <div class="to-head"><h3>See one for yourself</h3><p>Drawn at random from the run, whatever the answer was.</p></div>
+    <div class="to-pick" role="group" aria-label="Kind of fake" id="ex-kinds"></div>
+    <div class="to-card" id="ex" aria-live="polite"></div>
+    <button type="button" class="btn alt" id="ex-next">Show another</button>
+  </div>
+  <h3 class="sub">By reporter</h3>
+  <div class="box bars" id="reps"></div>
+  <p class="under-note" id="why"></p>
+</section>
+
+<section id="real">
+  <div class="sec-head left"><h2 id="real-h"></h2>
+    <p id="real-p"></p></div>
+  <div class="box judged"><div id="judged"></div></div>
+  <div class="two">
+    <div><h3 class="sub">Mistakes it found in the courts’ own text</h3>
+    <p class="p">These citations are printed in published opinions as you see them. Some are the court’s slip, many are the scanner’s, and pasting one into a brief would send the reader to the wrong case.</p></div>
+    <ul class="slips" id="slips"></ul>
+  </div>
+</section>
+
+<section id="modern">
+  <div class="sec-head left"><h2 id="mod-h"></h2><p id="mod-p"></p></div>
+  <div class="box bars" id="mod-b"></div>
+  <p class="under-note" id="mod-n"></p>
+</section>
+
+<section id="runs">
+  <div class="sec-head left"><h2>Three runs, because each one taught us something.</h2>
+    <p>After each run its errors were read and fixed. The next run uses volumes and fakes that nobody had looked at.</p></div>
+  <div class="scroll"><table class="tbl" id="runs-t"></table></div>
+</section>
+
+<section id="quotes">
+  <div class="sec-head left"><h2 id="quotes-h">Quotations and page numbers</h2><p id="quotes-p"></p></div>
+  <div class="box bars" id="quotes-b"></div>
+  <p class="under-note" id="quotes-n"></p>
+</section>
+
+<section id="overruled">
+  <div class="sec-head left"><h2 id="over-h">Overruled cases</h2><p id="over-p"></p></div>
+  <div class="box bars" id="over-b"></div>
+  <p class="under-note" id="over-n"></p>
+</section>
+
+<section id="filings">
+  <div class="sec-head left"><h2 id="fil-h">Real court filings</h2><p id="fil-p"></p></div>
+  <div id="fil-b"></div>
+</section>
+
+<section id="limits">
+  <div class="sec-head left"><h2>What this does not show</h2></div>
+  <ul class="limits">
+    <li><b>Planted fakes are not AI’s fakes.</b> They are made by rule so that the right answer is certain. Real AI inventions are in <a class="site-only" href="replay">the sanctions replay</a><span class="art-only">the sanctions replay on Redline’s site</span>.</li>
+    <li><b>Redline proves fakes in 14 reporters.</b> The rest it verifies or sends for checking. The rates above are for 11 of the 14; the other three are too new for these records.</li>
+    <li><b>“Verified” means the case exists at that citation.</b> It does not mean the case says what the brief claims.</li>
+    <li><b>The hard calls were read by Claude, not by a lawyer.</b> Each one is published with its evidence, and anything it could not settle counts against Redline.</li>
+  </ul>
+</section>
+
+<section id="rerun">
+  <div class="box rerun">
+    <div><h2>Don’t take our word for it.</h2>
+    <p>Everything is open: the rules, the code, every accusation and how it was judged. The data is public, no account is needed, and a run takes about an hour on four processors with 16 GB of memory.</p>
+    <p class="links2"><a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/BENCHMARK_PROTOCOL.md">The rules</a><a href="https://github.com/PrinceJha-Qua/Redline/tree/main/bench/million">The code</a><a href="https://github.com/PrinceJha-Qua/Redline/tree/main/bench/results">The raw results</a><a href="https://github.com/PrinceJha-Qua/Redline/blob/main/docs/BENCHMARK_NEXT.md">What would raise the scores</a></p></div>
+<pre class="install"># pick any number nobody has used before
+python bench/million/run.py --seed 7 --name mine
+python bench/million/judge.py --name mine
+python bench/million/report.py --name mine --seed 7</pre>
+  </div>
+</section>
+
+<footer class="foot"><p class="hint" id="foot"></p></footer>
+<div id="tip" role="tooltip" hidden></div>
+<script src="static/benchmark.js"></script>
+</body>
+</html>

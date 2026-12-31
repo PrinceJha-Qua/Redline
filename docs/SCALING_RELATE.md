@@ -101,11 +101,37 @@ We also checked the obvious knob: `RELATE_PATTERN_ENGINE` (`auto`, `nfa`, `walk`
 - **Pin your Relate version for stored data.** relate-db 1.5.0 refuses to open stores written before its lock-file rename (`.cypherlite.*` → `.relate.*`) until they are opened writable once. Redline pins 1.1.0, the version every benchmark ran on.
 - **Read-only transactions are a feature.** On a read-only connection, Relate accepts writes inside a transaction, answers queries against them and refuses to commit. `what_if_overruled` overrules a case hypothetically on the shared store, and the store's files stay byte-for-byte unchanged.
 
+## 7. The same answers from a file
+
+Checking a brief asks the all-cases store about a dozen kinds of question, and each is about one volume or one case. None of them
+walks the graph further than one step. So the answers can sit in a file on disk. `make lookup` reads them out of the Relate store
+into one SQLite file, and `redline/lookup.py` answers the same Cypher texts from it, with the same rows. It refuses every other query.
+
+| | all-cases store in Relate | lookup file |
+|---|---|---|
+| on disk | 640 MB | 575 MB |
+| memory to check briefs | 6 to 8 GB | 150 to 240 MB |
+| until the first answer | 47 s | 0.2 s |
+| each citation, with its whole proof record | 16 ms | 1.5 ms |
+
+**Every verdict is the same.** `bench/sqlite_store.py` compared the whole proof record of 10,000 citations (2,000 as courts
+wrote them, 8,000 with the page, volume or name changed): verdict, reason, status, page map and the rows of every query. None differ. Another
+20,261 citations as courts wrote them gave the same result.
+The tests for the hybrid store run on both, and one test asks both every question.
+
+**One thing differs on purpose:** the search for a real case with the same name, which suggests a repair. Relate looks in the 300
+volumes that fit best, and the file looks in all of them. So the file can suggest a repair where Relate had none, or a better-known one.
+
+**Relate stays** where the graph does the work: building the data, find-authority, related cases, what-if and your own Cypher.
+Those use the core store (`data/redline-us`), which opens at the first such question, or when a case's page is opened, and takes the
+server to about 1.6 GB.
+
 ## Reproduce
 
 ```bash
 make all-cases        # download all CAP metadata (3.4 GB gzipped), build the store (about 17 min), cross-check it
 python bench/scale_compare.py data/packs/redline-us-all-hybrid
 python bench/equivalence.py data/packs/redline-federal-lean data/packs/redline-federal-hybrid
+make lookup           # the all-cases store as one SQLite file; bench/sqlite_store.py compares the two
 python bench/relate_repro/stands_on_plan.py             # the planner cliff, no data needed
 ```

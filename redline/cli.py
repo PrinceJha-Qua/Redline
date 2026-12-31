@@ -147,10 +147,12 @@ def cmd_what_if(args):
 
 
 def cmd_query(args):
-    from .store import Store
+    from .store import open_store, research_store_path, store_path
     from relate import exceptions
+    # your own Cypher needs a graph, and a lookup file is not one
+    path = research_store_path() if store_path().suffix == ".sqlite" else store_path()
     try:
-        rows = Store().query(args.cypher)
+        rows = open_store(path).query(args.cypher)
     except exceptions.Error as e:
         raise ValueError(str(e)) from None
     print(json.dumps(rows[:args.limit], indent=2, ensure_ascii=False, default=str))
