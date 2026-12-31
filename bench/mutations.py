@@ -58,6 +58,20 @@ MUTATIONS = [
      "        if joined:", "        if False:"),
     ("a real citation with a mistyped year is called fabricated", "redline/verify.py",
      'if impossible and not _printed_there(store, cite, f"{prefix}:{vol}", common):', "if impossible:"),
+    ("a real case cited one digit off is called fabricated", "redline/verify.py",
+     "        meant = _mistyped(store, cite)\n", "        meant = None\n"),
+    ("one shared word in a long title verifies a wrong name", "redline/verify.py",
+     "if known and ENOUGH <= max(known) < IN_TITLE and", "if False and"),
+    ("a case decided together is matched on one party", "redline/verify.py",
+     "and any(both_parties(r, (n,), common) for r in readings)", "and True"),
+    ("the case name before \"(In re Garran)\" is not read", "redline/citations.py",
+     "if also := _ALSO_CALLED.search(text[max(0, start - 200):start]):", "if also := None:"),
+    ("a ship's name that fits no case is verified", "redline/verify.py",
+     "thin = not (name_evidence(unread, result[\"case\"][\"name\"], title) or 0)", "thin = False"),
+    ("a page number of the brief is used as a page of the reporter", "redline/verify.py",
+     'if cite.get("header") or _PAGE_FURNITURE.search(cite["name"] or ""):', 'if _PAGE_FURNITURE.search(cite["name"] or ""):'),
+    ("a misprint in Redline's copy of an opinion is held against the brief", "redline/quotes.py",
+     'if side == "brief":', "if False:"),
 ]
 
 
