@@ -80,8 +80,13 @@ def filings():
                      [f"{r['filings'] - r['filings_with_a_wrong_flag']} of {r['filings']}", "filings came back with no wrong flag at all."]]}
 
 
+STYLES = "bluebook", "california", "new_york"
+
+
 def styles():
-    r = read("styles")
+    r, before = read("styles-2"), read("styles")
+    if not r:
+        r, before = before, None
     if not r:
         return None
     rows = []
@@ -89,7 +94,9 @@ def styles():
                                ("new_york", "New York", "Kale v Obuchowski, 985 F2d 360 [7th Cir 1993]")):
         f = r["styles"][key]["fakes"]
         rows.append([name, f["n"], f["proved"]["k"], f["sent_for_checking"]["k"], f["passed_as_real"]["k"] + f["not_noticed"]["k"], f["repaired"]["k"], 0, example, f["not_noticed"]["k"]])
-    return {"engine": r["engine"], "rows": rows, "real": {k: [v["by_kind"]["real"]["n"], v["by_kind"]["real"]["proved"]["k"]] for k, v in r["styles"].items()}}
+    caught = lambda d, k: (d["styles"][k]["fakes"]["proved"]["k"] + d["styles"][k]["fakes"]["repaired"]["k"]) / d["styles"][k]["fakes"]["n"]
+    was = {k: [caught(before, k), before["styles"][k]["fakes"]["not_noticed"]["rate"]] for k in STYLES} if before else None
+    return {"engine": r["engine"], "rows": rows, "before": was, "real": {k: [v["by_kind"]["real"]["n"], v["by_kind"]["real"]["proved"]["k"]] for k, v in r["styles"].items()}}
 
 
 def modern():
