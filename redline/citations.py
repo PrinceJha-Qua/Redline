@@ -562,6 +562,9 @@ _AFTER_LINE_NUMBER = re.compile(r"\s+(\d{2,5})(?=\s*[,(\[;])(?!\s*,?\s*\d+\s+[A-
 INVISIBLE = "\u00ad\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\x00-\x08\x0e-\x1b\x7f"
 _TAG = r"</?(?:a|b|br|cite|em|font|i|mark|p|s|small|span|strong|sub|sup|u)(?:\s[^<>]{0,300})?/?>"
 _NOISE = re.compile(rf"[{INVISIBLE}]|{_TAG}", re.I)
+# The margin of numbered pleading paper, scanned into the text: "487 F.3d 1 || 684, 689" is page 684. A number that ends
+# a cell ("410 U.S. 23 || 1973") stays: only a page that goes on like one, or a word, may follow the bars.
+_MARGIN = re.compile(r"(?<=\s)(?:[1-9]|1\d|2[0-8])\s?\|\|(?=[”’\"]|\s+(?!\s|\d+(?![\d,(.;)]|\s\(|\s?[-–]\s?\d|\s(?:[A-Z][A-Za-z]*\.|nn?\.|&)))|\s*$)")
 _BLANK = re.compile(rf"(?:\s|[{INVISIBLE}]|{_TAG})+", re.I)
 _FULL_WIDTH = {c: chr(c - 0xFEE0) for c in range(0xFF01, 0xFF5F)}
 # Reporters typed in ways eyecite does not know: "410 U.S 113", "410 U.S.113", "925 f.3d 1339", "925 F.3rd 1339".
@@ -579,6 +582,11 @@ _MISTYPED = [(re.compile(pattern), right) for pattern, right in (
     (r"(?<=\d S\.W\.[23]d),? [1lI]\.? ?c\.(?= ?\d)", " at"),
     (r"(?<=\d )U\. ?S\.,? \d{1,2} (?:Pet|How|Wall|Cranch|Wheat|Dall|Black)\. (?=\d)", "U.S. "),  # "32 U.S. 7 Pet. 404"
     (r"(?<=\d U\.S\.)(?=, \d+ (?:S\. ?Ct|L\. ?Ed))", " ___"))]  # "539 U.S., 123 S.Ct. 2472": the page was not known yet
+
+
+def without_margin(text):
+    """`text` with blanks for the line numbers of pleading paper, so that every place in it stays the same."""
+    return _MARGIN.sub(lambda m: " " * len(m.group()), text) if "||" in text else text
 
 
 def _readable(text):
@@ -662,7 +670,7 @@ def extract(text):
     found = []
     if not text or not text.strip():
         return found  # eyecite raises on empty input
-    readable, at, wide = _readable(text)
+    readable, at, wide = _readable(without_margin(text))
     # "745 F.3d at", a page break, "7 In the immigration context": the page never came, so eyecite must not take the 7
     spaced = re.sub(rf"(?<=\bat){BREAK}", ";", readable).replace(BREAK, " ")
     breaks = sorted(at[i] for i, ch in enumerate(readable) if ch == BREAK)
@@ -760,7 +768,7 @@ def extract(text):
             "page": int(page) if page.isdigit() else None,
             "page_text": page,
             "pin": pin_page, **({"unprinted": True} if unprinted else {}), **({"header": True} if header else {}),
-            **({"cut": True} if not short and (re.match(r"\.\d", after) or len(page) < 3 and pin_page and page.isdigit() and pin_page > int(page) + 400) else {}),  # "281 App. Div. 6.10", "425 S.W.3d 47 at 528": the page number is broken
+            **({"cut": True} if not short and (re.match(r"\.\d|\s?\|", after) or len(page) < 3 and pin_page and page.isdigit() and pin_page > int(page) + 400) else {}),  # "281 App. Div. 6.10", "425 S.W.3d 47 at 528", "487 F.3d 1 |": the page number is broken
             "year": year,
             "court": court,
             "name": name,

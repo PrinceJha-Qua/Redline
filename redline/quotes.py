@@ -20,7 +20,7 @@ import unicodedata
 from bisect import bisect_right
 from difflib import SequenceMatcher
 
-from .citations import _NOISE
+from .citations import _NOISE, without_margin
 from .opinions import CITE, CITED, END, PAGE
 
 MIN_WORDS = 5          # a shorter phrase that is missing proves little: it may not be a quotation of the case at all
@@ -1141,6 +1141,7 @@ def comment(q):
 def check_quotes(text, citations, shelf):
     """Every quotation in `text` that is credited to a case, compared with the opinion. `citations` are the results of
     verify.check for the same text."""
+    typed, text = text, without_margin(text)
     events = _events(text, citations)
     paragraphs = list(_paragraphs(text))
     starts = [a for a, _ in paragraphs]
@@ -1151,6 +1152,6 @@ def check_quotes(text, citations, shelf):
             unattributed += 1
             continue
         r = _judge(text[a:b], event, certain, citations, text[event["end"]:event["end"] + 80], shelf, opinions)
-        out.append({"text": text[a:b], "span": [a, b], "citation": event["cite"], **r})
+        out.append({"text": typed[a:b], "span": [a, b], "citation": event["cite"], **r})
     summary = {v.lower(): sum(q["verdict"] == v for q in out) for v in VERDICTS}
     return out, {"quotes": len(out), **summary, "wrong_page": sum(map(wrong_page, out)), "unattributed": unattributed}

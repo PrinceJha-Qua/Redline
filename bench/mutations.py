@@ -89,6 +89,8 @@ MUTATIONS = [
     ("a name misprinted on both sides is called fabricated", "redline/verify.py",
      "or _near(a, b) for i, (a, b) in enumerate(zip(ours, real))):", "for i, (a, b) in enumerate(zip(ours, real))):"),
     ("in the California style, the court is taken for a party", "redline/citations.py", "if short or first and name else", "if short else"),
+    ("the line numbers of pleading paper stay in quotations", "redline/quotes.py", "typed, text = text, without_margin(text)", "typed = text"),
+    ("a page cut off by the bar of a margin is enough to accuse", "redline/citations.py", r"\.\d|\s?\|", r"\.\d"),
 ]
 
 
