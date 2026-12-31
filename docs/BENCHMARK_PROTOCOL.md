@@ -273,3 +273,7 @@ A missed mark is published as missed.
   **Track 7** (`bench/million/thin.py`, seed `20270108`) puts such names on the place of a real case with an ordinary name: four forms, 150 of each in
   each of the 11 reporters. It also asks about up to 200 real cases per reporter that do have such names. It measures `045419a`, before the fix, and `aa1c89f`, after
   it, with the same citations. No mark is set.
+- **2026-12-31, result of Track 7:** 6,600 fakes. On `045419a`, the version of the seventh run, 5,003 of them (75.8%) passed as real. That is a hole all runs so far
+  missed. On `aa1c89f` sums of money and "A. v. B." no longer passed, but "In re M." still did, 1,648 of 1,650. Pull request 58 closed that. On `bb3c4b8`, with
+  other names and places (seed `20270109`), 4 of 6,600 passed (0.06%), 1,601 were proved fake and 4,995 sent for checking. Of 632 real cases with such names 626 were verified, 6 sent for
+  checking and none called fake (before the fixes: 631 verified).

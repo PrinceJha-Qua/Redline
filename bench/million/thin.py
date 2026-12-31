@@ -1,10 +1,11 @@
 """Track 7: invented names with nothing to compare, a sum of money or single letters. (docs/BENCHMARK_PROTOCOL.md)
 
-    python bench/million/thin.py NAME          # ask; run it once per version of Redline
+    python bench/million/thin.py NAME          # ask; run it once per version of Redline. THIN_SEED=N draws other names and places
     python bench/million/thin.py report NAME [NAME ...]   # -> bench/results/million-thin.json
 """
 import collections
 import json
+import os
 import random
 import re
 import sys
@@ -15,7 +16,7 @@ import pool  # noqa: E402
 import synthetic as syn  # noqa: E402
 from real import registry  # noqa: E402
 
-SEED, EACH, REAL = 20270108, 150, 200
+SEED, EACH, REAL = int(os.getenv("THIN_SEED", "20270108")), 150, 200
 LETTERS = "ABCDEFGHJKLMNPRSTW"
 FORMS = {
     "a sum of money": lambda g: f"United States v. ${g.randint(5, 98)},{g.randint(100, 999)}.00",
@@ -46,17 +47,18 @@ def job(store, slug):
     for r in rows:
         cites = check(store, r[1])["citations"]
         r += [cites[0]["verdict"], cites[0]["reason"][:200]] if cites else ["NOT_FOUND", ""]
-    return {"n": len(rows), "rows": rows}
+    return {"n": len(rows), "seed": SEED, "rows": rows}
 
 
 def report(names):
-    out = {"seed": SEED, "versions": {}}
+    out = {"versions": {}}
     for name in names:
         by = collections.defaultdict(collections.Counter)
         for _, r in pool.results(f"thin-{name}"):
+            seed = r.get("seed", 20270108)
             for form, _, verdict, _ in r["rows"]:
                 by[form][verdict] += 1
-        out["versions"][name] = {k: dict(v) for k, v in by.items()}
+        out["versions"][name] = {"seed": seed, "answers": {k: dict(v) for k, v in by.items()}}
     (pool.ROOT / "bench" / "results" / "million-thin.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
