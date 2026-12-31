@@ -392,3 +392,50 @@ def test_marked_changes_and_misprints_on_real_filings_are_not_alterations(quote,
 ])
 def test_the_same_changes_without_a_mark_still_are(quote, opinion):
     assert found(quote, opinion)["differences"]
+
+
+def test_words_left_out_at_an_ellipsis_are_not_held_against_the_brief():
+    filler = " ".join(f"word{n}" for n in range(420))
+    said = f"Bare statements do not carry the burden of proof, and the {filler} so the settled allegation of agency is insufficient here."
+    q = found("Bare statements do not carry the burden of proof . . . [T]he settled allegation of agency is insufficient here", said)
+    assert q["differences"] == []
+    q = found("Bare statements do not carry the burden of proof the settled allegation of agency is insufficient here", said)
+    assert q["differences"]
+
+
+def test_a_bracket_closed_as_a_parenthesis_is_a_bracket():
+    assert quotes.pattern("all circumstances [including) the context") == quotes.pattern("all circumstances [including] the context")
+
+
+def test_the_briefs_own_first_word_and_four_of_the_courts_prove_nothing():
+    q = one(f"The claim fails. “Thus, elements of a cause” {IQBAL}, 678 (2009).")
+    assert q["verdict"] != "ALTERED"
+
+
+@pytest.fixture
+def courts(tmp_path, monkeypatch):
+    """A shelf that also knows how other courts quote Iqbal."""
+    import shutil
+    import sqlite3
+    shutil.copy(Shelf().path / "core.sqlite", tmp_path)
+    with sqlite3.connect(tmp_path / "court_quotes.db") as db:
+        db.execute("CREATE TABLE q (k TEXT, w TEXT, n INTEGER, pin INTEGER, d INTEGER)")
+        db.executemany("INSERT INTO q VALUES ('556 US 662', ?, ?, 678, 1)", [
+            (" ".join(quotes.normal(THREADBARE)), 40),
+            (" ".join(quotes.normal("A claim has facial plausibility when the plaintiff pleads actual content")), 9)])
+    monkeypatch.setattr(service, "shelf", lambda: Shelf(tmp_path))
+
+
+def test_other_courts_confirm_a_changed_word(courts):
+    q = one(f"The rule is settled. “{THREADBARE.replace('mere', 'merely')}” {IQBAL}, 678 (2009).")
+    assert q["verdict"] == "ALTERED" and "40 or more other opinions quote it as the opinion has it." in q["reason"]
+
+
+def test_other_courts_show_that_the_copy_is_misprinted(courts):
+    """The opinion says "factual content". Suppose that were the scan's mistake, and nine opinions quote "actual"."""
+    q = one(f"The rule is settled. “A claim has facial plausibility when the plaintiff pleads actual content” {IQBAL}, 678 (2009).")
+    assert q["verdict"] == "MATCHES" and "9 or more other opinions" in q["notes"][0]
+
+
+def test_without_the_file_nothing_changes():
+    assert Shelf().quoted("US:556:662") == [] and quotes._side([], "a b c", "a x c") == (None, 0)
