@@ -327,3 +327,25 @@ def test_the_history_of_another_case_does_not_make_a_citation_fake(modern_store)
 def test_a_page_that_ends_at_the_bar_of_a_margin_proves_nothing(modern_store):
     assert one(modern_store, "Varghese v. China Southern Airlines, 100 U.S. 4 | (1880).")["verdict"] == "UNVERIFIABLE"
     assert one(modern_store, "Varghese v. China Southern Airlines, 100 U.S. 4 (1880).")["verdict"] == "FABRICATED"
+
+
+def test_a_case_of_another_series_is_not_in_a_recent_volume():
+    """CourtListener lists 978 F.2d (1992) under 978 F.3d too, 602 F.3d (2010) under 602 F. Supp. 3d, and 381 S.E.2d 906 as volume 881."""
+    from redline import service
+    q = service.store().query
+    for volume, since in (("F3d:978", 2019), ("FSupp3d:602", 2020), ("SE2d:881", 2020)):
+        years = [r["year"] for r in q("SELECT year FROM cases WHERE volume = :v AND year > 0", {"v": volume})]
+        assert years and min(years) >= since, volume
+
+
+def test_an_old_decision_printed_late_stays():
+    from redline import service
+    r = service.check_text("United States v. Washington, 18 F. Supp. 3d 1123 (W.D. Wash. 1987).")["citations"][0]
+    assert r["verdict"] == "VERIFIED", r["reason"]
+
+
+def test_volume_years_come_from_the_volumes_around():
+    from ingest.modern_maps import volume_years
+    clusters = {str(v): {"date": f"{y}-01-01"} for v, y in ((1, 2020), (2, 1992), (3, 2020), (4, 2021))}
+    held = {("F3d", v): {p: [str(v)] for p in (1, 9, 20)} for v in (1, 2, 3, 4)}
+    assert volume_years(held, {}, clusters)["F3d", 2] == 2020

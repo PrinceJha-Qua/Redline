@@ -61,6 +61,7 @@ DENSITY_QUANTILE = 0.9  # words a page can hold: measured per reporter, from the
 MAX_PAGE = 3000
 VOLUME_GAP = 12         # a volume this far past the one before it is not in print: "2020 U.S. Dist. LEXIS", "991 A.3d" for A.2d
 YEARS_APART = 3         # a case this far from its volume's year is another series: "799 F. App'x 413 (2015)" for 799 F.3d
+FLOOD = 0.3             # more of a volume than this from other years: another series was entered under its number
 FEDERAL = {"US", "SCt", "F3d", "F4th", "FSupp3d", "FAppx", "BR", "FedCl"}
 ORDER_WORDS = 300       # Supreme Court entries shorter than this are orders ("certiorari denied"), as in build_store.py
 # Court abbreviations written as the Caselaw Access Project writes them, so one court has one name in a store.
@@ -245,6 +246,23 @@ def typical_year(decided, cited):
     return statistics.median(years) if years else None
 
 
+def volume_years(held, agreed, clusters):
+    """{(prefix, vol): year}: the middle of the years of the volumes around it. A volume's own cases are no guide: CourtListener lists 232
+    cases of 978 F.2d (1992) under 978 F.3d (2020), more than belong there, and 602 F.3d (2010) under 602 F. Supp. 3d (2022)."""
+    own, out = defaultdict(dict), {}
+    for prefix, vol in set(held) | set(agreed):
+        year = typical_year([clusters[c]["date"][:4] for ids in held.get((prefix, vol), {}).values() for c in ids if c in clusters],
+                            [a["year"] for a in agreed.get((prefix, vol), {}).values() if a and a["opinions"] >= PROTECT_AT])
+        if year:
+            own[prefix][vol] = year
+    for prefix, years in own.items():
+        for vol in years:
+            near = [years[v] for v in range(vol - 3, vol + 4) if v in years]
+            if len(near) >= 3:
+                out[prefix, vol] = statistics.median(near)
+    return out
+
+
 def density(held, words, barriers):
     """Words a printed page holds, by reporter, from the densest tenth of cases with a known next start."""
     seen = defaultdict(list)
@@ -279,6 +297,22 @@ def build(release=RELEASE):
     agreed = {key: {p: consensus(cs, court_id, docket_id) for p, cs in pages.items()} for key, pages in attested.items()}
     court_name = court_names(held, agreed, clusters, courts)
     known = {c for c in court_name.values() if c}
+    around = volume_years(held, agreed, clusters)
+    dropped, copied = Counter(), defaultdict(set)
+    for key, pages in held.items():
+        odd = [(p, c) for p, ids in pages.items() for c in ids
+               if c in clusters and key in around and abs(int(clusters[c]["date"][:4] or around[key]) - around[key]) > YEARS_APART]
+        flood = len(odd) > FLOOD * sum(map(len, pages.values()))
+        for p, c in odd:
+            said = any(names_agree(x[0], f"{clusters[c]['name']} {clusters[c]['title']}") for x in attested.get(key, {}).get(p, ()))
+            if said and not flood:
+                continue  # printed late: United States v. Washington (1987) is at 18 F. Supp. 3d 1123
+            pages[p].remove(c)  # a slip in CourtListener's citation: "881 S.E.2d 906" (2022) for 381 S.E.2d 906 (1989)
+            cites_of[c].discard((*key, p))
+            dropped[key] += 1
+            if said or not flood:
+                copied[key].add(p)  # an opinion makes the same slip, or it was printed late after all: never called fabricated
+    say(f"{sum(dropped.values())} listings left out, whose year is not their volume's: " + ", ".join(f"{k[0]} {k[1]} ({n})" for k, n in sorted(dropped.items(), key=lambda x: -x[1])))
     elsewhere = defaultdict(list)  # (prefix, name key) -> places it is cited at, to recognise repeated typos
     for (prefix, vol), pages in agreed.items():
         for p, a in pages.items():
@@ -302,7 +336,7 @@ def build(release=RELEASE):
     stats = Counter()
     for key in keys:
         prefix, vol = key
-        cases, protect, conflicts, orders = {}, set(), 0, set()
+        cases, protect, conflicts, orders = {}, set(copied[key]), 0, set()
         for p, ids in held.get(key, {}).items():
             named = [c for c in ids if c in clusters and clusters[c]["name"]]
             if prefix in ("US", "SCt"):
