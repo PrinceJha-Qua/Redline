@@ -53,6 +53,16 @@ class Shelf:
             return {"id": case_id, "source": source, "sha256": sha, "parts": json.loads(bz2.decompress(body))}
         return None
 
+    def quoted(self, case_id):
+        """How other opinions quote a case: [(the words, normalized as quotes.normal does, how many opinions)]. It is read from
+        an optional file, court_quotes.db, and is a second reading of an opinion whose scanned copy may be misprinted."""
+        path = self.path / "court_quotes.db"
+        if not path.exists():
+            return []
+        reporter, volume, page = case_id.split(":")[:3]
+        with closing(sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)) as db:
+            return [(w.split(" "), n) for w, n in db.execute("SELECT w, n FROM q WHERE k = ?", (f"{volume} {reporter} {page}",))]
+
     def word_cases(self, word):
         """How many of the core cases use a word: a scanning error ("tbe") is far rarer than the word it hides."""
         return max((n for n, in self._query("SELECT cases FROM words WHERE word = ?", (word,))), default=0)
