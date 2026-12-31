@@ -8,6 +8,7 @@ citation to a Supreme Court case, with the court's parenthetical. The core store
 every reporter, and for the others the citations into overruled cases, which is what the good-law status reads.
 """
 import argparse
+import functools
 import gzip
 import json
 import multiprocessing as mp
@@ -25,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "cap"
 OVERRULINGS = ROOT / "data" / "overrulings.json"
 AUDIT = ROOT / "data" / "pagemap_audit.json"  # from bench/pagemap_audit.py
+MISSING = ROOT / "data" / "us_missing.json"  # from ingest/missing_us.py
 UNTRUSTED_AT = 2       # court-cited start pages that fall inside another case before a volume is untrusted
 UNTRUSTED_ORPHANS = 10  # court-cited start pages with no case at all: the volume is missing cases
 
@@ -159,10 +161,40 @@ def _overrulings():
 _KNOWN = {}  # what the reading processes need: {"us": {CAP id: n}, "overruled": {n}}
 
 
+@functools.lru_cache(maxsize=1)
+def _missing():
+    """volume -> the Supreme Court cases the scans lack (ingest/missing_us.py)."""
+    out = defaultdict(list)
+    for m in json.loads(MISSING.read_text(encoding="utf-8")) if MISSING.exists() else ():
+        out[m["volume"]].append(m)
+    return out
+
+
+def _fill(v, cases):
+    """Add the cases the scans of a volume of the U.S. Reports lack. Existing cases keep their ids.
+
+    An added case is known to cover its first page only (sure_last), so it can verify a citation and never prove one fake: its page is
+    either one of short orders or goes into `filled`, which joins the pages where courts cite a start the scan lacks."""
+    orders, taken = set(v["order_pages"]), Counter(c["first_page"] for _, c in cases)
+    v["filled"] = []
+    for m in _missing().get(v["vol"], ()):
+        page = m["page"]
+        taken[page] += 1
+        cases.append((None, {
+            "id": f"{v['key']}:{page}" + (f".{taken[page]}" if taken[page] > 1 else ""), "name": m["name"], "title": m["name"],
+            "first_page": page, "last_page": m["last_page"], "sure_last": page, "cluster": m["cluster"],
+            "date": m["date"], "year": int(m["date"][:4]), "court": "U.S.", "court_name": "Supreme Court of the United States", "parallel": []}))
+        v["cases"] += 1
+        if page not in orders:
+            v["filled"].append(page)
+
+
 def _digest(job):
     """Read one volume: the volume, its cases in page order, and each case's citations to the Supreme Court."""
     vol, paths, spec, network = job
     v, cases, cites = _parse_volume(vol, paths, spec)
+    if spec["prefix"] == "US":
+        _fill(v, cases)
     cases.sort(key=lambda c: (c[1]["first_page"], c[1]["id"]))
     us, overruled = _KNOWN.get("us", {}), _KNOWN.get("overruled", ())
     rows, edges, cited, words, total = [], [], Counter(), Counter(), 0
@@ -182,7 +214,7 @@ def _digest(job):
         words.update(set(name_tokens(c["name"])))
         same = c["title"].lower() == c["name"].lower()
         rows.append({**{k: c[k] for k in ("id", "first_page", "last_page", "name", "court", "year", "date", "court_name", "parallel")},
-                     "title": None if same else c["title"], "cap_id": cap_id})
+                     "sure_last": c.get("sure_last"), "cluster": c.get("cluster"), "title": None if same else c["title"], "cap_id": cap_id})
     return v, rows, edges, cited, words, total
 
 
@@ -192,7 +224,7 @@ def _volume_row(v, audit, proves):
     return {"key": v["key"], "reporter": v["reporter"], "vol": v["vol"], "first_page": v["first_page"] or 0, "last_page": v["last_page"],
             "cases": v["cases"], "order_pages": v["order_pages"],
             # pages courts cite as a case's start where the data has none: never called fabricated
-            "cited_starts": sorted(o["page"] for o in orphans), "audit_ok": audit_ok,
+            "cited_starts": sorted({o["page"] for o in orphans} | set(v.get("filled", ()))), "audit_ok": audit_ok,
             # complete: the page map agrees with how courts cite this volume, so it can prove a fake
             "complete": audit_ok and proves, "proves": proves, "open_ended": False}
 
@@ -231,7 +263,9 @@ def build(pack="core", out=None, workers=4):
             totals.update(cases=len(rows), citations=total)
             for n, (r, mine) in enumerate(zip(rows, cites), first):
                 if slug == "us":
-                    us[r["cap_id"]] = number[r["id"]] = n
+                    number[r["id"]] = n
+                    if r["cap_id"]:
+                        us[r["cap_id"]] = n
                 if slug == "us" or core or mine or r["id"] in about:
                     w.walk(r["id"], n)
                 if slug == "us" or core:

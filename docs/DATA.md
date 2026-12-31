@@ -11,7 +11,7 @@ Everything in Redline's stores is rebuilt from public sources with `make data` (
 | [Caselaw Access Project](https://static.case.law), Harvard Law School Library: *United States Reports* (vols. 1–572, 1754–2014) and *Federal Reporter, Third Series* (vols. 1–935, 1990–2019) | Every case's name, court, date and page range; parallel citations; the citations each opinion makes, already resolved to case ids; the court's parenthetical on a citation | Released without restriction (March 2024) |
 | [CourtListener bulk data](https://www.courtlistener.com/help/api/bulk-data/), Free Law Project, release 2026-09-30 | Volumes the Harvard data does not reach: case names, dates, courts, how long each opinion is, the page numbers printed inside it, and how 1.4 million opinions since 2020 cite other cases | Free of known copyright restrictions |
 | [Wikipedia: List of overruled United States Supreme Court decisions](https://en.wikipedia.org/wiki/List_of_overruled_United_States_Supreme_Court_decisions), which follows the Library of Congress table | 144 explicit overrulings, including 6 partial ones | CC BY-SA 4.0 |
-| Every opinion in the [Caselaw Access Project](https://static.case.law), all 40,622 volumes, and a third of CourtListener's opinions | 15,939 cases a later opinion calls overruled, abrogated or disapproved, with the sentence that says so | Released without restriction; free of known copyright restrictions |
+| Every opinion in the [Caselaw Access Project](https://static.case.law), all 40,622 volumes, and a third of CourtListener's opinions | 15,944 cases a later opinion calls overruled, abrogated or disapproved, with the sentence that says so | Released without restriction; free of known copyright restrictions |
 | [Table of Supreme Court Decisions Overruled by Subsequent Decisions](https://constitution.congress.gov/resources/decisions-overruled/), Congressional Research Service | 292 overruled decisions (`data/congress_overruled.tsv`). 105 of them are in neither of the two lists above | A work of the U.S. Government |
 
 Downloads land in `data/raw/` (about 2.4 GB, not committed). `ingest/fetch_cap.py` is resumable
@@ -153,7 +153,7 @@ new one. Nearly all are typing mistakes in the opinions; every one is listed in 
 | | Core store `data/redline-us.sqlite` | All-cases store `data/redline-us-all.sqlite` |
 |---|---|---|
 | Committed to git | yes, compressed (`.xz`, 41 MB) | no; `make all-cases` builds it |
-| Cases | 362,934 | 6,707,717 |
+| Cases | 363,624 | 6,708,407 |
 | Citations between cases | 987,792: all by the Supreme Court and F.3d to the Supreme Court, and later ones to overruled cases | the same, and every citation of an overruled case |
 | Size on disk | 157 MB | 1.3 GB |
 
@@ -203,6 +203,11 @@ opinions start on the same page, the longer one keeps the plain id and the other
 
 ## Overrulings from every court
 
+`data/us_missing.json` (`python -m ingest.missing_us`) lists 698 Supreme Court cases that the Harvard scans lack or file among one-line orders:
+*Bivens*, *Reynolds v. Sims*, *Massiah*, *Buckley v. Valeo*. CourtListener lists each one at its page, and at least two later opinions cite
+it there by name (one is enough where courts are known to cite a start the scan lacks, and none is needed for a case on Congress's table of
+overruled decisions). The store builder adds them. They verify citations and never prove one fake, and what cites them is not known.
+
 Two small lists help weigh a case name. `data/name_words.json` (`python -m ingest.name_words`) says how common the commonest words of
 case names are, so "In re" or "State" alone never makes a match. `data/contested.txt.gz` (`python -m ingest.contested`) holds 32,789 names
 that two or more court opinions have cited at a page where Redline has another case. Redline then leaves the citation for a person instead of calling it
@@ -214,7 +219,7 @@ one: in 1.7 million real citations to volumes with stray pages, the name disagre
 distrusted whole when more than 20 stray pages fall inside other cases (258 A.D.2d has 124), and so is 107 F.3d, whose names are on the wrong
 cases in the source. `redline/verify.py` holds the rule (`_sound_here`).
 
-`data/treatments.json.gz` holds 15,939 cases, whichever store is in use: 2,733 overruled or abrogated outright, 11,791 in part or on
+`data/treatments.json.gz` holds 15,944 cases, whichever store is in use: 2,738 overruled or abrogated outright, 11,791 in part or on
 other grounds, 1,415 disapproved. `python -m ingest.treatments` reads them from what opinions say themselves, in two ways: the
 history courts add to a citation ("abrogated by Bell Atl. Corp. v. Twombly, 550 U.S. 544 (2007)") and the overruling court's
 own announcement ("we overrule Griffin v. State, 533 So.2d 444"). A sentence counts only when Redline verifies the overruled

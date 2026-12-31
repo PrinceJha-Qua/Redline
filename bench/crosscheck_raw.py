@@ -6,7 +6,8 @@ CAP metadata alone, the two things Redline's verdicts read:
 1. Page ownership: for every volume of every reporter in the store, the cases (id, first page, last
    page, name) that the documented rules derive from CAP. Pages are parsed as digits; U.S. Reports
    entries under 300 words are order lists, not cases; cases sharing a first page get `.2`, `.3`…
-   in descending word count.
+   in descending word count. The cases of data/us_missing.json, which CAP lacks (ingest/missing_us.py), are compared
+   with that list.
 2. Caution edges: every citation from a case to a case that is overruled, with its summed weight.
 
 It then reads the store with its own SQL (not through Redline's code) and compares. A builder
@@ -88,6 +89,9 @@ def main(store_path):
     vol_diffs, vols, cases = [], 0, 0
     cap_to_id, raw_edges = {}, defaultdict(int)
     pending, overruled_cap = [], {}  # U.S. citations, resolved once U.S. Reports is read
+    filled = defaultdict(list)
+    for m in json.loads((ROOT / "data" / "us_missing.json").read_text(encoding="utf-8")):
+        filled[m["volume"]].append(m)
     order = sorted(reporters, key=lambda p: (p != "US", p))  # U.S. first: the overruled cases live there
     for prefix in order:
         slug = registry.get(prefix)
@@ -99,6 +103,9 @@ def main(store_path):
             exp = expected_volume(prefix, vol, records(paths), min_words)
             if not exp:
                 continue
+            for m in filled.get(vol, ()) if prefix == "US" else ():
+                before = sum(1 for e in exp if e[1] == m["page"])
+                exp.append((f"US:{vol}:{m['page']}" + (f".{before + 1}" if before else ""), m["page"], m["last_page"], m["name"], None, []))
             vols += 1
             cases += len(exp)
             for cid, _, _, _, cap_id, cites in exp:

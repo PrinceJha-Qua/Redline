@@ -137,8 +137,8 @@ def test_a_page_redline_does_not_hold_is_no_slip(monkeypatch):
 
 
 def test_a_page_that_courts_cite_is_not_corrected():
-    """Redline's data starts Hartford Fire at page 766. Courts cite 764, and they are right."""
-    r = checked("Hartford Fire Ins. Co. v. California, 509 U.S. 764 (1993)")
+    """Redline's data starts Dubois at page 1273. Two courts cite 1272, so Redline cannot say that 1272 is a slip."""
+    r = checked("Dubois v. United States Department of Agriculture, 102 F.3d 1272 (1st Cir. 1996)")
     assert r["verdict"] == "UNVERIFIABLE" and "correction" not in r
 
 
