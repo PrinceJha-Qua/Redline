@@ -1,5 +1,6 @@
 """Input as people really send it. Each case here once made Redline skip a citation without a word, crash, or call a
 real case fabricated."""
+import time
 import io
 import zipfile
 from pathlib import Path
@@ -212,7 +213,7 @@ def test_numbers_too_large_for_the_store_are_refused(client):
     assert client.get("/api/page", params={"volume": "US:410", "page": -1}).status_code == 422
 
 
-@pytest.mark.parametrize("args", [["query", "NOT CYPHER"], ["query", "CREATE (:X)"], ["authority", "notice", "--as-of", "soon"],
+@pytest.mark.parametrize("args", [["query", "NOT SQL"], ["query", "DELETE FROM printed"], ["authority", "notice", "--as-of", "soon"],
                                   ["what-if", "US:410:113", "--brief", "missing.txt"], ["markup", "bad.docx"], ["toa", "empty.txt"]])
 def test_the_command_line_explains_a_mistake_in_one_line(args, tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
@@ -331,3 +332,9 @@ def test_the_page_after_a_page_number_is_the_one_cited():
 
 def test_initials_with_an_ampersand():
     assert names_agree("United States v. PG&E", "United States v. Pacific Gas & Electric", frozenset({"electric", "gas"}))
+
+
+def test_a_long_word_in_capitals_does_not_hang_the_check():
+    began = time.monotonic()
+    service.check_text("In re INTERNATIONALBUSINESSMACHINESCORPORATION HOLDING, 123 P.2d 456 (Cal. 1942).")
+    assert time.monotonic() - began < 5  # it took hours: each letter doubled the time

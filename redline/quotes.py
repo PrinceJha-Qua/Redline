@@ -294,6 +294,7 @@ def _tokens(quote):
     quote = _LOST.sub(lambda m: "[?]" if m.group() == "?" or unicodedata.category(m.group()[0]) in ("Cn", "Co") else m.group(), quote)
     quote = _APOSTROPHE.sub("", re.sub(r"(?<=\])['’]s\b", "", _NOTE.sub(" ", _NOISE.sub("", quote))))
     quote = re.sub(r"(?<=\])\d{1,2}\b", "", quote)  # "composition[]6": the number of a footnote
+    quote = re.sub(r"\[(\w+)\)", r"[\1]", quote)  # "[including)": the scan read the closing bracket as a parenthesis
     quote = re.sub(r"\[([^\s\[\]]+)(?=[^\[\]]*(?:\[|$))", r"[\1]", quote)  # "[plaintiff's integrity": the bracket is never closed
     out, at = [], 0
 
@@ -645,6 +646,15 @@ def _compare(pat, text, steps, shelf, omitted, ends=(False, False)):
         # "violat[ed] their rights" for "violation of their rights": the bracket changed more than a capital
         return any(0 <= i < len(pat) and (pat[i][0] == "gap" or pat[i][0] == "part" and pat[i][1]) for i in around)
 
+    def at_ellipsis(ours, theirs):
+        """The words only the opinion has stand where the brief put its dots: it said that it left something out."""
+        def dots(i):
+            return 0 <= i < len(pat) and pat[i][0] == "gap" and pat[i][1] >= SKIP
+        # ". . . [T]he 'bare allegation'": the word after the dots may be the "the" before the omission or the one after it
+        if not ours:
+            return dots(last + 1) or dots(last - 1) and _fits(pat[last], text.words[theirs[-1]])
+        return len(ours) == 1 < len(theirs) and dots(ours[0] - 1) and _fits(pat[ours[0]], text.words[theirs[-1]])
+
     def settle():
         nonlocal matched
         if not run:
@@ -653,7 +663,9 @@ def _compare(pat, text, steps, shelf, omitted, ends=(False, False)):
         theirs = [k for _, k in run if k is not None]
         mine, real = [pat[i][-1] for i in ours], [text.raw[k] for k in theirs]
         a, b = "".join(_plain(x) for x in mine), "".join(text.words[k] for k in theirs)
-        if a == b:
+        if at_ellipsis(ours, theirs):
+            pass  # the dots stand for more than SKIP words
+        elif a == b:
             matched += len(ours)  # "decision making" / "decision-making"
         elif len(theirs) == 1 and _SPELLINGS.get(a, a) == _SPELLINGS.get(b, b):
             notes.append("spelling")
@@ -752,6 +764,33 @@ def locate(quote, parts, shelf, omitted=False, exact=False, pins=(), only_pins=F
         there = [f for f in places_found if _on(pins, f) and f["share"] >= best["share"] - 0.1 and bool(f["differences"]) == bool(best["differences"])]
         best = max(there, key=lambda f: f["share"], default=best)
     return best
+
+
+# ---- how other courts quote the same words ---------------------------------------------------------------------
+
+def normal(text):
+    """The words of a quotation as the file of other courts' quotations holds them."""
+    return [_plain(w) for w in _WORD.findall(_APOSTROPHE.sub("", re.sub(r"\[(\w*)\]", r"\1", text).replace("’", "'")))]
+
+
+def _side(rows, quote, passage, near=3):
+    """Whose words other courts print where the brief and Redline's copy differ: ("brief", n) when all of the differences
+    are misprints in the copy, ("copy", n) when the brief changed the words, (None, 0) when courts do not say. `n`: how many
+    opinions, at the least, print the winning words."""
+    def said(run):
+        size = len(run)
+        return max((n for words, n in rows if any(words[i:i + size] == run for i in range(len(words) - size + 1))), default=0), \
+            sum(n for words, n in rows if any(words[i:i + size] == run for i in range(len(words) - size + 1)))
+
+    a, b, votes = normal(quote), normal(passage), []
+    for tag, i, j, x, y in SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if rows else ():
+        if tag != "equal":
+            before, after = a[i - min(near, i, x):i], a[j:j + min(near, len(a) - j, len(b) - y)]
+            votes.append((said(before + a[i:j] + after), said(before + b[x:y] + after)))
+    if votes and all(brief[1] >= 2 and brief[1] >= 5 * copy[1] for brief, copy in votes):
+        return "brief", min(brief[0] for brief, _ in votes)
+    confirmed = [copy[0] for brief, copy in votes if copy[1] >= 2 and copy[1] > brief[1]]
+    return ("copy", max(confirmed)) if confirmed else (None, 0)
 
 
 # ---- the verdict -----------------------------------------------------------------------------------------------
@@ -904,6 +943,9 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
                                                "so the brief may be quoting a later case that quotes it.", case)
     # "rights under the Copyright Act": a few common words after a citation, with one of them different, are not shown to be a quotation of it
     close = found and found["share"] >= (MIN_SHARE if certain else UNSURE_SHARE) and size >= (MIN_WORDS if certain else MIN_WORDS + 2)
+    if close and size == MIN_WORDS and [d["brief"] for d in found["differences"]] == [pattern(quote)[0][-1]]:
+        close = False  # "Thus, unsupported by probable cause": the brief's own first word, and four words that are the court's
+        size -= 1
     # Exactly these words in another case the brief cites: the quotation is real, its citation is not.
     if size >= MIN_WORDS and not close:
         for other in {c["case"]["id"]: c["case"] for c in citations if c.get("case") and c["case"]["id"] != case["id"]}.values():
@@ -923,9 +965,15 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
         return unchecked("unclear_source", f"The brief credits these words to another source, so Redline did not hold them against {_label(case)}.", case)
     if close:
         d = found["differences"]
+        side, many = _side(shelf.quoted(case["id"]), quote, found["passage"])
+        if side == "brief":  # "tlie", "2265" for 2255: the copy is misprinted, and so is no evidence against the brief
+            return answer("MATCHES", f"These words are in {_label(case)}, {where}.", case, {**found, "differences": []}, opinion, pin=pin,
+                          notes=[f"Against Redline's copy, {_describe(d[0])}. But {many} or more other opinions quote this case as the brief does, so "
+                                 "Redline takes the difference for a misprint in its copy.", *_notes(found, after)])
         more = f"; {len(d) - 3} more differences" if len(d) > 3 else ""
         return answer("ALTERED", f"The passage is in {_label(case)}, {where}{', and' if pin['verdict'] == 'WRONG_PAGE' else ', but'} the words differ: "
-                      + "; ".join(_describe(x) for x in d[:3]) + more + ".", case, found, opinion, pin=pin, notes=_notes(found, after))
+                      + "; ".join(_describe(x) for x in d[:3]) + more + "."
+                      + (f" {many} or more other opinions quote it as the opinion has it." if side == "copy" and many > 1 else ""), case, found, opinion, pin=pin, notes=_notes(found, after))
     if size < MIN_WORDS:
         return unchecked("too_short", f"“{quote.strip()}” is not in {_label(case)}, but a phrase this short may not be a quotation from it.", case)
     if not certain:

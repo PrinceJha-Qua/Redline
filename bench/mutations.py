@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "bench" / "results" / "mutations.json"
 
-WORKERS = 1  # copies tested at once; one full test run needs up to 7 GB of memory
+WORKERS = 1  # copies tested at once; they also compare timings
 
 MUTATIONS = [
     ("a volume whose page map disagrees with the courts is still used as proof", "redline/verify.py",
@@ -35,8 +35,8 @@ MUTATIONS = [
     ("a passing mention counts as reliance", "redline/status.py",
      "if parenthetical and not _NOISE.search(parenthetical):", "if True:"),
     ("a case cited after it was overruled counts as resting on it", "redline/status.py",
-     "WHERE by.year >= c.year AND by.id <> c.id",
-     "WHERE by.id <> c.id"),
+     "AND o.year >= c.year AND o.n <> c.n",
+     "AND o.n <> c.n"),
     ("checking as of a date ignores the date", "redline/status.py",
      "return as_of is None or (year or 0) <= as_of", "return True"),
     ("a repair ignores which side of the 'v.' a party is on", "redline/agent.py",
@@ -45,9 +45,8 @@ MUTATIONS = [
     ("a repair accepts any shorter word as an abbreviation", "redline/agent.py",
      "return w == h or (aw and len(w) < len(h) and _abbreviates(w, h)) or (ah and len(h) < len(w) and _abbreviates(h, w))",
      "return w == h or _abbreviates(w, h) or _abbreviates(h, w)"),
-    ("a what-if is not rolled back", "redline/store.py",
-     "self._con.rollback()\n                self._con.autocommit = True",
-     "self._con.autocommit = True"),
+    ("a what-if is not thrown away", "redline/store.py",
+     "self._local.db = own\n", "pass\n"),
     ("find_authority ranks overruled cases first", "redline/agent.py",
      'ranked.sort(key=lambda e: (e["status"] in ("overruled", "overruled in part"), -e["score"]))',
      'ranked.sort(key=lambda e: -e["score"])'),

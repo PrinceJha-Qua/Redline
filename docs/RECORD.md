@@ -38,7 +38,7 @@ The PDF carries the complete record as an attachment, `redline-record.json`. The
 | `citations[].verdict`, `status`, `reason`, `warnings` | The answer |
 | `citations[].real_case`, `page_map` | The real case on the page, and the cases printed before and after it |
 | `citations[].same_name` | Real cases with the cited name |
-| `citations[].steps` | Every query run for this citation: the Cypher, its parameters, the number of rows, their hash, and the rows themselves when there are few |
+| `citations[].steps` | Every query run for this citation: the SQL, its parameters, the number of rows, their hash, and the rows themselves when there are few |
 
 ## What a rerun does
 
@@ -58,7 +58,7 @@ can: without the brief, a rerun cannot tell that a citation was left out.
 
 `redline rerun` exits 0 when the record passes, 1 when it does not, and 2 when a file cannot be read.
 
-**Nothing in a record is ever executed.** The Cypher in it is there to be read and compared. A rerun uses this
+**Nothing in a record is ever executed.** The SQL in it is there to be read and compared. A rerun uses this
 copy of Redline's own queries, so it is safe to rerun a record from someone you do not trust.
 
 ## What it does not prove

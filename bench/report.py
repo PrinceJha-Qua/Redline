@@ -29,11 +29,11 @@ def verification_section(w):
     w("## Checking the checker\n")
     if cc.exists():
         c = json.loads(cc.read_text())
-        w(f"**An independent implementation.** `bench/crosscheck.py` reads the store's Parquet files directly with "
-          f"pyarrow ({c['nodes']:,} nodes, {c['relationships']:,} relationships), with no Relate and no Cypher, and "
+        w(f"**An independent implementation.** `bench/crosscheck.py` reads the store's tables whole into plain Python "
+          f"({c['cases']:,} cases, {c['citations']:,} citations) and "
           f"recomputes the two answers every verdict rests on. Which case owns a page: {c['page_lookups']:,} "
           f"lookups (every case's first and last page, and 40 random pages per volume), "
-          f"{len(c['page_disagreements'])} disagreements with the Cypher in `redline/verify.py`. What a case stands "
+          f"{len(c['page_disagreements'])} disagreements with the SQL in `redline/verify.py`. What a case stands "
           f"on: {c['chain_cases']:,} cases citing an overruled case, {len(c['chain_disagreements'])} disagreements "
           f"with `redline/status.py`.\n")
     if mu.exists():

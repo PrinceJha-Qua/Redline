@@ -464,8 +464,8 @@ button.ex:hover .ex-run { color: var(--ink); }
 }
 
 /* ---- Built on Relate, given back: its own full-width section ---- */
-.relate-sec { background: var(--ink); color: var(--bg); border-block: var(--bw) solid var(--line); padding: 84px 0 92px !important; margin-top: 96px; }
-[data-theme="dark"] .relate-sec { background: #0a0907; color: var(--ink); }
+.engine-sec { background: var(--ink); color: var(--bg); border-block: var(--bw) solid var(--line); padding: 84px 0 92px !important; margin-top: 96px; }
+[data-theme="dark"] .engine-sec { background: #0a0907; color: var(--ink); }
 .rs-in { max-width: 1160px; margin: 0 auto; padding: 0 22px; display: grid; gap: 22px; }
 .rs-k { margin: 0; display: flex; flex-wrap: wrap; gap: 10px; font: 700 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; }
 .rs-k span { border: 2px solid currentColor; border-radius: 6px; padding: 6px 10px; }
@@ -482,18 +482,18 @@ button.ex:hover .ex-run { color: var(--ink); }
 .rs-steps p { margin: 0; font-size: 15px; line-height: 1.55; opacity: .88; }
 .rs-steps code, .rs-big code { font: 600 .9em var(--mono); }
 .rs-grid { margin-top: 10px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 30px; align-items: center; }
-.relate-sec .cliff { color: var(--ink); background: var(--paper); box-shadow: 7px 7px 0 var(--amber); }
+.engine-sec .cliff { color: var(--ink); background: var(--paper); box-shadow: 7px 7px 0 var(--amber); }
 .rs-uses { display: grid; gap: 12px; }
 .rs-big { margin: 0; font-size: 20px; line-height: 1.45; }
 .rs-big b { display: block; font: 700 clamp(56px, 7vw, 92px)/1 var(--sans); letter-spacing: -0.05em; color: var(--amber); }
 .rs-uk { margin: 8px 0 0; font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
-.relate-sec .feat-chips li { background: transparent; border-color: currentColor; }
+.engine-sec .feat-chips li { background: transparent; border-color: currentColor; }
 @media (max-width: 900px) {
   .rs-steps, .rs-grid { grid-template-columns: minmax(0, 1fr); }
-  .relate-sec { padding: 60px 0 66px !important; margin-top: 72px; }
+  .engine-sec { padding: 60px 0 66px !important; margin-top: 72px; }
   .rs-title br { display: none; }
 }
-.landing section.relate-sec { max-width: none; padding-left: 0; padding-right: 0; }
+.landing section.engine-sec { max-width: none; padding-left: 0; padding-right: 0; }
 .rs-steps code { background: transparent; color: var(--amber); border: 1.5px solid currentColor; border-radius: 4px; padding: 0 4px; }
 
 /* ---- the 200,000-citation benchmark (scripts/site_synthetic.py writes the markup) ---- */

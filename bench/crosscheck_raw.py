@@ -9,20 +9,20 @@ CAP metadata alone, the two things Redline's verdicts read:
    in descending word count.
 2. Caution edges: every citation from a case to a case that is overruled, with its summed weight.
 
-It then reads the store through `relate` directly (not through Redline's code) and compares. A builder
-bug that drops, duplicates or misplaces a case or an edge shows up as a difference.
+It then reads the store with its own SQL (not through Redline's code) and compares. A builder
+bug that drops, duplicates or misplaces a case or an edge shows up as a difference. Volumes that ingest/extend_store.py
+added come from another source and are left out.
 
-    python bench/crosscheck_raw.py data/packs/redline-us-all-hybrid   # -> bench/results/crosscheck_raw.json
+    python bench/crosscheck_raw.py data/redline-us-all.sqlite   # -> bench/results/crosscheck_raw.json
 """
 import gzip
 import json
 import re
+import sqlite3
 import sys
 import time
 from collections import defaultdict
 from pathlib import Path
-
-import relate
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "cap"
@@ -77,11 +77,12 @@ def expected_volume(prefix, vol, recs, min_words):
 
 def main(store_path):
     t0 = time.time()
-    db = relate.connect(str(store_path), read_only=True)
-    q = lambda c, p=None: [tuple(r.values()) for r in db.execute(c, p or {}).fetchall()]
-    reporters = {r[0]: r[1] for r in q("MATCH (r:Reporter) RETURN r.prefix, r.abbr")}
+    db = sqlite3.connect(f"{Path(store_path).resolve().as_uri()}?mode=ro", uri=True)
+    q = lambda sql, p=(): db.execute(sql, p).fetchall()
+    ID = "coalesce(c.id, v.key || ':' || c.first_page)"
+    reporters = dict(q("SELECT DISTINCT r.prefix, r.abbr FROM reporters r JOIN volumes v ON v.reporter = r.abbr WHERE v.source IS NULL"))
     registry = {r["prefix"]: r["slug"] for r in json.loads((ROOT / "data" / "reporters_all.json").read_text())}
-    overruled = {r[0] for r in q("MATCH (m:Case) WHERE m.status IS NOT NULL RETURN m.id")}
+    overruled = {r[0] for r in q(f"SELECT {ID} FROM printed c JOIN volumes v ON v.n = c.volume WHERE c.status IS NOT NULL AND v.source IS NULL")}
     print(f"{len(reporters)} reporters, {len(overruled)} overruled cases in the store", flush=True)
 
     vol_diffs, vols, cases = [], 0, 0
@@ -112,8 +113,7 @@ def main(store_path):
                         elif tid in overruled_cap:  # only citations into an overruled case are compared
                             raw_edges[(cid, overruled_cap[tid])] += t.get("weight") or 1
             key = f"{prefix}:{vol}"
-            row = q("MATCH (v:Volume {key: $k}) RETURN v.ids, v.starts, v.ends, v.names", {"k": key})
-            got = sorted(zip(*row[0])) if row and row[0][0] is not None else []
+            got = sorted(q(f"SELECT {ID}, c.first_page, c.last_page, c.name FROM volumes v JOIN printed c ON c.n BETWEEN v.first_case AND v.last_case WHERE v.key = ?", (key,)))
             want = sorted((cid, f, l, n) for cid, f, l, n, _, _ in exp)
             if got != want:
                 gi, wi = {g[0]: g for g in got}, {w[0]: w for w in want}
@@ -128,7 +128,9 @@ def main(store_path):
             pending.clear()
         print(f"  {prefix}: {vols:,} volumes, {cases:,} cases so far, {len(vol_diffs)} volumes differ "
               f"({time.time() - t0:.0f}s)", flush=True)
-    store_edges = {(a, b): w for a, b, w in q("MATCH (a:Case)-[r:CITES]->(b:Case) RETURN a.id, b.id, r.weight")}
+    store_edges = {(a, b): w for a, b, w in q(
+        "SELECT a.id, b.id, e.weight FROM printed o JOIN cites e ON e.cited = o.n JOIN every_case a ON a.n = e.citing JOIN every_case b ON b.n = o.n "
+        "JOIN volumes v ON v.key = a.volume WHERE o.status IS NOT NULL AND v.source IS NULL")}
     missing = sorted(set(raw_edges) - set(store_edges))
     extra = sorted(set(store_edges) - set(raw_edges))
     weight = sorted(k for k in set(raw_edges) & set(store_edges) if raw_edges[k] != store_edges[k])
@@ -148,4 +150,4 @@ def main(store_path):
 
 
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "data" / "packs" / "redline-us-all-hybrid")))
+    sys.exit(main(Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "data" / "redline-us-all.sqlite")))

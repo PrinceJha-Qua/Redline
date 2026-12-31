@@ -1,7 +1,7 @@
 # Connect Redline to your AI tool
 
 Language models invent case citations. Redline gives a model two things it lacks:
-- a check it cannot argue with: every citation is looked up in a graph of US case law
+- a check it cannot argue with: every citation is looked up in a database of US case law
 - a source of real authority to cite instead of memory
 
 In our agent experiment (`docs/BENCHMARK.md`), Claude Sonnet drafting with Redline's check and

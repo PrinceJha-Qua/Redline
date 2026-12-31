@@ -116,22 +116,15 @@ def test_what_if_rolls_back_and_never_touches_the_store():
     assert {"text": "545 U.S. 967", "before": "caution", "after": "overruled"} == \
            {k: r["brief"]["changed"][0][k] for k in ("text", "before", "after")}
     assert only("Nat'l Cable & Telecomms. Ass'n v. Brand X Internet Servs., 545 U.S. 967 (2005).")["status"] == "caution"
-    assert service.store().query("MATCH (c:Case {id: 'HYPOTHETICAL'}) RETURN count(c) AS n")[0]["n"] == 0
+    assert service.store().query("SELECT count(*) AS n FROM printed WHERE id = 'HYPOTHETICAL'")[0]["n"] == 0
     assert store_hash() == before
 
 
-def test_the_store_refuses_to_commit_a_write():
-    # The guarantee behind what_if: a read-only connection can stage writes, but never commit them.
-    import relate
-    from redline.store import store_path
-    con = relate.connect(str(store_path()), read_only=True)
-    con.autocommit = False
-    cur = con.cursor()
-    cur.execute("CREATE (:Case {id: 'NOT-COMMITTED'})")
-    with pytest.raises(Exception, match="read-only|ReadOnly"):
-        con.commit()
-    con.rollback()
-    con.close()
+def test_a_what_if_that_fails_leaves_the_store_as_it_was():
+    s = service.store()
+    with pytest.raises(ZeroDivisionError):
+        s.hypothetical([("DELETE FROM printed", {})], lambda: 1 / 0)
+    assert s.query("SELECT count(*) AS n FROM printed")[0]["n"] > 300_000
 
 
 def test_agent_endpoints(client):

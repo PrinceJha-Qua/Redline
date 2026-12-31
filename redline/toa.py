@@ -7,7 +7,7 @@ An authority is a case, statute, rule, regulation, constitutional provision or o
 secondary source. Every place the brief cites it counts: the full citation, parallel citations, short forms
 ("Twombly, 550 U.S. at 556"), "Id." and "supra". Naming a case without citing it does not.
 
-Rules find the citations; Relate queries give each case its verdict. No model decides anything here. Where
+Rules find the citations; database queries give each case its verdict. No model decides anything here. Where
 the brief can be read two ways, the page is reported as one to look at and never as an error.
 """
 import re

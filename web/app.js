@@ -248,12 +248,12 @@
         <li>${esc(m.case.name)}, ${esc(m.case.cite)}: later overruled by ${esc(m.overruled_by.name)} (${esc(m.overruled_by.year)})</li>`).join("")}</ul>`);
     }
     if (c.case) {
-      parts.push(`<div class="row-btns"><button class="case-link" type="button" data-case="${esc(c.case.id)}">Open ${esc(c.case.name)} in the graph</button>
+      parts.push(`<div class="row-btns"><button class="case-link" type="button" data-case="${esc(c.case.id)}">Open ${esc(c.case.name)} </button>
         ${c.status !== "overruled" && c.case.id.startsWith("US:") ? `<button class="ghost small" type="button" data-whatif="${esc(c.case.id)}">What if it were overruled?</button>` : ""}</div>
         <div id="whatif-box"></div><div id="case-box"></div>`);
     }
     if (c.evidence && c.evidence.query) {
-      parts.push(`<details class="cypher"><summary>The Cypher behind this verdict</summary><pre>${esc(c.evidence.query.cypher)}\n\n// params ${esc(JSON.stringify(c.evidence.query.params))}</pre></details>`);
+      parts.push(`<details class="cypher"><summary>The query behind this verdict</summary><pre>${esc(c.evidence.query.sql)}\n\n-- values ${esc(JSON.stringify(c.evidence.query.params))}</pre></details>`);
     }
     detailBody.innerHTML = parts.join("");
     detail.hidden = false;

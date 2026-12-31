@@ -1,7 +1,7 @@
 # Data
 
 Everything in Redline's stores is rebuilt from public sources with `make data` (core store) and
-`make pack` (federal pack), then `make extend` for the volumes since 2020. Nothing is hand-edited.
+`make all-cases` (every case). Nothing is hand-edited.
 
 ## Sources
 
@@ -60,7 +60,7 @@ The page maps are in git (`data/modern/`, 8 MB), so adding them to a store takes
 
 ```
 make extend                                              # the store in this repository (already done)
-make extend EXTEND=data/packs/redline-us-all-hybrid      # an all-cases store built before this: a volume it already has is kept
+make extend EXTEND=data/redline-us-all.sqlite            # an all-cases store built before this: a volume it already has is kept
 ```
 
 `make modern` rebuilds the maps from the source. It streams CourtListener's 55 GB opinions file once and needs about
@@ -108,7 +108,7 @@ Known only this far: opinions CourtListener released by 2026-09-30, and state ca
 
 ## The citation directory
 
-`data/directory/` answers the citations the graph has no page map for. It is two SQLite files on disk, looked up by key, so
+`data/directory/` answers the citations the store has no page map for. It is two SQLite files on disk, looked up by key, so
 it costs a server no memory. Redline runs without it, and then says it cannot check those citations.
 
 | File | Size | Holds |
@@ -149,60 +149,55 @@ new one. Nearly all are typing mistakes in the opinions; every one is listed in 
 
 ## The two stores
 
-| | Core store `data/redline-us/` | Federal pack `data/packs/redline-federal/` |
+| | Core store `data/redline-us.sqlite` | All-cases store `data/redline-us-all.sqlite` |
 |---|---|---|
-| Committed to git | yes | no; published as a release download |
-| Supreme Court → Supreme Court citations | 294,209 | same |
-| Appeals court → Supreme Court citations | 689,038 | same |
-| Appeals court → appeals court citations | — | 1,195,937 |
-| Total citations | 983,247 | 2,179,184 |
-| Size on disk | 71.4 MB | 65.3 MB |
-| Parentheticals | all of the above | all |
+| Committed to git | yes, compressed (`.xz`, 41 MB) | no; `make all-cases` builds it |
+| Cases | 362,934 | 6,707,717 |
+| Citations between cases | 987,792: all by the Supreme Court and F.3d to the Supreme Court, and later ones to overruled cases | the same, and every citation of an overruled case |
+| Size on disk | 157 MB | 1.3 GB |
 
-Both are Relate **directory stores**. The same graph written as a single `.rl` file measured
-about eight times larger (a 8.6 MB directory store against a 73.8 MB `.rl` for the Supreme Court
-alone), because a `.rl` file keeps the space its write log and earlier snapshots once used.
-`relate clone data/redline-us data/redline-us.rl` produces a compact single file when one is
-wanted.
+Both have the same tables, so either answers every question. When the all-cases store gives the verdicts, Redline still takes research and what-ifs from the
+core store, because a what-if copies its store into memory.
 
 ## Opinion texts (for quote checking)
 
-The graph holds where a case is printed, not what it says. The words are in SQLite files under `data/opinions/`:
+The store holds where a case is printed, not what it says. The words are in SQLite files under `data/opinions/`:
 
 | File | What | In git |
 |---|---|---|
 | `core.sqlite` | the 1,000 Supreme Court cases that courts cite most (vols. 1–572), and how many of them use each word | yes, 20 MB |
 | `local.sqlite` | whole volumes you add with `redline opinions add F3d:925` | no |
+| `court_quotes.db` | optional: how other opinions quote each case, a second reading of a page the scan may have misread | no |
 
 Both come from the Caselaw Access Project's page for each case, with its page numbers, footnotes and who wrote each
 opinion. `python -m ingest.opinions core` rebuilds the committed file in about 3 minutes.
 
-## Graph
+`court_quotes.db` has one table, `q(k, w, n)`: the case ("360 US 264"), a wording courts credit to it, and how many opinions
+print it. Where the brief and Redline's copy differ and other courts print the brief's words at least five times as often, the
+copy is taken for misprinted and the quotation is not flagged. Where they print the copy's words, the flag says how many do.
 
-```
-(:Reporter {abbr, name, first_vol, last_vol, volumes, first_year, last_year, complete})
-  -[:HAS_VOLUME]->
-(:Volume {key, reporter, vol, first_page, last_page, cases, order_pages, cited_starts, complete})
-  -[:CONTAINS]->
-(:Case {id, name, title?, cite, reporter, vol, first_page, last_page, date, year, court,
-        authority, cited_by, status?, stub?})
-  -[:DECIDED_BY]-> (:Court {id, name, level})
+## Tables
 
-(:Case)-[:CITES {weight, parenthetical?}]->(:Case)
-(:Case)-[:OVERRULES {partial, topic, source}]->(:Case)
-(:Citation {text})-[:CITATION_OF]->(:Case)          parallel cites: "93 S.Ct. 705"
 
-In the volumes since 2020, cases are lists on the volume, not nodes, unless a query walks them:
-(:Volume {..., starts, ends, sure, ids, names, courts, years, dates, clusters, attested, source})
+| Table | One row for |
+|---|---|
+| `reporters` | a series: its years, volumes, and whether it can prove a citation fake |
+| `volumes` | a volume: its pages, `order_pages`, `cited_starts`, and whether its page map is trusted (`complete`) |
+| `printed` | a case: its volume, first and last page, name, court, date, and `status` when it is overruled |
+| `cites` | a case citing a case, how often (`weight`), and the court's own words about it (`parenthetical`) |
+| `overrules` | a case overruling a case, whether in part, and where that is from |
+| `cited` | how many cases cite a case |
+| `walked` | the number (`n`) of a case id, for the cases that cite or are cited in the store |
+| `parallels` | a parallel citation: "93 S.Ct. 705" |
+| `names`, `said` | full-text indexes of case names and of the parentheticals |
+| `meta` | what the store is: pack, date built, counts, sources |
 
-(:Meta {pack, built, cases, citations, overrulings, volumes, sources})
-```
+The views `cases` (look up by `volume`) and `every_case` (by `n`) spell out each case's id and citation.
 
 Case ids are `<reporter>:<volume>:<first page>`, such as `US:410:113` or `F3d:925:1291`. When two
 opinions start on the same page, the longer one keeps the plain id and the others get `.2`, `.3`.
 
-`authority` is the HITS authority score over the citation graph (Kleinberg 1999), the measure
-Fowler and Jeon used for Supreme Court precedent. `cited_by` counts distinct citing cases.
+`cited_by` counts distinct citing cases.
 `status` is `overruled` or `overruled in part` where the overruling list says so.
 
 ## Overrulings from every court

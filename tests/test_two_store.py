@@ -5,7 +5,7 @@ import os
 import importlib
 import pytest
 
-CORE = str(__import__("pathlib").Path(__file__).resolve().parents[1] / "data" / "redline-us")
+CORE = str(__import__("pathlib").Path(__file__).resolve().parents[1] / "data" / "redline-us.sqlite")
 
 
 def _reload_service():
