@@ -90,6 +90,7 @@ MUTATIONS = [
      "or _near(a, b) for i, (a, b) in enumerate(zip(ours, real))):", "for i, (a, b) in enumerate(zip(ours, real))):"),
     ("in the California style, the court is taken for a party", "redline/citations.py", "if short or first and name else", "if short else"),
     ("the line numbers of pleading paper stay in quotations", "redline/quotes.py", "typed, text = text, without_margin(text)", "typed = text"),
+    ("\"In re M.\" fits every case", "redline/verify.py", 'return not _fits_initials(cited, (case["name"], result.get("title")))', "return False"),
     ("a suit against a sum of money fits every case", "redline/citations.py", "if not cited_t and \"$\" in cited:", "if False:"),
     ("a case decided with another is only known on its first page", "redline/verify.py", "    for case in at_page:\n        same = next(", "    for case in starts:\n        same = next("),
     ("a page cut off by the bar of a margin is enough to accuse", "redline/citations.py", r"\.\d|\s?\|", r"\.\d"),

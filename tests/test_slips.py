@@ -195,7 +195,16 @@ def test_a_short_ruling_that_the_records_may_lack(name, between):
     ("United States v. $8,850.00, 461 U.S. 555 (1983)", "VERIFIED"),  # "Eight Thousand Eight Hundred & Fifty Dollars"
     ("United States v. $9,999.00, 460 U.S. 1 (1983)", "FABRICATED"),
     ("J. v. K., 460 U.S. 1 (1983)", "UNVERIFIABLE"),
+    ("In re M., 460 U.S. 1 (1983)", "UNVERIFIABLE"),
     ("AT & T Corp. v. FCC, 525 U.S. 366 (1999)", "UNVERIFIABLE"),
 ])
 def test_ways_that_courts_cite(text, verdict):
     assert checked(text)["verdict"] == verdict
+
+
+@pytest.mark.parametrize("cited, real, fits", [
+    ("In re M.", "In re Marcus M.", True), ("In re A.S.", "In re Andrew S.", True), ("In re A. S.", "Department of Human Services v. A. S.", True),
+    ("Matter of A.S.", "In re the Guardianship of Amy Smith, A.S., a Minor", True), ("In re M.", "Gutman v. Besharov", False),
+    ("In re A.S.", "People v. Sandoval", False), ("In re M.", "Don Houston, M.D., Inc. v. Intermountain Health Care", False), ("In re A.", "In re B.", False)])
+def test_initials_must_fit_the_case(cited, real, fits):
+    assert verify._fits_initials(cited, (real,)) is fits
