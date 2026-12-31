@@ -421,8 +421,15 @@ def _rank(court, year):
     return 1 if re.search(r"App|Super|Commw|Gen\. Term", court) and not re.search(r"^Del\.", court) else 0
 
 
+def _unpublished_over_published(by, of):
+    """An unpublished opinion does not bind, so it cannot undo a published one."""
+    return (by or "").startswith("FAppx:") and bool(re.match(r"F(?:2d|3d|4th):", of))
+
+
 def could_overrule(by, of):
     """Could the court of `by` overrule the court of `of`? None when a court is not known."""
+    if _unpublished_over_published(by["id"], of["id"]):
+        return False
     b, o = _court(by["court"]), _court(of["court"])
     if b == "U.S." or (by["id"] or "").startswith("US:"):
         return True
@@ -471,7 +478,10 @@ def kind_of(f):
 
 def only_recognised(f):
     """ "Abrogated by statute, as recognized in Z": Z reports it, Z did not do it."""
-    return bool(re.match(r"as |stated|recog|noted|expl|disc", f["how"]) or _BY_LAW.search(_between(f)))
+    if re.match(r"as |stated|recog|noted|expl|disc", f["how"]):
+        return True
+    # "overruled in part by Hohenshelt, at p. 349, and Williams, 86 Cal.App.5th 1054": a case named in short did it.
+    return bool(_BY_LAW.search(_between(f)) or re.search(r"(?:\bsupra\b|\bat pp?\. ?\d+)(?!\W*$)", _between(f)))
 
 
 def _key(c):
@@ -702,6 +712,7 @@ def recent(work, out_file=OUT):
 
     look, data = _Lookup(work / "seen.json"), json.loads(gzip.decompress(OUT.read_bytes()))
     use, test = _recent(work)
+    data = {k: kept for k, rs in data.items() if (kept := [r for r in rs if not _unpublished_over_published(r[0], k)])}
     (new, why), (known, _) = gather(use, look), gather(test, look)
     look.save()
     before, added, known = set(data), 0, since(known)

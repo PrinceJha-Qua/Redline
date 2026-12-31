@@ -80,6 +80,22 @@ def test_a_case_that_only_reports_the_change_is_not_the_overruler():
                  "Landgraf v. USI Film Prods., 511 U.S. 244 (1994).")
     assert t.only_recognised(f)
 
+    # Two more from the last hand check: the case that did it is named in short, and the next full citation is another's.
+    (f,) = finds("Leon v. Juanita's Foods (2022) 85 Cal.App.5th 740, 752, overruled in part by Hohenshelt, at p. 349, which "
+                 "applied a bright line, and Williams v. West Coast Hospitals, Inc. (2022) 86 Cal.App.5th 1054, 1074.")
+    assert t.only_recognised(f)
+    (f,) = finds("PMC, Inc. v. Saban Entertainment, Inc. (1996) 45 Cal.App.4th 579, disapproved on other grounds in Korea Supply, "
+                 "[supra, 29 Cal.4th] at p. 1159. (Drink Tank Ventures LLC v. Real Soda (2021) 71 Cal.App.5th 528, 538.)")
+    assert t.only_recognised(f)
+    (f,) = finds("People v. Verdugo (2020) 44 Cal.App.5th 320, 336 abrogated on other grounds by Lewis, supra, 11 Cal.5th 952.")
+    assert not t.only_recognised(f)
+
+
+def test_an_unpublished_opinion_cannot_overrule_a_published_one():
+    later = case("4th Cir.", "FAppx:776:106", 2019)
+    assert t.could_overrule(later, case("4th Cir.", "F3d:340:200", 2003)) is False
+    assert t.could_overrule(later, case("D. Md.", "FSupp3d:1:1", 2015)) is not False
+
 
 def case(court, id=None, year=1990):
     return {"id": id or "X:1:1", "court": court, "year": year}
