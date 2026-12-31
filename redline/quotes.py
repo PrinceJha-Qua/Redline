@@ -797,6 +797,28 @@ def _side(rows, quote, passage, near=3):
     return ("copy", max(confirmed)) if confirmed else (None, 0)
 
 
+_CUT = re.compile(r"(?:\.\s*){3,}|…|\*\s*\*\s*\*|\[[^\]]*\s[^\]]*\]|\[\]")
+
+
+def _quoted_by(rows, quote):
+    """How many other opinions, at the least, quote these very words from the case. 0 when courts mostly print that stretch of words
+    another way, or when the quotation is too short to say."""
+    def has(words, run):
+        return any(words[i:i + len(run)] == run for i in range(len(words) - len(run) + 1))
+
+    pieces, best = [w for p in _CUT.split(quote) if len(w := normal(p)) >= 3] if rows else [], None
+    if sum(map(len, pieces)) < MIN_WORDS:
+        return 0
+    for run in pieces:
+        ends = min(3, len(run) // 2)
+        same = [n for words, n in rows if has(words, run)]
+        alike = sum(n for words, n in rows if len(words) >= 0.6 * len(run) and has(words, run[:ends]) and has(words, run[-ends:]))
+        if len(run) >= 5 and sum(same) < 0.3 * alike:
+            return 0
+        best = min(max(same, default=0), 10**9 if best is None else best)
+    return best
+
+
 # ---- the verdict -----------------------------------------------------------------------------------------------
 
 def _pages(found):
@@ -973,8 +995,12 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
     if not opinion:
         key = ":".join(case["id"].split(":")[:2])
         if shelf.has_volume(key):
-            return unchecked("no_text", f"Redline's source has no text for {_label(case)}.", case)
-        return {**unchecked("no_text", f"The text of {_label(case)} is not on this machine.", case), "volume": key}
+            none, more = f"Redline's source has no text for {_label(case)}.", {}
+        else:
+            none, more = f"The text of {_label(case)} is not on this machine.", {"volume": key}
+        many = _quoted_by(shelf.quoted(case["id"]), quote)
+        return {**unchecked("no_text", none + (f" But {many:,} or more other opinions quote these same words from this case." if many else ""), case),
+                **more, **({"quoted_by": many} if many else {})}
     if certain is None and (close or size >= MIN_WORDS):
         return unchecked("unclear_source", f"The brief credits these words to another source, so Redline did not hold them against {_label(case)}.", case)
     if close:
@@ -982,17 +1008,20 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
         side, many = _side(shelf.quoted(case["id"]), quote, found["passage"])
         if side == "brief":  # "tlie", "2265" for 2255: the copy is misprinted, and so is no evidence against the brief
             return answer("MATCHES", f"These words are in {_label(case)}, {where}.", case, {**found, "differences": []}, opinion, pin=pin,
-                          notes=[f"Against Redline's copy, {_describe(d[0])}. But {many} or more other opinions quote this case as the brief does, so "
+                          notes=[f"Against Redline's copy, {_describe(d[0])}. But {many:,} or more other opinions quote this case as the brief does, so "
                                  "Redline takes the difference for a misprint in its copy.", *_notes(found, after)])
         more = f"; {len(d) - 3} more differences" if len(d) > 3 else ""
         return answer("ALTERED", f"The passage is in {_label(case)}, {where}{', and' if pin['verdict'] == 'WRONG_PAGE' else ', but'} the words differ: "
                       + "; ".join(_describe(x) for x in d[:3]) + more + "."
-                      + (f" {many} or more other opinions quote it as the opinion has it." if side == "copy" and many > 1 else ""), case, found, opinion, pin=pin, notes=_notes(found, after))
+                      + (f" {many:,} or more other opinions quote it as the opinion has it." if side == "copy" and many > 1 else ""), case, found, opinion, pin=pin, notes=_notes(found, after))
     if size < MIN_WORDS:
         return unchecked("too_short", f"“{quote.strip()}” is not in {_label(case)}, but a phrase this short may not be a quotation from it.", case)
     if not certain:
         return unchecked("unclear_source", f"These words are not in {_label(case)}, the nearest citation, but the brief does not clearly "
                                            "credit them to it.", case)
+    if many := _quoted_by(shelf.quoted(case["id"]), quote):
+        return {**unchecked("quoted_by_courts", f"These words are not in Redline's copy of {_label(case)}, but {many:,} or more other opinions quote them from this "
+                                                "case, so the copy may be incomplete. Read the opinion before relying on them.", case), "quoted_by": many}
     return answer("NOT_FOUND", f"These words are not in Redline's copy of {_label(case)}. Read the opinion before relying on them.",
                   case, found if found and found["share"] >= 0.35 else None, opinion, differences=[], page=None, part=None)
 

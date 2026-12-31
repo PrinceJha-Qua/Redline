@@ -82,6 +82,8 @@ MUTATIONS = [
      "        if first:\n", "        if False:\n"),
     ("words of the opinion on appeal are held against the first opinion", "redline/quotes.py",
      "if size >= MIN_WORDS and not close and event.get(\"later\") is not None:", "if False:"),
+    ("words that other courts quote from the case are called missing", "redline/quotes.py",
+     'if many := _quoted_by(shelf.quoted(case["id"]), quote):\n        return {**unchecked("quoted_by_courts"', 'if many := 0:\n        return {**unchecked("quoted_by_courts"'),
 ]
 
 
