@@ -30,7 +30,8 @@ Then the Supreme Court cases in Congress's own table of overruled decisions that
 
     python -m ingest.treatments congress           add data/congress_overruled.tsv to data/treatments.json.gz
 
-`recent` only adds: overrulings from RECENT on, by a case it can cite. One opinion in 20 (attest.held_out) is not used, and
+`recent` only adds: overrulings from RECENT on, by a case it can cite, and older ones by a verified case of cases that are not on the
+list at all. One opinion in 20 (attest.held_out) is not used, and
 `recent` prints how many of the cases overruled in those the finished list knows.
 """
 import bz2
@@ -687,22 +688,23 @@ def tie(work, without=None, out_file=OUT):
 
 
 def _recent(work):
-    """(statements for the list, statements of the opinions held out), each with its opinion's name, date and citations."""
+    """{is the overruling older than RECENT: (statements for the list, statements of the opinions held out)}, each statement with
+    its opinion's name, date and citations."""
     said = [f for p in sorted((work / "found").glob("courtlistener~*.json")) for f in json.loads(p.read_text(encoding="utf-8"))
             if f["form"] != "is" or f["by"]]   # "Smith v. Jones, 190 A.3d 782, are overruled": its exceptions
     names, cites = _about({f["src"][0] for f in said})
-    use, test = [], []
+    out = {False: ([], []), True: ([], [])}
     for f in said:
         cluster = f["src"][0]
         if cluster not in names:
             continue
         (name, date), printed = names[cluster], cites.get(cluster, [])
         by = f["by"] and f["by"]["year"] or 9999
-        if date[:4] < str(RECENT) or by < RECENT:
+        if by >= RECENT and date[:4] < str(RECENT):
             continue
         court = "U.S." if any(re.match(r"\d+ (?:U\.S\.|S\. Ct\.) \d", c) for c in printed) else ""
-        (test if held_out(cluster) else use).append({**f, "src": [f"courtlistener~{cluster}", name, printed, court, date]})
-    return use, test
+        out[by < RECENT][held_out(cluster)].append({**f, "src": [f"courtlistener~{cluster}", name, printed, court, date]})
+    return out
 
 
 def recent(work, out_file=OUT):
@@ -710,22 +712,32 @@ def recent(work, out_file=OUT):
         rows = {k: [r for r in rs if r[1] and r[2] and r[3] >= RECENT and not _mistyped(r[2], r[3])] for k, rs in cases.items()}
         return {k: rs for k, rs in rows.items() if rs}
 
+    def older(cases):   # the store has nearly every case of those years, so an overruling case it does not know is a misreading
+        rows = {k: [r for r in rs if r[0] and r[1] and r[2] and r[3] < RECENT] for k, rs in cases.items()}
+        return {k: rs for k, rs in rows.items() if rs}
+
     look, data = _Lookup(work / "seen.json"), json.loads(gzip.decompress(OUT.read_bytes()))
-    use, test = _recent(work)
+    said = _recent(work)
+    (use, test), (use_old, test_old) = said[False], said[True]
     data = {k: kept for k, rs in data.items() if (kept := [r for r in rs if not _unpublished_over_published(r[2], k)])}
     (new, why), (known, _) = gather(use, look), gather(test, look)
+    (old, why_old), (known_old, _) = gather(use_old, look), gather(test_old, look)
     look.save()
-    before, added, known = set(data), 0, since(known)
+    before, added, known, known_old = set(data), 0, since(known), older(known_old)
     for case_id, rows in since(new).items():
         have = data.get(case_id, [])
         rows = [r for r in rows if all((r[0] or r[2]) not in (h[0], h[2]) and _same(r[1], r[3]) != _same(h[1], h[3]) for h in have)]
         if rows:
             data[case_id] = sorted(have + rows, key=_order)[:max(PER_CASE, len(have))]
             added += 1
+    old = {k: rows for k, rows in older(old).items() if k not in data}
+    data.update(old)
     Path(out_file).write_bytes(gzip.compress(json.dumps(dict(sorted(data.items())), ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0))
     print(f"{added:,} cases with an overruling since {RECENT} added; {len(data):,} cases, {Path(out_file).stat().st_size >> 10:,} KB")
     print(why.most_common())
     print(f"held out: {len(known)} cases overruled since {RECENT}; on the list before {len(before & set(known))}, now {len(set(data) & set(known))}")
+    print(f"{len(old):,} cases with an older overruling added", why_old.most_common())
+    print(f"held out: {len(known_old)} cases overruled before {RECENT}; on the list before {len(before & set(known_old))}, now {len(set(data) & set(known_old))}")
     (work / "held-out.json").write_text(json.dumps({k: rows for k, rows in known.items() if k not in data}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
