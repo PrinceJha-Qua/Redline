@@ -1,92 +1,20 @@
-"""Tests for A1: Volume.audit_ok and benchmark-only REDLINE_TRY_PROVES override."""
-from pathlib import Path
-
+"""Tests for A1: volumes.audit_ok and benchmark-only REDLINE_TRY_PROVES override."""
 import pytest
 
-from redline.store import Store
 from redline.verify import check
+
+from .stores import case, volume, write
 
 
 @pytest.fixture(scope="module")
 def try_proves_store(tmp_path_factory):
-    import relate
-
-    db_path = tmp_path_factory.mktemp("try_proves") / "store.rl"
-    db = relate.Database(str(db_path))
-    for q in (
-        "CREATE CONSTRAINT case_id IF NOT EXISTS FOR (c:Case) REQUIRE c.id IS UNIQUE",
-        "CREATE CONSTRAINT volume_key IF NOT EXISTS FOR (v:Volume) REQUIRE v.key IS UNIQUE",
-        "CREATE CONSTRAINT reporter_abbr IF NOT EXISTS FOR (r:Reporter) REQUIRE r.abbr IS UNIQUE",
-        "CREATE CONSTRAINT court_id IF NOT EXISTS FOR (k:Court) REQUIRE k.id IS UNIQUE",
-        "CREATE CONSTRAINT citation_text IF NOT EXISTS FOR (x:Citation) REQUIRE x.text IS UNIQUE",
-    ):
-        db.execute(q, {})
-
-    db.execute(
-        "UNWIND $rows AS r CREATE (x:Reporter) SET x = r",
-        {"rows": [
-            {"abbr": "U.S.", "prefix": "US", "name": "United States Reports",
-             "first_vol": 100, "last_vol": 100, "volumes": 1, "first_year": 1950, "last_year": 1950,
-             "complete": True, "proves": True, "source": "test"},
-            {"abbr": "F.2d", "prefix": "F2d", "name": "Federal Reporter, Second Series",
-             "first_vol": 200, "last_vol": 201, "volumes": 2, "first_year": 1980, "last_year": 1980,
-             "complete": True, "proves": False, "source": "test"},
-            {"abbr": "F. Supp.", "prefix": "FSupp", "name": "Federal Supplement",
-             "first_vol": 300, "last_vol": 300, "volumes": 1, "first_year": 1985, "last_year": 1985,
-             "complete": True, "proves": False, "source": "test"},
-        ]},
-    )
-    db.execute(
-        "UNWIND $rows AS r CREATE (v:Volume) SET v = r",
-        {"rows": [
-            {
-                "key": "US:100", "reporter": "U.S.", "vol": 100, "first_page": 1, "last_page": 50,
-                "cases": 1, "order_pages": [], "cited_starts": [], "audit_ok": True, "complete": True, "proves": True,
-                "starts": [1], "ends": [50], "ids": ["US:100:1"],
-                "names": ["Alpha v. Beta"], "titles": [""],
-                "courts": ["U.S."], "years": [1950], "dates": ["1950-01-01"],
-                "names_text": "Alpha v. Beta",
-            },
-            {
-                "key": "F2d:200", "reporter": "F.2d", "vol": 200, "first_page": 10, "last_page": 50,
-                "cases": 1, "order_pages": [], "cited_starts": [], "audit_ok": True, "complete": False, "proves": False,
-                "starts": [10], "ends": [50], "ids": ["F2d:200:10"],
-                "names": ["Kestrel Aviation v. Harbor Transit"], "titles": [""],
-                "courts": ["2d Cir."], "years": [1980], "dates": ["1980-03-01"],
-                "names_text": "Kestrel Aviation v. Harbor Transit",
-            },
-            {
-                "key": "F2d:201", "reporter": "F.2d", "vol": 201, "first_page": 10, "last_page": 50,
-                "cases": 1, "order_pages": [], "cited_starts": [], "audit_ok": False, "complete": False, "proves": False,
-                "starts": [10], "ends": [50], "ids": ["F2d:201:10"],
-                "names": ["Delta v. Epsilon"], "titles": [""],
-                "courts": ["2d Cir."], "years": [1980], "dates": ["1980-04-01"],
-                "names_text": "Delta v. Epsilon",
-            },
-            {
-                "key": "FSupp:300", "reporter": "F. Supp.", "vol": 300, "first_page": 5, "last_page": 25,
-                "cases": 1, "order_pages": [], "cited_starts": [], "audit_ok": True, "complete": False, "proves": False,
-                "starts": [5], "ends": [25], "ids": ["FSupp:300:5"],
-                "names": ["Orion Maritime v. Polaris Dock"], "titles": [""],
-                "courts": ["S.D.N.Y."], "years": [1985], "dates": ["1985-05-01"],
-                "names_text": "Orion Maritime v. Polaris Dock",
-            },
-        ]},
-    )
-    db.execute("CREATE FULLTEXT INDEX volume_names IF NOT EXISTS FOR (v:Volume) ON EACH [v.names_text]", {})
-    db.execute("CREATE FULLTEXT INDEX cites_parenthetical IF NOT EXISTS FOR ()-[r:CITES]-() ON EACH [r.parenthetical]", {})
-    db.execute(
-        "CREATE (m:Meta) SET m = $m",
-        {"m": {
-            "shape": "hybrid", "pack": "test-try-proves", "built": "2026-12-02",
-            "cases": 4, "case_count": 4, "node_cases": 0,
-            "citations": 0, "citations_stored": 0, "overrulings": 0, "volumes": 4,
-            "common_words": [], "sources": ["test"],
-        }},
-    )
-    db.flush()
-    db.close()
-    return Store(Path(db_path))
+    unproven = {"complete": False, "proves": False}
+    return write(tmp_path_factory.mktemp("try_proves") / "store.sqlite", [
+        volume("U.S.", 100, [case(1, 50, "Alpha v. Beta", "U.S.", 1950)]),
+        volume("F.2d", 200, [case(10, 50, "Kestrel Aviation v. Harbor Transit", "2d Cir.", 1980)], **unproven),
+        volume("F.2d", 201, [case(10, 50, "Delta v. Epsilon", "2d Cir.", 1980)], audit_ok=False, **unproven),
+        volume("F. Supp.", 300, [case(5, 25, "Orion Maritime v. Polaris Dock", "S.D.N.Y.", 1985)], **unproven),
+    ], proves=("U.S.",))
 
 
 def test_try_proves_unset_keeps_product_behavior(try_proves_store, monkeypatch):

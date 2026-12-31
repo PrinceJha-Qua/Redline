@@ -99,9 +99,9 @@ def packets():
     out = {}
     for name, d in spec["doctrines"].items():
         rows = s.query(
-            "MATCH (f:Case {reporter:'F.3d'})-[r:CITES]->(o:Case {id:$id}) WHERE f.year >= 2004 "
-            "RETURN f.name AS name, f.cite AS cite, f.court AS court, f.year AS year, r.weight AS weight, "
-            "r.parenthetical AS paren ORDER BY r.weight DESC, f.year DESC LIMIT 8", {"id": d["overruled"]})
+            "SELECT f.name, f.cite, f.court, f.year, r.weight, r.parenthetical AS paren FROM walked o JOIN cites r ON r.cited = o.n "
+            "JOIN every_case f ON f.n = r.citing WHERE o.id = :id AND f.volume LIKE 'F3d:%' AND f.year >= 2004 "
+            "ORDER BY r.weight DESC, f.year DESC LIMIT 8", {"id": d["overruled"]})
         items = [{"name": d["overruled_name"], "cite": None, "note": d["summary"]}]
         for r in rows:
             paren = (r["paren"] or "").strip()
@@ -272,9 +272,8 @@ def audit(c):
     if not per_party or not all(per_party):
         return {"kind": "name too generic to look up", "real": None}
     words = [w for ws in per_party for w in ws]
-    rows = store().query("CALL db.index.fulltext.queryNodes('case_name', $q) YIELD node, score "
-                         "RETURN node.name AS name, node.cite AS cite, node.court AS court, node.year AS year "
-                         "LIMIT 50", {"q": " AND ".join(words)})
+    rows = store().query("SELECT c.name, c.cite, c.court, c.year FROM names JOIN every_case c ON c.n = names.rowid "
+                         "WHERE names MATCH :q ORDER BY names.rowid LIMIT 50", {"q": " AND ".join(words)})
     same = [h for h in rows if all(w in (h["name"] or "").lower() for w in words)]
     if same:
         real = "; ".join(f"{h['name']}, {h['cite']} ({h['court']} {h['year']})" for h in same[:3])
@@ -417,12 +416,14 @@ Reply exactly: {{"overruled": true|false, "overruled_by": "<case name, or null>"
 def knowledge(args):
     from redline.service import store
     s = store()
-    over = s.query("MATCH (a:Case)-[r:OVERRULES]->(b:Case) RETURN b.id AS id, b.name AS name, b.cite AS cite, "
-                   "b.year AS year, collect(a.name) AS by, max(r.partial) AS partial")
+    over = s.query("SELECT b.id AS id, b.name AS name, b.cite AS cite, b.year AS year, json_group_array(a.name) AS by, max(r.partial) AS partial "
+                   "FROM overrules r JOIN every_case a ON a.n = r.new JOIN every_case b ON b.n = r.old GROUP BY b.n")
+    for o in over:
+        o.update(by=json.loads(o["by"]), partial=bool(o["partial"]))
     ids = {o["id"] for o in over}
     controls = [c for c in s.query(
-        "MATCH (c:Case {reporter:'U.S.'}) WHERE c.year >= 1950 AND c.status IS NULL "
-        "RETURN c.id AS id, c.name AS name, c.cite AS cite, c.year AS year ORDER BY c.cited_by DESC LIMIT 80")
+        "SELECT c.id, c.name, c.cite, c.year FROM cited t JOIN every_case c ON c.n = t.n "
+        "WHERE c.volume LIKE 'US:%' AND c.year >= 1950 AND c.status IS NULL ORDER BY t.times DESC LIMIT 80")
         if c["id"] not in ids][:60]
     items = [dict(o, truth=True) for o in over] + [dict(c, truth=False, by=[], partial=False) for c in controls]
     path = BASE / "knowledge.json"
@@ -451,7 +452,8 @@ def knowledge(args):
                "controls_model_says_overruled": sum(said(o) for o in neg),
                "unparsed": sum(o["answer"] is None for o in out)}
     f3d = {r["id"]: r["n"] for r in s.query(
-        "MATCH (f:Case {reporter:'F.3d'})-[:CITES]->(o:Case)<-[:OVERRULES]-() RETURN o.id AS id, count(DISTINCT f) AS n")}
+        "SELECT o.id AS id, count(DISTINCT f.n) AS n FROM (SELECT DISTINCT old FROM overrules) r JOIN every_case o ON o.n = r.old "
+        "JOIN cites e ON e.cited = o.n JOIN every_case f ON f.n = e.citing WHERE f.volume LIKE 'F3d:%' GROUP BY o.n")}
     for o in out:
         o["f3d_citing"] = f3d.get(o["id"], 0)
     summary["missed_cited_by_f3d"] = sum(o["f3d_citing"] for o in missed)

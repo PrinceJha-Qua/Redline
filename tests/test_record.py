@@ -3,16 +3,18 @@ import copy
 import io
 import json
 import logging
+import shutil
+import sqlite3
 from pathlib import Path
 
 import pytest
 
 from redline import cli, record, record_pdf, service
-from redline.store import recording
+from redline.store import Store, recording
 from redline.verify import page_map
 
-from .test_hybrid import graph, hybrid_store, lookup  # noqa: F401  (a small store of another shape and other data)
 from .test_privacy import no_network  # noqa: F401
+from .test_small_store import small_store  # noqa: F401  (a store with other data)
 
 BRIEFS = Path(__file__).parent / "fixtures" / "briefs"
 SAMPLE = Path(__file__).resolve().parents[1] / "bench" / "samples" / "ai_brief.docx"
@@ -62,7 +64,7 @@ def test_every_answer_carries_its_queries_and_rows(rec):
         if c["cited"]["reporter"] in ("U.S.", "F.3d"):
             assert c["steps"], c["cited"]["text"]
         for s in c["steps"]:
-            assert s["params"] and s["cypher"].startswith(("MATCH", "CALL")) and len(s["sha256"]) == 64
+            assert s["params"] and s["sql"].lstrip().startswith(("SELECT", "WITH")) and len(s["sha256"]) == 64
     page_rows = [s["rows"] for s in rec["citations"][0]["steps"] if s["params"].get("page") == 1339 and s.get("rows")]
     assert any(row["name"] == "J.D. v. Azar" for rows in page_rows for row in rows)
 
@@ -77,8 +79,8 @@ def test_a_verified_case_says_which_pages_it_runs_from():
     assert (c["case"]["first_page"], c["case"]["last_page"]) == (317, 339)
 
 
-def test_page_map_in_both_store_shapes(hybrid_store):  # noqa: F811
-    m = page_map(hybrid_store, "US:100", 40)
+def test_page_map(small_store):  # noqa: F811
+    m = page_map(small_store, "US:100", 40)
     assert (m["before"]["id"], [c["id"] for c in m["on"]], m["after"]) == ("US:100:1", ["US:100:30"], None)
     m = page_map(service.store(), "F3d:925", 1339)
     assert m["before"]["last_page"] <= 1291 and m["on"][0]["name"] == "J.D. v. Azar"
@@ -98,8 +100,8 @@ def test_a_case_known_only_from_citations_says_so_and_links_nowhere(rec):
 def test_recording_is_only_on_inside_its_block():
     s = service.store()
     with recording() as log:
-        s.query("MATCH (c:Case {id: $id}) RETURN c.name AS name", {"id": "US:410:113"})
-    s.query("MATCH (c:Case {id: $id}) RETURN c.name AS name", {"id": "US:467:837"})
+        s.query("SELECT name FROM every_case WHERE n = (SELECT n FROM walked WHERE id = :id)", {"id": "US:410:113"})
+    s.query("SELECT name FROM every_case WHERE n = (SELECT n FROM walked WHERE id = :id)", {"id": "US:467:837"})
     assert [rows[0]["name"] for _, _, rows in log] == ["Roe v. Wade"]
 
 
@@ -187,7 +189,7 @@ def test_nothing_in_the_record_is_executed(rec, monkeypatch):
     s, ran = service.store(), []
     real = s.query
     monkeypatch.setattr(s, "query", lambda q, p=None: ran.append(q) or real(q, p))
-    rec["citations"][0]["steps"][0]["cypher"] = "MATCH (n) DETACH DELETE n"
+    rec["citations"][0]["steps"][0]["sql"] = "DELETE FROM printed"
     rec["citations"][4]["cited"]["phantom"] = "Written by the record."
     with pytest.raises(record.RecordError):  # an unknown field in what gets re-read is refused
         rerun(resealed(rec), store=s)
@@ -205,32 +207,28 @@ def test_the_same_answers_on_other_data_hold(rec):
     assert r["ok"] and r["citations"][0]["result"] == "holds" and r["citations"][1]["result"] == "reproduced"
 
 
-def test_data_that_can_now_answer_is_not_a_contradiction(hybrid_store):  # noqa: F811
+def test_data_that_can_now_answer_is_not_a_contradiction(small_store):  # noqa: F811
     text = "Gamma Corp. v. Delta, 100 U.S. 30 (1950)."
-    old = record.build(hybrid_store, text)
-    assert rerun(old, text, hybrid_store)["counts"]["reproduced"] == 1
+    old = record.build(small_store, text)
+    assert rerun(old, text, small_store)["counts"]["reproduced"] == 1
     old["citations"][0].update(verdict="UNVERIFIABLE", status=None, real_case=None)
     old["summary"] = record._summary(old["citations"])
-    assert not rerun(resealed(old), text, hybrid_store)["ok"]  # on the same data it is simply wrong
+    assert not rerun(resealed(old), text, small_store)["ok"]  # on the same data it is simply wrong
     old["data"]["fingerprint"] = "0" * 64
-    r = rerun(resealed(old), text, hybrid_store)
+    r = rerun(resealed(old), text, small_store)
     assert r["ok"] and r["citations"][0]["result"] == "answered"
 
 
-def test_the_fingerprint_follows_the_data_and_ignores_lock_files(tmp_path):
-    from redline.store import Store
+def test_the_fingerprint_follows_the_data(tmp_path, small_store):  # noqa: F811
+    same, other = tmp_path / "same.sqlite", tmp_path / "other.sqlite"
+    shutil.copy(small_store.path, same)
+    shutil.copy(small_store.path, other)
+    db = sqlite3.connect(other)
+    db.execute("UPDATE printed SET name = 'Someone Else' WHERE n = 1")
+    db.commit()
+    db.close()
+    assert Store(same).fingerprint() == small_store.fingerprint() != Store(other).fingerprint()
 
-    class Files(Store):
-        def __init__(self, path):
-            self.path, self._fingerprint = path, None
-    (tmp_path / "nodes").mkdir()
-    (tmp_path / "manifest.json").write_text("{}")
-    (tmp_path / "nodes" / "a.parquet").write_bytes(b"one")
-    first = Files(tmp_path).fingerprint()
-    (tmp_path / ".cypherlite.lock").write_text("pid 1")
-    assert Files(tmp_path).fingerprint() == first
-    (tmp_path / "nodes" / "a.parquet").write_bytes(b"two")
-    assert Files(tmp_path).fingerprint() != first
 
 
 # ---- files ----------------------------------------------------------------------------------------------

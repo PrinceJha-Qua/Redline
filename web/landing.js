@@ -146,7 +146,7 @@
 
   Promise.all([fetch("api/coverage").then((r) => (r.ok ? r.json() : Promise.reject())), facts.catch(() => ({}))]).then(([c, f]) => {
     if (c.hosted) {
-      $("eyebrow").textContent = "Built on Relate by Neo4j · hosted demo · install it to run on your own machine";
+      $("eyebrow").textContent = "Hosted demo · install it to run on your own machine";
       $("lede-where").textContent = "here or on their own machine";
       $("trust-where").textContent = "hosted demo: checked here, never stored";
     }

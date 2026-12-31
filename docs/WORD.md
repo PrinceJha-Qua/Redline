@@ -38,7 +38,7 @@ Leave the command running while you write. You can close the pane; checking goes
 To check against all 6.7 million cases, start it with the larger store:
 
 ```bash
-REDLINE_STORE=data/packs/redline-us-all-hybrid REDLINE_RESEARCH_STORE=data/redline-us .venv/bin/redline word
+REDLINE_STORE=data/redline-us-all.sqlite .venv/bin/redline word
 ```
 
 To take it off: `.venv/bin/redline word --remove`, then restart Word.

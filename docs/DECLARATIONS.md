@@ -4,6 +4,8 @@ What Redline uses, what it was built with, and when the work was done.
 
 ## Relate
 
+Redline was built on Relate until 2026-12-31, and now runs on SQLite. This table describes the last version on Relate, commit `89470cc`.
+
 | Feature | Where |
 |---|---|
 | Embedded engine, Python package `relate-db` | `redline/store.py`, `ingest/build_store.py` |
@@ -26,7 +28,6 @@ What Redline uses, what it was built with, and when the work was done.
 | FastAPI, Uvicorn | Web app and HTTP API | MIT / BSD |
 | MCP Python SDK | MCP server (stdio and HTTP) | MIT |
 | pytest, httpx | Tests | MIT / BSD |
-| pyarrow (optional, `.[audit]`) | `bench/crosscheck.py` reads the store's Parquet files without Relate | Apache 2.0 |
 | Docker, `python:3.12-slim` | The hosted demo (`Dockerfile`) | Apache 2.0 / PSF |
 | rfc3161-client | Asking for and verifying the optional certificate timestamp (`redline/stamp.py`) | Apache-2.0 |
 | DigiCert Trusted Root G4 (`redline/tsa-roots.pem`) | The public root certificate that timestamps are verified against | Public certificate, taken from certifi (MPL-2.0) |
@@ -52,7 +53,7 @@ No code was copied from other hackathon entries. Some ideas were, and are credit
 | Time travel as a filter, not a copy | [Prometheus](https://github.com/Rishikoli/prometheus) | `as_of` |
 | Co-citation normalised by Salton's cosine | [PaperGraph](https://github.com/Kevin29Johnson/PaperGraph) | `related_authority` |
 | Replaying real incidents, case by case | [WAKE](https://github.com/derealt/wake) | `/replay` |
-| An independent implementation checked against the Cypher; mutation tests | Blind Flange, Prometheus, WAKE | `bench/crosscheck.py`, `bench/mutations.py` |
+| An independent implementation checked against the queries; mutation tests | Blind Flange, Prometheus, WAKE | `bench/crosscheck.py`, `bench/mutations.py` |
 | A contradiction headline with a before/after split | memory-pr | the landing page |
 
 ## Contributed back
@@ -73,7 +74,7 @@ No code was copied from other hackathon entries. Some ideas were, and are credit
   hybrid store, the per-reporter false-alarm benchmarks, the Word markup and the browser extension.
   Claude Code wrote the briefs, reviewed every result before it was merged, and reran the gates.
 - **Claude Design** (Anthropic) produced the web UI redesigns (pull requests #1 and #4).
-- No language model decides a Redline verdict. Verdicts are graph queries only.
+- No language model decides a Redline verdict. Verdicts are database queries only.
 
 ## When the work was done
 

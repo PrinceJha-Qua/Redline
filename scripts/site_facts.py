@@ -4,7 +4,7 @@
 
 tests:      how many tests pytest collects. Run this after adding or removing tests.
 all_cases:  the scale of the all-cases store (cases, citations, volumes, overrulings, reporters, years).
-            Read from the store's Meta node when data/packs/redline-us-all-hybrid is on this machine;
+            Read from data/redline-us-all.sqlite when it is on this machine;
             otherwise the values already in facts.json are kept.
 """
 import json
@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FACTS = ROOT / "web" / "data" / "facts.json"
-ALL_CASES = ROOT / "data" / "packs" / "redline-us-all-hybrid"
+ALL_CASES = ROOT / "data" / "redline-us-all.sqlite"
 
 
 def test_count():
@@ -31,10 +31,9 @@ def store_meta(path):
     sys.path.insert(0, str(ROOT))
     from redline.store import Store
     store = Store(path)
-    meta = store.query("MATCH (m:Meta) RETURN m AS meta")[0]["meta"]
+    meta = store.meta
     facts = {k: meta[k] for k in ("cases", "citations", "volumes", "overrulings") if meta.get(k) is not None}
-    return facts | store.query("MATCH (r:Reporter) RETURN count(r) AS reporters, min(r.first_year) AS first_year, "
-                               "max(r.last_year) AS last_year")[0]
+    return facts | store.query("SELECT count(*) AS reporters, min(first_year) AS first_year, max(last_year) AS last_year FROM reporters")[0]
 
 
 def main():

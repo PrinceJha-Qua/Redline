@@ -17,7 +17,7 @@ script reads every volume of the Caselaw Access Project for both, and keeps a se
     python -m ingest.treatments find WORK     take the sentences apart (about 40 minutes on two cores)
     python -m ingest.treatments tie WORK      check both cases against the store, write data/treatments.json.gz
 
-`tie` needs the store with every reporter: REDLINE_STORE=data/packs/redline-us-all-hybrid. `tie WORK volumes.txt out.json.gz`
+`tie` needs the store with every reporter: REDLINE_STORE=data/redline-us-all.sqlite. `tie WORK volumes.txt out.json.gz`
 leaves the listed volumes unread, for a test on opinions the data was not built from.
 """
 import concurrent.futures as cf

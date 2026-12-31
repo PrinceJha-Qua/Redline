@@ -1,6 +1,6 @@
 # Hosting the demo
 
-The hosted demo is the same code and the same committed Relate store as a local run, in one container
+The hosted demo is the same code and the same committed store as a local run, in one container
 (`Dockerfile`). Every surface works there: the landing page (`/`), the checker (`/app`), the HTTP API
 (`/api/...`) and MCP over HTTP (`/mcp/`), so an agent anywhere can use Redline by URL.
 
@@ -15,8 +15,7 @@ docker run --rm -p 7860:7860 redline        # http://localhost:7860
 
 1. Create a Space at <https://huggingface.co/new-space>: SDK **Docker**, template **Blank**, hardware
    **CPU basic** (free). Name it `redline`.
-2. Build the all-cases store once (`python -m ingest.fetch_cap --all`, then `python -m ingest.build_store --pack us-all-hybrid`),
-   turn it into one file that needs far less memory (`make lookup`), log in, and upload. The script packs the `main` branch plus that file (or the store, if there is no file), and writes the Space's
+2. Build the all-cases store once (`make all-cases`), log in, and upload. The script packs the `main` branch plus that file, and writes the Space's
    own README front matter:
 
 ```bash
@@ -55,7 +54,7 @@ A free Render service sleeps when idle, so the first request after a pause takes
 
 ## What a public deployment exposes
 
-The store is opened read-only, and `what_if_overruled` runs in a transaction that Relate refuses to
-commit, so no request can change the graph. Briefs sent to a hosted copy do leave the user's machine:
+The store is opened read-only, and `what_if_overruled` runs on a copy in
+memory, so no request can change the data. Briefs sent to a hosted copy do leave the user's machine:
 the landing page says Redline "runs on your machine", which is true of the local install. For real
 client documents, run it locally.

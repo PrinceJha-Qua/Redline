@@ -86,7 +86,7 @@ def test_another_case_at_the_number_is_reported_and_not_called_fabricated(core_s
     assert "Hartwell v. Quimby Shipping Co." in r["reason"]
 
 
-def test_a_parallel_citation_takes_its_status_from_the_graph(core_store, book, monkeypatch):
+def test_a_parallel_citation_takes_its_status_from_the_store(core_store, book, monkeypatch):
     c = {**extract("Roe v. Wade, 35 L. Ed. 2d 147 (1973)")[0]}
     unknown = v._unverifiable(c, "not matched", reason_code="outside_coverage")
     monkeypatch.setattr(v, "_from_graph", lambda *a: unknown)
@@ -107,7 +107,7 @@ def test_the_docket_number_belongs_to_another_lawsuit(core_store, book):
 def test_a_record_reruns_directory_lookups(core_store, book):
     record = build(core_store, "Hartwell v. Quimby Shipping Co., No. 19-cv-1234, 2020 WL 1234567 (S.D.N.Y. Jan. 3, 2020).")
     assert record["citations"][0]["verdict"] == "VERIFIED"
-    assert any("entries" in s["cypher"] for s in record["citations"][0]["steps"])
+    assert any("entries" in s["sql"] for s in record["citations"][0]["steps"])
     assert rerun(core_store, json.loads(json.dumps(record)))["counts"]["reproduced"] == 1
 
 

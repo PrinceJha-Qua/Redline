@@ -81,26 +81,20 @@ def in_words(o):
     return line
 
 _OVERRULED_BY = """
-MATCH (o:Case)-[r:OVERRULES]->(c:Case {id: $id})
-RETURN o.id AS id, o.name AS name, o.cite AS cite, o.year AS year, r.partial AS partial, r.topic AS topic
-ORDER BY o.year
+SELECT o.id, o.name, o.cite, o.year, r.partial, r.topic
+FROM overrules r JOIN every_case o ON o.n = r.new
+WHERE r.old = (SELECT n FROM walked WHERE id = :id) ORDER BY o.year, r.n
 """
 
 # One hop out from the cited case to a case that was overruled after the cited case was decided,
 # by some other case (Brown cites Plessy because Brown overruled it).
-# Written in two stages on purpose: as one pattern, Relate's planner picks a plan that scans every
-# OVERRULES edge once the graph is large (0.2 ms on 170k cases, 274 ms on 446k). Anchoring on the
-# cited case first keeps it a lookup (0.3 ms) with identical rows. See docs/SCALING_RELATE.md.
 STANDS_ON = """
-MATCH (c:Case {id: $id})-[r:CITES]->(m:Case)
-WHERE m.status IS NOT NULL
-WITH c, r, m
-MATCH (m)<-[o:OVERRULES]-(by:Case)
-WHERE by.year >= c.year AND by.id <> c.id
-RETURN m.id AS id, m.name AS name, m.cite AS cite, m.year AS year, m.status AS status,
-       r.weight AS weight, r.parenthetical AS parenthetical,
-       by.id AS by_id, by.name AS by_name, by.cite AS by_cite, by.year AS by_year
-ORDER BY r.weight DESC, by.year DESC
+SELECT m.id, m.name, m.cite, m.year, m.status, r.weight, r.parenthetical,
+       o.id AS by_id, o.name AS by_name, o.cite AS by_cite, o.year AS by_year
+FROM cites r JOIN overrules x ON x.old = r.cited JOIN every_case m ON m.n = r.cited
+     JOIN every_case o ON o.n = x.new JOIN printed c ON c.n = r.citing
+WHERE r.citing = (SELECT n FROM walked WHERE id = :id) AND o.year >= c.year AND o.n <> c.n
+ORDER BY r.weight DESC, o.year DESC, r.n
 """
 
 

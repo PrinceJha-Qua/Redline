@@ -159,7 +159,7 @@ def volume(key):
     with zipfile.ZipFile(io.BytesIO(data)) as z, tempfile.TemporaryDirectory() as tmp:
         meta = z.read("metadata/CasesMetadata.json")
         (Path(tmp) / f"{number}.json").write_bytes(meta)
-        _, cases, _ = _parse_volume(int(number), [Path(tmp) / f"{number}.json"], spec)  # the ids the graph uses
+        _, cases, _ = _parse_volume(int(number), [Path(tmp) / f"{number}.json"], spec)  # the ids the store uses
         files = {r["id"]: r["file_name"] for r in json.loads(meta)}
         for cap_id, case in cases:
             try:
@@ -208,8 +208,8 @@ def add(keys, path=None, say=print):
 def build_core(out=None, limit=CORE_CASES, workers=6):
     """The committed file: the text of the Supreme Court cases that courts cite most."""
     from redline.store import Store
-    rows = Store().query("MATCH (c:Case) WHERE c.id STARTS WITH 'US:' AND c.vol <= 572 AND c.stub IS NULL "
-                         "RETURN c.id AS id ORDER BY c.cited_by DESC, c.id LIMIT $n", {"n": limit})
+    rows = Store().query("SELECT c.id AS id FROM cases c JOIN volumes v ON v.key = c.volume LEFT JOIN cited t ON t.n = c.n "
+                         "WHERE v.reporter = 'U.S.' AND v.vol <= 572 ORDER BY coalesce(t.times, 0) DESC, c.id LIMIT :n", {"n": limit})
     wanted = {r["id"] for r in rows}
     keys = sorted({i.rsplit(":", 1)[0] for i in wanted}, key=lambda k: int(k.split(":")[1]))
     out = out or shelf.directory() / "core.sqlite"

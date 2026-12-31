@@ -1,5 +1,5 @@
 {
- "store": "data/packs/redline-us-all-v2",
+ "store": "data/redline-us-all.sqlite",
  "volumes": 40118,
  "cases": 6585520,
  "volumes_differing": 0,
@@ -15,5 +15,5 @@
   "weight": []
  },
  "agree": true,
- "seconds": 475.8
+ "seconds": 373.8
 }

@@ -79,7 +79,7 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     files = {digest(p): p for p in sorted(a.briefs.rglob("*")) if p.is_file() and p.suffix.lower() in KINDS}
     todo = [p for h, p in files.items() if not (a.out / f"{h}.json").exists()]
-    print(f"{len(files)} different files, {len(files) - len(todo)} already checked. Store: {os.getenv('REDLINE_STORE', 'data/redline-us')}", flush=True)
+    print(f"{len(files)} different files, {len(files) - len(todo)} already checked. Store: {os.getenv('REDLINE_STORE', 'data/redline-us.sqlite')}", flush=True)
     with ProcessPoolExecutor(a.workers) as pool:
         for n, job in enumerate(as_completed([pool.submit(check, p, a.out) for p in todo]), 1):
             b = job.result()

@@ -6,17 +6,18 @@ find_authority   a proposition -> the cases courts have cited for it, in the cou
                  and the appeals-court opinions that said so
 did_you_mean     a case name -> the real cases with that name, and where they are reported
 related          cases courts cite together with the given ones (co-citation, Salton's cosine)
-what_if          overrule a case inside a Relate transaction on the read-only store, measure who relied
-                 on it and re-check a brief with the same code, then roll back
+what_if          overrule a case in a copy of the store in memory, measure who relied on it and
+                 re-check a brief with the same code, then drop the copy
 
-Every answer is a graph query. Nothing is generated.
+Every answer is a database query. Nothing is generated.
 """
+import json
 import math
 import re
 
 from .citations import _ABBREVIATIONS as ABBREVIATIONS, extract
 from .status import listed, relies_on, status_of
-from .verify import check, listed_volumes, store_shape
+from .verify import check
 
 _STOP = set("""a about above after again against all also although an and any are as at be because been before
 being below between both but by can could did do does doing down during each either even every few for from further
@@ -50,12 +51,11 @@ def _terms(text):
 
 
 _FIND = """
-CALL db.index.fulltext.queryRelationships('cites_parenthetical', $q) YIELD relationship AS r, score
-WITH r, score ORDER BY score DESC LIMIT $pool
-MATCH (a:Case)-[r]->(b:Case)
-RETURN a.id AS a_id, a.name AS a_name, a.cite AS a_cite, a.court AS a_court, a.year AS a_year,
-       b.id AS id, b.name AS name, b.cite AS cite, b.court AS court, b.year AS year, b.cited_by AS cited_by,
-       r.parenthetical AS parenthetical, score
+WITH found AS (SELECT rowid AS n, -bm25(said) AS score FROM said WHERE said MATCH :q ORDER BY score DESC, rowid LIMIT :pool)
+SELECT a.id AS a_id, a.name AS a_name, a.cite AS a_cite, a.court AS a_court, a.year AS a_year,
+       b.id, b.name, b.cite, b.court, b.year, coalesce(t.times, 0) AS cited_by, r.parenthetical, f.score
+FROM found f JOIN cites r ON r.n = f.n JOIN every_case a ON a.n = r.citing JOIN every_case b ON b.n = r.cited
+     LEFT JOIN cited t ON t.n = r.cited ORDER BY f.score DESC, f.n
 """
 
 
@@ -70,7 +70,7 @@ def find_authority(store, proposition, circuit=None, limit=5, as_of=None):
     if not terms:
         return {"proposition": proposition, "authorities": [], "circuit_opinions": [], "query": None}
     court = court_label(circuit)
-    params = {"q": " OR ".join(terms), "pool": 300}
+    params = {"q": " OR ".join(f'"{t}"' for t in terms), "pool": 300}
     rows = store.query(_FIND, params)
     if as_of:
         rows = [r for r in rows if (r["a_year"] or 0) <= as_of and (r["year"] or 0) <= as_of]
@@ -113,7 +113,7 @@ def find_authority(store, proposition, circuit=None, limit=5, as_of=None):
             "circuit_opinions": opinions,
             "note": "Each authority is described in the words of the courts that cited it. Read the case before "
                     "relying on it: a parenthetical is a court's summary, not the holding itself.",
-            "query": {"cypher": " ".join(_FIND.split()), "params": params}}
+            "query": {"sql": " ".join(_FIND.split()), "params": params}}
 
 
 _GENERIC = {"inc", "corp", "corporation", "company", "insurance", "ins", "mutual", "services", "service", "serv",
@@ -123,22 +123,10 @@ _GENERIC = {"inc", "corp", "corporation", "company", "insurance", "ins", "mutual
             "people", "commissioner", "secretary", "director", "warden", "attorney", "general"}
 
 _BY_NAME = """
-CALL db.index.fulltext.queryNodes('case_name', $q) YIELD node, score
-RETURN node.id AS id, node.name AS name, node.cite AS cite, node.court AS court, node.year AS year,
-       node.status AS status, node.cited_by AS cited_by
-ORDER BY score DESC, node.id LIMIT 300
-"""
-_VOLUME_BY_NAME = """
-CALL db.index.fulltext.queryNodes('volume_names', $q) YIELD node AS v, score
-WITH v, score ORDER BY score DESC, v.key LIMIT 300
-UNWIND range(0, size(v.names) - 1) AS i
-WITH v, i
-WHERE ALL(p IN $prefixes WHERE toLower(v.names[i]) CONTAINS p)
-OPTIONAL MATCH (c:Case {id: v.ids[i]})
-RETURN v.ids[i] AS id, v.names[i] AS name,
-       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite,
-       v.courts[i] AS court, v.years[i] AS year,
-       c.status AS status, coalesce(c.cited_by, 0) AS cited_by
+WITH found AS (SELECT names.rowid AS n, coalesce(t.times, 0) AS cited_by FROM names LEFT JOIN cited t ON t.n = names.rowid
+               WHERE names MATCH :q ORDER BY cited_by DESC, names.rowid LIMIT 5000)
+SELECT c.id, c.name, c.cite, c.court, c.year, c.status, f.cited_by
+FROM found f JOIN every_case c ON c.n = f.n ORDER BY f.cited_by DESC, f.n
 """
 
 
@@ -209,13 +197,8 @@ def did_you_mean(store, name, exclude=None, limit=3):
         return []
     words = [w for ws in per_party for w in ws]
     # prefixes, so an abbreviation in the brief ("Telecomms.") still finds the full name
-    q = " AND ".join(w[:4] + "*" for w in words)
-    hybrid = store_shape(store) == "hybrid"
-    rows = [] if hybrid else store.query(_BY_NAME, {"q": q})
-    if hybrid or listed_volumes(store):
-        have = {r["id"] for r in rows}
-        rows += [r for r in store.query(_VOLUME_BY_NAME, {"q": q, "prefixes": [w[:4].lower() for w in words]})
-                 if r["id"] not in have]
+    q = " AND ".join(f'"{w[:4]}"*' for w in words)
+    rows = store.query(_BY_NAME, {"q": q})
     same = [h for h in rows if h["cite"] != exclude and _same_parties(parties, h["name"])]
     if len(same) > 5:  # "Smith v. Jones": many real cases fit, so any one of them would be a guess
         return []
@@ -224,13 +207,12 @@ def did_you_mean(store, name, exclude=None, limit=3):
 
 
 _RELATED = """
-MATCH (x:Case)<-[:CITES]-(b:Case)-[:CITES]->(s:Case)
-WHERE x.id IN $ids AND NOT s.id IN $ids
-WITH s, count(DISTINCT b) AS together
-WHERE together >= 2
-RETURN s.id AS id, s.name AS name, s.cite AS cite, s.court AS court, s.year AS year, s.status AS status,
-       s.cited_by AS cited_by, together
-ORDER BY together DESC LIMIT 200
+WITH chosen AS (SELECT n FROM walked WHERE id IN (SELECT value FROM json_each(:ids))),
+     shared AS (SELECT r.cited AS n, count(*) AS together
+                FROM (SELECT DISTINCT citing FROM cites WHERE cited IN chosen) b JOIN cites r ON r.citing = b.citing
+                WHERE r.cited NOT IN chosen GROUP BY r.cited HAVING count(*) >= 2 ORDER BY together DESC, r.cited LIMIT 200)
+SELECT c.id, c.name, c.cite, c.court, c.year, c.status, coalesce(t.times, 0) AS cited_by, s.together
+FROM shared s JOIN every_case c ON c.n = s.n LEFT JOIN cited t ON t.n = s.n ORDER BY s.together DESC, s.n
 """
 
 
@@ -240,8 +222,9 @@ def related(store, case_ids, limit=5):
     ids = [i for i in case_ids if i][:20]
     if not ids:
         return []
-    base = store.query("MATCH (x:Case) WHERE x.id IN $ids RETURN sum(x.cited_by) AS n", {"ids": ids})[0]["n"] or 1
-    rows = store.query(_RELATED, {"ids": ids})
+    base = store.query("SELECT sum(times) AS n FROM cited WHERE n IN (SELECT n FROM walked WHERE id IN (SELECT value FROM json_each(:ids)))",
+                       {"ids": json.dumps(ids)})[0]["n"] or 1
+    rows = store.query(_RELATED, {"ids": json.dumps(ids)})
     for r in rows:
         r["cosine"] = round(r["together"] / math.sqrt(base * max(r["cited_by"] or 1, 1)), 4)
     rows = [r for r in rows if r["status"] is None]  # never suggest an overruled case
@@ -251,24 +234,24 @@ def related(store, case_ids, limit=5):
 
 def what_if(store, case_id, text=None, year=2026):
     """Overrule `case_id` hypothetically and report what changes: how many decisions rely on it, by
-    court, and, given a brief, which of its citations change status. Runs inside a transaction on the
-    read-only store that Relate will not commit; Redline rolls it back."""
-    target = store.query("MATCH (c:Case {id: $id}) RETURN c.id AS id, c.name AS name, c.cite AS cite, "
-                         "c.year AS year, c.status AS status", {"id": case_id})
+    court, and, given a brief, which of its citations change status. Runs on a copy of the store
+    in memory; the store itself is open read-only."""
+    target = store.query("SELECT c.n, c.id, c.name, c.cite, c.year, c.status FROM every_case c "
+                         "WHERE c.n = coalesce((SELECT n FROM walked WHERE id = :id), (SELECT n FROM cases WHERE volume = :key AND id = :id))",
+                         {"id": case_id, "key": ":".join(case_id.split(":")[:2])})
     if not target:
         return None
     target = target[0]
-    hyp = {"id": "HYPOTHETICAL", "name": "Hypothetical overruling", "cite": "(hypothetical)", "year": year}
-    writes = [("MATCH (x:Case {id: $id}) SET x.status = coalesce(x.status, 'overruled') "
-               "CREATE (:Case {id: $h, name: $name, cite: $cite, year: $year})-[:OVERRULES {partial: false, "
-               "topic: 'hypothetical'}]->(x)", {"id": case_id, "h": hyp["id"], "name": hyp["name"],
-                                               "cite": hyp["cite"], "year": year})]
+    n = target.pop("n")
+    writes = [("INSERT INTO printed (n, id, name, cite, year) VALUES (0, 'HYPOTHETICAL', 'Hypothetical overruling', '(hypothetical)', :year)", {"year": year}),
+              ("INSERT INTO overrules (new, old, partial, topic) VALUES (0, :n, 0, 'hypothetical')", {"n": n}),
+              ("INSERT OR IGNORE INTO walked VALUES (:id, :n)", {"id": case_id, "n": n}),
+              ("UPDATE printed SET status = coalesce(status, 'overruled') WHERE n = :n", {"n": n})]
     before = check(store, text) if text else None
 
     def measure():
-        citing = store.query("MATCH (c:Case)-[r:CITES]->(x:Case {id: $id})<-[:OVERRULES]-(:Case {id: $h}) "
-                             "RETURN c.id AS id, c.name AS name, c.cite AS cite, c.court AS court, c.year AS year, "
-                             "r.weight AS weight, r.parenthetical AS parenthetical", {"id": case_id, "h": hyp["id"]})
+        citing = store.query("SELECT c.id, c.name, c.cite, c.court, c.year, r.weight, r.parenthetical "
+                             "FROM cites r JOIN every_case c ON c.n = r.citing WHERE r.cited = :n ORDER BY r.n", {"n": n})
         after = check(store, text) if text else None
         return citing, after
 
@@ -282,14 +265,14 @@ def what_if(store, case_id, text=None, year=2026):
         for b, a in zip(before["citations"], after["citations"]):
             if b["status"] != a["status"]:
                 changed.append({"text": a["text"], "before": b["status"], "after": a["status"], "reason": a["reason"]})
-    still = store.query("MATCH (h:Case {id: $h}) RETURN count(h) AS n", {"h": hyp["id"]})[0]["n"]
+    still = store.query("SELECT count(*) AS n FROM printed WHERE n = :n", {"n": 0})[0]["n"]
     return {"case": target, "citing": len(citing), "relying": len(relying),
             "relying_by_court": dict(sorted(by_court.items(), key=lambda kv: -kv[1])),
             "examples": sorted(relying, key=lambda c: -(c["weight"] or 0))[:5],
             "brief": {"changed": changed, "citations": len(after["citations"])} if text else None,
             "rolled_back": still == 0,
-            "how": "Ran inside a Relate transaction on the read-only store: the overruling was written, every "
-                   "query and the brief check ran against it, and the transaction was rolled back."}
+            "how": "Ran on a copy of the store in memory: the overruling was written to the copy, every query and the "
+                   "brief check ran against it, and the copy was thrown away."}
 
 
 def suggest_for(store, result):

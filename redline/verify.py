@@ -6,7 +6,7 @@ FABRICATED    the citation points into a reporter volume Redline holds in full, 
               with a different name
 UNVERIFIABLE  outside Redline's coverage; never called fake
 
-Every verdict comes from a graph query. No language model writes or changes one.
+Every verdict comes from a database query. No language model writes or changes one.
 """
 import gzip
 import hashlib
@@ -23,98 +23,31 @@ from .directory import LAWSUITS, LOOKUP, directory, page_key
 from .reporters import year_outside_series
 from .status import STANDS_ON, status_of
 
-_CASE_COLUMNS = ("c.id AS id, c.name AS name, c.title AS title, c.cite AS cite, c.court AS court, c.year AS year, "
-                 "c.first_page AS first_page, c.last_page AS last_page, c.stub AS stub")
+_CASE_COLUMNS = "id, name, title, cite, court, year, first_page, last_page, stub, cluster, attested, sure_last"
 
 
 def _names(case):
     """Short name plus full caption, so co-defendants and relators match."""
     return f"{case['name']}\t{case.get('title') or ''}"
 
+
 _AT_PAGE = f"""
-MATCH (:Volume {{key: $key}})-[:CONTAINS]->(c:Case)
-WHERE c.first_page <= $page AND c.last_page >= $page
-RETURN {_CASE_COLUMNS} ORDER BY c.first_page DESC, c.id
+SELECT {_CASE_COLUMNS} FROM cases
+WHERE volume = :key AND first_page <= :page AND last_page >= :page ORDER BY first_page DESC, id
 """
-_AT_PAGE_NOVOLUME = f"""
-MATCH (c:Case {{vkey: $key}})
-WHERE c.first_page <= $page AND c.last_page >= $page
-RETURN {_CASE_COLUMNS} ORDER BY c.first_page DESC, c.id
+# A case known only by name, such as a decision newer than the data, is in no volume held here: `walked` finds it by its id.
+_BY_ID = f"""
+SELECT {_CASE_COLUMNS} FROM cases WHERE volume = :key AND id = :id
+UNION ALL SELECT {_CASE_COLUMNS} FROM every_case WHERE n = (SELECT n FROM walked WHERE id = :id) AND stub
 """
-_AT_PAGE_HYBRID = """
-MATCH (v:Volume {key: $key})
-UNWIND range(0, size(v.starts) - 1) AS i
-WITH v, i WHERE v.starts[i] <= $page AND v.ends[i] >= $page
-RETURN v.ids[i] AS id, v.names[i] AS name,
-       CASE WHEN v.titles[i] = '' THEN null ELSE v.titles[i] END AS title,
-       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite,
-       v.courts[i] AS court, v.years[i] AS year,
-       v.starts[i] AS first_page, v.ends[i] AS last_page,
-       null AS stub,
-       CASE WHEN v.clusters[i] > 0 THEN v.clusters[i] END AS cluster,
-       CASE WHEN v.clusters[i] = 0 THEN v.attested[i] END AS attested,
-       v.sure[i] AS sure_last
-ORDER BY first_page DESC, id
-"""
-_BY_ID = f"MATCH (c:Case {{id: $id}}) RETURN {_CASE_COLUMNS}"
-_BY_ID_HYBRID = """
-MATCH (v:Volume {key: $vkey})
-UNWIND range(0, size(v.ids) - 1) AS i
-WITH v, i WHERE v.ids[i] = $id
-RETURN v.ids[i] AS id, v.names[i] AS name,
-       CASE WHEN v.titles[i] = '' THEN null ELSE v.titles[i] END AS title,
-       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite,
-       v.courts[i] AS court, v.years[i] AS year,
-       v.starts[i] AS first_page, v.ends[i] AS last_page,
-       null AS stub,
-       CASE WHEN v.clusters[i] > 0 THEN v.clusters[i] END AS cluster,
-       CASE WHEN v.clusters[i] = 0 THEN v.attested[i] END AS attested,
-       v.sure[i] AS sure_last
-"""
-_VOLUME = ("MATCH (v:Volume {key: $key}) RETURN v.last_page AS last_page, v.cases AS cases, "
-           "v.order_pages AS order_pages, v.cited_starts AS cited_starts, v.complete AS complete, "
-           "v.proves AS proves, v.audit_ok AS audit_ok, v.sure IS NOT NULL AS open_ended")
-_PARALLEL = f"MATCH (:Citation {{text: $text}})-[:CITATION_OF]->(c:Case) RETURN {_CASE_COLUMNS}"
+_VOLUME = "SELECT last_page, cases, order_pages, cited_starts, complete, proves, audit_ok, open_ended FROM volumes WHERE key = :key"
+_PARALLEL = f"SELECT {_CASE_COLUMNS} FROM parallels p JOIN every_case c ON c.n = p.printed WHERE p.text = :text ORDER BY p.n"
 _NAMED_IN_VOLUME_PAGES = """
-MATCH (:Volume {key: $key})-[:CONTAINS]->(c:Case)
-WHERE toLower(c.name) CONTAINS $word
-RETURN c.name AS name, c.title AS title, c.cite AS cite, c.first_page AS first_page, c.last_page AS last_page
-ORDER BY first_page, name LIMIT 10
+SELECT name, title, cite, first_page, last_page FROM cases
+WHERE volume = :key AND instr(lower(name), :word) ORDER BY first_page, name LIMIT 10
 """
-_NAMED_IN_VOLUME_PAGES_NOVOLUME = """
-MATCH (c:Case {vkey: $key})
-WHERE toLower(c.name) CONTAINS $word
-RETURN c.name AS name, c.title AS title, c.cite AS cite, c.first_page AS first_page, c.last_page AS last_page
-ORDER BY first_page, name LIMIT 10
-"""
-_NAMED_IN_VOLUME_PAGES_HYBRID = """
-MATCH (v:Volume {key: $key})
-UNWIND range(0, size(v.names) - 1) AS i
-WITH v, i WHERE toLower(v.names[i]) CONTAINS $word
-RETURN v.names[i] AS name,
-       CASE WHEN v.titles[i] = '' THEN null ELSE v.titles[i] END AS title,
-       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite,
-       v.starts[i] AS first_page, v.ends[i] AS last_page
-ORDER BY first_page, name LIMIT 10
-"""
-_NAMED_IN_VOLUME = """
-MATCH (:Volume {key: $key})-[:CONTAINS]->(c:Case)
-WHERE toLower(c.name) CONTAINS $word
-RETURN c.name AS name, c.cite AS cite ORDER BY c.first_page, c.name LIMIT 3
-"""
-_NAMED_IN_VOLUME_NOVOLUME = """
-MATCH (c:Case {vkey: $key})
-WHERE toLower(c.name) CONTAINS $word
-RETURN c.name AS name, c.cite AS cite ORDER BY c.first_page, c.name LIMIT 3
-"""
-_NAMED_IN_VOLUME_HYBRID = """
-MATCH (v:Volume {key: $key})
-UNWIND range(0, size(v.names) - 1) AS i
-WITH v, i WHERE toLower(v.names[i]) CONTAINS $word
-RETURN v.names[i] AS name,
-       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite
-ORDER BY v.starts[i], v.names[i] LIMIT 3
-"""
+_NAMED_IN_VOLUME = "SELECT name, cite FROM cases WHERE volume = :key AND instr(lower(name), :word) ORDER BY first_page, name LIMIT 3"
+_SPANS = "SELECT first_page AS a, last_page AS b FROM cases WHERE volume = :key"
 
 
 COMPANIONS = Path(__file__).resolve().parents[1] / "data" / "companions.json"
@@ -127,93 +60,37 @@ def companions():
 
 
 @lru_cache(maxsize=4)
-def store_shape(store):
-    rows = store.query("MATCH (m:Meta) RETURN m.shape AS shape")
-    return rows[0]["shape"] if rows and rows[0]["shape"] else "lean"
-
-
-@lru_cache(maxsize=4)
 def listed_volumes(store):
-    """Volumes whose cases are lists on the volume itself, in a store whose other volumes hold Case nodes:
-    the ones ingest/extend_store.py adds."""
-    return frozenset(r["key"] for r in store.query("MATCH (v:Volume) WHERE v.sure IS NOT NULL RETURN v.key AS key"))
-
-
-def volume_shape(store, key):
-    return "hybrid" if key in listed_volumes(store) else store_shape(store)
-
-
-def at_page_query(store, key=""):
-    shape = volume_shape(store, key)
-    if shape == "hybrid":
-        return _AT_PAGE_HYBRID
-    if shape == "novolume":
-        return _AT_PAGE_NOVOLUME
-    return _AT_PAGE
+    """Volumes whose last pages are only a lower bound: the ones ingest/extend_store.py adds from CourtListener."""
+    return frozenset(r["key"] for r in store.query("SELECT key FROM volumes WHERE open_ended"))
 
 
 def by_id(store, case_id):
-    rows = store.query(_BY_ID, {"id": case_id})
-    if rows:
-        return rows
-    parts = case_id.split(":")
-    if len(parts) >= 2:
-        if volume_shape(store, f"{parts[0]}:{parts[1]}") == "hybrid":
-            return store.query(_BY_ID_HYBRID, {"vkey": f"{parts[0]}:{parts[1]}", "id": case_id})
-    return []
+    return store.query(_BY_ID, {"key": ":".join(case_id.split(":")[:2]), "id": case_id})
 
 
-# The case printed just before a page and the next one to start after it, for each store shape.
-_BESIDE = """
-MATCH (:Volume {{key: $key}})-[:CONTAINS]->(c:Case)
-WHERE c.first_page {op} $page
-RETURN {columns} ORDER BY c.first_page {order}, c.id LIMIT 1
-"""
-_BESIDE_NOVOLUME = """
-MATCH (c:Case {{vkey: $key}})
-WHERE c.first_page {op} $page
-RETURN {columns} ORDER BY c.first_page {order}, c.id LIMIT 1
-"""
-_BESIDE_HYBRID = """
-MATCH (v:Volume {{key: $key}})
-UNWIND range(0, size(v.starts) - 1) AS i
-WITH v, i WHERE v.starts[i] {op} $page
-RETURN v.ids[i] AS id, v.names[i] AS name,
-       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite,
-       v.courts[i] AS court, v.years[i] AS year,
-       v.starts[i] AS first_page, v.ends[i] AS last_page,
-       CASE WHEN v.clusters[i] > 0 THEN v.clusters[i] END AS cluster,
-       CASE WHEN v.clusters[i] = 0 THEN v.attested[i] END AS attested,
-       v.sure[i] AS sure_last
-ORDER BY first_page {order}, id LIMIT 1
-"""
+# The case printed just before a page and the next one to start after it.
+_BEFORE, _AFTER = (f"""
+SELECT {_CASE_COLUMNS} FROM cases
+WHERE volume = :key AND first_page {op} :page ORDER BY first_page {order}, id LIMIT 1
+""" for op, order in (("<", "DESC"), (">", "ASC")))
 
 
 def page_map(store, key, page):
     """What volume `key` prints around `page`: the case or cases on it, and the ones before and after."""
-    template = {"hybrid": _BESIDE_HYBRID, "novolume": _BESIDE_NOVOLUME}.get(volume_shape(store, key), _BESIDE)
-    on = store.query(at_page_query(store, key), {"key": key, "page": page})
+    on = store.query(_AT_PAGE, {"key": key, "page": page})
     start = min([c["first_page"] for c in on], default=page)
-    before, after = (store.query(template.format(op=op, order=order, columns=_CASE_COLUMNS), {"key": key, "page": at})
-                     for op, order, at in (("<", "DESC", start), (">", "ASC", page)))
+    before, after = store.query(_BEFORE, {"key": key, "page": start}), store.query(_AFTER, {"key": key, "page": page})
     return {"key": key, "page": page, "before": _case(before[0]) if before else None, "on": [_case(c) for c in on],
             "after": _case(after[0]) if after else None}
 
 
 def _named_in_volume_pages(store, key, word):
-    shape = volume_shape(store, key)
-    q = (_NAMED_IN_VOLUME_PAGES_HYBRID if shape == "hybrid" else
-         _NAMED_IN_VOLUME_PAGES_NOVOLUME if shape == "novolume" else
-         _NAMED_IN_VOLUME_PAGES)
-    return store.query(q, {"key": key, "word": word})
+    return store.query(_NAMED_IN_VOLUME_PAGES, {"key": key, "word": word})
 
 
 def _named_in_volume(store, key, word):
-    shape = volume_shape(store, key)
-    q = (_NAMED_IN_VOLUME_HYBRID if shape == "hybrid" else
-         _NAMED_IN_VOLUME_NOVOLUME if shape == "novolume" else
-         _NAMED_IN_VOLUME)
-    return store.query(q, {"key": key, "word": word})
+    return store.query(_NAMED_IN_VOLUME, {"key": key, "word": word})
 
 
 COMMON_SHARE = 0.001  # a word in 0.1% or more of all case names is too common to identify a case
@@ -230,24 +107,18 @@ def common_words_of(names):
 
 @lru_cache(maxsize=4)
 def common_words(store):
-    # A lean store carries the list, computed over the same names at build time (docs/SCALING_RELATE.md).
-    pre = store.query("MATCH (m:Meta) RETURN m.common_words AS w")
-    if pre and pre[0]["w"] is not None:
-        return frozenset(pre[0]["w"])
-    return common_words_of([r["n"] for r in store.query("MATCH (c:Case) RETURN c.name AS n")])
+    return frozenset(store.meta["common_words"])  # counted over every case name when the store was built
 
 
 @lru_cache(maxsize=4)
 def coverage(store):
-    rows = store.query("MATCH (r:Reporter) RETURN r.abbr AS abbr, r.name AS name, r.first_vol AS first_vol, "
-                       "r.last_vol AS last_vol, r.first_year AS first_year, r.last_year AS last_year, "
-                       "r.complete AS complete, r.proves AS proves, r.volumes AS volumes ORDER BY r.abbr DESC")
+    rows = store.query("SELECT abbr, name, first_vol, last_vol, first_year, last_year, complete, proves, volumes FROM reporters ORDER BY abbr DESC")
     return {r["abbr"]: r for r in rows}
 
 
 @lru_cache(maxsize=4)
 def reporter_prefixes(store):
-    rows = store.query("MATCH (r:Reporter) RETURN r.abbr AS abbr, r.prefix AS prefix")
+    rows = store.query("SELECT abbr, prefix FROM reporters")
     return {r["abbr"]: r["prefix"] for r in rows if r["prefix"]}
 
 
@@ -328,9 +199,9 @@ def _fabricated(cite, problem, reason, nodes=(), edges=(), query=None, page_case
             "evidence": {"nodes": list(nodes), "edges": list(edges), "query": query}}
 
 
-def _query(cypher, **params):
-    """The Cypher behind a verdict, so anyone can rerun it against the store."""
-    return {"cypher": " ".join(cypher.split()), "params": params}
+def _query(sql, **params):
+    """The SQL behind a verdict, so anyone can rerun it against the store."""
+    return {"sql": " ".join(sql.split()), "params": params}
 
 
 def _unverifiable(cite, reason, reason_code=None):
@@ -399,15 +270,12 @@ NEAR = 5
 # 107 F.3d reached the Caselaw Access Project with its names on the wrong cases (it calls page 1000 "Candies v. Texaco"; the case is
 # Burgio & Campofelice v. New York State Department of Labor). Real citations to it disagree with the map four times as often as elsewhere.
 _SCRAMBLED = {"F3d:107"}
-_SPANS = {"hybrid": "MATCH (v:Volume {key: $key}) UNWIND range(0, size(v.starts) - 1) AS i RETURN v.starts[i] AS a, v.ends[i] AS b",
-          "novolume": "MATCH (c:Case {vkey: $key}) RETURN c.first_page AS a, c.last_page AS b"}
 
 
 @lru_cache(maxsize=4096)
 def _misplaced(store, key, stray):
     """How many of these pages, where courts say a case starts, fall inside another case."""
-    spans = store.query(_SPANS.get(volume_shape(store, key), "MATCH (:Volume {key: $key})-[:CONTAINS]->(c:Case) RETURN c.first_page AS a, "
-                                                             "c.last_page AS b"), {"key": key})
+    spans = store.query(_SPANS, {"key": key})
     return sum(any(s["a"] < p < s["b"] for s in spans) for p in stray)
 
 
@@ -523,7 +391,7 @@ def _printed_there(store, cite, key, common):
         return False
     readings = _readings(cite)
     return any(c["first_page"] == cite["page"] and (not readings or any(_agree(r, _names(c), common) for r in readings))
-               for c in store.query(at_page_query(store, key), {"key": key, "page": cite["page"]}))
+               for c in store.query(_AT_PAGE, {"key": key, "page": cite["page"]}))
 
 
 def _maybe_line_number(cite):
@@ -727,7 +595,7 @@ def _doubt(store, cite, result):
         return None
     sums = [set(re.findall(r"\d{2,}", x)) for x in (cite["name"], case["name"])]
     key = case["id"].rsplit(":", 1)[0]
-    here = [c for c in store.query(at_page_query(store, key), {"key": key, "page": cite["page"]}) if c["first_page"] == cite["page"]] if store else []
+    here = [c for c in store.query(_AT_PAGE, {"key": key, "page": cite["page"]}) if c["first_page"] == cite["page"]] if store else []
     if (read := next((c for c in [case, *here] if any(_garbled(x, c["name"]) for x in readings)), None)):
         return (f"{cite['text']} is {_short(read)}. The brief calls it \"{cite['name']}\", which looks like a misprint of that name. Check that this "
                 "is the case you mean.", "name_differs")
@@ -775,7 +643,7 @@ def _mistyped(store, cite):
         if r not in prefixes:
             continue
         key = f"{prefixes[r]}:{v}"
-        for c in store.query(at_page_query(store, key), {"key": key, "page": p}):
+        for c in store.query(_AT_PAGE, {"key": key, "page": p}):
             if c["first_page"] != p or not any(_agree(x, _names(c), common) for x in _readings(cite)) or re.search(r"\sv\.?\s", name) and not same_parties(name, c["name"]):
                 continue
             bits = max((name_evidence(x, c["name"], c.get("title"), same=None) or 0) for x in {name, *_readings(cite)})
@@ -850,7 +718,7 @@ _NO_ANSWER = (None, "outside_coverage", "after_coverage", "page_not_mapped", "un
 
 
 # What is left where Redline could not read a name: another citation or a court and year ("Conn. 913", "Wis. 2009").
-_NOT_A_NAME = re.compile(r"\W*(?:[A-Z][\w.'’]*\s*)+(?:\d(?:d|th)\s*)?\d+\W*")
+_NOT_A_NAME = re.compile(r"\W*[A-Z][\w.'’]*(?:\s+[A-Z][\w.'’]*)*\s*(?:\d(?:d|th)\s*)?\d+\W*")
 
 
 # Courts hide the names of minors and of people who claim benefits: "Betty J. v. Comm'r", "J.L. v. Smith", "Doe v. Roe".
@@ -1047,8 +915,7 @@ def _from_graph(store, cite, as_of=None):
         readings = [r for r in readings if set(name_tokens(r)) - _ANYONE] or readings
     vol_node = {"id": key, "label": f"{vol} {reporter}", "cite": f"{vol} {reporter}", "year": None, "role": "volume"}
 
-    page_cypher = at_page_query(store, key)
-    at_page = store.query(page_cypher, {"key": key, "page": page})
+    at_page = store.query(_AT_PAGE, {"key": key, "page": page})
     starts = [] if cite.get("short") else [c for c in at_page if c["first_page"] == page]
     def differs(case):
         return cite["name"] and not cite.get("short") and _other_party(readings, case, common) and not misspelled(case)
@@ -1225,7 +1092,7 @@ def _from_graph(store, cite, as_of=None):
                            f"(\"{cite['name']}\")." + (" " + _known_from(case) if case.get("attested") else ""),
                            [vol_node, _evidence_case(case, "actual")],
                            [{"source": key, "target": case["id"], "type": "CONTAINS"}],
-                           query=_query(page_cypher, key=key, page=page), page_case=case)
+                           query=_query(_AT_PAGE, key=key, page=page), page_case=case)
 
     strictly_inside = [c for c in at_page if c["first_page"] < page < c["last_page"] and not _beyond(c, page)]
     if at_page and not strictly_inside:
@@ -1255,7 +1122,7 @@ def _from_graph(store, cite, as_of=None):
                            + (" " + _known_from(case) if case.get("attested") else ""),
                            [vol_node, _evidence_case(case, "actual")],
                            [{"source": key, "target": case["id"], "type": "CONTAINS"}],
-                           query=_query(page_cypher, key=key, page=page), page_case=case)
+                           query=_query(_AT_PAGE, key=key, page=page), page_case=case)
 
     if volume["open_ended"]:
         return _unverifiable(cite, f"Redline knows of no case that starts on page {page} of {vol} {reporter} or is certain to "
