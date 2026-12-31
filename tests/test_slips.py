@@ -92,3 +92,10 @@ def test_a_name_with_another_citation_in_it_is_not_whole(name, whole):
 def test_the_correction_is_offered_as_a_repair():
     r = service.check_text("Celotex Corp. v. Catrett, 417 U.S. 317 (1986).")["citations"][0]
     assert [s["cite"] for s in r["suggestions"]] == ["477 U.S. 317"]
+
+
+@pytest.mark.parametrize("missing", ["volume", "page"])
+def test_a_number_that_could_not_be_read_is_no_slip(missing):
+    cite = {**extract("Celotex Corp. v. Catrett, 417 U.S. 317 (1986)")[0], missing: None}
+    assert verify._mistyped(service.store(), cite) is None
+    assert verify.verify(service.store(), cite)["verdict"] == "UNVERIFIABLE"

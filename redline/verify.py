@@ -741,7 +741,7 @@ def _mistyped(store, cite):
     is at 477 U.S. 317. None when no case fits, or more than one does."""
     name = cite["name"]
     year = cite.get("year") or cite.get("beside_year")
-    if cite.get("short") or not name or not (" v. " in f" {name} " or " v " in name or is_caption(name)) or not cite["page"]:
+    if cite.get("short") or not name or not (" v. " in f" {name} " or " v " in name or is_caption(name)) or not cite["page"] or not cite["volume"]:
         return None
     from .agent import same_parties
     vol, page, reporter = cite["volume"], cite["page"], cite["reporter"]
