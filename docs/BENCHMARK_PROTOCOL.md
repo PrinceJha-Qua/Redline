@@ -255,3 +255,6 @@ A missed mark is published as missed.
   **missed** again; another 18.49% were answered with the right citation. Real citations sent for checking: 5.1% (was 5.4%). Of 950 corrections of real
   citations, 4 were wrong. 93 accusations and 113 corrections were read by one reader, Claude, with the rules of the runs before. After the count, the optional
   citation directory showed that 3 of the 48 are wrong as printed after all. They still count against Redline, because the runs before were not looked up there.
+- **2026-12-31, before the seventh run:** most causes of the sixth run's mistakes were fixed in pull request 54. The **seventh run** (seed `20270106`) measures
+  `045419a`, main on that day, and leaves out every volume of the six runs before it. Rules and marks do not change. It reads the national file
+  whose SHA-256 begins `519153bb` (packed), with the page corrections of pull request 45 and the 515 restored citations of pull request 50.
