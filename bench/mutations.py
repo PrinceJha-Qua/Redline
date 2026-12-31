@@ -23,7 +23,7 @@ MUTATIONS = [
     ("a volume whose page map disagrees with the courts is still used as proof", "redline/verify.py",
      'if not volume["complete"]:', "if False:"),
     ("a volume whose cases are mixed up is trusted away from its stray pages", "redline/verify.py",
-     "and _misplaced(store, key, stray) <= MISPLACED)", ")"),
+     "and (_misplaced.__wrapped__ if is_recording() else _misplaced)(store, key, stray) <= MISPLACED)", ")"),
     ("a page courts cite as a case start, missing from the data, is called fabricated", "redline/verify.py",
      'if page in set(volume["cited_starts"] or []):', "if False:"),
     ("a page of short orders is called fabricated", "redline/verify.py",
@@ -84,6 +84,8 @@ MUTATIONS = [
      "if size >= MIN_WORDS and not close and event.get(\"later\") is not None:", "if False:"),
     ("words that other courts quote from the case are called missing", "redline/quotes.py",
      'if many := _quoted_by(shelf.quoted(case["id"]), quote):\n        return {**unchecked("quoted_by_courts"', 'if many := 0:\n        return {**unchecked("quoted_by_courts"'),
+    ("a footnote in the middle of a quotation is held against the brief", "redline/quotes.py",
+     "if opinion and not close and (apart := _broken_up(quote, opinion[\"words\"])):", "if apart := None:"),
 ]
 
 
