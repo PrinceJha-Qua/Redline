@@ -27,6 +27,7 @@ RAW = ROOT / "data" / "raw" / "cap"
 OVERRULINGS = ROOT / "data" / "overrulings.json"
 AUDIT = ROOT / "data" / "pagemap_audit.json"  # from bench/pagemap_audit.py
 MISSING = ROOT / "data" / "us_missing.json"  # from ingest/missing_us.py
+MOVED = ROOT / "data" / "renumbered.json"  # see ingest/renumber.py
 UNTRUSTED_AT = 2       # court-cited start pages that fall inside another case before a volume is untrusted
 UNTRUSTED_ORPHANS = 10  # court-cited start pages with no case at all: the volume is missing cases
 
@@ -241,6 +242,10 @@ def build(pack="core", out=None, workers=4):
     w = Writer(out or PACKS[pack])
     number, us, cited, words = {}, {}, Counter(), Counter()   # number: id -> n for the Supreme Court's cases and those in the overruling list
     totals = Counter()
+    # Rose v. Himely, 8 U.S. 241, stands at page 143 in the scan until ingest/renumber.py joins the two. What cites the one cites the other.
+    moved = {(key, first, name): f"{key}:{real}" for key, cases in json.loads(MOVED.read_text(encoding="utf-8")).items() for first, name, real, *_ in cases
+             } if MOVED.exists() else {}
+    scanned = defaultdict(set)  # the id a case will have been joined to -> its numbers in the scan
 
     def read(slug, spec):
         """The digests of a reporter's volumes, in order. The workers start after _KNOWN is complete, so they inherit it."""
@@ -264,6 +269,8 @@ def build(pack="core", out=None, workers=4):
             for n, (r, mine) in enumerate(zip(rows, cites), first):
                 if slug == "us":
                     number[r["id"]] = n
+                    if (page := moved.get((v["key"], r["first_page"], r["name"]))) and r["cap_id"]:
+                        scanned[page].add(n)
                     if r["cap_id"]:
                         us[r["cap_id"]] = n
                 if slug == "us" or core or mine or r["id"] in about:
@@ -288,7 +295,7 @@ def build(pack="core", out=None, workers=4):
             totals.update(cases=1)
     for new, old, partial, topic in pairs:
         w.overrules(number[new], number[old], partial, topic, source)
-    _KNOWN.update(us=us, overruled={number[old] for _, old, _, _ in pairs})
+    _KNOWN.update(us=us, overruled={number[old] for _, old, _, _ in pairs} | {n for _, old, _, _ in pairs for n in scanned[old]})
     print(f"  us: {len(us):,} cases ({time.time() - t0:.0f}s)", flush=True)
     totals["citations"] = 0
     with mp.get_context("fork").Pool(workers) as pool:
