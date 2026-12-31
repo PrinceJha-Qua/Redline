@@ -5,6 +5,7 @@ import json
 import docx
 import pytest
 
+from ingest import court_quotes
 from ingest import opinions as ingest_opinions
 from redline import cli, markup, quotes, service
 from redline.opinions import Shelf
@@ -120,7 +121,7 @@ def test_a_wrong_page_and_a_dropped_word_in_one_sentence():
     text = f"“{THREADBARE.replace('do not', 'do')}” {IQBAL}, 670 (2009)."
     q = one(text)
     assert (q["verdict"], q["pin"]["verdict"]) == ("ALTERED", "WRONG_PAGE")
-    assert q["reason"].endswith("on page 678, not page 670 as the brief says, and the words differ: the word “not” was dropped.")
+    assert q["reason"].count("on page 678, not page 670 as the brief says, and the words differ: the word “not” was dropped.") == 1
     assert quotes.comment(q).startswith("Redline: QUOTATION ALTERED, WRONG PAGE.")
     assert service.check_text(text)["quote_summary"]["wrong_page"] == 1
 
@@ -416,13 +417,10 @@ def test_the_briefs_own_first_word_and_four_of_the_courts_prove_nothing():
 def courts(tmp_path, monkeypatch):
     """A shelf that also knows how other courts quote Iqbal."""
     import shutil
-    import sqlite3
     shutil.copy(Shelf().path / "core.sqlite", tmp_path)
-    with sqlite3.connect(tmp_path / "court_quotes.db") as db:
-        db.execute("CREATE TABLE q (k TEXT, w TEXT, n INTEGER, pin INTEGER, d INTEGER)")
-        db.executemany("INSERT INTO q VALUES ('556 US 662', ?, ?, 678, 1)", [
-            (" ".join(quotes.normal(THREADBARE)), 40),
-            (" ".join(quotes.normal("A claim has facial plausibility when the plaintiff pleads actual content")), 9)])
+    court_quotes.write([(k, " ".join(quotes.normal(w)), n) for k, w, n in [
+        ("556 US 662", THREADBARE, 40), ("556 US 662", "A claim has facial plausibility when the plaintiff pleads actual content", 9),
+        ("556 US 662", "words that are missing from the copy on this machine", 5)]], tmp_path / "court_quotes.db")
     monkeypatch.setattr(service, "shelf", lambda: Shelf(tmp_path))
 
 
@@ -437,5 +435,44 @@ def test_other_courts_show_that_the_copy_is_misprinted(courts):
     assert q["verdict"] == "MATCHES" and "9 or more other opinions" in q["notes"][0]
 
 
-def test_without_the_file_nothing_changes():
-    assert Shelf().quoted("US:556:662") == [] and quotes._side([], "a b c", "a x c") == (None, 0)
+def test_words_other_courts_quote_are_not_called_missing(courts):
+    q = one(f"The rule is settled. “Words that are missing from the copy on this machine” {IQBAL}, 678 (2009).")
+    assert (q["verdict"], q["reason_code"], q["quoted_by"]) == ("NOT_CHECKED", "quoted_by_courts", 5)
+    q = one(f"The rule is settled. “Words that are absent from the copy on this machine” {IQBAL}, 678 (2009).")
+    assert q["verdict"] == "NOT_FOUND"
+
+
+def test_courts_vouch_for_words_whose_opinion_is_not_here():
+    rows = [("the state must show a compelling interest in the rule".split(), 8), ("must show a compelling interest".split(), 3)]
+    assert quotes._quoted_by(rows, "the State must show a [compelling] interest in the rule") == 8
+    assert quotes._quoted_by(rows, "the State must show a legitimate interest in the rule") == 0
+    assert quotes._quoted_by(rows, "must show") == 0 and quotes._quoted_by([], "the state must show a compelling interest") == 0
+
+
+def test_the_file_that_ships_is_read():
+    rows = Shelf().quoted("US:556:662")
+    assert max(n for words, n in rows if "threadbare" in words) >= 100 and Shelf().quoted("US:1:999") == []
+
+
+def test_without_the_file_nothing_changes(tmp_path):
+    assert Shelf(tmp_path).quoted("US:556:662") == [] and quotes._side([], "a b c", "a x c") == (None, 0)
+
+
+def test_words_may_be_from_the_opinion_on_appeal():
+    invented = "“the practice complained of falls within the scope of the consent the plaintiffs gave when they signed.”"
+    q = one(f"The court held that {invented} {IQBAL}, 678 (2009), aff'd, 745 F. App'x 8, 9 (9th Cir. 2018).")
+    assert (q["verdict"], q["reason_code"]) == ("NOT_CHECKED", "later_opinion") and "745 F. App'x 8" in q["reason"]
+    q = one(f"The court held that {invented} {IQBAL}, 678 (2009), cert. denied, 745 F. App'x 8, 9 (9th Cir. 2018).")
+    assert q["verdict"] == "NOT_FOUND"
+    q = one(f"The court held that “{THREADBARE}” {TWOMBLY}, 555 (2007), aff'd, {IQBAL}, 678 (2009).")
+    assert q["verdict"] == "MATCHES" and q["case"]["id"] == "US:556:662"
+
+
+def test_id_may_go_back_to_the_report_cited_before_the_case():
+    words = "“absent a showing that the invented harm is likely to come about”"
+    report = "The committee said so. H.R. Rep. No. 102-242 at 135 (1991). “Police misconduct is a problem.” Id. at 680. "
+    q = check(report + f"It reasoned that after {IQBAL} (2009), plaintiffs could not sue {words} Id. at 679.")[-1]
+    assert (q["verdict"], q["reason_code"]) == ("NOT_CHECKED", "unclear_source")
+    for before, sure in ((report, False), ("", True)):
+        text = before + f"After {IQBAL} (2009), plaintiffs could not sue. {words} Id. at 679."
+        assert quotes._events(text, service.check_text(text)["citations"])[-1]["sure"] is sure

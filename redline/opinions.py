@@ -13,6 +13,7 @@ import bz2
 import json
 import os
 import sqlite3
+import zlib
 from contextlib import closing
 from pathlib import Path
 
@@ -54,14 +55,18 @@ class Shelf:
         return None
 
     def quoted(self, case_id):
-        """How other opinions quote a case: [(the words, normalized as quotes.normal does, how many opinions)]. It is read from
-        an optional file, court_quotes.db, and is a second reading of an opinion whose scanned copy may be misprinted."""
+        """How other opinions quote a case: [(the words, normalized as quotes.normal does, how many opinions)], from court_quotes.db
+        (ingest/court_quotes.py). A second reading of an opinion whose copy may be misprinted, or which is not here at all."""
         path = self.path / "court_quotes.db"
         if not path.exists():
             return []
         reporter, volume, page = case_id.split(":")[:3]
         with closing(sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)) as db:
-            return [(w.split(" "), n) for w, n in db.execute("SELECT w, n FROM q WHERE k = ?", (f"{volume} {reporter} {page}",))]
+            row = db.execute("SELECT q.body, s.words FROM quoted q, shared s WHERE q.k = ?", (f"{volume} {reporter} {page}",)).fetchone()
+        if not row:
+            return []
+        lines = zlib.decompressobj(-15, row[1]).decompress(row[0]).decode().split("\n") if row[1] else zlib.decompress(row[0], -15).decode().split("\n")
+        return [(words, int(n)) for n, *words in (line.split(" ") for line in lines)]
 
     def word_cases(self, word):
         """How many of the core cases use a word: a scanning error ("tbe") is far rarer than the word it hides."""

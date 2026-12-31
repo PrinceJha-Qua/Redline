@@ -40,6 +40,8 @@ _RULES = ("verify.py", "citations.py", "directory.py", "reporters.py", "status.p
 
 _CITED = ("text", "name", "short_name", "parties", "short", "volume", "reporter", "page", "page_text", "pin",
           "year", "court", "docket")
+# What the brief shows around a citation that can change its answer: the citations beside it, a second name, a broken page number.
+_AROUND = ("also", "caption", "header", "cut", "unprinted", "beside", "beside_year", "first")
 
 
 class RecordError(ValueError):
@@ -48,6 +50,37 @@ class RecordError(ValueError):
 
 class _Strict(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
+
+
+class _Beside(_Strict):
+    text: str = Field(max_length=300)
+    volume: int | None = Field(ge=0, le=10**9)
+    reporter: str = Field(max_length=100)
+    page: int | None = Field(ge=0, le=10**12)
+    page_text: str = Field(max_length=50)
+
+
+class _First(_Strict):
+    text: str = Field(max_length=300)
+    name: str = Field(max_length=400)
+    short_name: str = Field(max_length=400)
+    parties: str = Field(max_length=2_000)
+    short: bool
+    volume: int | None = Field(ge=0, le=10**9)
+    reporter: str = Field(max_length=100)
+    page: int | None = Field(ge=0, le=10**12)
+    year: int | None = Field(ge=0, le=9999)
+
+
+class _Around(_Strict):
+    also: str = Field(default="", max_length=400)
+    caption: str = Field(default="", max_length=400)
+    header: bool = False
+    cut: bool = False
+    unprinted: bool = False
+    beside: list[_Beside] = Field(default=[], max_length=50)
+    beside_year: int | None = Field(default=None, ge=0, le=9999)
+    first: _First | None = None
 
 
 class _Cited(_Strict):
@@ -64,6 +97,13 @@ class _Cited(_Strict):
     year: int | None = Field(ge=0, le=9999)
     court: str = Field(max_length=500)
     docket: str = Field(default="", max_length=200)  # not in records made before Redline read docket numbers
+    around: _Around | None = None  # nor this, in records made before Redline kept it
+
+
+def _cited(cite):
+    """What the record keeps of a citation: all that its answer can depend on."""
+    around = {k: cite[k] for k in _AROUND if cite.get(k)}
+    return {**{k: cite[k] for k in _CITED}, **({"around": around} if around else {})}
 
 
 def _json(value):
@@ -137,7 +177,7 @@ def _entry(store, cite, as_of):
     case = r.get("case") or r.get("page_case")
     steps = list({_json(s): s for s in (_step(*q) for q in log)}.values())
     entry = {
-        "cited": {k: cite[k] for k in _CITED},
+        "cited": _cited(cite),
         "verdict": r["verdict"], "status": r["status"], "problem": r.get("problem"),
         "reason_code": r.get("reason_code"), "reason": r["reason"], "warnings": r["warnings"],
         "real_case": {**case, "link": public_link(case)} if case else None,
@@ -253,7 +293,7 @@ def _reread(cited):
     found = extract(cited["text"])
     if len(found) != 1 or _place(found[0]) != _place(cited):
         return None
-    cite = {"docket": "", **cited, "span": [0, len(cited["text"])]}
+    cite = {"docket": "", **{k: v for k, v in cited.items() if k != "around"}, **(cited.get("around") or {}), "span": [0, len(cited["text"])]}
     if found[0].get("phantom"):
         cite["phantom"] = found[0]["phantom"]  # explained by this copy of Redline, not by the record
     return cite
@@ -272,7 +312,8 @@ def _answer(entry):
 
 def _brief_check(record, text, file_bytes=None):
     listed = [c["cited"] for c in record["citations"]]
-    found = [{k: c[k] for k in _CITED} for c in _citations(text)]
+    kept = any("around" in c for c in listed)  # an older record has none, and is compared without
+    found = [_cited(c) if kept else {k: c[k] for k in _CITED} for c in _citations(text)]
     was = record["document"].get("file_sha256")
     return {"same_file": _sha(file_bytes) == was if file_bytes is not None and was else None,
             "same_text": text_hash(text) == record["document"].get("text_sha256"), "same_citations": found == listed,
