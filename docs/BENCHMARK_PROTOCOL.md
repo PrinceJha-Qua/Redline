@@ -181,7 +181,7 @@ A missed mark is published as missed.
   have a court's sentence or the official table behind them.
 - **2026-12-31:** six quotation flags on real filings, first read as Redline's mistakes, were read again after the people fixing Redline
   questioned them. In all six the brief changes, adds or drops a word without marking it, so the flags are right: 228 of 305, not 222.
-- **2026-12-31, before the fifth run:** the first mistakes of the fourth run were fixed in `f6b67e9` (pull request 29). The **fifth run** (seed `20270102`) leaves out
+- **2026-12-31, before the fifth run:** the first mistakes of the fourth run were fixed in pull request 29. The run measures `104b52a`, main on that day, which reads the cases from one SQLite file. A first start on `f6b67e9` stopped after 5 jobs, because the check hung on long words in capital letters (fixed in `54af7f9`); its results were thrown away unread. For the same reason the fourth run lacks 2 of its 1,688 volumes (ark 319 and so3d 140). The **fifth run** (seed `20270102`) leaves out
   every volume of the four runs before it. That version has a new answer: when the case cited is real and one digit or series away, or the citation
   beside it proves it, Redline now says "typing slip" and gives the right citation, instead of "fabricated". So the report gets a line of its own, "corrected":
   a fake made from a real case, where the correction is the very citation it was made from. A correction to any other case, or of an invented or
