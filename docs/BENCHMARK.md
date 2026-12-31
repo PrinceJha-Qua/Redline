@@ -41,7 +41,7 @@ The newest and largest test, with [the rules](BENCHMARK_PROTOCOL.md) and three p
 
 **The same fakes in three styles.** The first time, before the fixes, with other fakes: Proved fake or answered with the right citation, and missed (passed as real, or not read as a citation): Bluebook 93.65%, 2; California 58.49%, 106; New York 77.91%, 2,877 of 18,480.
 
-**Overruled cases**, as courts themselves describe them. Reported by Redline: 21 of 24 Supreme Court cases and 128 of 216 from every other court. No warning is not a promise that a case is good law.
+**Overruled cases**, as courts themselves describe them. Reported by Redline: 21 of 24 Supreme Court cases and 151 of 216 from every other court. No warning is not a promise that a case is good law.
 
 **Real filings.** Drawn after the last fixes, and seen by none of them. 120 briefs and motions from 67 federal cases, drawn at random, 8,845 citations. Every flag was read: 165 of 195 were right (1 of 1 on citations, 43 of 44 on page numbers, 121 of 150 on quotations).
 

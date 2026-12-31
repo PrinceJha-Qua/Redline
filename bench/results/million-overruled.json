@@ -1,5 +1,5 @@
 {
- "engine": "0c4e1f2",
+ "engine": "bf597ca",
  "pages_of_orders_left_out": 6,
  "mentions_found": 1654,
  "cases": 925,
@@ -24,19 +24,19 @@
   "in part or on other grounds": {
    "cases": 37,
    "says_overruled": {
-    "k": 30,
+    "k": 33,
     "n": 37,
-    "rate": 0.8108108108108109,
+    "rate": 0.8918918918918919,
     "ci95": [
-     0.6484476216307455,
-     0.9203788791471228
+     0.7458240639225207,
+     0.9697480349312504
     ]
    },
    "answers": {
-    "overruled in part": 17,
+    "overruled in part": 20,
     "overruled": 13,
-    "good law": 5,
-    "caution": 2
+    "good law": 3,
+    "caution": 1
    }
   }
  },
@@ -44,39 +44,39 @@
   "outright": {
    "cases": 216,
    "says_overruled": {
-    "k": 128,
+    "k": 151,
     "n": 216,
-    "rate": 0.5925925925925926,
+    "rate": 0.6990740740740741,
     "ci95": [
-     0.5238525706895971,
-     0.6587547779547935
+     0.6331514072870921,
+     0.7594375983719557
     ]
    },
    "answers": {
-    "overruled in part": 106,
+    "overruled in part": 126,
     "UNVERIFIABLE": 44,
-    "good law": 39,
-    "overruled": 22,
-    "caution": 5
+    "overruled": 25,
+    "good law": 19,
+    "caution": 2
    }
   },
   "in part or on other grounds": {
    "cases": 648,
    "says_overruled": {
-    "k": 401,
+    "k": 475,
     "n": 648,
-    "rate": 0.6188271604938271,
+    "rate": 0.7330246913580247,
     "ci95": [
-     0.5801882594221501,
-     0.6563782783319061
+     0.6971804945262379,
+     0.7667302901773336
     ]
    },
    "answers": {
-    "overruled in part": 380,
+    "overruled in part": 454,
     "UNVERIFIABLE": 121,
-    "good law": 116,
+    "good law": 46,
     "overruled": 21,
-    "caution": 9,
+    "caution": 5,
     "FABRICATED": 1
    }
   }
@@ -92,12 +92,12 @@
    ]
   },
   "everything else": {
-   "k": 152,
+   "k": 177,
    "n": 216,
-   "rate": 0.7037037037037037,
+   "rate": 0.8194444444444444,
    "ci95": [
-    0.6379842265838427,
-    0.7637336062320295
+    0.7615466276986738,
+    0.8683445124350828
    ]
   }
  },
@@ -156,7 +156,7 @@
    "cite": "326 F.3d 1352",
    "name": "Cottone v. Jenne",
    "verdict": "VERIFIED",
-   "status": "caution",
+   "status": "overruled in part",
    "said": [
     [
      "overruled in part on other grounds by",
@@ -1426,7 +1426,7 @@
    "cite": "37 S.W.3d 467",
    "name": "In re C.W.W",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -1755,7 +1755,7 @@
    "cite": "23 S.W.3d 619",
    "name": "Baze v. Commonwealth",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -1769,7 +1769,7 @@
    "cite": "919 S.W.2d 62",
    "name": "State v. Lewis",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -1845,7 +1845,7 @@
    "cite": "264 F.3d 391",
    "name": "United States v. Bollin",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -1995,7 +1995,7 @@
    "cite": "387 F.3d 522",
    "name": "Lexmark Int’l, Inc. v. Static Control Components, Inc",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -2124,7 +2124,7 @@
    "cite": "898 N.W.2d 127",
    "name": "Dakota, Minn. & E. R.R. v. Iowa Dist. Ct",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -2293,7 +2293,7 @@
    "cite": "590 F.3d 1057",
    "name": "Nieves-Medrano v. Holder",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled",
    "said": [
     [
      "abrogated by",
@@ -2307,7 +2307,7 @@
    "cite": "652 P.2d 88",
    "name": "Walker v. State",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -2382,7 +2382,7 @@
    "cite": "454 F.2d 1362",
    "name": "Yaffe v. Powers",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -3195,7 +3195,7 @@
    "cite": "337 F.3d 392",
    "name": "Wilson v. Kitte",
    "verdict": "VERIFIED",
-   "status": "caution",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -3484,7 +3484,7 @@
    "cite": "243 F.3d 961",
    "name": "Cone v. Bell",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -3532,7 +3532,7 @@
    "cite": "46 F.3d 1000",
    "name": "Holt v. United States",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -3556,7 +3556,7 @@
    "cite": "18 F.3d 778",
    "name": "Frazer v. United States",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -3631,7 +3631,7 @@
    "cite": "443 F.3d 1069",
    "name": "",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -4317,7 +4317,7 @@
    "cite": "287 F.3d 846",
    "name": "Santos v. Gates",
    "verdict": "VERIFIED",
-   "status": "caution",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -4420,7 +4420,7 @@
    "cite": "161 F.3d 1318",
    "name": "Standard v. A.B.E.L. Servs., Inc",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -4528,7 +4528,7 @@
    "cite": "380 F.3d 670",
    "name": "Giano v. Goord",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -4556,7 +4556,7 @@
    "cite": "625 F.2d 227",
    "name": "Ellis v. Cassidy",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -4648,7 +4648,7 @@
    "cite": "150 F.3d 1011",
    "name": "Hanlon v. Chrysler Corp",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -4955,7 +4955,7 @@
    "cite": "103 F.3d 383",
    "name": "Adepegba v. Hammons",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated in part on other grounds by",
@@ -5198,7 +5198,7 @@
    "cite": "348 F.3d 1289",
    "name": "Barger v. City of Cartersville",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -5278,7 +5278,7 @@
    "cite": "880 F.2d 1040",
    "name": "Taylor v. List",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -5292,7 +5292,7 @@
    "cite": "630 F.3d 338",
    "name": "Mann v. Heckler & Koch Defense, Inc",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -5420,7 +5420,7 @@
    "cite": "85 F.3d 581",
    "name": "Whiting v. Traylor",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -5603,7 +5603,7 @@
    "cite": "204 S.W.3d 772",
    "name": "State v. Ruiz",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -5703,7 +5703,7 @@
    "cite": "830 F.2d 136",
    "name": "Oltarzewski v. Ruggiero",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled in",
@@ -5826,7 +5826,7 @@
    "cite": "484 A.2d 490",
    "name": "29 Burke. v. State",
    "verdict": "VERIFIED",
-   "status": "caution",
+   "status": "overruled",
    "said": [
     [
      "abrogated by",
@@ -6198,7 +6198,7 @@
    "cite": "830 F.2d 1429",
    "name": "Brown v. Fed’n of State Med. Bds. of the U.S",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -6489,7 +6489,7 @@
    "cite": "767 F. 3d 216",
    "name": "King v. Governor of New Jersey",
    "verdict": "VERIFIED",
-   "status": "caution",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -6669,7 +6669,7 @@
    "cite": "245 F.3d 1232",
    "name": "Davis v. Town of Lake Park",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -6735,7 +6735,7 @@
    "cite": "546 F.3d 1087",
    "name": "Silicon Valley Chamber of Commerce Political Action Comm. v. City of San 7 Jose",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -7076,7 +7076,7 @@
    "cite": "452 U.S. 394",
    "name": "Federated Dep’t Stores, Inc. v. Moitie",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -7090,7 +7090,7 @@
    "cite": "554 F. Supp. 2d 301",
    "name": "Farid v. Bouey",
    "verdict": "VERIFIED",
-   "status": "caution",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -7167,7 +7167,7 @@
    "cite": "836 F.3d 437",
    "name": "United States v. White",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -7512,7 +7512,7 @@
    "cite": "182 F.3d 391",
    "name": "Shamaeizadeh v. Cunigan",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -7738,7 +7738,7 @@
    "cite": "691 S.W.2d 224",
    "name": "REO Mech. v. Barnes",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -8038,7 +8038,7 @@
    "cite": "310 F.3d 374",
    "name": "Nuovo Pignone, SpA v. STORMAN ASIA M/V",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -8129,7 +8129,7 @@
    "cite": "815 F.2d 869",
    "name": "Chambless v. 39 Masters, Mates & Pilots Pension Plan",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -8406,7 +8406,7 @@
    "cite": "979 F.2d 1342",
    "name": "Gillette v. Delmore",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -8524,7 +8524,7 @@
    "cite": "658 F.3d 1090",
    "name": "Silva v. Vittorio",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -8557,7 +8557,7 @@
    "cite": "605 F.2d 1169",
    "name": "St. Louis Baptist Temple v. FDIC",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -8585,7 +8585,7 @@
    "cite": "189 N.W.2d 891",
    "name": "State v. Peterson",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -8983,7 +8983,7 @@
    "cite": "745 F.2d 1221",
    "name": "Franklin v. Murphy",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -9311,7 +9311,7 @@
    "cite": "903 F.2d 131",
    "name": "Koster v. Perales",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -9437,7 +9437,7 @@
    "cite": "960 F.2d 1425",
    "name": "Mendoza v. Blodgett",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated in part on other grounds by",
@@ -9465,7 +9465,7 @@
    "cite": "398 F.3d 345",
    "name": "Machinchick v. PB Power, Inc",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -9592,7 +9592,7 @@
    "cite": "76 S.W.3d 923",
    "name": "Noel v. Commonwealth",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -9648,7 +9648,7 @@
    "cite": "621 S.W.2d 895",
    "name": "Raine v. Drasin",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated by",
@@ -9681,7 +9681,7 @@
    "cite": "65 S.W.3d 664",
    "name": "Nix v. State",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -9709,7 +9709,7 @@
    "cite": "691 N.W.2d 413",
    "name": "In re Det. of Palmer",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled in part on other grounds by",
@@ -9751,7 +9751,7 @@
    "cite": "367 S.W.3d 229",
    "name": "Wilson v. State",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -9765,7 +9765,7 @@
    "cite": "301 S.W.3d 141",
    "name": "Harris v. State",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -10061,7 +10061,7 @@
    "cite": "463 F.3d 773",
    "name": "Phelan v. Cook County",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -10273,7 +10273,7 @@
    "cite": "193 F.3d 1375",
    "name": "Herman v. Department of Justice",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -10358,7 +10358,7 @@
    "cite": "520 F.2d 951",
    "name": "90 Eazor Express, Inc v. Int’l Bhd. of Teamsters",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -10523,7 +10523,7 @@
    "cite": "90 F.3d 330",
    "name": "Jackson v. McIntosh",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled in",
@@ -10542,7 +10542,7 @@
    "cite": "932 F.2d 418",
    "name": "24 Pierre v. INS",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -10684,7 +10684,7 @@
    "cite": "693 So. 2d 912",
    "name": "Martin v. Coop",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -10779,7 +10779,7 @@
    "cite": "910 S.W.2d 237",
    "name": "Montgomery v. Milam",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled by",
@@ -11014,7 +11014,7 @@
    "cite": "377 F.3d 538",
    "name": "Hicks v. Straub",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -11042,7 +11042,7 @@
    "cite": "235 F.3d 792",
    "name": "Gurary v. Winehouse",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -11262,7 +11262,7 @@
    "cite": "680 F.3d 1316",
    "name": "Hamilton v. Southland Christian Sch., Inc",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled in",
@@ -11304,7 +11304,7 @@
    "cite": "709 F.3d 224",
    "name": "Grant v. Lockett",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -11559,7 +11559,7 @@
    "cite": "414 F.3d 1266",
    "name": "MacKenzie v. City and Cnty. of Denver",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -11578,7 +11578,7 @@
    "cite": "702 F.3d 334",
    "name": "Presentence Report. United States v. Cochrane",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -11700,7 +11700,7 @@
    "cite": "158 S.W.3d 750",
    "name": "Newell Enters., Inc. v. Bowling",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -11738,7 +11738,7 @@
    "cite": "364 S.W.3d 140",
    "name": "Blane v. Commonwealth",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -11752,7 +11752,7 @@
    "cite": "613 F.3d 924",
    "name": "Afriyie v. Holder",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -11827,7 +11827,7 @@
    "cite": "97 A.3d 337",
    "name": "Commonwealth v. Prendes",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -11855,7 +11855,7 @@
    "cite": "512 So. 2d 1281",
    "name": "Kroger, Inc. v. Ware",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -11869,7 +11869,7 @@
    "cite": "725 So. 2d 139",
    "name": "Miss. Valley Gas Co. v. Est. of Walker",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -11930,7 +11930,7 @@
    "cite": "441 So. 2d 1322",
    "name": "Riley v. Clayton",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled by",
@@ -11986,7 +11986,7 @@
    "cite": "21 So. 3d 600",
    "name": "Miss. Methodist Hosp. & Rehab. Ctr., Inc. v. Miss. Div. of Medicaid",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated by",
@@ -12005,7 +12005,7 @@
    "cite": "243 F.3d 130",
    "name": "Gleason v. Norwest Mortg., Inc",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -12047,7 +12047,7 @@
    "cite": "88 A.3d 635",
    "name": "Kahn v. M & F Worldwide Corp",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -12314,7 +12314,7 @@
    "cite": "411 U.S. 475",
    "name": "Preiser v. Rodriguez",
    "verdict": "VERIFIED",
-   "status": "caution",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -12496,7 +12496,7 @@
    "cite": "284 S.W.3d 790",
    "name": "Dep’t of Children’s Servs. v. Estes",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -12524,7 +12524,7 @@
    "cite": "183 F.3d 1003",
    "name": "Nino v. Galaza",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled in",
@@ -12627,7 +12627,7 @@
    "cite": "54 P.3d 804",
    "name": "Bishop v. Clark",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -12702,7 +12702,7 @@
    "cite": "340 F.3d 200",
    "name": "United States v. Winestock",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated in part on other grounds by",
@@ -12853,7 +12853,7 @@
    "cite": "804 F.3d 1060",
    "name": "Rodriguez v. Robbins",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled",
    "said": [
     [
      "abrogated by",
@@ -13101,7 +13101,7 @@
    "cite": "436 F.3d 560",
    "name": "United States v. Gonzales",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -13195,7 +13195,7 @@
    "cite": "920 F.2d 569",
    "name": "United States v. McDougherty",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -13228,7 +13228,7 @@
    "cite": "624 F.3d 106",
    "name": "Famous Horse Inc. v. 5th Ave. Photo Inc",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -13303,7 +13303,7 @@
    "cite": "330 F.3d 1146",
    "name": "Jenkins v. Johnson",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -13322,7 +13322,7 @@
    "cite": "450 F.3d 1322",
    "name": "Miedema v. Maytag Corp",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -13476,7 +13476,7 @@
    "cite": "841 F.2d 1512",
    "name": "Meade v. Grubbs",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated in part on other grounds by",
@@ -13724,7 +13724,7 @@
    "cite": "136 F.3d 933",
    "name": "Matczak v. Frankford Candy & Chocolate Co",
    "verdict": "VERIFIED",
-   "status": "caution",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -13752,7 +13752,7 @@
    "cite": "439 F.3d 346",
    "name": "Hicklin Eng’g, L.c. v. Bartell",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -14301,7 +14301,7 @@
    "cite": "490 U.S. 386",
    "name": "Graham v. Connor",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -14610,7 +14610,7 @@
    "cite": "911 F. Supp. 2d 445",
    "name": "Brush v. Wells Fargo Bank, N.A",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -14638,7 +14638,7 @@
    "cite": "435 F.3d 510",
    "name": "Warch v. Ohio Cas. Ins. Co",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated in part on other grounds by",
@@ -15378,7 +15378,7 @@
    "cite": "106 F.3d 1456",
    "name": "Otto v. Niles",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -15570,7 +15570,7 @@
    "cite": "368 F.2d 640",
    "name": "",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled by",
@@ -15654,7 +15654,7 @@
    "cite": "411 F.3d 399",
    "name": "Addiction Specialists, Inc. v. Twp. of Hampton",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -15836,7 +15836,7 @@
    "cite": "372 F.3d 118",
    "name": "United States v. Ansaldi",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",
@@ -15850,7 +15850,7 @@
    "cite": "496 F.3d 1133",
    "name": "Dulworth v. Jones",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated in part on other grounds by",
@@ -15962,7 +15962,7 @@
    "cite": "434 F.3d 1150",
    "name": "LGS Architects, Inc. v. Concordia Homes of Nev",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "overruled on other grounds by",
@@ -16346,7 +16346,7 @@
    "cite": "736 F.3d 1287",
    "name": "Nguyen v. 10 Curry",
    "verdict": "VERIFIED",
-   "status": "good law",
+   "status": "overruled in part",
    "said": [
     [
      "abrogated on other grounds by",

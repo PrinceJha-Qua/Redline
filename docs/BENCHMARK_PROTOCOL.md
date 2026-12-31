@@ -245,3 +245,7 @@ A missed mark is published as missed.
   as before, from other courts 128 of 216 (was 125), and 152 with the citation directory (was 149). Many more cases are on the list now, but few of
   them are the ones this test asks about: it also asks about cases overruled long before 2019, and that reading adds only later overrulings. It reads
   the national file whose SHA-256 begins `519153bb` (packed), with the corrections of pull requests 45 and 50.
+- **2026-12-31:** that gap was passed on in words, without the cases, and closed in pull request 51, which also adds overrulings from before 2019 out of
+  the same opinions, with the one in twenty still kept back. Track 4 was asked a fourth time, on `bf597ca`: Supreme Court 21 of 24, other courts 151 of 216,
+  and 177 with the citation directory. Two cases of the 925 that were reported on `66f8026` are not reported now: in both, an unpublished opinion was
+  said to undo a published one, and Redline no longer accepts that. The page shows this fourth result.
