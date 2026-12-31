@@ -392,7 +392,11 @@ def nearly(cited, names):
                                                       for a, b in zip(ours, k)) for k in known)
 
 
-_CAPTION = re.compile(r"\b(?:In re|Ex parte|In the Matter of|Matter of|ex rel\b)", re.I)
+_CAPTION = re.compile(r"\b(?:In re|Ex parte|In the Matter of|Matter of|In (?:the )?Interest of|ex rel\b)", re.I)
+# "Garran v. SMS Financial V, LLC (In re Garran), 305 F.3d 597": how bankruptcy and family cases are cited
+_ALSO_CALLED = re.compile(r"\s*\(((?:In re|Ex parte|In the (?:Matter|Interest) of|Matter of)\s[^()\n]{2,140}?)\)(?=,?\s*$)", re.I)
+# "The Conemaugh, 189 U.S. 158": a ship, at the start of a sentence or after a signal
+_SHIP = re.compile(r"(?:^|[.;:(“\"]\s*|\b(?:[Ss]ee|[Ss]ee also|[Cc]f\.|[Ii]n|[Aa]ccord|[Cc]iting|[Qq]uoting|and)\s)(The (?!(?:\w+ )?(?:Court|Circuit|Amendment|Constitution|Congress|Act|Clause|Rule|Board|Commission|Government|State|Code|Statute|Commissioner|Secretary)s?\b)[“\"]?[A-Z][\w.'’]*(?: (?:[A-Z][\w.'’]*|of|de|del|la)){0,4}[”\"]?),\s*$")
 
 
 def is_caption(name):
@@ -431,6 +435,9 @@ def _cited_name(text, cite, start, paragraph=0):
     page of a PDF) begins: a name may run over that, but nothing before a whole name is part of it."""
     if start - 160 < paragraph and re.search(r"\s[Vv][Ss]?\.?\s|\b(?:In re|Ex parte|Matter of)\b", text[paragraph:start]):
         text = " " * paragraph + text[paragraph:]
+    if also := _ALSO_CALLED.search(text[max(0, start - 200):start]):
+        text = text[:max(0, start - 200) + also.start()] + ", "
+        start = len(text)
     window = text[max(0, start - 160):start].replace("*", "").replace("_", " ")
     # A short parenthetical inside a party's name is not a boundary: "Standard Oil Co. (Indiana) v. ...",
     # "United States v. Jick (USA) Industries Corp." (no digits, so never a court-and-year parenthetical).
@@ -449,7 +456,7 @@ def _cited_name(text, cite, start, paragraph=0):
         window = window[run_on[-1].end():]
     at = max(window.rfind(" v. "), window.rfind(" v "))
     if at < 0:
-        m = re.search(r"\b(?:In re|Ex parte|Matter of|In the Matter of)\s.*$", window)
+        m = re.search(r"\b(?:In re|Ex parte|Matter of|In the Matter of|In (?:the )?Interest of)\s.*$", window)
         return m.group(0)[-140:] if m else ""  # prose, not a case name
     if re.search(r"\.\s+\.|\d+\.\s+[A-Z][a-z]{2,}|[a-z]{2}[.?!][”\"](?:\s|$)", window[at:]):
         return ""  # sentence break after "v.": that "v." belonged to an earlier citation
@@ -703,6 +710,8 @@ def extract(text):
             "year": year,
             "court": court,
             "name": name,
+            **({"also": m[1]} if name and not short and (m := _ALSO_CALLED.search(flat[max(0, start - 200):start])) else {}),
+            **({"caption": m[1]} if not name and not short and (m := _SHIP.search(flat[max(0, start - 90):start])) else {}),
             "docket": docket,
             "short_name": _short_name(flat, start),
             "short": short,
