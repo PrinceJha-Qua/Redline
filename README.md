@@ -15,7 +15,7 @@
 ![store](https://img.shields.io/badge/store-one%20SQLite%20file-0f7c6b)
 ![cases](https://img.shields.io/badge/cases-6%2C707%2C717-c0392b)
 ![benchmark](https://img.shields.io/badge/planted%20fakes%20stopped-99.6%25%20of%201%2C155%2C000-2e7d32)
-![tests](https://img.shields.io/badge/tests-862-555)
+![tests](https://img.shields.io/badge/tests-864-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
 **[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales](docs/STORE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Proof records](docs/RECORD.md)** · **[Certificates](docs/CERTIFICATE.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)**
@@ -333,7 +333,7 @@ web/              index.html (landing) · app.html (checker) · rules.html (cour
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · false_alarms_modern.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
                   crosscheck_raw.py · mutations.py · brief_sweep.py · relate_repro/ · results/
-tests/            862 tests: verdicts, guards, status, agent tools, markup, privacy, store, API
+tests/            864 tests: verdicts, guards, status, agent tools, markup, privacy, store, API
 docs/             RECORD · WORD · TOA · STORE · SCALING_RELATE (history) · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST · COURT_RULES
 data/             redline-us.sqlite.xz (committed store) · modern/ (page maps since 2020) · reporters_all.json · pagemap_audit.json · overrulings.json · companions.json · court_rules/ (AI rules and the source texts)
 scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh · check_court_rules.py (have the orders changed?)

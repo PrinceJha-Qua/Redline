@@ -125,3 +125,18 @@ def test_a_childs_initials_in_underscores_are_initials():
 @pytest.mark.parametrize("text", ["Harrison v. Greyvan Lines, 331 U.S. 704 (1947)", "Smith v. United States, 327 U.S. 114 (1946)"])
 def test_cases_decided_under_another_caption(text):
     assert service.check_text(text)["citations"][0]["verdict"] != "FABRICATED"
+
+
+def test_a_page_redline_does_not_hold_is_no_slip(monkeypatch):
+    """"Perry v. Farmer, 47 Ariz. 185, 54 P.2d 999" is right in both places; a store without that page of P.2d knows nothing against it."""
+    cites = extract("Loving v. Virginia, 388 U.S. 1, 54 P.2d 999 (1967)")
+    assert len(cites) == 2 and cites[1]["beside"]
+    r = verify.verify(service.store(), cites[1])
+    assert r["verdict"] == "UNVERIFIABLE" and r.get("reason_code") != "mistyped" and "correction" not in r
+    assert "The case itself is real" in r["reason"] and "388 U.S. 1" in r["reason"]
+
+
+def test_a_page_that_courts_cite_is_not_corrected():
+    """Redline's data starts Hartford Fire at page 766. Courts cite 764, and they are right."""
+    r = checked("Hartford Fire Ins. Co. v. California, 509 U.S. 764 (1993)")
+    assert r["verdict"] == "UNVERIFIABLE" and "correction" not in r
