@@ -547,13 +547,13 @@ def _name_words():
     return json.loads(NAME_WORDS.read_text(encoding="utf-8"))["share"] if NAME_WORDS.exists() else {}
 
 
-def name_evidence(cited, name, title=""):
+def name_evidence(cited, name, title="", same=99.0):
     """How many bits the words a brief's name shares with the case's say for it: log2(1 / share of all cases with the word).
     "State" says 2, "Smith" 6, a word in no list 9. None when the two cannot be compared."""
     if not comparable(cited) or not comparable(name) or not _name_words():
         return None
-    if _letters(cited) == _letters(name):
-        return 99.0
+    if same and _letters(cited) == _letters(name):
+        return same
     ours, real = set(name_tokens(_spelled_out(cited))) - _ROLES, set(name_tokens(_spelled_out(name))) - _ROLES
     full = set(name_tokens(title or "")) - _ROLES
     if not ours:
@@ -689,6 +689,51 @@ def _doubt(store, cite, result):
     return None
 
 
+# The series people mix up: "417 F.2d 317" for "417 F.3d 317"
+_SERIES = (("F.2d", "F.3d", "F.4th"), ("F. Supp.", "F. Supp. 2d", "F. Supp. 3d"), ("S.W.", "S.W.2d", "S.W.3d"), ("So.", "So. 2d", "So. 3d"),
+           ("A.D.", "A.D.2d", "A.D.3d"), ("N.E.", "N.E.2d", "N.E.3d"), ("P.", "P.2d", "P.3d"), ("A.", "A.2d", "A.3d"), ("S.E.", "S.E.2d"),
+           ("N.W.", "N.W.2d"), ("N.Y.S.", "N.Y.S.2d", "N.Y.S.3d"), ("Cal. App. 2d", "Cal. App. 3d", "Cal. App. 4th", "Cal. App. 5th"),
+           ("Cal. 2d", "Cal. 3d", "Cal. 4th", "Cal. 5th"))
+SLIP = 14.0  # bits a name needs before one digit off is believed: some 150 places are looked at, so a chance fit costs 7 or 8 of them
+
+
+def _one_slip(number):
+    """The numbers one typing slip away: a wrong digit, two swapped, one missing or one too many."""
+    s = str(number)
+    out = {s[:i] + d + s[i + 1:] for i in range(len(s)) for d in "0123456789"}
+    out |= {s[:i] + s[i + 1] + s[i] + s[i + 2:] for i in range(len(s) - 1)} | {s[:i] + s[i + 1:] for i in range(len(s))}
+    out |= {s[:i] + d + s[i:] for i in range(len(s) + 1) for d in "0123456789"}
+    return sorted(int(x) for x in out if x and x[0] != "0" and int(x) != int(number))
+
+
+def _mistyped(store, cite):
+    """The real case the brief most likely means, when the citation is one slip away from it: "Celotex Corp. v. Catrett, 417 U.S. 317"
+    is at 477 U.S. 317. None when no case fits, or more than one does."""
+    name = cite["name"]
+    if cite.get("short") or not name or not (" v. " in f" {name} " or " v " in name or is_caption(name)) or not cite["page"]:
+        return None
+    from .agent import same_parties
+    vol, page, reporter = cite["volume"], cite["page"], cite["reporter"]
+    prefixes, common = reporter_prefixes(store), common_words(store)
+    places = [(reporter, v, page) for v in _one_slip(vol)] + [(reporter, vol, p) for p in _one_slip(page)]
+    places += [(r, vol, page) for family in _SERIES if reporter in family for r in family if r != reporter]
+    found = {}
+    for r, v, p in places:
+        if r not in prefixes:
+            continue
+        key = f"{prefixes[r]}:{v}"
+        for c in store.query(at_page_query(store, key), {"key": key, "page": p}):
+            if c["first_page"] != p or not any(_agree(x, _names(c), common) for x in _readings(cite)) or re.search(r"\sv\.?\s", name) and not same_parties(name, c["name"]):
+                continue
+            bits = max((name_evidence(x, c["name"], c.get("title"), same=None) or 0) for x in {name, *_readings(cite)})
+            if _letters(name) == _letters(c["name"]) and set(name_tokens(name)) - _ROLES - set(_name_words()):
+                bits += 5  # letter for letter, with a word too rare for the list: "Blockburger v. United States"
+            gap = abs(cite["year"] - c["year"]) if cite.get("year") and c.get("year") else None
+            if bits + (0 if gap is None else 5 if gap <= 1 else -6) >= SLIP:
+                found[c["id"]] = c
+    return next(iter(found.values())) if len(found) == 1 else None
+
+
 def _strip(name):
     return re.sub(r"\b(?:In re|Ex parte|(?:In )?the (?:Matter|Interest) of|The)\b", "", name or "", flags=re.I)
 
@@ -710,7 +755,20 @@ def verify(store, cite, as_of=None):
         result = _unverifiable(cite, doubt[0], reason_code=doubt[1])
     if result["verdict"] == "VERIFIED" or cite.get("phantom"):
         return result
-    return _from_directory(store, cite, result, as_of) or result
+    result = _from_directory(store, cite, result, as_of) or result
+    if result["verdict"] == "FABRICATED" or result["verdict"] == "UNVERIFIABLE" and result.get("reason_code") in _MAYBE_A_SLIP:
+        meant = _mistyped(store, cite)
+        if meant:
+            there = result.get("page_case")
+            result = _unverifiable(cite, f"This looks like a typing slip. {cite['text']} is {'in ' + _short(there) if there else 'not where Redline has this case'}, "
+                                         f"but {_short(meant)}, is one digit or series away. Correct the citation.", reason_code="mistyped")
+            result["correction"] = {k: meant[k] for k in ("id", "name", "cite", "court", "year")}
+            result["evidence"]["nodes"] = [_evidence_case(meant, "actual")]
+    return result
+
+
+# Answers that leave room for "the case is one slip away".
+_MAYBE_A_SLIP = (None, "page_mistyped", "page_not_mapped", "outside_coverage", "after_coverage")
 
 
 # Why the graph could not answer. The directory may add to these, but never takes back a reason to be careful.
