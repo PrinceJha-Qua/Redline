@@ -209,3 +209,6 @@ A missed mark is published as missed.
   `c2664f7`, so an invented name could pass there, and no run so far could show it. **Track 6** (`bench/million/styles.py`) plants 240 fakes of each of
   the seven kinds in each of the 11 reporters, seed `20270103`, and asks about each three times: in Bluebook, California and New York style. The same
   is done with 240 real citations and 240 with a wrong year. It measures `c2664f7`. No mark is set; the three styles are to be compared.
+- **2026-12-31, before any of them was checked:** a second draw of real filings, `BRIEFS_SEED=20270101`, by the same rule, leaving out the cases of the
+  first draw: 900 more case numbers that the archive holds, 261 with more than a complaint, 2,149 documents. The fixed rule picks the briefs. They are
+  checked with `c2664f7`, main on that day, which had been tried on the first draw but never on these.
