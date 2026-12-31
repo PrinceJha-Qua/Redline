@@ -22,7 +22,7 @@ from redline.verify import common_words, coverage
 
 # Opinions that courts withdrew and replaced, so that the bound volume prints another case at the page they were cited at
 WITHDRAWN = ["F3d:172 223 laborers local 17 health benefit fund philip morris", "F3d:186 102 gonzales national broadcasting",
-             "F3d:846 1034 syed", "F3d:211 338 harter iowa grain"]
+             "F3d:846 1034 syed", "F3d:211 338 harter iowa grain", "F3d:659 495 juarez aguilar", "F3d:790 125 espinoza dimon"]
 OUT = Path(__file__).resolve().parents[1] / "data" / "contested.txt.gz"
 
 

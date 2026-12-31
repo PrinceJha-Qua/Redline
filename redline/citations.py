@@ -88,6 +88,7 @@ def _fold(text):
 @lru_cache(maxsize=65536)
 def name_tokens(text):
     text = re.sub(r"(?<![A-Za-z])([A-Z])_+", r"\1.", text or "")  # "I_L_ v. State": the child's initials
+    text = re.sub(r"\bA\.? ?T\.? & T\b", "AT&T", text)
     text = re.sub(r"(?<=[A-Z])&(?=[A-Z]\b)", "", text)  # "PG&E" is "PGE", the initials of "Pacific Gas & Electric"
     text = re.sub(r"(?<=\b[A-Z]\.) ?& ?(?=[A-Z]\.)", " ", text)  # "A. T. & S. F. Ry." is "ATSF Ry."
     text = re.sub(r"\b(?!v\b)([A-Za-z])\.(?:(?=[A-Za-z]\b)|\s(?=(?!v\b)[A-Za-z](?:\.|$)))", r"\1", text)  # "J.J." and "J. J." -> "JJ."
@@ -123,7 +124,7 @@ def _same_word(c, a):
 
 
 def comparable(name):
-    return bool(name_tokens(name))
+    return bool(name_tokens(name)) or bool(re.search(r"\sv\.? \$ ?\d", name or ""))
 
 
 _TRAIL_YEAR = re.compile(r",\s*(?:1[7-9]\d\d|20\d\d)\.?\s*$")
@@ -271,19 +272,19 @@ def _in_initials(cited, actual):
     """"United States v. Boston & M. R. Co." for "United States v. Boston & Maine Railroad": the same words in the same order,
     some of them only as a letter. One word of four letters or more must stand in full in the party that is shortened, or the
     other party must be the same: "O' Reilly v. L. I. R. R. Co." for "O'Reilly v. Long Island Railroad"."""
-    drop = r"\b(?:and|the|of|co|company|corp|inc|rr|ry|rys|railroad|railway)\b|\br\.? ?r\b|\br\b\.?(?=\s*(?:co\b|$))"
-    sides = [[re.findall(r"[a-z]+", re.sub(drop, " ", _fold(re.sub(r"(?<=\b[A-Z])[’'] ?(?=[A-Z])|\sex rel\..*", "", p)))) for p in re.split(r"\s+v\.?\s+", n)]
+    drop = r"\b(?:and|the|of|co|company|corp|inc|rr|rwy|ry|rys|railroad|railway)\b|\br\.? ?r\b|\br\b\.?(?=\s*(?:co\b|$))"
+    sides = [[re.findall(r"[a-z]+", re.sub(drop, " ", re.sub(r"(?<=\b[A-Z])[’'] ?(?=[A-Z])|\sex rel\..*", "", p).lower())) for p in re.split(r"\s+v\.?\s+", n)]
              for n in (re.sub(r"\bU\. ?S\.?(?=\s|$)", "United States", cited), actual.split("\t")[0])]
     if len(sides[0]) != 2 or len(sides[1]) != 2:
         return False
     short = False
-    if sides[0][0] == ["people"] and "".join(sides[1][0]) in _PEOPLE:
+    if sides[0][0] == ["people"] and _fold("".join(sides[1][0])) in _PEOPLE:
         sides[0][0] = sides[1][0]  # "People v. Illinois C. Ry. Co." for "Illinois v. Illinois Central Railroad"
     known = [a == b and len("".join(a)) >= 6 and a not in (["united", "states"], ["state"], ["people"], ["commonwealth"]) for a, b in zip(*sides)]  # "Smith" is too common to say which railroad
     for i, (ours, real) in enumerate(zip(*sides)):
         if ours == real:
             continue
-        if len(ours) != len(real) or not all(a == b or len(a) == 1 and b[0] == a for a, b in zip(ours, real)) or max(map(len, ours), default=0) < 4 and not (known[1 - i] and len(ours) > 1):
+        if len(ours) != len(real) or not all(a == b or len(a) == 1 and b[0] == a for a, b in zip(ours, real)) or max(map(len, ours), default=0) < 4 and not (known[1 - i] and len(ours) > 1 or len(ours) >= 3):
             return False
         short = True
     return short
@@ -299,6 +300,8 @@ def _agree_as(cited, actual, common):
     """
     cited_clean = _spelled_out(_strip_leading_junk(_strip_court_tail(cited)))
     cited_t, actual_t = name_tokens(cited_clean), name_tokens(actual)
+    if not cited_t and "$" in cited:  # "United States v. $9,999.00" is a suit against a sum of money, and not any case
+        return bool(re.search(r"\$|\bdollars?\b|\bcurrency\b|\bmoney\b", actual, re.I))
     if not cited_t or not actual_t:
         return True  # nothing to compare
     if "$" not in cited and _letters(cited) == _letters(actual.split("\t")[0]):
@@ -577,7 +580,7 @@ _BLANK = re.compile(rf"(?:\s|[{INVISIBLE}]|{_TAG})+", re.I)
 _FULL_WIDTH = {c: chr(c - 0xFEE0) for c in range(0xFF01, 0xFF5F)}
 # Reporters typed in ways eyecite does not know: "410 U.S 113", "410 U.S.113", "925 f.3d 1339", "925 F.3rd 1339".
 _MISTYPED = [(re.compile(pattern), right) for pattern, right in (
-    (r"(?<=\d )(?:U\. ?S\.?|u\. ?s\.?) ?(?=(?:at )?\d)(?!\d{1,2} (?:Pet|How|Wall|Cranch|Wheat|Dall|Black)\. \d)", "U.S. "),
+    (r"(?<=\d )(?:U\. ?S\.?|u\. ?s\.?) ?(?=(?:at )?\d)(?!\d{1,2} (?:Pet|How|Wall|Cranch|Wheat|Dall|Black)\.?,? \d)", "U.S. "),
     (r"(?<=\d )U\. ?S\. ?, ?(?=\d+ S\. ?Ct)", "U.S. ___, "),  # the page left blank: "593 U.S. , 141 S. Ct. 2104"
     (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?(?:2d|2nd)\.?,? ?(?=(?:at )?\d)", "F.2d "),
     (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?(?:3d|3rd)\.?,? ?(?=(?:at )?\d)", "F.3d "),
@@ -588,7 +591,7 @@ _MISTYPED = [(re.compile(pattern), right) for pattern, right in (
     (r"(?<=\(\d )Cr\.?(?=\) ?\d)", "Cranch"),  # "7 U.S. (3 Cr.) 267"
     # "493 S.W.2d 1. c. 35" and "287 U.S. 1. c. 446" are "l. c." (at the place cited), with an l read as a 1: never page 1
     (r"(?:(?<=\d S\.W\.[23]d)|(?<=\d S\. W\.[23]d)|(?<=\d U\.S\.)|(?<=\d U\. S\.)),? [1lI]\.? ?c\.(?= ?\d)", " at"),
-    (r"(?<=\d )U\. ?S\.,? \d{1,2} (?:Pet|How|Wall|Cranch|Wheat|Dall|Black)\. (?=\d)", "U.S. "),  # "32 U.S. 7 Pet. 404"
+    (r"(?<=\d )U\. ?S\.,? \d{1,2} (?:Pet|How|Wall|Cranch|Wheat|Dall|Black)\.?,? (?=\d)", "U.S. "),  # "32 U.S. 7 Pet. 404", "78 U. S., 11 Wall., 88"
     (r"(?<=\d U\.S\.)(?=, \d+ (?:S\. ?Ct|Sup\. ?Ct|L\. ?Ed))", " ___"),
     (r"(?<=\d )U\. S\.(?=, \d+ (?:S\. ?Ct|Sup\. ?Ct|L\. ?Ed))", "U.S. ___"))]  # "539 U.S., 123 S.Ct. 2472": the page was not known yet
 

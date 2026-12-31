@@ -265,6 +265,7 @@ def _readings(cite):
     # a line number inside the name: "Castillo v. 24 Marshall", "20 City of Pomona v. SQM", "24Dunn v. U. S."
     out += [y for x in out if (y := re.sub(r"^\d{1,3}(?=[A-Z][a-z])|(?:(?<=^)|(?<=\s))\d{1,2}\s(?=[A-Zv])|(?<=[a-z])\s\d{1,2}(?=\sv\.)", "", x)) != x]
     out += [m[1] for x in out if (m := re.match(r"[A-Z]{3,}\. ([A-Z][a-z].* v\. .+)", x))]  # "...the scope of the COA. Williams v. United States"
+    out += [m[1] for x in out if (m := re.match(r"[A-Z][a-z]{4,}([A-Z][a-z]{2,} v\. .+)", x))]  # "CharlesPaul v. United States"
     # "InReid v. State", "SeeBowe v. State": the space was lost
     return out + [m[1] for x in out if (m := re.match(r"(?:In|See|Cf)([A-Z][a-z]+ v\. .+)", x))]
 
@@ -523,6 +524,8 @@ def _thin(cite, result):
     whole, words = _letters(_strip(cited)), [_letters(w) for w in re.split(r"[\s\-–/]+", _strip(case["name"]))]
     if whole and whole in _letters(_strip(case["name"])) and any("".join(words[i:j]) == whole for i in range(len(words)) for j in range(i + 1, len(words) + 1)):
         return False  # word for word, and so not the "Stein" of "Steinbrenner"
+    if " v. " in cited and not comparable(cited) and comparable(case["name"]) and _letters(cited) != _letters(case["name"]):
+        return True  # "J. v. K." is no word of Moses H. Cone Hospital v. Mercury Construction
     if cited.startswith("v. ") or " v. " in cited and not is_caption(cited) and re.search(r"\sv\.?\s", case["name"]) and both_parties(cited, (case["name"],)):
         return False
     if re.match(r"In re [A-Z][\w'’]+ [A-Z]\b\.?$", cited) and re.search(r"\b(?:Services|Servs|Agency|Welfare|Children)\b.* v\. .+ [A-Z]\.$", case["name"]):
@@ -557,7 +560,10 @@ def _contested():
 # "Co. v. Board of Ed.", cut from "Norton Realty &c. Co. v. Board of Ed.", or a sentence about another case
 _HALF_A_NAME = re.compile(r"^(?:Co|Inc|Corp|Ltd|LLC|L\.L\.C|Am|Assn|Ass[’']n|Ctr)\b[.,]* |\bSupreme Court (?:relied|held|said|found)\b|\bsupra\b|\bId\.?$|\d, (?:is|was|are|the)\b|[“”]|\b(?:In this case|held that)\b"
                           # another citation, a page number or a footnote number inside the name: "Wever v. Lincoln Cty., 388 F.3d 601, 606 Crandell"
-                          r"|, ?\d+ [A-Z][\w.]*\.|, \d+(?: \w+)?$|\bNo\. ?\d|^\d{4} \d|^[^v]*[.,] \d{1,2} [A-Z][a-z]+ (?:.* )?v\. |, \d+ [A-Z][\w. ]{0,9} \d+, (?:aff|rev|lv|mod)|^(?:had|has|have|is|was|were) [a-z]+ [a-z]+ ")
+                          r"|, ?\d+ [A-Z][\w.]*\.|, \d+(?: \w+)?$|\bNo\. ?\d|^\d{4} \d|^[^v]*[.,] \d{1,2} [A-Z][a-z]+ (?:.* )?v\. |, \d+ [A-Z][\w. ]{0,9} \d+, (?:aff|rev|lv|mod)|^(?:had|has|have|is|was|were) [a-z]+ [a-z]+ "
+                          # the end of a sentence about another case, or a role without its name: "Texas Dep't v. Burdine. See 411 U.S. 792"
+                          r"|\. See$|\sv\. .*\s(?:had|has|have|was|were|is|are|cited|held|stated|said|observed) [a-z]+\b|\sv\. .*[.,] (?:The Court of|(?:Chief )?Justice [A-Z])"
+                          r"|^(?:Petitioners?|Respondents?|Appell(?:ants?|ees?)|Plaintiffs?|Defendants?) v\. |^Anonymous v\.? Anonymous$")
 
 
 def name_lists_digest():
@@ -581,6 +587,13 @@ def _near(a, b):
     return alike >= 0.6 and (a[0] == b[0] or a[-1] == b[-1]) or strokes >= 0.8 and alike >= 0.5
 
 
+_COMMONWEALTHS = frozenset(map(_letters, ("Kentucky", "Massachusetts", "Pennsylvania", "Virginia")))
+
+
+def _plain(name, i):
+    return re.sub(r"[^a-z]", "", re.split(r"\s+v\.?\s+", _strip_court_tail(name))[i].lower())
+
+
 def _garbled(cited, name):
     """One party is the same and the other reads like a scan or a slip of it: "United States v. Hides" for "United States v. Hicks",
     "Kurds v. State" for "Kunis v. State"."""
@@ -595,6 +608,10 @@ def _garbled(cited, name):
         return True  # "Hass v. Hinkle" for "Haas v. Henkel"
     if any((ours[i] == real[i] or nation[i] and nation[2 + i]) and max(len(ours[1 - i]), len(real[1 - i])) <= 3 for i in (0, 1)):  # "D. R. v. State" for "D. P. v. State"
         return True
+    if any((ours[i] == real[i] or nation[i] and nation[2 + i] or ours[i].startswith("state") and real[i].startswith("state") or ours[i] == "commonwealth" and real[i] in _COMMONWEALTHS)
+           and (_near(a := ours[1 - i], b := real[1 - i]) or len(a) == 3 and len(b) <= 4 and a[:2] == b[:2]
+                or len(a) >= 3 and sorted(_plain(cited, 1 - i)) == sorted(_plain(name, 1 - i))) for i in (0, 1)):
+        return True  # "Burning v. Commonwealth" for "Bunning v. Kentucky", "State v. Rug" for "State v. Ruff", "United States v. De Ri" for "v. Di Re"
     whole = [re.split(r"\s+v\.?\s+", re.sub(r"\s+ex rel\..*", "", _strip_court_tail(n))) for n in (cited, name)]
     for i in (0, 1):
         a, b, (said, held) = ours[1 - i], real[1 - i], (w[i] for w in whole)
@@ -676,6 +693,12 @@ def _doubt(store, cite, result):
     if re.search(r"\bv\.? (?:One|Certain|Two|Three|A) (?:Parcel|Tract|Lot|Piece)|\bReal Property\b", case["name"]) and re.search(r"^(?:United States|U\. ?S\.) v\.? (?:No\. )?\d+ [A-Z]", cite["name"] or ""):
         return (f"{cite['text']} is {_short(case)}, a suit against land. The brief names the land by an address (\"{cite['name']}\"), and it may be the "
                 "same land. Check this citation by hand.", "name_differs")
+    if "$" in cite["name"] and "dollar" in _names(case).lower():
+        return (f"{cite['text']} is {_short(case)}. The brief gives the sum in figures (\"{cite['name']}\") and the record in words. Check that "
+                "this is the case you mean.", "name_differs")
+    if case["first_page"] == cite["page"] and " v" in cite["name"] and re.search(r"^In re .*\b(?:Litig|Litigation|MDL)\b", case["name"]) and case["court"] != "J.P.M.L.":
+        return (f"{cite['text']} is {_short(case)}, many lawsuits under one title. The brief calls it \"{cite['name']}\", which may be one of them. "
+                "Check this citation by hand.", "name_differs")
     sums = [set(re.findall(r"\d{2,}", x)) for x in (cite["name"], case["name"])]
     key = case["id"].rsplit(":", 1)[0]
     here = [c for c in store.query(_AT_PAGE, {"key": key, "page": cite["page"]}) if c["first_page"] == cite["page"]] if store else []

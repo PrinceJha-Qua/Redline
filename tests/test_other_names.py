@@ -85,6 +85,7 @@ def test_real_cases_the_benchmark_saw_accused(text, want):
     ("United States v. Great N. Ry", "United States v. Great Northern Railway Co.", True),
     ("O' Reilly v. L. I. R. R. Co", "O'Reilly v. Long Island Railroad", True),
     ("People v. Illinois C. Ry. Co", "Illinois v. Illinois Central Railroad", True),
+    ("United States v. D. & R. G. Rwy. Co", "United States v. Denver & Rio Grande Railway Co.", True),
     ("People v. Smithson", "Illinois v. Smith", False),
 ])
 def test_a_party_shortened_to_letters(cited, real, same):
