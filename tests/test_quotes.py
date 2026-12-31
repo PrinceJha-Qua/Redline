@@ -466,3 +466,13 @@ def test_words_may_be_from_the_opinion_on_appeal():
     assert q["verdict"] == "NOT_FOUND"
     q = one(f"The court held that “{THREADBARE}” {TWOMBLY}, 555 (2007), aff'd, {IQBAL}, 678 (2009).")
     assert q["verdict"] == "MATCHES" and q["case"]["id"] == "US:556:662"
+
+
+def test_id_may_go_back_to_the_report_cited_before_the_case():
+    words = "“absent a showing that the invented harm is likely to come about”"
+    report = "The committee said so. H.R. Rep. No. 102-242 at 135 (1991). “Police misconduct is a problem.” Id. at 680. "
+    q = check(report + f"It reasoned that after {IQBAL} (2009), plaintiffs could not sue {words} Id. at 679.")[-1]
+    assert (q["verdict"], q["reason_code"]) == ("NOT_CHECKED", "unclear_source")
+    for before, sure in ((report, False), ("", True)):
+        text = before + f"After {IQBAL} (2009), plaintiffs could not sue. {words} Id. at 679."
+        assert quotes._events(text, service.check_text(text)["citations"])[-1]["sure"] is sure

@@ -156,6 +156,10 @@ def _events(text, citations):
                 and not _OTHER_SOURCE.search(text[last["end"]:e["start"]]) and _within(e["pins"], citations[last["cite"]]):
             e["cite"] = last["cite"]
             e["sure"] = last is prior and last["sure"] and bool(e["pins"]) and "\n\n" not in text[last["end"]:e["start"]]
+            # "Id. at 136 ... Id. at 138 ... after Lyons, 461 U.S. 95 (1983), ... Id. at 137": the report quoted all along, not Lyons
+            if e["pins"] and any(o["id"] and o["cite"] is None and o["start"] < last["start"] and last["start"] - o["start"] < 3000
+                                 and any(abs(x - y) <= 5 for x, _ in o["pins"] for y, _ in e["pins"]) for o in out):
+                e["sure"] = False
         if not e["nested"]:
             last = e
         prior = e

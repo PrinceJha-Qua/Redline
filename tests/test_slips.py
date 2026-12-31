@@ -140,3 +140,9 @@ def test_a_page_that_courts_cite_is_not_corrected():
     """Redline's data starts Hartford Fire at page 766. Courts cite 764, and they are right."""
     r = checked("Hartford Fire Ins. Co. v. California, 509 U.S. 764 (1993)")
     assert r["verdict"] == "UNVERIFIABLE" and "correction" not in r
+
+
+def test_a_short_form_follows_the_slip_of_the_full_citation():
+    full, short, other = service.check_text("Celotex Corp. v. Catrett, 417 U.S. 317 (1986). See Celotex, 417 U.S. at 323. But see Halloway, 417 U.S. at 324.")["citations"]
+    assert [x["reason_code"] for x in (full, short)] == ["mistyped"] * 2 and short["correction"]["cite"] == "477 U.S. 317"
+    assert other.get("reason_code") != "mistyped"
