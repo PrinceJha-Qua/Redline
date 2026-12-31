@@ -73,7 +73,7 @@ def sample(size):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--opinions", type=int, default=6000)
-    ap.add_argument("--store", default=str(ROOT / "data" / "packs" / "redline-us-all-hybrid"))
+    ap.add_argument("--store", default=str(ROOT / "data" / "redline-us-all.sqlite"))
     ap.add_argument("--directory", help='another directory folder, or "none"')
     ap.add_argument("--cites", default="/tmp/coverage_cites.json.gz", help="where the sampled citations are kept between runs")
     ap.add_argument("--out", type=Path, default=OUT)

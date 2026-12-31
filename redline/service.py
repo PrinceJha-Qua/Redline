@@ -6,9 +6,9 @@ from . import agent, certificate, record
 from .opinions import Shelf
 from .quotes import check_quotes
 from .status import listed, status_of, treatments
-from .store import open_store, research_store_path
+from .store import Store, research_store_path
 from .directory import directory
-from .verify import check, coverage, listed_volumes, page_map, store_shape, volume_shape
+from .verify import check, coverage, page_map
 
 _store = None
 _research_store = None
@@ -18,7 +18,7 @@ MAX_TEXT = 200_000
 def store():
     global _store
     if _store is None:
-        _store = open_store()
+        _store = Store()
     return _store
 
 
@@ -38,7 +38,7 @@ def research_store():
         if rp == vp:
             _research_store = store()
         else:
-            _research_store = open_store(rp)
+            _research_store = Store(rp)
     return _research_store
 
 
@@ -139,114 +139,63 @@ def what_if(case_id, text=None):
     return agent.what_if(research_store(), case_id, text)
 
 
-_CASE_HYBRID = """
-MATCH (v:Volume {key: $vkey})
-UNWIND range(0, size(v.ids) - 1) AS i
-WITH v, i WHERE v.ids[i] = $id
-OPTIONAL MATCH (k:Court {id: v.courts[i]})
-RETURN v.ids[i] AS id, v.names[i] AS name, v.titles[i] AS title,
-       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite,
-       v.courts[i] AS court, v.years[i] AS year, v.dates[i] AS date,
-       v.starts[i] AS first_page, v.ends[i] AS last_page,
-       k.name AS court_name
-"""
-
-_HYBRID_SEARCH = """
-CALL db.index.fulltext.queryNodes('volume_names', $q) YIELD node AS v, score
-WITH v, score ORDER BY score DESC, v.key LIMIT 300
-UNWIND range(0, size(v.names) - 1) AS i
-WITH v, i, score
-WHERE ($all AND ALL(w IN $words WHERE toLower(v.names[i]) CONTAINS w))
-   OR (NOT $all AND ANY(w IN $words WHERE toLower(v.names[i]) CONTAINS w))
-OPTIONAL MATCH (c:Case {id: v.ids[i]})
-RETURN v.ids[i] AS id, v.names[i] AS name,
-       toString(v.vol) + ' ' + v.reporter + ' ' + toString(v.starts[i]) AS cite,
-       v.courts[i] AS court, v.years[i] AS year,
-       c.status AS status, coalesce(c.cited_by, 0) AS cited_by, score
-ORDER BY cited_by DESC, score DESC LIMIT $limit
-"""
-
-
-# The most-cited match first: "Chevron" means Chevron.
-_CASE_SEARCH = """
-CALL db.index.fulltext.queryNodes('case_name', $q) YIELD node, score
-RETURN node.id AS id, node.name AS name, node.cite AS cite, node.court AS court, node.year AS year,
-       node.status AS status, node.cited_by AS cited_by, score
-ORDER BY node.cited_by DESC, score DESC LIMIT $limit
-"""
-
-
-_CASE_NODE = """
-MATCH (c:Case {id: $id}) OPTIONAL MATCH (k:Court {id: c.court})
-RETURN c AS case, k.name AS court_name
+_CASE = """
+SELECT c.id, c.name, c.title, c.cite, c.court, c.year, c.date, c.first_page, c.last_page, c.stub, c.cluster, c.attested, c.status,
+       coalesce(t.times, 0) AS cited_by, k.name AS court_name
+FROM every_case c LEFT JOIN cited t ON t.n = c.n LEFT JOIN courts k ON k.id = c.court
+WHERE c.n = coalesce((SELECT n FROM cases WHERE volume = :key AND id = :id), (SELECT n FROM walked WHERE id = :id))
 """
 _OVERRULES = """
-MATCH (c:Case {id: $id})-[r:OVERRULES]->(o:Case)
-RETURN o.id AS id, o.name AS name, o.cite AS cite, o.year AS year, r.partial AS partial
+SELECT o.id, o.name, o.cite, o.year, r.partial
+FROM overrules r JOIN every_case o ON o.n = r.old WHERE r.new = (SELECT n FROM walked WHERE id = :id) ORDER BY r.n
+"""
+_CITES = """
+SELECT t.id, t.name, t.cite, t.year, t.status, r.weight, r.parenthetical
+FROM cites r JOIN every_case t ON t.n = r.cited
+WHERE r.citing = (SELECT n FROM walked WHERE id = :id) ORDER BY r.weight DESC, r.n LIMIT 25
+"""
+_CITED_BY = """
+SELECT f.id, f.name, f.cite, f.year, f.court, r.weight, r.parenthetical
+FROM cites r JOIN every_case f ON f.n = r.citing
+WHERE r.cited = (SELECT n FROM walked WHERE id = :id) ORDER BY r.weight DESC, f.year DESC, r.n LIMIT 25
+"""
+# The most-cited match first: "Chevron" means Chevron.
+_SEARCH = """
+WITH found AS (SELECT names.rowid AS n, coalesce(t.times, 0) AS cited_by FROM names LEFT JOIN cited t ON t.n = names.rowid
+               WHERE names MATCH :q ORDER BY cited_by DESC, names.rowid LIMIT :limit)
+SELECT c.id, c.name, c.cite, c.court, c.year, c.status, f.cited_by
+FROM found f JOIN every_case c ON c.n = f.n ORDER BY f.cited_by DESC, f.n
 """
 
 
 def get_case(case_id):
-    s = store()
-    rs = research_store()
-    # The court is matched by its id (the case's court property), so a store without DECIDED_BY edges
-    # gives the same answer.
-    rows = s.query(_CASE_NODE, {"id": case_id})
-    if rows:
-        case = rows[0]["case"]
-        case["court_name"] = rows[0]["court_name"]
-    elif volume_shape(s, ":".join(case_id.split(":")[:2])) == "hybrid":
-        parts = case_id.split(":")
-        if len(parts) < 2:
-            return None
-        hrows = s.query(_CASE_HYBRID, {"vkey": f"{parts[0]}:{parts[1]}", "id": case_id})
-        if not hrows:
-            return None
-        row = hrows[0]
-        case = {k: row[k] for k in ("id", "name", "cite", "court", "year", "date", "first_page", "last_page", "court_name")}
-        if row.get("title"):
-            case["title"] = row["title"]
-    else:
+    s, rs, on = store(), research_store(), {"id": case_id}
+    rows = s.query(_CASE, {"key": ":".join(case_id.split(":")[:2]), **on})
+    if not rows:
         return None
+    case = {k: v for k, v in rows[0].items() if v is not None or k in ("court_name", "title")}
     st = status_of(s, case)
-    # cites and cited_by use the research store (full CITES edges)
-    cites = listed(rs.query("MATCH (c:Case {id: $id})-[r:CITES]->(t:Case) RETURN t.id AS id, t.name AS name, t.cite AS cite, "
-                     "t.year AS year, t.status AS status, r.weight AS weight, r.parenthetical AS parenthetical "
-                     "ORDER BY r.weight DESC LIMIT 25", {"id": case_id}))
-    cited_by = rs.query("MATCH (c:Case {id: $id})<-[r:CITES]-(f:Case) RETURN f.id AS id, f.name AS name, f.cite AS cite, "
-                        "f.year AS year, f.court AS court, r.weight AS weight, r.parenthetical AS parenthetical "
-                        "ORDER BY r.weight DESC, f.year DESC LIMIT 25", {"id": case_id})
-    overrules = s.query(_OVERRULES, {"id": case_id})
     return {"case": case, "status": st["status"], "reason": st["reason"], "overruled_by": st["overruled_by"],
-            "overrules": overrules, "stands_on": st["stands_on"], "mentions": st.get("mentions", []), "cites": cites, "cited_by": cited_by}
+            "overrules": s.query(_OVERRULES, on), "stands_on": st["stands_on"], "mentions": st.get("mentions", []),
+            "cites": listed(rs.query(_CITES, on)), "cited_by": rs.query(_CITED_BY, on)}
 
 
 def search(q, limit=10):
+    """Cases by name, most cited first: with every word, else with words that start so ("Telecomm"), else with any of the words."""
     raw_words = re.findall(r"[A-Za-z0-9]+", q or "")
-    if not raw_words:
-        return []
     words = [w for w in raw_words if w.lower() not in {"v", "vs"}] or raw_words
     limit = max(1, min(int(limit), 50))
-    s = store()
-    lowered = [w.lower() for w in words]
-
-    def find(joiner, every):
-        rows = []
-        if store_shape(s) != "hybrid":
-            rows = s.query(_CASE_SEARCH, {"q": joiner.join(words), "limit": limit})
-        if store_shape(s) == "hybrid" or listed_volumes(s):
-            have = {r["id"] for r in rows}
-            rows += [r for r in s.query(_HYBRID_SEARCH, {"q": joiner.join(words), "words": lowered, "all": every, "limit": limit})
-                     if r["id"] not in have]
-            rows.sort(key=lambda r: -(r["cited_by"] or 0))  # stable: each query's own order breaks ties
-        return listed(rows[:limit])
-    return find(" AND ", True) or find(" OR ", False)
+    for joiner, end in ((" AND ", ""), (" AND ", "*"), (" OR ", "")) if words else ():
+        rows = store().query(_SEARCH, {"q": joiner.join(f'"{w}"{end}' for w in words), "limit": limit})
+        if rows:
+            return listed(rows)
+    return []
 
 
 def get_coverage():
     s = store()
-    meta = s.query("MATCH (m:Meta) RETURN m AS meta")[0]["meta"]
-    return {"engine": "SQLite, built from the Relate graph" if s.path.suffix == ".sqlite" else "Relate", "store": str(s.path), "hosted": os.getenv("REDLINE_HOSTED") == "1", "pack": meta["pack"], "built": meta["built"],
+    meta = s.meta
+    return {"engine": "SQLite", "store": str(s.path), "hosted": os.getenv("REDLINE_HOSTED") == "1", "pack": meta["pack"], "built": meta["built"],
             "cases": meta["cases"], "citations": meta["citations"], "overrulings": meta["overrulings"],
             "treated": len(treatments()),   # cases that later opinions call overruled, abrogated or disapproved
             "volumes": meta.get("volumes"),

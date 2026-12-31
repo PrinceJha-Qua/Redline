@@ -147,13 +147,13 @@ def cmd_what_if(args):
 
 
 def cmd_query(args):
-    from .store import open_store, research_store_path, store_path
-    from relate import exceptions
-    # your own Cypher needs a graph, and a lookup file is not one
-    path = research_store_path() if store_path().suffix == ".sqlite" else store_path()
+    import sqlite3
+
+    from .store import Store
+    store = Store()
     try:
-        rows = open_store(path).query(args.cypher)
-    except exceptions.Error as e:
+        rows = store.query(args.sql)
+    except sqlite3.Error as e:
         raise ValueError(str(e)) from None
     print(json.dumps(rows[:args.limit], indent=2, ensure_ascii=False, default=str))
     if len(rows) > args.limit:
@@ -418,8 +418,8 @@ def main(argv=None):
     w.add_argument("case_id")
     w.add_argument("--brief", help="a brief to re-check under the hypothetical overruling")
     w.set_defaults(fn=cmd_what_if)
-    q = sub.add_parser("query", help="run read-only Cypher against the store and print JSON")
-    q.add_argument("cypher")
+    q = sub.add_parser("query", help="run read-only SQL against the store and print JSON (ingest/store_file.py lists the tables)")
+    q.add_argument("sql")
     q.add_argument("--limit", type=int, default=25)
     q.set_defaults(fn=cmd_query)
     s = sub.add_parser("serve", help="web app, API and MCP over HTTP")

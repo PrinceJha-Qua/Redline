@@ -3,7 +3,7 @@
 1. No network connection while checking.
 2. No brief text in logs.
 3. Uploads never touch the disk.
-4. The graph is opened read-only (also tests/test_store.py::test_store_is_read_only).
+4. The store is opened read-only (also tests/test_store.py::test_store_is_read_only).
 5. The pages can only talk to this server (Content-Security-Policy).
 """
 import builtins
@@ -104,11 +104,11 @@ def test_uploads_never_touch_the_disk(client, monkeypatch, tmp_path):
     assert writes == []
 
 
-def test_graph_is_opened_read_only(client):
+def test_the_store_is_opened_read_only(client):
     from redline import service
     s = service.store()
     with pytest.raises(Exception, match="(?i)read.?only"):
-        s.query("CREATE (:Probe {x: 1})")
+        s.query("CREATE TABLE probe (x)")
 
 
 @pytest.mark.parametrize("path", ["/", "/app", "/replay", "/benchmark", "/rerun", "/certificate", "/toa", "/extension", "/api/coverage"])

@@ -1,19 +1,19 @@
 """Volumes added from CourtListener: how citations are read, how maps are built, and what they may prove."""
 import gzip
 import json
+import shutil
 
 import pytest
 
-from ingest.lookup import build
 from ingest import extend_store
 from ingest.attest import about_fakes, citations
 from ingest.courtlistener import star_pages, to_text
 from ingest.modern_maps import consensus
 from redline import service
-from redline.store import Store, open_store
+from redline.store import Store
 from redline.verify import check, coverage, listed_volumes, page_map
 
-from .test_hybrid import graph  # noqa: F401
+from .test_small_store import small_store  # noqa: F401
 
 
 # ---- reading what courts cite -------------------------------------------------------------------------
@@ -75,13 +75,12 @@ VOLUME = {"vol": 12, "cited_starts": [340], "conflicts": 0,
 
 
 @pytest.fixture(scope="module")
-def modern_graph(graph, tmp_path_factory):  # noqa: F811
-    """The small hybrid store of test_hybrid.py, extended with one F.4th volume and one it already has."""
-    import shutil
+def modern_store(small_store, tmp_path_factory):  # noqa: F811
+    """The store of test_small_store.py, extended with one F.4th volume and one it already has."""
     base = tmp_path_factory.mktemp("modern")
-    maps, path = base / "maps", base / graph.path.name
+    maps, path = base / "maps", base / "store.sqlite"
     maps.mkdir()
-    shutil.copytree(graph.path, path) if graph.path.is_dir() else shutil.copy(graph.path, path)
+    shutil.copy(small_store.path, path)
 
     def write(prefix, abbr, volumes, relies):
         body = {"release": "2026-09-30", "prefix": prefix, "abbr": abbr, "name": abbr, "courts": {"2d Cir.": "Second Circuit"},
@@ -99,16 +98,6 @@ def modern_graph(graph, tmp_path_factory):  # noqa: F811
     s = Store(path)
     yield s
     s.close()
-
-
-@pytest.fixture(scope="module", params=["graph", "lookup"])
-def modern_store(request, modern_graph, tmp_path_factory):
-    """Every test below runs on the extended graph and on the SQLite file made from it."""
-    if request.param == "graph":
-        return modern_graph
-    out = tmp_path_factory.mktemp("modern-lookup") / "store.sqlite"
-    build(modern_graph.path, out)
-    return open_store(out)
 
 
 def one(store, text):
@@ -186,9 +175,9 @@ def test_page_map_shows_the_neighbours(modern_store):
     assert [c["id"] for c in m["on"]] == ["F4th:12:100"] and m["after"]["id"] == "F4th:12:200" and m["before"] is None
 
 
-def test_an_extended_store_is_not_extended_twice(modern_graph, tmp_path):
+def test_an_extended_store_is_not_extended_twice(modern_store, tmp_path):
     with pytest.raises(SystemExit):
-        extend_store.extend(modern_graph.path, tmp_path)
+        extend_store.extend(modern_store.path, tmp_path)
 
 
 def test_every_modern_reporter_that_proves_has_a_clean_run():
@@ -319,9 +308,9 @@ def test_a_page_circuit_and_year_that_all_fit_are_not_called_fake(modern_store):
     assert one(modern_store, "Brannigan v. Osterhaus, 12 F.4th 100 (9th Cir. 2021).")["problem"] == "wrong_name"
 
 
-def test_extending_turns_on_a_reporter_that_passed_after_the_store_was_built(modern_graph):
-    (r,) = modern_graph.query("MATCH (r:Reporter {abbr: 'F. Supp.'}) RETURN r.proves AS proves")
-    (v,) = modern_graph.query("MATCH (v:Volume {key: 'FSupp:300'}) RETURN v.proves AS proves, v.complete AS complete")
+def test_extending_turns_on_a_reporter_that_passed_after_the_store_was_built(modern_store):
+    (r,) = modern_store.query("SELECT proves FROM reporters WHERE abbr = 'F. Supp.'")
+    (v,) = modern_store.query("SELECT proves, complete FROM volumes WHERE key = 'FSupp:300'")
     assert r["proves"] and v == {"proves": True, "complete": False}  # this volume has no clean page audit
 
 

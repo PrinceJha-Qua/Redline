@@ -21,7 +21,7 @@ with a year warning, not a fake:
 A fake is used only if no case in the cited volume whose pages cover the cited page shares a
 distinctive party word with the cited name: what a lawyer would accept as "that case, that page".
 
-    python bench/synthetic.py data/packs/redline-us-all-hybrid [--per 10000] [--seed 7] [--workers 2]
+    python bench/synthetic.py data/redline-us-all.sqlite [--per 10000] [--seed 7] [--workers 2]
         -> bench/results/synthetic.json, bench/results/synthetic_sample.jsonl (first 50 of each kind)
 """
 import argparse
@@ -169,8 +169,7 @@ def _open(path):
 
 def run_reporter(slug, prefix, eyecite_name, per, seed):
     from redline.verify import check
-    rep = _store.query("MATCH (r:Reporter {prefix: $p}) RETURN r.abbr AS abbr, r.first_year AS first_year, "
-                       "r.last_year AS last_year", {"p": prefix})[0]
+    rep = _store.query("SELECT abbr, first_year, last_year FROM reporters WHERE prefix = :p", {"p": prefix})[0]
     rep_abbr = rep["abbr"]
     t0 = time.time()
     items, pool = build(slug, eyecite_name, rep["first_year"], rep["last_year"], per, random.Random(f"{seed} {slug}"))

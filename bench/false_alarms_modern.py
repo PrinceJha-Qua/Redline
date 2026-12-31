@@ -290,7 +290,7 @@ def main(path, target, workers, out, half):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--store", default=str(ROOT / "data" / "redline-us"))
+    ap.add_argument("--store", default=str(ROOT / "data" / "redline-us.sqlite"))
     ap.add_argument("--citations", type=int, default=3000)
     ap.add_argument("--workers", type=int, default=max(1, mp.cpu_count() - 1))
     ap.add_argument("--out", default=str(OUT))

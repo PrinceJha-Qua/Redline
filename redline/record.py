@@ -27,7 +27,7 @@ from .agent import did_you_mean
 from .citations import extract, name_tokens
 from .store import recording
 from .status import treatments_digest
-from .verify import common_words, companions, coverage, name_lists_digest, page_map, reporter_prefixes, store_shape, verify
+from .verify import common_words, companions, coverage, name_lists_digest, page_map, reporter_prefixes, verify
 
 SCHEMA = "redline-record/1"
 MAX_CITATIONS = 2_000
@@ -100,7 +100,7 @@ def engine():
 
 
 def dataset(store):
-    meta = store.query("MATCH (m:Meta) RETURN m AS meta")[0]["meta"]
+    meta = store.meta
     return {"pack": meta.get("pack"), "built": str(meta.get("built")), "cases": meta.get("cases"),
             "sources": list(meta.get("sources") or []), "fingerprint": store.fingerprint()}
 
@@ -116,9 +116,9 @@ def public_link(case):
     return f"https://www.courtlistener.com/c/{quote(m.group(2))}/{m.group(1)}/{m.group(3)}/" if m else None
 
 
-def _step(cypher, params, rows):
+def _step(sql, params, rows):
     answer = _json(rows)
-    step = {"cypher": " ".join(cypher.split()), "params": json.loads(_json(params)), "row_count": len(rows),
+    step = {"sql": " ".join(sql.split()), "params": json.loads(_json(params)), "row_count": len(rows),
             "sha256": _sha(answer)}
     if len(rows) <= MAX_ROWS and len(answer) <= MAX_ROW_CHARS:
         step["rows"] = json.loads(answer)
@@ -181,7 +181,7 @@ def _summary(citations):
 
 def _warm(store):
     """Read the store's metadata before recording, so it never lands in a citation's steps."""
-    store_shape(store), common_words(store), coverage(store), reporter_prefixes(store)
+    common_words(store), coverage(store), reporter_prefixes(store)
 
 
 def build(store, text, as_of=None, name=None, file_bytes=None):

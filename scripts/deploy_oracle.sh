@@ -3,22 +3,21 @@
 #
 #   scripts/deploy_oracle.sh ubuntu@<public-ip> ~/.ssh/oracle_key [ref]
 #
-# Ships the `main` branch (never a private working branch) plus the all-cases file (or store), builds the Docker
+# Ships the `main` branch (never a private working branch) plus the all-cases store builds the Docker
 # image on the VM, and serves it at https://<ip-with-dashes>.sslip.io through Caddy (free certificate,
 # no domain to buy). Re-run it to update. Needs ports 80 and 443 open in the VCN security list.
 set -euo pipefail
 HOST="${1:?usage: $0 ubuntu@IP KEY [ref]}"; KEY="${2:?ssh key path}"; REF="${3:-main}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-STORE=data/lookup/redline-us-all.sqlite                         # small memory: `make lookup`
-[ -f "$ROOT/$STORE" ] || STORE=data/packs/redline-us-all-hybrid   # needs 6 GB of memory
-[ -e "$ROOT/$STORE" ] || { echo "Missing $ROOT/$STORE: build it with make all-cases, then make lookup" >&2; exit 1; }
+STORE=data/redline-us-all.sqlite
+[ -e "$ROOT/$STORE" ] || { echo "Missing $ROOT/$STORE: build it with make all-cases" >&2; exit 1; }
 IP="${HOST#*@}"; DOMAIN="${IP//./-}.sslip.io"
 SSH=(ssh -i "$KEY" -o StrictHostKeyChecking=accept-new "$HOST")
 
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 git -C "$ROOT" archive "$REF" | tar -x -C "$tmp"
 rm -rf "$tmp/AGENTS.md" "$tmp/docs/handoff" "$tmp/docs/SCALING.md"   # private notes never ship
-mkdir -p "$tmp/$(dirname $STORE)" && cp -rL "$ROOT/$STORE" "$tmp/$STORE"
+mkdir -p "$tmp/$(dirname $STORE)" && cp -L "$ROOT/$STORE" "$tmp/$STORE"
 [ -d "$ROOT/data/directory" ] && cp -rL "$ROOT/data/directory" "$tmp/data/"  # parallel, Westlaw and Lexis citations (1.7 GB)
 
 echo "== preparing the VM (Docker, firewall)"
@@ -46,7 +45,7 @@ echo "== building and starting"
   sudo docker run -d --name caddy --restart unless-stopped --network host -v caddy_data:/data \
     caddy:2 caddy reverse-proxy --from '$DOMAIN' --to 127.0.0.1:7860 >/dev/null"
 
-echo "== waiting for the store to load (about 30-60 s)"
+echo "== waiting for it to answer"
 for i in $(seq 60); do curl -sf "https://$DOMAIN/api/coverage" >/dev/null && break; sleep 5; done
 curl -sf "https://$DOMAIN/api/coverage" | head -c 120; echo
 echo "Live: https://$DOMAIN    MCP: claude mcp add --transport http redline https://$DOMAIN/mcp/"

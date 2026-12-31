@@ -67,8 +67,8 @@ async def lifespan(app):
 # ChatGPT custom GPT Actions and other OpenAPI clients need to call a hosted copy.
 _PUBLIC = os.getenv("REDLINE_PUBLIC_URL", "").rstrip("/")
 app = FastAPI(title="Redline", version="1.0.0", lifespan=lifespan,
-              description="Checks US case citations against a Relate graph of US case law, and quotations against the "
-                          "text of the opinions. Every citation verdict comes from a graph query and every quotation "
+              description="Checks US case citations against a database of US case law, and quotations against the "
+                          "text of the opinions. Every citation verdict comes from a database query and every quotation "
                           "verdict from a word-for-word comparison; nothing is written to the store.",
               servers=[{"url": _PUBLIC}] if _PUBLIC else None,
               # short operation ids ("check", "authority") that a GPT's instructions can name
