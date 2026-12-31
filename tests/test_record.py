@@ -333,3 +333,13 @@ def test_command_line_round_trip(tmp_path, capsys):
     edited.write_text(json.dumps(resealed(r)))
     assert run("rerun", edited) == 1
     assert run("rerun", brief) == 2
+
+
+@pytest.mark.parametrize("text", [
+    "Illinois v. Allen, 397 U.S. 387, 90 S. Ct. 1057 (1970).",  # answered by the citation beside it
+    "Celotex Corp. v. Catrett, 417 U.S. 317 (1986). See Celotex, 417 U.S. at 323.",  # by the full citation before it
+    "The Conemaugh, 402 U.S. 183 (1971).", "Celotex Corp. v. Catrett, 477 U.S. 3.17 (1986)."])
+def test_what_stands_around_a_citation_is_in_the_record(text):
+    saved = json.dumps(service.make_record(text)).encode()
+    again = service.rerun_record(saved, text)
+    assert again["ok"] and again["counts"]["changed"] == 0 and again["brief"]["same_citations"], again["citations"]

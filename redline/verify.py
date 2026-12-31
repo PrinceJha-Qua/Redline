@@ -22,6 +22,7 @@ from .citations import COVERED, PARALLEL, both_parties, comparable, extract, is_
 from .directory import LAWSUITS, LOOKUP, directory, page_key
 from .reporters import year_outside_series
 from .status import STANDS_ON, status_of
+from .store import is_recording
 
 _CASE_COLUMNS = "id, name, title, cite, court, year, first_page, last_page, stub, cluster, attested, sure_last"
 
@@ -288,7 +289,7 @@ def _sound_here(store, key, volume, at_page, page):
     stray = tuple(volume["cited_starts"] or ())
     return (bool(stray) and bool(at_page) and key not in _SCRAMBLED and all(abs(p - page) > NEAR for p in stray)
             and not any(c["first_page"] <= p <= c["last_page"] for c in at_page for p in stray)
-            and _misplaced(store, key, stray) <= MISPLACED)
+            and (_misplaced.__wrapped__ if is_recording() else _misplaced)(store, key, stray) <= MISPLACED)
 
 
 def _try_proves_prefixes():
@@ -479,6 +480,11 @@ def _printed_in(cited, title):
     return bool(ours) and any(all(a == b or _same_word(a, b) for a, b in zip(ours, theirs[i:])) for i in range(len(theirs) - len(ours) + 1))
 
 
+# "In re Finjan Holdings, Inc. Secs. Litig." is Grier v. Finjan Holdings: these say what the suit is about, not whose it is.
+_KIND_OF_SUIT = frozenset(name_tokens("litig litigation secs securities derivative shareholder shareholders antitrust products product liability liab practices sales "
+                                      "marketing cases actions class erisa patent"))
+
+
 def _telling_word_missing(readings, name, title):
     """In no reading of the brief's name does the rarest word of either party stand in the case's name or full title:
     "In re Brian F." for Bellamy v. Fischer. False when there is no word to go by."""
@@ -493,6 +499,9 @@ def _telling_word_missing(readings, name, title):
             if not own or len(own) < len(set(words) - _ROLES) and any(len(w) <= 7 and w in first for w in words):
                 if set(words) - _ROLES:
                     return False  # only short forms: nothing to go by
+                continue
+            own = [w for w in own if w not in _KIND_OF_SUIT]
+            if not own:
                 continue
             seen, rarest = True, max(own, key=lambda w: (1 / _name_words().get(w, 1 / 512), w))
             if rarest in there or len(rarest) >= 5 and rarest in run or len(rarest) <= 7 and rarest in first \
@@ -737,6 +746,8 @@ def verify(store, cite, as_of=None):
     if result["verdict"] == "FABRICATED" or result["verdict"] == "UNVERIFIABLE" and result.get("reason_code") in _MAYBE_A_SLIP:
         there, beside = result.get("page_case"), None
         meant = _mistyped(store, cite)
+        if not meant and cite.get("first") and (whole := _mistyped(store, cite["first"])) and cite["page"] in range(whole["first_page"], whole["last_page"] + 1):
+            meant = whole  # the short form of a citation with a slip in it has the same slip
         if meant:
             why = f"but {_short(meant)}, is one digit or series away. Correct the citation."
         elif (beside := _proved_beside(store, cite)) and not accused:

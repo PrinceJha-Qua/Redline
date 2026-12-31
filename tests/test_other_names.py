@@ -156,3 +156,9 @@ def test_a_shortened_word_is_the_telling_word():
     # every word but the one that says which case it is
     assert verify._thin({"name": "In re New York City Asbestos Litigation", "parties": ""},
                         {"case": {"name": "Wilson v. New York City Transit Authority"}, "title": "", "reason": ""})
+
+
+def test_what_a_suit_is_about_is_no_telling_word():
+    grier = "In Re: Robert Grier v. Finjan Holdings, Inc."
+    assert not verify._telling_word_missing({"In re Finjan Holdings, Inc. Secs. Litig"}, grier, "")
+    assert verify._telling_word_missing({"In re Petrobras Sec. Litig"}, grier, "")

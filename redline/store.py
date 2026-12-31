@@ -46,6 +46,11 @@ def recording():
         _LOG.reset(token)
 
 
+def is_recording():
+    """Whether queries are being collected: an answer from a cache would then hide the query behind it."""
+    return _LOG.get() is not None
+
+
 def log_query(query, params, rows):
     """Note a parameterised lookup for `recording`, whichever file answered it."""
     log = _LOG.get()

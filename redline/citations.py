@@ -779,6 +779,13 @@ def extract(text):
         a, b = f["span"]
         f["span"] = [at[a], at[b - 1] + 1]
     found.sort(key=lambda c: c["span"][0])
+    cited = []
+    for f in found:  # "162 S.W.2d at 215" is the case cited in full before it, whatever became of that citation's number
+        if f["short"] and f["short_name"] and f["page"] and (whole := next((c for c in reversed(cited) if (c["volume"], c["reporter"]) == (f["volume"], f["reporter"])
+                                                                         and c["page"] <= f["page"] and _letters(f["short_name"]) in _letters(c["name"])), None)):
+            f["first"] = {k: whole.get(k) for k in ("text", "volume", "reporter", "page", "name", "parties", "short_name", "year", "short")}
+        elif not f["short"] and f["page"] and f["name"]:
+            cited.append(f)
     chain = []
     for f in [*found, None]:  # "388 U.S. 18, 87 S.Ct. 824, 17 L.Ed.2d 705 (1967)": one case, three citations
         if chain and (f is None or f["short"] or not _ONLY_PINS.fullmatch(text[chain[-1]["span"][1]:f["span"][0]])):
