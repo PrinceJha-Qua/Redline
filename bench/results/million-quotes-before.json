@@ -1,0 +1,98 @@
+{
+ "engine": "77e3851",
+ "volumes": 40,
+ "opinions": 5012,
+ "quotations": 105212,
+ "answers": {
+  "NOT_CHECKED:no_text": 43877,
+  "MATCHES": 42521,
+  "NOT_CHECKED:case_not_verified": 10554,
+  "ALTERED": 3358,
+  "NOT_CHECKED:too_short": 2677,
+  "NOT_CHECKED:unclear_source": 2008,
+  "NOT_FOUND": 94,
+  "NOT_CHECKED:fabricated_citation": 62,
+  "WRONG_CASE": 61
+ },
+ "compared": 46034,
+ "matched": {
+  "k": 42521,
+  "n": 46034,
+  "rate": 0.9236868401616197,
+  "ci95": [
+   0.9212238303773801,
+   0.9260962586119985
+  ]
+ },
+ "changed": {
+  "negation dropped": {
+   "k": 9966,
+   "n": 10277,
+   "rate": 0.9697382504621972,
+   "ci95": [
+    0.9662416082115624,
+    0.9729652316070347
+   ]
+  },
+  "word added": {
+   "k": 28874,
+   "n": 28970,
+   "rate": 0.9966862271315153,
+   "ci95": [
+    0.9959547999133116,
+    0.9973150338401642
+   ]
+  },
+  "word dropped": {
+   "k": 27985,
+   "n": 28970,
+   "rate": 0.9659993096306524,
+   "ci95": [
+    0.9638478458069442,
+    0.9680566476339789
+   ]
+  },
+  "word swapped": {
+   "k": 28864,
+   "n": 28970,
+   "rate": 0.9963410424577149,
+   "ci95": [
+    0.9955762932442835,
+    0.9970034024707681
+   ]
+  }
+ },
+ "changed_all": {
+  "k": 95689,
+  "n": 97187,
+  "rate": 0.9845864158786669,
+  "ci95": [
+   0.9837921406673442,
+   0.9853515752675166
+  ]
+ },
+ "pages": {
+  "ON_PAGE": 33393,
+  "NO_PAGE": 5996,
+  "NOT_CHECKED": 1707,
+  "WRONG_PAGE": 449
+ },
+ "page_moved": {
+  "WRONG_PAGE": 7761,
+  "NOT_CHECKED: the brief does not clearly tie them to the citation to page .": 1110,
+  "NOT_CHECKED: a phrase this short may be from another passage.": 470,
+  "ON_PAGE": 205,
+  "NOT_CHECKED: its words differ too much to be sure it is the one meant.": 50,
+  "NOT_CHECKED: nearly the same words are on page .": 23,
+  "not tied to the case": 17
+ },
+ "page_moved_caught": {
+  "k": 7761,
+  "n": 9636,
+  "rate": 0.8054171855541719,
+  "ci95": [
+   0.7973691882894371,
+   0.813280145069309
+  ]
+ }
+}

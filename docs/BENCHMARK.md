@@ -35,7 +35,7 @@ The newest and largest test, with [the rules](BENCHMARK_PROTOCOL.md) and three p
 
 **Opinions since 2020** that nothing in Redline was built from: 66,304 opinions, 1,514,460 citations. Wrongly called fake: 168 of 747,524 (1 in 4,450).
 
-**Quotations.** 46,034 compared with the case they credit, 92.37% match. One word changed: 98.46% of 97,187 caught. Page number moved: 80.54% of 9,636 caught.
+**Quotations.** 24,093 compared with the case they credit, 93.33% match. One word changed: 98.47% of 53,386 caught. Page number moved: 82.79% of 5,298 caught.
 
 **The same fakes in three styles.** Proved fake or answered with the right citation, and missed (passed as real, or not read as a citation): Bluebook 93.65%, 2; California 58.49%, 106; New York 77.91%, 2,877 of 18,480.
 
