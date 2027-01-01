@@ -583,7 +583,7 @@ _HALF_A_NAME = re.compile(r"^(?:Co|Inc|Corp|Ltd|LLC|L\.L\.C|Am|Assn|Ass[’']n|C
                           r"|, ?\d+ [A-Z][\w.]*\.|, \d+(?: \w+)?$|\bNo\. ?\d|^\d{4} \d|^[^v]*[.,] \d{1,2} [A-Z][a-z]+ (?:.* )?v\. |, \d+ [A-Z][\w. ]{0,9} \d+, (?:aff|rev|lv|mod)|^(?:had|has|have|is|was|were) [a-z]+ [a-z]+ "
                           # the end of a sentence about another case, or a role without its name: "Texas Dep't v. Burdine. See 411 U.S. 792"
                           r"|\. See$|\sv\. .*\s(?:had|has|have|was|were|is|are|cited|held|stated|said|observed) [a-z]+\b|\sv\. .*[.,] (?:The Court of|(?:Chief )?Justice [A-Z])"
-                          r"|^(?:Petitioners?|Respondents?|Appell(?:ants?|ees?)|Plaintiffs?|Defendants?) v\. |^Anonymous v\.? Anonymous$")
+                          r"|^v\. .*\b(?:which|that|who)\b|^St\. v\. |^(?:Petitioners?|Error,?|Respondents?|Appell(?:ants?|ees?)|Plaintiffs?|Defendants?) v\. |^Anonymous v\.? Anonymous$")
 
 
 def name_lists_digest():
@@ -1098,6 +1098,10 @@ def _from_graph(store, cite, as_of=None):
                              note=f"{same} was decided in the same opinion.")
     if fits:
         return one_party_only(fits[0])
+    if starts and " v. " in cite["name"] and companions().get(starts[0]["id"]) == []:
+        return _unverifiable(cite, f"{starts[0]['cite']} is {_short(starts[0])}, which the Supreme Court decided together with other cases. "
+                                   f"Redline does not have their names, and \"{cite['name']}\" may be one of them. Check this citation by hand.",
+                             reason_code="name_differs")
     if starts and cite["name"] and not cite.get("short"):
         # "United States v. Atlantic Dredging Co., 253 U.S. 12": the last page of 253 U.S. 1, where the next case starts
         for case in at_page:

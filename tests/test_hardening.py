@@ -128,6 +128,7 @@ def test_the_list_of_companion_cases():
     listed = companions()
     assert listed["US:384:436"] == ["Vignera v. New York", "Westover v. United States", "California v. Stewart"]
     assert all(" v. " in n and not n.startswith("No.") for names in listed.values() for n in names)
+    assert listed["US:270:568"] == []  # Nos. 762 and 763: the name of the second is not in the text
 
 
 # ---- Word files ---------------------------------------------------------------------------------------

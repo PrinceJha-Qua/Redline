@@ -94,6 +94,7 @@ MUTATIONS = [
     ("a suit against a sum of money fits every case", "redline/citations.py", "if not cited_t and \"$\" in cited:", "if False:"),
     ("a case decided with another is only known on its first page", "redline/verify.py", "    for case in at_page:\n        same = next(", "    for case in starts:\n        same = next("),
     ("a page cut off by the bar of a margin is enough to accuse", "redline/citations.py", r"\.\d|\s?\|", r"\.\d"),
+    ("an opinion that decided cases with unknown names proves a name wrong", "redline/verify.py", 'companions().get(starts[0]["id"]) == []', "False"),
 ]
 
 
