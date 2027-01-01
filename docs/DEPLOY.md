@@ -52,6 +52,17 @@ New → Web Service → connect the GitHub repository → Runtime **Docker**, in
 environment variables `PORT=7860` and `REDLINE_ALLOWED_HOSTS=<service>.onrender.com,<service>.onrender.com:*`.
 A free Render service sleeps when idle, so the first request after a pause takes about a minute.
 
+## Limits, health and alerts
+
+- **Limits** (`redline/guard.py`): a hosted copy answers 60 checks and 300 lookups a minute from one address, in each of its two
+  processes, and runs 3 checks at a time for it. Every copy refuses requests that are too large, and Word files that unpack to too much.
+- **Behind another proxy,** set `FORWARDED_ALLOW_IPS` to the proxy's address. Without it every visitor counts as one. Use `*` only if
+  nothing but the proxy can reach the port, as in `scripts/deploy_oracle.sh`.
+- **Health:** `/healthz` answers 200 only if a known fake is still proved and a known case still verifies.
+- **Alerts:** set the repository variable `REDLINE_MONITOR_URL` to the site's address (GitHub: Settings, Secrets and variables, Actions,
+  Variables). `.github/workflows/monitor.yml` then asks `/healthz` every 30 minutes, and GitHub emails when it fails.
+- **Your own domain:** point its DNS A record at the VM, then run the script with `REDLINE_DOMAIN=example.app` in front.
+
 ## What a public deployment exposes
 
 The store is opened read-only, and `what_if_overruled` runs on a copy in

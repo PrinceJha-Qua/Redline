@@ -9,6 +9,7 @@ from copy import deepcopy
 from datetime import datetime, timezone
 import io
 import re
+import zipfile
 
 import docx
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
@@ -338,11 +339,31 @@ def decode(data: bytes) -> str:
         raise ValueError("This file could not be read as text. Save it as .docx, .pdf or .txt first.") from None
 
 
+# A .docx is a zip file, and a small one can unpack to gigabytes. Reading XML takes about 25 times its size in memory.
+MAX_DOCX_XML = 16 * 1024 * 1024
+MAX_DOCX_TOTAL = 200 * 1024 * 1024
+
+
+def _check_unpacked_size(data):
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        parts = z.infolist()  # zipfile never reads a part past the size listed here
+    xml = sum(p.file_size for p in parts if p.filename.lower().endswith((".xml", ".rels")))
+    if xml > MAX_DOCX_XML or sum(p.file_size for p in parts) > MAX_DOCX_TOTAL:
+        raise _TooLarge("This Word file is over the size limit once unpacked. Split it, or save it as .pdf or .txt.")
+
+
+class _TooLarge(ValueError):
+    pass
+
+
 def _open_docx(data: bytes):
     try:
+        _check_unpacked_size(data)
         doc = docx.Document(io.BytesIO(data))
         doc.element.body.tag  # a file can open and still have no body
         return doc
+    except _TooLarge:
+        raise
     except Exception:  # python-docx raises zip, key and XML errors on a file that is not Word
         raise ValueError("This .docx file could not be read as a Word document.") from None
 

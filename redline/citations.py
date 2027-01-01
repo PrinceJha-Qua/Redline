@@ -5,6 +5,7 @@ eyecite (Free Law Project) finds the citations. Names, years and courts are read
 around each citation, because in a string of citations eyecite can attach one citation's year to
 another.
 """
+import functools
 import logging
 import re
 from functools import lru_cache
@@ -12,11 +13,17 @@ import unicodedata
 from bisect import bisect_left
 from difflib import SequenceMatcher
 
+import eyecite.helpers
 from eyecite import get_citations
 from eyecite.models import FullCaseCitation, ShortCaseCitation
 
 from .directory import after_number, before_number, not_a_case, past_line_number, plain_name
 from .reporters import phantom_series, unpunctuated
+
+# eyecite compares the words in a citation's parentheses with every court it knows, each time. A brief names the same few
+# courts over and over, so the answer is kept: this was four fifths of the time a check took.
+if not hasattr(eyecite.helpers.get_court_by_paren, "cache_info"):
+    eyecite.helpers.get_court_by_paren = functools.lru_cache(maxsize=2048)(eyecite.helpers.get_court_by_paren)
 
 logging.getLogger("eyecite").setLevel(logging.ERROR)  # "Unknown overlap case" notices on string cites
 

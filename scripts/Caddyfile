@@ -1,0 +1,18 @@
+# HTTPS in front of the hosted copy (scripts/deploy_oracle.sh). DOMAIN is set by the script.
+{
+	# When Redline does not answer, Caddy logs the failed request. Leave out what was searched for.
+	log {
+		format filter {
+			wrap json
+			fields {
+				request>uri regexp \?.* ?
+				request>headers delete
+			}
+		}
+	}
+}
+
+{$DOMAIN} {
+	header Strict-Transport-Security max-age=31536000
+	reverse_proxy 127.0.0.1:7860
+}

@@ -1,0 +1,19 @@
+name: monitor
+
+# Asks the live site a question it must get right. Does nothing until the repository variable REDLINE_MONITOR_URL is set.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  health:
+    if: vars.REDLINE_MONITOR_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          URL: ${{ vars.REDLINE_MONITOR_URL }}
+        run: curl --fail-with-body --silent --show-error --max-time 30 --retry 3 --retry-delay 20 --retry-all-errors "${URL%/}/healthz"
