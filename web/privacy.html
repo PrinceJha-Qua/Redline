@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefAttest · Privacy</title>
+<meta name="description" content="What this site does with the briefs you check, and what it keeps.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23fffcf5' stroke='%23141210' stroke-width='3'/%3E%3Cpath d='M7 18l18-3' stroke='%23ff5446' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="static/theme.js"></script>
+<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/landing.css">
+<link rel="stylesheet" href="static/legal.css">
+</head>
+<body class="landing">
+<nav class="top">
+  <div class="top-in">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><b>BriefAttest</b></a>
+    <div class="links"><a href="./#proof">Proof</a><a href="app#upload">Upload</a><a href="rerun">Rerun a record</a><a href="extension">Extension</a><a href="replay">Sanctions replay</a><a href="https://github.com/PrinceJha-Qua/Redline">GitHub</a><button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false">☾</button><a class="btn small" href="app">Open the checker</a></div>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>What happens to your brief.</h1>
+  <p class="lede">It is read in memory to check its citations, then dropped. It is never saved, and never given to an AI model.</p>
+</header>
+
+<section class="legal">
+  <h2>What is not kept</h2>
+  <p>The text you paste, the files you upload, and the results. They are held in memory while the answer is made. They are not written to disk, put in a log, or used to train anything.</p>
+  <h2>What is kept for a while</h2>
+  <p>The server log has one line per request: the network address it came from, the page asked for, and whether it worked. What you searched for is left out. The log has a fixed size, and the oldest lines are overwritten.</p>
+  <p>To stop abuse, the server also counts requests from each address. That count is in memory and covers the last minute.</p>
+  <h2>What is sent to others</h2>
+  <p>Checking a brief sends nothing to anyone. If you turn on the independent timestamp for a certificate, a fingerprint of the certificate (a hash, which cannot be turned back into text) goes to a public timestamp service. Links to CourtListener open that site, which then sees which case you opened.</p>
+  <p>The site uses no cookies, analytics or trackers. Your browser remembers your light or dark setting on your own device. If you open a brief from the front page in the checker, that browser tab holds the text until the checker has read it.</p>
+  <h2>Confidential documents</h2>
+  <p>A brief you check here does leave your computer and reach this server. Use this site for filed or public documents. For confidential drafts, <a href="https://github.com/PrinceJha-Qua/Redline#setup-and-run">run BriefAttest on your own computer</a>, where nothing leaves it.</p>
+  <h2>Questions</h2>
+  <p>Ask through <a href="https://github.com/PrinceJha-Qua/Redline/issues">GitHub issues</a>. Those are public, so do not include client information.</p>
+  <p class="hint">Last changed January 1, 2027.</p>
+</section>
+
+<footer class="foot"><span><a href="privacy">Privacy</a> · <a href="terms">Terms</a></span></footer>
+
+<script src="static/cursor.js"></script>
+</body>
+</html>

@@ -26,14 +26,17 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import certificate_pdf, markup, record_pdf, rules, service
+from . import certificate_pdf, guard, markup, record_pdf, rules, service
+from .directory import directory
 from .mcp_server import mcp
 from .stamp import StampError
 
+_KNOWN = ("Varghese v. China Southern Airlines Co., 925 F.3d 1339 (11th Cir. 2019). "
+          "Chevron U.S.A. Inc. v. NRDC, 467 U.S. 837 (1984).")
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
 # Uploads stay in memory: Starlette spools a multipart file to a temporary file on disk once it passes
@@ -89,6 +92,10 @@ async def privacy_headers(request, call_next):
     if request.url.path.startswith(("/api/", "/mcp")):
         response.headers["Cache-Control"] = "no-store"
     return response
+
+
+guard.keep_queries_out_of_the_log()
+app.add_middleware(guard.Guard, hosted=os.getenv("REDLINE_HOSTED") == "1")
 
 
 class CheckRequest(BaseModel):
@@ -345,6 +352,15 @@ def api_coverage():
     return service.get_coverage()
 
 
+@app.get("/healthz", include_in_schema=False)
+def healthz():
+    """For monitors: 200 only if a known fake is still proved and a known case still verifies."""
+    found = [c["verdict"] for c in service.check_text(_KNOWN, suggest=False)["citations"]]
+    ok = found == ["FABRICATED", "VERIFIED"]
+    return JSONResponse({"ok": ok, "cases": service.store().meta["cases"], "directory": bool(directory().about())},
+                        status_code=200 if ok else 503)
+
+
 app.mount("/mcp", mcp.streamable_http_app())
 
 if WEB.is_dir():
@@ -385,6 +401,14 @@ if WEB.is_dir():
     @app.get("/toa", include_in_schema=False)
     def toa_page():
         return FileResponse(WEB / "toa.html")
+
+    @app.get("/privacy", include_in_schema=False)
+    def privacy_page():
+        return FileResponse(WEB / "privacy.html")
+
+    @app.get("/terms", include_in_schema=False)
+    def terms_page():
+        return FileResponse(WEB / "terms.html")
 
     @app.get("/replay", include_in_schema=False)
     def replay():
