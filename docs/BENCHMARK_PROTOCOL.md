@@ -277,3 +277,8 @@ A missed mark is published as missed.
   missed. On `aa1c89f` sums of money and "A. v. B." no longer passed, but "In re M." still did, 1,648 of 1,650. Pull request 58 closed that. On `bb3c4b8`, with
   other names and places (seed `20270109`), 4 of 6,600 passed (0.06%), 1,601 were proved fake and 4,995 sent for checking. Of 632 real cases with such names 626 were verified, 6 sent for
   checking and none called fake (before the fixes: 631 verified).
+- **2026-12-31, result of the eighth run (`aa1c89f`):** 1,550,855 real citations and 1,155,000 fakes, all 1,663 jobs finished, 475 volumes. Of 536,038 real citations to
+  reporters where Redline proves fakes, 21 were wrongly called fake: 1 in 25,526 (95% range 1 in 17,300 to 1 in 44,700), mark met, against 1 in 19,276 in the seventh run.
+  The ranges of the two runs overlap, so part of the gain can be chance. 9 of the 21 are unsettled: nothing we hold proves or clears them, so they count against Redline.
+  Fakes passed as real: 0.03%, mark met. Proved fake: 74.75%, mark of 80% **missed**; another 18.49% were answered with the right citation. Real citations sent
+  for checking: 5.3%. All 1,040 corrections of real citations were right. 113 accusations and 117 corrections were read by one reader, Claude.
