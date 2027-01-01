@@ -216,3 +216,16 @@ def test_ways_that_courts_cite(text, verdict):
     ("In re A.S.", "People v. Sandoval", False), ("In re M.", "Don Houston, M.D., Inc. v. Intermountain Health Care", False), ("In re A.", "In re B.", False)])
 def test_initials_must_fit_the_case(cited, real, fits):
     assert verify._fits_initials(cited, (real,)) is fits
+
+
+def test_a_reply_that_points_out_a_fake_case():
+    """The citation is fabricated, and the brief that quotes it says so: it is not this brief's mistake."""
+    fake = "Ravensworth v. Quintrell Constr. Co., 347 U.S. 483 (1954)"
+    told, = service.check_text(f"Plaintiff relies on {fake}, a case that does not exist.")["citations"]
+    assert told["verdict"] == "FABRICATED" and told["brief_says_so"]
+    assert "brief_says_so" not in service.check_text(f"Plaintiff relies on {fake}.")["citations"][0]
+
+
+@pytest.mark.parametrize("number, swapped", [(341, {431, 314}), (693, {963, 639}), (55, set())])
+def test_two_digits_the_other_way_round(number, swapped):
+    assert verify._swapped(number) == swapped

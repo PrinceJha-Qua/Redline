@@ -11,7 +11,7 @@ from collections import Counter
 _NUMBER = re.compile(r"(?<!\S)(\d{1,2})(?:[^\S\n]+|(?=\n)|$)")
 _BARE = re.compile(r"^\W*(\d{1,3})\W*$")
 _RULE = re.compile(r"^\W*[_—–\-]{4,}\W*$")
-_HEADER = re.compile(r"\bPage:? ?#|\bPg: ?#|\bDocument: ?#|\bDate Filed\b|^Nos?\. #-#\S*$|^[A-Z][A-Z .,’'&-]+ V\. [A-Z .,’'&-]+$")
+_HEADER = re.compile(r"\bPage:? ?#|\bPg: ?#|\bDocument: ?#|\bDate Filed\b|^Nos?\. #-#\S*$|^Nos?\. #-#.* Page$|^(?:#-# )?Opinion of the Court(?: #-#)?$|^[A-Z][A-Z .,’'&-]+ V\. [A-Z .,’'&-]+$")
 _CITATION = re.compile(r"\b\d{1,4}\s(?:U\. ?S\.|S\. ?Ct\.|L\. ?Ed\. ?2d|F\.(?: ?(?:2d|3d|4th)| ?App[’']x)?|F\. ?Supp\.(?: ?[23]d)?|[A-Z][\w.]{0,6}\.(?: ?[A-Z][\w.]{0,6}\.){0,2}(?: ?[2-5](?:d|th))?)"
                        r"(?:\sat)?\s\d{1,4}(?:(?:[-–]|, )\d{1,4})*\b")
 _LONGEST_PAGE = 75  # lines
@@ -102,6 +102,8 @@ def running(text):
                 n += 1
             elif i and re.match(r"^\W{0,2}\*+ ?[A-Z]", line):
                 foot = min(foot, i)
+        # "____" above a note that goes on from the page before, and so has no number
+        foot = min(foot, next((i for i in range(len(page) - 1, len(page) // 4, -1) if start and _RULE.match(page[i])), foot))
         while 0 < foot < len(page) and (_RULE.match(page[foot - 1]) or not page[foot - 1].strip()):
             foot -= 1
         body = "\n".join(line for line in page[:foot] if not _RULE.match(line))
@@ -122,6 +124,13 @@ def over_a_page(gap):
     lines = [x for x in lines if x.strip()]
     ends = lambda x: bool(_BARE.match(x) or _RULE.match(x) or _HEADER.search(_shape(x)))
     return gap[-1:] == "\n" and not re.search(r"[A-Za-z]", first) and bool(lines) and ends(lines[-1]) and (ends(lines[0]) or bool(re.match(r"\W{0,2}\d{1,3}\s?\W?[A-Z]|\*", lines[0])))
+
+
+def without_page_ends(quote):
+    """A quotation of the brief without the page number and the header that stand in it where the brief's own page ends:
+    "the tone of voice of the / 8 / USCA11 Case: 19-10083 Date Filed: 03/10/2021 Page: 9 of 51 / police"."""
+    lines = quote.split("\n")
+    return "\n".join(line for i, line in enumerate(lines) if not (0 < i < len(lines) - 1 and (_BARE.match(line) or _HEADER.search(_shape(line)))))
 
 
 def note_numbers(text):
