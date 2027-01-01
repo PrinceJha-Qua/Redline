@@ -282,3 +282,5 @@ A missed mark is published as missed.
   The ranges of the two runs overlap, so part of the gain can be chance. 9 of the 21 are unsettled: nothing we hold proves or clears them, so they count against Redline.
   Fakes passed as real: 0.03%, mark met. Proved fake: 74.75%, mark of 80% **missed**; another 18.49% were answered with the right citation. Real citations sent
   for checking: 5.3%. All 1,040 corrections of real citations were right. 113 accusations and 117 corrections were read by one reader, Claude.
+  Of the 54,912 control citations copied unchanged from the raw records, 41 were called fake and 9 were answered with another page. We listed all 50 and looked up 12 of
+  the 41: each raw record has a wrong page (it puts *Massiah*, 377 U.S. 201, on page 333), which the national file had corrected. So they are not counted as mistakes.

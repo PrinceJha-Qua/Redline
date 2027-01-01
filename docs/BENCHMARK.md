@@ -202,6 +202,7 @@ Each fix came from reading a false alarm:
 | a name misprinted on both sides is called fabricated | `test_a_misprint_or_a_judge_is_no_fake[Hass` |
 | in the California style, the court is taken for a party | `test_the_court_of_a_california_citation_is_no_party` |
 | the line numbers of pleading paper stay in quotations | `test_line_numbers_of_pleading_paper_are_not_words_of_the_quotation` |
+| "In re M." fits every case | `test_ways_that_courts_cite[In` |
 | a suit against a sum of money fits every case | `test_ways_that_courts_cite[United` |
 | a case decided with another is only known on its first page | `test_ways_that_courts_cite[Westover` |
 | a page cut off by the bar of a margin is enough to accuse | `test_a_page_that_ends_at_the_bar_of_a_margin_proves_nothing` |

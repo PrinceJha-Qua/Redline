@@ -11,7 +11,7 @@ most the fix could bring, not a promise. The next run, on fresh volumes, decides
 | 4 | **Suggest nothing when the only link is a common name.** "In re Hoffman" was answered with Hoffman v. Board of Zoning, and "People v. Smith" with another Smith. | 1,452 fakes got the wrong suggestion, 0.13%. | Nearly all of them. |
 | 5 | **Know more overruled cases from outside the Supreme Court.** | 151 of 216 that courts describe as overruled outright since 2020 are reported, 177 with the citation directory. From the Supreme Court it is 21 of 24. | The mistake that hurts a client most. |
 | 6 | **Do not blame a brief for a misread letter in our scan** ("sendees" for "services"). | 15 of the 30 wrong flags on real filings. | 85% of flags right becomes about 92%. |
-| 7 | **Know the short rulings the records lack, and other names of one case.** 9 of the 21 wrong accusations could not be settled, because neither the records nor the lists of citations show the case. Most others name a companion case heard with the one on the page. | The rate is 1 in 25,526. | About 1 in 45,000, if the 12 that are settled were fixed. |
+| 7 | **Know the short rulings the records lack, and other names of one case.** 9 of the 21 wrong accusations could not be settled, because neither the records nor the lists of citations show the case. Most others name a companion case heard with the one on the page. | The rate is 1 in 25,526. | About 1 in 60,000, if the 12 that are settled were fixed. |
 
 ## Done, and what it brought
 
