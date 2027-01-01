@@ -150,3 +150,22 @@ compared, with no new flags, and the changes made on purpose were caught as ofte
 
 After the fixes from sets 1 and 2, the same benchmark was run with more opinions at hand (2,273 compared): it caught 98.3% of the changes made on purpose.
 The 15 correct flags on the first thirteen briefs are all still there.
+
+## Opinions read from the court's own PDF
+
+The text of opinions since about 2018 is the court's PDF, so footnotes, page numbers, page headers and line numbers stand in the middle of its
+sentences. `redline/slip.py` makes a second reading without them, and the quotation is compared with both. The test is what other courts quote: 2,501
+wordings of 12 words or more that at least two opinions quote from a case in F.3d or F.4th.
+
+| | Before | After |
+|---|---|---|
+| No difference found | 1,844 | 2,033 |
+| A difference found | 567 | 381 |
+| Not found | 90 | 87 |
+
+These are the results of the comparison alone. Many of the differences that remain are real: a court changed a word or left out a citation. 900 of the
+matching quotations were then changed on purpose. Every swapped or added word and every dropped "not" was found.
+
+Two other causes came from real briefs in December 2026. A short form on a page that two cases share ("43 F.4th at 1325") now means the case the brief
+has cited. And a copy with fewer than 700 letters for each page of the case, such as an order that vacated the first version of an opinion, no longer
+proves that a quotation is missing.

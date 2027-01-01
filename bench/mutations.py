@@ -95,6 +95,9 @@ MUTATIONS = [
     ("a case decided with another is only known on its first page", "redline/verify.py", "    for case in at_page:\n        same = next(", "    for case in starts:\n        same = next("),
     ("a page cut off by the bar of a margin is enough to accuse", "redline/citations.py", r"\.\d|\s?\|", r"\.\d"),
     ("an opinion that decided cases with unknown names proves a name wrong", "redline/verify.py", 'companions().get(starts[0]["id"]) == []', "False"),
+    ("a copy that lacks most of the opinion proves a quotation missing", "redline/quotes.py", "    if partial and not close and size >= MIN_WORDS:", "    if False:"),
+    ("a short form means the case that starts on a page two cases share", "redline/verify.py", 'page != case["first_page"]:', "True:"),
+    ("any number may be left out of a quotation as the mark of a footnote", "redline/quotes.py", "not _COUNTS.search(", "not re.search(r'^$', "),
 ]
 
 

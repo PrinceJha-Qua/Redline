@@ -1319,9 +1319,30 @@ def _from_graph(store, cite, as_of=None):
                                f"be a table of decisions without published opinions, which Redline does not hold.")
 
 
+def _cited_before(store, cite, result, before, as_of):
+    """The answer for a short form whose page two cases share: "Id., 43 F.4th at 1325" is the last page of Victor Elias v. Ice Portal and the
+    first of Meyer v. United States. The brief means the one that it has cited. `before`: the answers up to here."""
+    case, page = result["case"], cite["page"]
+    if not cite.get("short") or result["verdict"] != "VERIFIED" or not case or page != case["first_page"]:
+        return result
+    for other in reversed(before):
+        known = other["case"]
+        if other["verdict"] != "VERIFIED" or not known or known["id"].split(":")[:2] != case["id"].split(":")[:2]:
+            continue
+        if known["id"] == case["id"]:
+            return result
+        rows = by_id(store, known["id"]) if known["first_page"] <= page <= (known["last_page"] or 0) else ()
+        said = _strip(cite["short_name"]).strip(" ,.")
+        if rows and (not comparable(said) or _agree(said, _names(rows[0])) and not _agree(said, case["name"])):
+            return _verified(store, cite, rows[0], _warnings(cite, rows[0]), as_of=as_of)
+    return result
+
+
 def check(store, text, as_of=None):
     """Check every citation in `text`. `as_of` (a year) asks whether each case was good law then."""
-    results = [verify(store, c, as_of) for c in extract(text)]
+    results = []
+    for c in extract(text):
+        results.append(_cited_before(store, c, verify(store, c, as_of), results, as_of))
     summary = {"citations": len(results), "verified": 0, "fabricated": 0, "unverifiable": 0,
                "overruled": 0, "caution": 0}
     for r in results:
