@@ -22,12 +22,14 @@ from difflib import SequenceMatcher
 
 from .citations import _NOISE, without_margin
 from .opinions import CITE, CITED, END, PAGE
+from .slip import note_numbers, over_a_page, running, with_citations_marked
 
 MIN_WORDS = 5          # a shorter phrase that is missing proves little: it may not be a quotation of the case at all
 MIN_SHARE = 0.6        # of the quotation's words, found in order in one passage, before it is called ALTERED
 UNSURE_SHARE = 0.8     # the same, when the sentence does not make clear which case is quoted
 SKIP = 400             # the most opinion words one ellipsis may stand for
 MAX_QUOTE_WORDS = 600
+FULL_PAGE = 700        # letters: a printed page has 2,000 or more, so a copy with fewer for each of the case's pages is not the whole opinion
 
 # ---- reading quotations out of a brief --------------------------------------------------------------------
 
@@ -368,7 +370,7 @@ class _Text:
     """The words of one part of an opinion (or one footnote), with the page each is on."""
 
     def __init__(self, text, page, part, note=None):
-        self.part, self.note = part, note
+        self.part, self.note, self.marks = part, note, None  # marks: in a court's own PDF, the numbers of its footnotes
         self.words, self.raw, self.cited, self.page, self.at = [], [], [], [], []
         citing, last = False, 0
         flat, starts, shift = [], [0], [0]
@@ -424,8 +426,15 @@ def texts(opinion, case=None):
     rank = {"majority": 0, "head": 9}
     out = []
     for part in sorted(opinion["parts"], key=lambda p: rank.get(p["type"], 1)):
-        out.append(_Text(part["text"], part["first_page"], part))
+        pdf = PAGE not in part["text"] and CITE not in part["text"] and not part["notes"]  # a court's own PDF
+        marked = with_citations_marked(part["text"], CITE, CITED) if pdf else part["text"]
+        out.append(_Text(marked, part["first_page"], part))
         out += [_Text(n["text"], n["page"], part, n["label"]) for n in part["notes"]]
+        if pdf:
+            numbers = note_numbers(part["text"])
+            out += [_Text(with_citations_marked(text, CITE, CITED), part["first_page"], part) for text in running(part["text"]) or () if text]
+            for text in out:
+                text.marks = numbers if text.part is part else text.marks
     if (by := _moved(opinion, case)) != 0:
         for text in out:
             text.page = [p + by if p and by else None for p in text.page]
@@ -651,6 +660,11 @@ _SMALL = {"a", "an", "the", "of", "to", "that", "in", "for", "on"}
 _RECORD = {"citation", "citations", "pl", "pls", "def", "defs", "oppn", "mot", "mem", "br", "ecf", "dkt", "doc", "no", "ex", "compl", "decl", "tr", "at", "p", "pp", "s"}
 
 
+# A number that is part of the sentence, not the mark of a footnote: "(2)", "Rule 9(b)", "section 2254", "within 3 years", "3 U.S.C."
+_COUNTS = re.compile(r"[(\[$§.,-]\s?\x00|\b(?:sections?|rules?|title|part|chapter|articles?|nos?\.|factors?|prongs?|counts?|elements?|within|than|of|the|a|and|or|to|at|by|for|in)\s\x00"
+                     r"|\x00(?:[()\]%,:-]|\s(?:years?|months?|weeks?|days?|hours?|minutes?|percent|million|billion|thousand|feet|miles|times|or|to|and|of)\b|\sU\.)", re.I)
+
+
 def _harmless(mine, real, a, b, theirs, text, by_gap):
     """Why a difference is none of the brief's making, or None. `by_gap`: next to an ellipsis or words in brackets."""
     words = [text.words[k] for k in theirs]
@@ -667,6 +681,10 @@ def _harmless(mine, real, a, b, theirs, text, by_gap):
             return "bracket"  # "Rules [4(f)(1-2)]" where the opinion has "Rule 4(f)(2)"
         if (m := re.fullmatch(r"([A-Za-z])\[\w+\]", mine[0])) and b.startswith(m[1].lower()):
             return "bracket"  # "c[ould]" for "can"
+    if not mine and text.marks is not None and theirs[0] and theirs[-1] + 1 < len(text.at) and over_a_page(text.flat[text.at[theirs[0] - 1][1]:text.at[theirs[-1] + 1][0]]):
+        return "mark"
+    if not mine and len(theirs) == 1 and b in (text.marks or ()) and not _COUNTS.search(text.flat[:text.at[theirs[0]][0]][-12:] + "\x00" + text.flat[text.at[theirs[0]][1]:][:12]):
+        return "mark"  # "the burden is 8 on the defendant": the number of a footnote of the opinion
     if by_gap and len(mine) + len(theirs) == 1 and {a or b} <= _SMALL:
         return "bracket"  # "the incentive of [the plaintiff] to produce"
     if not mine and len(theirs) == 1 and len(b) == 1 and text.flat[text.at[theirs[0]][0] - 1:text.at[theirs[0]][1] + 1] == f"({b})":
@@ -927,6 +945,8 @@ def _notes(found, after):
         out.append("The brief has a digit inside a word, as a scan leaves it (“histo1y” for “history”).")
     if "bracket" in found["notes"]:
         out.append("Next to words in brackets or an ellipsis, a small word differs from the opinion.")
+    if "mark" in found["notes"]:
+        out.append("Redline's copy of the opinion has a footnote, its number or the end of a page inside these words.")
     if "line" in found["notes"]:
         out.append("A number that the opinion does not have stands inside the quotation. Redline takes it for a line or footnote number of the brief.")
     for _, brief, scan in (n.split(":") for n in found["notes"] if n.startswith("scan:")):
@@ -1059,13 +1079,16 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
         return unchecked("page_layout", f"The passage is in {_label(case)}{f', on page {apart[0]}' if apart[0] else ''}, but the brief's text has more words in the "
                                         f"middle of it: “{apart[1][:120]}{'...' if len(apart[1]) > 120 else ''}”. They look like a footnote or a footer of the brief's "
                                         "page. Check this quotation by hand.", case)
+    # A vacated opinion can be held as the one-page order that replaced it, and a long one as its dissent alone
+    pages = case["last_page"] - case["first_page"] if opinion and case.get("last_page") and case.get("first_page") else 0
+    partial = pages >= 3 and sum(len(p["text"]) for p in opinion["parts"]) < FULL_PAGE * pages
     # Exactly these words in another case the brief cites: the quotation is real, its citation is not.
     if size >= MIN_WORDS and not close:
         for other in {c["case"]["id"]: c["case"] for c in citations if c.get("case") and c["case"]["id"] != case["id"]}.values():
             theirs = text_of(other)
             there = locate(quote, theirs["words"], shelf, exact=True) if theirs else None
             if there and there["part"] != "head":
-                if not certain or not opinion or unheld:
+                if not certain or not opinion or unheld or partial:
                     return answer("MATCHES", f"These words are in {_label(other)}, {_where(there)}.", other, there, theirs, notes=[])
                 return answer("WRONG_CASE", f"These words are not in {_label(case)}. They are in {_label(other)}, {_where(there)}.",
                               other, there, theirs)
@@ -1081,6 +1104,9 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
         many = _quoted_by(_elsewhere(shelf, case), quote)
         return {**unchecked("no_text", none + (f" But {many:,} or more other opinions quote these same words from this case." if many else ""), case),
                 **more, **({"quoted_by": many} if many else {})}
+    if partial and not close and size >= MIN_WORDS:
+        return unchecked("partial_text", f"Redline's copy of {_label(case)} is much shorter than the opinion, which covers {pages + 1} pages, so the words may be in "
+                                         "the part it lacks. Check them by hand.", case)
     if certain is None and (close or size >= MIN_WORDS):
         return unchecked("unclear_source", f"The brief credits these words to another source, so Redline did not hold them against {_label(case)}.", case)
     if close:
