@@ -15,7 +15,7 @@
 ![store](https://img.shields.io/badge/store-one%20SQLite%20file-0f7c6b)
 ![cases](https://img.shields.io/badge/cases-6%2C708%2C012-c0392b)
 ![benchmark](https://img.shields.io/badge/planted%20fakes%20stopped-99.6%25%20of%201%2C155%2C000-2e7d32)
-![tests](https://img.shields.io/badge/tests-1050-555)
+![tests](https://img.shields.io/badge/tests-1051-555)
 ![licence](https://img.shields.io/badge/licence-MIT-555)
 
 **[Live demo](https://20-2-209-174.sslip.io)** · **[How it scales](docs/STORE.md)** · **[Connect your AI](docs/CONNECT_AI.md)** · **[Proof records](docs/RECORD.md)** · **[Certificates](docs/CERTIFICATE.md)** · **[Privacy](docs/PRIVACY.md)** · **[Benchmarks](docs/BENCHMARK.md)**
@@ -268,6 +268,7 @@ own copy (Docker + Caddy + HTTPS, any Ubuntu VM): [docs/DEPLOY.md](docs/DEPLOY.m
 | `data/pagemap_audit.json` | Pages courts cite as a case start where the data has none (protected from "fabricated") | |
 | `data/us_missing.json` | 698 Supreme Court cases the Harvard scans lack, such as *Bivens* and *Reynolds v. Sims*, from CourtListener | |
 | `data/renumbered.json` | 15,867 cases the Harvard data puts on the wrong page, such as *Johnson v. M'Intosh*, with the page courts cite | |
+| `data/cited_names.txt.gz` | 1,693 other names courts give a case, such as *Williams v. Skrmetti* for *L. W. v. Jonathan Skrmetti* | |
 | `data/companions.json` | 1,310 cases the Supreme Court decided in another case's opinion (*Alberts v. California* is *Roth*), so citing one is not called a wrong name, and 911 opinions that decided cases whose names the records lack | |
 | `data/raw/` | Downloaded CAP metadata (not in git) | 3.4 GB gzipped |
 
@@ -336,7 +337,7 @@ web/              index.html (landing) · app.html (checker) · rules.html (cour
 extension/        Redline Lens (Manifest V3): content.js, background.js, popup, test pages
 bench/            false_alarms.py · false_alarms_modern.py · wild.py (sanctions replay) · phantom.py · agent_experiment.py · crosscheck.py
                   crosscheck_raw.py · mutations.py · brief_sweep.py · relate_repro/ · results/
-tests/            1050 tests: verdicts, guards, status, agent tools, markup, privacy, store, API
+tests/            1051 tests: verdicts, guards, status, agent tools, markup, privacy, store, API
 docs/             RECORD · WORD · TOA · STORE · SCALING_RELATE (history) · CONNECT_AI · PRIVACY · BENCHMARK · DEPLOY · DATA · DECLARATIONS · DEVPOST · COURT_RULES
 data/             redline-us.sqlite.xz (committed store) · modern/ (page maps since 2020) · reporters_all.json · pagemap_audit.json · overrulings.json · companions.json · court_rules/ (AI rules and the source texts)
 scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_extension.sh · check_court_rules.py (have the orders changed?)
@@ -348,7 +349,7 @@ scripts/          deploy_oracle.sh (any Ubuntu VM) · deploy_space.sh · pack_ex
 
 | Suite | What it proves | Command | Result |
 |---|---|---|---|
-| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, store | `make test` | 1018 passed |
+| Unit and integration | verdicts, the four fabrication guards, status, agent tools, markup, API, store | `make test` | 1051 passed |
 | Privacy | no network, no logs, no temp files, privacy headers; a control test that the network guard fires | `pytest tests/test_privacy.py` | 5 passed |
 | Mutation testing | each of 39 safeguards removed in turn must fail the tests | `python bench/mutations.py` | 39 of 39 caught |
 | False alarms | real citations from published opinions are never called fake | `python bench/false_alarms.py [--holdout|--f2d|--reporter X]` | 0 in 81,870, after fixing every error it found; fresh volumes are the million benchmark below |

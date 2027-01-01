@@ -32,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "courtlistener"
 BASE = "https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/bulk-data"
-RELEASE = "2026-09-30"
+RELEASE = "2026-12-31"
 TABLES = ("courts", "citations", "unmatched-citations", "opinion-clusters", "dockets", "citation-map")
 CHUNK = 32 << 20
 TEXT_SINCE = "2020-01-01"

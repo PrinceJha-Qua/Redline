@@ -60,6 +60,20 @@ def companions():
     return json.loads(COMPANIONS.read_text(encoding="utf-8")) if COMPANIONS.exists() else {}
 
 
+CITED_NAMES = COMPANIONS.with_name("cited_names.txt.gz")
+
+
+@lru_cache(maxsize=1)
+def cited_names():
+    """{case id: [names]}: what courts also call a case, when one party differs from its caption (ingest/cited_names.py)."""
+    out = {}
+    if CITED_NAMES.exists():
+        for line in gzip.decompress(CITED_NAMES.read_bytes()).decode().splitlines():
+            case_id, name = line.split("\t")
+            out.setdefault(case_id, []).append(name)
+    return out
+
+
 @lru_cache(maxsize=4)
 def listed_volumes(store):
     """Volumes whose last pages are only a lower bound: the ones ingest/extend_store.py adds from CourtListener."""
@@ -1096,6 +1110,11 @@ def _from_graph(store, cite, as_of=None):
         if same:  # "Alberts v. California" on the first page of Roth v. United States, "Westover v. United States" inside Miranda
             return _verified(store, cite, case, _warnings({**cite, "name": "", "parties": ""}, case), as_of=as_of,
                              note=f"{same} was decided in the same opinion.")
+    for case in starts:
+        if (readings and " v. " in cite["name"]
+                and any(both_parties(r, (n,), common) and names_agree(cite, n) for n in cited_names().get(case["id"], ()) for r in readings)):
+            return _verified(store, cite, case, _warnings({**cite, "name": "", "parties": ""}, case), as_of=as_of,
+                             note=f"Courts also call this case \"{cite['name']}\".")
     if fits:
         return one_party_only(fits[0])
     if starts and " v. " in cite["name"] and companions().get(starts[0]["id"]) == []:
