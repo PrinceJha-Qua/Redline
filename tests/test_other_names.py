@@ -167,3 +167,13 @@ def test_what_a_suit_is_about_is_no_telling_word():
     grier = "In Re: Robert Grier v. Finjan Holdings, Inc."
     assert not verify._telling_word_missing({"In re Finjan Holdings, Inc. Secs. Litig"}, grier, "")
     assert verify._telling_word_missing({"In re Petrobras Sec. Litig"}, grier, "")
+
+
+def test_names_that_courts_give_a_case():
+    """A caption can be printed one way and cited another (ingest/cited_names.py)."""
+    for text in ("Landis v. N. Am. Co., 299 U.S. 248 (1936)", "Williams v. Skrmetti, 83 F.4th 460 (6th Cir. 2023)",
+                 "Wellmon v. Colo. Dep't of Corr., 952 F.3d 1242 (10th Cir. 2020)"):
+        r = service.check_text(text)["citations"][0]
+        assert r["verdict"] == "VERIFIED", (text, r["reason"])
+    for text in ("Williams v. Pemberton, 83 F.4th 460 (6th Cir. 2023)", "Estelle v. Gamble, 502 U.S. 62 (1991)"):  # it is at 429 U.S. 97
+        assert service.check_text(text)["citations"][0]["verdict"] != "VERIFIED", text
