@@ -580,7 +580,8 @@ _BLANK = re.compile(rf"(?:\s|[{INVISIBLE}]|{_TAG})+", re.I)
 _FULL_WIDTH = {c: chr(c - 0xFEE0) for c in range(0xFF01, 0xFF5F)}
 # Reporters typed in ways eyecite does not know: "410 U.S 113", "410 U.S.113", "925 f.3d 1339", "925 F.3rd 1339".
 _MISTYPED = [(re.compile(pattern), right) for pattern, right in (
-    (r"(?<=\d )(?:U\. ?S\.?|u\. ?s\.?) ?(?=(?:at )?\d)(?!\d{1,2} (?:Pet|How|Wall|Cranch|Wheat|Dall|Black)\.?,? \d)", "U.S. "),
+    (r"(?<=\d )(?:U\. ?S\.?|u\. ?s\.?) ?(?=(?:at )?\d)(?!\d{1,2} (?:Pet|How|Wall|Cranch|Wheat|Dall|Black)\.?,? \d|\d{1,3} (?:S\. ?Ct|Sup\. ?Ct))", "U.S. "),
+    (r"(?<=\d )U\. ?S\. ?(?=\d{1,3} (?:S\. ?Ct|Sup\. ?Ct))", "U.S. ___, "),  # "114 U. S. 5 Sup. Ct. Rep. 1055"
     (r"(?<=\d )U\. ?S\. ?, ?(?=\d+ S\. ?Ct)", "U.S. ___, "),  # the page left blank: "593 U.S. , 141 S. Ct. 2104"
     (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?(?:2d|2nd)\.?,? ?(?=(?:at )?\d)", "F.2d "),
     (r"(?<=\d )(?:F\.?|f\.|Fed\.) ?(?:3d|3rd)\.?,? ?(?=(?:at )?\d)", "F.3d "),
@@ -780,7 +781,10 @@ def extract(text):
             "page": int(page) if page.isdigit() else None,
             "page_text": page,
             "pin": pin_page, **({"unprinted": True} if unprinted else {}), **({"header": True} if header else {}),
-            **({"cut": True} if not short and (re.match(r"\.\d|\s?\|", after) or len(page) < 3 and pin_page and page.isdigit() and pin_page > int(page) + 400) else {}),  # "281 App. Div. 6.10", "425 S.W.3d 47 at 528", "487 F.3d 1 |": the page number is broken
+            **({"cut": True} if not short and (re.match(r"\.\d|\s?\|", after) or len(page) < 3 and pin_page and page.isdigit() and pin_page > int(page) + 400
+                                             or len(page) < 3 and re.match(r" \d{2,4}, \d+ [A-Z]", after)
+                                             or page == str(c.groups.get("volume")) and re.match(r" [A-Z][\w. ]{0,14} \d", after)) else {}),
+            # "281 App. Div. 6.10", "425 S.W.3d 47 at 528", "487 F.3d 1 |", "520 U.S. 4 348, 117 S. Ct.", "460 S.W.3d 460 S.W.3d 579": the page number is broken
             "year": year,
             "court": court,
             "name": name,

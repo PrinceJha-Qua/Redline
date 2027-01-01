@@ -197,6 +197,14 @@ def test_a_short_ruling_that_the_records_may_lack(name, between):
     ("J. v. K., 460 U.S. 1 (1983)", "UNVERIFIABLE"),
     ("In re M., 460 U.S. 1 (1983)", "UNVERIFIABLE"),
     ("AT & T Corp. v. FCC, 525 U.S. 366 (1999)", "UNVERIFIABLE"),
+    ("Briggs v. Elliott, 347 U.S. 483 (1954)", "VERIFIED"),  # decided with Brown v. Board of Education
+    ("Giglio v. United States, 355 U.S. 339 (1958)", "VERIFIED"),  # with Lawn v. United States
+    ("Relentless, Inc. v. Department of Commerce, 603 U.S. 369 (2024)", "VERIFIED"),  # with Loper Bright
+    ("Quillfeather v. Ostrander, 347 U.S. 483 (1954)", "FABRICATED"),
+    ("Goldsmith v. Zerbst, 270 U.S. 568 (1926)", "UNVERIFIABLE"),  # Tutun v. United States was decided with a case the records do not name
+    ("In Mining Co. v. Rose, 114 U. S. 5 Sup. Ct. Rep. 1055", "UNVERIFIABLE"),  # no page: 5 is the volume of the next reporter
+    ("Ostrander v. Quill, 520 U.S. 4 348, 117 S.Ct. 1027 (1997)", "UNVERIFIABLE"),
+    ("Ostrander v. Quill, 460 S.W.3d 460 S.W.3d 579 (2015)", "UNVERIFIABLE"),
 ])
 def test_ways_that_courts_cite(text, verdict):
     assert checked(text)["verdict"] == verdict
