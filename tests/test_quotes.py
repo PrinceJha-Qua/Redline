@@ -510,3 +510,43 @@ def test_a_changed_number_says_that_the_copy_is_a_scan():
     q = one("“At the time the FBI agents began questioning Westover, he had been in custody for over 18 hours and had been interrogated at length "
             "during that period.” Miranda v. Arizona, 384 U.S. 436 (1966).")
     assert q["verdict"] == "ALTERED" and "check it against the printed opinion" in q["reason"]
+
+
+PLAUSIBLE = "the plausibility standard is not akin to a probability requirement"  # Iqbal, at 678
+
+
+@pytest.mark.parametrize("text", [
+    f"Courts agree that “{PLAUSIBLE}.” {TWOMBLY}, 570 (2007); see also {IQBAL}, 678 (2009).",
+    f"Courts agree that “{PLAUSIBLE}.” {TWOMBLY}, 570 (2007). See also {IQBAL}, 678 (2009).",
+    f"Courts agree that “{PLAUSIBLE}.” {TWOMBLY}, 570 (2007) (quoting {IQBAL}, 678 (2009)).",
+])
+def test_words_from_the_next_case_of_a_string(text):
+    q = one(text)
+    assert q["verdict"] == "MATCHES" and q["case"]["id"] == "US:556:662" and "Twombly, 550 U.S. 544 first" in q["notes"][0]
+
+
+@pytest.mark.parametrize("text", [
+    f"Courts agree that “{PLAUSIBLE}.” {TWOMBLY}, 570 (2007). That is not enough here. A complaint needs facts. {IQBAL}, 678 (2009).",
+    f"Courts agree. {TWOMBLY}, 570 (2007) (“{PLAUSIBLE}”); {IQBAL}, 678 (2009).",
+])
+def test_words_credited_to_the_wrong_case_are_still_found_out(text):
+    assert one(text)["verdict"] == "WRONG_CASE"
+
+
+def test_words_of_a_court_rule_or_a_complaint():
+    lost = "that should have been preserved in the anticipation or conduct of litigation is lost"
+    assert one(f"Rule 37(e) applies when information “{lost}.” {IQBAL}, 678 (2009).")["reason_code"] == "unclear_source"
+    assert one(f"Under Rule 12(b)(6), a court asks whether information “{lost}.” {IQBAL}, 678 (2009).")["verdict"] == "NOT_FOUND"
+    assert one(f"See {IQBAL}, 678 (2009) (dismissing a claim that Amazon “misled millions of consumers into paying more,” Compl. ¶ 2).")["verdict"] == "NOT_CHECKED"
+
+
+def test_footnotes_of_the_brief_in_the_middle_of_a_quotation():
+    q = one("The rule is settled. “A claim has facial plausibility when\n1 Plaintiff disputes this.\n3\nthe plaintiff pleads factual content that allows the court to draw "
+            f"the\n2 See Ex. B at 14.\n4\nreasonable inference that the defendant is liable for the misconduct alleged.” {IQBAL}, 678 (2009).")
+    assert (q["verdict"], q["reason_code"]) == ("NOT_CHECKED", "page_layout")
+
+
+def test_a_page_header_of_the_brief_in_the_middle_of_a_quotation():
+    half = THREADBARE.replace("supported by mere", "supported by\n8\nCase 1:26-cv-00885 Document 21 Filed 12/30/26 Page 9 of 51\nmere")
+    q = one(f"The rule is settled. “{half}” {IQBAL}, 678 (2009).")
+    assert (q["verdict"], q["differences"]) == ("MATCHES", [])

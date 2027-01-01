@@ -22,7 +22,7 @@ from difflib import SequenceMatcher
 
 from .citations import _NOISE, without_margin
 from .opinions import CITE, CITED, END, PAGE
-from .slip import note_numbers, over_a_page, running, with_citations_marked
+from .slip import note_numbers, over_a_page, running, with_citations_marked, without_page_ends
 
 MIN_WORDS = 5          # a shorter phrase that is missing proves little: it may not be a quotation of the case at all
 MIN_SHARE = 0.6        # of the quotation's words, found in order in one passage, before it is called ALTERED
@@ -83,7 +83,7 @@ _ONLY_PUNCTUATION = re.compile(rf"[\s.,;:!?’'”\")\]*_—–-]*(?:\d{{1,3}}(?
 _ID = re.compile(r"\b(?:Id|Ibid)\s?\.(?:,?\s*at\s+(?P<pin>\d+(?:\s*[-–—]\s*\d+)?))?", re.I)
 # Something other than a case that a quotation may come from: statutes, rules, records, briefs, books.
 _OTHER_SOURCE = re.compile(r"\bU\.\s?S\.\s?C|\bC\.\s?F\.\s?R|§|¶|\bFed\.\s?R\b|\bConst\.|\bStat\.|\bCong\.|\bRestatement\b|\bL\.\s?Rev\b|\bL\.\s?J\.|\bDictionary\b"
-                           r"|\b(?:Compl|Dkt|Doc|ECF|Ex|Exh|Decl|Dep|Aff|Tr|App|Br|Mot|Mem|Opp|Reg)\.\s?(?:No\.?\s?)?(?:[A-Z]\b|\d|at\b)|\bECF\b|\bJ\.?A\.?\s\d|\bDE\s\d|\bPage\s?ID\b|\bWL\s+\d|\bOpp['’]n\b")
+                           r"|\b(?:Compl|Dkt|Doc|ECF|Ex|Exh|Decl|Dep|Aff|Tr|App|Br|Mot|Mem|Opp|Reg)s?\.\s?(?:Nos?\.?\s?)?(?:[A-Z]\b|\d|at\b)|\bECF\b|\bJ\.?A\.?\s\d|\bDE\s\d|\bPage\s?ID\b|\bWL\s+\d|\bOpp['’]n\b")
 _SENTENCE_END = re.compile(r"[a-z\])”\"’]{2}[.?!][”\"’)]*\s+(?=[A-Z“\"])")
 # Words that say the quotation is someone else's: a party, a witness, a filing.
 _SOMEONE_ELSE = re.compile(r"\b(?:testif\w+|acknowledg\w+|alleg\w+|argu\w+|contend\w*|claims? that|assert\w*|plaintiffs?|defendants?|petitioners?|respondents?|"
@@ -111,6 +111,27 @@ _NAMED_NEXT = re.compile(r"[\s.,;:!?’'”\")\]*_]*(?:\((?:citations?|internal|
 _LAW_SAYS = re.compile(r"(?:\b(?:Constitution|Amendment|Clause|Rule|Section|statute|regulation|Act|Code|Article)\b[^.;“”]{0,60}(?:[“(][^“”()]*[”)]+[^.;“”]{0,20})?"
                        r"\b(?:states?|provides?|says?|reads?|declares?)(?:\s+(?:in\s+\w+\s+part|that))*"
                        r"|\b(?:under|in)\s+(?:that|this)\s+(?:regulation|statute|section|rule|act))[\s,:]*[“\"]?\s*$", re.I)
+
+
+# "Rule 37(e) applies when information '...'": a rule whose words courts do not often put in their own. Not Rule 8, 9, 12 or 56: what a brief
+# quotes about those is usually a case.
+_A_RULE = re.compile(r"\b(?:Rule|Fed\.\s?R\.\s?(?:Civ|Crim|Evid|App|Bankr)\.?\s?(?:P\.)?)\s?(?!(?:8|9|12|56)\b)\d{1,4}(?:\.\d+)?(?:\(\w{1,3}\))*[^.;“”\"]{0,70}[“\"]?\s*$")
+# What joins the citations of one string: "; see also", ". Accord", " (quoting"
+_STRING = re.compile(r"[\s;.,)]*(?:\((?:[^()“”\"]|\([^()]*\))*\)[\s;.,]*)*(?:\(?(?:see|also|accord|cf|e\.g|and|quoting|citing|in turn|internal|quotation marks omitted|alterations? in original)\b[\s.,;]*)*", re.I)
+
+
+def _beside(text, event, events):
+    """The citations that stand in one string with the one a quotation is credited to: "..." Garcia; see also Arizona Dream Act. Also the one
+    after "quoting". The words before such a string may be from any of them."""
+    out, last = [], event
+    for e in events[events.index(event) + 1:]:
+        gap = text[last["end"]:e["start"]]
+        if not _STRING.fullmatch(gap) or re.search(r"\.\s+(?:See|Cf\.)\s+(?!also)", gap):  # a new sentence
+            break
+        if e["cite"] is not None and e["cite"] != event["cite"]:
+            out.append(e["cite"])
+        last = e
+    return out
 
 
 def _events(text, citations):
@@ -250,6 +271,9 @@ def _nearest(text, a, b, events, bounds):
             # Smith v. Jones, 1 U.S. 1 (1990) (unlike Roe, which held that "..." Roe, 2 U.S. at 5)
             if after and "(" in gap and not after["id"] and after["cite"] != before[-1]["cite"] and re.fullmatch(r"[\s.,!?’'”\"*_]*", text[b:after["start"]]):
                 return after, after["sure"]
+            # Smith v. Jones, 1 U.S. 1 (1990) (dismissing claims that Amazon "misled millions." Compl. ¶ 2)
+            if _OTHER_SOURCE.search(re.split(r"\)(?![^(]*\))", text[b:min(hi, b + 30)])[0]):
+                return before[-1], False
             # Smith v. Jones, 1 U.S. 1 (1990) (holding that "..."). After "Smith, quoting Roe (...)" the words may be either's.
             return before[-1], before[-1]["sure"] and not before[-1]["quoted"]
     gap = text[b:after["start"]] if after else ""
@@ -838,21 +862,38 @@ def locate(quote, parts, shelf, omitted=False, exact=False, pins=(), only_pins=F
 
 
 def _broken_up(quote, parts):
-    """(page, the words in the way) when the passage stands in the opinion whole, and the brief's text has a run of other words in the middle
-    of it: the footnote or the footer of a page of the brief, as a PDF's text has it. Or None."""
+    """(page, the words in the way) when the passage stands in the opinion whole, and the brief's text has runs of other words in the middle
+    of it: the footnotes or the footer of a page of the brief, as a PDF's text has them. Or None."""
     pat = pattern(quote)
-    if len(pat) < 19:
+    if len(pat) < 14:
         return None
     for text in parts:
         for k in range(len(text.words)) if pat[0][0] != "word" else text.where.get(pat[0][1], ()):
-            n = 0
-            while n < len(pat) and k + n < len(text.words) and pat[n][0] != "gap" and _fits(pat[n], text.words[k + n]):
-                n += 1
-            for before in (n, n - 1) if n >= 7 else ():
-                for size in range(len(pat) - before - 8, 4, -1):
-                    rest = text.words[k + before:k + before + size]
-                    if len(rest) == size and all(t[0] != "gap" and _fits(t, w) for t, w in zip(pat[-size:], rest)):
-                        return text.page[k], " ".join(t[-1] for t in pat[before:len(pat) - size])
+            i, at, found, strange = 0, k, 0, []
+            while i < len(pat):
+                n = 0
+                while i + n < len(pat) and at + n < len(text.words) and pat[i + n][0] != "gap" and _fits(pat[i + n], text.words[at + n]):
+                    n += 1
+                found += n
+                if i + n == len(pat):
+                    one = len(strange) == 1
+                    # one interruption needs no number in it, where much of the quotation stands on both sides of it
+                    if strange and found >= 10 and (all(re.search(r"\d", x) for x in strange) or one and len(pat) >= 19 and n >= 8 and i - len(strange[0].split()) >= 7):
+                        return text.page[k], " ".join(strange)
+                    break
+                if n < (5 if not strange else 3) or len(strange) == 6:
+                    break
+                # where the opinion goes on, after at least four words that it does not have
+                for before in (n, n - 1):
+                    go = next((m for m in range(i + before + 4, len(pat) - 2) if all(at + before + x < len(text.words) and pat[m + x][0] != "gap"
+                                                                                      and _fits(pat[m + x], text.words[at + before + x]) for x in range(min(5, len(pat) - m)))), None)
+                    if go:
+                        break
+                else:
+                    break
+                strange.append(" ".join(t[-1] for t in pat[i + before:go]))
+                found -= n - before
+                i, at = go, at + before
     return None
 
 
@@ -1005,8 +1046,9 @@ def _case(c):
     return {k: c.get(k) for k in ("id", "name", "cite", "court", "year")}
 
 
-def _judge(quote, event, certain, citations, after, shelf, opinions):
-    """The verdict on one quotation, given the citation it is credited to."""
+def _judge(quote, event, certain, citations, after, shelf, opinions, beside=(), law=False):
+    """The verdict on one quotation, given the citation it is credited to. `beside`: the other citations of the same string. `law`: the sentence
+    names a court rule that the words may be from."""
     def text_of(case):
         if case["id"] not in opinions:
             opinion = shelf.get(case["id"])
@@ -1075,10 +1117,21 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
             return answer("MATCHES", f"These words are in the later opinion the brief gives with the citation, {_label(appeal['case'])}, {_where(there)}.",
                           appeal["case"], there, theirs, notes=[])
         unheld = not theirs
-    if opinion and not close and (apart := _broken_up(quote, opinion["words"])):
+    if opinion and (not close or re.search(r"\d", quote)) and (apart := _broken_up(quote, opinion["words"])):
         return unchecked("page_layout", f"The passage is in {_label(case)}{f', on page {apart[0]}' if apart[0] else ''}, but the brief's text has more words in the "
                                         f"middle of it: “{apart[1][:120]}{'...' if len(apart[1]) > 120 else ''}”. They look like a footnote or a footer of the brief's "
                                         "page. Check this quotation by hand.", case)
+    unread = []  # the cases of the string that Redline has no text of
+    if size >= MIN_WORDS and not close:
+        for other in (citations[i] for i in beside if citations[i]["verdict"] != "FABRICATED"):
+            theirs = text_of(other["case"]) if other.get("case") else None
+            there = locate(quote, theirs["words"], shelf, omitted) if theirs else None
+            if there and not there["differences"]:
+                return answer("MATCHES", f"These words are in {_label(other['case'])}, {_where(there)}, which the brief cites together with {_label(case)}.",
+                              other["case"], there, theirs, notes=[f"The brief cites {_label(case)} first, and these words are not in Redline's copy of it."])
+            unread += [other["text"]] if not theirs else []
+        if law and opinion:
+            return unchecked("unclear_source", f"These words are not in {_label(case)}. They may be from the court rule that the sentence names. Check them by hand.", case)
     # A vacated opinion can be held as the one-page order that replaced it, and a long one as its dissent alone
     pages = case["last_page"] - case["first_page"] if opinion and case.get("last_page") and case.get("first_page") else 0
     partial = pages >= 3 and sum(len(p["text"]) for p in opinion["parts"]) < FULL_PAGE * pages
@@ -1130,7 +1183,8 @@ def _judge(quote, event, certain, citations, after, shelf, opinions):
     if many := _quoted_by(_elsewhere(shelf, case), quote):
         return {**unchecked("quoted_by_courts", f"These words are not in Redline's copy of {_label(case)}, but {many:,} or more other opinions quote them from this "
                                                 "case, so the copy may be incomplete. Read the opinion before relying on them.", case), "quoted_by": many}
-    return answer("NOT_FOUND", f"These words are not in Redline's copy of {_label(case)}. Read the opinion before relying on them.",
+    return answer("NOT_FOUND", f"These words are not in Redline's copy of {_label(case)}. Read the opinion before relying on them."
+                  + (f" The brief also cites {', '.join(unread[:3])} here, which Redline has no text of." if unread else ""),
                   case, found if found and found["share"] >= 0.35 else None, opinion, differences=[], page=None, part=None)
 
 
@@ -1177,7 +1231,11 @@ def check_quotes(text, citations, shelf):
         if event is None or event["cite"] is None:
             unattributed += 1
             continue
-        r = _judge(text[a:b], event, certain, citations, text[event["end"]:event["end"] + 80], shelf, opinions)
+        ahead = event["start"] >= b  # the words stand before the string of citations, or right before "(quoting Smith)"
+        string = _beside(text, event, events) if ahead else [e["cite"] for e in events if e["start"] >= b and e["cite"] not in (None, event["cite"])
+                                                             and re.fullmatch(r"[\s.,’'”\")]*\(?(?:quoting|citing)\s+(?:\w+\s+)?", text[b:e["start"]], re.I)][:1]
+        law = bool(_A_RULE.search(_sentence(text[max(paragraphs[bisect_right(starts, a) - 1][0], a - 200):a])))
+        r = _judge(without_page_ends(text[a:b]), event, certain, citations, text[event["end"]:event["end"] + 80], shelf, opinions, string, law)
         out.append({"text": typed[a:b], "span": [a, b], "citation": event["cite"], **r})
     summary = {v.lower(): sum(q["verdict"] == v for q in out) for v in VERDICTS}
     return out, {"quotes": len(out), **summary, "wrong_page": sum(map(wrong_page, out)), "unattributed": unattributed}

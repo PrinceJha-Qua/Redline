@@ -753,6 +753,7 @@ _SERIES = (("F.2d", "F.3d", "F.4th"), ("F. Supp.", "F. Supp. 2d", "F. Supp. 3d")
            ("A.D.", "A.D.2d", "A.D.3d"), ("N.E.", "N.E.2d", "N.E.3d"), ("P.", "P.2d", "P.3d"), ("A.", "A.2d", "A.3d"), ("S.E.", "S.E.2d"),
            ("N.W.", "N.W.2d"), ("N.Y.S.", "N.Y.S.2d", "N.Y.S.3d"), ("Cal. App. 2d", "Cal. App. 3d", "Cal. App. 4th", "Cal. App. 5th"),
            ("Cal. 2d", "Cal. 3d", "Cal. 4th", "Cal. 5th"))
+SLIP_EASY = 9.5
 SLIP = 14.0  # bits a name needs before one digit off is believed: some 150 places are looked at, so a chance fit costs 7 or 8 of them
 
 
@@ -763,6 +764,12 @@ def _one_slip(number):
     out |= {s[:i] + s[i + 1] + s[i] + s[i + 2:] for i in range(len(s) - 1)} | {s[:i] + s[i + 1:] for i in range(len(s))}
     out |= {s[:i] + d + s[i:] for i in range(len(s) + 1) for d in "0123456789"}
     return sorted(int(x) for x in out if x and x[0] != "0" and int(x) != int(number))
+
+
+def _swapped(number):
+    """The numbers with two neighbouring digits the other way round: 431 for 341."""
+    s = str(number)
+    return {int(s[:i] + s[i + 1] + s[i] + s[i + 2:]) for i in range(len(s) - 1) if s[i] != s[i + 1]}
 
 
 _ABOUT = re.compile(r"\b(?:In re|Matter of|Ex parte|Estate of|Interest of|Application of|ex rel)\b", re.I)
@@ -791,14 +798,19 @@ def _mistyped(store, cite):
     prefixes, common = reporter_prefixes(store), common_words(store)
     places = [(reporter, v, page) for v in _one_slip(vol)] + [(reporter, vol, p) for p in _one_slip(page)]
     places += [(r, vol, page) for family in _SERIES if reporter in family for r in family if r != reporter]
+    # Two digits swapped or the wrong series: half a dozen places, so a chance fit costs less, and the name may have a slip of its own
+    likely = {(reporter, v, page) for v in _swapped(vol)} | {(reporter, vol, p) for p in _swapped(page)} | {x for x in places if x[0] != reporter}
     found, readings, two = {}, _readings(cite), re.search(r"\sv\.?\s", name)
     for r, v, p in places:
         if r not in prefixes:
             continue
         key = f"{prefixes[r]}:{v}"
         for c in store.query(_AT_PAGE, {"key": key, "page": p}):
-            if c["first_page"] != p or two and not same_parties(name, c["name"]) or not any(_agree(x, _names(c), common) for x in readings):  # the quick test first
+            if c["first_page"] != p:
                 continue
+            if two and not same_parties(name, c["name"]) or not any(_agree(x, _names(c), common) for x in readings):  # the quick test first
+                if not ((r, v, p) in likely and two and nearly(name, (c["name"],)) and year and year == c.get("year")):
+                    continue
             bits = max((name_evidence(x, c["name"], c.get("title"), same=None) or 0) for x in {name, *readings})
             if _letters(name) == _letters(c["name"]) and set(name_tokens(name)) - _ROLES - set(_name_words()):
                 bits += 5  # letter for letter, with a word too rare for the list: "Blockburger v. United States"
@@ -807,11 +819,12 @@ def _mistyped(store, cite):
             if _other_state(cite.get("court"), c.get("court")):
                 bits -= 6  # "Cook v. State" of Georgia is not the one of Texas
             gap = abs(year - c["year"]) if year and c.get("year") else None
-            if bits + (0 if gap is None else 5 if gap <= 1 else -6) >= SLIP:
-                found[c["id"]] = c
-    if len(found) != 1:
+            if bits + (0 if gap is None else 5 if gap <= 1 else -6) >= (SLIP_EASY if (r, v, p) in likely else SLIP):
+                found[c["id"]] = (bits + (0 if gap is None else 5 if gap <= 1 else -6) >= SLIP, c)
+    sure = [c for strong, c in found.values() if strong or len(found) == 1]
+    if len(sure) != 1:
         return None
-    meant = next(iter(found.values()))
+    meant = sure[0]
     here = f"{prefixes.get(reporter)}:{vol}"
     if meant["id"].startswith(here + ":") and any(page in (v["cited_starts"] or []) for v in store.query(_VOLUME, {"key": here})):
         return None  # courts cite Hartford Fire Insurance v. California at 509 U.S. 764; Redline's data starts it at 766
@@ -1338,11 +1351,25 @@ def _cited_before(store, cite, result, before, as_of):
     return result
 
 
+# "Opposing counsel cites Smith v. Jones, 1 F.4th 2, which does not exist."
+_SAID_TO_BE_FAKE = re.compile(r"\b(?:do(?:es)? not (?:appear to )?exist|non-?existent|fabricat\w+|hallucinat\w+|fictitious|fake|bogus|phantom|no such (?:case|decision|opinion)|"
+                              r"(?:cannot|could not|unable to) (?:be )?(?:locate|find|found)\w*|AI[- ]generated|not a real (?:case|decision))\b", re.I)
+
+
+def _says_so(text, span):
+    """Whether the brief itself says, close to a citation, that there is no such case: a reply that points out the other side's citation."""
+    return bool(_SAID_TO_BE_FAKE.search(text[max(0, span[0] - 400):span[1] + 400]))
+
+
 def check(store, text, as_of=None):
     """Check every citation in `text`. `as_of` (a year) asks whether each case was good law then."""
     results = []
     for c in extract(text):
         results.append(_cited_before(store, c, verify(store, c, as_of), results, as_of))
+    for r in results:
+        if r["verdict"] == "FABRICATED" and _says_so(text, r["span"]):
+            r["brief_says_so"] = True
+            r["reason"] += " The brief seems to say so itself: words near it speak of a citation that does not exist."
     summary = {"citations": len(results), "verified": 0, "fabricated": 0, "unverifiable": 0,
                "overruled": 0, "caution": 0}
     for r in results:

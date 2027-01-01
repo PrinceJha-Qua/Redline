@@ -169,3 +169,8 @@ matching quotations were then changed on purpose. Every swapped or added word an
 Two other causes came from real briefs in December 2026. A short form on a page that two cases share ("43 F.4th at 1325") now means the case the brief
 has cited. And a copy with fewer than 700 letters for each page of the case, such as an order that vacated the first version of an opinion, no longer
 proves that a quotation is missing.
+
+The first day of the sweep of public briefs (1,444 briefs, January 1, 2027) gave 57 findings, and 20 were Redline's mistake. The causes that could be
+rebuilt are fixed: the words before a string of citations, or before "(quoting Smith)", may be from any case in it; page headers and footnotes of the
+brief itself no longer count as part of a quotation; a sentence that names a court rule, such as Rule 37(e), may quote the rule; and where a brief says itself
+that a case does not exist, the result says so (`brief_says_so`). Those briefs are used up as a test, so only later ones can show the new rate.

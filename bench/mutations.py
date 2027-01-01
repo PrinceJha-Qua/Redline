@@ -85,7 +85,7 @@ MUTATIONS = [
     ("words that other courts quote from the case are called missing", "redline/quotes.py",
      'if many := _quoted_by(_elsewhere(shelf, case), quote):\n        return {**unchecked("quoted_by_courts"', 'if many := 0:\n        return {**unchecked("quoted_by_courts"'),
     ("a footnote in the middle of a quotation is held against the brief", "redline/quotes.py",
-     "if opinion and not close and (apart := _broken_up(quote, opinion[\"words\"])):", "if apart := None:"),
+     "if opinion and (not close or re.search(r\"\\d\", quote)) and (apart := _broken_up(quote, opinion[\"words\"])):", "if apart := None:"),
     ("a name misprinted on both sides is called fabricated", "redline/verify.py",
      "or _near(a, b) for i, (a, b) in enumerate(zip(ours, real))):", "for i, (a, b) in enumerate(zip(ours, real))):"),
     ("in the California style, the court is taken for a party", "redline/citations.py", "if short or first and name else", "if short else"),
@@ -98,6 +98,8 @@ MUTATIONS = [
     ("a copy that lacks most of the opinion proves a quotation missing", "redline/quotes.py", "    if partial and not close and size >= MIN_WORDS:", "    if False:"),
     ("a short form means the case that starts on a page two cases share", "redline/verify.py", 'page != case["first_page"]:', "True:"),
     ("any number may be left out of a quotation as the mark of a footnote", "redline/quotes.py", "not _COUNTS.search(", "not re.search(r'^$', "),
+    ("any case named later makes a credit to the wrong case right", "redline/quotes.py", "        if not _STRING.fullmatch(gap) or", "        if False and"),
+    ("words before a string of citations must be from its first case", "redline/quotes.py", "in (citations[i] for i in beside if", "in (citations[i] for i in () if"),
 ]
 
 
