@@ -18,7 +18,7 @@ import pool  # noqa: E402
 
 BASE = "https://static.case.law"
 SEED, PER_PROVING, OTHERS = 20261229, 25, 225
-RUNS = [20261229, 20261230, 20261231, 20270101, 20270102, 20270104, 20270106]  # the seeds of our runs, in order
+RUNS = [20261229, 20261230, 20261231, 20270101, 20270102, 20270104, 20270106, 20270107]  # the seeds of our runs, in order
 FRAME = pool.SCRATCH / "volumes.json"
 TUNED = pool.SCRATCH / "tuned.json"
 

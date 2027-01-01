@@ -265,3 +265,22 @@ A missed mark is published as missed.
   citation. Real citations sent for checking: 5.2%. Of 989 corrections of real citations, 4 were wrong. 119 accusations and 96 corrections were read by one
   reader, Claude. 5 accusations were judged right although the right citation was not found, because the case cannot be in the volume named, such as a
   federal trade case in A.D.3d. Counting those 5 against Redline too, it is 35, or 1 in 16,500.
+- **2026-12-31, before the eighth run:** most causes of the seventh run's mistakes were fixed in pull request 57. The **eighth run** (seed `20270107`) measures
+  `aa1c89f`, main on that day, and leaves out every volume of the seven runs before it, so it has 475 volumes to read. Rules and marks do not change. It reads a new
+  national file (SHA-256 of the packed file begins `cfd0732c`) with about 13,500 more page numbers corrected and 439 listings with a wrong volume removed.
+- **2026-12-31, a new track, announced before it ran:** the people fixing Redline found that "United States v. $9,999.00, 460 U.S. 1" passed as real, because a
+  name made only of a sum of money or of single letters left nothing to compare. All invented names of Track 2 have words, so no run could show it.
+  **Track 7** (`bench/million/thin.py`, seed `20270108`) puts such names on the place of a real case with an ordinary name: four forms, 150 of each in
+  each of the 11 reporters. It also asks about up to 200 real cases per reporter that do have such names. It measures `045419a`, before the fix, and `aa1c89f`, after
+  it, with the same citations. No mark is set.
+- **2026-12-31, result of Track 7:** 6,600 fakes. On `045419a`, the version of the seventh run, 5,003 of them (75.8%) passed as real. That is a hole all runs so far
+  missed. On `aa1c89f` sums of money and "A. v. B." no longer passed, but "In re M." still did, 1,648 of 1,650. Pull request 58 closed that. On `bb3c4b8`, with
+  other names and places (seed `20270109`), 4 of 6,600 passed (0.06%), 1,601 were proved fake and 4,995 sent for checking. Of 632 real cases with such names 626 were verified, 6 sent for
+  checking and none called fake (before the fixes: 631 verified).
+- **2026-12-31, result of the eighth run (`aa1c89f`):** 1,550,855 real citations and 1,155,000 fakes, all 1,663 jobs finished, 475 volumes. Of 536,038 real citations to
+  reporters where Redline proves fakes, 21 were wrongly called fake: 1 in 25,526 (95% range 1 in 17,300 to 1 in 44,700), mark met, against 1 in 19,276 in the seventh run.
+  The ranges of the two runs overlap, so part of the gain can be chance. 9 of the 21 are unsettled: nothing we hold proves or clears them, so they count against Redline.
+  Fakes passed as real: 0.03%, mark met. Proved fake: 74.75%, mark of 80% **missed**; another 18.49% were answered with the right citation. Real citations sent
+  for checking: 5.3%. All 1,040 corrections of real citations were right. 113 accusations and 117 corrections were read by one reader, Claude.
+  Of the 54,912 control citations copied unchanged from the raw records, 41 were called fake and 9 were answered with another page. We listed all 50 and looked up 12 of
+  the 41: each raw record has a wrong page (it puts *Massiah*, 377 U.S. 201, on page 333), which the national file had corrected. So they are not counted as mistakes.

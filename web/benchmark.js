@@ -124,7 +124,7 @@
         ["Real citations sent for checking", (r) => pct(r.proving.sent_for_checking, r.proving.n)],
         ["Fakes proved", (r) => pct(r.fakes[1], r.fakes[0])], ...(fixed ? [["Slips repaired with the right citation", (r) => r.fakes[4] ? pct(r.fakes[4], r.fakes[0]) : "–"]] : []), ["Fakes sent for checking", (r) => pct(r.fakes[2] + (r.fakes[5] || 0), r.fakes[0])], ["Fakes passed as real", (r) => pct(r.fakes[3], r.fakes[0], 2)],
         ["Real citations wrongly called fake", (r) => `${oneIn(r.errors.k, r.errors.n)}<small>${num(r.errors.k)} of ${num(r.errors.n)}</small>`]];
-      $("runs-t").innerHTML = `<thead><tr><th></th>${d.runs.map((_, i) => `<th>${["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh"][i]} run<small>${["before any fix", "after the first fixes", "after the second fixes", "after the third fixes", "after the fourth fixes", "after the fifth fixes", "after the sixth fixes"][i]}</small></th>`).join("")}</tr></thead><tbody>` +
+      $("runs-t").innerHTML = `<thead><tr><th></th>${d.runs.map((_, i) => `<th>${["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth"][i]} run<small>${["before any fix", "after the first fixes", "after the second fixes", "after the third fixes", "after the fourth fixes", "after the fifth fixes", "after the sixth fixes", "after the seventh fixes"][i]}</small></th>`).join("")}</tr></thead><tbody>` +
         rows.map(([l, g]) => `<tr><th scope="row">${l}</th>${d.runs.map((r) => `<td>${g(r)}</td>`).join("")}</tr>`).join("") + "</tbody>";
     } else $("runs").hidden = true;
 
